@@ -58,7 +58,11 @@
       ]
     ],
     "extra": {
-      "apiUrl": "https://server-beryl-three-35.vercel.app"
-    }
+      "apiUrl": "https://server-beryl-three-35.vercel.app",
+      "eas": {
+        "projectId": "f2d006a0-1321-427b-a1a1-69ed36588438"
+      }
+    },
+    "owner": "care-associate"
   }
 }
