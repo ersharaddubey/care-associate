@@ -668,7 +668,7 @@ async function syncCashfreePayment(orderId) {
         await notifyBooking(booking, booking.helper, 'New paid booking', 'A patient booking has been confirmed for you.');
       } else {
         const available = await freeAssociates(booking.city, booking.startTime, booking.endTime, undefined, booking.hospital);
-        await Promise.all(available.map((associate) => notifyBooking(booking, associate._id, 'New patient request', 'A paid booking is available in your city. Open Jobs to review it.')));
+        await Promise.all(available.map((associate) => notifyBooking(booking, associate._id, 'New patient request', `A paid booking is available at ${booking.hospital}, ${booking.city}. Open Jobs to review it.`)));
       }
     }
   } else if (['EXPIRED', 'TERMINATED'].includes(order.order_status) && booking.paymentStatus !== 'paid') {
