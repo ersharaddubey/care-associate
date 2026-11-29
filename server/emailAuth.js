@@ -79,19 +79,49 @@ function mountEmailAuthRoutes(app, { sign, pub }) {
         if (expected.length !== actual.length || !crypto.timingSafeEqual(expected, actual)) {
           return res.status(400).json({ error: 'Incorrect reviewer access code.' });
         }
+        const reviewerRole = ['patient', 'helper', 'admin'].includes(req.body.role) ? req.body.role : 'patient';
+        const reviewerPhone = clean(process.env.REVIEWER_PHONE, 20);
         let reviewer = await User.findOne({ email: reviewerEmail });
+        if (reviewer && reviewer.phone !== reviewerPhone) {
+          return res.status(409).json({ error: 'Reviewer email is already linked to a different account. Configure a dedicated unused reviewer phone.' });
+        }
         if (!reviewer) {
+          const phoneOwner = await User.findOne({ phone: reviewerPhone }).select('_id');
+          if (phoneOwner) return res.status(409).json({ error: 'Reviewer phone is already in use. Configure a unique reviewer phone.' });
           reviewer = await User.create({
             name: clean(process.env.REVIEWER_NAME || 'Google Play Reviewer', 80),
-            phone: clean(process.env.REVIEWER_PHONE, 20),
+            phone: reviewerPhone,
             email: reviewerEmail,
             emailVerified: true,
             city: clean(process.env.REVIEWER_CITY || 'Delhi', 80).toLowerCase(),
-            role: 'patient',
+            role: reviewerRole,
+            verified: reviewerRole === 'helper',
+            ...(reviewerRole === 'helper' ? {
+              upiId: clean(process.env.REVIEWER_UPI_ID || 'reviewer@careassociate.test', 120),
+              hospitalCoverage: [{
+                name: clean(process.env.REVIEWER_HOSPITAL || 'Demo Hospital', 160),
+                nameKey: clean(process.env.REVIEWER_HOSPITAL || 'Demo Hospital', 160).toLowerCase(),
+                city: clean(process.env.REVIEWER_CITY || 'Delhi', 80).toLowerCase(),
+              }],
+            } : {}),
           });
-        }
-        if (reviewer.role !== 'patient') {
-          return res.status(403).json({ error: 'The configured reviewer account must be a Patient account.' });
+        } else {
+          reviewer.role = reviewerRole;
+          reviewer.emailVerified = true;
+          reviewer.name = clean(process.env.REVIEWER_NAME || 'Google Play Reviewer', 80);
+          reviewer.city = clean(process.env.REVIEWER_CITY || 'Delhi', 80).toLowerCase();
+          reviewer.adminPermissions = undefined;
+          if (reviewerRole === 'helper') {
+            reviewer.verified = true;
+            reviewer.upiId = clean(process.env.REVIEWER_UPI_ID || 'reviewer@careassociate.test', 120);
+            const hospital = clean(process.env.REVIEWER_HOSPITAL || 'Demo Hospital', 160);
+            reviewer.hospitalCoverage = [{ name: hospital, nameKey: hospital.toLowerCase(), city: reviewer.city }];
+          } else {
+            reviewer.verified = false;
+            reviewer.upiId = undefined;
+            reviewer.hospitalCoverage = [];
+          }
+          await reviewer.save();
         }
         if (reviewer.isSuspended) {
           return res.status(403).json({ error: 'The reviewer account is suspended. Contact support.' });
