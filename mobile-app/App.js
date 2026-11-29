@@ -710,7 +710,7 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
       {!!patientExperience?.savedHospitals?.length && <View style={s.chips}>{patientExperience.savedHospitals.map(h => <Chip key={h._id} label={h.name} on={f.hospital === h.name && f.city === h.city} onPress={() => setF(old => ({ ...old, hospital: h.name, city: h.city }))} />)}</View>}
       <Input placeholder="Address / City" value={f.city} onChangeText={set('city')} />
       <Input placeholder="Anything we should know? (doctor, department, reports...)" multiline value={f.details} onChangeText={set('details')} />
-      <View style={[s.card,{padding:12}]}><View style={s.rowBetween}><View style={{flex:1,paddingRight:10}}><Text style={{fontWeight:'800',color:'#14233A'}}>Pickup & Drop service</Text><Text style={s.muted}>We arrange pickup and drop support for this hospital visit. Fixed extra charge: ₹500.</Text></View><Switch value={pickupDrop} onValueChange={setPickupDrop} trackColor={{true:C.p}} /></View></View>
+      <View style={[s.card,{padding:12}]}><View style={s.rowBetween}><View style={{flex:1,paddingRight:10}}><Text style={{fontWeight:'800',color:'#14233A'}}>Pickup & Drop service</Text><Text style={s.muted}>Travel expenses will be borne by you. We will provide a Care Associate to assist you with pickup and drop for your hospital visit. Fixed service charge: ₹500.</Text></View><Switch value={pickupDrop} onValueChange={setPickupDrop} trackColor={{true:C.p}} /></View></View>
       <Text style={s.sec}>2. Booking for</Text>
       <View style={[s.card, { padding: 12 }]}>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
@@ -797,7 +797,7 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
         <View style={s.card}>
           {!price ? <Text style={s.muted}>Calculating price…</Text> : bookingType === 'token' ? <Text style={s.muted}>Token booking • No duration • ₹250 fixed</Text> : <Text style={s.muted}>{price.totalHours} hours • Day ₹150/hr • Night ₹200/hr</Text>}
           {!!price && <Text style={s.price}>Base price (before any valid coupon): ₹{price.baseAmount ?? price.total}</Text>}
-          {pickupDrop&&<Text style={s.muted}>Pickup & Drop add-on: +₹500</Text>}
+          {pickupDrop&&<Text style={s.muted}>Pickup & Drop service charge: +₹500 (travel expenses are yours)</Text>}
           {!!price&&<Text style={s.price}>Estimated total before discounts: ₹{Number(price.total||0)+(pickupDrop?500:0)}</Text>}
         </View>
         <Btn title={payBusy ? 'Opening secure payment...' : (user ? 'Pay & confirm booking' : 'Log in & Pay & confirm booking')} disabled={!f.hospital.trim() || payBusy} onPress={book} />
