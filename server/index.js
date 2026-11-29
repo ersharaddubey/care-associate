@@ -677,7 +677,28 @@ app.post('/api/payments/cashfree/webhook', wrap(async (req, res) => {
 
 app.get('/api/bookings/mine', auth('patient', 'helper', 'admin'), wrap(async (req, res) => {
   const isAssoc = req.user.role === 'helper';
-  const list = await Booking.find(isAssoc ? { helper: req.user._id } : { patient: req.user._id })
+  const filter = isAssoc ? { helper: req.user._id } : { patient: req.user._id };
+
+  // Reconcile pending Cashfree orders whenever a patient opens My bookings.
+  // Payment is marked paid only after the server independently fetches the
+  // Cashfree order and confirms its amount and PAID status.
+  if (req.user.role === 'patient') {
+    const pending = await Booking.find({
+      patient: req.user._id,
+      paymentStatus: 'pending',
+      cashfreeOrderId: { $exists: true, $ne: '' },
+    }).select('cashfreeOrderId').lean();
+
+    await Promise.allSettled(pending.map(async (booking) => {
+      try {
+        await syncCashfreePayment(booking.cashfreeOrderId);
+      } catch (error) {
+        console.warn('Cashfree booking reconciliation failed:', booking.cashfreeOrderId, error.message);
+      }
+    }));
+  }
+
+  const list = await Booking.find(filter)
     .populate('helper', 'name phone').populate('patient', 'name phone').sort('startTime');
   res.json(list);
 }));
