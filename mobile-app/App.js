@@ -31,9 +31,8 @@ Notifications.setNotificationHandler({
 });
 
 const ROLE_NAME = 'Care Associate';
-// Help line shown on the login/register screens, Help tab and booking page.
-// TODO: yahan apna asli mobile number daalo (country code ke saath)
-const SUPPORT_PHONE = String(Constants.expoConfig?.extra?.supportPhone || '').trim();
+// Official support contacts shown wherever the app offers help.
+const SUPPORT_PHONES = ['+918922096699', '+19179094940'];
 const SERVICES = [
   { id: 'queue', icon: 'Queue', label: 'Queue & token' },
   { id: 'report', icon: 'Reports', label: 'Reports' },
@@ -199,13 +198,12 @@ function Chip({ label, on, onPress }) {
   );
 }
 function SupportCard({ title = 'Need help?' }) {
-  const canCall = /^[+0-9 ()-]{7,20}$/.test(SUPPORT_PHONE) && (SUPPORT_PHONE.match(/[0-9]/g) || []).length >= 7;
-  const call = () => Linking.openURL('tel:' + SUPPORT_PHONE.replace(/\\s/g, '')).catch(() => Alert.alert('Call us', SUPPORT_PHONE));
+  const call = (phone) => Linking.openURL('tel:' + phone).catch(() => Alert.alert('Call support', phone));
   return (
     <View style={[s.card, s.support]}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}><MenuIcon id="support" size={18} /><Text style={{ fontWeight: '700' }}>{title}</Text></View>
-      <Text style={s.muted}>{canCall ? 'Need help? Contact support.' : ''}</Text>
-      {canCall && <Btn title={`Call ${SUPPORT_PHONE}`} onPress={call} />}
+      <Text style={s.muted}>Contact our support team on either number:</Text>
+      {SUPPORT_PHONES.map((phone) => <Btn key={phone} title={`Call ${phone}`} onPress={() => call(phone)} />)}
     </View>
   );
 }
