@@ -1,9 +1,9 @@
-const { User } = require('./models');
+const { User, Notification } = require('./models');
 
 async function sendPushToUser(userId, title, body, data = {}) {
   try {
     const user = await User.findById(userId).select('expoPushTokens');
-    const tokens = (user?.expoPushTokens || []).filter((token) => /^Expo(nent)?PushToken\[.+\]$/.test(token));
+    const tokens = (user?.expoPushTokens || []).filter((token) => /^Expo(nent)?PushToken\\[.+\\]$/.test(token));
     if (!tokens.length) return;
     const messages = tokens.map((to) => ({
       to, sound: 'default', title, body, data,
@@ -28,7 +28,15 @@ async function sendPushToUser(userId, title, body, data = {}) {
 }
 
 async function notifyBooking(booking, recipientId, title, body) {
-  if (recipientId) await sendPushToUser(recipientId, title, body, { bookingId: String(booking._id) });
+  if (!recipientId) return;
+  const bookingId = String(booking._id);
+  const data = { type: 'booking_update', bookingId };
+  try {
+    await Notification.create({ recipient: recipientId, title, body, data });
+  } catch (error) {
+    console.warn('Notification history save failed:', error.message);
+  }
+  await sendPushToUser(recipientId, title, body, data);
 }
 
 module.exports = { sendPushToUser, notifyBooking };
