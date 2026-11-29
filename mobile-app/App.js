@@ -1475,7 +1475,7 @@ function Admin({ tab, notify, onNavigate }) {
   if (tab === 'bookings') return <View>
     <Input placeholder="Search booking, patient, helper, hospital" value={adminSearch} onChangeText={setAdminSearch}/>
     <View style={{flexDirection:'row',flexWrap:'wrap',gap:6,marginBottom:10}}>
-      {['all','pending','accepted','on_the_way','ongoing','completed','cancelled'].map(v=><Btn key={v} small kind={bookingFilter===v?'primary':'light'} title={v==='all'?'All':STATUS[v]||v} onPress={()=>setBookingFilter(v)}/>)}
+      {['all','awaiting_payment','pending','accepted','on_the_way','ongoing','completed','cancelled'].map(v=><Btn key={v} small kind={bookingFilter===v?'primary':'light'} title={v==='all'?'All':STATUS[v]||v} onPress={()=>setBookingFilter(v)}/>)}
     </View>
     <Text style={s.muted}>{visibleBookings.length} bookings</Text>
     {visibleBookings.map(b=><BookingCard key={b._id} b={b} admin><Btn kind="alt" title="View booking details ›" onPress={()=>setSelectedBooking(b)}/></BookingCard>)}
