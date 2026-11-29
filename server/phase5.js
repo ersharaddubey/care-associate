@@ -50,12 +50,15 @@ function mountPhase5Routes(app,auth){
   req.user.language=req.body.language;await req.user.save();res.json({language:req.user.language});
  });
  app.post('/api/emergency/request',auth('patient'),async(req,res)=>{
-  const patientName=clean(req.body.patientName,80),contactPhone=clean(req.body.contactPhone,20),hospital=clean(req.body.hospital,160),city=clean(req.body.city,80),details=clean(req.body.details,1000);
-  if(!patientName||!validPhone(contactPhone)||!hospital||!city||!details)return res.status(400).json({error:'Please complete patient, contact, hospital, city and assistance details'});
-  const request=await EmergencyRequest.create({patient:req.user._id,patientName,contactPhone,hospital,city,details});
+  const patientName=clean(req.body.patientName,80),contactPhone=clean(req.body.contactPhone,20),requestType=req.body.requestType==='ambulance'?'ambulance':'assistance',pickupAddress=clean(req.body.pickupAddress,300),dropAddress=clean(req.body.dropAddress,300),hospital=clean(req.body.hospital,160),city=clean(req.body.city,80),details=clean(req.body.details,1000);
+  if(!patientName||!validPhone(contactPhone)||!hospital||!city||!details)return res.status(400).json({error:'Please complete patient, contact, destination, city and details'});
+  if(requestType==='ambulance'&&(!pickupAddress||!dropAddress))return res.status(400).json({error:'Pickup and drop addresses are required for an ambulance request'});
+  const request=await EmergencyRequest.create({patient:req.user._id,patientName,contactPhone,requestType,pickupAddress,dropAddress,hospital,city,details});
   const admins=await User.find({role:'admin'}).select('_id');
-  await Promise.all(admins.map(a=>sendPushToUser(a._id,'Emergency assistance request',`${patientName} needs assistance at ${hospital}, ${city}`,{emergencyRequestId:String(request._id),screen:'admin-emergency'}).catch(()=>{})));
-  res.status(201).json({request,notice:'This sends a request to Care Associate administrators; it is not an emergency dispatch service. For immediate danger or medical emergency in India, call 112.'});
+  const title=requestType==='ambulance'?'New ambulance booking request':'Emergency assistance request';
+  const message=requestType==='ambulance'?`${patientName} requested an ambulance in ${city}. Please call ${contactPhone} to confirm.`:`${patientName} needs assistance at ${hospital}, ${city}`;
+  await Promise.all(admins.map(a=>sendPushToUser(a._id,title,message,{emergencyRequestId:String(request._id),screen:'admin-emergency'}).catch(()=>{})));
+  res.status(201).json({request,notice:requestType==='ambulance'?'Ambulance request sent to Admin. Admin will call you to verify details and confirm availability. Your request is not confirmed until Admin confirms it. For an immediate medical emergency in India, call 112.':'This sends a request to Care Associate administrators; it is not an emergency dispatch service. For immediate danger or medical emergency in India, call 112.'});
  });
  app.get('/api/emergency/mine',auth('patient'),async(req,res)=>{
   res.json(await EmergencyRequest.find({patient:req.user._id}).sort('-createdAt'));
@@ -64,8 +67,12 @@ function mountPhase5Routes(app,auth){
   res.json(await EmergencyRequest.find().populate('patient','name phone').sort('-createdAt'));
  });
  app.post('/api/admin/emergency/:id/status',auth('admin'),async(req,res)=>{
-  if(!['acknowledged','closed'].includes(req.body.status))return res.status(400).json({error:'Status must be acknowledged or closed'});
-  const request=await EmergencyRequest.findByIdAndUpdate(req.params.id,{status:req.body.status},{new:true});
+  const allowed=['called','confirmed','rejected','acknowledged','closed'];
+  if(!allowed.includes(req.body.status))return res.status(400).json({error:'Invalid request status'});
+  const update={status:req.body.status};
+  if(req.body.status==='called')update.calledAt=new Date();
+  if(req.body.status==='confirmed')update.confirmedAt=new Date();
+  const request=await EmergencyRequest.findByIdAndUpdate(req.params.id,{$set:update},{new:true});
   if(!request)return res.status(404).json({error:'Emergency request not found'});
   res.json(request);
  });
