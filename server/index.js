@@ -491,7 +491,9 @@ app.post('/api/me/leave', auth('helper'), wrap(async (req, res) => {
 
 // ---------- Price + availability ----------
 app.post('/api/price', wrap(async (req, res) => {
-  res.json(req.body.bookingType === 'token' ? calculateTokenPrice() : calculatePrice(req.body.startTime, req.body.endTime));
+  const base=req.body.bookingType === 'token' ? calculateTokenPrice() : calculatePrice(req.body.startTime, req.body.endTime);
+  const pickupDropFee=req.body.pickupDrop===true?500:0;
+  res.json({...base,pickupDropFee,totalWithAddons:Number(base.total||0)+pickupDropFee});
 }));
 
 app.get('/api/availability', wrap(async (req, res) => {
@@ -530,6 +532,7 @@ app.post('/api/bookings/create-payment', auth('patient'), wrap(async (req, res) 
   const chosen=helperId?free.find(u=>String(u._id)===String(helperId)):free[0];
   if(helperId&&!chosen)throw new Error('This Care Associate is not free at that time');
 
+  const pickupDrop=req.body.pickupDrop===true, pickupDropFee=pickupDrop?500:0;
   let payable=price.total, personalOwner=null, personalCouponCode='', personalDiscount=0, personalCommission=0, referralRewardUsed=0;
   let personalCouponHours=0;
   if(req.body.personalCouponCode){
@@ -570,16 +573,18 @@ app.post('/api/bookings/create-payment', auth('patient'), wrap(async (req, res) 
       }
       payable=Math.max(1,payable-donationDiscount);
     }
+    // The pickup/drop add-on is a fixed service fee and is not discounted by coupons or rewards.
+    payable+=pickupDropFee;
     const booking=await Booking.create({
-      patient:req.user._id,idempotencyKey,service,bookingType,hospital,city,details,
+      patient:req.user._id,idempotencyKey,service,bookingType,pickupDrop,pickupDropFee,hospital,city,details,
       patientProfile:familyProfile?{name:familyProfile.name,relation:familyProfile.relation,phone:familyProfile.phone,age:familyProfile.age,notes:familyProfile.notes}:undefined,
       familyConsentAt:familyProfile?new Date():undefined,startTime:validatedStart,endTime:end,
       hours:bookingType==='token'?0:price.totalHours,amount:payable,baseAmount:price.total,
-      discountAmount:price.total-payable,donationCouponUses:donationReservations,
+      discountAmount:Math.max(0,price.total-(payable-pickupDropFee)),donationCouponUses:donationReservations,
       personalCouponOwner:personalOwner?personalOwner._id:undefined,personalCouponCode,
       personalCouponHours,personalCouponDiscount:personalDiscount,personalCouponCommission:personalCommission,referralRewardUsed,referralRewardReserved:referralRewardUsed>0,
       helper:chosen?chosen._id:undefined,status:'awaiting_payment',paymentStatus:'pending',
-      amount:payable,paymentAmount:payable,paymentCurrency:'INR',
+      amount:payable,paymentAmount:payable,paymentCurrency:'INR',baseAmount:price.total+pickupDropFee,
     });
     try{
       const orderId=`ca_${booking._id}`;
