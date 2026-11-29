@@ -505,6 +505,13 @@ app.get('/api/availability', wrap(async (req, res) => {
 // ---------- Bookings ----------
 // Create a booking in an unpaid state, then create its Cashfree checkout session.
 app.post('/api/bookings/create-payment', auth('patient'), wrap(async (req, res) => {
+  const idempotencyKey=cleanText(req.body.idempotencyKey,100);
+  if(!idempotencyKey)throw new Error('Booking request key is required. Please retry booking.');
+  const existing=await Booking.findOne({patient:req.user._id,idempotencyKey}).select('+paymentSessionId');
+  if(existing){
+    if(!existing.cashfreeOrderId||!existing.paymentSessionId)throw new Error('Your booking request is still processing. Please wait a moment and check My bookings.');
+    return res.json({bookingId:existing._id,orderId:existing.cashfreeOrderId,paymentSessionId:existing.paymentSessionId,environment:process.env.CASHFREE_ENV||'SANDBOX',amount:existing.paymentAmount??existing.amount,currency:existing.paymentCurrency||'INR',reused:true});
+  }
   const service=req.body.service, bookingType=req.body.bookingType==='token'?'token':'hourly';
   const hospital=cleanText(req.body.hospital,160), city=cleanText(req.body.city,80).toLowerCase();
   const details=cleanText(req.body.details,1000), helperId=req.body.helperId;
@@ -564,7 +571,7 @@ app.post('/api/bookings/create-payment', auth('patient'), wrap(async (req, res) 
       payable=Math.max(1,payable-donationDiscount);
     }
     const booking=await Booking.create({
-      patient:req.user._id,service,bookingType,hospital,city,details,
+      patient:req.user._id,idempotencyKey,service,bookingType,hospital,city,details,
       patientProfile:familyProfile?{name:familyProfile.name,relation:familyProfile.relation,phone:familyProfile.phone,age:familyProfile.age,notes:familyProfile.notes}:undefined,
       familyConsentAt:familyProfile?new Date():undefined,startTime:validatedStart,endTime:end,
       hours:bookingType==='token'?0:price.totalHours,amount:payable,baseAmount:price.total,
