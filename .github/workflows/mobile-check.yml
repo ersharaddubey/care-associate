@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'mobile-app/**'
+      - 'server/**'
       - '.github/workflows/mobile-check.yml'
   pull_request:
     paths:
@@ -15,6 +16,21 @@ permissions:
   contents: write
 
 jobs:
+  server-tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install server dependencies
+        run: npm install
+      - name: Run backend test suite
+        run: npm test
+
   android-bundle:
     runs-on: ubuntu-latest
     env:
