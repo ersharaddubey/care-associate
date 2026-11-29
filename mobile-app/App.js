@@ -348,15 +348,17 @@ function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
       {!!reason && <View style={[s.card, { backgroundColor: '#fffbeb' }]}><Text>{reason}</Text></View>}
       <View style={s.card}>
         <Text style={s.h2}>{authType === 'admin' ? 'Admin Login' : mode === 'login' ? 'Welcome back' : 'Create your account'}</Text>
-        {authType === 'email' && mode === 'register' && <>
+        {authType === 'email' && <>
           <View style={s.chips}>
-            <Chip label="I need help (Patient)" on={f.role === 'patient'} onPress={() => setF({ ...f, role: 'patient' })} />
-            <Chip label={`I'm a ${ROLE_NAME}`} on={isAssoc} onPress={() => setF({ ...f, role: 'helper' })} />
+            <Chip label={mode === 'login' ? 'Patient login' : 'I need help (Patient)'} on={f.role === 'patient'} onPress={() => setF({ ...f, role: 'patient' })} />
+            <Chip label={mode === 'login' ? 'Care Associate login' : `I'm a ${ROLE_NAME}`} on={isAssoc} onPress={() => setF({ ...f, role: 'helper' })} />
           </View>
+          {mode === 'register' && <>
           <Input placeholder="Full name" value={f.name} onChangeText={set('name')} />
           <Input placeholder="Mobile number" keyboardType="phone-pad" value={f.phone} onChangeText={set('phone')} />
           <Input placeholder="City" value={f.city} onChangeText={set('city')} />
           <Input placeholder="Referral code (optional)" autoCapitalize="characters" value={f.referralCode} onChangeText={set('referralCode')} />
+          </>}
         </>}
         {authType === 'admin' ? <>
           <Input placeholder="Admin mobile number" keyboardType="phone-pad" value={f.phone} onChangeText={set('phone')} />
@@ -373,7 +375,7 @@ function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
             <Btn kind={photo ? 'alt' : 'primary'} title={photo ? 'Change photo' : 'Upload masked Aadhaar'} onPress={choose} />
           </>}
         </>}
-        <Btn title={busy ? 'Please wait...' : authType === 'admin' ? 'Admin Log in' : otpSent ? 'Verify code' : mode === 'login' ? 'Send email code' : 'Send verification code'} disabled={busy} onPress={submit} />
+        <Btn title={busy ? 'Please wait...' : authType === 'admin' ? 'Admin Log in' : otpSent ? 'Verify code' : mode === 'login' ? (isAssoc ? 'Send Care Associate login code' : 'Send Patient login code') : 'Send verification code'} disabled={busy} onPress={submit} />
         {authType === 'email' && <Btn kind="alt" title={otpSent ? 'Use a different email' : mode === 'login' ? 'New here? Create account' : 'Have an account? Log in'} onPress={otpSent ? () => { setOtpSent(false); setOtp(''); } : switchMode} />}
         <Btn kind="alt" title={authType === 'admin' ? 'Patient / Care Associate login' : 'Admin login'} onPress={() => { setAuthType(authType === 'admin' ? 'email' : 'admin'); setMode('login'); setOtpSent(false); setOtp(''); }} />
       </View>
