@@ -199,11 +199,15 @@ function Chip({ label, on, onPress }) {
 }
 function SupportCard({ title = 'Need help?' }) {
   const call = (phone) => Linking.openURL('tel:' + phone).catch(() => Alert.alert('Call support', phone));
+  const whatsapp = (phone) => Linking.openURL('https://wa.me/' + phone.replace(/\\D/g, '')).catch(() => Alert.alert('WhatsApp support', 'Could not open WhatsApp. Please try again.'));
   return (
     <View style={[s.card, s.support]}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}><MenuIcon id="support" size={18} /><Text style={{ fontWeight: '700' }}>{title}</Text></View>
-      <Text style={s.muted}>Contact our support team on either number:</Text>
-      {SUPPORT_PHONES.map((phone) => <Btn key={phone} title={`Call ${phone}`} onPress={() => call(phone)} />)}
+      <Text style={s.muted}>Call or message our support team on WhatsApp:</Text>
+      {SUPPORT_PHONES.map((phone) => <View key={phone} style={{ gap: 6 }}>
+        <Btn title={`Call ${phone}`} onPress={() => call(phone)} />
+        <Btn kind="alt" title={`WhatsApp ${phone}`} onPress={() => whatsapp(phone)} />
+      </View>)}
     </View>
   );
 }
