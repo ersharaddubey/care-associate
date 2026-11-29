@@ -356,6 +356,7 @@ function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
           <View style={s.chips}>
             <Chip label={mode === 'login' ? 'Patient login' : 'I need help (Patient)'} on={f.role === 'patient'} onPress={() => setF({ ...f, role: 'patient' })} />
             <Chip label={mode === 'login' ? 'Care Associate login' : `I'm a ${ROLE_NAME}`} on={isAssoc} onPress={() => setF({ ...f, role: 'helper' })} />
+            {mode === 'login' && <Chip label="Admin reviewer login" on={f.role === 'admin'} onPress={() => setF({ ...f, role: 'admin' })} />}
           </View>
           {mode === 'register' && <>
           <Input placeholder="Full name" value={f.name} onChangeText={set('name')} />
