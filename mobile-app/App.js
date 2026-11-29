@@ -360,7 +360,7 @@ function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
           {mode === 'register' && <>
           <Input placeholder="Full name" value={f.name} onChangeText={set('name')} />
           <Input placeholder="Mobile number" keyboardType="phone-pad" value={f.phone} onChangeText={set('phone')} />
-          <Input placeholder="Address / City" value={f.city} onChangeText={set('city')} />
+          <Input placeholder="City" value={f.city} onChangeText={set('city')} />
           <Input placeholder="Referral code (optional)" autoCapitalize="characters" value={f.referralCode} onChangeText={set('referralCode')} />
           </>}
         </>}
@@ -701,9 +701,14 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
 
       <Text style={s.sec}>2. Which hospital?</Text>
       <Input placeholder="Hospital name" value={f.hospital} onChangeText={set('hospital')} />
-      {!!hospitalOptions.length && <View style={s.chips}>{hospitalOptions.map(h => <Chip key={h.name} label={h.name} on={f.hospital.toLowerCase()===h.name.toLowerCase()} onPress={()=>setF(old=>({...old,hospital:h.name,city:h.city}))}/>)}</View>
+      {!!hospitalOptions.length && <View style={{marginTop:6,marginBottom:8}}>
+        <TouchableOpacity onPress={()=>setHospitalListOpen(open=>!open)} style={[s.card,{padding:12,marginBottom:6,flexDirection:'row',justifyContent:'space-between',alignItems:'center'}]}>
+          <Text style={{fontWeight:'700',color:'#1A66B8'}}>Choose a covered hospital ({hospitalOptions.length})</Text><Text style={{fontSize:18,color:'#1A66B8'}}>{hospitalListOpen?'⌃':'⌄'}</Text>
+        </TouchableOpacity>
+        {hospitalListOpen && <View style={s.chips}>{hospitalOptions.map(h => <Chip key={h.name} label={h.name} on={f.hospital.toLowerCase()===h.name.toLowerCase()} onPress={()=>{setF(old=>({...old,hospital:h.name,city:h.city}));setHospitalListOpen(false);}}/>)}</View>}
+      </View>}
       {!!patientExperience?.savedHospitals?.length && <View style={s.chips}>{patientExperience.savedHospitals.map(h => <Chip key={h._id} label={h.name} on={f.hospital === h.name && f.city === h.city} onPress={() => setF(old => ({ ...old, hospital: h.name, city: h.city }))} />)}</View>}
-      <Input placeholder="City" value={f.city} onChangeText={set('city')} />
+      <Input placeholder="Address / City" value={f.city} onChangeText={set('city')} />
       <Input placeholder="Anything we should know? (doctor, department, reports...)" multiline value={f.details} onChangeText={set('details')} />
       <View style={[s.card,{padding:12}]}><View style={s.rowBetween}><View style={{flex:1,paddingRight:10}}><Text style={{fontWeight:'800',color:'#14233A'}}>Pickup & Drop service</Text><Text style={s.muted}>We arrange pickup and drop support for this hospital visit. Fixed extra charge: ₹500.</Text></View><Switch value={pickupDrop} onValueChange={setPickupDrop} trackColor={{true:C.p}} /></View></View>
       <Text style={s.sec}>2. Booking for</Text>
