@@ -205,8 +205,7 @@ async function freeAssociates(city, start, end, hospitalLocation, hospitalName) 
   const hospitalKey = String(hospitalName || '').trim().toLowerCase();
   const list = await User.find({
     role: 'helper', verified: true, isSuspended: { $ne: true }, available: { $ne: false },
-    city: String(city || '').trim().toLowerCase(),
-    ...(hospitalKey ? { hospitalCoverage: { $elemMatch: { nameKey: hospitalKey, city: String(city || '').trim().toLowerCase() } } } : {}),
+    ...(hospitalKey ? { hospitalCoverage: { $elemMatch: { nameKey: hospitalKey, city: String(city || '').trim().toLowerCase() } } } : { city: String(city || '').trim().toLowerCase() }),
     leaveDates: { $nin: days },
   }).sort('createdAt');
   if (!list.length) return [];
@@ -544,7 +543,7 @@ app.post('/api/bookings/create-payment', auth('patient'), wrap(async (req, res) 
   const end=bookingType==='token'?new Date(validatedStart.getTime()+3600000):new Date(req.body.endTime);
   if(bookingType==='hourly')parseRange(validatedStart,end);
   const price=bookingType==='token'?calculateTokenPrice():calculatePrice(validatedStart,end);
-  const free=await freeAssociates(city,validatedStart,end);
+  const free=await freeAssociates(city,validatedStart,end,undefined,hospital);
   const chosen=helperId?free.find(u=>String(u._id)===String(helperId)):free[0];
   if(helperId&&!chosen)throw new Error('This Care Associate is not free at that time');
 
