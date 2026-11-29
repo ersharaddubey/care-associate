@@ -29,7 +29,7 @@ function mountEmailAuthRoutes(app, { sign, pub }) {
       // Google Play reviewer access: a dedicated, environment-configured patient
       // account can request a reusable demo code without sending an email.
       const reviewerEmail = emailOf(process.env.REVIEWER_EMAIL);
-      if (purpose === 'login' && reviewerEmail && email === reviewerEmail &&
+      if (String(process.env.REVIEWER_ACCESS_ENABLED || '').toLowerCase() === 'true' && purpose === 'login' && reviewerEmail && email === reviewerEmail &&
           /^\d{6}$/.test(String(process.env.REVIEWER_OTP || '')) &&
           clean(process.env.REVIEWER_PHONE, 20)) {
         return res.json({ sent: true, message: 'Reviewer demo code is available in the Play Console sign-in instructions.' });
@@ -72,7 +72,7 @@ function mountEmailAuthRoutes(app, { sign, pub }) {
       // in server environment variables. It never applies to registration or other users.
       const reviewerEmail = emailOf(process.env.REVIEWER_EMAIL);
       const reviewerCode = String(process.env.REVIEWER_OTP || '');
-      if (purpose === 'login' && reviewerEmail && email === reviewerEmail &&
+      if (String(process.env.REVIEWER_ACCESS_ENABLED || '').toLowerCase() === 'true' && purpose === 'login' && reviewerEmail && email === reviewerEmail &&
           /^\d{6}$/.test(reviewerCode) && clean(process.env.REVIEWER_PHONE, 20)) {
         const expected = Buffer.from(reviewerCode);
         const actual = Buffer.from(code);
