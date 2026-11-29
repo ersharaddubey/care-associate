@@ -1,17 +1,14 @@
 # Care Associate — Production Release Checklist
 
-This checklist excludes Cashfree/payment-gateway onboarding and payment testing.
+This checklist separates repository/CI work from owner-controlled production setup and real-device verification.
 
-## Verified in repository / automated checks
+## Verified in repository
 
-- [x] Phase 3 messaging, notifications, booking chat and duty-tracking implementation is in the repository history.
-- [x] Phase 4 earnings/refund/invoice code is present on `phase-6-smart-operations` (payment gateway setup and validation intentionally excluded).
-- [x] Phase 5 patient-experience features are present on `phase-6-smart-operations`.
-- [x] Phase 6 lifecycle, matching, safety, audit and payout-ledger code is present on `phase-6-smart-operations`.
-- [x] Server test workflow passed for commit `ce49f69174d8ae8e2bd7be352e32662990ba3c5e`.
-- [x] Android `assembleDebug` and `expo export --platform android` passed on that same commit.
-- [x] Expo dependency version mismatch was corrected in `care-associate/package.json` on the current branch.
-- [ ] Re-run and confirm all CI jobs for the current head commit `d8f286edd62540531ba6505ae49bf34f212a8a0b`. The server test step has passed; Android workflow is still running at the time this checklist was written.
+- [x] Phase 4, Phase 5 and Phase 6 server modules are present on `main` (`server/phase4.js`, `server/phase5.js`, `server/phase6.js`).
+- [x] Mobile dependency manifest and npm lockfile are synchronized for Expo SDK 58.1 and the Cashfree, Location, Task Manager and Notifications dependencies.
+- [x] GitHub Actions mobile workflow now targets the actual `mobile-app/` directory instead of the obsolete `care-associate/` path.
+- [x] CI now includes backend regression tests, Expo compatibility/doctor checks, Android prebuild, debug APK build and release AAB compilation validation.
+- [ ] Confirm the latest GitHub Actions server-test and Android-bundle jobs pass on the current `main` head. A CI-generated release AAB is a build-validation artifact and is not a Play Store-signed release.
 
 ## Owner / environment setup required
 
