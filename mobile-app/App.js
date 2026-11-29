@@ -1156,9 +1156,11 @@ function EmergencyCentre({ notify }) {
   <View style={s.card}><Text style={s.h2}>Book Ambulance</Text><Text style={s.muted}>Your request goes directly to Admin. Admin will call you and confirm availability before the ambulance is booked.</Text><Btn kind="danger" title="Book Ambulance ›" onPress={()=>{setForm(old=>({...old,requestType:'ambulance'}));setPage('request');}}/></View>
   <View style={s.card}><Text style={s.h2}>Request assistance</Text><Text style={s.muted}>Send a non-ambulance assistance request to our administrators.</Text><Btn title="Create request ›" onPress={()=>{setForm(old=>({...old,requestType:'assistance'}));setPage('request');}}/></View>
   <View style={s.card}><Text style={s.h2}>Request history</Text><Text style={s.muted}>{requests.length} requests</Text><Btn kind="alt" title="View request history ›" onPress={()=>setPage('history')}/></View>
+  <SupportCard title="Need urgent help? Call our support team" />
  </View>;
  if(page==='history') return <View><Btn kind="alt" small title="‹ Emergency assistance" onPress={()=>setPage('home')}/><Text style={s.h3}>Your requests</Text>
   {requests.length===0?<View style={s.card}><Text style={s.muted}>No requests yet.</Text></View>:requests.map(r=><View style={s.card} key={r._id}><Text style={{fontWeight:'700'}}>{r.requestType==='ambulance'?'Ambulance request':'Assistance request'} • {r.patientName}</Text><Text style={s.muted}>{r.city} • Status: {r.status==='pending'?'Waiting for Admin call':r.status==='called'?'Admin called':r.status==='confirmed'?'Ambulance confirmed':r.status}</Text>{!!r.pickupAddress&&<Text style={s.muted}>Pickup from: {r.pickupAddress}</Text>}{!!r.dropAddress&&<Text style={s.muted}>Drop to: {r.dropAddress}</Text>}<Text style={s.muted}>{r.hospital} • {r.details}</Text></View>)}
+  <SupportCard title="Need help with your request?" />
  </View>;
  return <View><Btn kind="alt" small title="‹ Emergency assistance" onPress={()=>setPage('home')}/><View style={[s.card,{backgroundColor:'#fff7ed',borderWidth:1,borderColor:'#fed7aa'}]}>
   <Text style={s.h2}>{form.requestType==='ambulance'?'Book Ambulance':'New assistance request'}</Text><Text style={{color:'#9a3412',lineHeight:20}}>{form.requestType==='ambulance'?'This request goes directly to Admin. Admin will call you to verify pickup, drop and availability. The ambulance is NOT booked until Admin confirms it. For an immediate medical emergency in India, call 112.':'This sends a request to Care Associate administrators. For immediate danger or medical emergency in India, call 112.'}</Text>
@@ -1169,7 +1171,7 @@ function EmergencyCentre({ notify }) {
   <Input placeholder="City" value={form.city} onChangeText={v=>setForm({...form,city:v})}/>
   <Input placeholder={form.requestType==='ambulance'?'Patient condition / special requirements':'What assistance is needed?'} multiline value={form.details} onChangeText={v=>setForm({...form,details:v})}/>
   <Btn kind="danger" title={busy?'Sending…':form.requestType==='ambulance'?'Send ambulance request to Admin':'Send assistance request'} disabled={busy} onPress={submit}/>
- </View></View>;
+ </View><SupportCard title="Need help before submitting? Call support" /></View>;
 }
 
 function AdminEmergency({notify}) {
