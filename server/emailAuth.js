@@ -75,6 +75,10 @@ function mountEmailAuthRoutes(app, { sign, pub }) {
       if (purpose === 'login') {
         const user = await User.findOne({ email, emailVerified: true });
         if (!user || !['patient','helper'].includes(user.role)) return res.status(404).json({ error: 'No Patient or Care Associate account found for this email.' });
+        const expectedRole = req.body.role;
+        if (['patient','helper'].includes(expectedRole) && user.role !== expectedRole) {
+          return res.status(403).json({ error: expectedRole === 'helper' ? 'This email is not registered as a Care Associate account.' : 'This email is not registered as a Patient account.' });
+        }
         if (user.isSuspended) return res.status(403).json({ error: 'Your account is suspended. Contact support.' });
         return res.json({ token: sign(user), user: pub(user) });
       }
