@@ -2,13 +2,17 @@ name: Care Associate mobile checks
 
 on:
   push:
+    branches: [main]
     paths:
-      - 'care-associate/**'
+      - 'mobile-app/**'
       - '.github/workflows/mobile-check.yml'
   pull_request:
     paths:
-      - 'care-associate/**'
+      - 'mobile-app/**'
       - '.github/workflows/mobile-check.yml'
+
+permissions:
+  contents: write
 
 jobs:
   android-bundle:
@@ -18,17 +22,34 @@ jobs:
       ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
     defaults:
       run:
-        working-directory: care-associate
+        working-directory: mobile-app
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+          token: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: care-associate/package-lock.json
-      - run: npm install
-      - run: npx expo install --check
-      - run: npx expo prebuild --platform android --no-install
+          cache-dependency-path: mobile-app/package-lock.json
+      - name: Install dependencies and refresh lockfile
+        run: npm install
+      - name: Commit the regenerated lockfile on main
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        working-directory: .
+        run: |
+          if ! git diff --quiet -- mobile-app/package-lock.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add mobile-app/package-lock.json
+            git commit -m "chore(mobile): sync npm lockfile"
+            git push origin HEAD:main
+          fi
+      - name: Check Expo package compatibility
+        run: npx expo install --check
+      - name: Generate Android native project
+        run: npx expo prebuild --platform android --no-install
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -38,6 +59,21 @@ jobs:
           SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f | head -n 1)"
           yes | "$SDKMANAGER" --licenses
           "$SDKMANAGER" "platforms;android-36" "build-tools;36.0.0"
-      - run: cd android && ./gradlew assembleDebug
-      - run: npx expo export --platform android
-      - run: npx expo-doctor
+      - name: Build Android debug APK
+        run: cd android && ./gradlew assembleDebug
+      - name: Validate Android release AAB compilation
+        run: cd android && ./gradlew bundleRelease
+      - name: Validate Expo Android export
+        run: npx expo export --platform android
+      - name: Run Expo Doctor
+        run: npx expo-doctor
+      - name: Upload Android build artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: care-associate-android-validation
+          path: |
+            mobile-app/android/app/build/outputs/apk/debug/app-debug.apk
+            mobile-app/android/app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: warn
+          retention-days: 7
