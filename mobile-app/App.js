@@ -360,7 +360,7 @@ function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
           {mode === 'register' && <>
           <Input placeholder="Full name" value={f.name} onChangeText={set('name')} />
           <Input placeholder="Mobile number" keyboardType="phone-pad" value={f.phone} onChangeText={set('phone')} />
-          <Input placeholder="City" value={f.city} onChangeText={set('city')} />
+          <Input placeholder="Address / City" value={f.city} onChangeText={set('city')} />
           <Input placeholder="Referral code (optional)" autoCapitalize="characters" value={f.referralCode} onChangeText={set('referralCode')} />
           </>}
         </>}
@@ -582,6 +582,7 @@ function LiveWatch() {
 function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, onOpenService, selectedService }) {
   const [f, setF] = useState({ service: 'queue', hospital: 'BHU', city: 'Varanasi', details: '' });
   const [hospitalOptions, setHospitalOptions] = useState([]);
+  const [hospitalListOpen, setHospitalListOpen] = useState(false);
   const [date, setDate] = useState('');
   const [time, setTime] = useState('09:00');
   const [hours, setHours] = useState(4);
