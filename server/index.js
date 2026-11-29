@@ -200,11 +200,13 @@ function parseRange(s, e) {
 }
 
 // Verified + switched ON + not on leave + no overlapping job
-async function freeAssociates(city, start, end, hospitalLocation) {
+async function freeAssociates(city, start, end, hospitalLocation, hospitalName) {
   const days = daysBetween(start, end);
+  const hospitalKey = String(hospitalName || '').trim().toLowerCase();
   const list = await User.find({
     role: 'helper', verified: true, isSuspended: { $ne: true }, available: { $ne: false },
     city: String(city || '').trim().toLowerCase(),
+    ...(hospitalKey ? { hospitalCoverage: { $elemMatch: { nameKey: hospitalKey, city: String(city || '').trim().toLowerCase() } } } : {}),
     leaveDates: { $nin: days },
   }).sort('createdAt');
   if (!list.length) return [];
@@ -489,6 +491,19 @@ app.post('/api/me/leave', auth('helper'), wrap(async (req, res) => {
   res.json(pub(req.user));
 }));
 
+// Public hospital directory: hospitals covered by verified Care Associates in a city.
+app.get('/api/hospitals', wrap(async (req,res)=>{
+  const city=cleanText(req.query.city,80).toLowerCase();
+  if(!city)return res.json({items:[]});
+  const rows=await User.aggregate([
+    {$match:{role:'helper',verified:true,isSuspended:{$ne:true},'hospitalCoverage.city':city}},
+    {$unwind:'$hospitalCoverage'},{$match:{'hospitalCoverage.city':city}},
+    {$group:{_id:'$hospitalCoverage.nameKey',name:{$first:'$hospitalCoverage.name'},city:{$first:'$hospitalCoverage.city'}}},
+    {$sort:{name:1}},{$project:{_id:0,name:1,city:1}}
+  ]);
+  res.json({items:rows});
+}));
+
 // ---------- Price + availability ----------
 app.post('/api/price', wrap(async (req, res) => {
   const base=req.body.bookingType === 'token' ? calculateTokenPrice() : calculatePrice(req.body.startTime, req.body.endTime);
@@ -500,7 +515,8 @@ app.get('/api/availability', wrap(async (req, res) => {
   const city = cleanText(req.query.city, 80).toLowerCase();
   if (!city) throw new Error('Please provide a city');
   const [start, end] = parseRange(req.query.startTime, req.query.endTime);
-  const free = await freeAssociates(city, start, end);
+  const hospital = cleanText(req.query.hospital,160);
+  const free = await freeAssociates(city, start, end, undefined, hospital);
   res.json(free.map((u) => ({ id: u._id, name: u.name })));
 }));
 
@@ -652,7 +668,7 @@ async function syncCashfreePayment(orderId) {
       if (booking.helper) {
         await notifyBooking(booking, booking.helper, 'New paid booking', 'A patient booking has been confirmed for you.');
       } else {
-        const available = await freeAssociates(booking.city, booking.startTime, booking.endTime);
+        const available = await freeAssociates(booking.city, booking.startTime, booking.endTime, undefined, booking.hospital);
         await Promise.all(available.map((associate) => notifyBooking(booking, associate._id, 'New patient request', 'A paid booking is available in your city. Open Jobs to review it.')));
       }
     }
