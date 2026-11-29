@@ -579,7 +579,7 @@ app.post('/api/bookings/create-payment', auth('patient'), wrap(async (req, res) 
       patient:req.user._id,idempotencyKey,service,bookingType,pickupDrop,pickupDropFee,hospital,city,details,
       patientProfile:familyProfile?{name:familyProfile.name,relation:familyProfile.relation,phone:familyProfile.phone,age:familyProfile.age,notes:familyProfile.notes}:undefined,
       familyConsentAt:familyProfile?new Date():undefined,startTime:validatedStart,endTime:end,
-      hours:bookingType==='token'?0:price.totalHours,amount:payable,baseAmount:price.total,
+      hours:bookingType==='token'?0:price.totalHours,amount:payable,
       discountAmount:Math.max(0,price.total-(payable-pickupDropFee)),donationCouponUses:donationReservations,
       personalCouponOwner:personalOwner?personalOwner._id:undefined,personalCouponCode,
       personalCouponHours,personalCouponDiscount:personalDiscount,personalCouponCommission:personalCommission,referralRewardUsed,referralRewardReserved:referralRewardUsed>0,
@@ -590,7 +590,7 @@ app.post('/api/bookings/create-payment', auth('patient'), wrap(async (req, res) 
       const orderId=`ca_${booking._id}`;
       const order=await createCashfreeOrder({orderId,amount:payable,customerId:req.user._id,customerPhone:req.user.phone});
       booking.cashfreeOrderId=order.order_id||orderId;booking.paymentSessionId=order.payment_session_id;await booking.save();
-      res.json({bookingId:booking._id,orderId:booking.cashfreeOrderId,paymentSessionId:order.payment_session_id,environment:order.environment,amount:payable,currency:'INR',baseAmount:price.total,personalCouponDiscount:personalDiscount,referralRewardUsed,donationDiscount});
+      res.json({bookingId:booking._id,orderId:booking.cashfreeOrderId,paymentSessionId:order.payment_session_id,environment:order.environment,amount:payable,currency:'INR',baseAmount:price.total,pickupDropFee,totalWithAddons:price.total+pickupDropFee,personalCouponDiscount:personalDiscount,referralRewardUsed,donationDiscount});
     }catch(error){await Booking.deleteOne({_id:booking._id,paymentStatus:'pending'});throw error;}
   }catch(error){
     if(referralRewardUsed>0)await User.updateOne({_id:req.user._id},{$inc:{referralRewardBalance:referralRewardUsed}});
