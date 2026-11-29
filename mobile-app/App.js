@@ -288,6 +288,7 @@ function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
   const [mode, setMode] = useState(initialMode);
   const [authType, setAuthType] = useState('email');
   const [f, setF] = useState({ name: '', email: '', phone: '', password: '', city: '', role: 'patient', upiId: '', referralCode: '' });
+  const [hospitalCoverage, setHospitalCoverage] = useState([{ hospital: '', city: '' }]);
   const [otp, setOtp] = useState('');
   const [otpSent, setOtpSent] = useState(false);
   const [photo, setPhoto] = useState(null);
@@ -316,6 +317,7 @@ function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
       if (mode === 'register') {
         if (!f.name.trim() || !f.phone.trim() || !f.city.trim()) return notify('Please fill in your name, mobile number and city.', true);
         if (isAssoc && !UPI_RE.test(f.upiId.trim())) return notify('Enter a valid UPI ID, for example name@bank', true);
+        if (isAssoc && (!hospitalCoverage.length || hospitalCoverage.some(h => !h.hospital.trim() || !h.city.trim()))) return notify('Add the hospital name and city for every area you cover.', true);
         if (isAssoc && !photo) return notify('Please upload your masked Aadhaar card', true);
       }
       if (otpSent && !/^\d{6}$/.test(otp)) return notify('Enter the 6-digit code sent to your email.', true);
@@ -333,7 +335,7 @@ function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
         const data = await api('/auth/email/verify', 'POST', {
           email: f.email.trim().toLowerCase(), otp, purpose: mode,
           name: f.name, phone: f.phone, city: f.city, role: f.role,
-          upiId: f.upiId.trim(), referralCode: f.referralCode.trim(),
+          upiId: f.upiId.trim(), referralCode: f.referralCode.trim(), hospitalCoverage: isAssoc ? hospitalCoverage : [],
         });
         await finishLogin(data);
       }
@@ -369,6 +371,15 @@ function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
           <Input placeholder="Email address" keyboardType="email-address" autoCapitalize="none" autoCorrect={false} value={f.email} onChangeText={set('email')} editable={!otpSent} />
           {otpSent && <Input placeholder="6-digit email verification code" keyboardType="number-pad" maxLength={6} value={otp} onChangeText={setOtp} />}
           {mode === 'register' && isAssoc && <>
+            <Text style={s.sec}>Hospitals you cover</Text>
+            <Text style={s.muted}>Add every hospital where you can provide assistance. Patients will see hospitals covered by verified Care Associates in the selected city.</Text>
+            {hospitalCoverage.map((item, index) => <View key={index} style={[s.card,{padding:10,marginBottom:8}]}>
+              <Text style={{fontWeight:'700',color:'#14233A',marginBottom:6}}>Hospital {index+1}</Text>
+              <Input placeholder="Hospital name (e.g. BHU)" value={item.hospital} onChangeText={value=>setHospitalCoverage(old=>old.map((h,i)=>i===index?{...h,hospital:value}:h))}/>
+              <Input placeholder="City (e.g. Varanasi)" value={item.city} onChangeText={value=>setHospitalCoverage(old=>old.map((h,i)=>i===index?{...h,city:value}:h))}/>
+              {hospitalCoverage.length>1 && <Btn kind="alt" title="Remove hospital" onPress={()=>setHospitalCoverage(old=>old.filter((_,i)=>i!==index))}/>}
+            </View>)}
+            <Btn kind="alt" title="+ Add another hospital" onPress={()=>setHospitalCoverage(old=>[...old,{hospital:'',city:''}])}/>
             <Text style={s.sec}>Payment details</Text>
             <Input placeholder="UPI ID (for example name@bank)" autoCapitalize="none" autoCorrect={false} value={f.upiId} onChangeText={set('upiId')} />
             <Text style={s.sec}>Identity verification</Text>
@@ -569,7 +580,8 @@ function LiveWatch() {
 }
 
 function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, onOpenService, selectedService }) {
-  const [f, setF] = useState({ service: 'queue', hospital: '', city: user?.city || '', details: '' });
+  const [f, setF] = useState({ service: 'queue', hospital: 'BHU', city: 'Varanasi', details: '' });
+  const [hospitalOptions, setHospitalOptions] = useState([]);
   const [date, setDate] = useState('');
   const [time, setTime] = useState('09:00');
   const [hours, setHours] = useState(4);
@@ -600,6 +612,8 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
     return { startTime: start.toISOString(), endTime: new Date(start.getTime() + (bookingType === 'token' ? 1 : hours) * 3600000).toISOString() };
   };
 
+  useEffect(()=>{let live=true;if(!f.city.trim()){setHospitalOptions([]);return ()=>{live=false;};}api('/hospitals?city='+encodeURIComponent(f.city.trim())).then(r=>{if(live)setHospitalOptions(r.items||[]);}).catch(()=>{if(live)setHospitalOptions([]);});return()=>{live=false;};},[f.city]);
+
   useEffect(()=>{let live=true;const timer=setTimeout(async()=>{if(!f.hospital.trim()||!f.city.trim()){setHospitalLocation(null);return;}try{const found=await Location.geocodeAsync(`${f.hospital}, ${f.city}`);if(live&&found?.[0])setHospitalLocation({latitude:found[0].latitude,longitude:found[0].longitude});else if(live)setHospitalLocation(null);}catch{if(live)setHospitalLocation(null);}},700);return()=>{live=false;clearTimeout(timer);};},[f.hospital,f.city]);
 
   useEffect(() => {
@@ -608,7 +622,7 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
     const t = setTimeout(() => {
       const r = range();
       const loc = hospitalLocation ? `&latitude=${hospitalLocation.latitude}&longitude=${hospitalLocation.longitude}` : '';
-      const q = `startTime=${encodeURIComponent(r.startTime)}&endTime=${encodeURIComponent(r.endTime)}&city=${encodeURIComponent(f.city.trim())}${loc}`;
+      const q = `startTime=${encodeURIComponent(r.startTime)}&endTime=${encodeURIComponent(r.endTime)}&city=${encodeURIComponent(f.city.trim())}&hospital=${encodeURIComponent(f.hospital.trim())}${loc}`;
       Promise.all([api('/price', 'POST', { ...r, bookingType }), api('/availability?' + q)])
         .then(([p, a]) => { if (live) { setPrice(p); setFree(a); setPick('any'); } })
         .catch((e) => { if (live) { setPrice(null); setFree([]); notify(e.message, true); } });
@@ -686,6 +700,7 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
 
       <Text style={s.sec}>2. Which hospital?</Text>
       <Input placeholder="Hospital name" value={f.hospital} onChangeText={set('hospital')} />
+      {!!hospitalOptions.length && <View style={s.chips}>{hospitalOptions.map(h => <Chip key={h.name} label={h.name} on={f.hospital.toLowerCase()===h.name.toLowerCase()} onPress={()=>setF(old=>({...old,hospital:h.name,city:h.city}))}/>)}</View>
       {!!patientExperience?.savedHospitals?.length && <View style={s.chips}>{patientExperience.savedHospitals.map(h => <Chip key={h._id} label={h.name} on={f.hospital === h.name && f.city === h.city} onPress={() => setF(old => ({ ...old, hospital: h.name, city: h.city }))} />)}</View>}
       <Input placeholder="City" value={f.city} onChangeText={set('city')} />
       <Input placeholder="Anything we should know? (doctor, department, reports...)" multiline value={f.details} onChangeText={set('details')} />
