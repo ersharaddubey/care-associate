@@ -22,7 +22,7 @@ const bookingSchema=new mongoose.Schema({
  startTime:{type:Date,required:true},endTime:{type:Date,required:true},hours:Number,amount:Number,
  status:{type:String,enum:['awaiting_payment','pending','accepted','on_the_way','ongoing','completed','cancelled'],default:'pending'},
  statusHistory:{type:[{event:{type:String,required:true},status:String,actor:{type:mongoose.Schema.Types.ObjectId,ref:'User'},actorRole:String,at:{type:Date,default:Date.now}}],default:[]}, onTheWayAt:Date, reviewSubmittedAt:Date,
- paymentStatus:{type:String,enum:['not_started','pending','paid','failed','refunded'],default:'not_started'},
+ paymentStatus:{type:String,enum:['not_started','pending','paid','failed','refunded'],default:'not_started'}, idempotencyKey:{type:String,trim:true},
  cashfreeOrderId:{type:String,unique:true,sparse:true},paymentSessionId:{type:String,select:false},cashfreePaymentId:String,
  paymentAmount:Number,paymentCurrency:{type:String,default:'INR'},paymentAt:Date,
  refunds:{type:[refundSchema],default:[]},commissionBps:{type:Number,min:0,max:10000},platformFee:{type:Number,min:0},
@@ -33,6 +33,7 @@ const bookingSchema=new mongoose.Schema({
  visitChecklist:{type:[{key:String,checked:Boolean,checkedAt:Date,checkedBy:{type:mongoose.Schema.Types.ObjectId,ref:'User'}}],default:[]},
  handoverNote:{type:String,default:'',maxlength:1500}, safetyCheckInAt:Date,safetyCheckOutAt:Date,safetyAlertAt:Date
 },{timestamps:true});
+bookingSchema.index({patient:1,idempotencyKey:1},{unique:true,partialFilterExpression:{idempotencyKey:{$type:'string'}}});
 
 // Freeze the approved commission rate when a paid associate duty is completed.
 // If the rate is not configured yet, leave the snapshot empty; finance reports
