@@ -10,6 +10,7 @@ on:
   pull_request:
     paths:
       - 'mobile-app/**'
+      - 'server/**'
       - '.github/workflows/mobile-check.yml'
 
 permissions:
