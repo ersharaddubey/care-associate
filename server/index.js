@@ -572,7 +572,7 @@ app.post('/api/bookings/create-payment', auth('patient'), wrap(async (req, res) 
       personalCouponOwner:personalOwner?personalOwner._id:undefined,personalCouponCode,
       personalCouponHours,personalCouponDiscount:personalDiscount,personalCouponCommission:personalCommission,referralRewardUsed,referralRewardReserved:referralRewardUsed>0,
       helper:chosen?chosen._id:undefined,status:'awaiting_payment',paymentStatus:'pending',
-      paymentAmount:payable,paymentCurrency:'INR',
+      amount:payable,paymentAmount:payable,paymentCurrency:'INR',
     });
     try{
       const orderId=`ca_${booking._id}`;
@@ -599,9 +599,13 @@ async function syncCashfreePayment(orderId) {
   const booking = await Booking.findOne({ cashfreeOrderId: orderId });
   if (!booking) throw new Error('Booking for this Cashfree order was not found');
   const order = await fetchCashfreeOrder(orderId);
-  if (Number(order.order_amount) !== Number(booking.amount)) {
+  const expectedAmount = Number(booking.paymentAmount ?? booking.amount);
+  if (!Number.isFinite(expectedAmount) || Number(order.order_amount) !== expectedAmount) {
     throw new Error('Cashfree order amount does not match the booking amount');
   }
+  // Keep the canonical booking amount aligned with the verified amount so
+  // booking cards, invoices and downstream finance calculations show it.
+  if (Number(booking.amount) !== expectedAmount) booking.amount = expectedAmount;
   if (order.order_status === 'PAID') {
     if (booking.paymentStatus !== 'paid') {
       booking.paymentStatus = 'paid';
