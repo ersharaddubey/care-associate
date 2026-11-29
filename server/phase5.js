@@ -50,7 +50,7 @@ function mountPhase5Routes(app,auth){
   req.user.language=req.body.language;await req.user.save();res.json({language:req.user.language});
  });
  app.post('/api/emergency/request',auth('patient'),async(req,res)=>{
-  const patientName=clean(req.body.patientName,80),contactPhone=clean(req.body.contactPhone,20),requestType=req.body.requestType==='ambulance'?'ambulance':'assistance',pickupAddress=clean(req.body.pickupAddress,300),dropAddress=clean(req.body.dropAddress,300),hospital=clean(req.body.hospital,160),city=clean(req.body.city,80),details=clean(req.body.details,1000);
+  const patientName=clean(req.body.patientName,80),contactPhone=clean(req.body.contactPhone,20),requestType=req.body.requestType==='ambulance'?'ambulance':'assistance',pickupAddress=clean(req.body.pickupAddress,300),dropAddress=clean(req.body.dropAddress,300),hospital=clean(req.body.hospital,160),city=clean(req.body.city,80),details=clean(req.body.details,1000)||(requestType==='ambulance'?'No additional details':'');
   if(!patientName||!validPhone(contactPhone)||!hospital||!city||!details)return res.status(400).json({error:'Please complete patient, contact, destination, city and details'});
   if(requestType==='ambulance'&&(!pickupAddress||!dropAddress))return res.status(400).json({error:'Pickup and drop addresses are required for an ambulance request'});
   const request=await EmergencyRequest.create({patient:req.user._id,patientName,contactPhone,requestType,pickupAddress,dropAddress,hospital,city,details});
@@ -74,6 +74,8 @@ function mountPhase5Routes(app,auth){
   if(req.body.status==='confirmed')update.confirmedAt=new Date();
   const request=await EmergencyRequest.findByIdAndUpdate(req.params.id,{$set:update},{new:true});
   if(!request)return res.status(404).json({error:'Emergency request not found'});
+  const messages={called:'Our administrator has marked your ambulance request as called. Please keep your phone available.',confirmed:'Your ambulance request has been confirmed by the administrator.',rejected:'The administrator could not confirm your ambulance request. Please contact support or call 112 for an immediate emergency.',acknowledged:'Your assistance request has been acknowledged.'};
+  if(messages[req.body.status])await sendPushToUser(request.patient,req.body.status==='confirmed'?'Ambulance request confirmed':'Update on your request',messages[req.body.status],{emergencyRequestId:String(request._id),screen:'emergency-history'}).catch(()=>{});
   res.json(request);
  });
 }
