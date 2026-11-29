@@ -26,4 +26,9 @@ test('patient experience and emergency data are represented in schemas',()=>{
  assert.ok(User.schema.path('language'));
  assert.ok(Booking.schema.path('patientProfile.name'));
  assert.ok(EmergencyRequest.schema.path('status'));
+ assert.ok(EmergencyRequest.schema.path('requestType'));
+ assert.ok(EmergencyRequest.schema.path('pickupAddress'));
+ assert.ok(EmergencyRequest.schema.path('dropAddress'));
+ assert.ok(Booking.schema.path('pickupDrop'));
+ assert.ok(Booking.schema.path('pickupDropFee'));
 });
