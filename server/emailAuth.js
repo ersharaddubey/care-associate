@@ -88,11 +88,13 @@ function mountEmailAuthRoutes(app, { sign, pub }) {
       const city = clean(req.body.city, 80).toLowerCase();
       const role = req.body.role;
       const upiId = clean(req.body.upiId, 120);
+      const hospitalCoverage = role === 'helper' && Array.isArray(req.body.hospitalCoverage) ? req.body.hospitalCoverage.slice(0,30).map(h=>({name:clean(h.hospital,160),nameKey:clean(h.hospital,160).toLowerCase(),city:clean(h.city,80).toLowerCase()})).filter(h=>h.name&&h.city) : [];
       const referralCode = clean(req.body.referralCode, 20).toUpperCase();
       const UPI_RE = /^[a-zA-Z0-9.\-_]{2,256}@[a-zA-Z]{2,64}$/;
       if (!name || !phone || !city) return res.status(400).json({ error: 'Please fill in your name, mobile number and city.' });
       if (!['patient','helper'].includes(role)) return res.status(400).json({ error: 'Invalid account type.' });
       if (role === 'helper' && !UPI_RE.test(upiId)) return res.status(400).json({ error: 'Please enter a valid UPI ID.' });
+      if (role === 'helper' && (!hospitalCoverage.length || hospitalCoverage.length !== (Array.isArray(req.body.hospitalCoverage) ? req.body.hospitalCoverage.length : 0))) return res.status(400).json({ error: 'Add a hospital name and city for every hospital you cover.' });
       if (await User.findOne({ phone })) return res.status(409).json({ error: 'This mobile number is already registered.' });
       if (await User.findOne({ email })) return res.status(409).json({ error: 'This email is already registered.' });
       let referrer = null;
@@ -105,6 +107,7 @@ function mountEmailAuthRoutes(app, { sign, pub }) {
       const user = await User.create({
         name, phone, email, emailVerified: true, city, role,
         upiId: role === 'helper' ? upiId : undefined,
+        hospitalCoverage: role === 'helper' ? hospitalCoverage : [],
         referralCode: ownReferralCode, permanentCouponCode: ownCouponCode,
       });
       if (referrer) {
