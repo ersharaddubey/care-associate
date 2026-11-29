@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1069333949985",
+    "project_id": "care-associate",
+    "storage_bucket": "care-associate.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1069333949985:android:624441b8bc54607ce2bd60",
+        "android_client_info": {
+          "package_name": "com.careassociate.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC43sf10MD3chV49KvFX59ml9bIG7WAamE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
