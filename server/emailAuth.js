@@ -26,6 +26,14 @@ function mountEmailAuthRoutes(app, { sign, pub }) {
       const email = emailOf(req.body.email);
       const purpose = req.body.purpose === 'register' ? 'register' : req.body.purpose === 'login' ? 'login' : '';
       if (!validEmail(email) || !purpose) return res.status(400).json({ error: 'Enter a valid email address.' });
+      // Google Play reviewer access: a dedicated, environment-configured patient
+      // account can request a reusable demo code without sending an email.
+      const reviewerEmail = emailOf(process.env.REVIEWER_EMAIL);
+      if (purpose === 'login' && reviewerEmail && email === reviewerEmail &&
+          /^\d{6}$/.test(String(process.env.REVIEWER_OTP || '')) &&
+          clean(process.env.REVIEWER_PHONE, 20)) {
+        return res.json({ sent: true, message: 'Reviewer demo code is available in the Play Console sign-in instructions.' });
+      }
       const existing = await User.findOne({ email }).select('_id role emailVerified');
       if (purpose === 'register' && existing) return res.status(409).json({ error: 'This email is already registered. Please log in.' });
       if (purpose === 'login' && (!existing || !existing.emailVerified || !['patient','helper'].includes(existing.role))) {
@@ -60,6 +68,37 @@ function mountEmailAuthRoutes(app, { sign, pub }) {
       const purpose = req.body.purpose === 'register' ? 'register' : 'login';
       const code = clean(req.body.otp, 6);
       if (!validEmail(email) || !/^\d{6}$/.test(code)) return res.status(400).json({ error: 'Enter the email and 6-digit verification code.' });
+      // Reusable reviewer code is enabled only for the exact email configured
+      // in server environment variables. It never applies to registration or other users.
+      const reviewerEmail = emailOf(process.env.REVIEWER_EMAIL);
+      const reviewerCode = String(process.env.REVIEWER_OTP || '');
+      if (purpose === 'login' && reviewerEmail && email === reviewerEmail &&
+          /^\d{6}$/.test(reviewerCode) && clean(process.env.REVIEWER_PHONE, 20)) {
+        const expected = Buffer.from(reviewerCode);
+        const actual = Buffer.from(code);
+        if (expected.length !== actual.length || !crypto.timingSafeEqual(expected, actual)) {
+          return res.status(400).json({ error: 'Incorrect reviewer access code.' });
+        }
+        let reviewer = await User.findOne({ email: reviewerEmail });
+        if (!reviewer) {
+          reviewer = await User.create({
+            name: clean(process.env.REVIEWER_NAME || 'Google Play Reviewer', 80),
+            phone: clean(process.env.REVIEWER_PHONE, 20),
+            email: reviewerEmail,
+            emailVerified: true,
+            city: clean(process.env.REVIEWER_CITY || 'Delhi', 80).toLowerCase(),
+            role: 'patient',
+          });
+        }
+        if (reviewer.role !== 'patient') {
+          return res.status(403).json({ error: 'The configured reviewer account must be a Patient account.' });
+        }
+        if (reviewer.isSuspended) {
+          return res.status(403).json({ error: 'The reviewer account is suspended. Contact support.' });
+        }
+        return res.json({ token: sign(reviewer), user: pub(reviewer) });
+      }
+
       const otp = await EmailOtp.findOne({ email, purpose, consumedAt: null, expiresAt: { $gt: new Date() } }).sort({ createdAt: -1 });
       if (!otp) return res.status(400).json({ error: 'Code expired or not found. Request a new code.' });
       if (otp.attempts >= 5) return res.status(429).json({ error: 'Too many incorrect attempts. Request a new code.' });
