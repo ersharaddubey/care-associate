@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { C, s, stepColors } from './theme';
 import {
   View, Text, TextInput, TouchableOpacity, ScrollView, StyleSheet, Switch, ActivityIndicator, Modal,
@@ -613,21 +613,28 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
     return () => { live = false; clearTimeout(t); };
   }, [date, time, hours, bookingType, f.city, hospitalLocation?.latitude, hospitalLocation?.longitude]);
 
+  const bookingRequestRef = useRef({ fingerprint: '', key: '' });
   const book = async () => {
     if (!user) return requireLogin('Please log in or create an account to confirm your booking. Your details are saved, you will not have to fill them again.');
     if (user.role !== 'patient') return notify('Please use a patient account to book', true);
     if (payBusy) return;
     try {
       setPayBusy(true);
-      const order = await api('/bookings/create-payment', 'POST', {
+      const bookingPayload = {
         ...f, bookingType, personalCouponCode:personalCouponCode.trim().toUpperCase()||undefined, donationCouponIds:selectedDonationIds, useReferralReward, ...range(), helperId: pick === 'any' ? undefined : pick, familyProfileId: familyProfileId || undefined, familyConsent, hospitalLocation: hospitalLocation || undefined,
-      });
+      };
+      const fingerprint = JSON.stringify(bookingPayload);
+      if (bookingRequestRef.current.fingerprint !== fingerprint || !bookingRequestRef.current.key) {
+        bookingRequestRef.current = { fingerprint, key: 'bk_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 14) };
+      }
+      const order = await api('/bookings/create-payment', 'POST', { ...bookingPayload, idempotencyKey: bookingRequestRef.current.key });
       CFPaymentGatewayService.setCallback({
         onVerify: async (orderID) => {
           try {
             const result = await api('/payments/verify', 'POST', { orderId: orderID });
             if (result.paymentStatus === 'paid') {
               notify('Payment successful. Booking confirmed.');
+              bookingRequestRef.current = { fingerprint: '', key: '' };
               done();
             } else {
               notify('Payment is not confirmed yet. Please check My bookings.');
@@ -827,7 +834,19 @@ function MyBookings({ notify, isAssoc, tick, onRepeat }) {
   const [reviewComments,setReviewComments]=useState({});
   const [bookingSearch,setBookingSearch]=useState('');
   const [selectedBooking,setSelectedBooking]=useState(null);
-  const load = () => api('/bookings/mine').then(rows => { setList(rows); syncLocalBookingReminders(rows); }).catch((e) => notify(e.message, true));
+  const load = () => api('/bookings/mine').then(rows => {
+    const visibleRows = isAssoc ? rows : (() => {
+      const grouped = new Map();
+      for (const booking of rows) {
+        const key = [booking.service, booking.bookingType, String(booking.hospital||'').trim().toLowerCase(), String(booking.city||'').trim().toLowerCase(), new Date(booking.startTime).toISOString()].join('|');
+        const current = grouped.get(key);
+        const rank = item => item.paymentStatus === 'paid' ? 3 : item.paymentStatus === 'pending' && item.status !== 'awaiting_payment' ? 2 : item.paymentStatus === 'pending' ? 1 : 0;
+        if (!current || rank(booking) > rank(current) || (rank(booking) === rank(current) && new Date(booking.createdAt||0) > new Date(current.createdAt||0))) grouped.set(key, booking);
+      }
+      return [...grouped.values()];
+    })();
+    setList(visibleRows); syncLocalBookingReminders(visibleRows);
+  }).catch((e) => notify(e.message, true));
   useEffect(() => { load(); const timer = setInterval(load, 20000); return () => clearInterval(timer); }, [tick]);
   const act = async (id, what) => { try { if (what === 'start') { await requestCareLocationPermissions(); await api(`/bookings/${id}/start`, 'POST'); try { await startCareLocationTracking(id, API_URL); } catch (trackingError) { await api(`/bookings/${id}/end`, 'POST').catch(() => {}); throw trackingError; } } else if (what === 'cancel') { await api(`/bookings/${id}/cancel`, 'POST'); } else { await api(`/bookings/${id}/end`, 'POST'); await stopCareLocationTracking().catch(() => {}); } load(); } catch (e) { notify(e.message, true); load(); } };
   const markOnTheWay = id => api(`/bookings/${id}/on-the-way`,'POST').then(()=>{notify('Patient ko bataya: aap raste mein hain');load();}).catch(e=>notify(e.message,true));
