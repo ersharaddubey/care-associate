@@ -10,7 +10,7 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
   return {
     plugins: [react()],
-    esbuild: { loader: 'jsx', include: /src|mobile-app/, exclude: [] },
+    esbuild: { loader: 'jsx', include: /\.(?:js|jsx)$/, exclude: [] },
     optimizeDeps: { esbuildOptions: { loader: { '.js': 'jsx' }, resolveExtensions: ['.web.js', '.web.jsx', '.js', '.jsx', '.mjs', '.json'] } },
     define: {
       __DEV__: JSON.stringify(mode !== 'production'),
