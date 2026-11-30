@@ -97,3 +97,66 @@ button,input,textarea,select{font:inherit}
 .ca-web-booking-page [class*="r-fontWeight-"]{font-weight:650}
 @media(max-width:900px){.ca-web-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.ca-web-service-card{min-height:98px!important}}
 @media(max-width:560px){.ca-web-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.ca-web-card{border-radius:15px!important;margin:8px 0!important}}
+
+
+/* Desktop-first web application layout */
+@media (min-width: 901px) {
+  .ca-web-root { min-height:100vh!important; background:#f4f7fb!important; }
+  .ca-web-header {
+    position:sticky!important; top:0!important; height:82px!important; min-height:82px!important;
+    padding:12px 34px!important; border-radius:0!important; box-shadow:0 2px 14px rgba(20,48,78,.06)!important;
+    display:flex!important; flex-direction:row!important; align-items:center!important; justify-content:space-between!important;
+  }
+  .ca-web-header > div:first-child { width:auto!important; max-width:none!important; margin:0!important; }
+  .ca-web-header .ca-web-nav {
+    position:fixed!important; left:0!important; top:82px!important; bottom:0!important; width:248px!important;
+    margin:0!important; padding:24px 14px!important; display:flex!important; flex-direction:column!important;
+    align-items:stretch!important; justify-content:flex-start!important; gap:7px!important; overflow-y:auto!important;
+    background:#fff!important; border-right:1px solid #e1e9f2!important; box-shadow:5px 0 18px rgba(20,48,78,.035)!important;
+  }
+  .ca-web-header .ca-web-nav > div,
+  .ca-web-header .ca-web-nav > button {
+    display:flex!important; flex:0 0 auto!important; width:100%!important; min-height:48px!important;
+    flex-direction:row!important; align-items:center!important; justify-content:flex-start!important;
+    padding:0 13px!important; border-radius:12px!important;
+  }
+  .ca-web-header .ca-web-nav > div > div,
+  .ca-web-header .ca-web-nav > button > div { display:flex!important; flex-direction:row!important; align-items:center!important; }
+  .ca-web-header .ca-web-nav svg { margin-right:12px!important; }
+  .ca-web-header .ca-web-nav span { display:inline!important; white-space:nowrap!important; font-size:14px!important; }
+  .ca-web-header .guestAuthRow {
+    position:absolute!important; right:34px!important; top:17px!important; width:270px!important; margin:0!important;
+    display:flex!important; flex-direction:row!important; gap:10px!important;
+  }
+  .ca-web-header .guestAuthRow > div { flex:1 1 0!important; }
+  .ca-web-content {
+    width:calc(100% - 248px)!important; max-width:none!important; margin-left:248px!important;
+    min-height:calc(100vh - 82px)!important;
+  }
+  .ca-web-content > div { max-width:1440px!important; margin:0 auto!important; padding:38px 42px 70px!important; }
+  .ca-web-bottom-nav { display:none!important; }
+  .ca-web-booking-page { max-width:1280px!important; margin:0 auto!important; }
+  .ca-web-service-grid { grid-template-columns:repeat(3,minmax(0,1fr))!important; gap:18px!important; }
+  .ca-web-service-card { min-height:150px!important; align-items:flex-start!important; justify-content:center!important; padding:24px!important; text-align:left!important; }
+  .ca-web-service-card svg { width:28px!important; height:28px!important; margin-bottom:12px!important; }
+  .ca-web-service-card > div { align-items:flex-start!important; }
+  .ca-web-service-card:hover { transform:translateY(-3px)!important; box-shadow:0 14px 28px rgba(22,55,87,.09)!important; }
+  .ca-web-booking-page .ca-web-card { padding:24px!important; }
+}
+@media (max-width:900px) {
+  .ca-web-header { height:auto!important; min-height:0!important; }
+  .ca-web-header .ca-web-nav { position:static!important; width:100%!important; flex-direction:row!important; align-items:center!important; }
+  .ca-web-header .ca-web-nav > div,
+  .ca-web-header .ca-web-nav > button {
+    display:flex!important; flex:0 0 auto!important; width:auto!important; flex-direction:row!important;
+    align-items:center!important; justify-content:center!important;
+  }
+  .ca-web-header .ca-web-nav svg { margin-right:6px!important; }
+  .ca-web-header .ca-web-nav span { display:inline!important; }
+  .ca-web-header .guestAuthRow { position:static!important; width:100%!important; margin-top:12px!important; }
+}
+@media (max-width:560px) {
+  .ca-web-header .ca-web-nav { overflow-x:auto!important; }
+  .ca-web-header .ca-web-nav > div { padding:8px 10px!important; }
+  .ca-web-header .ca-web-nav span { font-size:11px!important; }
+}
