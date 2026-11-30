@@ -1,3 +1,4 @@
+import './web.css';
 import { AppRegistry } from 'react-native';
 import App from '../../mobile-app/App.js';
 
