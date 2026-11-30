@@ -2123,7 +2123,11 @@ function Root() {
   const [ready, setReady] = useState(false);
   const [tab, setTab] = useState(null);
   const [toast, setToast] = useState(null);
-  const [auth, setAuth] = useState(null); // null | { mode, reason }
+  const [auth, setAuth] = useState(() => {
+    if (Platform.OS !== 'web' || typeof window === 'undefined') return null;
+    const requested = new URLSearchParams(window.location.search).get('auth');
+    return requested === 'login' || requested === 'register' ? { mode: requested, reason: '' } : null;
+  }); // null | { mode, reason }
   const [pendingBook, setPendingBook] = useState(false);
   const [resume, setResume] = useState(0);
   const [repeatBooking, setRepeatBooking] = useState(null);
@@ -2173,7 +2177,15 @@ function Root() {
 
   const openAuth = (mode = 'login', reason = '') => setAuth({ mode, reason });
   const requireLogin = (reason) => { setPendingBook(true); openAuth('login', reason); };
+  const clearWebAuthRoute = () => {
+    if (Platform.OS === 'web' && typeof window !== 'undefined') {
+      const url = new URL(window.location.href);
+      url.searchParams.delete('auth');
+      window.history.replaceState({}, '', url.pathname + url.search + url.hash);
+    }
+  };
   const onLogin = (u) => {
+    clearWebAuthRoute();
     setUser(u);
     setAuth(null);
     setTab(null);
@@ -2203,7 +2215,7 @@ function Root() {
         <StatusBar style="dark" />
         <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
           <Auth key={auth.mode} initialMode={auth.mode} reason={auth.reason} notify={notify} onLogin={onLogin}
-            onClose={() => { setAuth(null); setPendingBook(false); }} />
+            onClose={() => { clearWebAuthRoute(); setAuth(null); setPendingBook(false); }} />
         </KeyboardAvoidingView>
         {toastEl}
       </View>
