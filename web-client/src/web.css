@@ -80,3 +80,10 @@ button,input,textarea,select{font:inherit}
  .ca-web-auth-panel{width:100%!important}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+
+.ca-web-nav-active{background:#eaf3fc!important;border:1px solid #d5e7f8!important}
+.ca-web-nav-active span{color:#155fa8!important;font-weight:800!important}
+.ca-web-nav-active svg{color:#155fa8!important}
+.ca-web-nav-link{border:1px solid transparent!important}
+.ca-web-nav-link span{color:#52677f!important}
+.ca-web-nav-link:hover{background:#f1f6fb!important}
