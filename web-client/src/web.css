@@ -87,3 +87,13 @@ button,input,textarea,select{font:inherit}
 .ca-web-nav-link{border:1px solid transparent!important}
 .ca-web-nav-link span{color:#52677f!important}
 .ca-web-nav-link:hover{background:#f1f6fb!important}
+
+.ca-web-card{background:#fff;border:1px solid #e2eaf2;border-radius:18px!important;box-shadow:0 8px 26px rgba(20,49,79,.045)!important;margin:11px 0!important;overflow:visible}
+.ca-web-booking-page{width:100%;max-width:1120px;margin:0 auto}
+.ca-web-booking-page>.ca-web-card:first-child{border:0!important;border-radius:20px!important;box-shadow:0 18px 38px rgba(13,61,104,.16)!important}
+.ca-web-service-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px!important}
+.ca-web-service-card{width:auto!important;min-height:112px!important;border:1px solid #dfe8f1!important;border-radius:16px!important;background:#fff!important;padding:18px 12px!important;box-shadow:0 6px 18px rgba(22,55,87,.04)!important}
+.ca-web-service-card:hover{border-color:#7eadd8!important;background:#f7fbff!important;transform:translateY(-2px)}
+.ca-web-booking-page [class*="r-fontWeight-"]{font-weight:650}
+@media(max-width:900px){.ca-web-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.ca-web-service-card{min-height:98px!important}}
+@media(max-width:560px){.ca-web-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.ca-web-card{border-radius:15px!important;margin:8px 0!important}}
