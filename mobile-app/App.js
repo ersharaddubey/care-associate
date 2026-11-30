@@ -343,62 +343,46 @@ function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
   };
 
   const switchMode = () => { setMode(mode === 'login' ? 'register' : 'login'); setOtpSent(false); setOtp(''); setAuthType('email'); };
+  const webLayout = Platform.OS === 'web';
   return (
-    <ScrollView contentContainerStyle={{ padding: 16 }} keyboardShouldPersistTaps="handled">
-      <View style={{ alignItems: 'center', marginVertical: 10 }}>
-        <Logo size={72} />
-        <Text style={[s.brand, { fontSize: 24, marginTop: 8 }]}>Care Associate</Text>
-      </View>
-      {!!reason && <View style={[s.card, { backgroundColor: '#fffbeb' }]}><Text>{reason}</Text></View>}
-      <View style={s.card}>
-        <Text style={s.h2}>{authType === 'admin' ? 'Admin Login' : mode === 'login' ? 'Welcome back' : 'Create your account'}</Text>
-        {authType === 'email' && <>
-          <View style={s.chips}>
-            <Chip label={mode === 'login' ? 'Patient login' : 'I need help (Patient)'} on={f.role === 'patient'} onPress={() => setF({ ...f, role: 'patient' })} />
-            <Chip label={mode === 'login' ? 'Care Associate login' : `I'm a ${ROLE_NAME}`} on={isAssoc} onPress={() => setF({ ...f, role: 'helper' })} />
-            {mode === 'login' && <Chip label="Admin reviewer login" on={f.role === 'admin'} onPress={() => setF({ ...f, role: 'admin' })} />}
+    <ScrollView style={{flex:1}} contentContainerStyle={{flexGrow:1,justifyContent:'center',alignItems:'center',padding:webLayout?28:14}} keyboardShouldPersistTaps="handled">
+      <View style={{width:'100%',maxWidth:1080,flexDirection:'row',flexWrap:'wrap',alignItems:'stretch',gap:22}}>
+        <View style={{flexGrow:1,flexBasis:webLayout?300:'100%',maxWidth:webLayout?390:'100%',minHeight:420,backgroundColor:C.pDark,borderRadius:26,padding:28,justifyContent:'space-between'}}>
+          <View>
+            <View style={{flexDirection:'row',alignItems:'center',gap:12}}><Logo size={54}/><View><Text style={{color:'#FFFFFF',fontSize:21,fontWeight:'900'}}>Care Associate</Text><Text style={{color:'#D8E8F8',fontSize:12}}>Hospital assistance, made simple</Text></View></View>
+            <Text style={{color:'#FFFFFF',fontSize:30,lineHeight:37,fontWeight:'900',marginTop:38}}>A little help makes hospital visits easier.</Text>
+            <Text style={{color:'#D8E8F8',fontSize:15,lineHeight:23,marginTop:14}}>Sign in to manage bookings, stay updated and connect with trusted non-medical hospital assistance.</Text>
+            <View style={{marginTop:28,gap:15}}>{['Book and manage hospital assistance','Follow visit progress and updates','Keep important documents in one place'].map(item=><View key={item} style={{flexDirection:'row',alignItems:'center',gap:10}}><View style={{width:25,height:25,borderRadius:13,backgroundColor:'#2D7FC4',alignItems:'center',justifyContent:'center'}}><Text style={{color:'#FFFFFF',fontWeight:'900'}}>✓</Text></View><Text style={{color:'#FFFFFF',flex:1,fontSize:14}}>{item}</Text></View>)}</View>
           </View>
-          {mode === 'register' && <>
-          <Input placeholder="Full name" value={f.name} onChangeText={set('name')} />
-          <Input placeholder="Mobile number" keyboardType="phone-pad" value={f.phone} onChangeText={set('phone')} />
-          <Input placeholder="City" value={f.city} onChangeText={set('city')} />
-          <Input placeholder="Referral code (optional)" autoCapitalize="characters" value={f.referralCode} onChangeText={set('referralCode')} />
+          <View style={{borderTopWidth:1,borderTopColor:'#47749F',paddingTop:18,marginTop:28}}><Text style={{color:'#D8E8F8',fontSize:12,lineHeight:18}}>Need help? Call +91 89220 96699</Text><Text style={{color:'#D8E8F8',fontSize:12,lineHeight:18}}>For medical emergencies in India, call 112.</Text></View>
+        </View>
+        <View style={{flex:1,flexBasis:webLayout?420:'100%',minWidth:webLayout?360:'100%',backgroundColor:'#FFFFFF',borderRadius:26,borderWidth:1,borderColor:C.line,padding:webLayout?30:18,shadowColor:'#14233A',shadowOpacity:0.08,shadowRadius:22,shadowOffset:{width:0,height:10},elevation:4}}>
+          {!!reason&&<View style={{backgroundColor:'#FFF7E6',borderColor:'#F5D99A',borderWidth:1,borderRadius:12,padding:12,marginBottom:16}}><Text style={{color:'#805A10',fontSize:13}}>{reason}</Text></View>}
+          <Text style={{color:C.pDark,fontSize:12,fontWeight:'800',letterSpacing:1.2}}>{authType==='admin'?'ADMIN ACCESS':mode==='login'?'WELCOME BACK':'GET STARTED'}</Text>
+          <Text style={{color:C.text,fontSize:28,fontWeight:'900',marginTop:5,marginBottom:5}}>{authType==='admin'?'Admin sign in':mode==='login'?'Sign in to your account':'Create your account'}</Text>
+          <Text style={{color:C.mute,fontSize:14,lineHeight:20,marginBottom:18}}>{authType==='admin'?'Use your administrator credentials to continue.':mode==='login'?'Choose your account type and enter your email to receive a secure verification code.':'Choose how you will use Care Associate and enter your details below.'}</Text>
+          {authType==='email'&&<>
+            <Text style={{color:C.text,fontSize:13,fontWeight:'800',marginBottom:7}}>I AM USING CARE ASSOCIATE AS</Text>
+            <View style={[s.chips,{marginBottom:14}]}><Chip label="Patient" on={f.role==='patient'} onPress={()=>setF({...f,role:'patient'})}/><Chip label="Care Associate" on={isAssoc} onPress={()=>setF({...f,role:'helper'})}/>{mode==='login'&&<Chip label="Admin" on={f.role==='admin'} onPress={()=>setF({...f,role:'admin'})}/>}</View>
+            {mode==='register'&&<><Input placeholder="Full name" value={f.name} onChangeText={set('name')}/><Input placeholder="Mobile number" keyboardType="phone-pad" value={f.phone} onChangeText={set('phone')}/><Input placeholder="City" value={f.city} onChangeText={set('city')}/><Input placeholder="Referral code (optional)" autoCapitalize="characters" value={f.referralCode} onChangeText={set('referralCode')}/></>}
           </>}
-        </>}
-        {authType === 'admin' ? <>
-          <Input placeholder="Admin mobile number" keyboardType="phone-pad" value={f.phone} onChangeText={set('phone')} />
-          <Input placeholder="6-digit admin password" secureTextEntry keyboardType="number-pad" maxLength={6} value={f.password} onChangeText={set('password')} />
-        </> : <>
-          <Input placeholder="Email address" keyboardType="email-address" autoCapitalize="none" autoCorrect={false} value={f.email} onChangeText={set('email')} editable={!otpSent} />
-          {otpSent && <Input placeholder="6-digit email verification code" keyboardType="number-pad" maxLength={6} value={otp} onChangeText={setOtp} />}
-          {mode === 'register' && isAssoc && <>
-            <Text style={s.sec}>Hospitals you cover</Text>
-            <Text style={s.muted}>Add every hospital where you can provide assistance. Patients will see hospitals covered by verified Care Associates in the selected city.</Text>
-            {hospitalCoverage.map((item, index) => <View key={index} style={[s.card,{padding:10,marginBottom:8}]}>
-              <Text style={{fontWeight:'700',color:'#14233A',marginBottom:6}}>Hospital {index+1}</Text>
-              <Input placeholder="Hospital name (e.g. BHU)" value={item.hospital} onChangeText={value=>setHospitalCoverage(old=>old.map((h,i)=>i===index?{...h,hospital:value}:h))}/>
-              <Input placeholder="City (e.g. Varanasi)" value={item.city} onChangeText={value=>setHospitalCoverage(old=>old.map((h,i)=>i===index?{...h,city:value}:h))}/>
-              {hospitalCoverage.length>1 && <Btn kind="alt" title="Remove hospital" onPress={()=>setHospitalCoverage(old=>old.filter((_,i)=>i!==index))}/>}
-            </View>)}
-            <Btn kind="alt" title="+ Add another hospital" onPress={()=>setHospitalCoverage(old=>[...old,{hospital:'',city:''}])}/>
-            <Text style={s.sec}>Payment details</Text>
-            <Input placeholder="UPI ID (for example name@bank)" autoCapitalize="none" autoCorrect={false} value={f.upiId} onChangeText={set('upiId')} />
-            <Text style={s.sec}>Identity verification</Text>
-            <Text style={s.muted}>Upload your masked Aadhaar card. Only the last 4 digits of the number should be visible. Our admin will review it before you can take jobs.</Text>
-            {photo && <Image source={{ uri: photo.uri }} style={s.preview} resizeMode="contain" />}
-            <Btn kind={photo ? 'alt' : 'primary'} title={photo ? 'Change photo' : 'Upload masked Aadhaar'} onPress={choose} />
+          {authType==='admin'?<><Input placeholder="Admin mobile number" keyboardType="phone-pad" value={f.phone} onChangeText={set('phone')}/><Input placeholder="6-digit admin password" secureTextEntry keyboardType="number-pad" maxLength={6} value={f.password} onChangeText={set('password')}/></>:<>
+            <Text style={{color:C.text,fontSize:13,fontWeight:'800',marginTop:5}}>EMAIL ADDRESS</Text><Input placeholder="you@example.com" keyboardType="email-address" autoCapitalize="none" autoCorrect={false} value={f.email} onChangeText={set('email')} editable={!otpSent}/>
+            {otpSent&&<><Text style={{color:C.text,fontSize:13,fontWeight:'800',marginTop:8}}>EMAIL VERIFICATION CODE</Text><Input placeholder="Enter 6-digit code" keyboardType="number-pad" maxLength={6} value={otp} onChangeText={setOtp}/></>}
+            {mode==='register'&&isAssoc&&<>
+              <Text style={s.sec}>Hospitals you cover</Text><Text style={s.muted}>Add every hospital where you can provide assistance. Patients will see hospitals covered by verified Care Associates in the selected city.</Text>
+              {hospitalCoverage.map((item,index)=><View key={index} style={{backgroundColor:C.ice,borderColor:C.line,borderWidth:1,borderRadius:14,padding:12,marginVertical:7}}><Text style={{fontWeight:'800',color:C.text,marginBottom:5}}>Hospital {index+1}</Text><Input placeholder="Hospital name" value={item.hospital} onChangeText={value=>setHospitalCoverage(old=>old.map((h,i)=>i===index?{...h,hospital:value}:h))}/><Input placeholder="City" value={item.city} onChangeText={value=>setHospitalCoverage(old=>old.map((h,i)=>i===index?{...h,city:value}:h))}/>{hospitalCoverage.length>1&&<Btn kind="alt" title="Remove hospital" onPress={()=>setHospitalCoverage(old=>old.filter((_,i)=>i!==index))}/>}</View>)}
+              <Btn kind="alt" title="+ Add another hospital" onPress={()=>setHospitalCoverage(old=>[...old,{hospital:'',city:''}])}/>
+              <Text style={s.sec}>Payment details</Text><Input placeholder="UPI ID (for example name@bank)" autoCapitalize="none" autoCorrect={false} value={f.upiId} onChangeText={set('upiId')}/>
+              <Text style={s.sec}>Identity verification</Text><Text style={s.muted}>Upload your masked Aadhaar card. Only the last 4 digits of the number should be visible.</Text>{photo&&<Image source={{uri:photo.uri}} style={s.preview} resizeMode="contain"/>}<Btn kind={photo?'alt':'primary'} title={photo?'Change photo':'Upload masked Aadhaar'} onPress={choose}/>
+            </>}
           </>}
-        </>}
-        <Btn title={busy ? 'Please wait...' : authType === 'admin' ? 'Admin Log in' : otpSent ? 'Verify code' : mode === 'login' ? (isAssoc ? 'Send Care Associate login code' : 'Send Patient login code') : 'Send verification code'} disabled={busy} onPress={submit} />
-        {authType === 'email' && <Btn kind="alt" title={otpSent ? 'Use a different email' : mode === 'login' ? 'New here? Create account' : 'Have an account? Log in'} onPress={otpSent ? () => { setOtpSent(false); setOtp(''); } : switchMode} />}
-        <Btn kind="alt" title={authType === 'admin' ? 'Patient / Care Associate login' : 'Admin login'} onPress={() => { setAuthType(authType === 'admin' ? 'email' : 'admin'); setMode('login'); setOtpSent(false); setOtp(''); }} />
-      </View>
-      <SupportCard title="Unable to register? Call us" />
-      <View style={{ alignItems: 'center', marginTop: 18, marginBottom: 12 }}>
-        <View style={{ height: 1, backgroundColor: '#DCE5F0', width: '100%', marginBottom: 14 }} />
-        <TouchableOpacity accessibilityRole="button" onPress={onClose} style={{ paddingHorizontal: 16, paddingVertical: 10, borderRadius: 10, backgroundColor: '#E6F0FB' }}>
-          <Text style={{ color: '#0F4C8A', fontSize: 13, fontWeight: '700' }}>Browse as guest</Text>
-        </TouchableOpacity>
+          <View style={{marginTop:10}}><Btn title={busy?'Please wait...':authType==='admin'?'Sign in as admin':otpSent?'Verify code and continue':mode==='login'?'Send secure login code':'Send verification code'} disabled={busy} onPress={submit}/>
+            {authType==='email'&&<Btn kind="alt" title={otpSent?'Use a different email':mode==='login'?'New here? Create an account':'Already registered? Sign in'} onPress={otpSent?()=>{setOtpSent(false);setOtp('');}:switchMode}/>}
+            <Btn kind="alt" title={authType==='admin'?'Patient / Care Associate login':'Admin login'} onPress={()=>{setAuthType(authType==='admin'?'email':'admin');setMode('login');setOtpSent(false);setOtp('');}}/>
+          </View>
+          <View style={{borderTopWidth:1,borderTopColor:C.line,marginTop:16,paddingTop:14,alignItems:'center'}}><TouchableOpacity accessibilityRole="button" onPress={onClose} style={{padding:10}}><Text style={{color:C.p,fontSize:14,fontWeight:'800'}}>← Continue browsing as guest</Text></TouchableOpacity><Text style={{color:C.mute,fontSize:11,textAlign:'center'}}>Keep your account details secure. Care Associate provides non-medical assistance only.</Text></View>
+        </View>
       </View>
     </ScrollView>
   );
@@ -2213,6 +2197,19 @@ function Root() {
     else setTab(id);
   };
 
+  if (auth) {
+    return (
+      <View style={[s.screen, { backgroundColor: '#F3F7FC' }]}>
+        <StatusBar style="dark" />
+        <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
+          <Auth key={auth.mode} initialMode={auth.mode} reason={auth.reason} notify={notify} onLogin={onLogin}
+            onClose={() => { setAuth(null); setPendingBook(false); }} />
+        </KeyboardAvoidingView>
+        {toastEl}
+      </View>
+    );
+  }
+
   return (
     <View style={s.screen}>
       <StatusBar style="dark" />
@@ -2353,14 +2350,6 @@ function Root() {
         </View>
       </Modal>
 
-      {auth && (
-        <View style={[s.authOverlay, { paddingTop: insets.top, paddingBottom: insets.bottom }]}>
-          <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
-            <Auth key={auth.mode} initialMode={auth.mode} reason={auth.reason} notify={notify} onLogin={onLogin}
-              onClose={() => { setAuth(null); setPendingBook(false); }} />
-          </KeyboardAvoidingView>
-        </View>
-      )}
     </View>
   );
 }
