@@ -184,7 +184,7 @@ function Logo({ size = 64 }) {
 function Btn({ title, onPress, kind, disabled, small, style }) {
   const bg = kind === 'danger' ? C.err : kind === 'alt' ? C.pSoft : kind === 'light' ? '#fff' : C.p;
   return (
-    <TouchableOpacity disabled={disabled} onPress={onPress} activeOpacity={0.8}
+    <TouchableOpacity className="ca-web-button" disabled={disabled} onPress={onPress} activeOpacity={0.8}
       style={[s.btn, { backgroundColor: bg, opacity: disabled ? 0.45 : 1 }, kind === 'light' && { borderWidth: 2, borderColor: C.p }, small && s.btnSmall, style]}>
       <Text style={[s.btnTxt, (kind === 'light' || kind === 'alt') && { color: C.pDark }]}>{title}</Text>
     </TouchableOpacity>
@@ -192,7 +192,7 @@ function Btn({ title, onPress, kind, disabled, small, style }) {
 }
 function Chip({ label, on, onPress }) {
   return (
-    <TouchableOpacity onPress={onPress} style={[s.chip, on && s.chipOn]}>
+    <TouchableOpacity className="ca-web-chip" onPress={onPress} style={[s.chip, on && s.chipOn]}>
       <Text style={on ? s.chipOnText : { color: C.text, fontWeight: '600' }}>{label}</Text>
     </TouchableOpacity>
   );
@@ -211,7 +211,7 @@ function SupportCard({ title = 'Need help?' }) {
     </View>
   );
 }
-const Input = (p) => <TextInput placeholderTextColor="#5B6B80" underlineColorAndroid="transparent" selectionColor={C.p} {...p} style={[s.input, p.multiline && { height: 80, textAlignVertical: 'top' }, p.style]} />;
+const Input = (p) => <TextInput className="ca-web-input" placeholderTextColor="#5B6B80" underlineColorAndroid="transparent" selectionColor={C.p} {...p} style={[s.input, p.multiline && { height: 80, textAlignVertical: 'top' }, p.style]} />;
 
 // ---------- Calendar ----------
 function Calendar({ value, onChange, marked = [], leave = [], allowPast = false }) {
@@ -347,7 +347,7 @@ function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
   return (
     <ScrollView className="ca-web-auth-scroll" style={{flex:1}} contentContainerStyle={{flexGrow:1,justifyContent:'center',alignItems:'center',padding:webLayout?28:14}} keyboardShouldPersistTaps="handled">
       <View className="ca-web-auth-grid" style={{width:'100%',maxWidth:1080,flexDirection:'row',flexWrap:'wrap',alignItems:'stretch',gap:22}}> 
-        <View style={{flexGrow:1,flexBasis:webLayout?300:'100%',maxWidth:webLayout?390:'100%',minHeight:420,backgroundColor:C.pDark,borderRadius:26,padding:28,justifyContent:'space-between'}}>
+        <View className="ca-web-auth-brand" style={{flexGrow:1,flexBasis:webLayout?300:'100%',maxWidth:webLayout?390:'100%',minHeight:420,backgroundColor:C.pDark,borderRadius:26,padding:28,justifyContent:'space-between'}}> 
           <View>
             <View style={{flexDirection:'row',alignItems:'center',gap:12}}><Logo size={54}/><View><Text style={{color:'#FFFFFF',fontSize:21,fontWeight:'900'}}>Care Associate</Text><Text style={{color:'#D8E8F8',fontSize:12}}>Hospital assistance, made simple</Text></View></View>
             <Text style={{color:'#FFFFFF',fontSize:30,lineHeight:37,fontWeight:'900',marginTop:38}}>A little help makes hospital visits easier.</Text>
@@ -356,7 +356,7 @@ function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
           </View>
           <View style={{borderTopWidth:1,borderTopColor:'#47749F',paddingTop:18,marginTop:28}}><Text style={{color:'#D8E8F8',fontSize:12,lineHeight:18}}>Need help? Call +91 89220 96699</Text><Text style={{color:'#D8E8F8',fontSize:12,lineHeight:18}}>For medical emergencies in India, call 112.</Text></View>
         </View>
-        <View style={{flex:1,flexBasis:webLayout?420:'100%',minWidth:webLayout?360:'100%',backgroundColor:'#FFFFFF',borderRadius:26,borderWidth:1,borderColor:C.line,padding:webLayout?30:18,shadowColor:'#14233A',shadowOpacity:0.08,shadowRadius:22,shadowOffset:{width:0,height:10},elevation:4}}>
+        <View className="ca-web-auth-panel" style={{flex:1,flexBasis:webLayout?420:'100%',minWidth:webLayout?360:'100%',backgroundColor:'#FFFFFF',borderRadius:26,borderWidth:1,borderColor:C.line,padding:webLayout?30:18,shadowColor:'#14233A',shadowOpacity:0.08,shadowRadius:22,shadowOffset:{width:0,height:10},elevation:4}}> 
           {!!reason&&<View style={{backgroundColor:'#FFF7E6',borderColor:'#F5D99A',borderWidth:1,borderRadius:12,padding:12,marginBottom:16}}><Text style={{color:'#805A10',fontSize:13}}>{reason}</Text></View>}
           <Text style={{color:C.pDark,fontSize:12,fontWeight:'800',letterSpacing:1.2}}>{authType==='admin'?'ADMIN ACCESS':mode==='login'?'WELCOME BACK':'GET STARTED'}</Text>
           <Text style={{color:C.text,fontSize:28,fontWeight:'900',marginTop:5,marginBottom:5}}>{authType==='admin'?'Admin sign in':mode==='login'?'Sign in to your account':'Create your account'}</Text>
