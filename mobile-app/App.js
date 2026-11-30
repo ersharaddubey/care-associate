@@ -345,8 +345,8 @@ function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
   const switchMode = () => { setMode(mode === 'login' ? 'register' : 'login'); setOtpSent(false); setOtp(''); setAuthType('email'); };
   const webLayout = Platform.OS === 'web';
   return (
-    <ScrollView style={{flex:1}} contentContainerStyle={{flexGrow:1,justifyContent:'center',alignItems:'center',padding:webLayout?28:14}} keyboardShouldPersistTaps="handled">
-      <View style={{width:'100%',maxWidth:1080,flexDirection:'row',flexWrap:'wrap',alignItems:'stretch',gap:22}}>
+    <ScrollView className="ca-web-auth-scroll" style={{flex:1}} contentContainerStyle={{flexGrow:1,justifyContent:'center',alignItems:'center',padding:webLayout?28:14}} keyboardShouldPersistTaps="handled">
+      <View className="ca-web-auth-grid" style={{width:'100%',maxWidth:1080,flexDirection:'row',flexWrap:'wrap',alignItems:'stretch',gap:22}}> 
         <View style={{flexGrow:1,flexBasis:webLayout?300:'100%',maxWidth:webLayout?390:'100%',minHeight:420,backgroundColor:C.pDark,borderRadius:26,padding:28,justifyContent:'space-between'}}>
           <View>
             <View style={{flexDirection:'row',alignItems:'center',gap:12}}><Logo size={54}/><View><Text style={{color:'#FFFFFF',fontSize:21,fontWeight:'900'}}>Care Associate</Text><Text style={{color:'#D8E8F8',fontSize:12}}>Hospital assistance, made simple</Text></View></View>
@@ -2223,7 +2223,7 @@ function Root() {
               
             </View>
           </View>
-          <TouchableOpacity accessibilityRole="button" accessibilityLabel="Open navigation menu" onPress={() => setMenuOpen(true)} style={s.hamburgerButton}>
+          <TouchableOpacity className="ca-web-menu-button" accessibilityRole="button" accessibilityLabel="Open navigation menu" onPress={() => setMenuOpen(true)} style={s.hamburgerButton}>
             <MenuIcon id="menu" size={22} />
           </TouchableOpacity>
         </View>
@@ -2243,7 +2243,7 @@ function Root() {
       </View>
       {toastEl}
       <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
-        <ScrollView style={{ flex: 1 }} contentContainerStyle={{ padding: 14, paddingBottom: 30 }} keyboardShouldPersistTaps="handled">
+        <ScrollView className="ca-web-content" style={{ flex: 1 }} contentContainerStyle={{ padding: 14, paddingBottom: 30 }} keyboardShouldPersistTaps="handled">
           {user && ['patient','helper'].includes(role) && (cur === 'new' || cur === 'jobs') && <DonorThanksCard notify={notify} />}
           {servicePage && (role === 'guest' || role === 'patient') ? <ServiceDetail serviceId={servicePage} onBack={() => setServicePage(null)} onContinue={(id) => { setSelectedService(id); setServicePage(null); setTab('new'); }} /> : (role === 'guest' || role === 'patient') && (
             // NewBooking stays mounted (hidden) so a guest does not lose the form while logging in
@@ -2283,7 +2283,7 @@ function Root() {
           {role === 'admin' && !['notifications','support','documents','services','delivery','referrals','staff','diagnostics','profile'].includes(cur) && <Admin tab={cur} notify={notify} onNavigate={setTab} />}
         </ScrollView>
       </KeyboardAvoidingView>
-      <View style={[s.bottomNav, { paddingBottom: Math.max(insets.bottom, 8) }]}>
+      <View className="ca-web-bottom-nav" style={[s.bottomNav, { paddingBottom: Math.max(insets.bottom, 8) }]}>
         {(role === 'helper'
           ? [['jobs', 'Home', 'Home'], ['mine', 'Booking System', 'Booking System'], ['profile', 'Profile', 'Profile']]
           : role === 'admin'
