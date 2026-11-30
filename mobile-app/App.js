@@ -2229,7 +2229,7 @@ function Root() {
         </View>
         <View className="ca-web-nav" accessibilityRole="navigation">
           {tabs.filter(([id]) => id !== 'login' && id !== 'register').map(([id, icon, label]) => (
-            <TouchableOpacity key={id} accessibilityRole="button" onPress={() => onTab(id)} style={[s.webNavItem, cur === id && s.webNavItemActive]}>
+            <TouchableOpacity key={id} className={cur === id ? 'ca-web-nav-active' : 'ca-web-nav-link'} accessibilityRole="button" onPress={() => onTab(id)} style={[s.webNavItem, cur === id && s.webNavItemActive]}>
               <MenuIcon id={id} active={cur === id} size={17} />
               <Text style={[s.webNavLabel, cur === id && s.webNavLabelActive]}>{label}</Text>
             </TouchableOpacity>
