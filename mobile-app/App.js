@@ -2199,7 +2199,7 @@ function Root() {
 
   if (auth) {
     return (
-      <View style={[s.screen, { backgroundColor: '#F3F7FC' }]}>
+      <View className="ca-web-root ca-auth-root" style={[s.screen, { backgroundColor: '#F3F7FC' }]}>
         <StatusBar style="dark" />
         <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
           <Auth key={auth.mode} initialMode={auth.mode} reason={auth.reason} notify={notify} onLogin={onLogin}
@@ -2211,9 +2211,9 @@ function Root() {
   }
 
   return (
-    <View style={s.screen}>
+    <View className="ca-web-root" style={s.screen}>
       <StatusBar style="dark" />
-      <View style={[s.header, { paddingTop: insets.top + 10 }]}>
+      <View className="ca-web-header" style={[s.header, { paddingTop: insets.top + 10 }]}>
         <View style={s.headerTop}>
           <View style={s.headerBrand}>
             <Logo size={38} />
@@ -2226,6 +2226,14 @@ function Root() {
           <TouchableOpacity accessibilityRole="button" accessibilityLabel="Open navigation menu" onPress={() => setMenuOpen(true)} style={s.hamburgerButton}>
             <MenuIcon id="menu" size={22} />
           </TouchableOpacity>
+        </View>
+        <View className="ca-web-nav" accessibilityRole="navigation">
+          {tabs.filter(([id]) => id !== 'login' && id !== 'register').map(([id, icon, label]) => (
+            <TouchableOpacity key={id} accessibilityRole="button" onPress={() => onTab(id)} style={[s.webNavItem, cur === id && s.webNavItemActive]}>
+              <MenuIcon id={id} active={cur === id} size={17} />
+              <Text style={[s.webNavLabel, cur === id && s.webNavLabelActive]}>{label}</Text>
+            </TouchableOpacity>
+          ))}
         </View>
         {!user && <View style={s.guestAuthRow}>
           <TouchableOpacity accessibilityRole="button" onPress={() => openAuth('login')} style={s.guestAuthButton}><Text style={s.guestAuthText}>Log in</Text></TouchableOpacity>
