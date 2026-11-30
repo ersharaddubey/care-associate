@@ -17,8 +17,14 @@ export default defineConfig(({ mode }) => {
       'process.env.EXPO_PUBLIC_API_URL': JSON.stringify(env.VITE_API_URL || 'https://server-beryl-three-35.vercel.app'),
     },
     resolve: {
+      dedupe: ['react', 'react-dom'],
       extensions: ['.web.js', '.web.jsx', '.mjs', '.js', '.jsx', '.json'],
       alias: [
+        { find: new RegExp('^react$'), replacement: path.resolve(root, 'node_modules/react/index.js') },
+        { find: new RegExp('^react/jsx-runtime$'), replacement: path.resolve(root, 'node_modules/react/jsx-runtime.js') },
+        { find: new RegExp('^react/jsx-dev-runtime$'), replacement: path.resolve(root, 'node_modules/react/jsx-dev-runtime.js') },
+        { find: new RegExp('^react-dom$'), replacement: path.resolve(root, 'node_modules/react-dom/index.js') },
+        { find: new RegExp('^react-native-svg$'), replacement: path.resolve(root, 'node_modules/react-native-svg') },
         { find: /^react-native$/, replacement: sh('react-native.js') },
         { find: '@react-native/assets-registry/registry', replacement: sh('assets-registry.js') },
         { find: 'expo-status-bar', replacement: sh('expo-status-bar.js') },
