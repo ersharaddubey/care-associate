@@ -670,7 +670,7 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
 
   return (
     <View className="ca-web-booking-page">
-      <View className="ca-web-card" className="ca-web-card" style={[s.card,{backgroundColor:C.p,borderColor:C.p,minHeight:118,justifyContent:'center',paddingVertical:24}]}>
+      <View className="ca-web-card" style={[s.card,{backgroundColor:C.p,borderColor:C.p,minHeight:118,justifyContent:'center',paddingVertical:24}]}>
        <Text style={{color:'#FFFFFF',fontSize:23,fontWeight:'800',letterSpacing:-0.3}}>Care that stays with you.</Text>
        <Text style={{color:'#EAF4FC',fontSize:14,marginTop:7,lineHeight:21}}>Hospital assistance, made simple.</Text>
      </View>
