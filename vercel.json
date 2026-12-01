@@ -1,8 +1,8 @@
 {
-  "buildCommand": "bash web-client/build.sh",
-  "installCommand": "true",
-  "outputDirectory": "dist",
   "rewrites": [
-    { "source": "/app/(.*)", "destination": "/app/index.html" }
+    {
+      "source": "/app/(.*)",
+      "destination": "/app/index.html"
+    }
   ]
 }
