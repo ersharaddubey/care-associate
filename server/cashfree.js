@@ -19,7 +19,7 @@ function verifyWebhookSignature(signature,timestamp,rawBody){
 async function createCashfreeOrder({orderId,amount,customerId,customerPhone,customerEmail}){
  const c=cashfreeConfig(),digits=String(customerPhone||'').replace(/\D/g,'').slice(-10);
  if(!/^\d{10}$/.test(digits))throw new Error('A valid 10-digit patient mobile number is required for Cashfree payment');
- const result=await cashfreeRequest('POST','/orders',{order_id:orderId,order_amount:Number(Number(amount).toFixed(2)),order_currency:'INR',customer_details:{customer_id:String(customerId).replace(/[^a-zA-Z0-9_-]/g,'').slice(0,50),customer_phone:digits,...(customerEmail?{customer_email:String(customerEmail).slice(0,100)}:{})},order_note:'Care Associate booking payment',order_meta:{return_url:`${String(process.env.WEB_APP_URL||'https://care-associate-website.vercel.app').replace(/\\/$/,'')}/app/?payment=return&order_id={order_id}`}});
+ const result=await cashfreeRequest('POST','/orders',{order_id:orderId,order_amount:Number(Number(amount).toFixed(2)),order_currency:'INR',customer_details:{customer_id:String(customerId).replace(/[^a-zA-Z0-9_-]/g,'').slice(0,50),customer_phone:digits,...(customerEmail?{customer_email:String(customerEmail).slice(0,100)}:{})},order_note:'Care Associate booking payment',order_meta:{return_url:`${String(process.env.WEB_APP_URL||'https://care-associate-website.vercel.app').replace(/\/$/,'')}/app/?payment=return&order_id={order_id}`}});
  if(!result.payment_session_id)throw new Error('Cashfree did not return a payment session');return {...result,environment:c.environment};
 }
 async function fetchCashfreeOrder(id){return cashfreeRequest('GET','/orders/'+encodeURIComponent(id));}
