@@ -735,9 +735,13 @@ app.get('/api/bookings/mine', auth('patient', 'helper', 'admin'), wrap(async (re
 }));
 
 app.get('/api/bookings/open', auth('helper'), wrap(async (req, res) => {
-  const list = await Booking.find({ status: 'pending', paymentStatus: 'paid', city: req.user.city, startTime: { $gte: new Date() } })
+  const cityKey=String(req.user.city||'').trim().toLowerCase();
+  const covered=new Set((req.user.hospitalCoverage||[]).filter(h=>String(h.city||'').trim().toLowerCase()===cityKey).map(h=>String(h.nameKey||h.name||'').trim().toLowerCase()).filter(Boolean));
+  if(!covered.size)return res.json([]);
+  const list = await Booking.find({ status: 'pending', paymentStatus: 'paid', city: cityKey, startTime: { $gte: new Date() } })
     .populate('patient', 'name').sort('startTime');
-  res.json(list);
+  const busy=await Booking.find({helper:req.user._id,status:{$in:BUSY},startTime:{$lt:new Date(Date.now()+240*60*60*1000)},endTime:{$gt:new Date()}}).select('startTime endTime').lean();
+  res.json(list.filter(b=>covered.has(String(b.hospital||'').trim().toLowerCase())&&!busy.some(x=>x.startTime<b.endTime&&x.endTime>b.startTime)));
 }));
 
 app.post('/api/bookings/:id/accept', auth('helper'), wrap(async (req, res) => {
@@ -748,6 +752,8 @@ app.post('/api/bookings/:id/accept', auth('helper'), wrap(async (req, res) => {
   if (String(req.user.city || '').trim().toLowerCase() !== String(b0.city || '').trim().toLowerCase()) {
     throw new Error('You can only accept jobs in your registered city');
   }
+  const covered=(req.user.hospitalCoverage||[]).some(h=>String(h.nameKey||h.name||'').trim().toLowerCase()===String(b0.hospital||'').trim().toLowerCase()&&String(h.city||'').trim().toLowerCase()===String(b0.city||'').trim().toLowerCase());
+  if(!covered)throw new Error('This hospital is not in your registered service coverage');
   const leaveDays = daysBetween(b0.startTime, b0.endTime);
   if (leaveDays.some((day) => (req.user.leaveDates || []).includes(day))) throw new Error('You have marked leave during this booking');
   if (b0.startTime < new Date()) throw new Error('This booking has already started');
@@ -761,6 +767,8 @@ app.post('/api/bookings/:id/accept', auth('helper'), wrap(async (req, res) => {
   if (!b) throw new Error('This booking is no longer available');
   await notifyBooking(b, b.patient, 'Care Associate confirmed', 'Your Care Associate has accepted the booking.');
   await notifyBooking(b, req.user._id, 'Booking accepted', 'You have accepted a patient booking.');
+  const remaining=await freeAssociates(b.city,b.startTime,b.endTime,undefined,b.hospital);
+  await Promise.all(remaining.filter(a=>String(a._id)!==String(req.user._id)).map(a=>notifyBooking(b,a._id,'Request no longer available','This patient request has been assigned to another Care Associate.')));
   res.json(b);
 }));
 
