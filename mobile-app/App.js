@@ -2350,19 +2350,28 @@ function Root() {
                 <Text style={{ color: C.pDark, fontSize: 22, fontWeight: '700' }}>×</Text>
               </TouchableOpacity>
             </View>
-            <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingBottom: 18 }} showsVerticalScrollIndicator={false}>
+            <ScrollView
+              style={{ flex: 1 }}
+              contentContainerStyle={s.drawerGrid}
+              showsVerticalScrollIndicator={false}
+            >
               {tabs.map(([id, icon, label]) => (
                 <TouchableOpacity
                   key={id}
                   accessibilityRole="button"
+                  accessibilityLabel={label}
+                  activeOpacity={0.82}
                   style={[s.drawerMenuItem, cur === id && s.drawerMenuItemActive]}
                   onPress={() => onTab(id)}
                 >
-                  <MenuIcon id={id} size={20} />
-                  <Text style={[s.drawerMenuLabel, cur === id && s.drawerMenuLabelActive]}>{label}</Text>
+                  <MenuIcon id={id} size={23} />
+                  <Text numberOfLines={2} style={[s.drawerMenuLabel, cur === id && s.drawerMenuLabelActive]}>{label}</Text>
                 </TouchableOpacity>
               ))}
             </ScrollView>
+            {user && <TouchableOpacity accessibilityRole="button" style={s.drawerLogout} onPress={logout}>
+              <MenuIcon id="logout" size={18} /><Text style={{ color: '#b91c1c', fontWeight: '700', marginLeft: 8 }}>Log out</Text>
+            </TouchableOpacity>}
             <View style={[s.bottomNav, { paddingBottom: Math.max(insets.bottom, 8) }]}>
               {(role === 'helper'
                 ? [['jobs', 'Home', 'Home'], ['mine', 'Booking System', 'Booking System'], ['profile', 'Profile', 'Profile']]
@@ -2377,9 +2386,6 @@ function Root() {
                 </TouchableOpacity>
               ))}
             </View>
-            {user && <TouchableOpacity accessibilityRole="button" style={s.drawerLogout} onPress={logout}>
-              <MenuIcon id="logout" size={18} /><Text style={{ color: '#b91c1c', fontWeight: '700', marginLeft: 8 }}>Log out</Text>
-            </TouchableOpacity>}
           </View>
         </View>
       </Modal>
