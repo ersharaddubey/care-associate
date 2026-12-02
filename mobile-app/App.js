@@ -11,8 +11,7 @@ import * as ImagePicker from 'expo-image-picker';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Constants from 'expo-constants';
 import * as Notifications from 'expo-notifications';
-import * as Location from 'expo-location';
-import { BookingTools, requestCareLocationPermissions, startCareLocationTracking, stopCareLocationTracking } from './Phase3';
+import { BookingTools } from './Phase3';
 import { CFPaymentGatewayService } from 'react-native-cashfree-pg-sdk';
 import { CFEnvironment, CFSession } from 'cashfree-pg-api-contract';
 
@@ -584,7 +583,6 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
   const [patientExperience, setPatientExperience] = useState(null);
   const [familyProfileId, setFamilyProfileId] = useState('');
   const [familyConsent,setFamilyConsent]=useState(false);
-  const [hospitalLocation,setHospitalLocation]=useState(null);
   const [payBusy, setPayBusy] = useState(false);
   const set = (k) => (v) => setF({ ...f, [k]: v });
   useEffect(() => { if (selectedService) setF(old => ({ ...old, service: selectedService })); }, [selectedService]);
@@ -600,21 +598,18 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
 
   useEffect(()=>{let live=true;if(!f.city.trim()){setHospitalOptions([]);return ()=>{live=false;};}api('/hospitals?city='+encodeURIComponent(f.city.trim())).then(r=>{if(live)setHospitalOptions(r.items||[]);}).catch(()=>{if(live)setHospitalOptions([]);});return()=>{live=false;};},[f.city]);
 
-  useEffect(()=>{let live=true;const timer=setTimeout(async()=>{if(!f.hospital.trim()||!f.city.trim()){setHospitalLocation(null);return;}try{const found=await Location.geocodeAsync(`${f.hospital}, ${f.city}`);if(live&&found?.[0])setHospitalLocation({latitude:found[0].latitude,longitude:found[0].longitude});else if(live)setHospitalLocation(null);}catch{if(live)setHospitalLocation(null);}},700);return()=>{live=false;clearTimeout(timer);};},[f.hospital,f.city]);
-
   useEffect(() => {
     if (!date || !validTime(time) || !f.city.trim()) { setPrice(null); setFree([]); return undefined; }
     let live = true;
     const t = setTimeout(() => {
       const r = range();
-      const loc = hospitalLocation ? `&latitude=${hospitalLocation.latitude}&longitude=${hospitalLocation.longitude}` : '';
-      const q = `startTime=${encodeURIComponent(r.startTime)}&endTime=${encodeURIComponent(r.endTime)}&city=${encodeURIComponent(f.city.trim())}&hospital=${encodeURIComponent(f.hospital.trim())}${loc}`;
+      const q = `startTime=${encodeURIComponent(r.startTime)}&endTime=${encodeURIComponent(r.endTime)}&city=${encodeURIComponent(f.city.trim())}&hospital=${encodeURIComponent(f.hospital.trim())}`;
       Promise.all([api('/price', 'POST', { ...r, bookingType }), api('/availability?' + q)])
         .then(([p, a]) => { if (live) { setPrice(p); setFree(a); setPick('any'); } })
         .catch((e) => { if (live) { setPrice(null); setFree([]); notify(e.message, true); } });
     }, 400);
     return () => { live = false; clearTimeout(t); };
-  }, [date, time, hours, bookingType, f.city, hospitalLocation?.latitude, hospitalLocation?.longitude]);
+  }, [date, time, hours, bookingType, f.city, f.hospital]);
 
   const bookingRequestRef = useRef({ fingerprint: '', key: '' });
   const book = async () => {
@@ -757,7 +752,7 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
             : <Text style={s.muted}>No one is free at this time. Send a request and you will be confirmed as soon as a {ROLE_NAME} accepts it.</Text>}
           {free.length > 0 && <>
             <TouchableOpacity style={s.opt} onPress={() => setPick('any')}><View style={{flexDirection:'row',alignItems:'center',gap:8}}><MenuIcon id="jobs" active={pick==='any'} size={18}/><Text>Any available</Text></View></TouchableOpacity>
-            {free.map((a) => <TouchableOpacity key={a.id} style={s.opt} onPress={() => setPick(a.id)}><View style={{flexDirection:'row',alignItems:'center',gap:8}}><MenuIcon id="profile" active={pick===a.id} size={18}/><Text style={{flex:1}}>{a.name} • {a.ratingAverage ? a.ratingAverage.toFixed(1)+' rating' : 'New'}{a.distanceKm!=null?` • ${a.distanceKm.toFixed(1)} km`:''}</Text></View></TouchableOpacity>)}
+            {free.map((a) => <TouchableOpacity key={a.id} style={s.opt} onPress={() => setPick(a.id)}><View style={{flexDirection:'row',alignItems:'center',gap:8}}><MenuIcon id="profile" active={pick===a.id} size={18}/><Text style={{flex:1}}>{a.name} • {a.ratingAverage ? a.ratingAverage.toFixed(1)+' rating' : 'New'}</Text></View></TouchableOpacity>)}
           </>}
         </View>
         <View className="ca-web-card" style={s.card}>
@@ -860,7 +855,7 @@ function MyBookings({ notify, isAssoc, tick, onRepeat }) {
     setList(visibleRows); syncLocalBookingReminders(visibleRows);
   }).catch((e) => notify(e.message, true));
   useEffect(() => { load(); const timer = setInterval(load, 20000); return () => clearInterval(timer); }, [tick]);
-  const act = async (id, what) => { try { if (what === 'start') { await requestCareLocationPermissions(); await api(`/bookings/${id}/start`, 'POST'); try { await startCareLocationTracking(id, API_URL); } catch (trackingError) { await api(`/bookings/${id}/end`, 'POST').catch(() => {}); throw trackingError; } } else if (what === 'cancel') { await api(`/bookings/${id}/cancel`, 'POST'); } else { await api(`/bookings/${id}/end`, 'POST'); await stopCareLocationTracking().catch(() => {}); } load(); } catch (e) { notify(e.message, true); load(); } };
+  const act = async (id, what) => { try { if (what === 'start') await api(`/bookings/${id}/start`, 'POST'); else if (what === 'cancel') await api(`/bookings/${id}/cancel`, 'POST'); else await api(`/bookings/${id}/end`, 'POST'); load(); } catch (e) { notify(e.message, true); load(); } };
   const markOnTheWay = id => api(`/bookings/${id}/on-the-way`,'POST').then(()=>{notify('Patient ko bataya: aap raste mein hain');load();}).catch(e=>notify(e.message,true));
   const submitReview = id => api(`/bookings/${id}/review`,'POST',{rating:Number(reviewRatings[id]||5),comment:reviewComments[id]||''}).then(()=>{notify('Review submitted');load();}).catch(e=>notify(e.message,true));
   const toggleDuty = (b, on) => {
@@ -922,9 +917,6 @@ function MyBookings({ notify, isAssoc, tick, onRepeat }) {
 // ---------- Care Associate: profile ----------
 function Profile({ user, setUser, notify, onDeleted }) {
   const [upi, setUpi] = useState(user.upiId || '');
-  const [matchingEnabled,setMatchingEnabled]=useState(!!user.matchingLocationEnabled);
-  const saveMatchingLocation=async()=>{try{const permission=await Location.requestForegroundPermissionsAsync();if(permission.status!=='granted')return notify('Location permission is required for distance-based matching',true);const pos=await Location.getCurrentPositionAsync({accuracy:Location.Accuracy.Balanced});await api('/me/matching-location','PUT',{latitude:pos.coords.latitude,longitude:pos.coords.longitude,consent:true});setMatchingEnabled(true);notify('Approximate service area saved for matching');}catch(e){notify(e.message,true);}};
-  const removeMatchingLocation=()=>api('/me/matching-location','DELETE').then(()=>{setMatchingEnabled(false);notify('Service-area location removed');}).catch(e=>notify(e.message,true));
   const saveUpi = () => {
     if (!UPI_RE.test(upi.trim())) return notify('Enter a valid UPI ID, for example name@bank', true);
     return api('/me/upi', 'POST', { upiId: upi.trim() }).then((u) => { setUser(u); notify('UPI ID saved. The admin will re-verify your account.'); }).catch((e) => notify(e.message, true));
@@ -952,7 +944,6 @@ function Profile({ user, setUser, notify, onDeleted }) {
         <Input placeholder="name@bank" autoCapitalize="none" autoCorrect={false} value={upi} onChangeText={setUpi} />
         <Btn title="Save UPI ID" onPress={saveUpi} />
       </View>
-      <View className="ca-web-card" style={s.card}><Text style={{fontWeight:'700'}}>Distance-based job matching (optional)</Text><Text style={s.muted}>Share your service area to help match nearby bookings. This is not live tracking.</Text><Btn title={matchingEnabled?'Refresh service area':'Share service area'} onPress={saveMatchingLocation}/>{matchingEnabled&&<Btn kind="alt" title="Remove saved location" onPress={removeMatchingLocation}/>}</View>
       <View className="ca-web-card" style={s.card}>
         <Text style={{ fontWeight: '700' }}>Masked Aadhaar card</Text>
         <Text style={s.muted}>{user.aadhaarUploaded ? `Uploaded on ${fmt(user.aadhaarAt)}` : 'Not uploaded yet'}</Text>
@@ -2228,7 +2219,7 @@ function Root() {
   const role = user ? user.role : 'guest';
   const tabs = TABS[role];
   const cur = tab && tabs.some((t) => t[0] === tab && t[0] !== 'login') ? tab : tabs[0][0];
-  const logout = async () => { setMenuOpen(false); try { await stopCareLocationTracking().catch(() => {}); const pushToken = await AsyncStorage.getItem('expoPushToken'); if (pushToken) await api('/push-token', 'DELETE', { expoPushToken: pushToken }).catch(() => {}); } finally { TOKEN = ''; await AsyncStorage.multiRemove(['token', 'expoPushToken']).catch(() => {}); setUser(null); setTab(null); setAuth(null); setPendingBook(false); } };
+  const logout = async () => { setMenuOpen(false); try { const pushToken = await AsyncStorage.getItem('expoPushToken'); if (pushToken) await api('/push-token', 'DELETE', { expoPushToken: pushToken }).catch(() => {}); } finally { TOKEN = ''; await AsyncStorage.multiRemove(['token', 'expoPushToken']).catch(() => {}); setUser(null); setTab(null); setAuth(null); setPendingBook(false); } };
   const onTab = (id) => {
     setMenuOpen(false);
     setServicePage(null);
