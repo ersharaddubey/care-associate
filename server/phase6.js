@@ -5,13 +5,6 @@ const { financialBreakdown } = require('./phase4');
 const safe = fn => (req,res,next) => Promise.resolve(fn(req,res,next)).catch(e => res.status(400).json({error:e.message}));
 const clean = (v, n) => String(v ?? '').trim().slice(0, n);
 const money = v => Math.round((Number(v) + Number.EPSILON) * 100) / 100;
-const validCoords = (lat, lon) => Number.isFinite(Number(lat)) && Number(lat) >= -90 && Number(lat) <= 90 && Number.isFinite(Number(lon)) && Number(lon) >= -180 && Number(lon) <= 180;
-const distanceKm = (a, b) => {
-  const rad = x => x * Math.PI / 180;
-  const dLat = rad(b.latitude - a.latitude), dLon = rad(b.longitude - a.longitude);
-  const x = Math.sin(dLat/2)**2 + Math.cos(rad(a.latitude))*Math.cos(rad(b.latitude))*Math.sin(dLon/2)**2;
-  return 6371 * 2 * Math.atan2(Math.sqrt(x), Math.sqrt(1-x));
-};
 
 function mountPhase6Routes(app, auth) {
   // Audit metadata only: never persist request bodies, identity documents, medical notes or tokens.
@@ -63,37 +56,26 @@ function mountPhase6Routes(app, auth) {
     next();
   });
 
-  // Consent-based approximate home/service-area coordinates for matching, not live tracking.
-  app.put('/api/me/matching-location', auth('helper'), safe(async (req,res) => {
-    if (!validCoords(req.body.latitude, req.body.longitude) || req.body.consent !== true) return res.status(400).json({error:'Valid coordinates and explicit consent are required'});
-    req.user.matchingLocation = { latitude:Number(req.body.latitude), longitude:Number(req.body.longitude), consentedAt:new Date() };
-    await req.user.save();
-    res.json({saved:true});
-  }));
-  app.delete('/api/me/matching-location', auth('helper'), safe(async (req,res) => {
-    req.user.matchingLocation = undefined;
-    await req.user.save();
-    res.json({removed:true});
-  }));
-
+  // Hospital coverage is the sole associate matching criterion; no user or associate GPS is collected.
   app.get('/api/matching/associates', auth('patient'), safe(async (req,res) => {
     const city = clean(req.query.city,80).toLowerCase();
+    const hospital = clean(req.query.hospital,160).toLowerCase();
     const start = new Date(req.query.startTime), end = new Date(req.query.endTime);
-    if (!city || !Number.isFinite(start.getTime()) || !Number.isFinite(end.getTime()) || end <= start || end-start > 240*3600000) return res.status(400).json({error:'Valid city, startTime and endTime are required'});
+    if (!city || !hospital || !Number.isFinite(start.getTime()) || !Number.isFinite(end.getTime()) || end <= start || end-start > 240*3600000) {
+      return res.status(400).json({error:'Valid hospital, city, startTime and endTime are required'});
+    }
     const days=[]; const day=new Date(start); day.setHours(0,0,0,0);
     while(day<end && days.length<11){days.push(day.toISOString().slice(0,10));day.setDate(day.getDate()+1);}
-    const candidates=await User.find({role:'helper',verified:true,isSuspended:{$ne:true},available:{$ne:false},city,leaveDates:{$nin:days}}).select('name city ratingAverage ratingCount matchingLocation');
+    const candidates=await User.find({
+      role:'helper',verified:true,isSuspended:{$ne:true},available:{$ne:false},leaveDates:{$nin:days},
+      hospitalCoverage:{$elemMatch:{nameKey:hospital,city}}
+    }).select('name city ratingAverage ratingCount');
     const busy=await Booking.find({helper:{$in:candidates.map(x=>x._id)},status:{$in:['accepted','on_the_way','ongoing']},startTime:{$lt:end},endTime:{$gt:start}}).distinct('helper');
     const busySet=new Set(busy.map(String));
-    const hasHospital=validCoords(req.query.latitude,req.query.longitude);
-    const rows=candidates.filter(x=>!busySet.has(String(x._id))).map(x=>{
-      const km=hasHospital&&x.matchingLocation?.latitude!=null?distanceKm({latitude:Number(req.query.latitude),longitude:Number(req.query.longitude)},x.matchingLocation):null;
-      return {id:x._id,name:x.name,city:x.city,ratingAverage:x.ratingAverage||0,ratingCount:x.ratingCount||0,distanceKm:km,availability:true};
-    }).sort((a,b)=>{
-      if(a.distanceKm!=null&&b.distanceKm!=null&&a.distanceKm!==b.distanceKm)return a.distanceKm-b.distanceKm;
-      return b.ratingAverage-a.ratingAverage || b.ratingCount-a.ratingCount;
-    });
-    res.json({associates:rows,distance:'straight-line estimate; road distance and travel time are not provided'});
+    const rows=candidates.filter(x=>!busySet.has(String(x._id))).map(x=>({
+      id:x._id,name:x.name,city:x.city,ratingAverage:x.ratingAverage||0,ratingCount:x.ratingCount||0,availability:true
+    })).sort((a,b)=>b.ratingAverage-a.ratingAverage||b.ratingCount-a.ratingCount);
+    res.json({associates:rows,matching:'hospital coverage and availability'});
   }));
 
   app.post('/api/bookings/:id/on-the-way', auth('helper'), safe(async (req,res) => {
@@ -190,4 +172,4 @@ function mountPhase6Routes(app, auth) {
     res.json({currency:'INR',bookings:bookings.length,totals:Object.fromEntries(Object.entries(totals).map(([k,v])=>[k,money(v)])),payouts:{pending:sum('pending'),paid:sum('paid')},records:payouts});
   }));
 }
-module.exports={mountPhase6Routes,distanceKm};
+module.exports={mountPhase6Routes};
