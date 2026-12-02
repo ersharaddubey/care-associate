@@ -2363,6 +2363,20 @@ function Root() {
                 </TouchableOpacity>
               ))}
             </ScrollView>
+            <View style={[s.bottomNav, { paddingBottom: Math.max(insets.bottom, 8) }]}>
+              {(role === 'helper'
+                ? [['jobs', 'Home', 'Home'], ['mine', 'Booking System', 'Booking System'], ['profile', 'Profile', 'Profile']]
+                : role === 'admin'
+                  ? [['overview', 'Home', 'Home'], ['bookings', 'Booking System', 'Booking System'], ['profile', 'Profile', 'Profile']]
+                  : [['new', 'Home', 'Home'], ['mine', 'Booking System', 'Booking System'], ['profile', 'Profile', 'Profile']]
+              ).map(([id, icon, label]) => (
+                <TouchableOpacity key={id} accessibilityRole="button" onPress={() => onTab(id)} style={s.bottomNavItem}>
+                  <MenuIcon id={id} active={cur === id} size={19} />
+                  <Text style={[s.bottomNavLabel, cur === id && s.bottomNavLabelActive]}>{label}</Text>
+                  {cur === id && <View style={s.bottomNavIndicator} />}
+                </TouchableOpacity>
+              ))}
+            </View>
             {user && <TouchableOpacity accessibilityRole="button" style={s.drawerLogout} onPress={logout}>
               <MenuIcon id="logout" size={18} /><Text style={{ color: '#b91c1c', fontWeight: '700', marginLeft: 8 }}>Log out</Text>
             </TouchableOpacity>}
