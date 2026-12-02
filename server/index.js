@@ -142,7 +142,7 @@ const cleanText = (value, max) => String(value || '').trim().slice(0, max);
 
 const sign = (u) => jwt.sign({ id: u._id }, process.env.JWT_SECRET, { expiresIn: '30d' });
 const pub = (u) => ({
-  id: u._id, name: u.name, phone: u.phone, role: u.role, adminPermissions:u.adminPermissions, city: u.city, verified: u.verified, isSuspended: !!u.isSuspended, ratingAverage: u.ratingAverage || 0, ratingCount: u.ratingCount || 0, matchingLocationEnabled: !!u.matchingLocation?.consentedAt,
+  id: u._id, name: u.name, phone: u.phone, role: u.role, adminPermissions:u.adminPermissions, city: u.city, address:u.address||'', hospitalCoverage:u.hospitalCoverage||[], verified: u.verified, isSuspended: !!u.isSuspended, ratingAverage: u.ratingAverage || 0, ratingCount: u.ratingCount || 0, matchingLocationEnabled: !!u.matchingLocation?.consentedAt,
   available: u.available !== false, leaveDates: u.leaveDates || [], referralCode: u.referralCode || '', permanentCouponCode: u.permanentCouponCode || '', referralRewardBalance: Number(u.referralRewardBalance || 0), couponCommissionBalance: Number(u.couponCommissionBalance || 0),
   email: u.email || '', emailVerified: !!u.emailVerified, upiId: u.upiId || '', aadhaarUploaded: !!u.aadhaarUploaded, aadhaarAt: u.aadhaarAt, language: u.language || 'en',
 });
@@ -437,6 +437,23 @@ app.patch('/api/admin/documents/:id/review', auth('admin'), wrap(async (req,res)
  doc.reviewedAt=new Date();
  await doc.save();
  res.json({document:publicDocument(doc)});
+}));
+
+
+app.put('/api/me/profile', auth('patient','helper'), wrap(async (req,res) => {
+  const name=cleanText(req.body.name,80), city=cleanText(req.body.city,80).toLowerCase();
+  if(!name||!city)throw new Error('Full name and city are required');
+  req.user.name=name;req.user.city=city;req.user.address=cleanText(req.body.address,300);req.user.language=req.body.language==='hi'?'hi':'en';
+  if(req.user.role==='helper'){
+    const upiId=cleanText(req.body.upiId,256), coverage=Array.isArray(req.body.hospitalCoverage)?req.body.hospitalCoverage:[];
+    if(!UPI_RE.test(upiId))throw new Error('Please enter a valid UPI ID (for example name@bank)');
+    if(!coverage.length||coverage.length>20)throw new Error('Add between 1 and 20 covered hospitals');
+    const normalized=coverage.map(h=>({name:cleanText(h?.name,160),nameKey:cleanText(h?.name,160).toLowerCase(),city:cleanText(h?.city,80).toLowerCase(),address:cleanText(h?.address,300)}));
+    if(normalized.some(h=>!h.name||!h.city))throw new Error('Every covered hospital needs a name and city');
+    if(upiId!==req.user.upiId)req.user.verified=false;
+    req.user.upiId=upiId;req.user.hospitalCoverage=normalized;
+  }
+  await req.user.save();res.json(pub(req.user));
 }));
 
 // ---------- Care Associate: profile, availability ----------
