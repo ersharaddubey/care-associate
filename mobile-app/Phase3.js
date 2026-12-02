@@ -1,99 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, TextInput, TouchableOpacity, Linking, Platform, Alert } from 'react-native';
+import { View, Text, TextInput, TouchableOpacity, Linking, Alert } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import * as Location from 'expo-location';
-import * as TaskManager from 'expo-task-manager';
-import * as Notifications from 'expo-notifications';
-
-const LOCATION_TASK = 'care-associate-duty-location';
-
-TaskManager.defineTask(LOCATION_TASK, async ({ data, error }) => {
-  if (error || !data?.locations?.length) return;
-  const latest = data.locations[data.locations.length - 1];
-  try {
-    const [baseUrl, token, bookingId] = await Promise.all([
-      AsyncStorage.getItem('careApiUrl'),
-      AsyncStorage.getItem('token'),
-      AsyncStorage.getItem('careActiveBookingId'),
-    ]);
-    if (!baseUrl || !token || !bookingId) {
-      if (await Location.hasStartedLocationUpdatesAsync(LOCATION_TASK)) await Location.stopLocationUpdatesAsync(LOCATION_TASK);
-      return;
-    }
-    const response = await fetch(baseUrl + '/api/bookings/' + bookingId + '/location', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
-      body: JSON.stringify({
-        latitude: latest.coords.latitude,
-        longitude: latest.coords.longitude,
-        accuracy: latest.coords.accuracy,
-        heading: latest.coords.heading,
-        speed: latest.coords.speed,
-      }),
-    });
-    // Server rejects updates as soon as duty ends, so stop the native task too.
-    if (!response.ok) {
-      await Location.stopLocationUpdatesAsync(LOCATION_TASK);
-      await AsyncStorage.multiRemove(['careActiveBookingId', 'careApiUrl']);
-    }
-  } catch (_) {
-    // Keep the task registered during temporary network outages; next location retries.
-  }
-});
-
-export async function requestCareLocationPermissions() {
-  const accepted = await new Promise((resolve) => Alert.alert(
-    'Live location during active duty',
-    'Share your live location with the patient while you are on duty? Sharing stops when you end duty.',
-    [{ text: 'Not now', style: 'cancel', onPress: () => resolve(false) }, { text: 'Continue', onPress: () => resolve(true) }],
-    { cancelable: false }
-  ));
-  if (!accepted) throw new Error('Enable location sharing to start duty.');
-  if (Platform.OS === 'android') {
-    await Notifications.setNotificationChannelAsync('booking-updates', { name: 'Booking updates', importance: Notifications.AndroidImportance.HIGH, vibrationPattern: [0, 250, 250, 250] });
-    const current = await Notifications.getPermissionsAsync();
-    const notificationStatus = current.status === 'granted' ? 'granted' : (await Notifications.requestPermissionsAsync()).status;
-    if (notificationStatus !== 'granted') throw new Error('Allow notifications to start duty.');
-  }
-  const foreground = await Location.requestForegroundPermissionsAsync();
-  if (foreground.status !== 'granted') throw new Error('Allow location access to start duty.');
-  const background = await Location.requestBackgroundPermissionsAsync();
-  if (background.status !== 'granted') throw new Error('Allow background location in Settings to share location while on duty.');
-  return true;
-}
-
-export async function startCareLocationTracking(bookingId, apiUrl) {
-  const activeId = await AsyncStorage.getItem('careActiveBookingId');
-  const already = await Location.hasStartedLocationUpdatesAsync(LOCATION_TASK);
-  if (already && activeId === String(bookingId)) return;
-  if (already) await Location.stopLocationUpdatesAsync(LOCATION_TASK);
-  await requestCareLocationPermissions();
-  await AsyncStorage.setItem('careActiveBookingId', String(bookingId));
-  await AsyncStorage.setItem('careApiUrl', apiUrl);
-  await Location.startLocationUpdatesAsync(LOCATION_TASK, {
-    accuracy: Location.Accuracy.Balanced,
-    timeInterval: 15000,
-    distanceInterval: 50,
-    deferredUpdatesInterval: 15000,
-    pausesUpdatesAutomatically: false,
-    showsBackgroundLocationIndicator: true,
-    foregroundService: Platform.OS === 'android' ? {
-      notificationTitle: 'Care Associate is on duty',
-      notificationBody: 'Live location is shared with the patient until duty ends.',
-      notificationColor: '#1A66B8',
-      killServiceOnDestroy: true,
-    } : undefined,
-  });
-}
-
-export async function stopCareLocationTracking() {
-  if (await Location.hasStartedLocationUpdatesAsync(LOCATION_TASK)) {
-    await Location.stopLocationUpdatesAsync(LOCATION_TASK);
-  }
-  await AsyncStorage.multiRemove(['careActiveBookingId', 'careApiUrl']);
-}
-
 
 function ActionIcon({ name, size = 18, color = '#0F4C8A' }) {
   const paths = {
@@ -114,43 +21,20 @@ export function BookingTools({ booking, isAssoc, api, apiUrl, notify }) {
   const [chatOpen, setChatOpen] = useState(false);
   const [messages, setMessages] = useState([]);
   const [draft, setDraft] = useState('');
-  const [location, setLocation] = useState(null);
   const [sending, setSending] = useState(false);
   const [etaMinutes, setEtaMinutes] = useState(String(booking.etaMinutes || 20));
   const otherPhone = isAssoc ? booking.patient?.phone : booking.helper?.phone;
   const canChat = ['accepted', 'on_the_way', 'ongoing'].includes(booking.status);
-  const canTrack = booking.status === 'ongoing';
 
   const loadChat = async () => {
     try { setMessages(await api('/bookings/' + booking._id + '/chat')); } catch (_) {}
   };
-  const loadLocation = async () => {
-    try {
-      const result = await api('/bookings/' + booking._id + '/location');
-      setLocation(result.active ? result.location : null);
-    } catch (_) {}
-  };
-
-  useEffect(() => {
-    if (isAssoc && canTrack) {
-      startCareLocationTracking(booking._id, apiUrl).catch((e) => notify(e.message, true));
-    }
-    if (isAssoc && !canTrack) AsyncStorage.getItem('careActiveBookingId').then((activeId) => { if (activeId === String(booking._id)) return stopCareLocationTracking(); }).catch(() => {});
-  }, [booking._id, booking.status, isAssoc]);
-
   useEffect(() => {
     if (!chatOpen) return undefined;
     loadChat();
     const timer = setInterval(loadChat, 5000);
     return () => clearInterval(timer);
   }, [chatOpen, booking._id]);
-
-  useEffect(() => {
-    if (!canTrack || isAssoc) return undefined;
-    loadLocation();
-    const timer = setInterval(loadLocation, 15000);
-    return () => clearInterval(timer);
-  }, [canTrack, isAssoc, booking._id]);
 
   const myId = isAssoc ? booking.helper?._id : booking.patient?._id;
   const updateEta = async () => {
@@ -180,9 +64,6 @@ export function BookingTools({ booking, isAssoc, api, apiUrl, notify }) {
         {!!otherPhone && <TouchableOpacity onPress={() => Linking.openURL('tel:' + otherPhone).catch(() => Alert.alert('Call', otherPhone))} style={{ backgroundColor: '#0F4C8A', padding: 10, borderRadius: 8 }}>
           <View style={{flexDirection:'row',alignItems:'center',gap:6}}><ActionIcon name="phone" color="#FFFFFF"/><Text style={{ color: '#fff', fontWeight: '600' }}>Call {isAssoc ? 'patient' : 'associate'}</Text></View>
         </TouchableOpacity>}
-        {!isAssoc && canTrack && <TouchableOpacity onPress={loadLocation} style={{ backgroundColor: '#0F4C8A', padding: 10, borderRadius: 8 }}>
-          <View style={{flexDirection:'row',alignItems:'center',gap:6}}><ActionIcon name="pin" color="#FFFFFF"/><Text style={{ color: '#fff', fontWeight: '600' }}>Refresh location</Text></View>
-        </TouchableOpacity>}
       </View>
 
       {chatOpen && <View style={{ backgroundColor: '#F3F7FC', borderRadius: 10, padding: 10, marginTop: 8 }}>
@@ -209,18 +90,6 @@ export function BookingTools({ booking, isAssoc, api, apiUrl, notify }) {
         </View>
       </View>}
       {!isAssoc && booking.etaMinutes > 0 && ['accepted', 'ongoing'].includes(booking.status) && <Text style={{ color: '#1A66B8', fontWeight: '700', marginTop: 8 }}>ETA: {booking.etaMinutes} minutes • updated {timeLabel(booking.etaUpdatedAt)}</Text>}
-      {!isAssoc && canTrack && <View style={{ backgroundColor: '#F3F7FC', borderRadius: 8, padding: 10, marginTop: 8 }}>
-        <Text style={{ fontWeight: '700' }}>Live location</Text>
-        {location
-          ? <>
-            <Text style={{ color: '#5B6B80', fontSize: 12 }}>Updated {timeLabel(location.updatedAt)}</Text>
-            <Text style={{ color: '#5B6B80', fontSize: 12 }}>Accuracy {location.accuracy ? Math.round(location.accuracy) + ' m' : 'Not available'}</Text>
-            <TouchableOpacity onPress={() => Linking.openURL('https://www.google.com/maps/search/?api=1&query=' + location.latitude + ',' + location.longitude)}>
-              <Text style={{ color: '#0F4C8A', fontWeight: '700', marginTop: 5 }}>Open in Maps</Text>
-            </TouchableOpacity>
-          </>
-          : <Text style={{ color: '#5B6B80', fontSize: 12 }}>Waiting for location update.</Text>}
-      </View>}
     </View>
   );
 }
