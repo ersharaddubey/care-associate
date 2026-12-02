@@ -2239,15 +2239,15 @@ function Root() {
             <MenuIcon id="menu" size={22} />
           </TouchableOpacity>
         </View>
-        <View className="ca-web-nav" accessibilityRole="navigation">
+        {Platform.OS === 'web' && <View className="ca-web-nav" accessibilityRole="navigation">
           {tabs.filter(([id]) => id !== 'login' && id !== 'register').map(([id, icon, label]) => (
             <TouchableOpacity key={id} className={cur === id ? 'ca-web-nav-active' : 'ca-web-nav-link'} accessibilityRole="button" onPress={() => onTab(id)} style={[s.webNavItem, cur === id && s.webNavItemActive]}>
               <MenuIcon id={id} active={cur === id} size={17} />
               <Text style={[s.webNavLabel, cur === id && s.webNavLabelActive]}>{label}</Text>
             </TouchableOpacity>
           ))}
-        </View>
-        {!user && <View style={s.guestAuthRow}>
+        </View>}
+        {Platform.OS === 'web' && !user && <View style={s.guestAuthRow}>
           <TouchableOpacity accessibilityRole="button" onPress={() => openAuth('login')} style={s.guestAuthButton}><Text style={s.guestAuthText}>Log in</Text></TouchableOpacity>
           <TouchableOpacity accessibilityRole="button" onPress={() => openAuth('register')} style={[s.guestAuthButton, s.guestRegisterButton]}><Text style={[s.guestAuthText, { color: '#FFFFFF' }]}>Create account</Text></TouchableOpacity>
         </View>}
