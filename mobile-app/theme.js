@@ -143,24 +143,30 @@ const s = StyleSheet.create({
     shadowColor: C.p, shadowOpacity: 0.3, shadowRadius: 10, shadowOffset: { width: 0, height: 5 }, elevation: 8,
   },
 
-  // Screenshot-matched full-height menu: compact icon tiles with labels below.
-  drawerBackdrop: { flex: 1, backgroundColor: 'rgba(22,50,86,0.08)' },
+  // Full-screen menu with a responsive two-column grid of soft glass feature cards.
+  drawerBackdrop: { flex: 1, backgroundColor: 'rgba(16,36,61,0.24)' },
   drawer: {
-    width: '100%', maxWidth: '100%', flex: 1, alignSelf: 'stretch', backgroundColor: '#FFFFFF',
+    width: '100%', maxWidth: '100%', flex: 1, alignSelf: 'stretch', backgroundColor: '#F7FAFE',
     borderWidth: 0, paddingHorizontal: 16, paddingTop: 8, borderBottomLeftRadius: 28, borderBottomRightRadius: 28,
     elevation: 12, shadowColor: '#10243D', shadowOpacity: 0.10, shadowRadius: 16,
     shadowOffset: { width: 0, height: 5 },
   },
-  drawerHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingBottom: 12, borderBottomWidth: 1, borderBottomColor: '#EDF1F6', marginBottom: 8, marginTop: 4 },
+  drawerHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingBottom: 14, borderBottomWidth: 1, borderBottomColor: '#E5ECF5', marginBottom: 12, marginTop: 4 },
   drawerBrand: { flexDirection: 'row', alignItems: 'center', flex: 1 },
   drawerTitle: { color: '#14233A', fontSize: 20, fontWeight: '800', marginBottom: 3, marginTop: 0, textAlign: 'left' },
   drawerClose: { width: 40, height: 40, borderRadius: 14, backgroundColor: C.pSoft, alignItems: 'center', justifyContent: 'center' },
-  drawerMenuItem: { width: 66, minHeight: 43, alignItems: 'flex-start', justifyContent: 'center', marginVertical: 0 },
-  drawerMenuItemActive: { opacity: 1 },
-  drawerMenuLabel: { color: '#182536', fontSize: 11, lineHeight: 13, fontWeight: '500', marginTop: 1 },
+  drawerGrid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', alignContent: 'flex-start', paddingBottom: 14, rowGap: 12 },
+  drawerMenuItem: {
+    width: '48.2%', minHeight: 104, paddingHorizontal: 10, paddingVertical: 12, marginBottom: 0,
+    alignItems: 'center', justifyContent: 'center', borderRadius: 18, backgroundColor: 'rgba(255,255,255,0.92)',
+    borderWidth: 1, borderColor: '#E1EAF4', shadowColor: '#183B61', shadowOpacity: 0.06,
+    shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 2,
+  },
+  drawerMenuItemActive: { backgroundColor: '#EAF3FD', borderColor: '#8DBBE8', borderWidth: 1.5 },
+  drawerMenuLabel: { color: '#26384D', fontSize: 12, lineHeight: 16, fontWeight: '700', marginTop: 8, textAlign: 'center' },
   drawerMenuLabelActive: { color: C.pDark, fontWeight: '800' },
   drawerIcon: { width: 36, fontSize: 16 },
-  drawerLogout: { borderTopWidth: 1, borderTopColor: C.line, paddingTop: 18, paddingBottom: 16, marginTop: 12 },
+  drawerLogout: { flexDirection: 'row', alignItems: 'center', borderTopWidth: 1, borderTopColor: C.line, paddingTop: 10, paddingBottom: 10, marginTop: 2 },
 
   support: { backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: C.line, borderRadius: 20 },
   authOverlay: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(238,243,249,0.98)', zIndex: 10 },
