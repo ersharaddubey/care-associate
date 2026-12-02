@@ -12,7 +12,6 @@ const { mountEmailAuthRoutes } = require('./emailAuth');
 const { calculatePrice, calculateTokenPrice } = require('./pricing');
 const { createCashfreeOrder, fetchCashfreeOrder, verifyWebhookSignature } = require('./cashfree');
 const { sendPushToUser, notifyBooking } = require('./notifications');
-const { distanceKm } = require('./phase6');
 const { uploadAadhaar, uploadPrivateDocument, deleteAadhaar, deletePrivateDocument, downloadAadhaar } = require('./cloudinary');
 
 const app = express();
@@ -142,7 +141,7 @@ const cleanText = (value, max) => String(value || '').trim().slice(0, max);
 
 const sign = (u) => jwt.sign({ id: u._id }, process.env.JWT_SECRET, { expiresIn: '30d' });
 const pub = (u) => ({
-  id: u._id, name: u.name, phone: u.phone, role: u.role, adminPermissions:u.adminPermissions, city: u.city, verified: u.verified, isSuspended: !!u.isSuspended, ratingAverage: u.ratingAverage || 0, ratingCount: u.ratingCount || 0, matchingLocationEnabled: !!u.matchingLocation?.consentedAt,
+  id: u._id, name: u.name, phone: u.phone, role: u.role, adminPermissions:u.adminPermissions, city: u.city, address:u.address||'', hospitalCoverage:u.hospitalCoverage||[], verified: u.verified, isSuspended: !!u.isSuspended, ratingAverage: u.ratingAverage || 0, ratingCount: u.ratingCount || 0,
   available: u.available !== false, leaveDates: u.leaveDates || [], referralCode: u.referralCode || '', permanentCouponCode: u.permanentCouponCode || '', referralRewardBalance: Number(u.referralRewardBalance || 0), couponCommissionBalance: Number(u.couponCommissionBalance || 0),
   email: u.email || '', emailVerified: !!u.emailVerified, upiId: u.upiId || '', aadhaarUploaded: !!u.aadhaarUploaded, aadhaarAt: u.aadhaarAt, language: u.language || 'en',
 });
@@ -200,7 +199,7 @@ function parseRange(s, e) {
 }
 
 // Verified + switched ON + not on leave + no overlapping job
-async function freeAssociates(city, start, end, hospitalLocation, hospitalName) {
+async function freeAssociates(city, start, end, hospitalName) {
   const days = daysBetween(start, end);
   const hospitalKey = String(hospitalName || '').trim().toLowerCase();
   const list = await User.find({
@@ -214,14 +213,7 @@ async function freeAssociates(city, start, end, hospitalLocation, hospitalName) 
     startTime: { $lt: end }, endTime: { $gt: start },
   }).distinct('helper');
   const busySet = new Set(busy.map(String));
-  return list.filter((u) => !busySet.has(String(u._id))).sort((a, b) => {
-    if (hospitalLocation) {
-      const da = a.matchingLocation?.latitude != null ? distanceKm(hospitalLocation, a.matchingLocation) : Infinity;
-      const db = b.matchingLocation?.latitude != null ? distanceKm(hospitalLocation, b.matchingLocation) : Infinity;
-      if (da !== db) return da - db;
-    }
-    return (Number(b.ratingAverage || 0) - Number(a.ratingAverage || 0)) || (Number(b.ratingCount || 0) - Number(a.ratingCount || 0));
-  });
+  return list.filter((u) => !busySet.has(String(u._id))).sort((a, b) => (Number(b.ratingAverage || 0) - Number(a.ratingAverage || 0)) || (Number(b.ratingCount || 0) - Number(a.ratingCount || 0)));
 }
 
 // ---------- Auth ----------
@@ -315,8 +307,8 @@ app.delete('/api/me/account', auth('patient','helper'), wrap(async (req,res) => 
   await PrivateDocument.deleteMany({ owner: userId });
   const bookingFilter = req.user.role === 'patient' ? { patient: userId } : { helper: userId };
   const bookingAnonymisation = req.user.role === 'patient'
-    ? { $set: { patient: null, patientProfile: null, details: '', chatMessages: [], handoverNote: '', liveLocation: null }, $unset: { 'statusHistory.$[].actor': 1, 'visitChecklist.$[].checkedBy': 1 } }
-    : { $set: { helper: null, details: '', chatMessages: [], handoverNote: '', liveLocation: null }, $unset: { 'statusHistory.$[].actor': 1, 'visitChecklist.$[].checkedBy': 1 } };
+    ? { $set: { patient: null, patientProfile: null, details: '', chatMessages: [], handoverNote: '' }, $unset: { 'statusHistory.$[].actor': 1, 'visitChecklist.$[].checkedBy': 1 } }
+    : { $set: { helper: null, details: '', chatMessages: [], handoverNote: '' }, $unset: { 'statusHistory.$[].actor': 1, 'visitChecklist.$[].checkedBy': 1 } };
   await db.collection('bookings').updateMany(bookingFilter, bookingAnonymisation);
   await db.collection('payouts').updateMany({ helper: userId }, { $set: { helper: null } });
   await db.collection('auditlogs').updateMany({ actor: userId }, { $set: { actor: null } });
@@ -439,6 +431,23 @@ app.patch('/api/admin/documents/:id/review', auth('admin'), wrap(async (req,res)
  res.json({document:publicDocument(doc)});
 }));
 
+
+app.put('/api/me/profile', auth('patient','helper'), wrap(async (req,res) => {
+  const name=cleanText(req.body.name,80), city=cleanText(req.body.city,80).toLowerCase();
+  if(!name||!city)throw new Error('Full name and city are required');
+  req.user.name=name;req.user.city=city;req.user.address=cleanText(req.body.address,300);req.user.language=req.body.language==='hi'?'hi':'en';
+  if(req.user.role==='helper'){
+    const upiId=cleanText(req.body.upiId,256), coverage=Array.isArray(req.body.hospitalCoverage)?req.body.hospitalCoverage:[];
+    if(!UPI_RE.test(upiId))throw new Error('Please enter a valid UPI ID (for example name@bank)');
+    if(!coverage.length||coverage.length>20)throw new Error('Add between 1 and 20 covered hospitals');
+    const normalized=coverage.map(h=>({name:cleanText(h?.name,160),nameKey:cleanText(h?.name,160).toLowerCase(),city:cleanText(h?.city,80).toLowerCase(),address:cleanText(h?.address,300)}));
+    if(normalized.some(h=>!h.name||!h.city))throw new Error('Every covered hospital needs a name and city');
+    if(upiId!==req.user.upiId)req.user.verified=false;
+    req.user.upiId=upiId;req.user.hospitalCoverage=normalized;
+  }
+  await req.user.save();res.json(pub(req.user));
+}));
+
 // ---------- Care Associate: profile, availability ----------
 app.post('/api/me/upi', auth('helper'), wrap(async (req, res) => {
   const upiId = String(req.body.upiId || '').trim();
@@ -515,7 +524,7 @@ app.get('/api/availability', wrap(async (req, res) => {
   if (!city) throw new Error('Please provide a city');
   const [start, end] = parseRange(req.query.startTime, req.query.endTime);
   const hospital = cleanText(req.query.hospital,160);
-  const free = await freeAssociates(city, start, end, undefined, hospital);
+  const free = await freeAssociates(city, start, end, hospital);
   res.json(free.map((u) => ({ id: u._id, name: u.name })));
 }));
 
@@ -543,7 +552,7 @@ app.post('/api/bookings/create-payment', auth('patient'), wrap(async (req, res) 
   const end=bookingType==='token'?new Date(validatedStart.getTime()+3600000):new Date(req.body.endTime);
   if(bookingType==='hourly')parseRange(validatedStart,end);
   const price=bookingType==='token'?calculateTokenPrice():calculatePrice(validatedStart,end);
-  const free=await freeAssociates(city,validatedStart,end,undefined,hospital);
+  const free=await freeAssociates(city,validatedStart,end,hospital);
   const chosen=helperId?free.find(u=>String(u._id)===String(helperId)):free[0];
   if(helperId&&!chosen)throw new Error('This Care Associate is not free at that time');
 
@@ -667,7 +676,7 @@ async function syncCashfreePayment(orderId) {
       if (booking.helper) {
         await notifyBooking(booking, booking.helper, 'New paid booking', 'A patient booking has been confirmed for you.');
       } else {
-        const available = await freeAssociates(booking.city, booking.startTime, booking.endTime, undefined, booking.hospital);
+        const available = await freeAssociates(booking.city, booking.startTime, booking.endTime, booking.hospital);
         await Promise.all(available.map((associate) => notifyBooking(booking, associate._id, 'New patient request', `A paid booking is available at ${booking.hospital}, ${booking.city}. Open Jobs to review it.`)));
       }
     }
@@ -767,7 +776,7 @@ app.post('/api/bookings/:id/accept', auth('helper'), wrap(async (req, res) => {
   if (!b) throw new Error('This booking is no longer available');
   await notifyBooking(b, b.patient, 'Care Associate confirmed', 'Your Care Associate has accepted the booking.');
   await notifyBooking(b, req.user._id, 'Booking accepted', 'You have accepted a patient booking.');
-  const remaining=await freeAssociates(b.city,b.startTime,b.endTime,undefined,b.hospital);
+  const remaining=await freeAssociates(b.city,b.startTime,b.endTime,b.hospital);
   await Promise.all(remaining.filter(a=>String(a._id)!==String(req.user._id)).map(a=>notifyBooking(b,a._id,'Request no longer available','This patient request has been assigned to another Care Associate.')));
   res.json(b);
 }));
@@ -814,36 +823,6 @@ app.post('/api/bookings/:id/chat', auth('patient', 'helper', 'admin'), wrap(asyn
   res.json({ ...saved.toObject(), sender: { _id: req.user._id, name: req.user.name, role: req.user.role } });
 }));
 
-// ---------- Private live location: helper publishes only while duty is active ----------
-app.post('/api/bookings/:id/location', auth('helper'), wrap(async (req, res) => {
-  const booking = await Booking.findOne({ _id: req.params.id, helper: req.user._id, status: 'ongoing', paymentStatus: 'paid' });
-  if (!booking) throw new Error('Live location is available only during your active duty');
-  const latitude = Number(req.body.latitude), longitude = Number(req.body.longitude);
-  if (!Number.isFinite(latitude) || latitude < -90 || latitude > 90 || !Number.isFinite(longitude) || longitude < -180 || longitude > 180) {
-    throw new Error('Invalid location coordinates');
-  }
-  booking.liveLocation = {
-    latitude, longitude,
-    accuracy: Number.isFinite(Number(req.body.accuracy)) ? Number(req.body.accuracy) : undefined,
-    heading: Number.isFinite(Number(req.body.heading)) ? Number(req.body.heading) : undefined,
-    speed: Number.isFinite(Number(req.body.speed)) ? Number(req.body.speed) : undefined,
-    updatedAt: new Date(),
-  };
-  await booking.save();
-  res.json({ updated: true, updatedAt: booking.liveLocation.updatedAt });
-}));
-
-app.get('/api/bookings/:id/location', auth('patient', 'helper', 'admin'), wrap(async (req, res) => {
-  const booking = await Booking.findById(req.params.id);
-  if (!booking || ![String(booking.patient), String(booking.helper)].includes(String(req.user._id))) {
-    throw new Error('Booking not found or access denied');
-  }
-  if (booking.status !== 'ongoing' || !booking.liveLocation?.updatedAt) {
-    return res.json({ active: false, location: null });
-  }
-  res.json({ active: true, location: booking.liveLocation });
-}));
-
 // Care Associate switches ON duty when joining the patient
 app.post('/api/bookings/:id/start', auth('helper'), wrap(async (req, res) => {
   if (!req.user.verified) throw new Error('Your account must be verified by the admin first');
@@ -871,7 +850,7 @@ app.post('/api/bookings/:id/end', auth('helper'), wrap(async (req, res) => {
   const minutes = Math.max(1, Math.round((now - b0.actualStart) / 60000));
   const b = await Booking.findOneAndUpdate(
     { _id: b0._id, status: 'ongoing' },
-    { status: 'completed', actualEnd: now, actualMinutes: minutes, liveLocation: undefined }, { new: true });
+    { status: 'completed', actualEnd: now, actualMinutes: minutes }, { new: true });
   if (!b) throw new Error('This job has already been completed or changed');
   await notifyBooking(b, b.patient, 'Duty completed', 'Your Care Associate has completed the duty.');
   await notifyBooking(b, req.user._id, 'Duty completed', 'Your duty has been marked complete.');

@@ -38,17 +38,6 @@
         }
       ],
       [
-        "expo-location",
-        {
-          "isAndroidBackgroundLocationEnabled": true,
-          "isAndroidForegroundServiceEnabled": true,
-          "isIosBackgroundLocationEnabled": true,
-          "locationAlwaysAndWhenInUsePermission": "Allow Care Associate to share live location with the patient only during active duty.",
-          "locationAlwaysPermission": "Allow Care Associate to share live location with the patient only during active duty.",
-          "locationWhenInUsePermission": "Allow Care Associate to share live location with the patient during active duty."
-        }
-      ],
-      [
         "expo-notifications",
         {
           "defaultChannel": "booking-updates",

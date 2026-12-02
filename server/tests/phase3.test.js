@@ -18,8 +18,8 @@ test('Phase 3 chat routes are mounted under the API prefix', () => {
   assert.equal(hasRoute('post', '/api/bookings/:id/chat'), true);
 });
 
-test('Phase 3 live location and ETA routes are mounted under the API prefix', () => {
-  assert.equal(hasRoute('post', '/api/bookings/:id/location'), true);
-  assert.equal(hasRoute('get', '/api/bookings/:id/location'), true);
+test('ETA route remains available and live-location routes are not exposed', () => {
   assert.equal(hasRoute('post', '/api/bookings/:id/eta'), true);
+  assert.equal(hasRoute('post', '/api/bookings/:id/location'), false);
+  assert.equal(hasRoute('get', '/api/bookings/:id/location'), false);
 });
