@@ -1838,7 +1838,7 @@ function Root() {
             ))}
           </View>
         )}
-        {!user && <View style={s.guestAuthRow}>
+        {Platform.OS === 'web' && !user && <View style={s.guestAuthRow}>
           <TouchableOpacity accessibilityRole="button" onPress={() => openAuth('login')} style={s.guestAuthButton}><Text style={s.guestAuthText}>Log in</Text></TouchableOpacity>
           <TouchableOpacity accessibilityRole="button" onPress={() => openAuth('register')} style={[s.guestAuthButton, s.guestRegisterButton]}><Text style={[s.guestAuthText, s.calendarOnText]}>Create account</Text></TouchableOpacity>
         </View>}
