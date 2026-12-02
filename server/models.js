@@ -5,13 +5,12 @@ const userSchema = new mongoose.Schema({
  name:{type:String,required:true,trim:true}, phone:{type:String,required:true,unique:true,trim:true}, email:{type:String,trim:true,lowercase:true,unique:true,sparse:true}, emailVerified:{type:Boolean,default:false}, password:{type:String,required:false},
  role:{type:String,enum:['patient','helper','admin'],default:'patient'}, address:{type:String,trim:true,maxlength:300,default:''}, hospitalCoverage:{type:[hospitalSchema],default:[]}, adminPermissions:{type:[String],default:undefined}, city:{type:String,trim:true,lowercase:true},
  verified:{type:Boolean,default:false}, available:{type:Boolean,default:true}, leaveDates:{type:[String],default:[]}, upiId:{type:String,trim:true},
- isSuspended:{type:Boolean,default:false}, suspensionReason:{type:String,default:''}, suspendedAt:Date, suspendedBy:{type:mongoose.Schema.Types.ObjectId,ref:'User'}, ratingAverage:{type:Number,default:0,min:0,max:5}, ratingCount:{type:Number,default:0,min:0}, matchingLocation:{latitude:Number,longitude:Number,consentedAt:Date},
+ isSuspended:{type:Boolean,default:false}, suspensionReason:{type:String,default:''}, suspendedAt:Date, suspendedBy:{type:mongoose.Schema.Types.ObjectId,ref:'User'}, ratingAverage:{type:Number,default:0,min:0,max:5}, ratingCount:{type:Number,default:0,min:0},
  aadhaarUploaded:{type:Boolean,default:false}, aadhaarAt:Date, aadhaarPublicId:{type:String,select:false}, aadhaarFormat:{type:String,select:false}, expoPushTokens:{type:[String],default:[]},
  favoriteHelpers:{type:[{type:mongoose.Schema.Types.ObjectId,ref:'User'}],default:[]},
  familyProfiles:{type:[familyProfileSchema],default:[]}, savedHospitals:{type:[hospitalSchema],default:[]}, trainingProgress:{type:[{moduleId:String,score:Number,passed:Boolean,completedAt:Date,attempts:Number,lastAttemptAt:Date}],default:[]}, language:{type:String,enum:['en','hi'],default:'en'}, referralCode:{type:String,unique:true,sparse:true,index:true}, permanentCouponCode:{type:String,unique:true,sparse:true,index:true}, referralRewardBalance:{type:Number,default:0,min:0}, couponCommissionBalance:{type:Number,default:0,min:0}, pendingCouponCommissions:{type:[{booking:{type:mongoose.Schema.Types.ObjectId,ref:'Booking'},amount:{type:Number,min:0},availableAt:Date,paidAt:Date}],default:[]}
 },{timestamps:true});
 const chatMessageSchema=new mongoose.Schema({sender:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true},text:{type:String,required:true,trim:true,maxlength:2000},createdAt:{type:Date,default:Date.now}});
-const locationSchema=new mongoose.Schema({latitude:{type:Number,min:-90,max:90},longitude:{type:Number,min:-180,max:180},accuracy:Number,heading:Number,speed:Number,updatedAt:Date},{_id:false});
 const emergencyRequestSchema=new mongoose.Schema({patient:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true,index:true},patientName:{type:String,required:true,trim:true},contactPhone:{type:String,required:true,trim:true},requestType:{type:String,enum:['assistance','ambulance'],default:'assistance',index:true},pickupAddress:{type:String,trim:true,maxlength:300},dropAddress:{type:String,trim:true,maxlength:300},hospital:{type:String,required:true,trim:true},city:{type:String,required:true,trim:true,lowercase:true},details:{type:String,required:true,trim:true,maxlength:1000},status:{type:String,enum:['pending','called','confirmed','rejected','acknowledged','closed'],default:'pending'},calledAt:Date,confirmedAt:Date,createdAt:{type:Date,default:Date.now},updatedAt:Date},{timestamps:true});
 const refundSchema=new mongoose.Schema({refundId:{type:String,required:true},amount:{type:Number,required:true,min:0.01},status:{type:String,enum:['PENDING','SUCCESS','FAILED'],default:'PENDING'},reason:{type:String,default:''},cashfreeStatus:String,createdAt:{type:Date,default:Date.now},updatedAt:Date},{_id:false});
 const bookingSchema=new mongoose.Schema({
@@ -28,7 +27,7 @@ const bookingSchema=new mongoose.Schema({
  refunds:{type:[refundSchema],default:[]},commissionBps:{type:Number,min:0,max:10000},platformFee:{type:Number,min:0},
  helperNetAmount:{type:Number,min:0},financialsCalculatedAt:Date,
  actualStart:Date,actualEnd:Date,actualMinutes:Number,chatMessages:{type:[chatMessageSchema],default:[]},
- liveLocation:{type:locationSchema,default:undefined},etaMinutes:{type:Number,min:1,max:600},etaUpdatedAt:Date,
+etaMinutes:{type:Number,min:1,max:600},etaUpdatedAt:Date,
  rescheduleCount:{type:Number,default:0,min:0,max:2},
  visitChecklist:{type:[{key:String,checked:Boolean,checkedAt:Date,checkedBy:{type:mongoose.Schema.Types.ObjectId,ref:'User'}}],default:[]},
  handoverNote:{type:String,default:'',maxlength:1500}, safetyCheckInAt:Date,safetyCheckOutAt:Date,safetyAlertAt:Date
