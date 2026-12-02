@@ -67,6 +67,8 @@ jobs:
         run: npx expo install --check
       - name: Generate Android native project
         run: npx expo prebuild --platform android --no-install
+      - name: Fix Expo autolinking project root for monorepo layout
+        run: node scripts/fix-android-autolinking.cjs
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
