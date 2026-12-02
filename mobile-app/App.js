@@ -2339,46 +2339,27 @@ function Root() {
           <TouchableOpacity style={StyleSheet.absoluteFillObject} activeOpacity={1} onPress={() => setMenuOpen(false)} />
           <View style={[s.drawer, { paddingTop: insets.top + 12, paddingBottom: insets.bottom + 12 }]}>
             <View style={s.drawerHeader}>
-              <View style={{ flex: 1 }}>
-                <Text style={s.drawerTitle}>Care Associate</Text>
-                <Text style={s.muted}>{user ? user.name + ' • ' + (user.role === 'helper' ? ROLE_NAME : user.role === 'admin' ? 'Admin' : 'Patient') : 'Guest menu'}</Text>
+              <View style={s.drawerBrand}>
+                <Logo size={48} />
+                <View style={{ flex: 1, marginLeft: 10 }}>
+                  <Text style={s.drawerTitle}>Care Associate</Text>
+                  <Text style={s.muted}>{user ? user.name + ' • ' + (user.role === 'helper' ? ROLE_NAME : user.role === 'admin' ? 'Admin' : 'Patient') : 'Hospital assistance, made simple'}</Text>
+                </View>
               </View>
               <TouchableOpacity accessibilityRole="button" accessibilityLabel="Close menu" onPress={() => setMenuOpen(false)} style={s.drawerClose}>
                 <Text style={{ color: C.pDark, fontSize: 22, fontWeight: '700' }}>×</Text>
               </TouchableOpacity>
             </View>
             <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingBottom: 18 }} showsVerticalScrollIndicator={false}>
-              {tabs.map(([id, icon, label], index) => (
+              {tabs.map(([id, icon, label]) => (
                 <TouchableOpacity
                   key={id}
                   accessibilityRole="button"
-                  style={[
-                    s.drawerStep,
-                    index % 2 === 0 && s.drawerStepReverse,
-                    cur === id && s.drawerStepActive,
-                  ]}
+                  style={[s.drawerMenuItem, cur === id && s.drawerMenuItemActive]}
                   onPress={() => onTab(id)}
                 >
-                  <View style={[
-                    s.drawerStepNumber,
-                    index % 2 === 0 && s.drawerStepNumberAlt,
-                    { backgroundColor: stepColors[index % 5] },
-                  ]}>
-                    <Text allowFontScaling={false} style={[s.drawerStepNumberText, index % 2 === 0 && s.drawerStepNumberTextAlt]}>{index + 1}</Text>
-                  </View>
-                  <View style={[s.drawerStepCard, index % 2 === 1 && { paddingLeft: 26, paddingRight: 32 }]}>
-                    {index % 2 === 1 ? (
-                      <>
-                        <Text style={[s.drawerLabel, { marginLeft: 0, marginRight: 12 }, cur === id && { color: C.pDark, fontWeight: '800' }]}>{label}</Text>
-                        <MenuIcon id={id} size={20} plain />
-                      </>
-                    ) : (
-                      <>
-                        <MenuIcon id={id} size={20} plain />
-                        <Text style={[s.drawerLabel, cur === id && { color: C.pDark, fontWeight: '800' }]}>{label}</Text>
-                      </>
-                    )}
-                  </View>
+                  <MenuIcon id={id} size={20} />
+                  <Text style={[s.drawerMenuLabel, cur === id && s.drawerMenuLabelActive]}>{label}</Text>
                 </TouchableOpacity>
               ))}
             </ScrollView>
