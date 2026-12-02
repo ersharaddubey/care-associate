@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - phase-6-smart-operations
+      - main
     paths:
-      - 'care-associate/**'
+      - 'mobile-app/**'
       - '.github/workflows/android-apk.yml'
 
 permissions:
@@ -20,7 +20,7 @@ jobs:
       ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
     defaults:
       run:
-        working-directory: care-associate
+        working-directory: mobile-app
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
@@ -30,7 +30,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: care-associate/package-lock.json
+          cache-dependency-path: mobile-app/package-lock.json
 
       - name: Install dependencies
         run: npm ci
@@ -40,6 +40,9 @@ jobs:
 
       - name: Generate Android project
         run: npx expo prebuild --platform android --no-install
+
+      - name: Fix Expo autolinking project root
+        run: node scripts/fix-android-autolinking.cjs
 
       - name: Setup Java
         uses: actions/setup-java@v4
@@ -60,6 +63,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: care-associate-android-debug-apk
-          path: care-associate/android/app/build/outputs/apk/debug/app-debug.apk
+          path: mobile-app/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
