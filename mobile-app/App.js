@@ -939,6 +939,7 @@ function Profile({ user, setUser, notify, onDeleted }) {
   };
   return (
     <View>
+      <EditProfile user={user} setUser={setUser} notify={notify} />
       <View className="ca-web-card" style={s.card}>
         <Text style={s.h2}>{user.name}</Text>
         <Text style={s.muted}>{user.phone} • {user.city}</Text>
@@ -2064,7 +2065,33 @@ function AccountDeletion({ user, notify, onDeleted }) {
   </View>;
 }
 
-function AccountProfile({ user, onDeleted, notify }) {
+
+function EditProfile({ user, setUser, notify }) {
+  const [visible,setVisible]=useState(false),[busy,setBusy]=useState(false);
+  const [form,setForm]=useState({name:user?.name||'',city:user?.city||'',address:user?.address||'',upiId:user?.upiId||'',language:user?.language||'en'});
+  const [coverage,setCoverage]=useState((user?.hospitalCoverage||[]).map(h=>({hospital:h.name||'',city:h.city||'',address:h.address||''})));
+  const change=key=>value=>setForm(old=>({...old,[key]:value}));
+  const updateCoverage=(index,key,value)=>setCoverage(old=>old.map((item,i)=>i===index?{...item,[key]:value}:item));
+  const field=(label,value,onChange,placeholder,multiline=false)=><View style={{marginTop:10}}><Text style={{fontSize:12,fontWeight:'700',color:'#44556B',marginBottom:5}}>{label}</Text><TextInput value={value} onChangeText={onChange} placeholder={placeholder} multiline={multiline} style={{borderWidth:1,borderColor:'#D5E0EC',borderRadius:11,paddingHorizontal:12,paddingVertical:10,color:'#14233A',backgroundColor:'#fff',minHeight:44,textAlignVertical:multiline?'top':'center'}} /></View>;
+  const save=async()=>{
+    if(!form.name.trim()||!form.city.trim())return notify('Please enter your full name and city.',true);
+    if(user?.role==='helper'&&(!UPI_RE.test(form.upiId.trim())||!coverage.length||coverage.some(h=>!h.hospital.trim()||!h.city.trim())))return notify('Enter a valid UPI ID and the name and city for every covered hospital.',true);
+    try{setBusy(true);const updated=await api('/me/profile','PUT',{name:form.name.trim(),city:form.city.trim(),address:form.address.trim(),language:form.language,...(user?.role==='helper'?{upiId:form.upiId.trim(),hospitalCoverage:coverage.map(h=>({name:h.hospital.trim(),city:h.city.trim(),address:h.address.trim()}))}:{})});setUser(updated);setVisible(false);notify('Profile updated successfully.');}
+    catch(e){notify(e.message,true);}finally{setBusy(false);}
+  };
+  return <><Btn title="Edit profile" onPress={()=>setVisible(true)}/><Modal visible={visible} animationType="slide" onRequestClose={()=>setVisible(false)}><SafeAreaProvider><View style={{flex:1,backgroundColor:'#F4F7FB',padding:18}}>
+    <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',marginBottom:10}}><Text style={{fontSize:21,fontWeight:'800',color:'#14233A'}}>Edit profile</Text><Btn small kind="alt" title="Close" onPress={()=>setVisible(false)}/></View>
+    <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{paddingBottom:30}}>
+      {field('Full name',form.name,change('name'),'Your full name')}{field('City',form.city,change('city'),'Your city')}{field('Address',form.address,change('address'),'House, street, area and PIN code',true)}
+      <Text style={{fontSize:12,fontWeight:'700',color:'#44556B',marginTop:14}}>App language</Text><View style={{flexDirection:'row',gap:8,marginTop:7}}>{[['en','English'],['hi','हिन्दी']].map(([v,label])=><TouchableOpacity key={v} onPress={()=>change('language')(v)} style={{paddingVertical:10,paddingHorizontal:18,borderRadius:10,borderWidth:1,borderColor:form.language===v?C.p:'#D5E0EC',backgroundColor:form.language===v?'#E6F0FB':'#fff'}}><Text style={{fontWeight:'700',color:'#14233A'}}>{label}</Text></TouchableOpacity>)}</View>
+      {user?.role==='helper'&&<>{field('UPI ID',form.upiId,change('upiId'),'name@bank')}<Text style={{fontSize:15,fontWeight:'800',color:'#14233A',marginTop:18}}>Hospital coverage</Text><Text style={{fontSize:12,color:'#64748B',marginTop:3}}>Add every hospital and its city where you accept bookings.</Text>
+        {coverage.map((h,index)=><View key={index} style={{backgroundColor:'#fff',borderWidth:1,borderColor:'#DCE5EF',borderRadius:12,padding:12,marginTop:10}}><Text style={{fontWeight:'800',color:'#14233A'}}>Hospital {index+1}</Text>{field('Hospital name',h.hospital,v=>updateCoverage(index,'hospital',v),'e.g. BHU')}{field('City',h.city,v=>updateCoverage(index,'city',v),'e.g. Varanasi')}{field('Hospital address (optional)',h.address,v=>updateCoverage(index,'address',v),'Full hospital address')}{coverage.length>1&&<Btn kind="danger" small title="Remove hospital" onPress={()=>setCoverage(old=>old.filter((_,i)=>i!==index))}/>}</View>)}
+        <Btn kind="alt" title="+ Add another hospital" onPress={()=>setCoverage(old=>[...old,{hospital:'',city:'',address:''}])}/><Text style={{fontSize:11,color:'#64748B',marginTop:6}}>Changing UPI details may require admin re-verification. Identity verification and account status cannot be edited here.</Text></>}
+      <View style={{marginTop:20}}><Btn title={busy?'Saving…':'Save changes'} disabled={busy} onPress={save}/></View><Text style={{fontSize:11,color:'#64748B',marginTop:10,lineHeight:16}}>Email and mobile number are protected sign-in details. Changing them requires a separate verification process.</Text>
+    </ScrollView></View></SafeAreaProvider></Modal></>;
+}
+
+function AccountProfile({ user, setUser, onDeleted, notify }) {
   const name = user?.name || 'Care Associate member';
   const initials = name.trim().split(/\\s+/).slice(0, 2).map(part => part[0]?.toUpperCase() || '').join('');
   const roleLabel = user?.role === 'admin' ? 'Administrator' : user?.role === 'helper' ? 'Care Associate' : 'Patient';
@@ -2098,6 +2125,7 @@ function AccountProfile({ user, onDeleted, notify }) {
         </View>
         <Text style={{ color: '#E6F0FB', fontSize: 11, marginTop: 16 }}>CARE ASSOCIATE  •  YOUR TRUSTED CARE PARTNER</Text>
       </View>
+      <EditProfile user={user} setUser={setUser} notify={notify} />
       <View className="ca-web-card" style={[s.card, { paddingHorizontal: 15, paddingTop: 4 }]}>
         <Text style={{ color: '#14233A', fontSize: 15, fontWeight: '800', marginTop: 10, marginBottom: 2 }}>Personal information</Text>
         <InfoRow icon="profile" label="FULL NAME" value={name} />
@@ -2282,8 +2310,8 @@ function Root() {
           {role === 'helper' && cur === 'support' && <SupportCentre notify={notify} />}
           {role === 'helper' && cur === 'documents' && <DocumentVault notify={notify} />}
           {role === 'helper' && !['notifications','support','documents','visit','referrals','donate'].includes(cur) && <Associate user={user} setUser={setUser} notify={notify} tab={cur} onLogout={logout} />}
-          {role === 'patient' && cur === 'profile' && <AccountProfile user={user} onDeleted={logout} notify={notify} />}
-          {role === 'admin' && cur === 'profile' && <AccountProfile user={user} onDeleted={logout} notify={notify} />}
+          {role === 'patient' && cur === 'profile' && <AccountProfile user={user} setUser={setUser} onDeleted={logout} notify={notify} />}
+          {role === 'admin' && cur === 'profile' && <AccountProfile user={user} setUser={setUser} onDeleted={logout} notify={notify} />}
           {role === 'admin' && cur === 'services' && <AdminServiceCatalogue notify={notify} />}
           {role === 'admin' && cur === 'referrals' && <AdminReferrals notify={notify} />}
           {role === 'admin' && cur === 'wallet' && <AdminRewardWithdrawals notify={notify} />}
