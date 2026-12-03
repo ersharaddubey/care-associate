@@ -1,0 +1,187 @@
+import React,{useEffect,useState} from 'react';
+
+const Panel=({title,children,actions})=><section className="card listing feature-panel"><div className="section-title"><h2>{title}</h2>{actions}</div>{children}</section>;
+const Field=({label,...props})=><label className="feature-field">{label}<input {...props}/></label>;
+const money=v=>'₹'+Number(v||0).toLocaleString('en-IN',{maximumFractionDigits:2});
+const when=v=>v?new Date(v).toLocaleString('en-IN'):'—';
+const Empty=()=> <p className="empty">No records yet.</p>;
+
+function Profile({user,api,msg,onUserChange}){
+ const [f,F]=useState({name:user?.name||'',city:user?.city||'',address:user?.address||'',language:user?.language||'en',upiId:user?.upiId||''});
+ const [coverage,C]=useState((user?.hospitalCoverage||[]).map(x=>({name:x.name||'',city:x.city||'',address:x.address||''})));
+ const save=async e=>{e.preventDefault();try{const d=await api('/me/profile','PUT',{...f,...(user?.role==='helper'?{hospitalCoverage:coverage}:{})});onUserChange(d);msg('Profile updated')}catch(x){msg(x.message)}};
+ return <Panel title="Edit profile"><form onSubmit={save}><div className="two"><Field label="Full name" required value={f.name} onChange={e=>F({...f,name:e.target.value})}/><Field label="City" required value={f.city} onChange={e=>F({...f,city:e.target.value})}/></div><label className="feature-field">Address<textarea value={f.address} onChange={e=>F({...f,address:e.target.value})}/></label><label className="feature-field">Language<select value={f.language} onChange={e=>F({...f,language:e.target.value})}><option value="en">English</option><option value="hi">हिन्दी</option></select></label>{user?.role==='helper'&&<><Field label="UPI ID" value={f.upiId} onChange={e=>F({...f,upiId:e.target.value})}/><div className="notice">Aadhaar verification: {user?.aadhaarUploaded?'Uploaded · pending administrator review':'Not uploaded'}</div><label className="feature-field">Upload / replace Aadhaar photo<input type="file" accept="image/jpeg,image/png" onChange={e=>{const file=e.target.files?.[0];if(!file)return;if(!['image/jpeg','image/png'].includes(file.type)||file.size>7*1024*1024){msg('Choose a JPG or PNG image up to 7 MB');return}const reader=new FileReader();reader.onload=async()=>{try{const u=await api('/me/aadhaar','POST',{image:reader.result});onUserChange(u);msg('Aadhaar uploaded; administrator review is required')}catch(x){msg(x.message)}};reader.readAsDataURL(file)}}/></label><h3>Hospital coverage</h3>{coverage.map((h,i)=><div className="feature-row" key={i}><Field label="Hospital" value={h.name} onChange={e=>C(a=>a.map((x,j)=>i===j?{...x,name:e.target.value}:x))}/><Field label="City" value={h.city} onChange={e=>C(a=>a.map((x,j)=>i===j?{...x,city:e.target.value}:x))}/><Field label="Address" value={h.address} onChange={e=>C(a=>a.map((x,j)=>i===j?{...x,address:e.target.value}:x))}/><button type="button" onClick={()=>C(a=>a.filter((_,j)=>j!==i))}>Remove</button></div>)}<button type="button" onClick={()=>C(a=>[...a,{name:'',city:'',address:''}])}>+ Add hospital</button></>}<button className="primary">Save changes</button></form></Panel>
+}
+
+function PatientTools({api,msg}){
+ const [d,D]=useState(null),[f,F]=useState({name:'',relation:'',phone:'',age:'',notes:''}),[h,H]=useState({name:'',city:'',address:''}),[editing,ED]=useState(null),[ef,EF]=useState({name:'',relation:'',phone:'',age:'',notes:''});
+ const load=()=>api('/patient/experience').then(D).catch(e=>msg(e.message));useEffect(()=>{load()},[]);
+ return <><Panel title="Family profiles" actions={<button onClick={load}>Refresh</button>}>{(d?.familyProfiles||[]).map(x=><article key={x._id}><div><b>{x.name} · {x.relation}</b><p>{x.phone||''} {x.age||''}</p></div><div><button onClick={()=>{ED(x._id);EF({name:x.name||'',relation:x.relation||'',phone:x.phone||'',age:x.age??'',notes:x.notes||''})}}>Edit</button><button onClick={async()=>{await api('/patient/family/'+x._id,'DELETE');load()}}>Remove</button></div>{editing===x._id&&<form onSubmit={async e=>{e.preventDefault();try{await api('/patient/family/'+x._id,'PATCH',ef);ED(null);load();msg('Family profile updated')}catch(err){msg(err.message)}}}><Field label="Name" required value={ef.name} onChange={e=>EF({...ef,name:e.target.value})}/><Field label="Relation" required value={ef.relation} onChange={e=>EF({...ef,relation:e.target.value})}/><Field label="Phone" value={ef.phone} onChange={e=>EF({...ef,phone:e.target.value})}/><Field label="Age" value={ef.age} onChange={e=>EF({...ef,age:e.target.value})}/><Field label="Notes" value={ef.notes} onChange={e=>EF({...ef,notes:e.target.value})}/><button className="primary">Save family member</button></form>}</article>)}<form onSubmit={async e=>{e.preventDefault();try{await api('/patient/family','POST',f);F({name:'',relation:'',phone:'',age:'',notes:''});load();msg('Family profile saved')}catch(x){msg(x.message)}}}><div className="two"><Field label="Name" required value={f.name} onChange={e=>F({...f,name:e.target.value})}/><Field label="Relation" required value={f.relation} onChange={e=>F({...f,relation:e.target.value})}/></div><div className="two"><Field label="Phone" value={f.phone} onChange={e=>F({...f,phone:e.target.value})}/><Field label="Age" value={f.age} onChange={e=>F({...f,age:e.target.value})}/></div><Field label="Notes" value={f.notes} onChange={e=>F({...f,notes:e.target.value})}/><button className="primary">Add family member</button></form></Panel><Panel title="Saved hospitals">{(d?.savedHospitals||[]).map(x=><article key={x._id}><b>{x.name} · {x.city}</b><button onClick={async()=>{await api('/patient/hospitals/'+x._id,'DELETE');load()}}>Remove</button></article>)}<form onSubmit={async e=>{e.preventDefault();try{await api('/patient/hospitals','POST',h);H({name:'',city:'',address:''});load()}catch(x){msg(x.message)}}}><div className="two"><Field label="Hospital" required value={h.name} onChange={e=>H({...h,name:e.target.value})}/><Field label="City" required value={h.city} onChange={e=>H({...h,city:e.target.value})}/></div><Field label="Address" value={h.address} onChange={e=>H({...h,address:e.target.value})}/><button className="primary">Save hospital</button></form></Panel><Panel title="Favourite Care Associates">{(d?.favourites||[]).map(x=><article key={x._id}>{x.name} · {x.city} · {x.available===false?'Unavailable':'Available'}</article>)}</Panel></>
+}
+
+function SimpleRecords({api,msg,page,user,onUserChange}){
+ const cfg={
+  documents:['/documents',null],jobs:['/bookings/open',null],
+  emergency:['/emergency/mine','/emergency/request'],
+  safety:['/incidents/mine','/incidents'],
+  performance:['/me',null],
+  earnings:['/helper/earnings','/helper/payouts'],
+  calendar:['/bookings/mine',null],
+  visit:['/bookings/mine',null],
+  training:['/helper/training',null]
+ }[page];
+ const [data,D]=useState(null),[secondary,S]=useState(null),[form,F]=useState({requestType:'ambulance',patientName:'',contactPhone:'',pickupAddress:'',dropAddress:'',hospital:'',city:'',details:'',category:'safety',description:'',bookingId:''});
+ const load=()=>api(cfg[0]).then(D).catch(e=>msg(e.message));useEffect(()=>{load()},[page]);
+ if(page==='emergency'||page==='safety')return <><Panel title={page==='emergency'?'Emergency assistance':'Safety & incident report'}><p className="notice">For immediate danger or medical emergency in India, call 112. Care Associate is not an ambulance or emergency dispatch service.</p><a className="primary" href="tel:112">Call 112</a><form onSubmit={async e=>{e.preventDefault();try{await api(cfg[1],'POST',page==='emergency'?form:{category:form.category,description:form.description,bookingId:form.bookingId});F({...form,patientName:'',contactPhone:'',description:'',details:''});load();msg('Request submitted')}catch(x){msg(x.message)}}}>{page==='emergency'?<><Field label="Patient name" required value={form.patientName} onChange={e=>F({...form,patientName:e.target.value})}/><Field label="Contact phone" required value={form.contactPhone} onChange={e=>F({...form,contactPhone:e.target.value})}/><Field label="Pickup address" value={form.pickupAddress} onChange={e=>F({...form,pickupAddress:e.target.value})}/><Field label="Drop address" value={form.dropAddress} onChange={e=>F({...form,dropAddress:e.target.value})}/><Field label="Hospital" value={form.hospital} onChange={e=>F({...form,hospital:e.target.value})}/><Field label="City" required value={form.city} onChange={e=>F({...form,city:e.target.value})}/><label className="feature-field">Details<textarea value={form.details} onChange={e=>F({...form,details:e.target.value})}/></label></>:<><label className="feature-field">Category<select value={form.category} onChange={e=>F({...form,category:e.target.value})}>{['safety','harassment','service','payment','privacy','other'].map(x=><option>{x}</option>)}</select></label><Field label="Booking ID (optional)" value={form.bookingId} onChange={e=>F({...form,bookingId:e.target.value})}/><label className="feature-field">Description<textarea required minLength="10" value={form.description} onChange={e=>F({...form,description:e.target.value})}/></label></>}<button className="primary">Submit</button></form></Panel><Panel title="Request history">{(data||[]).map(x=><article key={x._id}><b>{x.requestType||x.category} · {x.status}</b><p>{x.city||''} · {when(x.createdAt)}</p>{x.description||x.details}</article>)}</Panel></>;
+ const rows=Array.isArray(data)?data:(data?.bookings||data?.reviews||data?.modules||data?.records||[]);
+ return <Panel title={{performance:'My performance',earnings:'My earnings',calendar:'My availability & bookings',visit:'Visit operations',training:'Care Associate training'}[page]} actions={<button onClick={load}>Refresh</button>}>{page==='performance'&&data&&<><h2>{data.ratingCount?'★ '+Number(data.ratingAverage).toFixed(2)+' / 5':'Not rated yet'}</h2><p>{data.ratingCount||0} patient reviews</p></>}{page==='earnings'&&data&&<h2>{money(data.associateEarning)}</h2>}{page==='training'&&data&&<p>{data.completed} / {data.total} modules completed</p>}{rows.map((x,i)=><article key={x._id||x.id||x.bookingId||i}><div><b>{x.title||x.hospital||x.service||x.name||x.key||'Record'}</b><p>{x.summary||x.status||x.description||x.comment||when(x.createdAt)}</p></div></article>)}{!rows.length&&<Empty/>}{page==='calendar'&&<p>For leave dates, use the Care Associate availability calendar in the mobile app. Web calendar controls are being added in the next pass.</p>}{page==='visit'&&<p>Booking and handover records are displayed here. Visit checklist controls will be added after the web API flow is verified.</p>}{page==='training'&&(data?.modules||[]).map(x=><article key={x.id}><b>{x.title}</b><p>{x.summary}</p>{(x.lessons||[]).map((lesson,i)=><p key={i}>{i+1}. {lesson}</p>)}</article>)}</Panel>
+}
+
+
+
+
+function VisitTools({api,msg,user}){
+ const [rows,R]=useState([]),[selected,S]=useState(null),[visit,V]=useState(null),[chat,C]=useState([]),[message,M]=useState(''),[eta,E]=useState('30'),[note,N]=useState(''),[rating,G]=useState('5'),[comment,Q]=useState(''),[rescheduleAt,RS]=useState('');
+ const load=()=>api('/bookings/mine').then(R).catch(e=>msg(e.message));useEffect(()=>{load()},[]);
+ const open=async b=>{S(b);N('');try{const v=await api('/bookings/'+b._id+'/visit');V(v);N(v.handoverNote||'')}catch(e){V(null)}try{C(await api('/bookings/'+b._id+'/chat'))}catch(e){C([])}};
+ const act=async(path,body,label)=>{try{await api(path,'POST',body||{});msg(label);await load();if(selected){const fresh=(await api('/bookings/mine')).find(x=>x._id===selected._id);if(fresh){S(fresh);try{V(await api('/bookings/'+fresh._id+'/visit'))}catch{}}}}catch(e){msg(e.message)}};
+ const checklist=[['arrival_confirmed','Arrival confirmed'],['identity_confirmed','Patient identity confirmed'],['task_completed','Agreed task completed'],['belongings_returned','Documents and belongings returned'],['handover_completed','Handover completed']];
+ const toggle=async(key,checked)=>{try{const r=await api('/bookings/'+selected._id+'/visit/checklist','PATCH',{key,checked});V(v=>({...v,checklist:r.checklist}))}catch(e){msg(e.message)}};
+ const send=async()=>{try{const r=await api('/bookings/'+selected._id+'/chat','POST',{text:message});C(old=>[...old,r]);M('')}catch(e){msg(e.message)}};
+ const saveNote=async()=>{try{const r=await api('/bookings/'+selected._id+'/visit/handover','PATCH',{note});V(v=>({...v,handoverNote:r.handoverNote}));msg('Handover saved')}catch(e){msg(e.message)}};
+ const review=async()=>{try{await api('/bookings/'+selected._id+'/review','POST',{rating:Number(rating),comment});msg('Review submitted');load()}catch(e){msg(e.message)}};
+ if(!selected)return <Panel title={user?.role==='helper'?'Visit & safety workflow':'Visit updates'} actions={<button onClick={load}>Refresh</button>}>{rows.map(b=><article key={b._id}><div><b>{b.hospital} · {b.service}</b><p>{b.status} · {when(b.startTime)}</p></div><button onClick={()=>open(b)}>Open visit</button></article>)}{!rows.length&&<Empty/>}</Panel>;
+ const b=selected,helper=user?.role==='helper';
+ return <Panel title={'Booking · '+b.hospital} actions={<button onClick={()=>S(null)}>All bookings</button>}>
+  <p>Status: <b>{b.status}</b> · {when(b.startTime)}</p>
+  {helper&&b.status==='accepted'&&<><label className="feature-field">Arrival ETA (minutes)<input type="number" min="1" max="600" value={eta} onChange={e=>E(e.target.value)}/></label><button onClick={()=>act('/bookings/'+b._id+'/eta',{minutes:Number(eta)},'ETA shared with patient')}>Share ETA</button><button onClick={()=>act('/bookings/'+b._id+'/on-the-way',{},'Marked on the way')}>Mark on the way</button><button onClick={()=>act('/bookings/'+b._id+'/start',{},'Duty started')}>Start duty</button></>}
+  {helper&&b.status==='on_the_way'&&<button onClick={()=>act('/bookings/'+b._id+'/start',{},'Duty started')}>Start duty</button>}
+  {helper&&b.status==='ongoing'&&<><h3>Visit checklist</h3>{checklist.map(([key,label])=><label className="feature-field" key={key}><input type="checkbox" checked={!!visit?.checklist?.find(x=>x.key===key)?.checked} onChange={e=>toggle(key,e.target.checked)}/>{label}</label>)}<label className="feature-field">Handover note<textarea rows={3} value={note||visit?.handoverNote||''} onChange={e=>N(e.target.value)}/></label><button onClick={saveNote}>Save handover</button><div className="chips"><button onClick={()=>act('/bookings/'+b._id+'/safety-check-in',{},'Safety check-in saved')}>Safety check-in</button><button onClick={()=>act('/bookings/'+b._id+'/safety-check-out',{},'Safety check-out saved')}>Safety check-out</button><button className="primary" onClick={()=>act('/bookings/'+b._id+'/end',{},'Duty completed')}>End duty</button></div></>}
+  {visit&&<p className="notice">Safety check-in: {when(visit.safetyCheckInAt)} · Check-out: {when(visit.safetyCheckOutAt)}</p>}
+  {['accepted','on_the_way','ongoing'].includes(b.status)&&<><h3>Secure booking chat</h3><div className="chat-history">{chat.map((x,i)=><article key={x._id||i}><b>{x.sender?.name||x.sender?.role||'Message'}</b><p>{x.text||x.message||x.body}</p></article>)}</div><label className="feature-field">Message<textarea rows={2} value={message} onChange={e=>M(e.target.value)}/></label><button onClick={send} disabled={!message.trim()}>Send message</button></>}
+  {user?.role==='patient'&&['awaiting_payment','pending','accepted'].includes(b.status)&&b.paymentStatus!=='paid'&&<button onClick={()=>act('/bookings/'+b._id+'/cancel',{},'Booking cancelled')}>Cancel unpaid booking</button>}
+  {user?.role==='patient'&&b.paymentStatus==='paid'&&['pending','accepted'].includes(b.status)&&<><h3>Reschedule booking</h3><label className="feature-field">New start date and time<input type="datetime-local" value={rescheduleAt} onChange={e=>RS(e.target.value)}/></label><button disabled={!rescheduleAt} onClick={async()=>{try{const start=new Date(rescheduleAt);const duration=new Date(b.endTime)-new Date(b.startTime);await api('/bookings/'+b._id+'/reschedule','POST',{startTime:start.toISOString(),endTime:new Date(start.getTime()+duration).toISOString()});msg('Reschedule request completed');load();S(null)}catch(e){msg(e.message)}}}>Submit reschedule</button><p className="notice">Rescheduling follows the booking policy and may be restricted within 24 hours of the scheduled start.</p></>}
+  {user?.role==='patient'&&b.status==='completed'&&!b.reviewSubmittedAt&&<><h3>Rate your Care Associate</h3><label className="feature-field">Rating<select value={rating} onChange={e=>G(e.target.value)}>{[5,4,3,2,1].map(x=><option value={x}>{x} stars</option>)}</select></label><label className="feature-field">Comment<textarea rows={2} value={comment} onChange={e=>Q(e.target.value)}/></label><button className="primary" onClick={review}>Submit review</button></>}
+ </Panel>
+}
+
+function TrainingCentre({api,msg}){
+ const [data,D]=useState(null),[answers,A]=useState({}),[active,S]=useState(null),[busy,B]=useState(false);
+ const load=()=>api('/helper/training').then(D).catch(e=>msg(e.message));useEffect(()=>{load()},[]);
+ const submit=async module=>{const a=answers[module.id]||[];if(a.length!==module.questions.length||a.some(x=>x===undefined)){msg('Please answer every question');return}B(true);try{const r=await api('/helper/training/'+module.id+'/complete','POST',{answers:a});msg(r.message);S(null);A({});load()}catch(e){msg(e.message)}finally{B(false)}};
+ if(!data)return <Panel title="Care Associate training"><p>Loading training modules…</p></Panel>;
+ if(active){const m=data.modules.find(x=>x.id===active);return <Panel title={m.title} actions={<button onClick={()=>S(null)}>All modules</button>}>
+  <p>{m.summary} · {m.duration}</p>{m.lessons.map((x,i)=><article key={i}><b>Lesson {i+1}</b><p>{x}</p></article>)}
+  <h3>Knowledge check</h3>{m.questions.map((q,i)=><div className="quiz-question" key={i}><b>{i+1}. {q.q}</b>{q.options.map((v,j)=><label key={j}><input type="radio" name={m.id+'-'+i} checked={(answers[m.id]||[])[i]===j} onChange={()=>A(old=>{const next=Array.from({length:m.questions.length},(_,k)=>(old[m.id]||[])[k]);next[i]=j;return {...old,[m.id]:next}})}/>{v}</label>)}</div>)}
+  <button className="primary" disabled={busy} onClick={()=>submit(m)}>{busy?'Submitting…':'Submit knowledge check'}</button>
+ </Panel>}
+ return <Panel title="Care Associate training" actions={<button onClick={load}>Refresh</button>}>
+  <p>{data.completed} of {data.total} modules passed. A score of at least 80% is required to pass each module.</p>{data.modules.map(m=><article key={m.id}><div><b>{m.title}</b><p>{m.summary}</p><small>{m.duration} · {m.progress?.passed?'Passed':m.progress?'Attempted':'Not started'}{m.progress?.score!=null?' · '+m.progress.score+'%':''}</small></div><button onClick={()=>{A({});S(m.id)}}>{m.progress?.passed?'Review':'Start module'}</button></article>)}
+ </Panel>
+}
+
+function AvailabilityTools({user,api,msg,onUserChange}){
+ const [date,D]=useState(''),[busy,B]=useState(false);
+ const update=async(path,body,label)=>{B(true);try{const u=await api(path,'POST',body);onUserChange(u);msg(label)}catch(e){msg(e.message)}finally{B(false)}};
+ return <Panel title="Availability & leave calendar">
+  <article><div><b>Booking availability</b><p>{user?.available===false?'Currently unavailable for new bookings':'Available for eligible bookings'}</p></div><button disabled={busy} onClick={()=>update('/me/available',{available:user?.available===false},'Availability updated')}>{user?.available===false?'Go available':'Pause new bookings'}</button></article>
+  <h3>Leave dates</h3><label className="feature-field">Select a date<input type="date" value={date} onChange={e=>D(e.target.value)}/></label>
+  <button className="primary" disabled={!date||busy} onClick={()=>update('/me/leave',{date},'Leave calendar updated')}>Add / remove leave date</button>
+  <div className="chips">{(user?.leaveDates||[]).map(d=><span key={d} className="notice">{d}</span>)}</div>
+  <p className="notice">Matching uses your city and verified hospital coverage, availability and leave dates. No GPS tracking is used.</p>
+ </Panel>
+}
+function Documents({api,msg,user,openFile}){
+ const [items,D]=useState([]),[title,T]=useState(''),[category,C]=useState('medical_report'),[expiry,E]=useState(''),[busy,B]=useState(false);
+ const load=()=>api('/documents').then(x=>D(x.items||[])).catch(e=>msg(e.message));useEffect(()=>{load()},[]);
+ const upload=async file=>{if(!file)return;if(!['image/jpeg','image/png'].includes(file.type)){msg('Only JPG and PNG are supported');return}if(file.size>5*1024*1024){msg('Document must be smaller than 5 MB');return}
+  const reader=new FileReader();reader.onload=async()=>{B(true);try{await api('/documents','POST',{title,category,image:reader.result,expiryDate:expiry||undefined});T('');E('');await load();msg('Document uploaded securely')}catch(e){msg(e.message)}finally{B(false)}};reader.readAsDataURL(file)};
+ const remove=async id=>{if(!confirm('Delete this private document?'))return;try{await api('/documents/'+id,'DELETE');load();msg('Document deleted')}catch(e){msg(e.message)}};
+ return <Panel title="Private document vault" actions={<button onClick={load}>Refresh</button>}>
+  <p className="notice">Documents are private. Upload JPG or PNG files up to 5 MB. Care Associate documents may require administrator review.</p>
+  <form onSubmit={e=>{e.preventDefault();document.getElementById('ca-document-file')?.click()}}>
+   <Field label="Document title" required value={title} onChange={e=>T(e.target.value)}/>
+   <label className="feature-field">Category<select value={category} onChange={e=>C(e.target.value)}>{[['medical_report','Medical report'],['prescription','Prescription'],['insurance','Insurance'],['identity','Identity'],['certificate','Certificate'],['other','Other']].map(([v,l])=><option key={v} value={v}>{l}</option>)}</select></label>
+   <label className="feature-field">Expiry date (optional)<input type="date" value={expiry} onChange={e=>E(e.target.value)}/></label>
+   <input id="ca-document-file" type="file" accept="image/jpeg,image/png" hidden onChange={e=>upload(e.target.files?.[0])}/>
+   <button className="primary" disabled={busy||!title.trim()}>{busy?'Uploading…':'Choose file & upload'}</button>
+  </form>
+  <h3>Uploaded documents</h3>{items.map(x=><article key={x.id}><div><b>{x.title}</b><p>{x.category.replace('_',' ')} · {x.reviewStatus} · {when(x.createdAt)}</p>{x.expiryAt&&<small>Expires {when(x.expiryAt)}</small>}{x.reviewNote&&<p>{x.reviewNote}</p>}</div><div><button onClick={()=>openFile?.('/documents/'+x.id+'/file')}>View</button><button onClick={()=>remove(x.id)}>Delete</button></div></article>)}{!items.length&&<Empty/>}
+ </Panel>
+}
+function Support({api,msg}){
+ const [items,I]=useState([]),[selected,S]=useState(null),[form,F]=useState({subject:'',category:'booking',message:''}),[reply,R]=useState('');
+ const load=()=>api('/support/tickets').then(x=>I(x.items||[])).catch(e=>msg(e.message));useEffect(()=>{load()},[]);
+ const create=async e=>{e.preventDefault();try{const x=await api('/support/tickets','POST',form);F({subject:'',category:'booking',message:''});await load();S(x.ticket);msg('Support ticket created')}catch(e){msg(e.message)}};
+ const send=async()=>{try{const x=await api('/support/tickets/'+selected._id+'/messages','POST',{message:reply});S(x.ticket);R('');load()}catch(e){msg(e.message)}};
+ if(selected)return <Panel title={selected.subject} actions={<button onClick={()=>S(null)}>All tickets</button>}>
+  <p>Status: {selected.status}</p>{(selected.messages||[]).map((m,i)=><article key={m._id||i}><b>{m.senderRole==='admin'?'Support team':'You'}</b><p>{m.body}</p><small>{when(m.createdAt)}</small></article>)}
+  {!['resolved','closed'].includes(selected.status)&&<><textarea rows={3} value={reply} onChange={e=>R(e.target.value)} placeholder="Write a reply"/><button className="primary" disabled={!reply.trim()} onClick={send}>Send reply</button></>}
+ </Panel>;
+ return <><Panel title="Create support ticket"><form onSubmit={create}><Field label="Subject" required value={form.subject} onChange={e=>F({...form,subject:e.target.value})}/><label className="feature-field">Category<select value={form.category} onChange={e=>F({...form,category:e.target.value})}>{['booking','payment','account','associate','safety','other'].map(x=><option key={x}>{x}</option>)}</select></label><label className="feature-field">Message<textarea required rows={4} value={form.message} onChange={e=>F({...form,message:e.target.value})}/></label><button className="primary">Create ticket</button></form></Panel><Panel title="Your support tickets" actions={<button onClick={load}>Refresh</button>}>{items.map(x=><article key={x._id}><div><b>{x.subject}</b><p>{x.category} · {x.status} · {when(x.updatedAt)}</p></div><button onClick={()=>S(x)}>Open</button></article>)}{!items.length&&<Empty/>}</Panel></>
+}
+function AdminSupport({api,msg}){
+ const [items,I]=useState([]),[filter,F]=useState('open'),[replies,R]=useState({});
+ const load=()=>api('/admin/support/tickets'+(filter==='all'?'':'?status='+filter)).then(x=>I(x.items||[])).catch(e=>msg(e.message));useEffect(()=>{load()},[filter]);
+ const patch=async(id,body)=>{try{await api('/admin/support/tickets/'+id,'PATCH',body);load();msg('Ticket updated')}catch(e){msg(e.message)}};
+ return <Panel title="Support ticket queue" actions={<button onClick={load}>Refresh</button>}>
+  <div className="chips">{['open','in_progress','resolved','closed','all'].map(x=><button key={x} onClick={()=>F(x)}>{x.replace('_',' ')}</button>)}</div>
+  {items.map(x=><article key={x._id}><div><b>{x.subject}</b><p>{x.owner?.name||'User'} · {x.owner?.phone||''} · {x.role} · {x.category}</p><small>Status: {x.status}</small>{(x.messages||[]).map((m,i)=><p key={m._id||i}><b>{m.senderRole}</b>: {m.body}</p>)}</div><div className="feature-field"><textarea rows={2} placeholder="Reply to user" value={replies[x._id]||''} onChange={e=>R({...replies,[x._id]:e.target.value})}/><button onClick={()=>patch(x._id,{message:replies[x._id]||''}).then(()=>R(v=>({...v,[x._id]:''})))}>Send reply</button>{['open','in_progress','resolved','closed'].filter(v=>v!==x.status).map(v=><button key={v} onClick={()=>patch(x._id,{status:v})}>Mark {v.replace('_',' ')}</button>)}</div></article>)}{!items.length&&<Empty/>}
+ </Panel>
+}
+
+function AccountPrivacy({api,msg,user}){
+ const [profiles,P]=useState([]),[selected,S]=useState([]),[busy,B]=useState(false);
+ useEffect(()=>{if(user?.role==='patient')api('/patient/experience').then(x=>P(x.familyProfiles||[])).catch(e=>msg(e.message))},[]);
+ const remove=async()=>{if(!confirm('Permanently delete your Care Associate account and linked private data? This cannot be undone.'))return;B(true);try{await api('/me/account','DELETE',{confirm:true,familyProfileIds:selected});msg('Account deletion request completed');localStorage.removeItem('ca_web_token');localStorage.removeItem('ca_web_user');window.location.reload()}catch(e){msg(e.message)}finally{B(false)}};
+ return <Panel title="Privacy & account deletion"><p className="notice">This permanently deletes your account and private uploaded documents. Financial and legally required records may be retained in de-identified form.</p>{user?.role==='patient'&&profiles.length>0&&<><p>Select every saved family profile to confirm deletion:</p>{profiles.map(x=><label className="feature-field" key={x._id}><input type="checkbox" checked={selected.includes(x._id)} onChange={e=>S(v=>e.target.checked?[...v,x._id]:v.filter(id=>id!==x._id))}/>{x.name} · {x.relation}</label>)}</>}<button className="primary" disabled={busy||(user?.role==='patient'&&profiles.some(x=>!selected.includes(x._id)))} onClick={remove}>{busy?'Deleting…':'Permanently delete account'}</button></Panel>
+}
+
+function NotificationPreferences({api,msg}){
+ const [p,P]=useState(null);useEffect(()=>{api('/notification-preferences').then(P).catch(e=>msg(e.message))},[]);
+ const set=async(k,v)=>{try{P(await api('/notification-preferences','PATCH',{[k]:v}))}catch(e){msg(e.message)}};
+ return <Panel title="Notification preferences">{p&&[['pushEnabled','Push notifications'],['bookingUpdates','Booking updates'],['chatMessages','Chat messages'],['marketing','Product updates']].map(([k,l])=><article key={k}><b>{l}</b><input type="checkbox" checked={!!p[k]} onChange={e=>set(k,e.target.checked)}/></article>)}</Panel>
+}
+
+const ADMIN={
+ services:'/admin/services',referrals:'/admin/referrals',wallet:'/admin/wallet/withdrawals',payouts:'/admin/reconciliation',audit:'/admin/audit-logs?limit=100',delivery:'/admin/notification-deliveries?limit=100',diagnostics:'/admin/client-diagnostics',finance:'/admin/finance',users:'/admin/users',staff:'/admin/staff',emergency:'/admin/emergency',incidents:'/admin/incidents',documents:'/admin/documents?status=pending'
+};
+
+function ReportsExport({openFile}){
+ const [city,C]=useState('');
+ return <Panel title="Operations report export"><p>Download the administrator operations report as a CSV file. Leave city blank to export all cities.</p><Field label="Filter by city (optional)" value={city} onChange={e=>C(e.target.value)}/><button className="primary" onClick={()=>openFile?.('/admin/reports/operations.csv'+(city.trim()?'?city='+encodeURIComponent(city.trim()):''))}>Download CSV report</button></Panel>
+}
+
+function AdminPage({page,api,msg,openFile}){
+ const [data,D]=useState(null),[refs,RF]=useState({}),[amounts,AM]=useState({}),[notes,NO]=useState({}),[staff,ST]=useState({name:'',phone:'',password:'',permissions:['dashboard']});const load=()=>api(ADMIN[page]).then(D).catch(e=>msg(e.message));useEffect(()=>{load()},[page]);
+ const rows=Array.isArray(data)?data:(data?.items||data?.records||data?.bookings||[]);
+ return <Panel title={'Admin · '+page} actions={<button onClick={load}>Refresh</button>}><p className="notice">Administrator workspace. Confirm every payment, refund, payout and account decision against the source record before applying it.</p>{rows.map((x,i)=>{const id=x._id||x.id||x.bookingId||x.key;return <article key={id||i}><div><b>{x.name||x.title||x.user?.name||x.owner?.name||x.helper?.name||x.patient?.name||x.action||x.key||x.category||'Record'}</b><p>{x.status||x.description||x.resource||x.phone||x.hospital||x.code||when(x.createdAt||x.at)}</p><small>{x.city||x.role||x.payoutStatus||x.reviewStatus||''}</small></div>
+ {page==='documents'&&<div><button onClick={()=>openFile?.('/admin/documents/'+id+'/file')}>View document</button><button onClick={()=>api('/admin/documents/'+id+'/review','PATCH',{status:'approved',note:notes[id]||''}).then(load).catch(e=>msg(e.message))}>Approve</button><button onClick={()=>api('/admin/documents/'+id+'/review','PATCH',{status:'rejected',note:notes[id]||'Please upload a clearer document'}).then(load).catch(e=>msg(e.message))}>Reject</button><input placeholder="Review note" value={notes[id]||''} onChange={e=>NO(v=>({...v,[id]:e.target.value}))}/></div>}
+ {page==='incidents'&&<div>{['investigating','resolved','dismissed'].map(v=><button key={v} onClick={()=>api('/admin/incidents/'+id,'PATCH',{status:v,resolutionNote:notes[id]||''}).then(load).catch(e=>msg(e.message))}>{v}</button>)}<input placeholder="Resolution note" value={notes[id]||''} onChange={e=>NO(v=>({...v,[id]:e.target.value}))}/></div>}
+ {page==='emergency'&&<div>{['called','confirmed','acknowledged','rejected','closed'].map(v=><button key={v} onClick={()=>api('/admin/emergency/'+id+'/status','POST',{status:v}).then(load).catch(e=>msg(e.message))}>{v}</button>)}</div>}
+ {page==='wallet'&&<div><input placeholder="Transfer reference (required to mark paid)" value={refs[id]||''} onChange={e=>RF(v=>({...v,[id]:e.target.value}))}/><button disabled={!refs[id]?.trim()} onClick={()=>api('/admin/wallet/withdrawals/'+id,'PATCH',{status:'paid',reference:refs[id]}).then(load).catch(e=>msg(e.message))}>Mark paid</button><button onClick={()=>api('/admin/wallet/withdrawals/'+id,'PATCH',{status:'rejected'}).then(load).catch(e=>msg(e.message))}>Reject</button></div>}
+ {page==='referrals'&&<div>{['qualified','rejected','pending'].map(v=><button key={v} onClick={()=>api('/admin/referrals/'+id,'PATCH',{status:v}).then(load).catch(e=>msg(e.message))}>{v}</button>)}</div>}
+ {page==='services'&&<div className="service-edit"><label className="feature-field">Service title<input value={x.title||''} onChange={e=>D(v=>({...v,items:v.items.map(y=>y.key===x.key?{...y,title:e.target.value}:y)}))}/></label><label className="feature-field">Description<textarea value={x.description||''} onChange={e=>D(v=>({...v,items:v.items.map(y=>y.key===x.key?{...y,description:e.target.value}:y)}))}/></label><label><input type="checkbox" checked={x.active!==false} onChange={e=>D(v=>({...v,items:v.items.map(y=>y.key===x.key?{...y,active:e.target.checked}:y)}))}/> Visible to patients</label><button onClick={()=>api('/admin/services/'+x.key,'PUT',{title:x.title,description:x.description,active:x.active!==false,sortOrder:x.sortOrder||0}).then(load).then(()=>msg('Service saved')).catch(e=>msg(e.message))}>Save service</button></div>}
+ {page==='bookings'&&<div><input placeholder="Verified helper ID" value={refs[id]||''} onChange={e=>RF(v=>({...v,[id]:e.target.value}))}/><button onClick={()=>api('/admin/bookings/'+id+'/assign','POST',{helperId:refs[id]}).then(load).catch(e=>msg(e.message))}>Assign helper</button><button onClick={()=>api('/admin/bookings/'+id+'/unassign','POST',{}).then(load).catch(e=>msg(e.message))}>Unassign</button><input type="number" min="1" placeholder="Refund ₹" value={amounts[id]||''} onChange={e=>AM(v=>({...v,[id]:e.target.value}))}/><button disabled={!amounts[id]} onClick={()=>api('/admin/bookings/'+id+'/refunds','POST',{amount:Number(amounts[id]),reason:'Admin initiated refund'}).then(load).catch(e=>msg(e.message))}>Request refund</button></div>}
+ </article>})}{page==='staff'&&<form onSubmit={async e=>{e.preventDefault();try{await api('/admin/staff','POST',staff);ST({name:'',phone:'',password:'',permissions:['dashboard']});load();msg('Admin staff account created')}catch(x){msg(x.message)}}}><h3>Add admin staff</h3><Field label="Name" required value={staff.name} onChange={e=>ST(v=>({...v,name:e.target.value}))}/><Field label="Mobile" required value={staff.phone} onChange={e=>ST(v=>({...v,phone:e.target.value}))}/><Field label="6-digit password" required value={staff.password} onChange={e=>ST(v=>({...v,password:e.target.value}))} inputMode="numeric"/><div className="chips">{['dashboard','users','bookings','finance','reports','support','safety','documents','services','referrals','notifications','staff','diagnostics'].map(p=><label key={p}><input type="checkbox" checked={staff.permissions.includes(p)} onChange={e=>ST(v=>({...v,permissions:e.target.checked?[...v.permissions,p]:v.permissions.filter(x=>x!==p)}))}/>{p}</label>)}</div><button className="primary">Create staff account</button></form>}
+ {!rows.length&&<pre className="data-preview">{data?JSON.stringify(data,null,2):'Loading…'}</pre>}</Panel>
+}
+
+export default function FeaturePage({page,user,api,msg,onUserChange,openFile}){
+ if(page==='profile')return <Profile user={user} api={api} msg={msg} onUserChange={onUserChange}/>;
+ if(page==='family'&&user?.role==='patient')return <PatientTools api={api} msg={msg}/>;
+ if(page==='emergency'&&user?.role==='admin')return <AdminPage page="emergency" api={api} msg={msg} openFile={openFile}/>;
+ if(page==='incidents'&&user?.role==='admin')return <AdminPage page="incidents" api={api} msg={msg} openFile={openFile}/>;
+ if(page==='documents'&&user?.role==='admin')return <AdminPage page="documents" api={api} msg={msg} openFile={openFile}/>;
+ if(page==='documents'&&user?.role!=='admin')return <Documents api={api} msg={msg} user={user} openFile={openFile}/>;
+ if(page==='calendar'&&user?.role==='helper')return <AvailabilityTools user={user} api={api} msg={msg} onUserChange={onUserChange}/>;
+ if(page==='visit')return <VisitTools api={api} msg={msg} user={user}/>;
+ if(page==='training'&&user?.role==='helper')return <TrainingCentre api={api} msg={msg}/>;
+ if(page==='support'&&user?.role==='admin')return <AdminSupport api={api} msg={msg}/>;
+ if(page==='support')return <Support api={api} msg={msg}/>;
+ if(page==='preferences')return <><NotificationPreferences api={api} msg={msg}/><AccountPrivacy api={api} msg={msg} user={user}/></>;
+ if(page==='reports'&&user?.role==='admin')return <ReportsExport openFile={openFile}/>;
+ if(['emergency','safety','performance','earnings','jobs'].includes(page))return <SimpleRecords page={page} api={api} msg={msg} user={user} onUserChange={onUserChange}/>;
+ if(ADMIN[page])return <AdminPage page={page} api={api} msg={msg} openFile={openFile}/>;
+ return null;
+}

@@ -1,0 +1,24 @@
+name: Web client build
+on:
+  pull_request:
+    paths:
+      - 'web-client/**'
+      - '.github/workflows/web-client-check.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'web-client/**'
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web-client
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npm run build
