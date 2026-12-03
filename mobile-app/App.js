@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { C, s, stepColors } from './theme';
 import {
-  View, Text, TextInput, TouchableOpacity, ScrollView, StyleSheet, Switch, ActivityIndicator, Modal,
+  View, Text, TextInput, TouchableOpacity, ScrollView, FlatList, StyleSheet, Switch, ActivityIndicator, Modal,
   Image, Alert, Keyboard, KeyboardAvoidingView, Platform, Linking, Share,
 } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
@@ -2350,14 +2350,16 @@ function Root() {
                 <Text style={{ color: C.pDark, fontSize: 22, fontWeight: '700' }}>×</Text>
               </TouchableOpacity>
             </View>
-            <ScrollView
-              style={{ flex: 1 }}
-              contentContainerStyle={s.drawerGrid}
+            <FlatList
+              style={{ flex: 1, width: '100%' }}
+              data={tabs}
+              numColumns={2}
+              keyExtractor={(item) => item[0]}
+              columnWrapperStyle={{ justifyContent: 'space-between' }}
+              contentContainerStyle={{ flexGrow: 1, paddingBottom: 16 }}
               showsVerticalScrollIndicator={false}
-            >
-              {tabs.map(([id, icon, label]) => (
+              renderItem={({ item: [id, icon, label] }) => (
                 <TouchableOpacity
-                  key={id}
                   accessibilityRole="button"
                   accessibilityLabel={label}
                   activeOpacity={0.82}
@@ -2367,8 +2369,8 @@ function Root() {
                   <MenuIcon id={id} size={23} />
                   <Text numberOfLines={2} style={[s.drawerMenuLabel, cur === id && s.drawerMenuLabelActive]}>{label}</Text>
                 </TouchableOpacity>
-              ))}
-            </ScrollView>
+              )}
+            />
             {user && <TouchableOpacity accessibilityRole="button" style={s.drawerLogout} onPress={logout}>
               <MenuIcon id="logout" size={18} /><Text style={{ color: '#b91c1c', fontWeight: '700', marginLeft: 8 }}>Log out</Text>
             </TouchableOpacity>}
