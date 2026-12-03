@@ -5,7 +5,7 @@ This checklist separates repository/CI work from owner-controlled production set
 ## Verified in repository
 
 - [x] Phase 4, Phase 5 and Phase 6 server modules are present on `main` (`server/phase4.js`, `server/phase5.js`, `server/phase6.js`).
-- [x] Mobile dependency manifest and npm lockfile are synchronized for Expo SDK 58.1 and the Cashfree, Location, Task Manager and Notifications dependencies.
+- [x] Mobile dependency manifest and npm lockfile are synchronized for Expo SDK 58.1 and the Cashfree and Notifications dependencies.
 - [x] GitHub Actions mobile workflow now targets the actual `mobile-app/` directory instead of the obsolete `care-associate/` path.
 - [x] CI now includes backend regression tests, Expo compatibility/doctor checks, Android prebuild, debug APK build and release AAB compilation validation.
 - [ ] Confirm the latest GitHub Actions server-test and Android-bundle jobs pass on the current `main` head. A CI-generated release AAB is a build-validation artifact and is not a Play Store-signed release.
@@ -25,9 +25,6 @@ This checklist separates repository/CI work from owner-controlled production set
 
 - [ ] Test patient registration, associate registration, admin verification and sign-in on physical Android devices.
 - [ ] Test booking creation, associate acceptance, on-the-way, duty start and completion with separate patient and associate accounts.
-- [ ] Test location permission granted, denied, revoked and approximate-location cases.
-- [ ] Test screen-off/background location during an active duty and confirm the foreground-service notification is visible.
-- [ ] Confirm location is not shared before duty starts and is cleared immediately after duty completion/cancellation.
 - [ ] Test push notifications on physical devices with the app foregrounded, backgrounded and terminated.
 - [ ] Test participant-only chat, call actions, ETA updates and unauthorized booking access.
 - [ ] Test incident reporting, admin triage, associate suspension/re-verification and audit-log visibility.
@@ -36,11 +33,10 @@ This checklist separates repository/CI work from owner-controlled production set
 
 ## Privacy, safety and policy approvals
 
-- [ ] Publish a privacy policy that accurately describes identity documents, location, notifications, chat and retention.
+- [ ] Publish a privacy policy that accurately describes identity documents, notifications, chat and retention.
 - [ ] Approve and implement an Aadhaar/identity-document retention, access, deletion and breach-response policy.
 - [ ] Approve complaint handling, incident escalation, suspension appeal and emergency escalation procedures.
 - [ ] Complete security review of authentication, admin authorization, upload access, rate limiting, logs, backups and production CORS.
-- [ ] Complete Google Play background-location declaration, prominent disclosure and permission review before release.
 - [ ] Complete business/legal review of patient and associate terms, consent language and service limitations.
 - [ ] Translate remaining screens and user-facing errors into Hindi if Hindi is advertised as a fully supported language.
 
