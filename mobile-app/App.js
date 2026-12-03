@@ -2350,27 +2350,33 @@ function Root() {
                 <Text style={{ color: C.pDark, fontSize: 22, fontWeight: '700' }}>×</Text>
               </TouchableOpacity>
             </View>
-            <FlatList
+            <ScrollView
               style={{ flex: 1, width: '100%' }}
-              data={tabs}
-              numColumns={2}
-              keyExtractor={(item) => item[0]}
-              columnWrapperStyle={{ justifyContent: 'space-between' }}
-              contentContainerStyle={{ flexGrow: 1, paddingBottom: 16 }}
+              contentContainerStyle={{ paddingBottom: 16 }}
               showsVerticalScrollIndicator={false}
-              renderItem={({ item: [id, icon, label] }) => (
-                <TouchableOpacity
-                  accessibilityRole="button"
-                  accessibilityLabel={label}
-                  activeOpacity={0.82}
-                  style={[s.drawerMenuItem, cur === id && s.drawerMenuItemActive]}
-                  onPress={() => onTab(id)}
-                >
-                  <MenuIcon id={id} size={23} />
-                  <Text numberOfLines={2} style={[s.drawerMenuLabel, cur === id && s.drawerMenuLabelActive]}>{label}</Text>
-                </TouchableOpacity>
-              )}
-            />
+            >
+              {tabs.filter((_, index) => index % 2 === 0).map((item, rowIndex) => {
+                const firstIndex = rowIndex * 2;
+                const rowItems = [tabs[firstIndex], tabs[firstIndex + 1]].filter(Boolean);
+                return (
+                  <View key={item[0]} style={{ flexDirection: 'row', justifyContent: 'space-between', width: '100%', marginBottom: 12 }}>
+                    {rowItems.map(([id, icon, label]) => (
+                      <TouchableOpacity
+                        key={id}
+                        accessibilityRole="button"
+                        accessibilityLabel={label}
+                        activeOpacity={0.82}
+                        style={[s.drawerMenuItem, { width: '48%', marginBottom: 0 }, cur === id && s.drawerMenuItemActive]}
+                        onPress={() => onTab(id)}
+                      >
+                        <MenuIcon id={id} size={23} />
+                        <Text numberOfLines={2} style={[s.drawerMenuLabel, cur === id && s.drawerMenuLabelActive]}>{label}</Text>
+                      </TouchableOpacity>
+                    ))}
+                  </View>
+                );
+              })}
+            </ScrollView>
             {user && <TouchableOpacity accessibilityRole="button" style={s.drawerLogout} onPress={logout}>
               <MenuIcon id="logout" size={18} /><Text style={{ color: '#b91c1c', fontWeight: '700', marginLeft: 8 }}>Log out</Text>
             </TouchableOpacity>}
