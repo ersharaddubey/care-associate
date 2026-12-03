@@ -19,7 +19,7 @@ function PatientTools({api,msg}){
  return <><Panel title="Family profiles" actions={<button onClick={load}>Refresh</button>}>{(d?.familyProfiles||[]).map(x=><article key={x._id}><div><b>{x.name} · {x.relation}</b><p>{x.phone||''} {x.age||''}</p></div><button onClick={async()=>{await api('/patient/family/'+x._id,'DELETE');load()}}>Remove</button></article>)}<form onSubmit={async e=>{e.preventDefault();try{await api('/patient/family','POST',f);F({name:'',relation:'',phone:'',age:'',notes:''});load();msg('Family profile saved')}catch(x){msg(x.message)}}}><div className="two"><Field label="Name" required value={f.name} onChange={e=>F({...f,name:e.target.value})}/><Field label="Relation" required value={f.relation} onChange={e=>F({...f,relation:e.target.value})}/></div><div className="two"><Field label="Phone" value={f.phone} onChange={e=>F({...f,phone:e.target.value})}/><Field label="Age" value={f.age} onChange={e=>F({...f,age:e.target.value})}/></div><Field label="Notes" value={f.notes} onChange={e=>F({...f,notes:e.target.value})}/><button className="primary">Add family member</button></form></Panel><Panel title="Saved hospitals">{(d?.savedHospitals||[]).map(x=><article key={x._id}><b>{x.name} · {x.city}</b><button onClick={async()=>{await api('/patient/hospitals/'+x._id,'DELETE');load()}}>Remove</button></article>)}<form onSubmit={async e=>{e.preventDefault();try{await api('/patient/hospitals','POST',h);H({name:'',city:'',address:''});load()}catch(x){msg(x.message)}}}><div className="two"><Field label="Hospital" required value={h.name} onChange={e=>H({...h,name:e.target.value})}/><Field label="City" required value={h.city} onChange={e=>H({...h,city:e.target.value})}/></div><Field label="Address" value={h.address} onChange={e=>H({...h,address:e.target.value})}/><button className="primary">Save hospital</button></form></Panel><Panel title="Favourite Care Associates">{(d?.favourites||[]).map(x=><article key={x._id}>{x.name} · {x.city} · {x.available===false?'Unavailable':'Available'}</article>)}</Panel></>
 }
 
-function SimpleRecords({api,msg,page}){
+function SimpleRecords({api,msg,page,user,onUserChange}){
  const cfg={
   documents:['/documents',null],jobs:['/bookings/open',null],
   emergency:['/emergency/mine','/emergency/request'],
@@ -37,6 +37,62 @@ function SimpleRecords({api,msg,page}){
  return <Panel title={{performance:'My performance',earnings:'My earnings',calendar:'My availability & bookings',visit:'Visit operations',training:'Care Associate training'}[page]} actions={<button onClick={load}>Refresh</button>}>{page==='performance'&&data&&<h2>{data.ratingCount?'★ '+Number(data.ratingAverage).toFixed(2)+' / 5':'Not rated yet'}</h2>}{page==='earnings'&&data&&<h2>{money(data.associateEarning)}</h2>}{page==='training'&&data&&<p>{data.completed} / {data.total} modules completed</p>}{rows.map((x,i)=><article key={x._id||x.id||x.bookingId||i}><div><b>{x.title||x.hospital||x.service||x.name||x.key||'Record'}</b><p>{x.summary||x.status||x.description||x.comment||when(x.createdAt)}</p></div></article>)}{!rows.length&&<Empty/>}{page==='calendar'&&<p>For leave dates, use the Care Associate availability calendar in the mobile app. Web calendar controls are being added in the next pass.</p>}{page==='visit'&&<p>Booking and handover records are displayed here. Visit checklist controls will be added after the web API flow is verified.</p>}{page==='training'&&(data?.modules||[]).map(x=><article key={x.id}><b>{x.title}</b><p>{x.summary}</p>{(x.lessons||[]).map((lesson,i)=><p key={i}>{i+1}. {lesson}</p>)}</article>)}</Panel>
 }
 
+
+function AvailabilityTools({user,api,msg,onUserChange}){
+ const [date,D]=useState(''),[busy,B]=useState(false);
+ const update=async(path,body,label)=>{B(true);try{const u=await api(path,'POST',body);onUserChange(u);msg(label)}catch(e){msg(e.message)}finally{B(false)}};
+ return <Panel title="Availability & leave calendar">
+  <article><div><b>Booking availability</b><p>{user?.available===false?'Currently unavailable for new bookings':'Available for eligible bookings'}</p></div><button disabled={busy} onClick={()=>update('/me/available',{available:user?.available===false},'Availability updated')}>{user?.available===false?'Go available':'Pause new bookings'}</button></article>
+  <h3>Leave dates</h3><label className="feature-field">Select a date<input type="date" value={date} onChange={e=>D(e.target.value)}/></label>
+  <button className="primary" disabled={!date||busy} onClick={()=>update('/me/leave',{date},'Leave calendar updated')}>Add / remove leave date</button>
+  <div className="chips">{(user?.leaveDates||[]).map(d=><span key={d} className="notice">{d}</span>)}</div>
+  <p className="notice">Matching uses your city and verified hospital coverage, availability and leave dates. No GPS tracking is used.</p>
+ </Panel>
+}
+function Documents({api,msg,user}){
+ const [items,D]=useState([]),[title,T]=useState(''),[category,C]=useState('medical_report'),[expiry,E]=useState(''),[busy,B]=useState(false);
+ const load=()=>api('/documents').then(x=>D(x.items||[])).catch(e=>msg(e.message));useEffect(()=>{load()},[]);
+ const upload=async file=>{if(!file)return;if(!['image/jpeg','image/png'].includes(file.type)){msg('Only JPG and PNG are supported');return}if(file.size>5*1024*1024){msg('Document must be smaller than 5 MB');return}
+  const reader=new FileReader();reader.onload=async()=>{B(true);try{await api('/documents','POST',{title,category,image:reader.result,expiryDate:expiry||undefined});T('');E('');await load();msg('Document uploaded securely')}catch(e){msg(e.message)}finally{B(false)}};reader.readAsDataURL(file)};
+ const remove=async id=>{if(!confirm('Delete this private document?'))return;try{await api('/documents/'+id,'DELETE');load();msg('Document deleted')}catch(e){msg(e.message)}};
+ return <Panel title="Private document vault" actions={<button onClick={load}>Refresh</button>}>
+  <p className="notice">Documents are private. Upload JPG or PNG files up to 5 MB. Care Associate documents may require administrator review.</p>
+  <form onSubmit={e=>{e.preventDefault();document.getElementById('ca-document-file')?.click()}}>
+   <Field label="Document title" required value={title} onChange={e=>T(e.target.value)}/>
+   <label className="feature-field">Category<select value={category} onChange={e=>C(e.target.value)}>{[['medical_report','Medical report'],['prescription','Prescription'],['insurance','Insurance'],['identity','Identity'],['certificate','Certificate'],['other','Other']].map(([v,l])=><option key={v} value={v}>{l}</option>)}</select></label>
+   <label className="feature-field">Expiry date (optional)<input type="date" value={expiry} onChange={e=>E(e.target.value)}/></label>
+   <input id="ca-document-file" type="file" accept="image/jpeg,image/png" hidden onChange={e=>upload(e.target.files?.[0])}/>
+   <button className="primary" disabled={busy||!title.trim()}>{busy?'Uploading…':'Choose file & upload'}</button>
+  </form>
+  <h3>Uploaded documents</h3>{items.map(x=><article key={x.id}><div><b>{x.title}</b><p>{x.category.replace('_',' ')} · {x.reviewStatus} · {when(x.createdAt)}</p>{x.expiryAt&&<small>Expires {when(x.expiryAt)}</small>}{x.reviewNote&&<p>{x.reviewNote}</p>}</div><button onClick={()=>remove(x.id)}>Delete</button></article>)}{!items.length&&<Empty/>}
+ </Panel>
+}
+function Support({api,msg}){
+ const [items,I]=useState([]),[selected,S]=useState(null),[form,F]=useState({subject:'',category:'booking',message:''}),[reply,R]=useState('');
+ const load=()=>api('/support/tickets').then(x=>I(x.items||[])).catch(e=>msg(e.message));useEffect(()=>{load()},[]);
+ const create=async e=>{e.preventDefault();try{const x=await api('/support/tickets','POST',form);F({subject:'',category:'booking',message:''});await load();S(x.ticket);msg('Support ticket created')}catch(e){msg(e.message)}};
+ const send=async()=>{try{const x=await api('/support/tickets/'+selected._id+'/messages','POST',{message:reply});S(x.ticket);R('');load()}catch(e){msg(e.message)}};
+ if(selected)return <Panel title={selected.subject} actions={<button onClick={()=>S(null)}>All tickets</button>}>
+  <p>Status: {selected.status}</p>{(selected.messages||[]).map((m,i)=><article key={m._id||i}><b>{m.senderRole==='admin'?'Support team':'You'}</b><p>{m.body}</p><small>{when(m.createdAt)}</small></article>)}
+  {!['resolved','closed'].includes(selected.status)&&<><textarea rows={3} value={reply} onChange={e=>R(e.target.value)} placeholder="Write a reply"/><button className="primary" disabled={!reply.trim()} onClick={send}>Send reply</button></>}
+ </Panel>;
+ return <><Panel title="Create support ticket"><form onSubmit={create}><Field label="Subject" required value={form.subject} onChange={e=>F({...form,subject:e.target.value})}/><label className="feature-field">Category<select value={form.category} onChange={e=>F({...form,category:e.target.value})}>{['booking','payment','account','associate','safety','other'].map(x=><option key={x}>{x}</option>)}</select></label><label className="feature-field">Message<textarea required rows={4} value={form.message} onChange={e=>F({...form,message:e.target.value})}/></label><button className="primary">Create ticket</button></form></Panel><Panel title="Your support tickets" actions={<button onClick={load}>Refresh</button>}>{items.map(x=><article key={x._id}><div><b>{x.subject}</b><p>{x.category} · {x.status} · {when(x.updatedAt)}</p></div><button onClick={()=>S(x)}>Open</button></article>)}{!items.length&&<Empty/>}</Panel></>
+}
+function AdminSupport({api,msg}){
+ const [items,I]=useState([]),[filter,F]=useState('open'),[replies,R]=useState({});
+ const load=()=>api('/admin/support/tickets'+(filter==='all'?'':'?status='+filter)).then(x=>I(x.items||[])).catch(e=>msg(e.message));useEffect(()=>{load()},[filter]);
+ const patch=async(id,body)=>{try{await api('/admin/support/tickets/'+id,'PATCH',body);load();msg('Ticket updated')}catch(e){msg(e.message)}};
+ return <Panel title="Support ticket queue" actions={<button onClick={load}>Refresh</button>}>
+  <div className="chips">{['open','in_progress','resolved','closed','all'].map(x=><button key={x} onClick={()=>F(x)}>{x.replace('_',' ')}</button>)}</div>
+  {items.map(x=><article key={x._id}><div><b>{x.subject}</b><p>{x.owner?.name||'User'} · {x.owner?.phone||''} · {x.role} · {x.category}</p><small>Status: {x.status}</small>{(x.messages||[]).map((m,i)=><p key={m._id||i}><b>{m.senderRole}</b>: {m.body}</p>)}</div><div className="feature-field"><textarea rows={2} placeholder="Reply to user" value={replies[x._id]||''} onChange={e=>R({...replies,[x._id]:e.target.value})}/><button onClick={()=>patch(x._id,{message:replies[x._id]||''}).then(()=>R(v=>({...v,[x._id]:''})))}>Send reply</button>{['open','in_progress','resolved','closed'].filter(v=>v!==x.status).map(v=><button key={v} onClick={()=>patch(x._id,{status:v})}>Mark {v.replace('_',' ')}</button>)}</div></article>)}{!items.length&&<Empty/>}
+ </Panel>
+}
+function NotificationPreferences({api,msg}){
+ const [p,P]=useState(null);useEffect(()=>{api('/notification-preferences').then(P).catch(e=>msg(e.message))},[]);
+ const set=async(k,v)=>{try{P(await api('/notification-preferences','PATCH',{[k]:v}))}catch(e){msg(e.message)}};
+ return <Panel title="Notification preferences">{p&&[['pushEnabled','Push notifications'],['bookingUpdates','Booking updates'],['chatMessages','Chat messages'],['marketing','Product updates']].map(([k,l])=><article key={k}><b>{l}</b><input type="checkbox" checked={!!p[k]} onChange={e=>set(k,e.target.checked)}/></article>)}</Panel>
+}
+
 const ADMIN={
  services:'/admin/services',referrals:'/admin/referrals',wallet:'/admin/wallet/withdrawals',payouts:'/admin/reconciliation',audit:'/admin/audit-logs?limit=100',reports:'/admin/reports/operations',delivery:'/admin/notification-deliveries?limit=100',diagnostics:'/admin/client-diagnostics',finance:'/admin/finance',users:'/admin/users',staff:'/admin/staff',emergency:'/admin/emergency',incidents:'/admin/incidents',documents:'/admin/documents?status=pending'
 };
@@ -52,8 +108,12 @@ export default function FeaturePage({page,user,api,msg,onUserChange}){
  if(page==='emergency'&&user?.role==='admin')return <AdminPage page="emergency" api={api} msg={msg}/>;
  if(page==='incidents'&&user?.role==='admin')return <AdminPage page="incidents" api={api} msg={msg}/>;
  if(page==='documents'&&user?.role==='admin')return <AdminPage page="documents" api={api} msg={msg}/>;
- if(['emergency','safety','performance','earnings','calendar','visit','training','jobs'].includes(page))return <SimpleRecords page={page} api={api} msg={msg}/>;
- if(page==='documents'&&user?.role!=='admin')return <SimpleRecords page="documents" api={api} msg={msg}/>;
+ if(['emergency','safety','performance','earnings','calendar','visit','training','jobs'].includes(page))return <SimpleRecords page={page} api={api} msg={msg} user={user} onUserChange={onUserChange}/>;
+ if(page==='documents'&&user?.role!=='admin')return <Documents api={api} msg={msg} user={user}/>;
+ if(page==='calendar'&&user?.role==='helper')return <AvailabilityTools user={user} api={api} msg={msg} onUserChange={onUserChange}/>;
+ if(page==='support'&&user?.role==='admin')return <AdminSupport api={api} msg={msg}/>;
+ if(page==='support')return <Support api={api} msg={msg}/>;
+ if(page==='preferences')return <NotificationPreferences api={api} msg={msg}/>
  if(ADMIN[page])return <AdminPage page={page} api={api} msg={msg}/>;
  return null;
 }
