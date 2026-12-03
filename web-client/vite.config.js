@@ -33,8 +33,6 @@ export default defineConfig(({ mode }) => {
         { find: '@react-native-async-storage/async-storage', replacement: sh('async-storage.js') },
         { find: 'expo-constants', replacement: sh('constants.js') },
         { find: 'expo-notifications', replacement: sh('notifications.js') },
-        { find: 'expo-location', replacement: sh('location.js') },
-        { find: 'expo-task-manager', replacement: sh('task-manager.js') },
         { find: 'react-native-cashfree-pg-sdk', replacement: sh('cashfree-sdk.js') },
         { find: 'cashfree-pg-api-contract', replacement: sh('cashfree-contract.js') },
       ],
