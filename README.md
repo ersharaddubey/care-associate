@@ -88,14 +88,11 @@ The mobile checkout uses Cashfree's native React Native SDK. Expo Go cannot load
 - Booking push alerts use Expo Push Service. From `care-associate/`, run `npx eas-cli@latest init`, copy the generated project ID into `expo.extra.eas.projectId` in `app.json`, and configure Android FCM v1 credentials in the EAS project before testing remote push notifications.
 - Chat is private to the Patient and assigned Care Associate for confirmed bookings. Messages are retained with the booking (latest 200) and the app refreshes the open chat periodically.
 - Call actions use the device dialer and the phone number already shared with the assigned booking participant.
-- The Care Associate's location is sent only while the booking is in the `ongoing` duty state. The Android foreground service shows a persistent notification; the server exposes the latest location only to the booking participants and clears it when duty ends.
 - The Care Associate can share an arrival ETA (1–600 minutes) before duty starts. This is a manually supplied estimate, not a route-calculated prediction.
-- Location history is not retained. Background location can stop if the user force-stops/terminates the app or the device vendor restricts background execution. Test on real Android devices.
-- Background location requires a separate Play Console declaration/review and a clear in-app disclosure. Request it only when the Care Associate starts an accepted duty; do not use it for background tracking outside active work.
 
 ### Phase 3 mobile build
 
-After configuring the EAS project and credentials, install and generate a fresh native build (Expo Go does not support remote push delivery or background location):
+After configuring the EAS project and credentials, install and generate a fresh native build (Expo Go does not support remote push delivery):
 
 ```bash
 cd care-associate
@@ -104,7 +101,7 @@ npx expo prebuild
 npx expo run:android
 ```
 
-Test with two separate accounts/devices: Patient and verified Care Associate. Verify push alerts, chat access boundaries, call launch, screen-off location updates, ETA changes, and automatic location shutdown after duty completion. Do not publish until Android background-location policy approval and device testing are complete.
+Test with two separate accounts/devices: Patient and verified Care Associate. Verify push alerts, chat access boundaries, call launch, ETA changes and booking status updates.
 
 
 ## Phase 4: refunds, earnings and invoices
@@ -131,17 +128,14 @@ Test with two separate accounts/devices: Patient and verified Care Associate. Ve
 ## Phase 6: smart operations, safety and trust
 
 - Booking history records lifecycle events with timestamp and actor: request, payment confirmation, assignment, on-the-way, duty start, completion and review. Payment webhooks are signature-verified and reconciled server-to-server before marking a booking paid.
-- Care Associate matching excludes unverified, suspended, unavailable, on-leave and time-conflicted associates; default ordering uses rating. The matching API can additionally use consented service-area coordinates and hospital coordinates to estimate straight-line distance. This is not road distance or ETA.
-- A Care Associate may opt in to save approximate service-area coordinates with `PUT /api/me/matching-location` (`latitude`, `longitude`, `consent: true`) and remove them with `DELETE /api/me/matching-location`.
-- Patients can request ranked candidates with `GET /api/matching/associates?city=...&startTime=...&endTime=...&latitude=...&longitude=...`. The mobile booking screen still needs to send hospital coordinates and surface the ranked result to use distance ranking end-to-end.
+- Care Associate matching uses verified city and hospital coverage, availability, leave dates and booking-time conflicts; candidates are ordered by rating. The app does not collect GPS coordinates or use distance-based matching.
 - Patients can submit one review per completed paid booking using `POST /api/bookings/:id/review` with a 1–5 `rating` and optional `comment`. Ratings are aggregated server-side.
 - Patients and Care Associates can file safety, harassment, service, payment or privacy incidents at `POST /api/incidents`; admins can review/update them at `/api/admin/incidents`.
 - Admins can suspend or unsuspend a Care Associate using `POST /api/admin/helpers/:id/suspension`. Suspended accounts are blocked from authenticated operations and must be re-verified before accepting work.
 - Sensitive administrator mutations and Aadhaar document views are recorded in `AuditLog`; admins can inspect the trail at `GET /api/admin/audit-logs`. Request bodies, medical notes, identity images and tokens are deliberately excluded from audit metadata.
 - Admin payout records are created at `POST /api/admin/helpers/:id/payouts`, then a pending payout can be confirmed or failed at `PATCH /api/admin/payouts/:id`. Marking a payout paid requires a real transfer reference. `GET /api/admin/reconciliation` reports earnings, refunds and payout totals.
 - Payout records track manual bank/UPI settlement; they do not initiate bank transfers. The admin must transfer funds through the approved banking channel and enter the actual reference. Configure `PLATFORM_COMMISSION_BPS` before using earnings and payout reconciliation.
-- Live associate location remains available only while a booking is in `ongoing` duty and is cleared when duty completes. The mobile app must request OS location permission and the associate must explicitly start duty; location sharing outside an active duty is not supported.
 
 ### Phase 6 API integration notes
 
-The Phase 6 server endpoints and mobile/admin screens are available in the `phase-6-smart-operations` branch. The patient booking flow geocodes the hospital address when possible and displays consent-based straight-line distance plus associate ratings; associates can opt in to a service-area location in Profile. Patient reviews, incident reports, admin incident handling, suspension, payout reconciliation and audit-log screens are wired into the app. Android build checks and real-device workflow testing are still required before production release.
+The Phase 6 server endpoints and mobile/admin screens are available in the `phase-6-smart-operations` branch. The patient booking flow matches associates by selected city and hospital coverage, booking-time availability and associate ratings. Device GPS and live location are not used. Patient reviews, incident reports, admin incident handling, suspension, payout reconciliation and audit-log screens are wired into the app. Android build checks and real-device workflow testing are still required before production release.
