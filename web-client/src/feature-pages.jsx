@@ -21,6 +21,7 @@ function PatientTools({api,msg}){
 
 function SimpleRecords({api,msg,page}){
  const cfg={
+  documents:['/documents',null],jobs:['/bookings/open',null],
   emergency:['/emergency/mine','/emergency/request'],
   safety:['/incidents/mine','/incidents'],
   performance:['/helper/performance',null],
@@ -37,7 +38,7 @@ function SimpleRecords({api,msg,page}){
 }
 
 const ADMIN={
- services:'/admin/services',referrals:'/admin/referrals',wallet:'/admin/wallet/withdrawals',payouts:'/admin/reconciliation',audit:'/admin/audit-logs?limit=100',delivery:'/admin/notification-deliveries?limit=100',diagnostics:'/admin/client-diagnostics',finance:'/admin/finance',users:'/admin/users',emergency:'/admin/emergency',incidents:'/admin/incidents',documents:'/admin/documents?status=pending'
+ services:'/admin/services',referrals:'/admin/referrals',wallet:'/admin/wallet/withdrawals',payouts:'/admin/reconciliation',audit:'/admin/audit-logs?limit=100',delivery:'/admin/notification-deliveries?limit=100',diagnostics:'/admin/client-diagnostics',finance:'/admin/finance',users:'/admin/users',staff:'/admin/staff',emergency:'/admin/emergency',incidents:'/admin/incidents',documents:'/admin/documents?status=pending'
 };
 function AdminPage({page,api,msg}){
  const [data,D]=useState(null);const load=()=>api(ADMIN[page]).then(D).catch(e=>msg(e.message));useEffect(()=>{load()},[page]);
@@ -49,7 +50,7 @@ export default function FeaturePage({page,user,api,msg,onUserChange}){
  if(page==='profile')return <Profile user={user} api={api} msg={msg} onUserChange={onUserChange}/>;
  if(page==='family')return <PatientTools api={api} msg={msg}/>;
  if(['emergency','safety','performance','earnings','calendar','visit','training'].includes(page))return <SimpleRecords page={page} api={api} msg={msg}/>;
- if(page==='documents')return <SimpleRecords page="documents" api={api} msg={msg}/>;
+ if(page==='documents'&&user?.role!=='admin')return <SimpleRecords page="documents" api={api} msg={msg}/>;
  if(ADMIN[page])return <AdminPage page={page} api={api} msg={msg}/>;
  return null;
 }
