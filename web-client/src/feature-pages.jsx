@@ -142,10 +142,16 @@ function NotificationPreferences({api,msg}){
 }
 
 const ADMIN={
- services:'/admin/services',referrals:'/admin/referrals',wallet:'/admin/wallet/withdrawals',payouts:'/admin/reconciliation',audit:'/admin/audit-logs?limit=100',reports:'/admin/reports/operations',delivery:'/admin/notification-deliveries?limit=100',diagnostics:'/admin/client-diagnostics',finance:'/admin/finance',users:'/admin/users',staff:'/admin/staff',emergency:'/admin/emergency',incidents:'/admin/incidents',documents:'/admin/documents?status=pending'
+ services:'/admin/services',referrals:'/admin/referrals',wallet:'/admin/wallet/withdrawals',payouts:'/admin/reconciliation',audit:'/admin/audit-logs?limit=100',delivery:'/admin/notification-deliveries?limit=100',diagnostics:'/admin/client-diagnostics',finance:'/admin/finance',users:'/admin/users',staff:'/admin/staff',emergency:'/admin/emergency',incidents:'/admin/incidents',documents:'/admin/documents?status=pending'
 };
+
+function ReportsExport({openFile}){
+ const [city,C]=useState('');
+ return <Panel title="Operations report export"><p>Download the administrator operations report as a CSV file. Leave city blank to export all cities.</p><Field label="Filter by city (optional)" value={city} onChange={e=>C(e.target.value)}/><button className="primary" onClick={()=>openFile?.('/admin/reports/operations.csv'+(city.trim()?'?city='+encodeURIComponent(city.trim()):''))}>Download CSV report</button></Panel>
+}
+
 function AdminPage({page,api,msg,openFile}){
- const [data,D]=useState(null),[refs,RF]=useState({}),[amounts,AM]=useState({}),[notes,NO]=useState({});const load=()=>api(ADMIN[page]).then(D).catch(e=>msg(e.message));useEffect(()=>{load()},[page]);
+ const [data,D]=useState(null),[refs,RF]=useState({}),[amounts,AM]=useState({}),[notes,NO]=useState({}),[staff,ST]=useState({name:'',phone:'',password:'',permissions:['dashboard']});const load=()=>api(ADMIN[page]).then(D).catch(e=>msg(e.message));useEffect(()=>{load()},[page]);
  const rows=Array.isArray(data)?data:(data?.items||data?.records||data?.bookings||[]);
  return <Panel title={'Admin · '+page} actions={<button onClick={load}>Refresh</button>}><p className="notice">Administrator workspace. Confirm every payment, refund, payout and account decision against the source record before applying it.</p>{rows.map((x,i)=>{const id=x._id||x.id||x.bookingId||x.key;return <article key={id||i}><div><b>{x.name||x.title||x.user?.name||x.owner?.name||x.helper?.name||x.patient?.name||x.action||x.key||x.category||'Record'}</b><p>{x.status||x.description||x.resource||x.phone||x.hospital||x.code||when(x.createdAt||x.at)}</p><small>{x.city||x.role||x.payoutStatus||x.reviewStatus||''}</small></div>
  {page==='documents'&&<div><button onClick={()=>openFile?.('/admin/documents/'+id+'/file')}>View document</button><button onClick={()=>api('/admin/documents/'+id+'/review','PATCH',{status:'approved',note:notes[id]||''}).then(load).catch(e=>msg(e.message))}>Approve</button><button onClick={()=>api('/admin/documents/'+id+'/review','PATCH',{status:'rejected',note:notes[id]||'Please upload a clearer document'}).then(load).catch(e=>msg(e.message))}>Reject</button><input placeholder="Review note" value={notes[id]||''} onChange={e=>NO(v=>({...v,[id]:e.target.value}))}/></div>}
@@ -153,8 +159,10 @@ function AdminPage({page,api,msg,openFile}){
  {page==='emergency'&&<div>{['called','confirmed','acknowledged','rejected','closed'].map(v=><button key={v} onClick={()=>api('/admin/emergency/'+id+'/status','POST',{status:v}).then(load).catch(e=>msg(e.message))}>{v}</button>)}</div>}
  {page==='wallet'&&<div><input placeholder="Transfer reference (required to mark paid)" value={refs[id]||''} onChange={e=>RF(v=>({...v,[id]:e.target.value}))}/><button disabled={!refs[id]?.trim()} onClick={()=>api('/admin/wallet/withdrawals/'+id,'PATCH',{status:'paid',reference:refs[id]}).then(load).catch(e=>msg(e.message))}>Mark paid</button><button onClick={()=>api('/admin/wallet/withdrawals/'+id,'PATCH',{status:'rejected'}).then(load).catch(e=>msg(e.message))}>Reject</button></div>}
  {page==='referrals'&&<div>{['qualified','rejected','pending'].map(v=><button key={v} onClick={()=>api('/admin/referrals/'+id,'PATCH',{status:v}).then(load).catch(e=>msg(e.message))}>{v}</button>)}</div>}
+ {page==='services'&&<div className="service-edit"><label className="feature-field">Service title<input value={x.title||''} onChange={e=>D(v=>({...v,items:v.items.map(y=>y.key===x.key?{...y,title:e.target.value}:y)}))}/></label><label className="feature-field">Description<textarea value={x.description||''} onChange={e=>D(v=>({...v,items:v.items.map(y=>y.key===x.key?{...y,description:e.target.value}:y)}))}/></label><label><input type="checkbox" checked={x.active!==false} onChange={e=>D(v=>({...v,items:v.items.map(y=>y.key===x.key?{...y,active:e.target.checked}:y)}))}/> Visible to patients</label><button onClick={()=>api('/admin/services/'+x.key,'PUT',{title:x.title,description:x.description,active:x.active!==false,sortOrder:x.sortOrder||0}).then(load).then(()=>msg('Service saved')).catch(e=>msg(e.message))}>Save service</button></div>}
  {page==='bookings'&&<div><input placeholder="Verified helper ID" value={refs[id]||''} onChange={e=>RF(v=>({...v,[id]:e.target.value}))}/><button onClick={()=>api('/admin/bookings/'+id+'/assign','POST',{helperId:refs[id]}).then(load).catch(e=>msg(e.message))}>Assign helper</button><button onClick={()=>api('/admin/bookings/'+id+'/unassign','POST',{}).then(load).catch(e=>msg(e.message))}>Unassign</button><input type="number" min="1" placeholder="Refund ₹" value={amounts[id]||''} onChange={e=>AM(v=>({...v,[id]:e.target.value}))}/><button disabled={!amounts[id]} onClick={()=>api('/admin/bookings/'+id+'/refunds','POST',{amount:Number(amounts[id]),reason:'Admin initiated refund'}).then(load).catch(e=>msg(e.message))}>Request refund</button></div>}
- </article>})}{!rows.length&&<pre className="data-preview">{data?JSON.stringify(data,null,2):'Loading…'}</pre>}</Panel>
+ </article>})}{page==='staff'&&<form onSubmit={async e=>{e.preventDefault();try{await api('/admin/staff','POST',staff);ST({name:'',phone:'',password:'',permissions:['dashboard']});load();msg('Admin staff account created')}catch(x){msg(x.message)}}}><h3>Add admin staff</h3><Field label="Name" required value={staff.name} onChange={e=>ST(v=>({...v,name:e.target.value}))}/><Field label="Mobile" required value={staff.phone} onChange={e=>ST(v=>({...v,phone:e.target.value}))}/><Field label="6-digit password" required value={staff.password} onChange={e=>ST(v=>({...v,password:e.target.value}))} inputMode="numeric"/><div className="chips">{['dashboard','users','bookings','finance','reports','support','safety','documents','services','referrals','notifications','staff','diagnostics'].map(p=><label key={p}><input type="checkbox" checked={staff.permissions.includes(p)} onChange={e=>ST(v=>({...v,permissions:e.target.checked?[...v.permissions,p]:v.permissions.filter(x=>x!==p)}))}/>{p}</label>)}</div><button className="primary">Create staff account</button></form>}
+ {!rows.length&&<pre className="data-preview">{data?JSON.stringify(data,null,2):'Loading…'}</pre>}</Panel>
 }
 
 export default function FeaturePage({page,user,api,msg,onUserChange}){
@@ -169,6 +177,7 @@ export default function FeaturePage({page,user,api,msg,onUserChange}){
  if(page==='support'&&user?.role==='admin')return <AdminSupport api={api} msg={msg}/>;
  if(page==='support')return <Support api={api} msg={msg}/>;
  if(page==='preferences')return <NotificationPreferences api={api} msg={msg}/>
+ if(page==='reports'&&user?.role==='admin')return <ReportsExport openFile={openFile}/>;
  if(ADMIN[page])return <AdminPage page={page} api={api} msg={msg} openFile={openFile}/>;
  return null;
 }
