@@ -165,19 +165,21 @@ function AdminPage({page,api,msg,openFile}){
  {!rows.length&&<pre className="data-preview">{data?JSON.stringify(data,null,2):'Loading…'}</pre>}</Panel>
 }
 
-export default function FeaturePage({page,user,api,msg,onUserChange}){
+export default function FeaturePage({page,user,api,msg,onUserChange,openFile}){
  if(page==='profile')return <Profile user={user} api={api} msg={msg} onUserChange={onUserChange}/>;
- if(page==='family')return <PatientTools api={api} msg={msg}/>;
- if(page==='emergency'&&user?.role==='admin')return <AdminPage page="emergency" api={api} msg={msg}/>;
- if(page==='incidents'&&user?.role==='admin')return <AdminPage page="incidents" api={api} msg={msg}/>;
- if(page==='documents'&&user?.role==='admin')return <AdminPage page="documents" api={api} msg={msg}/>;
- if(['emergency','safety','performance','earnings','calendar','visit','training','jobs'].includes(page))return <SimpleRecords page={page} api={api} msg={msg} user={user} onUserChange={onUserChange}/>;
+ if(page==='family'&&user?.role==='patient')return <PatientTools api={api} msg={msg}/>;
+ if(page==='emergency'&&user?.role==='admin')return <AdminPage page="emergency" api={api} msg={msg} openFile={openFile}/>;
+ if(page==='incidents'&&user?.role==='admin')return <AdminPage page="incidents" api={api} msg={msg} openFile={openFile}/>;
+ if(page==='documents'&&user?.role==='admin')return <AdminPage page="documents" api={api} msg={msg} openFile={openFile}/>;
  if(page==='documents'&&user?.role!=='admin')return <Documents api={api} msg={msg} user={user} openFile={openFile}/>;
  if(page==='calendar'&&user?.role==='helper')return <AvailabilityTools user={user} api={api} msg={msg} onUserChange={onUserChange}/>;
+ if(page==='visit')return <VisitTools api={api} msg={msg} user={user}/>;
+ if(page==='training'&&user?.role==='helper')return <TrainingCentre api={api} msg={msg}/>;
  if(page==='support'&&user?.role==='admin')return <AdminSupport api={api} msg={msg}/>;
  if(page==='support')return <Support api={api} msg={msg}/>;
- if(page==='preferences')return <NotificationPreferences api={api} msg={msg}/>
+ if(page==='preferences')return <><NotificationPreferences api={api} msg={msg}/><AccountPrivacy api={api} msg={msg} user={user}/></>;
  if(page==='reports'&&user?.role==='admin')return <ReportsExport openFile={openFile}/>;
+ if(['emergency','safety','performance','earnings','jobs'].includes(page))return <SimpleRecords page={page} api={api} msg={msg} user={user} onUserChange={onUserChange}/>;
  if(ADMIN[page])return <AdminPage page={page} api={api} msg={msg} openFile={openFile}/>;
  return null;
 }
