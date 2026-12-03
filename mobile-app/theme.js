@@ -146,7 +146,8 @@ const s = StyleSheet.create({
   // Responsive side drawer with a scrollable two-column feature menu.
   drawerBackdrop: { flex: 1, flexDirection: 'row', justifyContent: 'flex-end', backgroundColor: 'rgba(10,28,48,0.42)' },
   drawer: {
-    width: '92%', maxWidth: 460, minWidth: 0, flex: 1, alignSelf: 'stretch',
+    width: '92%', maxWidth: 460, minWidth: 0, flexGrow: 0, flexShrink: 0,
+    alignSelf: 'stretch',
     backgroundColor: '#F4F8FC', borderWidth: 0, paddingHorizontal: 18, paddingTop: 8,
     borderTopLeftRadius: 26, borderBottomLeftRadius: 26,
     elevation: 18, shadowColor: '#10243D', shadowOpacity: 0.18, shadowRadius: 22,
@@ -165,12 +166,12 @@ const s = StyleSheet.create({
     alignItems: 'center', justifyContent: 'center',
   },
   drawerGrid: {
-    flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between',
-    alignContent: 'flex-start', paddingBottom: 16, rowGap: 12,
+    width: '100%', alignSelf: 'stretch', flexDirection: 'row', flexWrap: 'wrap',
+    justifyContent: 'space-between', alignContent: 'flex-start', paddingBottom: 16,
   },
   drawerMenuItem: {
-    width: '48%', minWidth: 0, minHeight: 104, paddingHorizontal: 8, paddingVertical: 13,
-    marginBottom: 0, alignItems: 'center', justifyContent: 'center',
+    flex: 1, minWidth: 0, minHeight: 112, marginHorizontal: 0, marginBottom: 12,
+    paddingHorizontal: 8, paddingVertical: 13, alignItems: 'center', justifyContent: 'center',
     borderRadius: 16, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#DCE7F0',
     shadowColor: '#183B61', shadowOpacity: 0.055, shadowRadius: 9,
     shadowOffset: { width: 0, height: 3 }, elevation: 2,
