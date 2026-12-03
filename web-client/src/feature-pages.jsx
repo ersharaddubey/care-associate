@@ -38,6 +38,22 @@ function SimpleRecords({api,msg,page,user,onUserChange}){
 }
 
 
+
+function TrainingCentre({api,msg}){
+ const [data,D]=useState(null),[answers,A]=useState({}),[active,S]=useState(null),[busy,B]=useState(false);
+ const load=()=>api('/helper/training').then(D).catch(e=>msg(e.message));useEffect(()=>{load()},[]);
+ const submit=async module=>{const a=answers[module.id]||[];if(a.length!==module.questions.length||a.some(x=>x===undefined)){msg('Please answer every question');return}B(true);try{const r=await api('/helper/training/'+module.id+'/complete','POST',{answers:a});msg(r.message);S(null);A({});load()}catch(e){msg(e.message)}finally{B(false)}};
+ if(!data)return <Panel title="Care Associate training"><p>Loading training modules…</p></Panel>;
+ if(active){const m=data.modules.find(x=>x.id===active);return <Panel title={m.title} actions={<button onClick={()=>S(null)}>All modules</button>}>
+  <p>{m.summary} · {m.duration}</p>{m.lessons.map((x,i)=><article key={i}><b>Lesson {i+1}</b><p>{x}</p></article>)}
+  <h3>Knowledge check</h3>{m.questions.map((q,i)=><div className="quiz-question" key={i}><b>{i+1}. {q.q}</b>{q.options.map((v,j)=><label key={j}><input type="radio" name={m.id+'-'+i} checked={(answers[m.id]||[])[i]===j} onChange={()=>A(old=>({...old,[m.id]:Object.assign([],old[m.id]||[],{[i]:j})}))}/>{v}</label>)}</div>)}
+  <button className="primary" disabled={busy} onClick={()=>submit(m)}>{busy?'Submitting…':'Submit knowledge check'}</button>
+ </Panel>}
+ return <Panel title="Care Associate training" actions={<button onClick={load}>Refresh</button>}>
+  <p>{data.completed} of {data.total} modules passed. A score of at least 80% is required to pass each module.</p>{data.modules.map(m=><article key={m.id}><div><b>{m.title}</b><p>{m.summary}</p><small>{m.duration} · {m.progress?.passed?'Passed':m.progress?'Attempted':'Not started'}{m.progress?.score!=null?' · '+m.progress.score+'%':''}</small></div><button onClick={()=>{A({});S(m.id)}}>{m.progress?.passed?'Review':'Start module'}</button></article>)}
+ </Panel>
+}
+
 function AvailabilityTools({user,api,msg,onUserChange}){
  const [date,D]=useState(''),[busy,B]=useState(false);
  const update=async(path,body,label)=>{B(true);try{const u=await api(path,'POST',body);onUserChange(u);msg(label)}catch(e){msg(e.message)}finally{B(false)}};
