@@ -146,7 +146,7 @@ const s = StyleSheet.create({
   // Responsive side drawer with a scrollable two-column feature menu.
   drawerBackdrop: { flex: 1, flexDirection: 'row', justifyContent: 'flex-end', backgroundColor: 'rgba(10,28,48,0.42)' },
   drawer: {
-    width: '86%', maxWidth: 420, minWidth: 0, flexGrow: 0, flexShrink: 0,
+    width: '80%', maxWidth: 360, minWidth: 0, flexGrow: 0, flexShrink: 0,
     alignSelf: 'stretch',
     backgroundColor: '#F4F8FC', borderWidth: 0, paddingHorizontal: 18, paddingTop: 8,
     borderTopLeftRadius: 26, borderBottomLeftRadius: 26,
