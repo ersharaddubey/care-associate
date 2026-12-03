@@ -238,6 +238,37 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #15
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
 
+
+/* Navigation refinement: balanced menu on desktop, tablet and mobile */
+.sitehead{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-bottom:1px solid #dce7ef;box-shadow:0 5px 22px rgba(18,49,75,.055);backdrop-filter:blur(16px)}
+.navrow{width:min(100% - 40px,1240px);min-height:78px;margin:0 auto;padding:10px 0;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:nowrap}
+.navrow>.logo{display:inline-flex;align-items:center;gap:10px;flex:0 0 auto;width:auto;margin:0;color:#12314b;font-size:23px;line-height:1.1}
+.navrow>.logo .logo-mark{width:39px;height:39px;flex:0 0 39px;border-radius:12px;background:linear-gradient(145deg,#1769aa,#1596a6);color:#fff;box-shadow:0 5px 13px rgba(23,105,170,.2)}
+.navrow>.navlinks{display:flex;flex:1 1 auto;width:auto;min-width:0;align-items:center;justify-content:flex-end;flex-wrap:nowrap;gap:5px}
+.navrow>.navlinks>a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:9px 10px;border:1px solid transparent;border-radius:9px;background:transparent;color:#49647a;font-size:13px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;white-space:nowrap;transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s ease}
+.navrow>.navlinks>a:hover{background:#edf6fa;border-color:#d8e8f0;color:#1769aa;transform:translateY(-1px)}
+.navrow>.navlinks>a:focus-visible{outline:3px solid rgba(21,150,166,.35);outline-offset:2px}
+.navrow>.navlinks>a.navcta{padding:10px 13px;background:#1769aa;border-color:#1769aa;color:#fff;box-shadow:0 4px 12px rgba(23,105,170,.12)}
+.navrow>.navlinks>a.navcta:hover{background:#125b96;border-color:#125b96;color:#fff}
+.navrow>.navlinks>a.navjoin{background:#fff;border-color:#b8d2e2;color:#1769aa;box-shadow:none}
+.navrow>.navlinks>a.navjoin:hover{background:#edf6fa;border-color:#80b3cf;color:#125b96}
+@media(max-width:1120px){
+ .navrow{width:calc(100% - 36px);min-height:0;padding:12px 0;flex-wrap:wrap;justify-content:center;gap:10px}
+ .navrow>.logo{justify-content:center;width:100%}
+ .navrow>.navlinks{display:grid;width:100%;flex:1 1 100%;grid-template-columns:repeat(4,minmax(0,1fr));justify-content:stretch;gap:7px}
+ .navrow>.navlinks>a{min-width:0;white-space:normal;padding:9px 7px;font-size:12px}
+ .navrow>.navlinks>a.navcta{padding:9px 7px}
+}
+@media(max-width:620px){
+ .navrow{width:calc(100% - 28px);padding:10px 0;gap:9px}
+ .navrow>.logo{font-size:21px}
+ .navrow>.logo .logo-mark{width:35px;height:35px;flex-basis:35px;border-radius:10px;font-size:20px}
+ .navrow>.navlinks{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .navrow>.navlinks>a{min-height:39px;padding:8px 5px;font-size:12px;line-height:1.25;border-radius:8px}
+ .navrow>.navlinks>a.navcta{padding:8px 5px}
+}
+@media(prefers-reduced-motion:reduce){.navrow>.navlinks>a{transition:none}}
+
 </style></head><body>
 <header class="sitehead"><div class="wrap navrow"><a class="logo" href="/"><span class="logo-mark">C+</span>Care Associate</a><nav class="navlinks" aria-label="Main navigation"><a href="/">Home</a><a href="/services/">Services</a><a href="/how-it-works/">How it works</a><a href="#get-started">Features</a><a class="navcta" href="/app/?auth=login&amp;next=book">Book assistance</a><a class="navcta" href="/app/?auth=login">Sign in</a><a class="navcta navjoin" href="/app/?auth=register">Create account</a></nav></div></header>
 <main id="top"><div class="hero"><div class="wrap hg"><div><h1>Someone dependable beside your family at every hospital visit.</h1><p>Long queues, paperwork, reports and medicine counters are hard enough when someone is unwell. Care Associate helps with non-medical hospital tasks, so you can stay with your patient.</p><a class="btn" href="/app/?auth=login&amp;next=book">Book an associate</a><a class="btn o" href="/how-it-works/">See how it works</a><div class="trust"><span><b>Verified</b> identity checks</span><span><b>Clear</b> booking updates</span><span><b>Secure</b> online payment</span></div></div><div class="ticket" aria-label="Example hospital visit"><div class="tk"><div><small>Your queue token</small><br><strong>42</strong></div><small>Handled by your<br>Care Associate</small></div><ul class="steps-list"><li><i>✓</i>Registration done</li><li><i>✓</i>Token taken, waiting for OPD</li><li class="pending"><i></i>Reports collection</li><li class="pending"><i></i>Medicine pickup</li></ul></div></div></div>
