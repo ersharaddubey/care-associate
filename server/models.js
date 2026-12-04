@@ -144,4 +144,20 @@ const notificationSchema=new mongoose.Schema({
  readAt:Date
 },{timestamps:true});
 notificationSchema.index({createdAt:1},{expireAfterSeconds:7776000});
-module.exports={User:mongoose.model('User',userSchema),Booking:mongoose.model('Booking',bookingSchema),EmergencyRequest:mongoose.model('EmergencyRequest',emergencyRequestSchema),Review:mongoose.model('Review',reviewSchema),IncidentReport:mongoose.model('IncidentReport',incidentSchema),Payout:mongoose.model('Payout',payoutSchema),AuditLog:mongoose.model('AuditLog',auditSchema),Notification:mongoose.model('Notification',notificationSchema),SupportTicket:mongoose.model('SupportTicket',supportTicketSchema),PrivateDocument:mongoose.model('PrivateDocument',privateDocumentSchema),NotificationPreference:mongoose.model('NotificationPreference',notificationPreferenceSchema),NotificationDelivery:mongoose.model('NotificationDelivery',notificationDeliverySchema),ServiceCatalog:mongoose.model('ServiceCatalog',serviceCatalogSchema),RateLimitCounter:mongoose.model('RateLimitCounter',rateLimitCounterSchema),EmailOtp:mongoose.model('EmailOtp',emailOtpSchema),Referral:mongoose.model('Referral',referralSchema),DonationCoupon:mongoose.model('DonationCoupon',donationCouponSchema),RewardWithdrawal:mongoose.model('RewardWithdrawal',rewardWithdrawalSchema),ClientDiagnostic:mongoose.model('ClientDiagnostic',clientDiagnosticSchema)};
+// Website content editor (/admin): saved text + slider overrides, and uploaded slider images.
+// Stored in MongoDB because Vercel functions have a read-only, non-persistent filesystem.
+const siteContentSchema=new mongoose.Schema({
+ key:{type:String,required:true,unique:true,default:'site'},
+ text:{type:mongoose.Schema.Types.Mixed,default:{}},
+ sliders:{type:mongoose.Schema.Types.Mixed,default:{}},
+ settings:{type:mongoose.Schema.Types.Mixed,default:{}},
+ updatedBy:{type:mongoose.Schema.Types.ObjectId,ref:'User'}
+},{timestamps:true,minimize:false});
+const siteImageSchema=new mongoose.Schema({
+ name:{type:String,required:true,unique:true},
+ contentType:{type:String,required:true},
+ data:{type:Buffer,required:true},
+ size:{type:Number,required:true},
+ uploadedBy:{type:mongoose.Schema.Types.ObjectId,ref:'User'}
+},{timestamps:true});
+module.exports={SiteContent:mongoose.model('SiteContent',siteContentSchema),SiteImage:mongoose.model('SiteImage',siteImageSchema),User:mongoose.model('User',userSchema),Booking:mongoose.model('Booking',bookingSchema),EmergencyRequest:mongoose.model('EmergencyRequest',emergencyRequestSchema),Review:mongoose.model('Review',reviewSchema),IncidentReport:mongoose.model('IncidentReport',incidentSchema),Payout:mongoose.model('Payout',payoutSchema),AuditLog:mongoose.model('AuditLog',auditSchema),Notification:mongoose.model('Notification',notificationSchema),SupportTicket:mongoose.model('SupportTicket',supportTicketSchema),PrivateDocument:mongoose.model('PrivateDocument',privateDocumentSchema),NotificationPreference:mongoose.model('NotificationPreference',notificationPreferenceSchema),NotificationDelivery:mongoose.model('NotificationDelivery',notificationDeliverySchema),ServiceCatalog:mongoose.model('ServiceCatalog',serviceCatalogSchema),RateLimitCounter:mongoose.model('RateLimitCounter',rateLimitCounterSchema),EmailOtp:mongoose.model('EmailOtp',emailOtpSchema),Referral:mongoose.model('Referral',referralSchema),DonationCoupon:mongoose.model('DonationCoupon',donationCouponSchema),RewardWithdrawal:mongoose.model('RewardWithdrawal',rewardWithdrawalSchema),ClientDiagnostic:mongoose.model('ClientDiagnostic',clientDiagnosticSchema)};

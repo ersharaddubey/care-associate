@@ -139,3 +139,27 @@ Test with two separate accounts/devices: Patient and verified Care Associate. Ve
 ### Phase 6 API integration notes
 
 The Phase 6 server endpoints and mobile/admin screens are available in the `phase-6-smart-operations` branch. The patient booking flow matches associates by selected city and hospital coverage, booking-time availability and associate ratings. Device GPS and live location are not used. Patient reviews, incident reports, admin incident handling, suspension, payout reconciliation and audit-log screens are wired into the app. Android build checks and real-device workflow testing are still required before production release.
+
+## Website, dashboard and admin console (`web-client/`)
+
+`bash web-client/build.sh` builds everything into `dist/` (this is what the website's Vercel project runs):
+
+| URL | What it is |
+| --- | --- |
+| `/` and the public pages | Marketing website (rendered from `web-client/templates/`) |
+| `/dashboard/` | Patient / Care Associate / Admin workspace (React). Old `/app/…` links redirect here |
+| `/admin/` | **Admin console.** Admin-only sign-in, all admin tools (bookings, approvals, finance, …) and **Website content** (edit text, contact numbers and slider images of every public page) |
+
+### Signing in to `/admin/`
+Use the primary admin mobile number and password (`ADMIN_PHONE` / `ADMIN_PASSWORD` on the API project). There is no separate content password. Staff accounts need the **website** permission (or **all**) to edit website content.
+
+### How website edits are stored
+- The public pages ship with built-in text/slides and fetch `GET /api/content` from the API server (`window.CA_API`, set at build time from `VITE_API_URL`) to apply edits.
+- Edits are saved in MongoDB (`SiteContent`), uploaded images in MongoDB (`SiteImage`, served from `/api/uploads/<name>`). Nothing is written to disk, so it works on Vercel. Images are limited to 3 MB (large photos are shrunk in the browser first).
+- Content API: `GET /api/content` (public), `PUT /api/admin/cms/content` and `POST /api/admin/cms/upload` (admin). Code: `server/cms.js`.
+- Public edits appear after the short edge cache (about 20 seconds).
+
+### Editing page copy and design
+- Page templates: `web-client/templates/`. After changing them run `node web-client/tools/render-pages.mjs` (or the full build) and commit the regenerated `web-client/home.html`, `web-client/pages/**` and `web-client/content.default.json`.
+- Default slides: `web-client/tools/slides.defaults.json`, slide art: `web-client/assets/slides/`.
+- If the API lives on another URL, set `VITE_API_URL` in the website's Vercel project.

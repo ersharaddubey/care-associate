@@ -24,6 +24,6 @@ jobs:
       - name: Install server dependencies
         run: npm install
       - name: Check server JavaScript syntax
-        run: node --check index.js && node --check emailAuth.js && node --check models.js
+        run: node --check index.js && node --check emailAuth.js && node --check models.js && node --check cms.js
       - name: Run backend tests
         run: npm test

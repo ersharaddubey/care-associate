@@ -1,2 +1,171 @@
-document.addEventListener('DOMContentLoaded',()=>{const b=document.querySelector('.menu'),n=document.querySelector('.navlinks');if(b&&n)b.addEventListener('click',()=>{const open=n.classList.toggle('open');b.setAttribute('aria-expanded',String(open))});const y=document.querySelectorAll('[data-year]');y.forEach(x=>x.textContent=new Date().getFullYear())});
-document.addEventListener('DOMContentLoaded',()=>{const clean=p=>{const value=p.endsWith('index.html')?p.slice(0,-10):p;return value.endsWith('/')?value:value+'/'};const path=clean(location.pathname);document.querySelectorAll('nav[aria-label="Main navigation"] a[href]').forEach(a=>{const target=clean(new URL(a.href,location.origin).pathname);if(target===path)a.setAttribute('aria-current','page')})});
+/* Care Associate public site — menu, active link, year, scroll shadow, feature directory */
+(function () {
+  const ready = (fn) => document.readyState !== 'loading' ? fn() : document.addEventListener('DOMContentLoaded', fn);
+  ready(function () {
+    // Footer year
+    document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
+
+    // Signed-in state (session is written by the web app at /dashboard/): show "My dashboard" instead of "Sign in"
+    try {
+      const signedIn = !!localStorage.getItem('ca_web_token') && !!JSON.parse(localStorage.getItem('ca_web_user') || 'null');
+      document.querySelectorAll('[data-guest-only]').forEach((el) => { el.hidden = signedIn; });
+      document.querySelectorAll('[data-user-only]').forEach((el) => { el.hidden = !signedIn; });
+    } catch (e) { /* storage unavailable: stay in guest mode */ }
+
+    // Mobile menu
+    const btn = document.querySelector('.menu');
+    const nav = document.getElementById('primary-nav');
+    const setMenu = (open) => {
+      if (!btn || !nav) return;
+      nav.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    };
+    if (btn && nav) {
+      btn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+      nav.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+      window.addEventListener('resize', () => { if (window.innerWidth > 1100) setMenu(false); });
+    }
+
+    // Active nav link
+    const clean = (p) => { p = p.endsWith('index.html') ? p.slice(0, -10) : p; return p.endsWith('/') ? p : p + '/'; };
+    const here = clean(location.pathname);
+    document.querySelectorAll('nav[aria-label="Main navigation"] a[href]').forEach((a) => {
+      const u = new URL(a.href, location.origin);
+      if (u.pathname.startsWith('/dashboard')) return;
+      if (clean(u.pathname) === here && !a.classList.contains('navcta')) a.setAttribute('aria-current', 'page');
+    });
+
+    // Header shadow on scroll
+    const head = document.querySelector('.sitehead');
+    if (head) {
+      const onScroll = () => head.classList.toggle('is-scrolled', window.scrollY > 8);
+      onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+    }
+
+    // ---- Editable content + slider (content is managed from the admin panel at /admin/) ----
+    const API = (window.CA_API || '').replace(/\/$/, '');
+    const assetUrl = (u) => (u && (u.startsWith('/uploads/') || u.startsWith('/api/')) ? API + u : u);
+    const q1 = (s) => String(s).replace(/'/g, '%27');
+
+    function applyText(map) {
+      Object.keys(map).forEach((key) => {
+        document.querySelectorAll('[data-cms="' + key + '"]').forEach((el) => {
+          const val = map[key];
+          if (typeof val !== 'string') return;
+          if (!el.children.length) { el.textContent = val; return; }
+          const node = [...el.childNodes].find((n) => n.nodeType === 3 && n.nodeValue.trim());
+          if (node) node.nodeValue = ' ' + val + ' ';
+        });
+      });
+    }
+
+    const OLD_PHONE = '+91 89220 96699', OLD_TEL = 'tel:+918922096699', OLD_WA = 'wa.me/918922096699';
+    function applySettings(st) {
+      if (!st) return;
+      if (st.phone && st.phone.trim()) {
+        const tel = 'tel:' + st.phone.replace(/[^\d+]/g, '');
+        document.querySelectorAll('a[href="' + OLD_TEL + '"]').forEach((a) => { a.setAttribute('href', tel); });
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach((n) => { if (n.nodeValue.includes(OLD_PHONE) && !/^(SCRIPT|STYLE)$/.test(n.parentNode.tagName)) n.nodeValue = n.nodeValue.split(OLD_PHONE).join(st.phone.trim()); });
+      }
+      if (st.whatsapp && st.whatsapp.replace(/\D/g, '')) {
+        document.querySelectorAll('a[href*="' + OLD_WA + '"]').forEach((a) => { a.setAttribute('href', a.getAttribute('href').replace(OLD_WA, 'wa.me/' + st.whatsapp.replace(/\D/g, ''))); });
+      }
+    }
+
+    function buildSlides(root, slides) {
+      const box = root.querySelector('.slides');
+      box.textContent = '';
+      slides.forEach((s, i) => {
+        const slide = document.createElement('div');
+        slide.className = 'slide' + (i === 0 ? ' is-active' : '');
+        slide.style.backgroundImage = "url('" + q1(assetUrl(s.image || '')) + "')";
+        const wrap = document.createElement('div'); wrap.className = 'wrap';
+        const text = document.createElement('div'); text.className = 'slide-text';
+        const t = document.createElement('p'); t.className = 'slide-title'; t.textContent = s.title || '';
+        const c = document.createElement('p'); c.className = 'slide-caption'; c.textContent = s.caption || '';
+        text.append(t, c); wrap.append(text); slide.append(wrap); box.append(slide);
+      });
+    }
+
+    function initSlider(root) {
+      if (root._timer) clearInterval(root._timer);
+      const slides = [...root.querySelectorAll('.slide')];
+      const dots = root.querySelector('.slider-dots');
+      dots.textContent = '';
+      root.hidden = slides.length === 0;
+      root.classList.toggle('single', slides.length < 2);
+      let i = 0;
+      const show = (n) => {
+        i = (n + slides.length) % slides.length;
+        slides.forEach((s, k) => s.classList.toggle('is-active', k === i));
+        [...dots.children].forEach((d, k) => d.setAttribute('aria-current', k === i ? 'true' : 'false'));
+      };
+      slides.forEach((_, k) => {
+        const d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Go to slide ' + (k + 1));
+        d.addEventListener('click', () => { show(k); restart(); }); dots.append(d);
+      });
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const restart = () => { clearInterval(root._timer); if (!reduce && slides.length > 1) root._timer = setInterval(() => { if (!root.matches(':hover') && !root.contains(document.activeElement)) show(i + 1); }, 6000); };
+      root.querySelector('.prev').onclick = () => { show(i - 1); restart(); };
+      root.querySelector('.next').onclick = () => { show(i + 1); restart(); };
+      let x0 = null;
+      root.ontouchstart = (e) => { x0 = e.touches[0].clientX; };
+      root.ontouchend = (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) { show(i + (dx < 0 ? 1 : -1)); restart(); } x0 = null; };
+      show(0); restart();
+    }
+
+    const sliderRoot = document.querySelector('[data-slider]');
+    if (sliderRoot) initSlider(sliderRoot);
+
+    fetch(API + '/api/content', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((c) => {
+        if (!c) return;
+        if (c.text) applyText(c.text);
+        applySettings(c.settings);
+        const slug = sliderRoot && sliderRoot.dataset.slider;
+        if (slug && c.sliders && Array.isArray(c.sliders[slug])) { buildSlides(sliderRoot, c.sliders[slug]); initSlider(sliderRoot); }
+      })
+      .catch(() => { /* no content server: the built-in defaults stay */ });
+
+    // Feature directory (home page): tabs + search
+    const search = document.getElementById('featureSearch');
+    const count = document.getElementById('featureCount');
+    const filters = [...document.querySelectorAll('.filter-btn')];
+    const groups = [...document.querySelectorAll('.feature-group')];
+    if (!groups.length) return;
+    const labels = {};
+    filters.forEach((f) => { labels[f.dataset.filter] = f.textContent.trim(); });
+    let active = 'start';
+    function apply() {
+      const q = (search && search.value || '').trim().toLowerCase();
+      let shown = 0;
+      groups.forEach((g) => {
+        let visible = 0;
+        const inCategory = active === 'all' || g.dataset.category === active;
+        g.querySelectorAll('.action-tile').forEach((t) => {
+          const match = q ? t.textContent.toLowerCase().includes(q) : inCategory;
+          t.hidden = !match;
+          if (match) { visible++; shown++; }
+        });
+        g.hidden = visible === 0;
+      });
+      count.textContent = q
+        ? 'Showing ' + shown + ' matching feature' + (shown === 1 ? '' : 's') + ' across all workspaces'
+        : 'Showing ' + shown + ' feature' + (shown === 1 ? '' : 's') + (active === 'all' ? '' : ' in “' + labels[active] + '”');
+    }
+    filters.forEach((b) => b.addEventListener('click', () => {
+      active = b.dataset.filter;
+      filters.forEach((x) => x.classList.toggle('is-active', x === b));
+      if (search) search.value = '';
+      apply();
+    }));
+    if (search) search.addEventListener('input', apply);
+    filters.forEach((x) => x.classList.toggle('is-active', x.dataset.filter === active));
+    apply();
+  });
+})();

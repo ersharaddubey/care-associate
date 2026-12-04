@@ -1,17 +1,105 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hospital Assistance Services | Care Associate</title><meta name="description" content="Explore non-medical hospital assistance including queue tokens, reports, medicine pickup, admission, discharge and patient companionship."><link rel="stylesheet" href="/site.css"></head><body>
-<div class="topbar"><div class="wrap"><span>Non-medical hospital assistance for patients and families</span><span>Emergency? Call 112</span></div></div><header class="sitehead"><div class="wrap navrow"><a class="logo" href="/"><span class="logo-mark">C+</span>Care Associate</a><nav class="navlinks" aria-label="Main navigation"><a href="/">Home</a><a href="/services/">Services</a><a href="/how-it-works/">How it works</a><a class="navcta" href="/app/?auth=login&amp;next=book">Book assistance</a><a class="navcta" href="/app/?auth=login">Sign in</a><a class="navcta navjoin" href="/app/?auth=register">Create account</a></nav></div></header>
-<main><section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">Our services</div><h1>Help with the hospital tasks that take time and energy.</h1><p>Care Associate connects families with support for everyday, non-clinical hospital tasks—so patients and caregivers can focus on what matters.</p><div class="actions"><a class="btn" href="/app/?auth=login&amp;next=book">Request assistance</a><a class="btn secondary" href="/how-it-works/">How it works</a></div></div><div class="hero-art"><div class="cross">+</div><span class="art-note">Practical help. Clear updates.</span></div></div></section>
-<section class="section white"><div class="wrap"><div class="intro"><div class="eyebrow">What we can help with</div><h2>Support across the hospital visit</h2><p>Choose a task based on what your family needs. Exact availability depends on the hospital, city and associate coverage.</p></div><div class="grid3">
-<article class="tile"><span class="number">01 / QUEUE</span><h3>Queue & token assistance</h3><p>Help with token collection, queue coordination and updates when your turn is approaching.</p></article>
-<article class="tile"><span class="number">02 / DOCUMENTS</span><h3>Reports collection</h3><p>Collection and handover of available lab and diagnostic reports, as instructed by the patient or family.</p></article>
-<article class="tile"><span class="number">03 / COMPANION</span><h3>Patient companion</h3><p>Non-clinical companionship and help moving between counters or departments when permitted by the hospital.</p></article>
-<article class="tile"><span class="number">04 / PHARMACY</span><h3>Medicine pickup</h3><p>Prescription-based pharmacy collection and handover to the designated family member.</p></article>
-<article class="tile"><span class="number">05 / ADMISSION</span><h3>Admission & discharge</h3><p>Help navigating paperwork, billing desks, document submission and discharge formalities.</p></article>
-<article class="tile"><span class="number">06 / INSURANCE</span><h3>Insurance paperwork support</h3><p>Non-advisory help organising and submitting documents for hospital insurance processes.</p></article>
-<article class="tile"><span class="number">07 / PICKUP</span><h3>Pickup & drop coordination</h3><p>Coordinate supported pickup or drop requests where the service is available. Transport charges are shown before confirmation.</p></article>
-<article class="tile"><span class="number">08 / FAMILY</span><h3>Family coordination</h3><p>Keep the designated family contact informed about task progress and handover status.</p></article>
-<article class="tile"><span class="number">09 / CUSTOM</span><h3>Other non-clinical tasks</h3><p>Share the task details so the team can review whether it can be supported safely.</p></article>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hospital Assistance Services | Care Associate</title>
+<meta name="description" content="Explore non-medical hospital assistance including queue tokens, reports, medicine pickup, admission, discharge and patient companionship.">
+<meta name="theme-color" content="#0b2a45">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Care Associate">
+<meta property="og:title" content="Hospital Assistance Services | Care Associate">
+<meta property="og:description" content="Explore non-medical hospital assistance including queue tokens, reports, medicine pickup, admission, discharge and patient companionship.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+
+<script>if(location.pathname.indexOf("/admin")===0)document.documentElement.className+=" is-admin"</script>
+</head><body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><defs>
+<symbol id="i-cross" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"></path></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 5.6a5.2 5.2 0 0 0-7.4 0L12 7l-1.4-1.4a5.2 5.2 0 0 0-7.4 7.4L12 21.8l8.8-8.8a5.2 5.2 0 0 0 0-7.4z"></path></symbol>
+<symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 9a2 2 0 0 0 0 6v3a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3a2 2 0 0 1 0-6V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1z"></path><path d="M13 5v2M13 17v2M13 11v2"></path></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5M9 13h6M9 17h6"></path></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0"></path><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"></path></symbol>
+<symbol id="i-pill" viewBox="0 0 24 24"><path d="m10.5 20.5-7-7a4.95 4.95 0 0 1 7-7l7 7a4.95 4.95 0 0 1-7 7z"></path><path d="m8.5 8.5 7 7"></path></symbol>
+<symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"></rect><path d="M9 4V3h6v1M9 11h6M9 15h4"></path></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.2 7.8 8 9 4.8-1.2 8-4.5 8-9V6z"></path><path d="m9 12 2 2 4-4"></path></symbol>
+<symbol id="i-umbrella" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9h18a9 9 0 0 0-9-9z"></path><path d="M12 12v6a2 2 0 0 0 4 0"></path></symbol>
+<symbol id="i-car" viewBox="0 0 24 24"><path d="M5 16V11l2-5h10l2 5v5"></path><path d="M3 16h18v3H3zM7.5 12.5h.01M16.5 12.5h.01"></path></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.7 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></symbol>
+<symbol id="i-dots" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M8 12h.01M12 12h.01M16 12h.01"></path></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"></path></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></symbol>
+<symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 10h18M7 15h4"></path></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"></path><circle cx="12" cy="9" r="2.5"></circle></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"></path></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"></path><path d="M12 10v4M12 17h.01"></path></symbol>
+<symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11z"></path></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"></path></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"></path></symbol>
+<symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M3 21l1.6-4.6A8.5 8.5 0 1 1 8 19.6z"></path><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .6c-.8-.4-1.700-1.300-2.100-2.100l.6-1-1-2z"></path></symbol>
+<symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v17M15 9h4a1 1 0 0 1 1 1v11M2 21h20M8 7h3M8 11h3M8 15h3"></path></symbol>
+</defs></svg>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="topbar"><div class="wrap">
+  <span class="topbar-left" data-cms="global.top.1"><svg class="icon"><use href="#i-shield"></use></svg>Non-medical hospital assistance for patients and families</span>
+  <span class="topbar-right"><a class="topbar-phone" href="tel:+918922096699" data-cms="global.top.2"><svg class="icon"><use href="#i-phone"></use></svg>+91 89220 96699</a><span class="emergency"><svg class="icon"><use href="#i-alert"></use></svg>Medical emergency? Call <b>112</b></span></span>
+</div></div>
+<header class="sitehead"><div class="wrap navrow">
+  <a class="logo" href="/" aria-label="Care Associate home"><span class="logo-mark"><svg class="icon"><use href="#i-cross"></use></svg></span>Care Associate</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><svg class="icon i-open"><use href="#i-menu"></use></svg><svg class="icon i-close"><use href="#i-close"></use></svg></button>
+  <nav class="navlinks" id="primary-nav" aria-label="Main navigation">
+    <a href="/services/" data-cms="global.head.1">Services</a>
+    <a href="/how-it-works/" data-cms="global.head.2">How it works</a>
+    <a href="/for-associates/" data-cms="global.head.3">For associates</a>
+    <a href="/foundation/" data-cms="global.head.4">Community</a>
+    <a href="/safety/" data-cms="global.head.5">Safety</a>
+    <a href="/about/" data-cms="global.head.6">About</a>
+    <a href="/contact/" data-cms="global.head.7">Contact</a>
+    <span class="nav-sep" aria-hidden="true"></span>
+    <a class="navsignin" data-guest-only href="/dashboard/?auth=login" data-cms="global.head.8">Sign in</a>
+    <a class="navsignin" data-user-only hidden href="/dashboard/" data-cms="global.head.9">My dashboard</a>
+    <a class="navcta" href="/dashboard/?next=book" data-cms="global.head.10">Book assistance</a>
+  </nav>
+</div></header>
+<section class="slider" data-slider="services" aria-roledescription="carousel" aria-label="Highlights"><div class="slides"><div class="slide is-active" style="background-image:url('/assets/slides/queue.svg')"><div class="wrap"><div class="slide-text"><p class="slide-title">Seven ways we help at the hospital</p><p class="slide-caption">Queue and token, reports, companion, medicine, admission, insurance and more.</p></div></div></div><div class="slide" style="background-image:url('/assets/slides/reports.svg')"><div class="wrap"><div class="slide-text"><p class="slide-title">Reports and paperwork, handled</p><p class="slide-caption">Collect reports, submit forms and follow admission or discharge steps.</p></div></div></div><div class="slide" style="background-image:url('/assets/slides/medicine.svg')"><div class="wrap"><div class="slide-text"><p class="slide-title">Medicine pickup, without the rush</p><p class="slide-caption">A verified associate collects prescribed medicines and brings them to you.</p></div></div></div><div class="slide" style="background-image:url('/assets/slides/companion.svg')"><div class="wrap"><div class="slide-text"><p class="slide-title">Someone by your side</p><p class="slide-caption">A patient companion stays with you or your family member during the visit.</p></div></div></div></div><button class="slider-btn prev" type="button" aria-label="Previous slide">&#8249;</button><button class="slider-btn next" type="button" aria-label="Next slide">&#8250;</button><div class="slider-dots"></div></section>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid"><div><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Services</span></nav><div class="eyebrow" data-cms="services.1">Our services</div><h1 data-cms="services.2">Help with the hospital tasks that take time and energy.</h1><p data-cms="services.3">Care Associate connects families with support for everyday, non-clinical hospital tasks—so patients and caregivers can focus on what matters.</p><div class="actions"><a class="btn" href="/dashboard/?auth=login&amp;next=book" data-cms="services.4">Request assistance</a><a class="btn secondary" href="/how-it-works/" data-cms="services.5">How it works</a></div></div><div class="hero-art"><svg class="icon"><use href="#i-cross"></use></svg><span class="art-note" data-cms="services.6">Practical help. Clear updates.</span></div></div></section>
+<section class="section white"><div class="wrap"><div class="intro"><div class="eyebrow" data-cms="services.7">What we can help with</div><h2 data-cms="services.8">Pick a task</h2><p data-cms="services.9">Choose a task based on what your family needs. Exact availability depends on the hospital, city and associate coverage.</p></div><div class="grid3">
+<article class="tile"><span class="ico"><svg class="icon"><use href="#i-ticket"></use></svg></span><h3 data-cms="services.10">Queue & token assistance</h3><p data-cms="services.11">Help with token collection, queue coordination and updates when your turn is approaching.</p></article>
+<article class="tile"><span class="ico blue"><svg class="icon"><use href="#i-file"></use></svg></span><h3 data-cms="services.12">Reports collection</h3><p data-cms="services.13">Collection and handover of available lab and diagnostic reports, as instructed by the patient or family.</p></article>
+<article class="tile"><span class="ico"><svg class="icon"><use href="#i-users"></use></svg></span><h3 data-cms="services.14">Patient companion</h3><p data-cms="services.15">Non-clinical companionship and help moving between counters or departments when permitted by the hospital.</p></article>
+<article class="tile"><span class="ico blue"><svg class="icon"><use href="#i-pill"></use></svg></span><h3 data-cms="services.16">Medicine pickup</h3><p data-cms="services.17">Prescription-based pharmacy collection and handover to the designated family member.</p></article>
+<article class="tile"><span class="ico"><svg class="icon"><use href="#i-clipboard"></use></svg></span><h3 data-cms="services.18">Admission & discharge</h3><p data-cms="services.19">Help navigating paperwork, billing desks, document submission and discharge formalities.</p></article>
+<article class="tile"><span class="ico blue"><svg class="icon"><use href="#i-umbrella"></use></svg></span><h3 data-cms="services.20">Insurance paperwork support</h3><p data-cms="services.21">Non-advisory help organising and submitting documents for hospital insurance processes.</p></article>
+<article class="tile"><span class="ico"><svg class="icon"><use href="#i-car"></use></svg></span><h3 data-cms="services.22">Pickup & drop coordination</h3><p data-cms="services.23">Coordinate supported pickup or drop requests where the service is available. Transport charges are shown before confirmation.</p></article>
+<article class="tile"><span class="ico blue"><svg class="icon"><use href="#i-chat"></use></svg></span><h3 data-cms="services.24">Family coordination</h3><p data-cms="services.25">Keep the designated family contact informed about task progress and handover status.</p></article>
+<article class="tile"><span class="ico"><svg class="icon"><use href="#i-dots"></use></svg></span><h3 data-cms="services.26">Other non-clinical tasks</h3><p data-cms="services.27">Share the task details so the team can review whether it can be supported safely.</p></article>
 </div></div></section>
-<section class="section"><div class="wrap split"><div><div class="eyebrow">Important boundaries</div><h2>Support, not medical treatment.</h2></div><div class="prose"><p>Care Associates are not doctors, nurses or emergency responders through this service. They do not diagnose, prescribe, administer treatment or make clinical decisions.</p><ul><li>Medical decisions remain with qualified healthcare professionals.</li><li>Tasks must follow hospital rules and patient/family instructions.</li><li>Some requests may not be available at every hospital or time.</li></ul></div></div></section>
-<section class="band"><div class="wrap bandrow"><div><h2>Need help at a hospital?</h2><p>Share the hospital, city, task and preferred time to start a request.</p></div><a class="btn" href="/app/?auth=login&amp;next=book">Book an associate →</a></div></section><section class="section"><div class="wrap split"><div><div class="eyebrow">community support</div><h2>Need help beyond a hospital task?</h2></div><div class="prose"><p>Care Associate also plans a voluntary community network where patients and families can connect with local helpers and blood donors through city-wise WhatsApp groups. People who wish to help with expenses can pay the patient/family or authorised hospital directly. Care Associate does not collect or hold public donations.</p><p>For blood needs, we only facilitate contact. Donation screening and blood collection/issue are handled by licensed blood centres.</p><a class="btn" href="/foundation/">Explore the community support model</a></div></div></section></main>
-<footer class="sitefoot"><div class="wrap"><div class="footgrid"><div class="footbrand"><a class="logo" href="/"><span class="logo-mark">C+</span>Care Associate</a><p>Practical, non-medical hospital assistance for patients and families.</p><p class="footnote">For medical emergencies in India, call 112.</p></div><div><b>Explore</b><a href="/">Home</a><a href="/services/">Our services</a><a href="/how-it-works/">How it works</a><a href="/about/">About us</a></div><div><b>Get involved</b><a href="/for-associates/">Become an associate</a><a href="/foundation/">Community support</a><a href="/contact/">Volunteer or partner</a></div><div><b>Help &amp; information</b><a href="/faq/">Frequently asked questions</a><a href="/safety/">Safety &amp; privacy</a><a href="/contact/">Contact</a><a href="/app/?auth=login">Sign in</a></div></div><div class="copyright"><span>© <span data-year></span> Care Associate. All rights reserved.</span><span>Non-medical assistance only. Service availability depends on location and associate coverage.</span></div></div></footer><script src="/site.js"></script><script src="/site.js"></script></body></html>
+<section class="section"><div class="wrap split"><div><div class="eyebrow" data-cms="services.28">Important boundaries</div><h2 data-cms="services.29">Support, not medical treatment.</h2></div><div class="prose"><p data-cms="services.30">Care Associates are not doctors, nurses or emergency responders through this service. They do not diagnose, prescribe, administer treatment or make clinical decisions.</p><ul><li data-cms="services.31">Medical decisions remain with qualified healthcare professionals.</li><li data-cms="services.32">Tasks must follow hospital rules and patient/family instructions.</li><li data-cms="services.33">Some requests may not be available at every hospital or time.</li></ul></div></div></section>
+<section class="band"><div class="wrap bandrow"><div><h2 data-cms="services.34">Need help at a hospital?</h2><p data-cms="services.35">Share the hospital, city, task and preferred time to start a request.</p></div><a class="btn" href="/dashboard/?auth=login&amp;next=book" data-cms="services.36">Book an associate →</a></div></section>
+<section class="section tint after-book" id="after-book"><div class="wrap"><div class="section-head"><span class="eyebrow" data-cms="global.after.1">6 simple steps</span><h2 data-cms="global.after.2">What happens after you book</h2></div><div class="grid3"><article class="tile step"><b data-cms="global.after.3">STEP 01</b><h3 data-cms="global.after.4">Choose the task</h3><p data-cms="global.after.5">Queue, reports, medicine, companion or other.</p></article><article class="tile step"><b data-cms="global.after.6">STEP 02</b><h3 data-cms="global.after.7">Add visit details</h3><p data-cms="global.after.8">Hospital, city, date and time.</p></article><article class="tile step"><b data-cms="global.after.9">STEP 03</b><h3 data-cms="global.after.10">Pay securely</h3><p data-cms="global.after.11">Check the amount, then pay online.</p></article><article class="tile step"><b data-cms="global.after.12">STEP 04</b><h3 data-cms="global.after.13">Get matched</h3><p data-cms="global.after.14">An associate covering your hospital accepts the task.</p></article><article class="tile step"><b data-cms="global.after.15">STEP 05</b><h3 data-cms="global.after.16">Follow progress</h3><p data-cms="global.after.17">See status updates in your account.</p></article><article class="tile step"><b data-cms="global.after.18">STEP 06</b><h3 data-cms="global.after.19">Handover</h3><p data-cms="global.after.20">Task done. Items or updates go to your family.</p></article></div><div class="actions"><a class="btn" href="/dashboard/?auth=login&amp;next=book" data-cms="global.after.21">Book an associate <svg class="icon"><use href="#i-arrow"></use></svg></a></div></div></section>
+</main>
+<footer class="sitefoot"><div class="wrap">
+  <div class="footgrid">
+    <div class="footbrand">
+      <a class="logo" href="/"><span class="logo-mark"><svg class="icon"><use href="#i-cross"></use></svg></span>Care Associate</a>
+      <p data-cms="global.foot.1">Practical, non-medical hospital assistance for patients and families.</p>
+      <p class="footnote" data-cms="global.foot.2">For medical emergencies in India, call 112.</p>
+    </div>
+    <div><b data-cms="global.foot.3">Explore</b><a href="/" data-cms="global.foot.4">Home</a><a href="/services/" data-cms="global.foot.5">Our services</a><a href="/how-it-works/" data-cms="global.foot.6">How it works</a><a href="/#features" data-cms="global.foot.7">App features</a><a href="/about/" data-cms="global.foot.8">About us</a></div>
+    <div><b data-cms="global.foot.9">Get involved</b><a href="/for-associates/" data-cms="global.foot.10">Become an associate</a><a href="/foundation/" data-cms="global.foot.11">Community support</a><a href="/contact/" data-cms="global.foot.12">Volunteer or partner</a><a data-guest-only href="/dashboard/?auth=register" data-cms="global.foot.13">Create an account</a><a data-user-only hidden href="/dashboard/" data-cms="global.foot.14">My dashboard</a></div>
+    <div class="footcontact"><b data-cms="global.foot.15">Help &amp; contact</b><a href="/faq/" data-cms="global.foot.16">FAQ</a><a href="/safety/" data-cms="global.foot.17">Safety &amp; privacy</a><a href="tel:+918922096699" data-cms="global.foot.18"><svg class="icon"><use href="#i-phone"></use></svg>+91 89220 96699</a><a href="https://wa.me/918922096699" data-cms="global.foot.19"><svg class="icon"><use href="#i-whatsapp"></use></svg>WhatsApp</a></div>
+  </div>
+  <div class="copyright"><span>© <span data-year></span> Care Associate. All rights reserved.</span><span data-cms="global.foot.20">Non-medical assistance only. Availability depends on location and associate coverage.</span></div>
+</div></footer>
+<script>window.CA_API="https://server-beryl-three-35.vercel.app"</script>
+<script src="/site.js" defer></script>
+</body></html>
+

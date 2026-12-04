@@ -1,8 +1,25 @@
 {
+  "redirects": [
+    { "source": "/app", "destination": "/dashboard/", "permanent": true },
+    { "source": "/app/:path*", "destination": "/dashboard/:path*", "permanent": true }
+  ],
   "rewrites": [
+    { "source": "/admin/:path*", "destination": "/admin/index.html" }
+  ],
+  "headers": [
     {
-      "source": "/app/(.*)",
-      "destination": "/app/index.html"
+      "source": "/admin",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
+        { "key": "Cache-Control", "value": "no-store" }
+      ]
+    },
+    {
+      "source": "/admin/:path*",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
+        { "key": "Cache-Control", "value": "no-store" }
+      ]
     }
   ]
 }

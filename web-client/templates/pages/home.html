@@ -1,0 +1,75 @@
+<!--title: Care Associate | Trusted hospital assistance for patients and families-->
+<!--description: Care Associates help with hospital queues, reports, medicine pickup, admission, discharge, insurance paperwork and patient companionship.-->
+
+<section class="hero home"><div class="wrap hero-grid">
+  <div>
+    <span class="eyebrow">Hospital assistance · non-medical</span>
+    <h1>Someone dependable beside your family at every hospital visit.</h1>
+    <p>We handle queues, reports, medicines and paperwork. You stay with your patient.</p>
+    <div class="actions">
+      <a class="btn" href="/dashboard/?auth=login&amp;next=book">Book an associate <svg class="icon"><use href="#i-arrow"/></svg></a>
+      <a class="btn secondary" href="/how-it-works/">See how it works</a>
+    </div>
+  </div>
+  <div class="ticket" aria-label="Example hospital visit">
+    <div class="ticket-label">Example visit · live updates</div>
+    <div class="tk"><div><small>Your queue token</small><strong>42</strong></div><small>Handled by your<br>Care Associate</small></div>
+    <ul class="steps-list"><li><i>✓</i>Registration done</li><li><i>✓</i>Token taken, waiting for OPD</li><li class="pending"><i></i>Reports collection</li><li class="pending"><i></i>Medicine pickup</li></ul>
+  </div>
+</div></section>
+
+<div class="truststrip"><div class="wrap">
+  <div class="trust-item"><span class="ico"><svg class="icon"><use href="#i-shield"/></svg></span><div><b>Verified identity checks</b><span>Associates are checked first.</span></div></div>
+  <div class="trust-item"><span class="ico blue"><svg class="icon"><use href="#i-clock"/></svg></span><div><b>Clear booking updates</b><span>Status and notes in one place.</span></div></div>
+  <div class="trust-item"><span class="ico"><svg class="icon"><use href="#i-card"/></svg></span><div><b>Secure online payment</b><span>Verified before confirmation.</span></div></div>
+  <div class="trust-item"><span class="ico blue"><svg class="icon"><use href="#i-heart"/></svg></span><div><b>Non-medical support</b><span>Errands only, never clinical care.</span></div></div>
+</div></div>
+
+<section class="section" id="services"><div class="wrap">
+  <div class="section-head"><span class="eyebrow">Services</span><h2>What we help with</h2><p>Non-medical help only.</p></div>
+  <div class="grid3">
+    <article class="tile"><span class="ico"><svg class="icon"><use href="#i-ticket"/></svg></span><h3>Queue &amp; token</h3><p>Queue support, token collection and updates when your turn is near.</p></article>
+    <article class="tile"><span class="ico blue"><svg class="icon"><use href="#i-file"/></svg></span><h3>Medical reports</h3><p>Help collecting diagnostic and lab reports and delivering them to you.</p></article>
+    <article class="tile"><span class="ico"><svg class="icon"><use href="#i-users"/></svg></span><h3>Patient companion</h3><p>A companion for non-clinical tasks and movement between departments.</p></article>
+    <article class="tile"><span class="ico blue"><svg class="icon"><use href="#i-pill"/></svg></span><h3>Medicine pickup</h3><p>Prescription-based pharmacy pickup and medicine handover.</p></article>
+    <article class="tile"><span class="ico"><svg class="icon"><use href="#i-clipboard"/></svg></span><h3>Admission &amp; discharge</h3><p>Forms, billing counters and hospital file formalities.</p></article>
+    <article class="tile"><span class="ico blue"><svg class="icon"><use href="#i-umbrella"/></svg></span><h3>Insurance assistance</h3><p>Help with cashless paperwork, document submission and follow-ups.</p></article>
+  </div>
+  <div class="actions"><a class="btn secondary" href="/services/">See all services <svg class="icon"><use href="#i-arrow"/></svg></a></div>
+</div></section>
+
+{{> after-book}}
+
+<section class="section audience" id="who"><div class="wrap">
+  <div class="section-head"><span class="eyebrow">Who it is for</span><h2>Who is it for?</h2></div>
+  <div class="grid3">
+    <article class="tile"><span class="ico"><svg class="icon"><use href="#i-heart"/></svg></span><h3>Patients &amp; families</h3><p>Book help, save family profiles and follow every visit.</p><a class="btn" href="/dashboard/?auth=register">Create an account</a></article>
+    <article class="tile"><span class="ico blue"><svg class="icon"><use href="#i-user"/></svg></span><h3>Care Associates</h3><p>Pick your hospitals, accept paid tasks and track earnings.</p><a class="btn secondary" href="/for-associates/">Become an associate</a></article>
+    <article class="tile"><span class="ico gold"><svg class="icon"><use href="#i-users"/></svg></span><h3>Community &amp; volunteers</h3><p>Volunteer or help a patient directly.</p><a class="btn secondary" href="/foundation/">Explore community support</a></article>
+  </div>
+</div></section>
+
+<section class="section white" id="safety"><div class="wrap safety">
+  <div class="section-head" style="margin-bottom:0"><span class="eyebrow">Safety &amp; trust</span><h2>Safe and accountable</h2><div class="actions"><a class="btn secondary" href="/safety/">Read our safety approach</a></div></div>
+  <ul>
+    <li><span class="ico"><svg class="icon"><use href="#i-shield"/></svg></span><div><b>Associate verification</b><span>Identity documents are reviewed by the admin team before associates can accept work.</span></div></li>
+    <li><span class="ico blue"><svg class="icon"><use href="#i-lock"/></svg></span><div><b>Private documents</b><span>Identity and records are stored with access controls on the backend.</span></div></li>
+    <li><span class="ico"><svg class="icon"><use href="#i-check"/></svg></span><div><b>Visit check-ins</b><span>Associates can record duty start and completion, with support available.</span></div></li>
+    <li><span class="ico" style="background:var(--danger-soft);color:var(--danger)"><svg class="icon"><use href="#i-alert"/></svg></span><div><b>Not an emergency service</b><span>For a medical emergency call 112 or your local emergency number first.</span></div></li>
+  </ul>
+</div></section>
+
+<section class="section tint" id="features"><div class="wrap">
+  <div class="section-head"><span class="eyebrow">Feature directory</span><h2>All features</h2><p>Browse by role or search by name.</p></div>
+  {{> features}}
+</div></section>
+
+<section class="section" id="contact"><div class="wrap"><div class="cta">
+  <div><h2>Need help at a hospital?</h2><p>Book online or call us.</p></div>
+  <div class="cta-actions">
+    <a class="btn light" href="/dashboard/?auth=login&amp;next=book">Book an associate</a>
+    <a class="btn ghost" href="tel:+918922096699"><svg class="icon"><use href="#i-phone"/></svg>Call +91 89220 96699</a>
+    <a class="btn ghost" href="https://wa.me/918922096699"><svg class="icon"><use href="#i-whatsapp"/></svg>WhatsApp us</a>
+    <a class="btn ghost" href="tel:+19179094940"><svg class="icon"><use href="#i-phone"/></svg>Call +1 917 909 4940</a>
+  </div>
+</div></div></section>

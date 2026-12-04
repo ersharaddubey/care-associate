@@ -1,399 +1,267 @@
 <!doctype html>
 <html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Care Associate | Trusted hospital assistance for patients and families</title>
 <meta name="description" content="Care Associates help with hospital queues, reports, medicine pickup, admission, discharge, insurance paperwork and patient companionship.">
-<meta name="theme-color" content="#0E2A47"><link rel="icon" href="/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
-<style>
-:root{--ink:#0e2a47;--blue:#1a66b8;--sky:#eef3f9;--line:#d5e0ee;--gold:#e8b04a;--mut:#4f647c;--white:#fff}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}body{margin:0;font:17px/1.6 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--sky)}
-h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:600;line-height:1.12;margin:0}h1{font-size:clamp(2.5rem,5.4vw,4.2rem)}h2{font-size:clamp(2rem,3.4vw,2.8rem)}h3{font-size:1.35rem}a{color:inherit}.wrap{max-width:1120px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;z-index:9;background:var(--sky);border-bottom:1px solid var(--line)}.nav{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:74px}.brand{display:flex;align-items:center;gap:10px;font:600 1.4rem Newsreader,serif;text-decoration:none;white-space:nowrap}.brand img{width:38px}
-nav{display:flex;align-items:center;gap:clamp(12px,1.7vw,24px)}nav a{margin:0;text-decoration:none;font-weight:650;color:var(--mut);font-size:14px;white-space:nowrap}nav a:hover,nav .navgroup summary:hover{color:var(--ink)}nav .navgroup{display:block;position:relative;background:transparent;border:0;border-radius:0;padding:0;margin:0}nav .navgroup summary{list-style:none;cursor:pointer;margin:0;padding:10px 0;color:var(--mut);font-size:14px;font-weight:650;white-space:nowrap}nav .navgroup summary::-webkit-details-marker{display:none}nav .navgroup summary:after{content:"⌄";margin-left:7px}nav .navgroup .drop{display:none;position:absolute;top:100%;left:-12px;min-width:205px;padding:8px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 32px #0e2a4720}nav .navgroup[open] .drop{display:block}nav .navgroup .drop a{display:block;margin:0;padding:10px 12px;border-radius:8px}nav .navgroup .drop a:hover{background:var(--sky)}.btn{display:inline-block;padding:13px 23px;border-radius:12px;background:var(--blue);color:#fff;font-weight:700;text-decoration:none;border:2px solid var(--blue)}.btn.o{background:transparent;color:var(--ink);border-color:var(--ink)}nav .btn{color:#fff;padding:10px 16px;border-radius:10px}nav .btn.o{background:#fff;color:var(--ink);border-color:var(--line)}
-#mb{display:none}.nav{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:74px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}.brand{margin-right:auto}nav{display:flex;align-items:center;justify-content:flex-end;gap:8px 13px;flex-wrap:wrap;flex:1}nav a{font-size:13px}.hero{padding:76px 0 68px}.hg{display:grid;grid-template-columns:1.15fr .85fr;gap:54px;align-items:center}.hero p{font-size:1.2rem;color:var(--mut);max-width:36em;margin:20px 0 30px}.hero .btn+.btn{margin-left:10px}.trust{display:flex;gap:22px;flex-wrap:wrap;margin-top:32px;color:var(--mut);font-size:.95rem}.trust b{color:var(--ink)}
-.ticket{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:0 24px 50px -28px #0e2a4770}.tk{display:flex;justify-content:space-between;align-items:end;padding-bottom:28px;border-bottom:2px dashed var(--line)}.tk small{color:var(--mut)}.tk strong{font:600 4rem/1 Newsreader,serif;color:var(--blue)}.steps-list{list-style:none;padding:18px 0 0;margin:0}.steps-list li{display:flex;gap:12px;padding:9px 0;align-items:center}.steps-list i{width:22px;height:22px;border-radius:50%;background:var(--blue);display:grid;place-items:center;color:#fff;font-size:13px;font-style:normal}.steps-list .pending{color:var(--mut)}.steps-list .pending i{background:transparent;border:2px solid var(--line)}
-section{padding:76px 0}.alt{background:var(--white)}.hd{max-width:42em;margin-bottom:38px}.hd p{color:var(--mut);margin:12px 0 0}.services{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--white)}.services article{padding:27px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}.services article:nth-child(3n){border-right:0}.services article:nth-last-child(-n+3){border-bottom:0}.services p,.steps p,.price p{color:var(--mut);margin:8px 0 0;font-size:.98rem}
-.how{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;counter-reset:step;list-style:none;padding:0}.how li{counter-increment:step;border-top:3px solid var(--blue);padding-top:16px}.how li:before{content:"Step " counter(step);color:var(--blue);font-weight:700;font-size:.9rem}
-.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.price{background:var(--sky);border:1px solid var(--line);border-radius:18px;padding:28px}.price b{font:600 2.8rem Newsreader,serif;color:var(--blue)}.price small{color:var(--mut)}
-.safety{display:grid;grid-template-columns:1fr 1fr;gap:54px}.safety ul{margin:0;padding:0;list-style:none}.safety li{padding:15px 0;border-bottom:1px solid var(--line)}.safety li b{display:block}.safety li span{color:var(--mut)}
-details{background:var(--white);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;padding:18px 22px}summary{cursor:pointer;font-weight:700}details p{margin:10px 0 0;color:var(--mut)}
-.cta{background:var(--ink);color:#eaf1fa;border-radius:26px;padding:52px;display:grid;grid-template-columns:1.2fr 1fr;gap:36px;align-items:center}.cta p{color:#c9d8ea}.cta .btn{display:block;text-align:center;margin-bottom:11px;background:var(--gold);border-color:var(--gold);color:var(--ink)}.cta .btn.o{background:transparent;color:#fff;border-color:#8fb0d6}
-footer{padding:42px 0;color:var(--mut);font-size:.95rem}.fg{display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}
-a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-@media(max-width:1100px){.nav{justify-content:center}.brand{width:100%;justify-content:center;margin:0}nav{width:100%;justify-content:center;flex:1 1 100%}}@media(max-width:980px){.hg,.safety,.cta{grid-template-columns:1fr}.services,.prices{grid-template-columns:1fr}.services article{border-right:0!important;border-bottom:1px solid var(--line)!important}.how{grid-template-columns:1fr 1fr}.cta{padding:30px}.hero .btn+.btn{margin:10px 0 0}}@media(max-width:620px){nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}nav a{display:block;text-align:center;padding:10px 5px;border:1px solid var(--line);border-radius:8px;white-space:normal}nav .btn{margin:0}nav .btn.o{margin:0}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+<meta name="theme-color" content="#0b2a45">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Care Associate">
+<meta property="og:title" content="Care Associate | Trusted hospital assistance for patients and families">
+<meta property="og:description" content="Care Associates help with hospital queues, reports, medicine pickup, admission, discharge, insurance paperwork and patient companionship.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
 
-/* Homepage header matches the shared public-page navigation */
-.sitehead{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
-.navrow{height:auto;min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
-.logo{display:flex;align-items:center;gap:11px;text-decoration:none;font:600 25px Newsreader,serif;white-space:nowrap;color:var(--ink)}
-.logo-mark{width:39px;height:39px;border-radius:12px;background:var(--ink);color:var(--gold);display:grid;place-items:center;font:800 22px Figtree}
-.navlinks{display:flex;align-items:center;justify-content:flex-end;gap:8px 13px;flex:1;flex-wrap:wrap}
-.navlinks a{text-decoration:none;font-size:14px;font-weight:700;color:var(--mut);white-space:nowrap}
-.navlinks a:hover,.navlinks a[aria-current=page]{color:var(--blue)}
-.navlinks .navcta{background:var(--blue);color:#fff;padding:11px 18px;border-radius:8px;border:1px solid var(--blue)}
-.navlinks .navjoin{background:#fff;color:var(--blue);border-color:var(--blue)}
-@media(max-width:1100px){.navrow{justify-content:center}.logo{width:100%;justify-content:center}.navlinks{width:100%;justify-content:center;flex:1 1 100%}}
-@media(max-width:900px){.navlinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch}.navlinks a{display:block;text-align:center;white-space:normal;padding:10px 7px;border:1px solid var(--line);border-radius:8px;font-size:13px}.navlinks .navcta{background:var(--blue);color:#fff;border-color:var(--blue)}.navlinks .navjoin{background:#fff;color:var(--blue);border-color:var(--blue)}}
-
-.sitefoot{background:#0d263f;color:#d5e1eb;padding:58px 0 22px;margin-top:0;font-size:15px}
-.sitefoot .footgrid{display:grid;grid-template-columns:1.45fr 1fr 1fr 1fr;gap:34px}
-.sitefoot .logo{color:#fff;font-size:23px}
-.sitefoot .logo-mark{display:grid}
-.sitefoot b{display:block;color:#fff;font-size:14px;margin:7px 0 15px}
-.sitefoot a:not(.logo){display:block;color:#d5e1eb;text-decoration:none;margin:9px 0;font-size:14px}
-.sitefoot a:hover{color:#e8b34f}
-.sitefoot p{color:#aebfd0;font-size:14px;max-width:290px}
-.sitefoot .footnote{border-left:2px solid var(--gold);padding-left:12px}
-.sitefoot .copyright{border-top:1px solid #34506b;margin-top:32px;padding-top:18px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;color:#9eb2c5;font-size:12px}
-@media(max-width:900px){.sitefoot .footgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}}
-@media(max-width:620px){.sitefoot{padding:42px 0 20px}.sitefoot .footgrid{grid-template-columns:1fr;gap:20px}.sitefoot .copyright{display:block}.sitefoot .copyright span{display:block;margin:6px 0}}
-</style><style>
-/* Homepage feature directory: consistent card, spacing and responsive system */
-#get-started{padding:76px 0;background:#f3f7fb}
-#get-started .wrap{max-width:1200px}
-#get-started .intro{max-width:760px;margin:0 auto 38px;text-align:center}
-#get-started .intro .eyebrow{display:inline-block;margin-bottom:12px;color:#1768ad;font-size:11px;font-weight:800;letter-spacing:1.8px}
-#get-started .intro h2{color:#102d49;font-size:clamp(32px,4vw,46px);letter-spacing:-.6px}
-#get-started .intro p{margin:14px auto 0;color:#60758a;font-size:17px;line-height:1.7}
-#get-started .wrap>h3{margin:38px 0 17px!important;color:#102d49;font:700 22px/1.25 Figtree,system-ui,sans-serif;letter-spacing:-.25px;display:flex;align-items:center;gap:12px}
-#get-started .wrap>h3:after{content:"";height:1px;background:#dce5ed;flex:1}
-#get-started .action-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-#get-started .action-tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-width:0;min-height:205px;padding:24px 25px 22px;background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(231,243,253,.72));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.95);border-radius:17px;box-shadow:0 13px 30px rgba(16,45,73,.075);text-decoration:none;color:#102d49;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
-#get-started .action-tile:before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:0 4px 4px 0;background:#e8b34f;opacity:.9}
-#get-started .action-tile:hover{transform:translateY(-3px);border-color:#a9c6df;box-shadow:0 14px 30px rgba(16,45,73,.09)}
-#get-started .action-tile:focus-visible{outline:3px solid #e8b34f;outline-offset:3px}
-#get-started .action-tile .number{display:inline-flex;align-items:center;min-height:23px;padding:4px 9px;border-radius:999px;background:#edf4fb;color:#1768ad;font:800 10px/1.2 Figtree,system-ui,sans-serif;letter-spacing:1px}
-#get-started .action-tile h3{margin:1px 0 0;color:#102d49;font:700 19px/1.3 Figtree,system-ui,sans-serif;letter-spacing:-.2px}
-#get-started .action-tile p{margin:0;color:#60758a;font-size:14px;line-height:1.6;flex:1}
-#get-started .action-tile>b{display:inline-flex;align-items:center;gap:7px;margin-top:7px;color:#1768ad;font-size:13px;font-weight:800}
-#get-started .action-tile>b:after{content:"→";font-size:17px;transition:transform .2s ease}
-#get-started .action-tile:hover>b:after{transform:translateX(4px)}
-#get-started .wrap>p{max-width:920px;margin:32px auto 0!important;padding:16px 18px;border:1px solid #e5d7b8;border-radius:10px;background:#fffaf0;color:#65583f!important;font-size:13px!important;line-height:1.65}
-@media(max-width:980px){#get-started{padding:62px 0}#get-started .action-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}#get-started .action-tile{min-height:190px;padding:21px}}
-@media(max-width:620px){#get-started{padding:48px 0}#get-started .wrap{padding-left:18px;padding-right:18px}#get-started .intro{margin-bottom:30px;text-align:left}#get-started .intro p{font-size:15px}#get-started .wrap>h3{font-size:19px;margin:30px 0 13px!important}#get-started .action-grid{grid-template-columns:1fr;gap:11px}#get-started .action-tile{min-height:0;padding:19px 20px 18px;gap:8px}#get-started .action-tile h3{font-size:18px}#get-started .wrap>p{margin-top:25px!important;padding:14px;font-size:12px!important}}
-@media(prefers-reduced-motion:reduce){#get-started .action-tile,#get-started .action-tile>b:after{transition:none}#get-started .action-tile:hover{transform:none}}
-</style><style>
-:root{--ink:#102b46;--blue:#1769aa;--mut:#61768b;--line:#dce6ef;--gold:#e8b34f}body{background:#f5f8fb;color:var(--ink);font-size:16px}.sitehead{background:rgba(255,255,255,.96);backdrop-filter:blur(14px);box-shadow:0 5px 24px rgba(16,43,70,.045)}
-.navrow{max-width:1240px;min-height:76px;flex-wrap:nowrap}.logo{font-size:24px}.logo-mark{box-shadow:0 5px 12px #102b4625}.navlinks{flex-wrap:nowrap;gap:clamp(8px,1.15vw,18px)}.navlinks a{font-size:13px}.navlinks .navcta{padding:10px 14px;border-radius:10px}
-.hero{padding:78px 0 74px;background:radial-gradient(ellipse at 82% 28%,#dcecf8 0,transparent 34%),linear-gradient(135deg,#f5f9fc,#edf4fa)}.hg{max-width:1200px;grid-template-columns:1.12fr .88fr;gap:62px}.hero h1{max-width:720px;font-size:clamp(42px,5.2vw,68px);letter-spacing:-1.9px;color:#102b46}.hero p{font-size:18px;line-height:1.75;color:#5c7186;max-width:620px}.hero .btn{border-radius:11px;padding:14px 22px;box-shadow:0 8px 18px #1769aa22}.hero .btn.o{box-shadow:none;border-color:#c6d5e2;background:#fff}
-.trust{gap:12px}.trust span{background:#fff;border:1px solid #e0e9f1;border-radius:10px;padding:9px 12px;font-size:13px}.ticket{border-radius:24px;padding:32px;box-shadow:0 22px 60px #102b4618;border-color:#e2eaf1}.ticket .tk strong{font-size:76px}
-section:not(#get-started){padding:82px 0}.hd{max-width:700px;margin-bottom:34px}.hd h2{font-size:clamp(32px,3.5vw,44px);letter-spacing:-.7px}.hd p{font-size:16px;line-height:1.75;color:#63788d}
-.services{border:0;background:transparent;gap:16px}.services article{border:1px solid #e0e8ef!important;border-radius:16px;background:#fff;padding:25px;box-shadow:0 6px 22px #102b4608}.services article h3{font-size:20px}.services article p{font-size:14px;line-height:1.7;color:#63788d}
-.how{gap:20px}.how li{background:#fff;border:1px solid #e0e8ef;border-top:3px solid var(--blue);border-radius:14px;padding:20px}.prices{gap:16px}.price{background:#fff;border-radius:16px}.safety{gap:50px}.safety li{padding:18px 0}details{border-radius:12px;box-shadow:0 4px 14px #102b4606}.cta{border-radius:24px;padding:48px;background:linear-gradient(125deg,#102b46,#1a466d);box-shadow:0 18px 40px #102b4620}
-#get-started{padding:86px 0;background:linear-gradient(180deg,#eef4f9,#f8fafc)}#get-started .wrap{max-width:1200px}#get-started .intro{text-align:left;max-width:760px;margin:0 0 28px}#get-started .intro .eyebrow{font-size:11px;letter-spacing:2px}#get-started .intro h2{font-size:clamp(34px,4vw,48px);line-height:1.08;letter-spacing:-1.2px}#get-started .intro p{margin:14px 0 0;font-size:16px;line-height:1.7;color:#61768b}
-.feature-tools{display:grid;grid-template-columns:minmax(240px,1fr);gap:14px;margin:28px 0 32px;padding:18px;background:#fff;border:1px solid #e0e8ef;border-radius:16px;box-shadow:0 8px 26px #102b4608}.feature-search{display:flex;align-items:center;gap:10px;max-width:560px;padding:0 15px;background:#f5f8fb;border:1px solid #dce6ef;border-radius:11px;color:#6c8296}.feature-search span{font-size:23px}.feature-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;padding:13px 0;color:#102b46;font:500 14px Figtree,system-ui}.feature-search:focus-within{border-color:#6da3cc;box-shadow:0 0 0 3px #1769aa16}
-.feature-filters{display:flex;gap:8px;flex-wrap:wrap}.filter-btn{border:1px solid #dce6ef;border-radius:999px;background:#fff;color:#536b80;padding:9px 15px;font:700 12px Figtree,system-ui;cursor:pointer;transition:.18s}.filter-btn:hover,.filter-btn.is-active{background:#102b46;color:#fff;border-color:#102b46}.feature-count{margin:0;color:#7a8da0;font-size:12px}.feature-group{margin:0 0 38px}.feature-group[hidden]{display:none}#get-started .action-tile[hidden]{display:none!important}
-#get-started .feature-group>h3{margin:0 0 16px!important;font:800 20px/1.3 Figtree,system-ui;color:#102b46;letter-spacing:-.25px;display:flex;align-items:center;gap:12px}#get-started .feature-group>h3:after{content:"";height:1px;background:#dce6ef;flex:1}#get-started .action-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}#get-started .action-tile{min-height:190px;padding:22px 23px;border-radius:15px;border:1px solid rgba(255,255,255,.95);background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(231,243,253,.7));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 13px 30px rgba(16,45,73,.075);gap:9px}#get-started .action-tile:before{top:16px;bottom:16px;background:#e8b34f}#get-started .action-tile h3{font-size:17px;line-height:1.35}#get-started .action-tile p{font-size:13px;line-height:1.6;color:#657b90}#get-started .action-tile>b{font-size:12px;margin-top:4px}#get-started .feature-note{margin:20px 0 0;padding:15px 18px;border:1px solid #e8d9b8;border-radius:12px;background:#fffaf0;color:#6a5b3e;font-size:13px;line-height:1.7}
-@media(max-width:1100px){.navrow{flex-wrap:wrap;justify-content:center}.logo{width:auto}.navlinks{width:100%;justify-content:center;flex-wrap:wrap}.hg{gap:35px}}@media(max-width:900px){.hero{padding:58px 0}.hg{grid-template-columns:1fr}.ticket{max-width:560px}.navlinks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.navlinks a{border:1px solid #e0e8ef;border-radius:9px;padding:9px}.navlinks .navcta{border-color:var(--blue)}}
-@media(max-width:760px){section:not(#get-started){padding:58px 0}.hero{padding:48px 0}.hero h1{font-size:42px}.hero p{font-size:16px}.hero .btn{display:inline-block;margin:0 8px 9px 0}.trust{display:grid;grid-template-columns:1fr}.trust span{padding:8px 10px}.ticket{padding:22px}.ticket .tk strong{font-size:62px}#get-started{padding:58px 0}#get-started .action-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cta{padding:30px}}
-@media(max-width:560px){.navrow{padding-top:10px;padding-bottom:10px}.logo{font-size:21px}.navlinks{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.navlinks a{font-size:12px;padding:8px 5px}.hero h1{font-size:37px}.hg{gap:24px}.ticket .tk{padding-bottom:18px}.steps-list li{font-size:14px}#get-started .wrap{padding-left:18px;padding-right:18px}#get-started .intro h2{font-size:34px}#get-started .feature-tools{padding:13px}#get-started .feature-filters{gap:6px}.filter-btn{padding:8px 11px;font-size:11px}#get-started .action-grid{grid-template-columns:1fr;gap:10px}#get-started .action-tile{min-height:0;padding:18px 19px}#get-started .feature-group>h3{font-size:18px!important}.cta{padding:24px}.sitefoot .footgrid{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-
-/* Final homepage layout repair — medical, calm and responsive */
-:root{--ink:#12314b;--blue:#1769aa;--mut:#5d7388;--line:#dce7ef;--sky:#f2f7fb;--teal:#1596a6;--gold:#e8b34f}
-html{scroll-behavior:smooth;scroll-padding-top:96px}
-body{background:#f2f7fb;color:var(--ink);font-family:Figtree,system-ui,sans-serif}
-.wrap{width:min(100% - 40px,1200px);max-width:1200px;margin-inline:auto;padding-inline:0}
-.sitehead{background:rgba(255,255,255,.94);border-bottom:1px solid #dce7ef;box-shadow:0 5px 24px rgba(18,49,75,.06);backdrop-filter:blur(16px)}
-.navrow{width:min(100% - 40px,1240px);min-height:82px;display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:24px;padding:12px 0}
-.logo{flex:0 0 auto;font-size:24px;color:#12314b}
-.logo-mark{background:linear-gradient(145deg,#1769aa,#1596a6);color:#fff;box-shadow:0 5px 14px rgba(23,105,170,.2)}
-.navlinks{display:flex;align-items:center;justify-content:flex-end;flex:1;flex-wrap:nowrap;gap:clamp(7px,1vw,15px)}
-.navlinks a{font-size:13px;white-space:nowrap;padding:9px 10px;border-radius:9px;color:#49647a}
-.navlinks a:hover,.navlinks a[aria-current=page]{background:#eaf4fa;color:#1769aa}
-.navlinks .navcta{background:#1769aa;color:#fff;border:1px solid #1769aa;padding:10px 14px}
-.navlinks .navcta:hover{background:#10588f;color:#fff}
-.navlinks .navjoin{background:#fff;color:#1769aa;border-color:#b9d2e3}
-.hero{position:relative;isolation:isolate;overflow:hidden;padding:76px 0 72px;background:radial-gradient(ellipse at 83% 18%,rgba(21,150,166,.13),transparent 30%),linear-gradient(135deg,#f7fbfe 0%,#eaf3f9 58%,#e4f1f7 100%)}
-.hero:before{content:"";position:absolute;z-index:-1;width:420px;height:420px;right:-160px;bottom:-260px;border:1px solid rgba(23,105,170,.12);border-radius:50%;box-shadow:0 0 0 34px rgba(23,105,170,.025),0 0 0 70px rgba(23,105,170,.02)}
-.hg{width:min(100% - 40px,1200px);max-width:1200px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(340px,.88fr);align-items:center;gap:64px}
-.hero h1{max-width:700px;color:#12314b;font-size:clamp(42px,5vw,66px);line-height:1.06;letter-spacing:-1.7px}
-.hero p{max-width:620px;margin:22px 0 28px;color:#587187;font-size:18px;line-height:1.75}
-.hero .btn{border-radius:11px;padding:14px 21px;background:#1769aa;border-color:#1769aa;box-shadow:0 8px 20px rgba(23,105,170,.17)}
-.hero .btn.o{background:rgba(255,255,255,.8);color:#1769aa;border:1px solid #b9d2e3;box-shadow:none}
-.trust{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
-.trust span{padding:9px 12px;border:1px solid #dce8f0;border-radius:10px;background:rgba(255,255,255,.78);color:#587187;font-size:12px}
-.trust b{color:#1769aa}
-.ticket{width:100%;max-width:500px;justify-self:end;padding:30px;background:rgba(255,255,255,.92);border:1px solid #dce8ef;border-radius:22px;box-shadow:0 24px 60px rgba(18,49,75,.12)}
-.tk{padding-bottom:24px;border-bottom:1px dashed #cddde8}
-.tk strong{color:#1769aa;font-size:76px}
-.tk small{color:#60798d}
-.steps-list{padding-top:18px}
-.steps-list li{padding:10px 0;color:#29485f;font-size:14px}
-.steps-list i{flex:0 0 22px;background:#168b9b}
-.steps-list .pending i{border-color:#c8d9e5}
-section:not(#get-started){padding:78px 0}
-section.alt{background:#fff}
-.hd{max-width:720px;margin-bottom:34px}
-.hd h2,.intro h2{color:#12314b;letter-spacing:-.8px}
-.hd p{color:#62798d;line-height:1.75}
-.services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;border:0;border-radius:0;overflow:visible;background:transparent}
-.services article{min-width:0;padding:25px;border:1px solid #dce7ef!important;border-radius:16px;background:#fff;box-shadow:0 7px 24px rgba(18,49,75,.055);transition:transform .18s ease,box-shadow .18s ease}
-.services article:nth-child(3n),.services article:nth-last-child(-n+3){border-right:1px solid #dce7ef;border-bottom:1px solid #dce7ef}
-.services article:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(18,49,75,.09)}
-.services article h3{color:#174565;font-size:21px}
-.services article p,.steps p,.price p{color:#637b8f;font-size:14px;line-height:1.7}
-.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.how li{min-width:0;padding:22px;border:1px solid #dce7ef;border-top:3px solid #1596a6;border-radius:15px;background:#fff;box-shadow:0 6px 20px rgba(18,49,75,.045)}
-.how li h3{margin-top:10px;color:#174565;font-size:20px}
-.how li p{color:#637b8f;font-size:14px;line-height:1.65}
-.how li:before{color:#1769aa}
-.prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.price{min-width:0;padding:26px;border:1px solid #dce7ef;border-radius:16px;background:#fff;box-shadow:0 6px 20px rgba(18,49,75,.05)}
-.price b{color:#1769aa}
-.safety{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:54px;align-items:start}
-.safety li{padding:17px 0;border-bottom:1px solid #dce7ef}
-.safety li b{color:#174565}
-.safety li span{color:#637b8f;line-height:1.65}
-details{border:1px solid #dce7ef;border-radius:13px;background:#fff;box-shadow:0 5px 18px rgba(18,49,75,.04)}
-summary{color:#174565}
-details p{color:#637b8f;line-height:1.7}
-.cta{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);gap:34px;align-items:center;padding:48px;border-radius:22px;background:linear-gradient(125deg,#12314b,#1769aa);box-shadow:0 18px 42px rgba(18,49,75,.18)}
-.cta h2{color:#fff}
-.cta p{color:#d6e7f2}
-.cta .btn{border-radius:10px;background:#fff;color:#1769aa;border-color:#fff}
-.cta .btn.o{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
-#get-started{padding:82px 0;background:linear-gradient(180deg,#edf5fa 0%,#f7fafc 100%)}
-#get-started .wrap{width:min(100% - 40px,1200px);max-width:1200px}
-#get-started .intro{max-width:780px;margin:0 0 30px;text-align:left}
-#get-started .intro .eyebrow{color:#138b9b}
-#get-started .intro h2{font-size:clamp(34px,4vw,48px);line-height:1.1}
-#get-started .intro p{color:#60788d;font-size:16px;line-height:1.7}
-.feature-tools{grid-template-columns:1fr;gap:14px;margin:26px 0 34px;padding:18px;border:1px solid #dce7ef;border-radius:16px;background:rgba(255,255,255,.9);box-shadow:0 8px 24px rgba(18,49,75,.055)}
-.feature-search{max-width:100%;background:#f6fafc;border-color:#d6e4ed}
-.feature-search:focus-within{border-color:#71b6c7;box-shadow:0 0 0 3px rgba(21,150,166,.12)}
-.feature-filters{gap:8px}
-.filter-btn{padding:9px 15px;border-color:#d4e2eb;color:#4e687d;background:#fff}
-.filter-btn:hover,.filter-btn.is-active{background:#1769aa;border-color:#1769aa;color:#fff}
-.feature-count{color:#6c8396}
-.feature-group{margin-bottom:36px}
-#get-started .feature-group>h3{color:#174565;font-size:20px}
-#get-started .feature-group>h3:after{background:#cbdce7}
-#get-started .action-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-#get-started .action-tile{min-width:0;min-height:190px;padding:22px 23px;border:1px solid #dce7ef;border-radius:15px;background:rgba(255,255,255,.94);box-shadow:0 6px 20px rgba(18,49,75,.05);color:#17415d}
-#get-started .action-tile:before{background:#1596a6;opacity:.85}
-#get-started .action-tile:hover{border-color:#a9ccdc;box-shadow:0 14px 30px rgba(18,49,75,.1)}
-#get-started .action-tile .number{background:#e8f4f8;color:#1769aa}
-#get-started .action-tile h3{color:#17415d}
-#get-started .action-tile p{color:#637b8f}
-#get-started .action-tile>b{color:#1769aa}
-#get-started .feature-note{border-color:#d7e6ed;background:#f5fafc;color:#5d7488}
-.sitefoot{background:#102f49;color:#dceaf3}
-.sitefoot .logo{color:#fff}
-.sitefoot .logo-mark{background:#1596a6;color:#fff}
-.sitefoot a:not(.logo){color:#dceaf3}
-.sitefoot p{color:#b8cbd9}
-.sitefoot .copyright{border-color:#35566d;color:#b3c7d6}
-a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #1596a6;outline-offset:3px}
-@media(max-width:1100px){
- .navrow{width:min(100% - 36px,1240px);flex-wrap:wrap;justify-content:center;gap:10px}
- .logo{width:100%;justify-content:center}
- .navlinks{width:100%;justify-content:center;flex-wrap:wrap;gap:6px}
- .hg{grid-template-columns:minmax(0,1fr) minmax(300px,.9fr);gap:34px}
-}
-@media(max-width:900px){
- .navlinks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
- .navlinks a{display:flex;justify-content:center;align-items:center;min-height:42px;padding:8px;text-align:center;white-space:normal;border:1px solid #dce7ef;border-radius:9px;background:#fff}
- .navlinks .navcta{background:#1769aa;border-color:#1769aa;color:#fff}
- .navlinks .navjoin{background:#fff;color:#1769aa;border-color:#b9d2e3}
- .hg{grid-template-columns:1fr;gap:30px}
- .ticket{justify-self:start;max-width:620px}
- .services{grid-template-columns:repeat(2,minmax(0,1fr))}
- .how{grid-template-columns:repeat(2,minmax(0,1fr))}
- .prices{grid-template-columns:repeat(2,minmax(0,1fr))}
- #get-started .action-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .cta{grid-template-columns:1fr}
-}
-@media(max-width:620px){
- .wrap,.hg,#get-started .wrap{width:min(100% - 36px,1200px)}
- .navrow{width:calc(100% - 32px);padding:10px 0}
- .logo{font-size:22px}
- .navlinks{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
- .navlinks a{min-height:40px;padding:8px 5px;font-size:12px}
- .hero{padding:48px 0 44px}
- .hg{gap:24px}
- .hero h1{font-size:clamp(36px,10vw,44px);letter-spacing:-1.1px}
- .hero p{font-size:16px;margin:17px 0 22px}
- .hero .btn{display:inline-block;margin:0 6px 9px 0;padding:12px 15px;font-size:14px}
- .trust{display:grid;grid-template-columns:1fr;gap:8px;margin-top:20px}
- .ticket{padding:21px;border-radius:18px}
- .ticket .tk strong{font-size:60px}
- section:not(#get-started){padding:52px 0}
- #get-started{padding:52px 0}
- #get-started .intro h2{font-size:34px}
- #get-started .intro p{font-size:15px}
- .feature-tools{padding:13px}
- .feature-filters{gap:6px}
- .filter-btn{padding:8px 10px;font-size:11px}
- #get-started .action-grid,.services,.how,.prices{grid-template-columns:1fr}
- #get-started .action-tile{min-height:0;padding:19px}
- .services article{padding:21px}
- .how li{padding:19px}
- .safety{grid-template-columns:1fr;gap:22px}
- .cta{padding:25px;border-radius:18px}
- .sitefoot .footgrid{grid-template-columns:1fr;gap:20px}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
-
-
-/* Navigation refinement: balanced menu on desktop, tablet and mobile */
-.sitehead{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-bottom:1px solid #dce7ef;box-shadow:0 5px 22px rgba(18,49,75,.055);backdrop-filter:blur(16px)}
-.navrow{width:min(100% - 40px,1240px);min-height:78px;margin:0 auto;padding:10px 0;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:nowrap}
-.navrow>.logo{display:inline-flex;align-items:center;gap:10px;flex:0 0 auto;width:auto;margin:0;color:#12314b;font-size:23px;line-height:1.1}
-.navrow>.logo .logo-mark{width:39px;height:39px;flex:0 0 39px;border-radius:12px;background:linear-gradient(145deg,#1769aa,#1596a6);color:#fff;box-shadow:0 5px 13px rgba(23,105,170,.2)}
-.navrow>.navlinks{display:flex;flex:1 1 auto;width:auto;min-width:0;align-items:center;justify-content:flex-end;flex-wrap:nowrap;gap:5px}
-.navrow>.navlinks>a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:9px 10px;border:1px solid transparent;border-radius:9px;background:transparent;color:#49647a;font-size:13px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;white-space:nowrap;transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s ease}
-.navrow>.navlinks>a:hover{background:#edf6fa;border-color:#d8e8f0;color:#1769aa;transform:translateY(-1px)}
-.navrow>.navlinks>a:focus-visible{outline:3px solid rgba(21,150,166,.35);outline-offset:2px}
-.navrow>.navlinks>a.navcta{padding:10px 13px;background:#1769aa;border-color:#1769aa;color:#fff;box-shadow:0 4px 12px rgba(23,105,170,.12)}
-.navrow>.navlinks>a.navcta:hover{background:#125b96;border-color:#125b96;color:#fff}
-.navrow>.navlinks>a.navjoin{background:#fff;border-color:#b8d2e2;color:#1769aa;box-shadow:none}
-.navrow>.navlinks>a.navjoin:hover{background:#edf6fa;border-color:#80b3cf;color:#125b96}
-@media(max-width:1120px){
- .navrow{width:calc(100% - 36px);min-height:0;padding:12px 0;flex-wrap:wrap;justify-content:center;gap:10px}
- .navrow>.logo{justify-content:center;width:100%}
- .navrow>.navlinks{display:grid;width:100%;flex:1 1 100%;grid-template-columns:repeat(4,minmax(0,1fr));justify-content:stretch;gap:7px}
- .navrow>.navlinks>a{min-width:0;white-space:normal;padding:9px 7px;font-size:12px}
- .navrow>.navlinks>a.navcta{padding:9px 7px}
-}
-@media(max-width:620px){
- .navrow{width:calc(100% - 28px);padding:10px 0;gap:9px}
- .navrow>.logo{font-size:21px}
- .navrow>.logo .logo-mark{width:35px;height:35px;flex-basis:35px;border-radius:10px;font-size:20px}
- .navrow>.navlinks{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
- .navrow>.navlinks>a{min-height:39px;padding:8px 5px;font-size:12px;line-height:1.25;border-radius:8px}
- .navrow>.navlinks>a.navcta{padding:8px 5px}
-}
-@media(prefers-reduced-motion:reduce){.navrow>.navlinks>a{transition:none}}
-
-</style></head><body>
-<header class="sitehead"><div class="wrap navrow"><a class="logo" href="/"><span class="logo-mark">C+</span>Care Associate</a><nav class="navlinks" aria-label="Main navigation"><a href="/">Home</a><a href="/services/">Services</a><a href="/how-it-works/">How it works</a><a href="#get-started">Features</a><a class="navcta" href="/app/?auth=login&amp;next=book">Book assistance</a><a class="navcta" href="/app/?auth=login">Sign in</a><a class="navcta navjoin" href="/app/?auth=register">Create account</a></nav></div></header>
-<main id="top"><div class="hero"><div class="wrap hg"><div><h1>Someone dependable beside your family at every hospital visit.</h1><p>Long queues, paperwork, reports and medicine counters are hard enough when someone is unwell. Care Associate helps with non-medical hospital tasks, so you can stay with your patient.</p><a class="btn" href="/app/?auth=login&amp;next=book">Book an associate</a><a class="btn o" href="/how-it-works/">See how it works</a><div class="trust"><span><b>Verified</b> identity checks</span><span><b>Clear</b> booking updates</span><span><b>Secure</b> online payment</span></div></div><div class="ticket" aria-label="Example hospital visit"><div class="tk"><div><small>Your queue token</small><br><strong>42</strong></div><small>Handled by your<br>Care Associate</small></div><ul class="steps-list"><li><i>✓</i>Registration done</li><li><i>✓</i>Token taken, waiting for OPD</li><li class="pending"><i></i>Reports collection</li><li class="pending"><i></i>Medicine pickup</li></ul></div></div></div>
-<section class="section alt" id="get-started"><div class="wrap">
-<div class="intro"><span class="eyebrow">COMPLETE APK FEATURE DIRECTORY</span><h2>Every Care Associate feature, from booking to referral</h2><p>This directory is mapped from the current Android app screens and workflows. Browse the Patient, Care Associate and Admin workspaces, or search for a feature by name.</p></div>
-<div class="feature-tools"><label class="feature-search"><span aria-hidden="true">⌕</span><input id="featureSearch" type="search" placeholder="Search all app features — booking, family, payout, audit…" aria-label="Search all app features"></label><div class="feature-filters" role="group" aria-label="Filter features"><button type="button" class="filter-btn is-active" data-filter="all">All features</button><button type="button" class="filter-btn" data-filter="start">Booking &amp; referral</button><button type="button" class="filter-btn" data-filter="patient">Patient &amp; family</button><button type="button" class="filter-btn" data-filter="associate">Care Associate</button><button type="button" class="filter-btn" data-filter="admin">Admin &amp; operations</button><button type="button" class="filter-btn" data-filter="shared">Shared &amp; support</button></div><p class="feature-count" id="featureCount" aria-live="polite">Showing all features</p></div>
-<div class="feature-group" data-category="start"><h3>Start here · Booking to referral</h3><div class="grid3 action-grid"><a class="tile action-tile" href="/app/?auth=register"><span class="number">01</span><h3>Patient registration</h3><p>Create a patient account with email verification and an optional referral code.</p><b>Open feature →</b></a>
-<a class="tile action-tile" href="/app/?auth=register&amp;role=helper"><span class="number">02</span><h3>Care Associate registration</h3><p>Apply with contact details, UPI ID, hospital coverage and masked identity document.</p><b>Open feature →</b></a>
-<a class="tile action-tile" href="/services/"><span class="number">03</span><h3>Browse all assistance services</h3><p>Explore every supported non-medical hospital service and its workflow.</p><b>Open feature →</b></a>
-<a class="tile action-tile" href="/app/"><span class="number">04</span><h3>Book hospital assistance</h3><p>Choose service, covered hospital, date, time, duration and task details.</p><b>Open feature →</b></a>
-<a class="tile action-tile" href="/app/"><span class="number">05</span><h3>Check price and availability</h3><p>Review applicable rates and eligible Care Associate availability before payment.</p><b>Open feature →</b></a>
-<a class="tile action-tile" href="/app/"><span class="number">06</span><h3>Choose a preferred associate</h3><p>Review available, eligible associates where the booking flow offers selection.</p><b>Open feature →</b></a>
-<a class="tile action-tile" href="/app/"><span class="number">07</span><h3>Secure Cashfree payment</h3><p>Pay online; the server verifies payment before confirming the booking.</p><b>Open feature →</b></a>
-<a class="tile action-tile" href="/app/"><span class="number">08</span><h3>Booking status and updates</h3><p>Follow payment, assignment, confirmation, on-the-way, in-progress and completion states.</p><b>Open feature →</b></a>
-<a class="tile action-tile" href="/app/"><span class="number">09</span><h3>My bookings and repeat booking</h3><p>Open booking history, view details and book a completed service again.</p><b>Open feature →</b></a>
-<a class="tile action-tile" href="/app/"><span class="number">10</span><h3>Referral code and rewards</h3><p>Share a referral code and follow eligible referral rewards and commission.</p><b>Open feature →</b></a>
-<a class="tile action-tile" href="/app/"><span class="number">11</span><h3>Reward donations and thank-you cards</h3><p>Create eligible reward donation coupons and view donor thank-you cards.</p><b>Open feature →</b></a></div></div>
-<div class="feature-group" data-category="patient"><h3>Patient &amp; family workspace</h3><div class="grid3 action-grid"><a class="tile action-tile" href="/services/"><span class="number">01</span><h3>Seven hospital assistance categories</h3><p>Queue &amp; token; reports; patient companion; medicine pickup; admission &amp; discharge; insurance &amp; Ayushman; other task.</p><b>Patient workspace →</b></a>
-<a class="tile action-tile" href="/app/"><span class="number">02</span><h3>Hospital and city selection</h3><p>Choose a hospital and city; availability is based on approved hospital coverage.</p><b>Patient workspace →</b></a>
-<a class="tile action-tile" href="/app/"><span class="number">03</span><h3>Hourly and token-only booking</h3><p>Choose hourly assistance or the queue/token flat-fee booking type where supported.</p><b>Patient workspace →</b></a>
-<a class="tile action-tile" href="/app/"><span class="number">04</span><h3>Saved hospitals</h3><p>Save frequently used hospitals and remove them when no longer needed.</p><b>Patient workspace →</b></a>
-<a class="tile action-tile" href="/app/"><span class="number">05</span><h3>Family profiles</h3><p>Add, edit and remove family member profiles for faster bookings.</p><b>Patient workspace →</b></a>
-<a class="tile action-tile" href="/app/"><span class="number">06</span><h3>Book for a family member</h3><p>Select a saved family profile and confirm the required family consent.</p><b>Patient workspace →</b></a>
-<a class="tile action-tile" href="/app/"><span class="number">07</span><h3>Preferred Care Associates</h3><p>Save or remove favourite associates after eligible bookings.</p><b>Patient workspace →</b></a>
-<a class="tile action-tile" href="/app/"><span class="number">08</span><h3>Associate assignment and contact</h3><p>View the assigned associate and available booking contact information.</p><b>Patient workspace →</b></a>
-<a class="tile action-tile" href="/app/"><span class="number">09</span><h3>Booking progress and ETA</h3><p>See booking status and estimated arrival updates; no live location tracking.</p><b>Patient workspace →</b></a>
-<a class="tile action-tile" href="/app/"><span class="number">10</span><h3>Booking chat</h3><p>Exchange supported messages with the patient, associate or admin around a booking.</p><b>Patient workspace →</b></a>
-<a class="tile action-tile" href="/app/"><span class="number">11</span><h3>Cancel a booking</h3><p>Cancel eligible bookings through the booking workflow.</p><b>Patient workspace →</b></a>
-<a class="tile action-tile" href="/app/"><span class="number">12</span><h3>Reschedule a booking</h3><p>Request a new visit time within the booking policy; restricted requests go through Support.</p><b>Patient workspace →</b></a>
-<a class="tile action-tile" href="/app/"><span class="number">13</span><h3>Repeat a previous booking</h3><p>Start a new booking using details from a completed paid booking.</p><b>Patient workspace →</b></a>
-<a class="tile action-tile" href="/app/"><span class="number">14</span><h3>Visit handover notes</h3><p>Read the associate's non-medical handover note after the visit.</p><b>Patient workspace →</b></a>
-<a class="tile action-tile" href="/app/"><span class="number">15</span><h3>Emergency assistance requests</h3><p>Submit an emergency-related assistance request and view its status/history.</p><b>Patient workspace →</b></a>
-<a class="tile action-tile" href="/app/"><span class="number">16</span><h3>Ambulance request to Admin</h3><p>Request an ambulance; the admin team contacts the requester and confirms availability.</p><b>Patient workspace →</b></a>
-<a class="tile action-tile" href="/app/"><span class="number">17</span><h3>Safety and incident report</h3><p>Submit a safety/incident report and review your submitted reports.</p><b>Patient workspace →</b></a>
-<a class="tile action-tile" href="/app/"><span class="number">18</span><h3>Private document vault</h3><p>Upload, preview and delete reports, prescriptions, insurance, identity and other documents.</p><b>Patient workspace →</b></a>
-<a class="tile action-tile" href="/app/"><span class="number">19</span><h3>Document expiry reminders</h3><p>Receive local reminders ahead of saved document expiry dates.</p><b>Patient workspace →</b></a>
-<a class="tile action-tile" href="/app/"><span class="number">20</span><h3>Booking reminders</h3><p>Receive upcoming visit reminders, including 24-hour and 2-hour reminders when enabled.</p><b>Patient workspace →</b></a>
-<a class="tile action-tile" href="/app/"><span class="number">21</span><h3>Notification centre and preferences</h3><p>View, delete and mark notifications read; control push, booking, chat and announcement preferences.</p><b>Patient workspace →</b></a>
-<a class="tile action-tile" href="/app/"><span class="number">22</span><h3>Referral rewards balance</h3><p>Review referral activity and eligible reward/commission balance.</p><b>Patient workspace →</b></a>
-<a class="tile action-tile" href="/app/"><span class="number">23</span><h3>Use rewards on a booking</h3><p>Apply eligible referral reward balance or donation coupons during booking checkout.</p><b>Patient workspace →</b></a>
-<a class="tile action-tile" href="/app/"><span class="number">24</span><h3>Donate rewards</h3><p>Create donations from eligible referral reward or coupon commission balances.</p><b>Patient workspace →</b></a>
-<a class="tile action-tile" href="/app/"><span class="number">25</span><h3>Withdrawal request</h3><p>Request withdrawal of eligible reward/commission balances under the applicable rules.</p><b>Patient workspace →</b></a>
-<a class="tile action-tile" href="/app/"><span class="number">26</span><h3>Donation thank-you cards</h3><p>View thank-you messages associated with eligible donations.</p><b>Patient workspace →</b></a>
-<a class="tile action-tile" href="/app/"><span class="number">27</span><h3>Edit profile and language</h3><p>Update personal profile details, address and English/Hindi app language.</p><b>Patient workspace →</b></a>
-<a class="tile action-tile" href="/app/"><span class="number">28</span><h3>Account privacy and deletion</h3><p>Review privacy information and request permanent account deletion, subject to pending obligations.</p><b>Patient workspace →</b></a>
-<a class="tile action-tile" href="/app/"><span class="number">29</span><h3>Help and support tickets</h3><p>Contact support by phone/WhatsApp or create a ticket, reply and follow its status.</p><b>Patient workspace →</b></a></div></div>
-<div class="feature-group" data-category="associate"><h3>Care Associate workspace</h3><div class="grid3 action-grid"><a class="tile action-tile" href="/app/?auth=register&amp;role=helper"><span class="number">01</span><h3>Associate onboarding and identity</h3><p>Register with required details, masked Aadhaar upload and UPI information.</p><b>Associate workspace →</b></a>
-<a class="tile action-tile" href="/app/?auth=login&amp;role=helper"><span class="number">02</span><h3>Profile and verification status</h3><p>View profile and identity verification status; update permitted details.</p><b>Associate workspace →</b></a>
-<a class="tile action-tile" href="/app/?auth=login&amp;role=helper"><span class="number">03</span><h3>Hospital coverage management</h3><p>Add and maintain the hospitals and cities you cover; no live location is used for matching.</p><b>Associate workspace →</b></a>
-<a class="tile action-tile" href="/app/?auth=login&amp;role=helper"><span class="number">04</span><h3>Service-category job matching</h3><p>See eligible paid requests matched to your approved city and hospital coverage.</p><b>Associate workspace →</b></a>
-<a class="tile action-tile" href="/app/?auth=login&amp;role=helper"><span class="number">05</span><h3>Open jobs</h3><p>Review available paid requests and open job details.</p><b>Associate workspace →</b></a>
-<a class="tile action-tile" href="/app/?auth=login&amp;role=helper"><span class="number">06</span><h3>Accept a job</h3><p>Accept an eligible request when verified and available.</p><b>Associate workspace →</b></a>
-<a class="tile action-tile" href="/app/?auth=login&amp;role=helper"><span class="number">07</span><h3>My jobs and booking history</h3><p>Review accepted jobs, booking status, duty details and completed work.</p><b>Associate workspace →</b></a>
-<a class="tile action-tile" href="/app/?auth=login&amp;role=helper"><span class="number">08</span><h3>Availability control</h3><p>Turn work availability on or off for new eligible requests.</p><b>Associate workspace →</b></a>
-<a class="tile action-tile" href="/app/?auth=login&amp;role=helper"><span class="number">09</span><h3>Calendar and leave dates</h3><p>View upcoming commitments and mark leave/unavailable dates.</p><b>Associate workspace →</b></a>
-<a class="tile action-tile" href="/app/?auth=login&amp;role=helper"><span class="number">10</span><h3>Mark on the way and ETA</h3><p>Send an on-the-way status and estimated arrival update without sharing live location.</p><b>Associate workspace →</b></a>
-<a class="tile action-tile" href="/app/?auth=login&amp;role=helper"><span class="number">11</span><h3>Duty start and completion</h3><p>Record service start and end times and actual duty duration.</p><b>Associate workspace →</b></a>
-<a class="tile action-tile" href="/app/?auth=login&amp;role=helper"><span class="number">12</span><h3>Visit task checklist</h3><p>Record arrival, identity confirmation, task completion, return of belongings and handover.</p><b>Associate workspace →</b></a>
-<a class="tile action-tile" href="/app/?auth=login&amp;role=helper"><span class="number">13</span><h3>Digital handover</h3><p>Save the non-clinical task summary and items handed over for the patient/family.</p><b>Associate workspace →</b></a>
-<a class="tile action-tile" href="/app/?auth=login&amp;role=helper"><span class="number">14</span><h3>Personal safety check-in/out</h3><p>Record duty safety check-in and check-out; this is not GPS tracking.</p><b>Associate workspace →</b></a>
-<a class="tile action-tile" href="/app/?auth=login&amp;role=helper"><span class="number">15</span><h3>Booking communication</h3><p>Use supported booking chat and progress updates with patients/families.</p><b>Associate workspace →</b></a>
-<a class="tile action-tile" href="/app/?auth=login&amp;role=helper"><span class="number">16</span><h3>Earnings dashboard</h3><p>Review associate earnings and completed service totals.</p><b>Associate workspace →</b></a>
-<a class="tile action-tile" href="/app/?auth=login&amp;role=helper"><span class="number">17</span><h3>Payout statement export</h3><p>Share/export the earnings or payout statement.</p><b>Associate workspace →</b></a>
-<a class="tile action-tile" href="/app/?auth=login&amp;role=helper"><span class="number">18</span><h3>Referral rewards</h3><p>Share your referral code and review eligible referral rewards and commission.</p><b>Associate workspace →</b></a>
-<a class="tile action-tile" href="/app/?auth=login&amp;role=helper"><span class="number">19</span><h3>Reward donation and withdrawal</h3><p>Create eligible donation coupons or request withdrawal of available balances.</p><b>Associate workspace →</b></a>
-<a class="tile action-tile" href="/app/?auth=login&amp;role=helper"><span class="number">20</span><h3>Care Associate training</h3><p>Read role, privacy, communication and safety lessons and complete knowledge quizzes.</p><b>Associate workspace →</b></a>
-<a class="tile action-tile" href="/app/?auth=login&amp;role=helper"><span class="number">21</span><h3>Performance and reviews</h3><p>Review performance information, patient feedback and service ratings.</p><b>Associate workspace →</b></a>
-<a class="tile action-tile" href="/app/?auth=login&amp;role=helper"><span class="number">22</span><h3>Notifications and preferences</h3><p>View booking/account alerts and manage push notification preferences.</p><b>Associate workspace →</b></a>
-<a class="tile action-tile" href="/app/?auth=login&amp;role=helper"><span class="number">23</span><h3>Private document vault</h3><p>Upload and manage required certificates and other private documents.</p><b>Associate workspace →</b></a>
-<a class="tile action-tile" href="/app/?auth=login&amp;role=helper"><span class="number">24</span><h3>Safety incident reporting</h3><p>Submit an incident report and review submitted reports.</p><b>Associate workspace →</b></a>
-<a class="tile action-tile" href="/app/?auth=login&amp;role=helper"><span class="number">25</span><h3>Support centre</h3><p>Create support tickets, send replies and track ticket status.</p><b>Associate workspace →</b></a>
-<a class="tile action-tile" href="/app/?auth=login&amp;role=helper"><span class="number">26</span><h3>Edit associate profile</h3><p>Update profile, address, language, UPI details and covered hospitals where permitted.</p><b>Associate workspace →</b></a></div></div>
-<div class="feature-group" data-category="admin"><h3>Admin &amp; operations workspace</h3><div class="grid3 action-grid"><a class="tile action-tile" href="/app/?auth=login&amp;role=admin"><span class="number">01</span><h3>Admin overview dashboard</h3><p>Review platform activity and operational summary.</p><b>Admin workspace →</b></a>
-<a class="tile action-tile" href="/app/?auth=login&amp;role=admin"><span class="number">02</span><h3>Care Associate approvals</h3><p>Review new associate applications and identity documents before approval.</p><b>Admin workspace →</b></a>
-<a class="tile action-tile" href="/app/?auth=login&amp;role=admin"><span class="number">03</span><h3>Identity document review</h3><p>Open submitted masked identity documents and approve or reject verification.</p><b>Admin workspace →</b></a>
-<a class="tile action-tile" href="/app/?auth=login&amp;role=admin"><span class="number">04</span><h3>User directory</h3><p>View patient and Care Associate accounts and their verification status.</p><b>Admin workspace →</b></a>
-<a class="tile action-tile" href="/app/?auth=login&amp;role=admin"><span class="number">05</span><h3>Verify or revoke verification</h3><p>Approve eligible associates or revoke an existing verification decision.</p><b>Admin workspace →</b></a>
-<a class="tile action-tile" href="/app/?auth=login&amp;role=admin"><span class="number">06</span><h3>Suspend and re-enable associates</h3><p>Suspend an associate account or restore access through admin review.</p><b>Admin workspace →</b></a>
-<a class="tile action-tile" href="/app/?auth=login&amp;role=admin"><span class="number">07</span><h3>All booking management</h3><p>Filter and review bookings across payment and service statuses.</p><b>Admin workspace →</b></a>
-<a class="tile action-tile" href="/app/?auth=login&amp;role=admin"><span class="number">08</span><h3>Manual associate assignment</h3><p>Assign a booking to a verified, available associate by city and approved hospital coverage.</p><b>Admin workspace →</b></a>
-<a class="tile action-tile" href="/app/?auth=login&amp;role=admin"><span class="number">09</span><h3>Unassign and return to queue</h3><p>Return an eligible assigned booking to the assignment queue.</p><b>Admin workspace →</b></a>
-<a class="tile action-tile" href="/app/?auth=login&amp;role=admin"><span class="number">10</span><h3>Emergency and ambulance queue</h3><p>Review emergency/ambulance requests, call requesters, confirm or reject requests and close them.</p><b>Admin workspace →</b></a>
-<a class="tile action-tile" href="/app/?auth=login&amp;role=admin"><span class="number">11</span><h3>Incident management</h3><p>Investigate, resolve or dismiss submitted safety incidents.</p><b>Admin workspace →</b></a>
-<a class="tile action-tile" href="/app/?auth=login&amp;role=admin"><span class="number">12</span><h3>Support ticket queue</h3><p>Review customer tickets, reply, change status and resolve support requests.</p><b>Admin workspace →</b></a>
-<a class="tile action-tile" href="/app/?auth=login&amp;role=admin"><span class="number">13</span><h3>Document review queue</h3><p>Review associate documents and record approval/rejection with notes.</p><b>Admin workspace →</b></a>
-<a class="tile action-tile" href="/app/?auth=login&amp;role=admin"><span class="number">14</span><h3>Service catalogue controls</h3><p>Edit customer-facing service names, descriptions, visibility and sort order.</p><b>Admin workspace →</b></a>
-<a class="tile action-tile" href="/app/?auth=login&amp;role=admin"><span class="number">15</span><h3>Finance dashboard</h3><p>Review booking totals, refunds, platform fees and associate net amounts.</p><b>Admin workspace →</b></a>
-<a class="tile action-tile" href="/app/?auth=login&amp;role=admin"><span class="number">16</span><h3>Cashfree refund requests</h3><p>Request refunds and sync refund status with the payment provider.</p><b>Admin workspace →</b></a>
-<a class="tile action-tile" href="/app/?auth=login&amp;role=admin"><span class="number">17</span><h3>Associate payout management</h3><p>Create and manage associate payout records and transfer references.</p><b>Admin workspace →</b></a>
-<a class="tile action-tile" href="/app/?auth=login&amp;role=admin"><span class="number">18</span><h3>Payout reconciliation</h3><p>Review gross collections, refunds, platform fees, associate net and payout status.</p><b>Admin workspace →</b></a>
-<a class="tile action-tile" href="/app/?auth=login&amp;role=admin"><span class="number">19</span><h3>Referral and incentive ledger</h3><p>Qualify referrals, set approved rewards and record payout completion.</p><b>Admin workspace →</b></a>
-<a class="tile action-tile" href="/app/?auth=login&amp;role=admin"><span class="number">20</span><h3>Reward withdrawal approvals</h3><p>Review and approve/reject reward or commission withdrawal requests.</p><b>Admin workspace →</b></a>
-<a class="tile action-tile" href="/app/?auth=login&amp;role=admin"><span class="number">21</span><h3>Operational reports</h3><p>Generate filtered operational reports and export/share CSV files.</p><b>Admin workspace →</b></a>
-<a class="tile action-tile" href="/app/?auth=login&amp;role=admin"><span class="number">22</span><h3>Attendance reports</h3><p>Export associate attendance/duty records as CSV.</p><b>Admin workspace →</b></a>
-<a class="tile action-tile" href="/app/?auth=login&amp;role=admin"><span class="number">23</span><h3>Push notification delivery audit</h3><p>Review recent push gateway delivery outcomes and failures.</p><b>Admin workspace →</b></a>
-<a class="tile action-tile" href="/app/?auth=login&amp;role=admin"><span class="number">24</span><h3>Notification centre</h3><p>Review admin notifications and mark alerts read.</p><b>Admin workspace →</b></a>
-<a class="tile action-tile" href="/app/?auth=login&amp;role=admin"><span class="number">25</span><h3>Admin staff access control</h3><p>Create restricted admin staff accounts and configure granular permissions.</p><b>Admin workspace →</b></a>
-<a class="tile action-tile" href="/app/?auth=login&amp;role=admin"><span class="number">26</span><h3>Admin audit trail</h3><p>Review administrative actions and audit log entries.</p><b>Admin workspace →</b></a>
-<a class="tile action-tile" href="/app/?auth=login&amp;role=admin"><span class="number">27</span><h3>App crash diagnostics</h3><p>Review redacted client render/crash diagnostics and component stacks.</p><b>Admin workspace →</b></a>
-<a class="tile action-tile" href="/app/?auth=login&amp;role=admin"><span class="number">28</span><h3>Admin profile and account</h3><p>View and manage administrator account profile and sign-in session.</p><b>Admin workspace →</b></a></div></div>
-<div class="feature-group" data-category="shared"><h3>Shared platform, trust &amp; support</h3><div class="grid3 action-grid"><a class="tile action-tile" href="/app/"><span class="number">01</span><h3>Email OTP authentication</h3><p>Register and sign in using email verification; admin has a separate secure login.</p><b>Learn more →</b></a>
-<a class="tile action-tile" href="/app/"><span class="number">02</span><h3>Role-based workspaces</h3><p>Separate Patient, Care Associate and Admin navigation and permissions.</p><b>Learn more →</b></a>
-<a class="tile action-tile" href="/app/"><span class="number">03</span><h3>Secure online payment verification</h3><p>Server-side payment verification before a booking is treated as paid/confirmed.</p><b>Learn more →</b></a>
-<a class="tile action-tile" href="/app/"><span class="number">04</span><h3>Push notifications</h3><p>Register device notifications and control supported notification preferences.</p><b>Learn more →</b></a>
-<a class="tile action-tile" href="/app/"><span class="number">05</span><h3>English and Hindi language</h3><p>Choose the supported app language from profile settings.</p><b>Learn more →</b></a>
-<a class="tile action-tile" href="/app/"><span class="number">06</span><h3>Privacy and data controls</h3><p>Manage private records and account-linked data with role-based access.</p><b>Learn more →</b></a>
-<a class="tile action-tile" href="/safety/"><span class="number">07</span><h3>Non-medical service boundary</h3><p>Care Associates assist with hospital errands and coordination, not medical diagnosis or treatment.</p><b>Learn more →</b></a>
-<a class="tile action-tile" href="/foundation/"><span class="number">08</span><h3>Community support initiative</h3><p>Read about volunteers, direct blood donor connections and direct patient-support connections.</p><b>Learn more →</b></a>
-<a class="tile action-tile" href="/contact/"><span class="number">09</span><h3>Phone and WhatsApp help</h3><p>Contact the support team using the published phone and WhatsApp channels.</p><b>Learn more →</b></a></div></div>
-<p class="feature-note">Feature directory source: current Android app screens and connected backend workflows. Access depends on sign-in, account role, permissions, verification and service availability. The web portal now includes core booking, family, document, support, visit, training, availability, rewards and admin workflows. Some device-specific and advanced operations remain available only in the mobile app. Associate matching uses approved city/hospital coverage and service eligibility. Live GPS/location tracking is not offered. Care Associate does not collect or hold public donations.</p>
+<script>if(location.pathname.indexOf("/admin")===0)document.documentElement.className+=" is-admin"</script>
+</head><body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><defs>
+<symbol id="i-cross" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"></path></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 5.6a5.2 5.2 0 0 0-7.4 0L12 7l-1.4-1.4a5.2 5.2 0 0 0-7.4 7.4L12 21.8l8.8-8.8a5.2 5.2 0 0 0 0-7.4z"></path></symbol>
+<symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 9a2 2 0 0 0 0 6v3a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3a2 2 0 0 1 0-6V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1z"></path><path d="M13 5v2M13 17v2M13 11v2"></path></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5M9 13h6M9 17h6"></path></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0"></path><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"></path></symbol>
+<symbol id="i-pill" viewBox="0 0 24 24"><path d="m10.5 20.5-7-7a4.95 4.95 0 0 1 7-7l7 7a4.95 4.95 0 0 1-7 7z"></path><path d="m8.5 8.5 7 7"></path></symbol>
+<symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"></rect><path d="M9 4V3h6v1M9 11h6M9 15h4"></path></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.2 7.8 8 9 4.8-1.2 8-4.5 8-9V6z"></path><path d="m9 12 2 2 4-4"></path></symbol>
+<symbol id="i-umbrella" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9h18a9 9 0 0 0-9-9z"></path><path d="M12 12v6a2 2 0 0 0 4 0"></path></symbol>
+<symbol id="i-car" viewBox="0 0 24 24"><path d="M5 16V11l2-5h10l2 5v5"></path><path d="M3 16h18v3H3zM7.5 12.5h.01M16.5 12.5h.01"></path></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.7 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></symbol>
+<symbol id="i-dots" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M8 12h.01M12 12h.01M16 12h.01"></path></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"></path></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></symbol>
+<symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 10h18M7 15h4"></path></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"></path><circle cx="12" cy="9" r="2.5"></circle></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"></path></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"></path><path d="M12 10v4M12 17h.01"></path></symbol>
+<symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11z"></path></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"></path></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"></path></symbol>
+<symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M3 21l1.6-4.6A8.5 8.5 0 1 1 8 19.6z"></path><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .6c-.8-.4-1.700-1.300-2.100-2.100l.6-1-1-2z"></path></symbol>
+<symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v17M15 9h4a1 1 0 0 1 1 1v11M2 21h20M8 7h3M8 11h3M8 15h3"></path></symbol>
+</defs></svg>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="topbar"><div class="wrap">
+  <span class="topbar-left" data-cms="global.top.1"><svg class="icon"><use href="#i-shield"></use></svg>Non-medical hospital assistance for patients and families</span>
+  <span class="topbar-right"><a class="topbar-phone" href="tel:+918922096699" data-cms="global.top.2"><svg class="icon"><use href="#i-phone"></use></svg>+91 89220 96699</a><span class="emergency"><svg class="icon"><use href="#i-alert"></use></svg>Medical emergency? Call <b>112</b></span></span>
+</div></div>
+<header class="sitehead"><div class="wrap navrow">
+  <a class="logo" href="/" aria-label="Care Associate home"><span class="logo-mark"><svg class="icon"><use href="#i-cross"></use></svg></span>Care Associate</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><svg class="icon i-open"><use href="#i-menu"></use></svg><svg class="icon i-close"><use href="#i-close"></use></svg></button>
+  <nav class="navlinks" id="primary-nav" aria-label="Main navigation">
+    <a href="/services/" data-cms="global.head.1">Services</a>
+    <a href="/how-it-works/" data-cms="global.head.2">How it works</a>
+    <a href="/for-associates/" data-cms="global.head.3">For associates</a>
+    <a href="/foundation/" data-cms="global.head.4">Community</a>
+    <a href="/safety/" data-cms="global.head.5">Safety</a>
+    <a href="/about/" data-cms="global.head.6">About</a>
+    <a href="/contact/" data-cms="global.head.7">Contact</a>
+    <span class="nav-sep" aria-hidden="true"></span>
+    <a class="navsignin" data-guest-only href="/dashboard/?auth=login" data-cms="global.head.8">Sign in</a>
+    <a class="navsignin" data-user-only hidden href="/dashboard/" data-cms="global.head.9">My dashboard</a>
+    <a class="navcta" href="/dashboard/?next=book" data-cms="global.head.10">Book assistance</a>
+  </nav>
+</div></header>
+<section class="slider" data-slider="home" aria-roledescription="carousel" aria-label="Highlights"><div class="slides"><div class="slide is-active" style="background-image:url('/assets/slides/queue.svg')"><div class="wrap"><div class="slide-text"><p class="slide-title">Hospital visits, made easier</p><p class="slide-caption">Trusted non-medical help for queues, reports, medicine pickup and companionship.</p></div></div></div><div class="slide" style="background-image:url('/assets/slides/reports.svg')"><div class="wrap"><div class="slide-text"><p class="slide-title">Reports and paperwork, handled</p><p class="slide-caption">Collect reports, submit forms and follow admission or discharge steps.</p></div></div></div><div class="slide" style="background-image:url('/assets/slides/medicine.svg')"><div class="wrap"><div class="slide-text"><p class="slide-title">Medicine pickup, without the rush</p><p class="slide-caption">A verified associate collects prescribed medicines and brings them to you.</p></div></div></div><div class="slide" style="background-image:url('/assets/slides/companion.svg')"><div class="wrap"><div class="slide-text"><p class="slide-title">Someone by your side</p><p class="slide-caption">A patient companion stays with you or your family member during the visit.</p></div></div></div></div><button class="slider-btn prev" type="button" aria-label="Previous slide">&#8249;</button><button class="slider-btn next" type="button" aria-label="Next slide">&#8250;</button><div class="slider-dots"></div></section>
+<main id="main">
+<section class="hero home"><div class="wrap hero-grid">
+  <div>
+    <span class="eyebrow" data-cms="home.1">Hospital assistance · non-medical</span>
+    <h1 data-cms="home.2">Someone dependable beside your family at every hospital visit.</h1>
+    <p data-cms="home.3">We handle queues, reports, medicines and paperwork. You stay with your patient.</p>
+    <div class="actions">
+      <a class="btn" href="/dashboard/?auth=login&amp;next=book" data-cms="home.4">Book an associate <svg class="icon"><use href="#i-arrow"></use></svg></a>
+      <a class="btn secondary" href="/how-it-works/" data-cms="home.5">See how it works</a>
+    </div>
+  </div>
+  <div class="ticket" aria-label="Example hospital visit">
+    <div class="ticket-label" data-cms="home.6">Example visit · live updates</div>
+    <div class="tk"><div><small data-cms="home.7">Your queue token</small><strong>42</strong></div><small>Handled by your<br>Care Associate</small></div>
+    <ul class="steps-list"><li><i>✓</i>Registration done</li><li><i>✓</i>Token taken, waiting for OPD</li><li class="pending"><i></i>Reports collection</li><li class="pending"><i></i>Medicine pickup</li></ul>
+  </div>
 </div></section>
 
-<section id="services" class="alt"><div class="wrap"><div class="hd"><h2>Practical help for every step inside the hospital</h2><p>Non-clinical assistance only. Care Associates do not provide medical advice or treatment.</p></div><div class="services">
-<article><h3>Queue &amp; token</h3><p>Queue support, token collection and updates when your turn is near.</p></article><article><h3>Medical reports</h3><p>Help collecting diagnostic and lab reports and delivering them to you.</p></article><article><h3>Patient companion</h3><p>A companion for non-clinical tasks and movement between departments.</p></article><article><h3>Medicine pickup</h3><p>Prescription-based pharmacy pickup and medicine handover.</p></article><article><h3>Admission &amp; discharge</h3><p>Forms, billing counters and hospital file formalities.</p></article><article><h3>Insurance assistance</h3><p>Help with cashless paperwork, document submission and follow-ups.</p></article></div></div></section>
-<section id="foundation" class="alt"><div class="wrap"><div class="hd"><p style="font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--blue)">Care Associate Community Support Initiative</p><h2>Connecting people who need help with people who are ready to help.</h2><p>Our community model is built around direct connections, voluntary participation and transparent support. We do not collect or hold public donations in the name of a foundation. Patients, families, volunteers, donors and supporters can connect through city-based WhatsApp communities and other approved channels.</p></div><div class="services"><article><h3>City-based patient support groups</h3><p>We plan to create city-wise and purpose-specific WhatsApp groups where patients or authorised family members can share genuine requests for practical assistance. Interested members can contact the family directly, with consent and appropriate privacy safeguards.</p></article><article><h3>Direct voluntary blood donor connections</h3><p>People who need blood may share a request through the relevant community group. Willing donors can contact the patient or family directly. Donor eligibility, screening, collection, testing, storage and blood issue remain entirely with the hospital or licensed blood centre. Care Associate does not handle blood.</p></article><article><h3>Support for people affected by cancer</h3><p>Volunteers and well-wishers can help connect cancer patients and families with people willing to assist. Any financial support is paid directly by the supporter to the patient, family or authorised hospital after the need and recipient have been independently checked.</p></article><article><h3>Volunteer with the community</h3><p>People who want to serve patients can volunteer in hospital navigation, family coordination, awareness activities and connecting genuine requests with willing supporters. Volunteers must respect patient consent, privacy and hospital rules.</p></article><article><h3>Direct support from platform earnings</h3><p>Care Associate may contribute a clearly disclosed portion of its own eligible business earnings to patient assistance under a documented company policy. Where referral-related earnings or rewards are involved, the referrer may voluntarily choose to direct an agreed amount to a patient or authorised hospital, subject to applicable terms.</p></article><article><h3>No central donation collection</h3><p>Care Associate will not collect, pool or hold public donations in a foundation account under this model. People who wish to help make their own direct payment to the patient, family or authorised hospital and retain their own payment record.</p></article></div><div class="safety" style="margin-top:38px"><div><h3>Our role is to connect, not to collect</h3><p style="color:var(--mut)">We aim to connect people through community groups, volunteer coordination and awareness. Requests should be independently verified before anyone provides assistance. The platform does not guarantee donor availability, payments, treatment or outcomes.</p><a class="btn" href="/foundation/">Explore the community support model</a></div><div><h3>Become part of the community</h3><p style="color:var(--mut)">Share your interest as a volunteer, blood donor, patient-support volunteer or community coordinator. Patient information must never be shared in a group without the patient's or authorised caregiver's permission.</p><a class="btn o" href="/contact/">Volunteer or contact our team</a></div></div><div class="notice" style="margin-top:28px">Safety note: Medical screening, blood collection, testing, storage, processing and issue are handled only by a licensed blood centre or hospital. Financial assistance is paid directly to the patient, family or an authorised hospital; Care Associate does not receive or hold these funds. Any company or referral earnings contributed to patient assistance are documented separately.</div></div></section><section id="how"><div class="wrap"><div class="hd"><h2>Booking takes about two minutes</h2></div><ol class="how"><li><h3>Tell us the task</h3><p>Choose the service, hospital, city and time.</p></li><li><h3>Get matched</h3><p>A Care Associate in your city can accept the job.</p></li><li><h3>Check booking progress</h3><p>Review booking status, estimated arrival information and handover notes without live location tracking.</p></li><li><h3>Pay securely</h3><p>Complete online payment through the booking flow.</p></li></ol></div></section>
+<div class="truststrip"><div class="wrap">
+  <div class="trust-item"><span class="ico"><svg class="icon"><use href="#i-shield"></use></svg></span><div><b data-cms="home.8">Verified identity checks</b><span data-cms="home.9">Associates are checked first.</span></div></div>
+  <div class="trust-item"><span class="ico blue"><svg class="icon"><use href="#i-clock"></use></svg></span><div><b data-cms="home.10">Clear booking updates</b><span data-cms="home.11">Status and notes in one place.</span></div></div>
+  <div class="trust-item"><span class="ico"><svg class="icon"><use href="#i-card"></use></svg></span><div><b data-cms="home.12">Secure online payment</b><span data-cms="home.13">Verified before confirmation.</span></div></div>
+  <div class="trust-item"><span class="ico blue"><svg class="icon"><use href="#i-heart"></use></svg></span><div><b data-cms="home.14">Non-medical support</b><span data-cms="home.15">Errands only, never clinical care.</span></div></div>
+</div></div>
 
-<section id="safety"><div class="wrap safety"><div class="hd"><h2>Trust is the service</h2><p>You are letting someone into a stressful, personal moment. The process is designed around safety and accountability.</p></div><ul><li><b>Associate verification</b><span>Identity documents are reviewed by the admin team before associates can accept work.</span></li><li><b>Private documents</b><span>Identity and records are stored with access controls on the backend.</span></li><li><b>Visit check-ins</b><span>Associates can record duty start and completion, with support available.</span></li><li><b>Not an emergency service</b><span>For a medical emergency call 112 or your local emergency number first.</span></li></ul></div></section>
-<section id="faq" class="alt"><div class="wrap" style="max-width:820px"><div class="hd"><h2>Questions families ask</h2></div><details><summary>Do Care Associates provide medical care?</summary><p>No. They help with non-clinical tasks such as queues, paperwork, reports and companionship.</p></details><details><summary>Which cities and hospitals are covered?</summary><p>Associates are matched by city and hospital coverage. Availability is shown through the booking flow.</p></details><details><summary>How do I pay?</summary><p>Use the secure payment flow available after booking. The server verifies payment before confirming the booking.</p></details><details><summary>Can I cancel a booking?</summary><p>Eligible bookings can be managed from the bookings screen. Refunds are subject to review by the team.</p></details><details><summary>How do I sign in?</summary><p>Patients and Care Associates use the registration and sign-in options available in the web app.</p></details></div></section>
-<section id="contact"><div class="wrap"><div class="cta"><div><h2>Your next hospital visit does not have to be a struggle.</h2><p>Book online in minutes, or speak to our team if you need help registering.</p></div><div><a class="btn" href="/app/?auth=login&amp;next=book">Book an associate</a><a class="btn o" href="tel:+918922096699">Call +91 89220 96699</a><a class="btn o" href="https://wa.me/918922096699">WhatsApp us</a><a class="btn o" href="tel:+19179094940">Call +1 917 909 4940</a></div></div></div></section></main>
-<footer class="sitefoot"><div class="wrap"><div class="footgrid"><div class="footbrand"><a class="logo" href="/"><span class="logo-mark">C+</span>Care Associate</a><p>Practical, non-medical hospital assistance for patients and families.</p><p class="footnote">For medical emergencies in India, call 112.</p></div><div><b>Explore</b><a href="/">Home</a><a href="/services/">Our services</a><a href="/how-it-works/">How it works</a><a href="/about/">About us</a></div><div><b>Get involved</b><a href="/for-associates/">Become an associate</a><a href="/foundation/">Community support</a><a href="/contact/">Volunteer or partner</a></div><div><b>Help &amp; information</b><a href="/faq/">Frequently asked questions</a><a href="/safety/">Safety &amp; privacy</a><a href="/contact/">Contact</a><a href="/app/?auth=login">Sign in</a></div></div><div class="copyright"><span>© <span data-year></span> Care Associate. All rights reserved.</span><span>Non-medical assistance only. Service availability depends on location and associate coverage.</span></div></div></footer>
-<script>
-document.querySelectorAll('[data-year]').forEach(el=>el.textContent=new Date().getFullYear());
-const clean=p=>{const value=p.endsWith('index.html')?p.slice(0,-10):p;return value.endsWith('/')?value:value+'/'};
-const path=clean(location.pathname);document.querySelectorAll('nav[aria-label="Main navigation"] a[href]').forEach(a=>{const target=clean(new URL(a.href,location.origin).pathname);if(target===path)a.setAttribute('aria-current','page')});
-const search=document.getElementById('featureSearch'),filters=[...document.querySelectorAll('.filter-btn')],groups=[...document.querySelectorAll('.feature-group')],count=document.getElementById('featureCount');let active='all';
-function filterFeatures(){let shown=0;groups.forEach(group=>{let visible=0;const category=group.dataset.category;group.querySelectorAll('.action-tile').forEach(card=>{const matchCategory=active==='all'||active===category;const q=(search?.value||'').trim().toLowerCase();const matchText=!q||card.innerText.toLowerCase().includes(q);const show=matchCategory&&matchText;card.hidden=!show;if(show){visible++;shown++}});group.hidden=visible===0});count.textContent=search?.value.trim()?'Showing '+shown+' matching feature'+(shown===1?'':'s'):active==='all'?'Showing all features':'Showing '+shown+' '+active+' features'}
-filters.forEach(btn=>btn.addEventListener('click',()=>{active=btn.dataset.filter;filters.forEach(x=>x.classList.toggle('is-active',x===btn));filterFeatures()}));search?.addEventListener('input',filterFeatures);filterFeatures();
-</script></body></html>
+<section class="section" id="services"><div class="wrap">
+  <div class="section-head"><span class="eyebrow" data-cms="home.16">Services</span><h2 data-cms="home.17">What we help with</h2><p data-cms="home.18">Non-medical help only.</p></div>
+  <div class="grid3">
+    <article class="tile"><span class="ico"><svg class="icon"><use href="#i-ticket"></use></svg></span><h3 data-cms="home.19">Queue &amp; token</h3><p data-cms="home.20">Queue support, token collection and updates when your turn is near.</p></article>
+    <article class="tile"><span class="ico blue"><svg class="icon"><use href="#i-file"></use></svg></span><h3 data-cms="home.21">Medical reports</h3><p data-cms="home.22">Help collecting diagnostic and lab reports and delivering them to you.</p></article>
+    <article class="tile"><span class="ico"><svg class="icon"><use href="#i-users"></use></svg></span><h3 data-cms="home.23">Patient companion</h3><p data-cms="home.24">A companion for non-clinical tasks and movement between departments.</p></article>
+    <article class="tile"><span class="ico blue"><svg class="icon"><use href="#i-pill"></use></svg></span><h3 data-cms="home.25">Medicine pickup</h3><p data-cms="home.26">Prescription-based pharmacy pickup and medicine handover.</p></article>
+    <article class="tile"><span class="ico"><svg class="icon"><use href="#i-clipboard"></use></svg></span><h3 data-cms="home.27">Admission &amp; discharge</h3><p data-cms="home.28">Forms, billing counters and hospital file formalities.</p></article>
+    <article class="tile"><span class="ico blue"><svg class="icon"><use href="#i-umbrella"></use></svg></span><h3 data-cms="home.29">Insurance assistance</h3><p data-cms="home.30">Help with cashless paperwork, document submission and follow-ups.</p></article>
+  </div>
+  <div class="actions"><a class="btn secondary" href="/services/" data-cms="home.31">See all services <svg class="icon"><use href="#i-arrow"></use></svg></a></div>
+</div></section>
+
+<section class="section tint after-book" id="after-book"><div class="wrap"><div class="section-head"><span class="eyebrow" data-cms="global.after.1">6 simple steps</span><h2 data-cms="global.after.2">What happens after you book</h2></div><div class="grid3"><article class="tile step"><b data-cms="global.after.3">STEP 01</b><h3 data-cms="global.after.4">Choose the task</h3><p data-cms="global.after.5">Queue, reports, medicine, companion or other.</p></article><article class="tile step"><b data-cms="global.after.6">STEP 02</b><h3 data-cms="global.after.7">Add visit details</h3><p data-cms="global.after.8">Hospital, city, date and time.</p></article><article class="tile step"><b data-cms="global.after.9">STEP 03</b><h3 data-cms="global.after.10">Pay securely</h3><p data-cms="global.after.11">Check the amount, then pay online.</p></article><article class="tile step"><b data-cms="global.after.12">STEP 04</b><h3 data-cms="global.after.13">Get matched</h3><p data-cms="global.after.14">An associate covering your hospital accepts the task.</p></article><article class="tile step"><b data-cms="global.after.15">STEP 05</b><h3 data-cms="global.after.16">Follow progress</h3><p data-cms="global.after.17">See status updates in your account.</p></article><article class="tile step"><b data-cms="global.after.18">STEP 06</b><h3 data-cms="global.after.19">Handover</h3><p data-cms="global.after.20">Task done. Items or updates go to your family.</p></article></div><div class="actions"><a class="btn" href="/dashboard/?auth=login&amp;next=book" data-cms="global.after.21">Book an associate <svg class="icon"><use href="#i-arrow"></use></svg></a></div></div></section>
+
+<section class="section audience" id="who"><div class="wrap">
+  <div class="section-head"><span class="eyebrow" data-cms="home.32">Who it is for</span><h2 data-cms="home.33">Who is it for?</h2></div>
+  <div class="grid3">
+    <article class="tile"><span class="ico"><svg class="icon"><use href="#i-heart"></use></svg></span><h3 data-cms="home.34">Patients &amp; families</h3><p data-cms="home.35">Book help, save family profiles and follow every visit.</p><a class="btn" href="/dashboard/?auth=register" data-cms="home.36">Create an account</a></article>
+    <article class="tile"><span class="ico blue"><svg class="icon"><use href="#i-user"></use></svg></span><h3 data-cms="home.37">Care Associates</h3><p data-cms="home.38">Pick your hospitals, accept paid tasks and track earnings.</p><a class="btn secondary" href="/for-associates/" data-cms="home.39">Become an associate</a></article>
+    <article class="tile"><span class="ico gold"><svg class="icon"><use href="#i-users"></use></svg></span><h3 data-cms="home.40">Community &amp; volunteers</h3><p data-cms="home.41">Volunteer or help a patient directly.</p><a class="btn secondary" href="/foundation/" data-cms="home.42">Explore community support</a></article>
+  </div>
+</div></section>
+
+<section class="section white" id="safety"><div class="wrap safety">
+  <div class="section-head" style="margin-bottom:0"><span class="eyebrow" data-cms="home.43">Safety &amp; trust</span><h2 data-cms="home.44">Safe and accountable</h2><div class="actions"><a class="btn secondary" href="/safety/" data-cms="home.45">Read our safety approach</a></div></div>
+  <ul>
+    <li><span class="ico"><svg class="icon"><use href="#i-shield"></use></svg></span><div><b data-cms="home.46">Associate verification</b><span data-cms="home.47">Identity documents are reviewed by the admin team before associates can accept work.</span></div></li>
+    <li><span class="ico blue"><svg class="icon"><use href="#i-lock"></use></svg></span><div><b data-cms="home.48">Private documents</b><span data-cms="home.49">Identity and records are stored with access controls on the backend.</span></div></li>
+    <li><span class="ico"><svg class="icon"><use href="#i-check"></use></svg></span><div><b data-cms="home.50">Visit check-ins</b><span data-cms="home.51">Associates can record duty start and completion, with support available.</span></div></li>
+    <li><span class="ico" style="background:var(--danger-soft);color:var(--danger)"><svg class="icon"><use href="#i-alert"></use></svg></span><div><b data-cms="home.52">Not an emergency service</b><span data-cms="home.53">For a medical emergency call 112 or your local emergency number first.</span></div></li>
+  </ul>
+</div></section>
+
+<section class="section tint" id="features"><div class="wrap">
+  <div class="section-head"><span class="eyebrow" data-cms="home.54">Feature directory</span><h2 data-cms="home.55">All features</h2><p data-cms="home.56">Browse by role or search by name.</p></div>
+  <div class="feature-tools"><label class="feature-search"><span aria-hidden="true" data-cms="home.57">⌕</span><input id="featureSearch" type="search" placeholder="Search all app features — booking, family, payout, audit…" aria-label="Search all app features"></label><div class="feature-filters" role="group" aria-label="Filter features"><button type="button" class="filter-btn is-active" data-filter="all">All features</button><button type="button" class="filter-btn" data-filter="start">Booking &amp; referral</button><button type="button" class="filter-btn" data-filter="patient">Patient &amp; family</button><button type="button" class="filter-btn" data-filter="associate">Care Associate</button><button type="button" class="filter-btn" data-filter="admin">Admin &amp; operations</button><button type="button" class="filter-btn" data-filter="shared">Shared &amp; support</button></div><p class="feature-count" id="featureCount" aria-live="polite" data-cms="home.58">Showing all features</p></div>
+<div class="feature-group" data-category="start"><h3 data-cms="home.59">Start here · Booking to referral</h3><div class="grid3 action-grid"><a class="tile action-tile" href="/dashboard/?auth=register"><span class="number">01</span><h3 data-cms="home.60">Patient registration</h3><p data-cms="home.61">Create a patient account with email verification and an optional referral code.</p><b data-cms="home.62">Open feature</b></a>
+<a class="tile action-tile" href="/dashboard/?auth=register&amp;role=helper"><span class="number">02</span><h3 data-cms="home.63">Care Associate registration</h3><p data-cms="home.64">Apply with contact details, UPI ID, hospital coverage and masked identity document.</p><b data-cms="home.65">Open feature</b></a>
+<a class="tile action-tile" href="/services/"><span class="number">03</span><h3 data-cms="home.66">Browse all assistance services</h3><p data-cms="home.67">Explore every supported non-medical hospital service and its workflow.</p><b data-cms="home.68">Open feature</b></a>
+<a class="tile action-tile" href="/dashboard/?next=new-booking"><span class="number">04</span><h3 data-cms="home.69">Book hospital assistance</h3><p data-cms="home.70">Choose service, covered hospital, date, time, duration and task details.</p><b data-cms="home.71">Open feature</b></a>
+<a class="tile action-tile" href="/dashboard/?next=new-booking"><span class="number">05</span><h3 data-cms="home.72">Check price and availability</h3><p data-cms="home.73">Review applicable rates and eligible Care Associate availability before payment.</p><b data-cms="home.74">Open feature</b></a>
+<a class="tile action-tile" href="/dashboard/?next=new-booking"><span class="number">06</span><h3 data-cms="home.75">Choose a preferred associate</h3><p data-cms="home.76">Review available, eligible associates where the booking flow offers selection.</p><b data-cms="home.77">Open feature</b></a>
+<a class="tile action-tile" href="/dashboard/?next=new-booking"><span class="number">07</span><h3 data-cms="home.78">Secure Cashfree payment</h3><p data-cms="home.79">Pay online; the server verifies payment before confirming the booking.</p><b data-cms="home.80">Open feature</b></a>
+<a class="tile action-tile" href="/dashboard/?next=visit"><span class="number">08</span><h3 data-cms="home.81">Booking status and updates</h3><p data-cms="home.82">Follow payment, assignment, confirmation, on-the-way, in-progress and completion states.</p><b data-cms="home.83">Open feature</b></a>
+<a class="tile action-tile" href="/dashboard/?next=bookings"><span class="number">09</span><h3 data-cms="home.84">My bookings and repeat booking</h3><p data-cms="home.85">Open booking history, view details and book a completed service again.</p><b data-cms="home.86">Open feature</b></a>
+<a class="tile action-tile" href="/dashboard/?next=rewards"><span class="number">10</span><h3 data-cms="home.87">Referral code and rewards</h3><p data-cms="home.88">Share a referral code and follow eligible referral rewards and commission.</p><b data-cms="home.89">Open feature</b></a>
+<a class="tile action-tile" href="/dashboard/?next=donate"><span class="number">11</span><h3 data-cms="home.90">Reward donations and thank-you cards</h3><p data-cms="home.91">Create eligible reward donation coupons and view donor thank-you cards.</p><b data-cms="home.92">Open feature</b></a></div></div>
+<div class="feature-group" data-category="patient"><h3 data-cms="home.93">Patient &amp; family workspace</h3><div class="grid3 action-grid"><a class="tile action-tile" href="/services/"><span class="number">01</span><h3 data-cms="home.94">Seven hospital assistance categories</h3><p data-cms="home.95">Queue &amp; token; reports; patient companion; medicine pickup; admission &amp; discharge; insurance &amp; Ayushman; other task.</p><b data-cms="home.96">Patient workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?next=new-booking"><span class="number">02</span><h3 data-cms="home.97">Hospital and city selection</h3><p data-cms="home.98">Choose a hospital and city; availability is based on approved hospital coverage.</p><b data-cms="home.99">Patient workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?next=new-booking"><span class="number">03</span><h3 data-cms="home.100">Hourly and token-only booking</h3><p data-cms="home.101">Choose hourly assistance or the queue/token flat-fee booking type where supported.</p><b data-cms="home.102">Patient workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?next=family"><span class="number">04</span><h3 data-cms="home.103">Saved hospitals</h3><p data-cms="home.104">Save frequently used hospitals and remove them when no longer needed.</p><b data-cms="home.105">Patient workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?next=family"><span class="number">05</span><h3 data-cms="home.106">Family profiles</h3><p data-cms="home.107">Add, edit and remove family member profiles for faster bookings.</p><b data-cms="home.108">Patient workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?next=new-booking"><span class="number">06</span><h3 data-cms="home.109">Book for a family member</h3><p data-cms="home.110">Select a saved family profile and confirm the required family consent.</p><b data-cms="home.111">Patient workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?next=family"><span class="number">07</span><h3 data-cms="home.112">Preferred Care Associates</h3><p data-cms="home.113">Save or remove favourite associates after eligible bookings.</p><b data-cms="home.114">Patient workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?next=bookings"><span class="number">08</span><h3 data-cms="home.115">Associate assignment and contact</h3><p data-cms="home.116">View the assigned associate and available booking contact information.</p><b data-cms="home.117">Patient workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?next=visit"><span class="number">09</span><h3 data-cms="home.118">Booking progress and ETA</h3><p data-cms="home.119">See booking status and estimated arrival updates; no live location tracking.</p><b data-cms="home.120">Patient workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?next=visit"><span class="number">10</span><h3 data-cms="home.121">Booking chat</h3><p data-cms="home.122">Exchange supported messages with the patient, associate or admin around a booking.</p><b data-cms="home.123">Patient workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?next=bookings"><span class="number">11</span><h3 data-cms="home.124">Cancel a booking</h3><p data-cms="home.125">Cancel eligible bookings through the booking workflow.</p><b data-cms="home.126">Patient workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?next=bookings"><span class="number">12</span><h3 data-cms="home.127">Reschedule a booking</h3><p data-cms="home.128">Request a new visit time within the booking policy; restricted requests go through Support.</p><b data-cms="home.129">Patient workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?next=bookings"><span class="number">13</span><h3 data-cms="home.130">Repeat a previous booking</h3><p data-cms="home.131">Start a new booking using details from a completed paid booking.</p><b data-cms="home.132">Patient workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?next=visit"><span class="number">14</span><h3 data-cms="home.133">Visit handover notes</h3><p data-cms="home.134">Read the associate's non-medical handover note after the visit.</p><b data-cms="home.135">Patient workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?next=emergency"><span class="number">15</span><h3 data-cms="home.136">Emergency assistance requests</h3><p data-cms="home.137">Submit an emergency-related assistance request and view its status/history.</p><b data-cms="home.138">Patient workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?next=emergency"><span class="number">16</span><h3 data-cms="home.139">Ambulance request to Admin</h3><p data-cms="home.140">Request an ambulance; the admin team contacts the requester and confirms availability.</p><b data-cms="home.141">Patient workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?next=safety"><span class="number">17</span><h3 data-cms="home.142">Safety and incident report</h3><p data-cms="home.143">Submit a safety/incident report and review your submitted reports.</p><b data-cms="home.144">Patient workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?next=documents"><span class="number">18</span><h3 data-cms="home.145">Private document vault</h3><p data-cms="home.146">Upload, preview and delete reports, prescriptions, insurance, identity and other documents.</p><b data-cms="home.147">Patient workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?next=documents"><span class="number">19</span><h3 data-cms="home.148">Document expiry reminders</h3><p data-cms="home.149">Receive local reminders ahead of saved document expiry dates.</p><b data-cms="home.150">Patient workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?next=bookings"><span class="number">20</span><h3 data-cms="home.151">Booking reminders</h3><p data-cms="home.152">Receive upcoming visit reminders, including 24-hour and 2-hour reminders when enabled.</p><b data-cms="home.153">Patient workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?next=notifications"><span class="number">21</span><h3 data-cms="home.154">Notification centre and preferences</h3><p data-cms="home.155">View, delete and mark notifications read; control push, booking, chat and announcement preferences.</p><b data-cms="home.156">Patient workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?next=rewards"><span class="number">22</span><h3 data-cms="home.157">Referral rewards balance</h3><p data-cms="home.158">Review referral activity and eligible reward/commission balance.</p><b data-cms="home.159">Patient workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?next=rewards"><span class="number">23</span><h3 data-cms="home.160">Use rewards on a booking</h3><p data-cms="home.161">Apply eligible referral reward balance or donation coupons during booking checkout.</p><b data-cms="home.162">Patient workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?next=donate"><span class="number">24</span><h3 data-cms="home.163">Donate rewards</h3><p data-cms="home.164">Create donations from eligible referral reward or coupon commission balances.</p><b data-cms="home.165">Patient workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?next=rewards"><span class="number">25</span><h3 data-cms="home.166">Withdrawal request</h3><p data-cms="home.167">Request withdrawal of eligible reward/commission balances under the applicable rules.</p><b data-cms="home.168">Patient workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?next=donate"><span class="number">26</span><h3 data-cms="home.169">Donation thank-you cards</h3><p data-cms="home.170">View thank-you messages associated with eligible donations.</p><b data-cms="home.171">Patient workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?next=profile"><span class="number">27</span><h3 data-cms="home.172">Edit profile and language</h3><p data-cms="home.173">Update personal profile details, address and English/Hindi app language.</p><b data-cms="home.174">Patient workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?next=preferences"><span class="number">28</span><h3 data-cms="home.175">Account privacy and deletion</h3><p data-cms="home.176">Review privacy information and request permanent account deletion, subject to pending obligations.</p><b data-cms="home.177">Patient workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?next=support"><span class="number">29</span><h3 data-cms="home.178">Help and support tickets</h3><p data-cms="home.179">Contact support by phone/WhatsApp or create a ticket, reply and follow its status.</p><b data-cms="home.180">Patient workspace</b></a></div></div>
+<div class="feature-group" data-category="associate"><h3 data-cms="home.181">Care Associate workspace</h3><div class="grid3 action-grid"><a class="tile action-tile" href="/dashboard/?auth=register&amp;role=helper"><span class="number">01</span><h3 data-cms="home.182">Associate onboarding and identity</h3><p data-cms="home.183">Register with required details, masked Aadhaar upload and UPI information.</p><b data-cms="home.184">Associate workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?auth=login&amp;role=helper&amp;next=profile"><span class="number">02</span><h3 data-cms="home.185">Profile and verification status</h3><p data-cms="home.186">View profile and identity verification status; update permitted details.</p><b data-cms="home.187">Associate workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?auth=login&amp;role=helper&amp;next=profile"><span class="number">03</span><h3 data-cms="home.188">Hospital coverage management</h3><p data-cms="home.189">Add and maintain the hospitals and cities you cover; no live location is used for matching.</p><b data-cms="home.190">Associate workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?auth=login&amp;role=helper&amp;next=jobs"><span class="number">04</span><h3 data-cms="home.191">Service-category job matching</h3><p data-cms="home.192">See eligible paid requests matched to your approved city and hospital coverage.</p><b data-cms="home.193">Associate workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?auth=login&amp;role=helper&amp;next=jobs"><span class="number">05</span><h3 data-cms="home.194">Open jobs</h3><p data-cms="home.195">Review available paid requests and open job details.</p><b data-cms="home.196">Associate workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?auth=login&amp;role=helper&amp;next=jobs"><span class="number">06</span><h3 data-cms="home.197">Accept a job</h3><p data-cms="home.198">Accept an eligible request when verified and available.</p><b data-cms="home.199">Associate workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?auth=login&amp;role=helper&amp;next=bookings"><span class="number">07</span><h3 data-cms="home.200">My jobs and booking history</h3><p data-cms="home.201">Review accepted jobs, booking status, duty details and completed work.</p><b data-cms="home.202">Associate workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?auth=login&amp;role=helper&amp;next=calendar"><span class="number">08</span><h3 data-cms="home.203">Availability control</h3><p data-cms="home.204">Turn work availability on or off for new eligible requests.</p><b data-cms="home.205">Associate workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?auth=login&amp;role=helper&amp;next=calendar"><span class="number">09</span><h3 data-cms="home.206">Calendar and leave dates</h3><p data-cms="home.207">View upcoming commitments and mark leave/unavailable dates.</p><b data-cms="home.208">Associate workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?auth=login&amp;role=helper&amp;next=visit"><span class="number">10</span><h3 data-cms="home.209">Mark on the way and ETA</h3><p data-cms="home.210">Send an on-the-way status and estimated arrival update without sharing live location.</p><b data-cms="home.211">Associate workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?auth=login&amp;role=helper&amp;next=visit"><span class="number">11</span><h3 data-cms="home.212">Duty start and completion</h3><p data-cms="home.213">Record service start and end times and actual duty duration.</p><b data-cms="home.214">Associate workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?auth=login&amp;role=helper&amp;next=visit"><span class="number">12</span><h3 data-cms="home.215">Visit task checklist</h3><p data-cms="home.216">Record arrival, identity confirmation, task completion, return of belongings and handover.</p><b data-cms="home.217">Associate workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?auth=login&amp;role=helper&amp;next=visit"><span class="number">13</span><h3 data-cms="home.218">Digital handover</h3><p data-cms="home.219">Save the non-clinical task summary and items handed over for the patient/family.</p><b data-cms="home.220">Associate workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?auth=login&amp;role=helper&amp;next=visit"><span class="number">14</span><h3 data-cms="home.221">Personal safety check-in/out</h3><p data-cms="home.222">Record duty safety check-in and check-out; this is not GPS tracking.</p><b data-cms="home.223">Associate workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?auth=login&amp;role=helper&amp;next=bookings"><span class="number">15</span><h3 data-cms="home.224">Booking communication</h3><p data-cms="home.225">Use supported booking chat and progress updates with patients/families.</p><b data-cms="home.226">Associate workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?auth=login&amp;role=helper&amp;next=earnings"><span class="number">16</span><h3 data-cms="home.227">Earnings dashboard</h3><p data-cms="home.228">Review associate earnings and completed service totals.</p><b data-cms="home.229">Associate workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?auth=login&amp;role=helper&amp;next=earnings"><span class="number">17</span><h3 data-cms="home.230">Payout statement export</h3><p data-cms="home.231">Share/export the earnings or payout statement.</p><b data-cms="home.232">Associate workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?auth=login&amp;role=helper&amp;next=rewards"><span class="number">18</span><h3 data-cms="home.233">Referral rewards</h3><p data-cms="home.234">Share your referral code and review eligible referral rewards and commission.</p><b data-cms="home.235">Associate workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?auth=login&amp;role=helper&amp;next=rewards"><span class="number">19</span><h3 data-cms="home.236">Reward donation and withdrawal</h3><p data-cms="home.237">Create eligible donation coupons or request withdrawal of available balances.</p><b data-cms="home.238">Associate workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?auth=login&amp;role=helper&amp;next=training"><span class="number">20</span><h3 data-cms="home.239">Care Associate training</h3><p data-cms="home.240">Read role, privacy, communication and safety lessons and complete knowledge quizzes.</p><b data-cms="home.241">Associate workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?auth=login&amp;role=helper&amp;next=performance"><span class="number">21</span><h3 data-cms="home.242">Performance and reviews</h3><p data-cms="home.243">Review performance information, patient feedback and service ratings.</p><b data-cms="home.244">Associate workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?auth=login&amp;role=helper&amp;next=notifications"><span class="number">22</span><h3 data-cms="home.245">Notifications and preferences</h3><p data-cms="home.246">View booking/account alerts and manage push notification preferences.</p><b data-cms="home.247">Associate workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?auth=login&amp;role=helper&amp;next=documents"><span class="number">23</span><h3 data-cms="home.248">Private document vault</h3><p data-cms="home.249">Upload and manage required certificates and other private documents.</p><b data-cms="home.250">Associate workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?auth=login&amp;role=helper&amp;next=safety"><span class="number">24</span><h3 data-cms="home.251">Safety incident reporting</h3><p data-cms="home.252">Submit an incident report and review submitted reports.</p><b data-cms="home.253">Associate workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?auth=login&amp;role=helper&amp;next=support"><span class="number">25</span><h3 data-cms="home.254">Support centre</h3><p data-cms="home.255">Create support tickets, send replies and track ticket status.</p><b data-cms="home.256">Associate workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?auth=login&amp;role=helper&amp;next=profile"><span class="number">26</span><h3 data-cms="home.257">Edit associate profile</h3><p data-cms="home.258">Update profile, address, language, UPI details and covered hospitals where permitted.</p><b data-cms="home.259">Associate workspace</b></a></div></div>
+<div class="feature-group" data-category="admin"><h3 data-cms="home.260">Admin &amp; operations workspace</h3><div class="grid3 action-grid"><a class="tile action-tile" href="/dashboard/?auth=login&amp;role=admin&amp;next=overview"><span class="number">01</span><h3 data-cms="home.261">Admin overview dashboard</h3><p data-cms="home.262">Review platform activity and operational summary.</p><b data-cms="home.263">Admin workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?auth=login&amp;role=admin&amp;next=people"><span class="number">02</span><h3 data-cms="home.264">Care Associate approvals</h3><p data-cms="home.265">Review new associate applications and identity documents before approval.</p><b data-cms="home.266">Admin workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?auth=login&amp;role=admin&amp;next=people"><span class="number">03</span><h3 data-cms="home.267">Identity document review</h3><p data-cms="home.268">Open submitted masked identity documents and approve or reject verification.</p><b data-cms="home.269">Admin workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?auth=login&amp;role=admin&amp;next=users"><span class="number">04</span><h3 data-cms="home.270">User directory</h3><p data-cms="home.271">View patient and Care Associate accounts and their verification status.</p><b data-cms="home.272">Admin workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?auth=login&amp;role=admin&amp;next=people"><span class="number">05</span><h3 data-cms="home.273">Verify or revoke verification</h3><p data-cms="home.274">Approve eligible associates or revoke an existing verification decision.</p><b data-cms="home.275">Admin workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?auth=login&amp;role=admin&amp;next=users"><span class="number">06</span><h3 data-cms="home.276">Suspend and re-enable associates</h3><p data-cms="home.277">Suspend an associate account or restore access through admin review.</p><b data-cms="home.278">Admin workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?auth=login&amp;role=admin&amp;next=bookings"><span class="number">07</span><h3 data-cms="home.279">All booking management</h3><p data-cms="home.280">Filter and review bookings across payment and service statuses.</p><b data-cms="home.281">Admin workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?auth=login&amp;role=admin&amp;next=bookings"><span class="number">08</span><h3 data-cms="home.282">Manual associate assignment</h3><p data-cms="home.283">Assign a booking to a verified, available associate by city and approved hospital coverage.</p><b data-cms="home.284">Admin workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?auth=login&amp;role=admin&amp;next=bookings"><span class="number">09</span><h3 data-cms="home.285">Unassign and return to queue</h3><p data-cms="home.286">Return an eligible assigned booking to the assignment queue.</p><b data-cms="home.287">Admin workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?auth=login&amp;role=admin&amp;next=emergency"><span class="number">10</span><h3 data-cms="home.288">Emergency and ambulance queue</h3><p data-cms="home.289">Review emergency/ambulance requests, call requesters, confirm or reject requests and close them.</p><b data-cms="home.290">Admin workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?auth=login&amp;role=admin&amp;next=incidents"><span class="number">11</span><h3 data-cms="home.291">Incident management</h3><p data-cms="home.292">Investigate, resolve or dismiss submitted safety incidents.</p><b data-cms="home.293">Admin workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?auth=login&amp;role=admin&amp;next=support"><span class="number">12</span><h3 data-cms="home.294">Support ticket queue</h3><p data-cms="home.295">Review customer tickets, reply, change status and resolve support requests.</p><b data-cms="home.296">Admin workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?auth=login&amp;role=admin&amp;next=documents"><span class="number">13</span><h3 data-cms="home.297">Document review queue</h3><p data-cms="home.298">Review associate documents and record approval/rejection with notes.</p><b data-cms="home.299">Admin workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?auth=login&amp;role=admin&amp;next=services"><span class="number">14</span><h3 data-cms="home.300">Service catalogue controls</h3><p data-cms="home.301">Edit customer-facing service names, descriptions, visibility and sort order.</p><b data-cms="home.302">Admin workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?auth=login&amp;role=admin&amp;next=finance"><span class="number">15</span><h3 data-cms="home.303">Finance dashboard</h3><p data-cms="home.304">Review booking totals, refunds, platform fees and associate net amounts.</p><b data-cms="home.305">Admin workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?auth=login&amp;role=admin&amp;next=finance"><span class="number">16</span><h3 data-cms="home.306">Cashfree refund requests</h3><p data-cms="home.307">Request refunds and sync refund status with the payment provider.</p><b data-cms="home.308">Admin workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?auth=login&amp;role=admin&amp;next=payouts"><span class="number">17</span><h3 data-cms="home.309">Associate payout management</h3><p data-cms="home.310">Create and manage associate payout records and transfer references.</p><b data-cms="home.311">Admin workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?auth=login&amp;role=admin&amp;next=payouts"><span class="number">18</span><h3 data-cms="home.312">Payout reconciliation</h3><p data-cms="home.313">Review gross collections, refunds, platform fees, associate net and payout status.</p><b data-cms="home.314">Admin workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?auth=login&amp;role=admin&amp;next=referrals"><span class="number">19</span><h3 data-cms="home.315">Referral and incentive ledger</h3><p data-cms="home.316">Qualify referrals, set approved rewards and record payout completion.</p><b data-cms="home.317">Admin workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?auth=login&amp;role=admin&amp;next=wallet"><span class="number">20</span><h3 data-cms="home.318">Reward withdrawal approvals</h3><p data-cms="home.319">Review and approve/reject reward or commission withdrawal requests.</p><b data-cms="home.320">Admin workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?auth=login&amp;role=admin&amp;next=reports"><span class="number">21</span><h3 data-cms="home.321">Operational reports</h3><p data-cms="home.322">Generate filtered operational reports and export/share CSV files.</p><b data-cms="home.323">Admin workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?auth=login&amp;role=admin&amp;next=reports"><span class="number">22</span><h3 data-cms="home.324">Attendance reports</h3><p data-cms="home.325">Export associate attendance/duty records as CSV.</p><b data-cms="home.326">Admin workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?auth=login&amp;role=admin&amp;next=delivery"><span class="number">23</span><h3 data-cms="home.327">Push notification delivery audit</h3><p data-cms="home.328">Review recent push gateway delivery outcomes and failures.</p><b data-cms="home.329">Admin workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?auth=login&amp;role=admin&amp;next=notifications"><span class="number">24</span><h3 data-cms="home.330">Notification centre</h3><p data-cms="home.331">Review admin notifications and mark alerts read.</p><b data-cms="home.332">Admin workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?auth=login&amp;role=admin&amp;next=staff"><span class="number">25</span><h3 data-cms="home.333">Admin staff access control</h3><p data-cms="home.334">Create restricted admin staff accounts and configure granular permissions.</p><b data-cms="home.335">Admin workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?auth=login&amp;role=admin&amp;next=audit"><span class="number">26</span><h3 data-cms="home.336">Admin audit trail</h3><p data-cms="home.337">Review administrative actions and audit log entries.</p><b data-cms="home.338">Admin workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?auth=login&amp;role=admin&amp;next=diagnostics"><span class="number">27</span><h3 data-cms="home.339">App crash diagnostics</h3><p data-cms="home.340">Review redacted client render/crash diagnostics and component stacks.</p><b data-cms="home.341">Admin workspace</b></a>
+<a class="tile action-tile" href="/dashboard/?auth=login&amp;role=admin"><span class="number">28</span><h3 data-cms="home.342">Admin profile and account</h3><p data-cms="home.343">View and manage administrator account profile and sign-in session.</p><b data-cms="home.344">Admin workspace</b></a></div></div>
+<div class="feature-group" data-category="shared"><h3 data-cms="home.345">Shared platform, trust &amp; support</h3><div class="grid3 action-grid"><a class="tile action-tile" href="/dashboard/"><span class="number">01</span><h3 data-cms="home.346">Email OTP authentication</h3><p data-cms="home.347">Register and sign in using email verification; admin has a separate secure login.</p><b data-cms="home.348">Learn more</b></a>
+<a class="tile action-tile" href="/dashboard/"><span class="number">02</span><h3 data-cms="home.349">Role-based workspaces</h3><p data-cms="home.350">Separate Patient, Care Associate and Admin navigation and permissions.</p><b data-cms="home.351">Learn more</b></a>
+<a class="tile action-tile" href="/dashboard/"><span class="number">03</span><h3 data-cms="home.352">Secure online payment verification</h3><p data-cms="home.353">Server-side payment verification before a booking is treated as paid/confirmed.</p><b data-cms="home.354">Learn more</b></a>
+<a class="tile action-tile" href="/dashboard/"><span class="number">04</span><h3 data-cms="home.355">Push notifications</h3><p data-cms="home.356">Register device notifications and control supported notification preferences.</p><b data-cms="home.357">Learn more</b></a>
+<a class="tile action-tile" href="/dashboard/"><span class="number">05</span><h3 data-cms="home.358">English and Hindi language</h3><p data-cms="home.359">Choose the supported app language from profile settings.</p><b data-cms="home.360">Learn more</b></a>
+<a class="tile action-tile" href="/dashboard/"><span class="number">06</span><h3 data-cms="home.361">Privacy and data controls</h3><p data-cms="home.362">Manage private records and account-linked data with role-based access.</p><b data-cms="home.363">Learn more</b></a>
+<a class="tile action-tile" href="/safety/"><span class="number">07</span><h3 data-cms="home.364">Non-medical service boundary</h3><p data-cms="home.365">Care Associates assist with hospital errands and coordination, not medical diagnosis or treatment.</p><b data-cms="home.366">Learn more</b></a>
+<a class="tile action-tile" href="/foundation/"><span class="number">08</span><h3 data-cms="home.367">Community support initiative</h3><p data-cms="home.368">Read about volunteers, direct blood donor connections and direct patient-support connections.</p><b data-cms="home.369">Learn more</b></a>
+<a class="tile action-tile" href="/contact/"><span class="number">09</span><h3 data-cms="home.370">Phone and WhatsApp help</h3><p data-cms="home.371">Contact the support team using the published phone and WhatsApp channels.</p><b data-cms="home.372">Learn more</b></a></div></div>
+<p class="feature-note" data-cms="home.373">Feature directory source: current Android app screens and connected backend workflows. Access depends on sign-in, account role, permissions, verification and service availability. The web portal now includes core booking, family, document, support, visit, training, availability, rewards and admin workflows. Some device-specific and advanced operations remain available only in the mobile app. Associate matching uses approved city/hospital coverage and service eligibility. Live GPS/location tracking is not offered. Care Associate does not collect or hold public donations.</p>
+</div></section>
+
+<section class="section" id="contact"><div class="wrap"><div class="cta">
+  <div><h2 data-cms="home.374">Need help at a hospital?</h2><p data-cms="home.375">Book online or call us.</p></div>
+  <div class="cta-actions">
+    <a class="btn light" href="/dashboard/?auth=login&amp;next=book" data-cms="home.376">Book an associate</a>
+    <a class="btn ghost" href="tel:+918922096699" data-cms="home.377"><svg class="icon"><use href="#i-phone"></use></svg>Call +91 89220 96699</a>
+    <a class="btn ghost" href="https://wa.me/918922096699" data-cms="home.378"><svg class="icon"><use href="#i-whatsapp"></use></svg>WhatsApp us</a>
+    <a class="btn ghost" href="tel:+19179094940" data-cms="home.379"><svg class="icon"><use href="#i-phone"></use></svg>Call +1 917 909 4940</a>
+  </div>
+</div></div></section>
+
+</main>
+<footer class="sitefoot"><div class="wrap">
+  <div class="footgrid">
+    <div class="footbrand">
+      <a class="logo" href="/"><span class="logo-mark"><svg class="icon"><use href="#i-cross"></use></svg></span>Care Associate</a>
+      <p data-cms="global.foot.1">Practical, non-medical hospital assistance for patients and families.</p>
+      <p class="footnote" data-cms="global.foot.2">For medical emergencies in India, call 112.</p>
+    </div>
+    <div><b data-cms="global.foot.3">Explore</b><a href="/" data-cms="global.foot.4">Home</a><a href="/services/" data-cms="global.foot.5">Our services</a><a href="/how-it-works/" data-cms="global.foot.6">How it works</a><a href="/#features" data-cms="global.foot.7">App features</a><a href="/about/" data-cms="global.foot.8">About us</a></div>
+    <div><b data-cms="global.foot.9">Get involved</b><a href="/for-associates/" data-cms="global.foot.10">Become an associate</a><a href="/foundation/" data-cms="global.foot.11">Community support</a><a href="/contact/" data-cms="global.foot.12">Volunteer or partner</a><a data-guest-only href="/dashboard/?auth=register" data-cms="global.foot.13">Create an account</a><a data-user-only hidden href="/dashboard/" data-cms="global.foot.14">My dashboard</a></div>
+    <div class="footcontact"><b data-cms="global.foot.15">Help &amp; contact</b><a href="/faq/" data-cms="global.foot.16">FAQ</a><a href="/safety/" data-cms="global.foot.17">Safety &amp; privacy</a><a href="tel:+918922096699" data-cms="global.foot.18"><svg class="icon"><use href="#i-phone"></use></svg>+91 89220 96699</a><a href="https://wa.me/918922096699" data-cms="global.foot.19"><svg class="icon"><use href="#i-whatsapp"></use></svg>WhatsApp</a></div>
+  </div>
+  <div class="copyright"><span>© <span data-year></span> Care Associate. All rights reserved.</span><span data-cms="global.foot.20">Non-medical assistance only. Availability depends on location and associate coverage.</span></div>
+</div></footer>
+<script>window.CA_API="https://server-beryl-three-35.vercel.app"</script>
+<script src="/site.js" defer></script>
+</body></html>
+

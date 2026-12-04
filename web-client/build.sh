@@ -1,11 +1,27 @@
 #!/usr/bin/env bash
+# Builds the whole website (public pages + /dashboard + /admin) into <repo>/dist
+# Vercel runs:  bash web-client/build.sh   with output directory "dist"  (settings live in the Vercel project)
 set -euo pipefail
-ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-cd "$ROOT/web-client"
+cd "$(dirname "$0")"
+ROOT="$(cd .. && pwd)"
+DIST="$ROOT/dist"
+
 npm install --no-audit --no-fund
-mkdir -p "$ROOT/dist"
-cp home.html "$ROOT/dist/index.html"
-cp icon.svg favicon.svg site.css site.js "$ROOT/dist/"
-mkdir -p "$ROOT/dist"
-cp -R pages/* "$ROOT/dist/"
-VITE_API_URL="${VITE_API_URL:-https://server-beryl-three-35.vercel.app}" npx vite build --base=/app/ --outDir "$ROOT/dist/app" --emptyOutDir
+node tools/render-pages.mjs
+
+rm -rf "$DIST"
+mkdir -p "$DIST"
+cp home.html "$DIST/index.html"
+cp icon.svg favicon.svg site.css site.js "$DIST/"
+cp -R pages/* "$DIST/"
+cp content.default.json "$DIST/content.json"
+cp -R assets "$DIST/assets"
+
+VITE_API_URL="${VITE_API_URL:-https://server-beryl-three-35.vercel.app}" \
+  npx vite build --base=/dashboard/ --outDir "$DIST/dashboard" --emptyOutDir
+
+# /admin is the same app, opened in admin-console mode (admin sign-in + website content editor)
+mkdir -p "$DIST/admin"
+cp "$DIST/dashboard/index.html" "$DIST/admin/index.html"
+
+echo "Done. Deploy the folder: $DIST"

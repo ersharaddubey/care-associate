@@ -1,0 +1,3757 @@
+{
+ "version": 1,
+ "pages": [
+  {
+   "id": "global",
+   "name": "Header, footer & steps (all pages)"
+  },
+  {
+   "id": "home",
+   "name": "Home"
+  },
+  {
+   "id": "about",
+   "name": "About"
+  },
+  {
+   "id": "foundation",
+   "name": "Community"
+  },
+  {
+   "id": "contact",
+   "name": "Contact"
+  },
+  {
+   "id": "faq",
+   "name": "FAQ"
+  },
+  {
+   "id": "for-associates",
+   "name": "For associates"
+  },
+  {
+   "id": "how-it-works",
+   "name": "How it works"
+  },
+  {
+   "id": "safety",
+   "name": "Safety"
+  },
+  {
+   "id": "services",
+   "name": "Services"
+  }
+ ],
+ "fields": {
+  "global.top.1": {
+   "page": "global",
+   "tag": "span",
+   "text": "Non-medical hospital assistance for patients and families"
+  },
+  "global.top.2": {
+   "page": "global",
+   "tag": "a",
+   "text": "+91 89220 96699"
+  },
+  "global.head.1": {
+   "page": "global",
+   "tag": "a",
+   "text": "Services"
+  },
+  "global.head.2": {
+   "page": "global",
+   "tag": "a",
+   "text": "How it works"
+  },
+  "global.head.3": {
+   "page": "global",
+   "tag": "a",
+   "text": "For associates"
+  },
+  "global.head.4": {
+   "page": "global",
+   "tag": "a",
+   "text": "Community"
+  },
+  "global.head.5": {
+   "page": "global",
+   "tag": "a",
+   "text": "Safety"
+  },
+  "global.head.6": {
+   "page": "global",
+   "tag": "a",
+   "text": "About"
+  },
+  "global.head.7": {
+   "page": "global",
+   "tag": "a",
+   "text": "Contact"
+  },
+  "global.head.8": {
+   "page": "global",
+   "tag": "a",
+   "text": "Sign in"
+  },
+  "global.head.9": {
+   "page": "global",
+   "tag": "a",
+   "text": "My dashboard"
+  },
+  "global.head.10": {
+   "page": "global",
+   "tag": "a",
+   "text": "Book assistance"
+  },
+  "global.foot.1": {
+   "page": "global",
+   "tag": "p",
+   "text": "Practical, non-medical hospital assistance for patients and families."
+  },
+  "global.foot.2": {
+   "page": "global",
+   "tag": "p",
+   "text": "For medical emergencies in India, call 112."
+  },
+  "global.foot.3": {
+   "page": "global",
+   "tag": "b",
+   "text": "Explore"
+  },
+  "global.foot.4": {
+   "page": "global",
+   "tag": "a",
+   "text": "Home"
+  },
+  "global.foot.5": {
+   "page": "global",
+   "tag": "a",
+   "text": "Our services"
+  },
+  "global.foot.6": {
+   "page": "global",
+   "tag": "a",
+   "text": "How it works"
+  },
+  "global.foot.7": {
+   "page": "global",
+   "tag": "a",
+   "text": "App features"
+  },
+  "global.foot.8": {
+   "page": "global",
+   "tag": "a",
+   "text": "About us"
+  },
+  "global.foot.9": {
+   "page": "global",
+   "tag": "b",
+   "text": "Get involved"
+  },
+  "global.foot.10": {
+   "page": "global",
+   "tag": "a",
+   "text": "Become an associate"
+  },
+  "global.foot.11": {
+   "page": "global",
+   "tag": "a",
+   "text": "Community support"
+  },
+  "global.foot.12": {
+   "page": "global",
+   "tag": "a",
+   "text": "Volunteer or partner"
+  },
+  "global.foot.13": {
+   "page": "global",
+   "tag": "a",
+   "text": "Create an account"
+  },
+  "global.foot.14": {
+   "page": "global",
+   "tag": "a",
+   "text": "My dashboard"
+  },
+  "global.foot.15": {
+   "page": "global",
+   "tag": "b",
+   "text": "Help & contact"
+  },
+  "global.foot.16": {
+   "page": "global",
+   "tag": "a",
+   "text": "FAQ"
+  },
+  "global.foot.17": {
+   "page": "global",
+   "tag": "a",
+   "text": "Safety & privacy"
+  },
+  "global.foot.18": {
+   "page": "global",
+   "tag": "a",
+   "text": "+91 89220 96699"
+  },
+  "global.foot.19": {
+   "page": "global",
+   "tag": "a",
+   "text": "WhatsApp"
+  },
+  "global.foot.20": {
+   "page": "global",
+   "tag": "span",
+   "text": "Non-medical assistance only. Availability depends on location and associate coverage."
+  },
+  "global.after.1": {
+   "page": "global",
+   "tag": "span",
+   "text": "6 simple steps"
+  },
+  "global.after.2": {
+   "page": "global",
+   "tag": "h2",
+   "text": "What happens after you book"
+  },
+  "global.after.3": {
+   "page": "global",
+   "tag": "b",
+   "text": "STEP 01"
+  },
+  "global.after.4": {
+   "page": "global",
+   "tag": "h3",
+   "text": "Choose the task"
+  },
+  "global.after.5": {
+   "page": "global",
+   "tag": "p",
+   "text": "Queue, reports, medicine, companion or other."
+  },
+  "global.after.6": {
+   "page": "global",
+   "tag": "b",
+   "text": "STEP 02"
+  },
+  "global.after.7": {
+   "page": "global",
+   "tag": "h3",
+   "text": "Add visit details"
+  },
+  "global.after.8": {
+   "page": "global",
+   "tag": "p",
+   "text": "Hospital, city, date and time."
+  },
+  "global.after.9": {
+   "page": "global",
+   "tag": "b",
+   "text": "STEP 03"
+  },
+  "global.after.10": {
+   "page": "global",
+   "tag": "h3",
+   "text": "Pay securely"
+  },
+  "global.after.11": {
+   "page": "global",
+   "tag": "p",
+   "text": "Check the amount, then pay online."
+  },
+  "global.after.12": {
+   "page": "global",
+   "tag": "b",
+   "text": "STEP 04"
+  },
+  "global.after.13": {
+   "page": "global",
+   "tag": "h3",
+   "text": "Get matched"
+  },
+  "global.after.14": {
+   "page": "global",
+   "tag": "p",
+   "text": "An associate covering your hospital accepts the task."
+  },
+  "global.after.15": {
+   "page": "global",
+   "tag": "b",
+   "text": "STEP 05"
+  },
+  "global.after.16": {
+   "page": "global",
+   "tag": "h3",
+   "text": "Follow progress"
+  },
+  "global.after.17": {
+   "page": "global",
+   "tag": "p",
+   "text": "See status updates in your account."
+  },
+  "global.after.18": {
+   "page": "global",
+   "tag": "b",
+   "text": "STEP 06"
+  },
+  "global.after.19": {
+   "page": "global",
+   "tag": "h3",
+   "text": "Handover"
+  },
+  "global.after.20": {
+   "page": "global",
+   "tag": "p",
+   "text": "Task done. Items or updates go to your family."
+  },
+  "global.after.21": {
+   "page": "global",
+   "tag": "a",
+   "text": "Book an associate"
+  },
+  "about.1": {
+   "page": "about",
+   "tag": "div",
+   "text": "About Care Associate"
+  },
+  "about.2": {
+   "page": "about",
+   "tag": "h1",
+   "text": "Because a hospital visit takes more than a doctor's appointment."
+  },
+  "about.3": {
+   "page": "about",
+   "tag": "p",
+   "text": "It can mean queues, forms, counters, pharmacy visits, reports and coordination between family members. We are building a more organised way to get help with those everyday tasks."
+  },
+  "about.4": {
+   "page": "about",
+   "tag": "div",
+   "text": "Our purpose"
+  },
+  "about.5": {
+   "page": "about",
+   "tag": "h2",
+   "text": "Give families more room to focus on the patient."
+  },
+  "about.6": {
+   "page": "about",
+   "tag": "p",
+   "text": "Care Associate is a hospital assistance platform designed to connect people who need practical, non-medical help with local associates who can support those tasks."
+  },
+  "about.7": {
+   "page": "about",
+   "tag": "p",
+   "text": "The goal is simple: make the request clear, show the next steps, coordinate the visit and keep the family informed."
+  },
+  "about.8": {
+   "page": "about",
+   "tag": "div",
+   "text": "Our principles"
+  },
+  "about.9": {
+   "page": "about",
+   "tag": "h2",
+   "text": "Useful, respectful and transparent."
+  },
+  "about.10": {
+   "page": "about",
+   "tag": "h3",
+   "text": "Respect"
+  },
+  "about.11": {
+   "page": "about",
+   "tag": "p",
+   "text": "Patient dignity, privacy, consent and hospital rules come first."
+  },
+  "about.12": {
+   "page": "about",
+   "tag": "h3",
+   "text": "Clarity"
+  },
+  "about.13": {
+   "page": "about",
+   "tag": "p",
+   "text": "Families should understand the service, expected task and amount before proceeding."
+  },
+  "about.14": {
+   "page": "about",
+   "tag": "h3",
+   "text": "Accountability"
+  },
+  "about.15": {
+   "page": "about",
+   "tag": "p",
+   "text": "Requests, updates and handovers should be clear and traceable through the platform."
+  },
+  "about.16": {
+   "page": "about",
+   "tag": "h2",
+   "text": "See how it works."
+  },
+  "about.17": {
+   "page": "about",
+   "tag": "a",
+   "text": "How it works →"
+  },
+  "contact.1": {
+   "page": "contact",
+   "tag": "div",
+   "text": "Contact"
+  },
+  "contact.2": {
+   "page": "contact",
+   "tag": "h1",
+   "text": "We are here to help you navigate the next step."
+  },
+  "contact.3": {
+   "page": "contact",
+   "tag": "p",
+   "text": "For booking questions, account help or associate registration, use the contact options below."
+  },
+  "contact.4": {
+   "page": "contact",
+   "tag": "span",
+   "text": "Talk to our team"
+  },
+  "contact.5": {
+   "page": "contact",
+   "tag": "h2",
+   "text": "Choose the channel that works for you."
+  },
+  "contact.6": {
+   "page": "contact",
+   "tag": "p",
+   "text": "Please do not send passwords, OTPs or unnecessary medical records over public messaging channels."
+  },
+  "contact.7": {
+   "page": "contact",
+   "tag": "h3",
+   "text": "Phone support"
+  },
+  "contact.8": {
+   "page": "contact",
+   "tag": "p",
+   "text": "Speak to the team about bookings or registration."
+  },
+  "contact.9": {
+   "page": "contact",
+   "tag": "span",
+   "text": "+91 89220 96699"
+  },
+  "contact.10": {
+   "page": "contact",
+   "tag": "h3",
+   "text": "WhatsApp"
+  },
+  "contact.11": {
+   "page": "contact",
+   "tag": "p",
+   "text": "Message the team for quick, non-sensitive questions."
+  },
+  "contact.12": {
+   "page": "contact",
+   "tag": "span",
+   "text": "Message Care Associate"
+  },
+  "contact.13": {
+   "page": "contact",
+   "tag": "h3",
+   "text": "International line"
+  },
+  "contact.14": {
+   "page": "contact",
+   "tag": "p",
+   "text": "For families calling from outside India."
+  },
+  "contact.15": {
+   "page": "contact",
+   "tag": "span",
+   "text": "+1 917 909 4940"
+  },
+  "contact.16": {
+   "page": "contact",
+   "tag": "h3",
+   "text": "Account and booking help"
+  },
+  "contact.17": {
+   "page": "contact",
+   "tag": "p",
+   "text": "Sign in to review your booking details and raise a support ticket."
+  },
+  "contact.18": {
+   "page": "contact",
+   "tag": "span",
+   "text": "Sign in to your account"
+  },
+  "contact.19": {
+   "page": "contact",
+   "tag": "h3",
+   "text": "Email"
+  },
+  "contact.20": {
+   "page": "contact",
+   "tag": "p",
+   "text": "Use the email address shown in your official booking or account communication."
+  },
+  "contact.21": {
+   "page": "contact",
+   "tag": "b",
+   "text": "Medical emergency?"
+  },
+  "faq.1": {
+   "page": "faq",
+   "tag": "div",
+   "text": "Help centre"
+  },
+  "faq.2": {
+   "page": "faq",
+   "tag": "h1",
+   "text": "Answers before you book."
+  },
+  "faq.3": {
+   "page": "faq",
+   "tag": "p",
+   "text": "A few things patients, families and associates commonly want to know."
+  },
+  "faq.4": {
+   "page": "faq",
+   "tag": "h2",
+   "text": "For patients and families"
+  },
+  "faq.5": {
+   "page": "faq",
+   "tag": "summary",
+   "text": "What does Care Associate do?"
+  },
+  "faq.6": {
+   "page": "faq",
+   "tag": "p",
+   "text": "It helps arrange non-medical hospital tasks such as queue support, reports collection, medicine pickup, admission paperwork and patient companionship."
+  },
+  "faq.7": {
+   "page": "faq",
+   "tag": "summary",
+   "text": "Does an associate provide medical treatment?"
+  },
+  "faq.8": {
+   "page": "faq",
+   "tag": "p",
+   "text": "No. Associates do not diagnose, prescribe, administer treatment or replace doctors, nurses or hospital staff."
+  },
+  "faq.9": {
+   "page": "faq",
+   "tag": "summary",
+   "text": "How do I know if my hospital is covered?"
+  },
+  "faq.10": {
+   "page": "faq",
+   "tag": "p",
+   "text": "Enter the hospital and city in the booking flow. Matching depends on associate coverage and availability."
+  },
+  "faq.11": {
+   "page": "faq",
+   "tag": "summary",
+   "text": "When will I see the price?"
+  },
+  "faq.12": {
+   "page": "faq",
+   "tag": "p",
+   "text": "The applicable amount should be reviewed in the booking flow before payment. Do not pay outside the official payment process."
+  },
+  "faq.13": {
+   "page": "faq",
+   "tag": "summary",
+   "text": "Can I book for a family member?"
+  },
+  "faq.14": {
+   "page": "faq",
+   "tag": "p",
+   "text": "You may request assistance for a family member, but ensure you have their permission and provide accurate contact and handover details."
+  },
+  "faq.15": {
+   "page": "faq",
+   "tag": "summary",
+   "text": "What if I need urgent medical help?"
+  },
+  "faq.16": {
+   "page": "faq",
+   "tag": "p",
+   "text": "Contact the hospital emergency department or call 112 in India. Do not wait for an associate booking."
+  },
+  "faq.17": {
+   "page": "faq",
+   "tag": "h2",
+   "text": "For Care Associates"
+  },
+  "faq.18": {
+   "page": "faq",
+   "tag": "summary",
+   "text": "Can I choose the hospitals I cover?"
+  },
+  "faq.19": {
+   "page": "faq",
+   "tag": "p",
+   "text": "During registration, provide the hospital names and cities where you can genuinely provide support. Approval and availability are subject to review."
+  },
+  "faq.20": {
+   "page": "faq",
+   "tag": "summary",
+   "text": "Does registration guarantee work?"
+  },
+  "faq.21": {
+   "page": "faq",
+   "tag": "p",
+   "text": "No. Requests depend on demand, location, hospital coverage, availability and platform approval."
+  },
+  "faq.22": {
+   "page": "faq",
+   "tag": "summary",
+   "text": "What tasks can I accept?"
+  },
+  "faq.23": {
+   "page": "faq",
+   "tag": "p",
+   "text": "Only tasks within the platform's supported non-clinical scope and consistent with hospital rules."
+  },
+  "faq.24": {
+   "page": "faq",
+   "tag": "h2",
+   "text": "Still need help?"
+  },
+  "faq.25": {
+   "page": "faq",
+   "tag": "a",
+   "text": "Contact us →"
+  },
+  "for-associates.1": {
+   "page": "for-associates",
+   "tag": "div",
+   "text": "For Care Associates"
+  },
+  "for-associates.2": {
+   "page": "for-associates",
+   "tag": "h1",
+   "text": "Make hospital visits easier for people in your city."
+  },
+  "for-associates.3": {
+   "page": "for-associates",
+   "tag": "p",
+   "text": "Help patients and families with practical, non-medical tasks at hospitals. Choose your service area and the hospitals where you can provide support."
+  },
+  "for-associates.4": {
+   "page": "for-associates",
+   "tag": "a",
+   "text": "Register as an associate"
+  },
+  "for-associates.5": {
+   "page": "for-associates",
+   "tag": "a",
+   "text": "Ask a question"
+  },
+  "for-associates.6": {
+   "page": "for-associates",
+   "tag": "span",
+   "text": "Local support. Human care."
+  },
+  "for-associates.7": {
+   "page": "for-associates",
+   "tag": "div",
+   "text": "What the role involves"
+  },
+  "for-associates.8": {
+   "page": "for-associates",
+   "tag": "h2",
+   "text": "Be the reliable person who helps with the practical details."
+  },
+  "for-associates.9": {
+   "page": "for-associates",
+   "tag": "p",
+   "text": "Associates may receive requests for supported non-clinical services based on their registered city, hospital coverage and availability."
+  },
+  "for-associates.10": {
+   "page": "for-associates",
+   "tag": "h3",
+   "text": "Queue and counters"
+  },
+  "for-associates.11": {
+   "page": "for-associates",
+   "tag": "p",
+   "text": "Help with tokens, queues and navigating hospital counters."
+  },
+  "for-associates.12": {
+   "page": "for-associates",
+   "tag": "h3",
+   "text": "Reports and pharmacy"
+  },
+  "for-associates.13": {
+   "page": "for-associates",
+   "tag": "p",
+   "text": "Collect and hand over reports or prescribed medicines as authorised."
+  },
+  "for-associates.14": {
+   "page": "for-associates",
+   "tag": "h3",
+   "text": "Visit coordination"
+  },
+  "for-associates.15": {
+   "page": "for-associates",
+   "tag": "p",
+   "text": "Keep the family contact updated and complete clear task handovers."
+  },
+  "for-associates.16": {
+   "page": "for-associates",
+   "tag": "div",
+   "text": "Registration steps"
+  },
+  "for-associates.17": {
+   "page": "for-associates",
+   "tag": "h2",
+   "text": "Set up your profile with the right details."
+  },
+  "for-associates.18": {
+   "page": "for-associates",
+   "tag": "li",
+   "text": "Register with your name, email, mobile number and city."
+  },
+  "for-associates.19": {
+   "page": "for-associates",
+   "tag": "li",
+   "text": "Add the hospitals where you can provide services, including each hospital's city."
+  },
+  "for-associates.20": {
+   "page": "for-associates",
+   "tag": "li",
+   "text": "Provide the requested payout details and documents through the secure registration flow."
+  },
+  "for-associates.21": {
+   "page": "for-associates",
+   "tag": "li",
+   "text": "Wait for the platform's review and any required verification before accepting work."
+  },
+  "for-associates.22": {
+   "page": "for-associates",
+   "tag": "p",
+   "text": "Only list hospitals where you can genuinely attend and follow their visitor and service rules."
+  },
+  "for-associates.23": {
+   "page": "for-associates",
+   "tag": "h2",
+   "text": "Professional conduct matters."
+  },
+  "for-associates.24": {
+   "page": "for-associates",
+   "tag": "p",
+   "text": "Respect patient privacy, follow hospital rules, never provide medical advice and never request or accept unauthorised access to patient records."
+  },
+  "for-associates.25": {
+   "page": "for-associates",
+   "tag": "div",
+   "text": "Registration does not guarantee approval, a particular number of tasks or a fixed income. Work availability depends on customer demand, location, hospital coverage and platform review."
+  },
+  "for-associates.26": {
+   "page": "for-associates",
+   "tag": "h2",
+   "text": "Interested in joining?"
+  },
+  "for-associates.27": {
+   "page": "for-associates",
+   "tag": "p",
+   "text": "Create your account and enter the hospitals and cities you cover."
+  },
+  "for-associates.28": {
+   "page": "for-associates",
+   "tag": "a",
+   "text": "Start registration →"
+  },
+  "foundation.1": {
+   "page": "foundation",
+   "tag": "div",
+   "text": "Care Associate community support initiative"
+  },
+  "foundation.2": {
+   "page": "foundation",
+   "tag": "h1",
+   "text": "Care should reach beyond the hospital counter."
+  },
+  "foundation.3": {
+   "page": "foundation",
+   "tag": "p",
+   "text": "We want to build a community where cancer patients, families under pressure and people in urgent need can find support—not only through services, but through people willing to stand beside them."
+  },
+  "foundation.4": {
+   "page": "foundation",
+   "tag": "a",
+   "text": "Join as a volunteer"
+  },
+  "foundation.5": {
+   "page": "foundation",
+   "tag": "a",
+   "text": "Explore programmes"
+  },
+  "foundation.6": {
+   "page": "foundation",
+   "tag": "span",
+   "text": "Every act of care can make a difference."
+  },
+  "foundation.7": {
+   "page": "foundation",
+   "tag": "div",
+   "text": "Our purpose"
+  },
+  "foundation.8": {
+   "page": "foundation",
+   "tag": "h2",
+   "text": "A practical support network for people who need a helping hand."
+  },
+  "foundation.9": {
+   "page": "foundation",
+   "tag": "p",
+   "text": "Healthcare journeys bring emotional, logistical and financial pressure. Our charitable vision is to connect communities, volunteers, donors and responsible partners so help can be organised around genuine needs."
+  },
+  "foundation.10": {
+   "page": "foundation",
+   "tag": "h3",
+   "text": "Dignity first"
+  },
+  "foundation.11": {
+   "page": "foundation",
+   "tag": "p",
+   "text": "Every person deserves respect, privacy and a fair process regardless of background or ability to pay."
+  },
+  "foundation.12": {
+   "page": "foundation",
+   "tag": "h3",
+   "text": "Community powered"
+  },
+  "foundation.13": {
+   "page": "foundation",
+   "tag": "p",
+   "text": "Volunteers, local groups, hospitals and responsible supporters can contribute time, knowledge and resources."
+  },
+  "foundation.14": {
+   "page": "foundation",
+   "tag": "h3",
+   "text": "Transparent action"
+  },
+  "foundation.15": {
+   "page": "foundation",
+   "tag": "p",
+   "text": "We aim to document programme rules, approvals, receipts, spending and outcomes clearly."
+  },
+  "foundation.16": {
+   "page": "foundation",
+   "tag": "div",
+   "text": "Our community support programmes"
+  },
+  "foundation.17": {
+   "page": "foundation",
+   "tag": "h2",
+   "text": "Four ways we want to turn care into action."
+  },
+  "foundation.18": {
+   "page": "foundation",
+   "tag": "p",
+   "text": "These are programme goals and planned activities. Assistance depends on legal readiness, partner availability, verification and funds available."
+  },
+  "foundation.19": {
+   "page": "foundation",
+   "tag": "span",
+   "text": "01 / CANCER CARE"
+  },
+  "foundation.20": {
+   "page": "foundation",
+   "tag": "h3",
+   "text": "Support for cancer patients"
+  },
+  "foundation.21": {
+   "page": "foundation",
+   "tag": "p",
+   "text": "Work towards a patient-support fund for eligible people undergoing cancer treatment, especially families facing financial hardship. Subject to a published policy and resources, assistance may focus on approved essentials such as treatment travel, nutrition, diagnostics or other verified non-clinical expenses."
+  },
+  "foundation.22": {
+   "page": "foundation",
+   "tag": "span",
+   "text": "02 / VOLUNTEERS"
+  },
+  "foundation.23": {
+   "page": "foundation",
+   "tag": "h3",
+   "text": "Join as a volunteer"
+  },
+  "foundation.24": {
+   "page": "foundation",
+   "tag": "p",
+   "text": "Offer time to guide families, support awareness activities, help coordinate hospital visits, assist with approved non-clinical tasks and connect people with trusted services."
+  },
+  "foundation.25": {
+   "page": "foundation",
+   "tag": "span",
+   "text": "03 / BLOOD DONORS"
+  },
+  "foundation.26": {
+   "page": "foundation",
+   "tag": "h3",
+   "text": "WhatsApp groups for direct patient and donor connections"
+  },
+  "foundation.27": {
+   "page": "foundation",
+   "tag": "p",
+   "text": "Build city-wise WhatsApp groups where patients or their families can share a genuine blood requirement and willing donors can connect directly with them, with consent and privacy safeguards. Care Associate only facilitates the introduction; it does not collect or handle blood."
+  },
+  "foundation.28": {
+   "page": "foundation",
+   "tag": "span",
+   "text": "04 / BLOOD CAMPS"
+  },
+  "foundation.29": {
+   "page": "foundation",
+   "tag": "h3",
+   "text": "Partner-led blood donation drives"
+  },
+  "foundation.30": {
+   "page": "foundation",
+   "tag": "p",
+   "text": "Coordinate awareness campaigns and voluntary donation camps with licensed blood centres, hospitals, Red Cross units or recognised voluntary donor organisations."
+  },
+  "foundation.31": {
+   "page": "foundation",
+   "tag": "span",
+   "text": "05 / COMMUNITY HELP"
+  },
+  "foundation.32": {
+   "page": "foundation",
+   "tag": "h3",
+   "text": "Support for families in need"
+  },
+  "foundation.33": {
+   "page": "foundation",
+   "tag": "p",
+   "text": "Develop a fair process to identify hardship cases and connect them with available community resources, verified partners and approved assistance programmes."
+  },
+  "foundation.34": {
+   "page": "foundation",
+   "tag": "span",
+   "text": "06 / AWARENESS"
+  },
+  "foundation.35": {
+   "page": "foundation",
+   "tag": "h3",
+   "text": "Health and service awareness"
+  },
+  "foundation.36": {
+   "page": "foundation",
+   "tag": "p",
+   "text": "Share reliable information about patient support, voluntary blood donation, hospital navigation and timely professional care."
+  },
+  "foundation.37": {
+   "page": "foundation",
+   "tag": "div",
+   "text": "Cancer patient assistance"
+  },
+  "foundation.38": {
+   "page": "foundation",
+   "tag": "h2",
+   "text": "Help based on need—not promises we cannot keep."
+  },
+  "foundation.39": {
+   "page": "foundation",
+   "tag": "p",
+   "text": "Our aim is to establish a fair, documented process for reviewing requests from cancer patients and families. Any request for assistance will use minimum necessary details, consent and a private verification channel. Medical reports or identity documents must not be posted in WhatsApp groups."
+  },
+  "foundation.40": {
+   "page": "foundation",
+   "tag": "li",
+   "text": "Any platform-funded assistance reviewed against a published policy and documented eligibility criteria."
+  },
+  "foundation.41": {
+   "page": "foundation",
+   "tag": "li",
+   "text": "Priority based on urgency, hardship and programme scope."
+  },
+  "foundation.42": {
+   "page": "foundation",
+   "tag": "li",
+   "text": "Assistance subject to available funds and verification."
+  },
+  "foundation.43": {
+   "page": "foundation",
+   "tag": "li",
+   "text": "If Care Associate allocates its own business earnings, the approved amount is transferred directly to the eligible patient/authorised hospital through a traceable channel."
+  },
+  "foundation.44": {
+   "page": "foundation",
+   "tag": "li",
+   "text": "Medical details kept confidential and never published without informed consent."
+  },
+  "foundation.45": {
+   "page": "foundation",
+   "tag": "p",
+   "text": "We will not promise a grant, treatment outcome or fixed amount. The programme begins only when legal and operational arrangements are ready."
+  },
+  "foundation.46": {
+   "page": "foundation",
+   "tag": "div",
+   "text": "Volunteer with us"
+  },
+  "foundation.47": {
+   "page": "foundation",
+   "tag": "h2",
+   "text": "Your time can become someone's support system."
+  },
+  "foundation.48": {
+   "page": "foundation",
+   "tag": "p",
+   "text": "You do not need to be a medical professional to contribute to non-clinical community work."
+  },
+  "foundation.49": {
+   "page": "foundation",
+   "tag": "h3",
+   "text": "Volunteer opportunities"
+  },
+  "foundation.50": {
+   "page": "foundation",
+   "tag": "li",
+   "text": "Hospital navigation and patient-family assistance within approved boundaries."
+  },
+  "foundation.51": {
+   "page": "foundation",
+   "tag": "li",
+   "text": "Awareness drives for cancer support and voluntary blood donation."
+  },
+  "foundation.52": {
+   "page": "foundation",
+   "tag": "li",
+   "text": "Community outreach, event coordination and donor-group administration."
+  },
+  "foundation.53": {
+   "page": "foundation",
+   "tag": "li",
+   "text": "Helping families contact hospitals and licensed blood centres."
+  },
+  "foundation.54": {
+   "page": "foundation",
+   "tag": "li",
+   "text": "Direct-help coordination, awareness and transparent record keeping; volunteers must not collect or hold patient donations on Care Associate's behalf."
+  },
+  "foundation.55": {
+   "page": "foundation",
+   "tag": "h3",
+   "text": "Our expectations"
+  },
+  "foundation.56": {
+   "page": "foundation",
+   "tag": "li",
+   "text": "Respect patient dignity, consent and confidentiality."
+  },
+  "foundation.57": {
+   "page": "foundation",
+   "tag": "li",
+   "text": "Never provide medical advice or handle medicines outside an approved task."
+  },
+  "foundation.58": {
+   "page": "foundation",
+   "tag": "li",
+   "text": "Never ask beneficiaries or donors for unofficial payments."
+  },
+  "foundation.59": {
+   "page": "foundation",
+   "tag": "li",
+   "text": "Follow identity verification and conduct guidelines."
+  },
+  "foundation.60": {
+   "page": "foundation",
+   "tag": "a",
+   "text": "Register your interest"
+  },
+  "foundation.61": {
+   "page": "foundation",
+   "tag": "div",
+   "text": "Blood donor community"
+  },
+  "foundation.62": {
+   "page": "foundation",
+   "tag": "h2",
+   "text": "WhatsApp groups that connect patients and willing donors directly."
+  },
+  "foundation.63": {
+   "page": "foundation",
+   "tag": "p",
+   "text": "We plan to create city-wise WhatsApp groups for genuine blood requests. A patient or family member may post the required blood group, hospital, city and date needed. Interested volunteers can contact the patient/family directly. Participation is voluntary; the donor and patient family coordinate directly, and all medical eligibility and donation decisions remain with the licensed blood centre."
+  },
+  "foundation.64": {
+   "page": "foundation",
+   "tag": "li",
+   "text": "Opt-in donor participation; explain group phone-number visibility before joining and allow members to leave at any time."
+  },
+  "foundation.65": {
+   "page": "foundation",
+   "tag": "li",
+   "text": "Do not post a donor's phone number or a patient's medical details without explicit permission; use private one-to-one introductions where possible."
+  },
+  "foundation.66": {
+   "page": "foundation",
+   "tag": "li",
+   "text": "Donors and patient families connect directly; the actual donation appointment, screening and blood issue are handled by the hospital or licensed blood centre."
+  },
+  "foundation.67": {
+   "page": "foundation",
+   "tag": "li",
+   "text": "Collection, testing, storage, processing and issue are handled only by licensed blood centres."
+  },
+  "foundation.68": {
+   "page": "foundation",
+   "tag": "li",
+   "text": "No sale or purchase of blood and no payment to donors for blood."
+  },
+  "foundation.69": {
+   "page": "foundation",
+   "tag": "div",
+   "text": "Care Associate does not collect, test, store, transport, process, sell or distribute blood. WhatsApp groups are only a voluntary connection channel—not a blood bank, medical service or guarantee of donor availability. The hospital/licensed blood centre alone screens donors and handles blood collection and issue."
+  },
+  "foundation.70": {
+   "page": "foundation",
+   "tag": "a",
+   "text": "Contact our team"
+  },
+  "foundation.71": {
+   "page": "foundation",
+   "tag": "div",
+   "text": "How direct patient support and platform-funded community support will work"
+  },
+  "foundation.72": {
+   "page": "foundation",
+   "tag": "h2",
+   "text": "No foundation collection. Direct support. Transparent platform records."
+  },
+  "foundation.73": {
+   "page": "foundation",
+   "tag": "p",
+   "text": "Care Associate will not collect or hold public donations in the name of a foundation. The intended model is to use a declared portion of the platform's own eligible business earnings for direct patient assistance, while individuals who wish to help pay the patient/family or authorised hospital directly. No public donation pool will be operated by Care Associate."
+  },
+  "foundation.74": {
+   "page": "foundation",
+   "tag": "h3",
+   "text": "Platform contribution"
+  },
+  "foundation.75": {
+   "page": "foundation",
+   "tag": "p",
+   "text": "Care Associate may allocate a clearly disclosed portion of its own realised business/service earnings to verified patient cases and transfer the approved amount directly to the patient/authorised recipient or hospital. The percentage, eligibility, approval and accounting rules will be published before the programme is represented as active."
+  },
+  "foundation.76": {
+   "page": "foundation",
+   "tag": "h3",
+   "text": "Voluntary donations"
+  },
+  "foundation.77": {
+   "page": "foundation",
+   "tag": "p",
+   "text": "Care Associate will not receive public donations or keep a charitable collection account under this model. A person who wants to help will be connected to the patient/family or authorised hospital and will make payment directly to them after independently confirming the request."
+  },
+  "foundation.78": {
+   "page": "foundation",
+   "tag": "h3",
+   "text": "Volunteer and referral support"
+  },
+  "foundation.79": {
+   "page": "foundation",
+   "tag": "p",
+   "text": "A volunteer or referrer may choose to contribute time or voluntarily give part of a referral reward they personally receive to a patient. Any such payment is made directly to the patient/authorised hospital, not collected or routed through Care Associate. Referral rewards, if any, remain subject to the published commercial terms."
+  },
+  "foundation.80": {
+   "page": "foundation",
+   "tag": "div",
+   "text": "Transparency commitments"
+  },
+  "foundation.81": {
+   "page": "foundation",
+   "tag": "h2",
+   "text": "People deserve to know where support goes."
+  },
+  "foundation.82": {
+   "page": "foundation",
+   "tag": "p",
+   "text": "As the initiative becomes operational, we aim to publish the following while protecting beneficiary privacy."
+  },
+  "foundation.83": {
+   "page": "foundation",
+   "tag": "h3",
+   "text": "Programme policy"
+  },
+  "foundation.84": {
+   "page": "foundation",
+   "tag": "p",
+   "text": "Eligibility, selection, approval authority, permitted expenses and contact process."
+  },
+  "foundation.85": {
+   "page": "foundation",
+   "tag": "h3",
+   "text": "Direct help and transfer records"
+  },
+  "foundation.86": {
+   "page": "foundation",
+   "tag": "p",
+   "text": "For platform-funded assistance, records of the source earning, approval, beneficiary consent and direct transfer confirmation. For personal help, the helper and recipient retain their own payment records."
+  },
+  "foundation.87": {
+   "page": "foundation",
+   "tag": "h3",
+   "text": "How assistance is delivered"
+  },
+  "foundation.88": {
+   "page": "foundation",
+   "tag": "p",
+   "text": "Where appropriate and with consent, publish anonymised summaries of platform-funded direct assistance, without exposing patient identity, bank details or medical records."
+  },
+  "foundation.89": {
+   "page": "foundation",
+   "tag": "h3",
+   "text": "Beneficiary safeguards"
+  },
+  "foundation.90": {
+   "page": "foundation",
+   "tag": "p",
+   "text": "Consent-based case documentation, minimum necessary data and no public disclosure of sensitive health details."
+  },
+  "foundation.91": {
+   "page": "foundation",
+   "tag": "h3",
+   "text": "Independent review"
+  },
+  "foundation.92": {
+   "page": "foundation",
+   "tag": "p",
+   "text": "Appropriate accounting, audit and statutory reporting as required by the entity's legal status and law."
+  },
+  "foundation.93": {
+   "page": "foundation",
+   "tag": "h3",
+   "text": "Impact updates"
+  },
+  "foundation.94": {
+   "page": "foundation",
+   "tag": "p",
+   "text": "Verified activity summaries such as volunteer hours, donor connections and assistance cases without exaggerated claims."
+  },
+  "foundation.95": {
+   "page": "foundation",
+   "tag": "div",
+   "text": "Legal and compliance"
+  },
+  "foundation.96": {
+   "page": "foundation",
+   "tag": "h2",
+   "text": "Responsible giving starts with the right permissions."
+  },
+  "foundation.97": {
+   "page": "foundation",
+   "tag": "p",
+   "text": "This page describes a community support and direct-support model. Care Associate is not representing itself as a registered charitable foundation, does not solicit or collect public donations in a foundation account, and does not issue donation receipts or promise 80G tax benefits."
+  },
+  "foundation.98": {
+   "page": "foundation",
+   "tag": "li",
+   "text": "Care Associate will not accept or pool donations under the described model. Direct payments between a helper and patient/authorised hospital are made independently by those parties; platform-funded patient assistance will be made from the company's own funds with documented approvals, accounting and tax review."
+  },
+  "foundation.99": {
+   "page": "foundation",
+   "tag": "li",
+   "text": "No 80G deduction or charitable tax receipt is promised for direct personal transfers or platform assistance."
+  },
+  "foundation.100": {
+   "page": "foundation",
+   "tag": "li",
+   "text": "Care Associate will not receive foreign contributions under this model. Any future change involving pooled foreign funds would require separate legal review and applicable permissions before launch."
+  },
+  "foundation.101": {
+   "page": "foundation",
+   "tag": "li",
+   "text": "Blood donation camps and blood handling will be conducted only by or with authorised licensed blood centres."
+  },
+  "foundation.102": {
+   "page": "foundation",
+   "tag": "a",
+   "text": "Income Tax Department"
+  },
+  "foundation.103": {
+   "page": "foundation",
+   "tag": "a",
+   "text": "FCRA portal"
+  },
+  "foundation.104": {
+   "page": "foundation",
+   "tag": "a",
+   "text": "Directorate General of Health Services"
+  },
+  "foundation.105": {
+   "page": "foundation",
+   "tag": "h2",
+   "text": "Be the reason someone gets a little more help."
+  },
+  "foundation.106": {
+   "page": "foundation",
+   "tag": "p",
+   "text": "Volunteer your time, help build a local donor community or explore a responsible partnership."
+  },
+  "foundation.107": {
+   "page": "foundation",
+   "tag": "a",
+   "text": "Connect with us →"
+  },
+  "home.1": {
+   "page": "home",
+   "tag": "span",
+   "text": "Hospital assistance · non-medical"
+  },
+  "home.2": {
+   "page": "home",
+   "tag": "h1",
+   "text": "Someone dependable beside your family at every hospital visit."
+  },
+  "home.3": {
+   "page": "home",
+   "tag": "p",
+   "text": "We handle queues, reports, medicines and paperwork. You stay with your patient."
+  },
+  "home.4": {
+   "page": "home",
+   "tag": "a",
+   "text": "Book an associate"
+  },
+  "home.5": {
+   "page": "home",
+   "tag": "a",
+   "text": "See how it works"
+  },
+  "home.6": {
+   "page": "home",
+   "tag": "div",
+   "text": "Example visit · live updates"
+  },
+  "home.7": {
+   "page": "home",
+   "tag": "small",
+   "text": "Your queue token"
+  },
+  "home.8": {
+   "page": "home",
+   "tag": "b",
+   "text": "Verified identity checks"
+  },
+  "home.9": {
+   "page": "home",
+   "tag": "span",
+   "text": "Associates are checked first."
+  },
+  "home.10": {
+   "page": "home",
+   "tag": "b",
+   "text": "Clear booking updates"
+  },
+  "home.11": {
+   "page": "home",
+   "tag": "span",
+   "text": "Status and notes in one place."
+  },
+  "home.12": {
+   "page": "home",
+   "tag": "b",
+   "text": "Secure online payment"
+  },
+  "home.13": {
+   "page": "home",
+   "tag": "span",
+   "text": "Verified before confirmation."
+  },
+  "home.14": {
+   "page": "home",
+   "tag": "b",
+   "text": "Non-medical support"
+  },
+  "home.15": {
+   "page": "home",
+   "tag": "span",
+   "text": "Errands only, never clinical care."
+  },
+  "home.16": {
+   "page": "home",
+   "tag": "span",
+   "text": "Services"
+  },
+  "home.17": {
+   "page": "home",
+   "tag": "h2",
+   "text": "What we help with"
+  },
+  "home.18": {
+   "page": "home",
+   "tag": "p",
+   "text": "Non-medical help only."
+  },
+  "home.19": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Queue & token"
+  },
+  "home.20": {
+   "page": "home",
+   "tag": "p",
+   "text": "Queue support, token collection and updates when your turn is near."
+  },
+  "home.21": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Medical reports"
+  },
+  "home.22": {
+   "page": "home",
+   "tag": "p",
+   "text": "Help collecting diagnostic and lab reports and delivering them to you."
+  },
+  "home.23": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Patient companion"
+  },
+  "home.24": {
+   "page": "home",
+   "tag": "p",
+   "text": "A companion for non-clinical tasks and movement between departments."
+  },
+  "home.25": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Medicine pickup"
+  },
+  "home.26": {
+   "page": "home",
+   "tag": "p",
+   "text": "Prescription-based pharmacy pickup and medicine handover."
+  },
+  "home.27": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Admission & discharge"
+  },
+  "home.28": {
+   "page": "home",
+   "tag": "p",
+   "text": "Forms, billing counters and hospital file formalities."
+  },
+  "home.29": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Insurance assistance"
+  },
+  "home.30": {
+   "page": "home",
+   "tag": "p",
+   "text": "Help with cashless paperwork, document submission and follow-ups."
+  },
+  "home.31": {
+   "page": "home",
+   "tag": "a",
+   "text": "See all services"
+  },
+  "home.32": {
+   "page": "home",
+   "tag": "span",
+   "text": "Who it is for"
+  },
+  "home.33": {
+   "page": "home",
+   "tag": "h2",
+   "text": "Who is it for?"
+  },
+  "home.34": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Patients & families"
+  },
+  "home.35": {
+   "page": "home",
+   "tag": "p",
+   "text": "Book help, save family profiles and follow every visit."
+  },
+  "home.36": {
+   "page": "home",
+   "tag": "a",
+   "text": "Create an account"
+  },
+  "home.37": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Care Associates"
+  },
+  "home.38": {
+   "page": "home",
+   "tag": "p",
+   "text": "Pick your hospitals, accept paid tasks and track earnings."
+  },
+  "home.39": {
+   "page": "home",
+   "tag": "a",
+   "text": "Become an associate"
+  },
+  "home.40": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Community & volunteers"
+  },
+  "home.41": {
+   "page": "home",
+   "tag": "p",
+   "text": "Volunteer or help a patient directly."
+  },
+  "home.42": {
+   "page": "home",
+   "tag": "a",
+   "text": "Explore community support"
+  },
+  "home.43": {
+   "page": "home",
+   "tag": "span",
+   "text": "Safety & trust"
+  },
+  "home.44": {
+   "page": "home",
+   "tag": "h2",
+   "text": "Safe and accountable"
+  },
+  "home.45": {
+   "page": "home",
+   "tag": "a",
+   "text": "Read our safety approach"
+  },
+  "home.46": {
+   "page": "home",
+   "tag": "b",
+   "text": "Associate verification"
+  },
+  "home.47": {
+   "page": "home",
+   "tag": "span",
+   "text": "Identity documents are reviewed by the admin team before associates can accept work."
+  },
+  "home.48": {
+   "page": "home",
+   "tag": "b",
+   "text": "Private documents"
+  },
+  "home.49": {
+   "page": "home",
+   "tag": "span",
+   "text": "Identity and records are stored with access controls on the backend."
+  },
+  "home.50": {
+   "page": "home",
+   "tag": "b",
+   "text": "Visit check-ins"
+  },
+  "home.51": {
+   "page": "home",
+   "tag": "span",
+   "text": "Associates can record duty start and completion, with support available."
+  },
+  "home.52": {
+   "page": "home",
+   "tag": "b",
+   "text": "Not an emergency service"
+  },
+  "home.53": {
+   "page": "home",
+   "tag": "span",
+   "text": "For a medical emergency call 112 or your local emergency number first."
+  },
+  "home.54": {
+   "page": "home",
+   "tag": "span",
+   "text": "Feature directory"
+  },
+  "home.55": {
+   "page": "home",
+   "tag": "h2",
+   "text": "All features"
+  },
+  "home.56": {
+   "page": "home",
+   "tag": "p",
+   "text": "Browse by role or search by name."
+  },
+  "home.57": {
+   "page": "home",
+   "tag": "span",
+   "text": "⌕"
+  },
+  "home.58": {
+   "page": "home",
+   "tag": "p",
+   "text": "Showing all features"
+  },
+  "home.59": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Start here · Booking to referral"
+  },
+  "home.60": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Patient registration"
+  },
+  "home.61": {
+   "page": "home",
+   "tag": "p",
+   "text": "Create a patient account with email verification and an optional referral code."
+  },
+  "home.62": {
+   "page": "home",
+   "tag": "b",
+   "text": "Open feature"
+  },
+  "home.63": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Care Associate registration"
+  },
+  "home.64": {
+   "page": "home",
+   "tag": "p",
+   "text": "Apply with contact details, UPI ID, hospital coverage and masked identity document."
+  },
+  "home.65": {
+   "page": "home",
+   "tag": "b",
+   "text": "Open feature"
+  },
+  "home.66": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Browse all assistance services"
+  },
+  "home.67": {
+   "page": "home",
+   "tag": "p",
+   "text": "Explore every supported non-medical hospital service and its workflow."
+  },
+  "home.68": {
+   "page": "home",
+   "tag": "b",
+   "text": "Open feature"
+  },
+  "home.69": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Book hospital assistance"
+  },
+  "home.70": {
+   "page": "home",
+   "tag": "p",
+   "text": "Choose service, covered hospital, date, time, duration and task details."
+  },
+  "home.71": {
+   "page": "home",
+   "tag": "b",
+   "text": "Open feature"
+  },
+  "home.72": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Check price and availability"
+  },
+  "home.73": {
+   "page": "home",
+   "tag": "p",
+   "text": "Review applicable rates and eligible Care Associate availability before payment."
+  },
+  "home.74": {
+   "page": "home",
+   "tag": "b",
+   "text": "Open feature"
+  },
+  "home.75": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Choose a preferred associate"
+  },
+  "home.76": {
+   "page": "home",
+   "tag": "p",
+   "text": "Review available, eligible associates where the booking flow offers selection."
+  },
+  "home.77": {
+   "page": "home",
+   "tag": "b",
+   "text": "Open feature"
+  },
+  "home.78": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Secure Cashfree payment"
+  },
+  "home.79": {
+   "page": "home",
+   "tag": "p",
+   "text": "Pay online; the server verifies payment before confirming the booking."
+  },
+  "home.80": {
+   "page": "home",
+   "tag": "b",
+   "text": "Open feature"
+  },
+  "home.81": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Booking status and updates"
+  },
+  "home.82": {
+   "page": "home",
+   "tag": "p",
+   "text": "Follow payment, assignment, confirmation, on-the-way, in-progress and completion states."
+  },
+  "home.83": {
+   "page": "home",
+   "tag": "b",
+   "text": "Open feature"
+  },
+  "home.84": {
+   "page": "home",
+   "tag": "h3",
+   "text": "My bookings and repeat booking"
+  },
+  "home.85": {
+   "page": "home",
+   "tag": "p",
+   "text": "Open booking history, view details and book a completed service again."
+  },
+  "home.86": {
+   "page": "home",
+   "tag": "b",
+   "text": "Open feature"
+  },
+  "home.87": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Referral code and rewards"
+  },
+  "home.88": {
+   "page": "home",
+   "tag": "p",
+   "text": "Share a referral code and follow eligible referral rewards and commission."
+  },
+  "home.89": {
+   "page": "home",
+   "tag": "b",
+   "text": "Open feature"
+  },
+  "home.90": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Reward donations and thank-you cards"
+  },
+  "home.91": {
+   "page": "home",
+   "tag": "p",
+   "text": "Create eligible reward donation coupons and view donor thank-you cards."
+  },
+  "home.92": {
+   "page": "home",
+   "tag": "b",
+   "text": "Open feature"
+  },
+  "home.93": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Patient & family workspace"
+  },
+  "home.94": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Seven hospital assistance categories"
+  },
+  "home.95": {
+   "page": "home",
+   "tag": "p",
+   "text": "Queue & token; reports; patient companion; medicine pickup; admission & discharge; insurance & Ayushman; other task."
+  },
+  "home.96": {
+   "page": "home",
+   "tag": "b",
+   "text": "Patient workspace"
+  },
+  "home.97": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Hospital and city selection"
+  },
+  "home.98": {
+   "page": "home",
+   "tag": "p",
+   "text": "Choose a hospital and city; availability is based on approved hospital coverage."
+  },
+  "home.99": {
+   "page": "home",
+   "tag": "b",
+   "text": "Patient workspace"
+  },
+  "home.100": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Hourly and token-only booking"
+  },
+  "home.101": {
+   "page": "home",
+   "tag": "p",
+   "text": "Choose hourly assistance or the queue/token flat-fee booking type where supported."
+  },
+  "home.102": {
+   "page": "home",
+   "tag": "b",
+   "text": "Patient workspace"
+  },
+  "home.103": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Saved hospitals"
+  },
+  "home.104": {
+   "page": "home",
+   "tag": "p",
+   "text": "Save frequently used hospitals and remove them when no longer needed."
+  },
+  "home.105": {
+   "page": "home",
+   "tag": "b",
+   "text": "Patient workspace"
+  },
+  "home.106": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Family profiles"
+  },
+  "home.107": {
+   "page": "home",
+   "tag": "p",
+   "text": "Add, edit and remove family member profiles for faster bookings."
+  },
+  "home.108": {
+   "page": "home",
+   "tag": "b",
+   "text": "Patient workspace"
+  },
+  "home.109": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Book for a family member"
+  },
+  "home.110": {
+   "page": "home",
+   "tag": "p",
+   "text": "Select a saved family profile and confirm the required family consent."
+  },
+  "home.111": {
+   "page": "home",
+   "tag": "b",
+   "text": "Patient workspace"
+  },
+  "home.112": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Preferred Care Associates"
+  },
+  "home.113": {
+   "page": "home",
+   "tag": "p",
+   "text": "Save or remove favourite associates after eligible bookings."
+  },
+  "home.114": {
+   "page": "home",
+   "tag": "b",
+   "text": "Patient workspace"
+  },
+  "home.115": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Associate assignment and contact"
+  },
+  "home.116": {
+   "page": "home",
+   "tag": "p",
+   "text": "View the assigned associate and available booking contact information."
+  },
+  "home.117": {
+   "page": "home",
+   "tag": "b",
+   "text": "Patient workspace"
+  },
+  "home.118": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Booking progress and ETA"
+  },
+  "home.119": {
+   "page": "home",
+   "tag": "p",
+   "text": "See booking status and estimated arrival updates; no live location tracking."
+  },
+  "home.120": {
+   "page": "home",
+   "tag": "b",
+   "text": "Patient workspace"
+  },
+  "home.121": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Booking chat"
+  },
+  "home.122": {
+   "page": "home",
+   "tag": "p",
+   "text": "Exchange supported messages with the patient, associate or admin around a booking."
+  },
+  "home.123": {
+   "page": "home",
+   "tag": "b",
+   "text": "Patient workspace"
+  },
+  "home.124": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Cancel a booking"
+  },
+  "home.125": {
+   "page": "home",
+   "tag": "p",
+   "text": "Cancel eligible bookings through the booking workflow."
+  },
+  "home.126": {
+   "page": "home",
+   "tag": "b",
+   "text": "Patient workspace"
+  },
+  "home.127": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Reschedule a booking"
+  },
+  "home.128": {
+   "page": "home",
+   "tag": "p",
+   "text": "Request a new visit time within the booking policy; restricted requests go through Support."
+  },
+  "home.129": {
+   "page": "home",
+   "tag": "b",
+   "text": "Patient workspace"
+  },
+  "home.130": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Repeat a previous booking"
+  },
+  "home.131": {
+   "page": "home",
+   "tag": "p",
+   "text": "Start a new booking using details from a completed paid booking."
+  },
+  "home.132": {
+   "page": "home",
+   "tag": "b",
+   "text": "Patient workspace"
+  },
+  "home.133": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Visit handover notes"
+  },
+  "home.134": {
+   "page": "home",
+   "tag": "p",
+   "text": "Read the associate's non-medical handover note after the visit."
+  },
+  "home.135": {
+   "page": "home",
+   "tag": "b",
+   "text": "Patient workspace"
+  },
+  "home.136": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Emergency assistance requests"
+  },
+  "home.137": {
+   "page": "home",
+   "tag": "p",
+   "text": "Submit an emergency-related assistance request and view its status/history."
+  },
+  "home.138": {
+   "page": "home",
+   "tag": "b",
+   "text": "Patient workspace"
+  },
+  "home.139": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Ambulance request to Admin"
+  },
+  "home.140": {
+   "page": "home",
+   "tag": "p",
+   "text": "Request an ambulance; the admin team contacts the requester and confirms availability."
+  },
+  "home.141": {
+   "page": "home",
+   "tag": "b",
+   "text": "Patient workspace"
+  },
+  "home.142": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Safety and incident report"
+  },
+  "home.143": {
+   "page": "home",
+   "tag": "p",
+   "text": "Submit a safety/incident report and review your submitted reports."
+  },
+  "home.144": {
+   "page": "home",
+   "tag": "b",
+   "text": "Patient workspace"
+  },
+  "home.145": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Private document vault"
+  },
+  "home.146": {
+   "page": "home",
+   "tag": "p",
+   "text": "Upload, preview and delete reports, prescriptions, insurance, identity and other documents."
+  },
+  "home.147": {
+   "page": "home",
+   "tag": "b",
+   "text": "Patient workspace"
+  },
+  "home.148": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Document expiry reminders"
+  },
+  "home.149": {
+   "page": "home",
+   "tag": "p",
+   "text": "Receive local reminders ahead of saved document expiry dates."
+  },
+  "home.150": {
+   "page": "home",
+   "tag": "b",
+   "text": "Patient workspace"
+  },
+  "home.151": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Booking reminders"
+  },
+  "home.152": {
+   "page": "home",
+   "tag": "p",
+   "text": "Receive upcoming visit reminders, including 24-hour and 2-hour reminders when enabled."
+  },
+  "home.153": {
+   "page": "home",
+   "tag": "b",
+   "text": "Patient workspace"
+  },
+  "home.154": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Notification centre and preferences"
+  },
+  "home.155": {
+   "page": "home",
+   "tag": "p",
+   "text": "View, delete and mark notifications read; control push, booking, chat and announcement preferences."
+  },
+  "home.156": {
+   "page": "home",
+   "tag": "b",
+   "text": "Patient workspace"
+  },
+  "home.157": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Referral rewards balance"
+  },
+  "home.158": {
+   "page": "home",
+   "tag": "p",
+   "text": "Review referral activity and eligible reward/commission balance."
+  },
+  "home.159": {
+   "page": "home",
+   "tag": "b",
+   "text": "Patient workspace"
+  },
+  "home.160": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Use rewards on a booking"
+  },
+  "home.161": {
+   "page": "home",
+   "tag": "p",
+   "text": "Apply eligible referral reward balance or donation coupons during booking checkout."
+  },
+  "home.162": {
+   "page": "home",
+   "tag": "b",
+   "text": "Patient workspace"
+  },
+  "home.163": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Donate rewards"
+  },
+  "home.164": {
+   "page": "home",
+   "tag": "p",
+   "text": "Create donations from eligible referral reward or coupon commission balances."
+  },
+  "home.165": {
+   "page": "home",
+   "tag": "b",
+   "text": "Patient workspace"
+  },
+  "home.166": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Withdrawal request"
+  },
+  "home.167": {
+   "page": "home",
+   "tag": "p",
+   "text": "Request withdrawal of eligible reward/commission balances under the applicable rules."
+  },
+  "home.168": {
+   "page": "home",
+   "tag": "b",
+   "text": "Patient workspace"
+  },
+  "home.169": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Donation thank-you cards"
+  },
+  "home.170": {
+   "page": "home",
+   "tag": "p",
+   "text": "View thank-you messages associated with eligible donations."
+  },
+  "home.171": {
+   "page": "home",
+   "tag": "b",
+   "text": "Patient workspace"
+  },
+  "home.172": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Edit profile and language"
+  },
+  "home.173": {
+   "page": "home",
+   "tag": "p",
+   "text": "Update personal profile details, address and English/Hindi app language."
+  },
+  "home.174": {
+   "page": "home",
+   "tag": "b",
+   "text": "Patient workspace"
+  },
+  "home.175": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Account privacy and deletion"
+  },
+  "home.176": {
+   "page": "home",
+   "tag": "p",
+   "text": "Review privacy information and request permanent account deletion, subject to pending obligations."
+  },
+  "home.177": {
+   "page": "home",
+   "tag": "b",
+   "text": "Patient workspace"
+  },
+  "home.178": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Help and support tickets"
+  },
+  "home.179": {
+   "page": "home",
+   "tag": "p",
+   "text": "Contact support by phone/WhatsApp or create a ticket, reply and follow its status."
+  },
+  "home.180": {
+   "page": "home",
+   "tag": "b",
+   "text": "Patient workspace"
+  },
+  "home.181": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Care Associate workspace"
+  },
+  "home.182": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Associate onboarding and identity"
+  },
+  "home.183": {
+   "page": "home",
+   "tag": "p",
+   "text": "Register with required details, masked Aadhaar upload and UPI information."
+  },
+  "home.184": {
+   "page": "home",
+   "tag": "b",
+   "text": "Associate workspace"
+  },
+  "home.185": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Profile and verification status"
+  },
+  "home.186": {
+   "page": "home",
+   "tag": "p",
+   "text": "View profile and identity verification status; update permitted details."
+  },
+  "home.187": {
+   "page": "home",
+   "tag": "b",
+   "text": "Associate workspace"
+  },
+  "home.188": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Hospital coverage management"
+  },
+  "home.189": {
+   "page": "home",
+   "tag": "p",
+   "text": "Add and maintain the hospitals and cities you cover; no live location is used for matching."
+  },
+  "home.190": {
+   "page": "home",
+   "tag": "b",
+   "text": "Associate workspace"
+  },
+  "home.191": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Service-category job matching"
+  },
+  "home.192": {
+   "page": "home",
+   "tag": "p",
+   "text": "See eligible paid requests matched to your approved city and hospital coverage."
+  },
+  "home.193": {
+   "page": "home",
+   "tag": "b",
+   "text": "Associate workspace"
+  },
+  "home.194": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Open jobs"
+  },
+  "home.195": {
+   "page": "home",
+   "tag": "p",
+   "text": "Review available paid requests and open job details."
+  },
+  "home.196": {
+   "page": "home",
+   "tag": "b",
+   "text": "Associate workspace"
+  },
+  "home.197": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Accept a job"
+  },
+  "home.198": {
+   "page": "home",
+   "tag": "p",
+   "text": "Accept an eligible request when verified and available."
+  },
+  "home.199": {
+   "page": "home",
+   "tag": "b",
+   "text": "Associate workspace"
+  },
+  "home.200": {
+   "page": "home",
+   "tag": "h3",
+   "text": "My jobs and booking history"
+  },
+  "home.201": {
+   "page": "home",
+   "tag": "p",
+   "text": "Review accepted jobs, booking status, duty details and completed work."
+  },
+  "home.202": {
+   "page": "home",
+   "tag": "b",
+   "text": "Associate workspace"
+  },
+  "home.203": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Availability control"
+  },
+  "home.204": {
+   "page": "home",
+   "tag": "p",
+   "text": "Turn work availability on or off for new eligible requests."
+  },
+  "home.205": {
+   "page": "home",
+   "tag": "b",
+   "text": "Associate workspace"
+  },
+  "home.206": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Calendar and leave dates"
+  },
+  "home.207": {
+   "page": "home",
+   "tag": "p",
+   "text": "View upcoming commitments and mark leave/unavailable dates."
+  },
+  "home.208": {
+   "page": "home",
+   "tag": "b",
+   "text": "Associate workspace"
+  },
+  "home.209": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Mark on the way and ETA"
+  },
+  "home.210": {
+   "page": "home",
+   "tag": "p",
+   "text": "Send an on-the-way status and estimated arrival update without sharing live location."
+  },
+  "home.211": {
+   "page": "home",
+   "tag": "b",
+   "text": "Associate workspace"
+  },
+  "home.212": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Duty start and completion"
+  },
+  "home.213": {
+   "page": "home",
+   "tag": "p",
+   "text": "Record service start and end times and actual duty duration."
+  },
+  "home.214": {
+   "page": "home",
+   "tag": "b",
+   "text": "Associate workspace"
+  },
+  "home.215": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Visit task checklist"
+  },
+  "home.216": {
+   "page": "home",
+   "tag": "p",
+   "text": "Record arrival, identity confirmation, task completion, return of belongings and handover."
+  },
+  "home.217": {
+   "page": "home",
+   "tag": "b",
+   "text": "Associate workspace"
+  },
+  "home.218": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Digital handover"
+  },
+  "home.219": {
+   "page": "home",
+   "tag": "p",
+   "text": "Save the non-clinical task summary and items handed over for the patient/family."
+  },
+  "home.220": {
+   "page": "home",
+   "tag": "b",
+   "text": "Associate workspace"
+  },
+  "home.221": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Personal safety check-in/out"
+  },
+  "home.222": {
+   "page": "home",
+   "tag": "p",
+   "text": "Record duty safety check-in and check-out; this is not GPS tracking."
+  },
+  "home.223": {
+   "page": "home",
+   "tag": "b",
+   "text": "Associate workspace"
+  },
+  "home.224": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Booking communication"
+  },
+  "home.225": {
+   "page": "home",
+   "tag": "p",
+   "text": "Use supported booking chat and progress updates with patients/families."
+  },
+  "home.226": {
+   "page": "home",
+   "tag": "b",
+   "text": "Associate workspace"
+  },
+  "home.227": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Earnings dashboard"
+  },
+  "home.228": {
+   "page": "home",
+   "tag": "p",
+   "text": "Review associate earnings and completed service totals."
+  },
+  "home.229": {
+   "page": "home",
+   "tag": "b",
+   "text": "Associate workspace"
+  },
+  "home.230": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Payout statement export"
+  },
+  "home.231": {
+   "page": "home",
+   "tag": "p",
+   "text": "Share/export the earnings or payout statement."
+  },
+  "home.232": {
+   "page": "home",
+   "tag": "b",
+   "text": "Associate workspace"
+  },
+  "home.233": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Referral rewards"
+  },
+  "home.234": {
+   "page": "home",
+   "tag": "p",
+   "text": "Share your referral code and review eligible referral rewards and commission."
+  },
+  "home.235": {
+   "page": "home",
+   "tag": "b",
+   "text": "Associate workspace"
+  },
+  "home.236": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Reward donation and withdrawal"
+  },
+  "home.237": {
+   "page": "home",
+   "tag": "p",
+   "text": "Create eligible donation coupons or request withdrawal of available balances."
+  },
+  "home.238": {
+   "page": "home",
+   "tag": "b",
+   "text": "Associate workspace"
+  },
+  "home.239": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Care Associate training"
+  },
+  "home.240": {
+   "page": "home",
+   "tag": "p",
+   "text": "Read role, privacy, communication and safety lessons and complete knowledge quizzes."
+  },
+  "home.241": {
+   "page": "home",
+   "tag": "b",
+   "text": "Associate workspace"
+  },
+  "home.242": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Performance and reviews"
+  },
+  "home.243": {
+   "page": "home",
+   "tag": "p",
+   "text": "Review performance information, patient feedback and service ratings."
+  },
+  "home.244": {
+   "page": "home",
+   "tag": "b",
+   "text": "Associate workspace"
+  },
+  "home.245": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Notifications and preferences"
+  },
+  "home.246": {
+   "page": "home",
+   "tag": "p",
+   "text": "View booking/account alerts and manage push notification preferences."
+  },
+  "home.247": {
+   "page": "home",
+   "tag": "b",
+   "text": "Associate workspace"
+  },
+  "home.248": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Private document vault"
+  },
+  "home.249": {
+   "page": "home",
+   "tag": "p",
+   "text": "Upload and manage required certificates and other private documents."
+  },
+  "home.250": {
+   "page": "home",
+   "tag": "b",
+   "text": "Associate workspace"
+  },
+  "home.251": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Safety incident reporting"
+  },
+  "home.252": {
+   "page": "home",
+   "tag": "p",
+   "text": "Submit an incident report and review submitted reports."
+  },
+  "home.253": {
+   "page": "home",
+   "tag": "b",
+   "text": "Associate workspace"
+  },
+  "home.254": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Support centre"
+  },
+  "home.255": {
+   "page": "home",
+   "tag": "p",
+   "text": "Create support tickets, send replies and track ticket status."
+  },
+  "home.256": {
+   "page": "home",
+   "tag": "b",
+   "text": "Associate workspace"
+  },
+  "home.257": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Edit associate profile"
+  },
+  "home.258": {
+   "page": "home",
+   "tag": "p",
+   "text": "Update profile, address, language, UPI details and covered hospitals where permitted."
+  },
+  "home.259": {
+   "page": "home",
+   "tag": "b",
+   "text": "Associate workspace"
+  },
+  "home.260": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Admin & operations workspace"
+  },
+  "home.261": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Admin overview dashboard"
+  },
+  "home.262": {
+   "page": "home",
+   "tag": "p",
+   "text": "Review platform activity and operational summary."
+  },
+  "home.263": {
+   "page": "home",
+   "tag": "b",
+   "text": "Admin workspace"
+  },
+  "home.264": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Care Associate approvals"
+  },
+  "home.265": {
+   "page": "home",
+   "tag": "p",
+   "text": "Review new associate applications and identity documents before approval."
+  },
+  "home.266": {
+   "page": "home",
+   "tag": "b",
+   "text": "Admin workspace"
+  },
+  "home.267": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Identity document review"
+  },
+  "home.268": {
+   "page": "home",
+   "tag": "p",
+   "text": "Open submitted masked identity documents and approve or reject verification."
+  },
+  "home.269": {
+   "page": "home",
+   "tag": "b",
+   "text": "Admin workspace"
+  },
+  "home.270": {
+   "page": "home",
+   "tag": "h3",
+   "text": "User directory"
+  },
+  "home.271": {
+   "page": "home",
+   "tag": "p",
+   "text": "View patient and Care Associate accounts and their verification status."
+  },
+  "home.272": {
+   "page": "home",
+   "tag": "b",
+   "text": "Admin workspace"
+  },
+  "home.273": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Verify or revoke verification"
+  },
+  "home.274": {
+   "page": "home",
+   "tag": "p",
+   "text": "Approve eligible associates or revoke an existing verification decision."
+  },
+  "home.275": {
+   "page": "home",
+   "tag": "b",
+   "text": "Admin workspace"
+  },
+  "home.276": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Suspend and re-enable associates"
+  },
+  "home.277": {
+   "page": "home",
+   "tag": "p",
+   "text": "Suspend an associate account or restore access through admin review."
+  },
+  "home.278": {
+   "page": "home",
+   "tag": "b",
+   "text": "Admin workspace"
+  },
+  "home.279": {
+   "page": "home",
+   "tag": "h3",
+   "text": "All booking management"
+  },
+  "home.280": {
+   "page": "home",
+   "tag": "p",
+   "text": "Filter and review bookings across payment and service statuses."
+  },
+  "home.281": {
+   "page": "home",
+   "tag": "b",
+   "text": "Admin workspace"
+  },
+  "home.282": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Manual associate assignment"
+  },
+  "home.283": {
+   "page": "home",
+   "tag": "p",
+   "text": "Assign a booking to a verified, available associate by city and approved hospital coverage."
+  },
+  "home.284": {
+   "page": "home",
+   "tag": "b",
+   "text": "Admin workspace"
+  },
+  "home.285": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Unassign and return to queue"
+  },
+  "home.286": {
+   "page": "home",
+   "tag": "p",
+   "text": "Return an eligible assigned booking to the assignment queue."
+  },
+  "home.287": {
+   "page": "home",
+   "tag": "b",
+   "text": "Admin workspace"
+  },
+  "home.288": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Emergency and ambulance queue"
+  },
+  "home.289": {
+   "page": "home",
+   "tag": "p",
+   "text": "Review emergency/ambulance requests, call requesters, confirm or reject requests and close them."
+  },
+  "home.290": {
+   "page": "home",
+   "tag": "b",
+   "text": "Admin workspace"
+  },
+  "home.291": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Incident management"
+  },
+  "home.292": {
+   "page": "home",
+   "tag": "p",
+   "text": "Investigate, resolve or dismiss submitted safety incidents."
+  },
+  "home.293": {
+   "page": "home",
+   "tag": "b",
+   "text": "Admin workspace"
+  },
+  "home.294": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Support ticket queue"
+  },
+  "home.295": {
+   "page": "home",
+   "tag": "p",
+   "text": "Review customer tickets, reply, change status and resolve support requests."
+  },
+  "home.296": {
+   "page": "home",
+   "tag": "b",
+   "text": "Admin workspace"
+  },
+  "home.297": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Document review queue"
+  },
+  "home.298": {
+   "page": "home",
+   "tag": "p",
+   "text": "Review associate documents and record approval/rejection with notes."
+  },
+  "home.299": {
+   "page": "home",
+   "tag": "b",
+   "text": "Admin workspace"
+  },
+  "home.300": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Service catalogue controls"
+  },
+  "home.301": {
+   "page": "home",
+   "tag": "p",
+   "text": "Edit customer-facing service names, descriptions, visibility and sort order."
+  },
+  "home.302": {
+   "page": "home",
+   "tag": "b",
+   "text": "Admin workspace"
+  },
+  "home.303": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Finance dashboard"
+  },
+  "home.304": {
+   "page": "home",
+   "tag": "p",
+   "text": "Review booking totals, refunds, platform fees and associate net amounts."
+  },
+  "home.305": {
+   "page": "home",
+   "tag": "b",
+   "text": "Admin workspace"
+  },
+  "home.306": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Cashfree refund requests"
+  },
+  "home.307": {
+   "page": "home",
+   "tag": "p",
+   "text": "Request refunds and sync refund status with the payment provider."
+  },
+  "home.308": {
+   "page": "home",
+   "tag": "b",
+   "text": "Admin workspace"
+  },
+  "home.309": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Associate payout management"
+  },
+  "home.310": {
+   "page": "home",
+   "tag": "p",
+   "text": "Create and manage associate payout records and transfer references."
+  },
+  "home.311": {
+   "page": "home",
+   "tag": "b",
+   "text": "Admin workspace"
+  },
+  "home.312": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Payout reconciliation"
+  },
+  "home.313": {
+   "page": "home",
+   "tag": "p",
+   "text": "Review gross collections, refunds, platform fees, associate net and payout status."
+  },
+  "home.314": {
+   "page": "home",
+   "tag": "b",
+   "text": "Admin workspace"
+  },
+  "home.315": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Referral and incentive ledger"
+  },
+  "home.316": {
+   "page": "home",
+   "tag": "p",
+   "text": "Qualify referrals, set approved rewards and record payout completion."
+  },
+  "home.317": {
+   "page": "home",
+   "tag": "b",
+   "text": "Admin workspace"
+  },
+  "home.318": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Reward withdrawal approvals"
+  },
+  "home.319": {
+   "page": "home",
+   "tag": "p",
+   "text": "Review and approve/reject reward or commission withdrawal requests."
+  },
+  "home.320": {
+   "page": "home",
+   "tag": "b",
+   "text": "Admin workspace"
+  },
+  "home.321": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Operational reports"
+  },
+  "home.322": {
+   "page": "home",
+   "tag": "p",
+   "text": "Generate filtered operational reports and export/share CSV files."
+  },
+  "home.323": {
+   "page": "home",
+   "tag": "b",
+   "text": "Admin workspace"
+  },
+  "home.324": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Attendance reports"
+  },
+  "home.325": {
+   "page": "home",
+   "tag": "p",
+   "text": "Export associate attendance/duty records as CSV."
+  },
+  "home.326": {
+   "page": "home",
+   "tag": "b",
+   "text": "Admin workspace"
+  },
+  "home.327": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Push notification delivery audit"
+  },
+  "home.328": {
+   "page": "home",
+   "tag": "p",
+   "text": "Review recent push gateway delivery outcomes and failures."
+  },
+  "home.329": {
+   "page": "home",
+   "tag": "b",
+   "text": "Admin workspace"
+  },
+  "home.330": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Notification centre"
+  },
+  "home.331": {
+   "page": "home",
+   "tag": "p",
+   "text": "Review admin notifications and mark alerts read."
+  },
+  "home.332": {
+   "page": "home",
+   "tag": "b",
+   "text": "Admin workspace"
+  },
+  "home.333": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Admin staff access control"
+  },
+  "home.334": {
+   "page": "home",
+   "tag": "p",
+   "text": "Create restricted admin staff accounts and configure granular permissions."
+  },
+  "home.335": {
+   "page": "home",
+   "tag": "b",
+   "text": "Admin workspace"
+  },
+  "home.336": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Admin audit trail"
+  },
+  "home.337": {
+   "page": "home",
+   "tag": "p",
+   "text": "Review administrative actions and audit log entries."
+  },
+  "home.338": {
+   "page": "home",
+   "tag": "b",
+   "text": "Admin workspace"
+  },
+  "home.339": {
+   "page": "home",
+   "tag": "h3",
+   "text": "App crash diagnostics"
+  },
+  "home.340": {
+   "page": "home",
+   "tag": "p",
+   "text": "Review redacted client render/crash diagnostics and component stacks."
+  },
+  "home.341": {
+   "page": "home",
+   "tag": "b",
+   "text": "Admin workspace"
+  },
+  "home.342": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Admin profile and account"
+  },
+  "home.343": {
+   "page": "home",
+   "tag": "p",
+   "text": "View and manage administrator account profile and sign-in session."
+  },
+  "home.344": {
+   "page": "home",
+   "tag": "b",
+   "text": "Admin workspace"
+  },
+  "home.345": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Shared platform, trust & support"
+  },
+  "home.346": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Email OTP authentication"
+  },
+  "home.347": {
+   "page": "home",
+   "tag": "p",
+   "text": "Register and sign in using email verification; admin has a separate secure login."
+  },
+  "home.348": {
+   "page": "home",
+   "tag": "b",
+   "text": "Learn more"
+  },
+  "home.349": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Role-based workspaces"
+  },
+  "home.350": {
+   "page": "home",
+   "tag": "p",
+   "text": "Separate Patient, Care Associate and Admin navigation and permissions."
+  },
+  "home.351": {
+   "page": "home",
+   "tag": "b",
+   "text": "Learn more"
+  },
+  "home.352": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Secure online payment verification"
+  },
+  "home.353": {
+   "page": "home",
+   "tag": "p",
+   "text": "Server-side payment verification before a booking is treated as paid/confirmed."
+  },
+  "home.354": {
+   "page": "home",
+   "tag": "b",
+   "text": "Learn more"
+  },
+  "home.355": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Push notifications"
+  },
+  "home.356": {
+   "page": "home",
+   "tag": "p",
+   "text": "Register device notifications and control supported notification preferences."
+  },
+  "home.357": {
+   "page": "home",
+   "tag": "b",
+   "text": "Learn more"
+  },
+  "home.358": {
+   "page": "home",
+   "tag": "h3",
+   "text": "English and Hindi language"
+  },
+  "home.359": {
+   "page": "home",
+   "tag": "p",
+   "text": "Choose the supported app language from profile settings."
+  },
+  "home.360": {
+   "page": "home",
+   "tag": "b",
+   "text": "Learn more"
+  },
+  "home.361": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Privacy and data controls"
+  },
+  "home.362": {
+   "page": "home",
+   "tag": "p",
+   "text": "Manage private records and account-linked data with role-based access."
+  },
+  "home.363": {
+   "page": "home",
+   "tag": "b",
+   "text": "Learn more"
+  },
+  "home.364": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Non-medical service boundary"
+  },
+  "home.365": {
+   "page": "home",
+   "tag": "p",
+   "text": "Care Associates assist with hospital errands and coordination, not medical diagnosis or treatment."
+  },
+  "home.366": {
+   "page": "home",
+   "tag": "b",
+   "text": "Learn more"
+  },
+  "home.367": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Community support initiative"
+  },
+  "home.368": {
+   "page": "home",
+   "tag": "p",
+   "text": "Read about volunteers, direct blood donor connections and direct patient-support connections."
+  },
+  "home.369": {
+   "page": "home",
+   "tag": "b",
+   "text": "Learn more"
+  },
+  "home.370": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Phone and WhatsApp help"
+  },
+  "home.371": {
+   "page": "home",
+   "tag": "p",
+   "text": "Contact the support team using the published phone and WhatsApp channels."
+  },
+  "home.372": {
+   "page": "home",
+   "tag": "b",
+   "text": "Learn more"
+  },
+  "home.373": {
+   "page": "home",
+   "tag": "p",
+   "text": "Feature directory source: current Android app screens and connected backend workflows. Access depends on sign-in, account role, permissions, verification and service availability. The web portal now includes core booking, family, document, support, visit, training, availability, rewards and admin workflows. Some device-specific and advanced operations remain available only in the mobile app. Associate matching uses approved city/hospital coverage and service eligibility. Live GPS/location tracking is not offered. Care Associate does not collect or hold public donations."
+  },
+  "home.374": {
+   "page": "home",
+   "tag": "h2",
+   "text": "Need help at a hospital?"
+  },
+  "home.375": {
+   "page": "home",
+   "tag": "p",
+   "text": "Book online or call us."
+  },
+  "home.376": {
+   "page": "home",
+   "tag": "a",
+   "text": "Book an associate"
+  },
+  "home.377": {
+   "page": "home",
+   "tag": "a",
+   "text": "Call +91 89220 96699"
+  },
+  "home.378": {
+   "page": "home",
+   "tag": "a",
+   "text": "WhatsApp us"
+  },
+  "home.379": {
+   "page": "home",
+   "tag": "a",
+   "text": "Call +1 917 909 4940"
+  },
+  "how-it-works.1": {
+   "page": "how-it-works",
+   "tag": "div",
+   "text": "A clear process"
+  },
+  "how-it-works.2": {
+   "page": "how-it-works",
+   "tag": "h1",
+   "text": "Book, pay, track. That is all."
+  },
+  "how-it-works.3": {
+   "page": "how-it-works",
+   "tag": "p",
+   "text": "Simple, non-medical help for a hospital visit."
+  },
+  "how-it-works.4": {
+   "page": "how-it-works",
+   "tag": "a",
+   "text": "Start a request"
+  },
+  "how-it-works.5": {
+   "page": "how-it-works",
+   "tag": "div",
+   "text": "Before you book"
+  },
+  "how-it-works.6": {
+   "page": "how-it-works",
+   "tag": "h2",
+   "text": "Keep these ready."
+  },
+  "how-it-works.7": {
+   "page": "how-it-works",
+   "tag": "li",
+   "text": "Hospital name and department or counter."
+  },
+  "how-it-works.8": {
+   "page": "how-it-works",
+   "tag": "li",
+   "text": "A phone number we can reach."
+  },
+  "how-it-works.9": {
+   "page": "how-it-works",
+   "tag": "li",
+   "text": "Who is allowed to receive reports or medicines."
+  },
+  "how-it-works.10": {
+   "page": "how-it-works",
+   "tag": "li",
+   "text": "Emergency? Call 112. Do not book."
+  },
+  "how-it-works.11": {
+   "page": "how-it-works",
+   "tag": "h2",
+   "text": "Ready to arrange support?"
+  },
+  "how-it-works.12": {
+   "page": "how-it-works",
+   "tag": "p",
+   "text": "Sign in or create an account to start your request."
+  },
+  "how-it-works.13": {
+   "page": "how-it-works",
+   "tag": "a",
+   "text": "Continue to booking →"
+  },
+  "safety.1": {
+   "page": "safety",
+   "tag": "div",
+   "text": "Safety first"
+  },
+  "safety.2": {
+   "page": "safety",
+   "tag": "h1",
+   "text": "Trust is built through clear boundaries and accountable support."
+  },
+  "safety.3": {
+   "page": "safety",
+   "tag": "p",
+   "text": "We want families to understand what the service does, what it does not do and how to use it responsibly."
+  },
+  "safety.4": {
+   "page": "safety",
+   "tag": "h3",
+   "text": "Non-medical only"
+  },
+  "safety.5": {
+   "page": "safety",
+   "tag": "p",
+   "text": "Associates do not diagnose, prescribe, administer treatment or replace trained clinical staff."
+  },
+  "safety.6": {
+   "page": "safety",
+   "tag": "h3",
+   "text": "Associate review"
+  },
+  "safety.7": {
+   "page": "safety",
+   "tag": "p",
+   "text": "Associate profiles and submitted information may be reviewed by the platform before work is enabled."
+  },
+  "safety.8": {
+   "page": "safety",
+   "tag": "h3",
+   "text": "Payment verification"
+  },
+  "safety.9": {
+   "page": "safety",
+   "tag": "p",
+   "text": "Use only the payment methods shown in the booking flow. Payment status is checked by the platform server."
+  },
+  "safety.10": {
+   "page": "safety",
+   "tag": "div",
+   "text": "For families"
+  },
+  "safety.11": {
+   "page": "safety",
+   "tag": "h2",
+   "text": "Keep patient information protected."
+  },
+  "safety.12": {
+   "page": "safety",
+   "tag": "li",
+   "text": "Share only the information needed to complete the requested task."
+  },
+  "safety.13": {
+   "page": "safety",
+   "tag": "li",
+   "text": "Confirm the authorised recipient before handing over reports, medicines or documents."
+  },
+  "safety.14": {
+   "page": "safety",
+   "tag": "li",
+   "text": "Do not share account passwords or one-time codes with anyone."
+  },
+  "safety.15": {
+   "page": "safety",
+   "tag": "li",
+   "text": "Report suspicious requests or conduct through the support channel."
+  },
+  "safety.16": {
+   "page": "safety",
+   "tag": "li",
+   "text": "Follow hospital rules on patient consent, visitor access and photography."
+  },
+  "safety.17": {
+   "page": "safety",
+   "tag": "div",
+   "text": "Privacy and emergencies"
+  },
+  "safety.18": {
+   "page": "safety",
+   "tag": "h2",
+   "text": "Know when to use emergency services."
+  },
+  "safety.19": {
+   "page": "safety",
+   "tag": "p",
+   "text": "Care Associate is not an emergency response provider. If someone has severe symptoms, is in immediate danger or needs urgent medical attention, contact the hospital emergency department or call 112 in India."
+  },
+  "safety.20": {
+   "page": "safety",
+   "tag": "p",
+   "text": "Do not wait for an associate booking or app response during an emergency. Personal and health information should be shared only with authorised people involved in care."
+  },
+  "safety.21": {
+   "page": "safety",
+   "tag": "h2",
+   "text": "Have a safety or privacy concern?"
+  },
+  "safety.22": {
+   "page": "safety",
+   "tag": "p",
+   "text": "Contact the support team with the booking reference and a clear description of the concern."
+  },
+  "safety.23": {
+   "page": "safety",
+   "tag": "a",
+   "text": "Contact support →"
+  },
+  "services.1": {
+   "page": "services",
+   "tag": "div",
+   "text": "Our services"
+  },
+  "services.2": {
+   "page": "services",
+   "tag": "h1",
+   "text": "Help with the hospital tasks that take time and energy."
+  },
+  "services.3": {
+   "page": "services",
+   "tag": "p",
+   "text": "Care Associate connects families with support for everyday, non-clinical hospital tasks—so patients and caregivers can focus on what matters."
+  },
+  "services.4": {
+   "page": "services",
+   "tag": "a",
+   "text": "Request assistance"
+  },
+  "services.5": {
+   "page": "services",
+   "tag": "a",
+   "text": "How it works"
+  },
+  "services.6": {
+   "page": "services",
+   "tag": "span",
+   "text": "Practical help. Clear updates."
+  },
+  "services.7": {
+   "page": "services",
+   "tag": "div",
+   "text": "What we can help with"
+  },
+  "services.8": {
+   "page": "services",
+   "tag": "h2",
+   "text": "Pick a task"
+  },
+  "services.9": {
+   "page": "services",
+   "tag": "p",
+   "text": "Choose a task based on what your family needs. Exact availability depends on the hospital, city and associate coverage."
+  },
+  "services.10": {
+   "page": "services",
+   "tag": "h3",
+   "text": "Queue & token assistance"
+  },
+  "services.11": {
+   "page": "services",
+   "tag": "p",
+   "text": "Help with token collection, queue coordination and updates when your turn is approaching."
+  },
+  "services.12": {
+   "page": "services",
+   "tag": "h3",
+   "text": "Reports collection"
+  },
+  "services.13": {
+   "page": "services",
+   "tag": "p",
+   "text": "Collection and handover of available lab and diagnostic reports, as instructed by the patient or family."
+  },
+  "services.14": {
+   "page": "services",
+   "tag": "h3",
+   "text": "Patient companion"
+  },
+  "services.15": {
+   "page": "services",
+   "tag": "p",
+   "text": "Non-clinical companionship and help moving between counters or departments when permitted by the hospital."
+  },
+  "services.16": {
+   "page": "services",
+   "tag": "h3",
+   "text": "Medicine pickup"
+  },
+  "services.17": {
+   "page": "services",
+   "tag": "p",
+   "text": "Prescription-based pharmacy collection and handover to the designated family member."
+  },
+  "services.18": {
+   "page": "services",
+   "tag": "h3",
+   "text": "Admission & discharge"
+  },
+  "services.19": {
+   "page": "services",
+   "tag": "p",
+   "text": "Help navigating paperwork, billing desks, document submission and discharge formalities."
+  },
+  "services.20": {
+   "page": "services",
+   "tag": "h3",
+   "text": "Insurance paperwork support"
+  },
+  "services.21": {
+   "page": "services",
+   "tag": "p",
+   "text": "Non-advisory help organising and submitting documents for hospital insurance processes."
+  },
+  "services.22": {
+   "page": "services",
+   "tag": "h3",
+   "text": "Pickup & drop coordination"
+  },
+  "services.23": {
+   "page": "services",
+   "tag": "p",
+   "text": "Coordinate supported pickup or drop requests where the service is available. Transport charges are shown before confirmation."
+  },
+  "services.24": {
+   "page": "services",
+   "tag": "h3",
+   "text": "Family coordination"
+  },
+  "services.25": {
+   "page": "services",
+   "tag": "p",
+   "text": "Keep the designated family contact informed about task progress and handover status."
+  },
+  "services.26": {
+   "page": "services",
+   "tag": "h3",
+   "text": "Other non-clinical tasks"
+  },
+  "services.27": {
+   "page": "services",
+   "tag": "p",
+   "text": "Share the task details so the team can review whether it can be supported safely."
+  },
+  "services.28": {
+   "page": "services",
+   "tag": "div",
+   "text": "Important boundaries"
+  },
+  "services.29": {
+   "page": "services",
+   "tag": "h2",
+   "text": "Support, not medical treatment."
+  },
+  "services.30": {
+   "page": "services",
+   "tag": "p",
+   "text": "Care Associates are not doctors, nurses or emergency responders through this service. They do not diagnose, prescribe, administer treatment or make clinical decisions."
+  },
+  "services.31": {
+   "page": "services",
+   "tag": "li",
+   "text": "Medical decisions remain with qualified healthcare professionals."
+  },
+  "services.32": {
+   "page": "services",
+   "tag": "li",
+   "text": "Tasks must follow hospital rules and patient/family instructions."
+  },
+  "services.33": {
+   "page": "services",
+   "tag": "li",
+   "text": "Some requests may not be available at every hospital or time."
+  },
+  "services.34": {
+   "page": "services",
+   "tag": "h2",
+   "text": "Need help at a hospital?"
+  },
+  "services.35": {
+   "page": "services",
+   "tag": "p",
+   "text": "Share the hospital, city, task and preferred time to start a request."
+  },
+  "services.36": {
+   "page": "services",
+   "tag": "a",
+   "text": "Book an associate →"
+  }
+ },
+ "sliders": {
+  "about": [
+   {
+    "image": "/assets/slides/companion.svg",
+    "title": "Care without the runaround",
+    "caption": "We make hospital visits calmer for patients and their families."
+   },
+   {
+    "image": "/assets/slides/reports.svg",
+    "title": "Reports and paperwork, handled",
+    "caption": "Collect reports, submit forms and follow admission or discharge steps."
+   },
+   {
+    "image": "/assets/slides/medicine.svg",
+    "title": "Medicine pickup, without the rush",
+    "caption": "A verified associate collects prescribed medicines and brings them to you."
+   },
+   {
+    "image": "/assets/slides/companion.svg",
+    "title": "Someone by your side",
+    "caption": "A patient companion stays with you or your family member during the visit."
+   }
+  ],
+  "contact": [
+   {
+    "image": "/assets/slides/medicine.svg",
+    "title": "We are here to help",
+    "caption": "Call, WhatsApp or write to us. Medical emergency? Call 112."
+   },
+   {
+    "image": "/assets/slides/reports.svg",
+    "title": "Reports and paperwork, handled",
+    "caption": "Collect reports, submit forms and follow admission or discharge steps."
+   },
+   {
+    "image": "/assets/slides/medicine.svg",
+    "title": "Medicine pickup, without the rush",
+    "caption": "A verified associate collects prescribed medicines and brings them to you."
+   },
+   {
+    "image": "/assets/slides/companion.svg",
+    "title": "Someone by your side",
+    "caption": "A patient companion stays with you or your family member during the visit."
+   }
+  ],
+  "faq": [
+   {
+    "image": "/assets/slides/queue.svg",
+    "title": "Answers to common questions",
+    "caption": "Everything about booking, payment, safety and support."
+   },
+   {
+    "image": "/assets/slides/reports.svg",
+    "title": "Reports and paperwork, handled",
+    "caption": "Collect reports, submit forms and follow admission or discharge steps."
+   },
+   {
+    "image": "/assets/slides/medicine.svg",
+    "title": "Medicine pickup, without the rush",
+    "caption": "A verified associate collects prescribed medicines and brings them to you."
+   },
+   {
+    "image": "/assets/slides/companion.svg",
+    "title": "Someone by your side",
+    "caption": "A patient companion stays with you or your family member during the visit."
+   }
+  ],
+  "for-associates": [
+   {
+    "image": "/assets/slides/companion.svg",
+    "title": "Earn by helping families",
+    "caption": "Join as a Care Associate at the hospitals you already know."
+   },
+   {
+    "image": "/assets/slides/reports.svg",
+    "title": "Reports and paperwork, handled",
+    "caption": "Collect reports, submit forms and follow admission or discharge steps."
+   },
+   {
+    "image": "/assets/slides/medicine.svg",
+    "title": "Medicine pickup, without the rush",
+    "caption": "A verified associate collects prescribed medicines and brings them to you."
+   },
+   {
+    "image": "/assets/slides/companion.svg",
+    "title": "Someone by your side",
+    "caption": "A patient companion stays with you or your family member during the visit."
+   }
+  ],
+  "foundation": [
+   {
+    "image": "/assets/slides/companion.svg",
+    "title": "Community support",
+    "caption": "Reward donations that help patients and families in need."
+   },
+   {
+    "image": "/assets/slides/reports.svg",
+    "title": "Reports and paperwork, handled",
+    "caption": "Collect reports, submit forms and follow admission or discharge steps."
+   },
+   {
+    "image": "/assets/slides/medicine.svg",
+    "title": "Medicine pickup, without the rush",
+    "caption": "A verified associate collects prescribed medicines and brings them to you."
+   },
+   {
+    "image": "/assets/slides/companion.svg",
+    "title": "Someone by your side",
+    "caption": "A patient companion stays with you or your family member during the visit."
+   }
+  ],
+  "home": [
+   {
+    "image": "/assets/slides/queue.svg",
+    "title": "Hospital visits, made easier",
+    "caption": "Trusted non-medical help for queues, reports, medicine pickup and companionship."
+   },
+   {
+    "image": "/assets/slides/reports.svg",
+    "title": "Reports and paperwork, handled",
+    "caption": "Collect reports, submit forms and follow admission or discharge steps."
+   },
+   {
+    "image": "/assets/slides/medicine.svg",
+    "title": "Medicine pickup, without the rush",
+    "caption": "A verified associate collects prescribed medicines and brings them to you."
+   },
+   {
+    "image": "/assets/slides/companion.svg",
+    "title": "Someone by your side",
+    "caption": "A patient companion stays with you or your family member during the visit."
+   }
+  ],
+  "how-it-works": [
+   {
+    "image": "/assets/slides/reports.svg",
+    "title": "Book, pay, track",
+    "caption": "Choose the task, pay securely and follow every update in your account."
+   },
+   {
+    "image": "/assets/slides/reports.svg",
+    "title": "Reports and paperwork, handled",
+    "caption": "Collect reports, submit forms and follow admission or discharge steps."
+   },
+   {
+    "image": "/assets/slides/medicine.svg",
+    "title": "Medicine pickup, without the rush",
+    "caption": "A verified associate collects prescribed medicines and brings them to you."
+   },
+   {
+    "image": "/assets/slides/companion.svg",
+    "title": "Someone by your side",
+    "caption": "A patient companion stays with you or your family member during the visit."
+   }
+  ],
+  "safety": [
+   {
+    "image": "/assets/slides/reports.svg",
+    "title": "Safety and privacy first",
+    "caption": "Verified associates, clear boundaries and private documents."
+   },
+   {
+    "image": "/assets/slides/reports.svg",
+    "title": "Reports and paperwork, handled",
+    "caption": "Collect reports, submit forms and follow admission or discharge steps."
+   },
+   {
+    "image": "/assets/slides/medicine.svg",
+    "title": "Medicine pickup, without the rush",
+    "caption": "A verified associate collects prescribed medicines and brings them to you."
+   },
+   {
+    "image": "/assets/slides/companion.svg",
+    "title": "Someone by your side",
+    "caption": "A patient companion stays with you or your family member during the visit."
+   }
+  ],
+  "services": [
+   {
+    "image": "/assets/slides/queue.svg",
+    "title": "Seven ways we help at the hospital",
+    "caption": "Queue and token, reports, companion, medicine, admission, insurance and more."
+   },
+   {
+    "image": "/assets/slides/reports.svg",
+    "title": "Reports and paperwork, handled",
+    "caption": "Collect reports, submit forms and follow admission or discharge steps."
+   },
+   {
+    "image": "/assets/slides/medicine.svg",
+    "title": "Medicine pickup, without the rush",
+    "caption": "A verified associate collects prescribed medicines and brings them to you."
+   },
+   {
+    "image": "/assets/slides/companion.svg",
+    "title": "Someone by your side",
+    "caption": "A patient companion stays with you or your family member during the visit."
+   }
+  ]
+ }
+}
