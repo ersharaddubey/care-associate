@@ -130,7 +130,7 @@ const rewardWithdrawalSchema=new mongoose.Schema({
  reviewedAt:Date,
  paidAt:Date
 },{timestamps:true});
-const emailOtpSchema=new mongoose.Schema({email:{type:String,required:true,lowercase:true,trim:true,index:true},purpose:{type:String,required:true,enum:['login','register']},codeHash:{type:String,required:true},attempts:{type:Number,default:0},expiresAt:{type:Date,required:true},consumedAt:Date,createdAt:{type:Date,default:Date.now}},{timestamps:false});
+const emailOtpSchema=new mongoose.Schema({email:{type:String,required:true,lowercase:true,trim:true,index:true},purpose:{type:String,required:true,enum:['login','register','reset']},codeHash:{type:String,required:true},attempts:{type:Number,default:0},expiresAt:{type:Date,required:true},consumedAt:Date,createdAt:{type:Date,default:Date.now}},{timestamps:false});
 emailOtpSchema.index({expiresAt:1},{expireAfterSeconds:0});
 emailOtpSchema.index({email:1,purpose:1,createdAt:-1});
 const rateLimitCounterSchema=new mongoose.Schema({key:{type:String,required:true,unique:true},count:{type:Number,default:0},expiresAt:{type:Date,required:true}},{timestamps:false});
