@@ -130,6 +130,10 @@ function mountEmailAuthRoutes(app, { sign, pub }) {
         return res.json({ token: sign(reviewer), user: pub(reviewer) });
       }
 
+      if (purpose === 'register' || purpose === 'reset') {
+        const password = typeof req.body.password === 'string' ? req.body.password : '';
+        if (password.length < 8 || password.length > 72) return res.status(400).json({ error: 'Password must be 8 to 72 characters long.' });
+      }
       const otp = await EmailOtp.findOne({ email, purpose, consumedAt: null, expiresAt: { $gt: new Date() } }).sort({ createdAt: -1 });
       if (!otp) return res.status(400).json({ error: 'Code expired or not found. Request a new code.' });
       if (otp.attempts >= 5) return res.status(429).json({ error: 'Too many incorrect attempts. Request a new code.' });
