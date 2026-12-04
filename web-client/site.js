@@ -4,8 +4,41 @@
   ready(function () {
     const languageToggle = document.getElementById('languageToggle');
     const translations = new Map([['Services','सेवाएँ'],['How it works','कैसे काम करता है'],['For associates','सहयोगियों के लिए'],['Community','समुदाय'],['Safety','सुरक्षा'],['About','हमारे बारे में'],['Contact','संपर्क'],['Sign in','लॉग इन'],['My dashboard','मेरा डैशबोर्ड'],['Book assistance','मदद बुक करें'],['Hospital Sahayak · non-medical help','अस्पताल सहायक · गैर-चिकित्सीय मदद'],['Hospital Sahayak for queues, reports and medicines.','कतार, रिपोर्ट और दवाइयों के लिए अस्पताल सहायक।'],['Book hospital help','अस्पताल सहायता बुक करें'],['Call for help','मदद के लिए कॉल करें']]);
+    const homeTranslations = new Map([
+      ['What we help with','हम किन कामों में मदद करते हैं'],['Non-medical help only.','केवल गैर-चिकित्सीय सहायता।'],
+      ['Queue & token','कतार और टोकन'],['Queue support, token collection and updates when your turn is near.','कतार में सहायता, टोकन लेना और आपकी बारी आने पर जानकारी।'],
+      ['Medical reports','मेडिकल रिपोर्ट'],['Help collecting diagnostic and lab reports and delivering them to you.','जाँच और लैब रिपोर्ट लेने और आप तक पहुँचाने में सहायता।'],
+      ['Patient companion','मरीज के साथ सहायक'],['A companion for non-clinical tasks and movement between departments.','गैर-चिकित्सीय कामों और विभागों के बीच आने-जाने में साथ।'],
+      ['Medicine pickup','दवाई लाने में सहायता'],['Pickup only against a valid prescription. No medicine substitution, dosage guidance or medical advice; handover is recorded.','वैध पर्चे पर ही दवाई ली जाती है। दवाई बदलना, खुराक बताना या चिकित्सा सलाह देना शामिल नहीं है।'],
+      ['Admission & discharge','भर्ती और छुट्टी'],['Forms, billing counters and hospital file formalities.','फॉर्म, बिलिंग काउंटर और अस्पताल की फाइल संबंधी काम।'],
+      ['Insurance assistance','बीमा संबंधी सहायता'],['Paperwork help only. We are not an insurer, TPA or government body and cannot approve or guarantee coverage.','केवल कागजी प्रक्रिया में मदद। हम बीमा कंपनी, TPA या सरकारी संस्था नहीं हैं।'],
+      ['Know the base price before you book','बुकिंग से पहले शुरुआती कीमत जानें'],['Hourly · Day','प्रति घंटा · दिन'],['Hourly · Night','प्रति घंटा · रात'],['Queue token','कतार टोकन'],
+      ['Find a covered hospital','उपलब्ध अस्पताल खोजें'],['Search the city to see hospitals currently covered by verified Care Associates.','अपने शहर में सत्यापित सहायक द्वारा कवर किए गए अस्पताल खोजें।'],
+      ['Your city','आपका शहर'],['Find hospitals','अस्पताल खोजें'],['Enter your city to check current coverage.','उपलब्धता देखने के लिए अपना शहर लिखें।'],
+      ['Prefer a phone call?','फोन पर बात करना चाहते हैं?'],['Request a callback','वापस कॉल का अनुरोध करें'],['Your name','आपका नाम'],['Mobile number','मोबाइल नंबर'],['Request a call','कॉल का अनुरोध भेजें'],
+      ['Safety & trust','सुरक्षा और भरोसा'],['Safe and accountable','सुरक्षित और जवाबदेह'],['Need help at a hospital?','अस्पताल में मदद चाहिए?'],
+      ['Book hospital help','अस्पताल सहायता बुक करें'],['Call for help','मदद के लिए कॉल करें'],['Booking FAQs','बुकिंग से जुड़े सवाल'],
+      ['Verified identity checks','पहचान का सत्यापन'],['Associates are checked first.','सहयोगियों की पहले जाँच की जाती है।'],
+      ['Clear booking updates','बुकिंग की स्पष्ट जानकारी'],['Status and notes in one place.','स्थिति और जानकारी एक ही जगह।'],
+      ['Secure online payment','सुरक्षित ऑनलाइन भुगतान'],['Verified before confirmation.','पुष्टि से पहले भुगतान सत्यापित होता है।'],
+      ['Non-medical support','गैर-चिकित्सीय सहायता'],['Errands only, never clinical care.','केवल सहायक काम, चिकित्सा उपचार नहीं।']
+    ]);
+    homeTranslations.forEach((v,k)=>translations.set(k,v));
     let hindiMode=false;
-    if(languageToggle) languageToggle.addEventListener('click',()=>{hindiMode=!hindiMode;document.documentElement.lang=hindiMode?'hi':'en';document.querySelectorAll('.navlinks a,.hero.home .eyebrow,.hero.home h1,.hero.home .btn').forEach(el=>{if(!el.dataset.originalText)el.dataset.originalText=el.textContent.trim();const original=el.dataset.originalText;el.textContent=hindiMode?(translations.get(original)||original):original});languageToggle.textContent=hindiMode?'EN':'हिंदी'});
+    if(languageToggle) languageToggle.addEventListener('click',()=>{
+      hindiMode=!hindiMode;
+      document.documentElement.lang=hindiMode?'hi':'en';
+      const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+      const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+      nodes.forEach(node=>{
+        if(!node.caOriginalText)node.caOriginalText=node.nodeValue;
+        const original=node.caOriginalText;
+        const key=original.trim();
+        if(hindiMode&&translations.has(key))node.nodeValue=original.replace(key,translations.get(key));
+        else node.nodeValue=original;
+      });
+      languageToggle.textContent=hindiMode?'EN':'हिंदी';
+    });
     const cityInput=document.getElementById('hospitalCity'), hospitalButton=document.getElementById('findHospitals'), hospitalResults=document.getElementById('hospitalResults');
     if(cityInput&&hospitalButton&&hospitalResults){const findHospitals=async()=>{const city=cityInput.value.trim();if(!city){hospitalResults.textContent='Please enter your city.';cityInput.focus();return}hospitalResults.textContent='Checking verified hospital coverage…';try{const response=await fetch(API+'/api/hospitals?city='+encodeURIComponent(city));if(!response.ok)throw new Error('Coverage could not be checked right now.');const data=await response.json(),items=Array.isArray(data.items)?data.items:[];hospitalResults.textContent=items.length?items.map(x=>x.name).join(' · '):'No verified Care Associate coverage is currently listed for this city. Call India Support to ask about availability.'}catch(error){hospitalResults.textContent=error.message||'Please call India Support to check availability.'}};hospitalButton.addEventListener('click',findHospitals);cityInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();findHospitals()}})}
     const callbackForm=document.getElementById('callbackForm');if(callbackForm)callbackForm.addEventListener('submit',e=>{e.preventDefault();const name=callbackForm.elements.name.value.trim(),phone=callbackForm.elements.phone.value.trim(),message='Please call me back. Name: '+name+'. Mobile: '+phone+'.';window.open('https://wa.me/918922096699?text='+encodeURIComponent(message),'_blank','noopener')});
