@@ -35,7 +35,7 @@ const checks = [
   ['shared header and footer on homepage', home.includes('class="sitehead"') && home.includes('class="sitefoot"')],
   ['shared header and footer on refund policy', read('refund-cancellation.html').includes('class="sitehead"') && read('refund-cancellation.html').includes('class="sitefoot"')],
   ['no public Hindi language toggle', !/languageToggle|language-toggle/.test(home)],
-  ['homepage hero has one primary booking CTA', (home.match(/class="btn" href="\/dashboard\/\?auth=login&amp;next=book"/g) || []).length === 1],
+  ['homepage hero has one primary booking CTA', (() => { const hero = home.slice(home.indexOf('<section class="hero home">'), home.indexOf('<div class="truststrip">')); return (hero.match(/class="btn" href="\/dashboard\/\?auth=login&amp;next=book"/g) || []).length === 1; })()],
   ['homepage has quick FAQs', home.includes('id="home-faq"')],
   ['homepage describes ambulance service', /Ambulance service/.test(home) && home.includes('+91 89220 96699')],
   ['services page explains ambulance availability', services.includes('confirm vehicle availability')],
