@@ -79,8 +79,9 @@ for (const file of fs.readdirSync(pagesDir).filter((f) => f.endsWith('.html')).s
 
   const after = body.includes('id="after-book"') ? '' : partial('after-book');
   const isDashboard = slug === 'dashboard';
+  const isLegalPage = slug === 'privacy-policy' || slug === 'terms';
   let html = include(layout)
-    .replace(/\{\{slider\}\}/g, () => (isDashboard ? '' : sliderHtml(slug)))
+    .replace(/\{\{slider\}\}/g, () => (isDashboard || isLegalPage ? '' : sliderHtml(slug)))
     .replace(/\{\{body\}\}/g, () => body)
     .replace(/\{\{after\}\}/g, () => after);
   html = html.replace(/\{\{api\}\}/g, () => API_URL.replace(/"/g, ''));
