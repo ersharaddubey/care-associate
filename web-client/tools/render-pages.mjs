@@ -79,7 +79,7 @@ for (const file of fs.readdirSync(pagesDir).filter((f) => f.endsWith('.html')).s
 
   const after = body.includes('id="after-book"') ? '' : partial('after-book');
   const isDashboard = slug === 'dashboard';
-  const isLegalPage = slug === 'privacy-policy' || slug === 'terms';
+  const isLegalPage = slug === 'privacy-policy' || slug === 'terms' || slug === 'refund-cancellation';
   let html = include(layout)
     .replace(/\{\{slider\}\}/g, () => (isDashboard || isLegalPage || slug === 'home' ? '' : sliderHtml(slug)))
     .replace(/\{\{body\}\}/g, () => body)
@@ -116,7 +116,7 @@ for (const file of fs.readdirSync(pagesDir).filter((f) => f.endsWith('.html')).s
   if (!isDashboard) globalDone = true;
   html = dom.toString();
 
-  const out = slug === 'home' ? 'home.html' : isDashboard ? 'index.html' : slug === 'privacy-policy' || slug === 'terms' ? `${slug === 'privacy-policy' ? 'privacy-policy' : 'terms'}.html` : `pages/${slug}/index.html`;
+  const out = slug === 'home' ? 'home.html' : isDashboard ? 'index.html' : ['privacy-policy', 'terms', 'refund-cancellation'].includes(slug) ? `${slug}.html` : `pages/${slug}/index.html`;
   fs.mkdirSync(path.dirname(path.join(root, out)), { recursive: true });
   fs.writeFileSync(path.join(root, out), html + '\n');
   console.log('rendered', out);
