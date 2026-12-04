@@ -109,7 +109,10 @@
         d.addEventListener('click', () => { show(k); restart(); }); dots.append(d);
       });
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const restart = () => { clearInterval(root._timer); if (!reduce && slides.length > 1) root._timer = setInterval(() => { if (!root.matches(':hover') && !root.contains(document.activeElement)) show(i + 1); }, 6000); };
+      const pause = root.querySelector('.slider-pause');
+      let paused = false;
+      const restart = () => { clearInterval(root._timer); if (!reduce && !paused && slides.length > 1) root._timer = setInterval(() => { if (!root.matches(':hover') && !root.contains(document.activeElement)) show(i + 1); }, 6000); };
+      if (pause) pause.addEventListener('click', () => { paused = !paused; pause.setAttribute('aria-pressed', String(paused)); pause.textContent = paused ? 'Play' : 'Pause'; pause.setAttribute('aria-label', paused ? 'Resume automatic slides' : 'Pause automatic slides'); restart(); });
       root.querySelector('.prev').onclick = () => { show(i - 1); restart(); };
       root.querySelector('.next').onclick = () => { show(i + 1); restart(); };
       let x0 = null;
@@ -140,7 +143,7 @@
     if (!groups.length) return;
     const labels = {};
     filters.forEach((f) => { labels[f.dataset.filter] = f.textContent.trim(); });
-    let active = 'start';
+    let active = location.pathname.replace(/\/+$/, '') === '/features' ? 'all' : 'start';
     function apply() {
       const q = (search && search.value || '').trim().toLowerCase();
       let shown = 0;
