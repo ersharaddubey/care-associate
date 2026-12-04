@@ -266,7 +266,7 @@ app.post('/api/auth/password/login', rateLimit({scope:'password-login',limit:10,
   const email = cleanText(req.body.email, 254).toLowerCase();
   const password = typeof req.body.password === 'string' ? req.body.password : '';
   const role = req.body.role;
-  if (!/^[^\s@]+@[^\s@]+\\.[^\s@]+$/.test(email) || !password) throw new Error('Enter your registered email and password.');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !password) throw new Error('Enter your registered email and password.');
   const user = await User.findOne({ email, emailVerified: true });
   if (!user || !['patient','helper'].includes(user.role) || !(await bcrypt.compare(password, user.password || ''))) {
     throw new Error('Incorrect email or password.');
