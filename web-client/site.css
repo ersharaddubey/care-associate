@@ -433,3 +433,11 @@ a.contact-card:hover { border-color: #bcd3e4; }
 
 /* Patient-first homepage improvements */
 .hero-assurance,.price-note,.callback-note{color:var(--muted);font-size:.92rem;margin-top:14px}.hero-assurance{font-weight:650}.hospital-finder{max-width:760px;padding:26px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-sm)}.hospital-finder label,.callback-form label{display:block;margin:0 0 7px;color:var(--navy);font-weight:750}.hospital-search-row{display:flex;gap:10px;flex-wrap:wrap}.hospital-search-row input,.callback-form input{min-width:0;flex:1;padding:14px 15px;border:1px solid #b8cbd8;border-radius:11px;font:inherit;color:var(--ink);background:#fff}#hospitalResults{margin:14px 0 0;color:var(--muted);font-weight:600}.callback-panel{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;padding:clamp(24px,4vw,48px);background:linear-gradient(130deg,#fff,#edf6f8);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}.callback-panel h2{margin-bottom:12px}.callback-panel p{color:var(--muted)}.callback-form{display:grid;gap:8px;padding:22px;background:#fff;border:1px solid var(--line);border-radius:16px}.callback-form .btn{min-height:48px;margin-top:8px}.language-toggle{min-height:44px;padding:8px 13px;border:1px solid #b7cfe2;border-radius:10px;background:#fff;color:var(--navy);font:700 14px var(--font-body);cursor:pointer}@media(max-width:700px){.callback-panel{grid-template-columns:1fr}.hospital-search-row{display:grid}.hospital-search-row .btn{width:100%}.language-toggle{width:100%}}
+
+
+/* Larger controls and explicit consent layout for accessibility */
+.btn{min-height:48px;font-size:16px}
+button:not(.filter-btn):not(.slider-btn):not(.slider-pause){min-height:44px}
+.consent-row{display:flex;align-items:flex-start;gap:10px;padding:14px;border:1px solid var(--line);border-radius:12px;background:#f5f9fb;color:var(--ink);font-size:14px;line-height:1.55}
+.consent-row input[type=checkbox]{width:20px;height:20px;min-width:20px;margin:2px 0 0;accent-color:var(--teal)}
+.consent-row a{color:var(--teal);font-weight:750;text-decoration:underline}
