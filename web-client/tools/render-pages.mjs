@@ -77,8 +77,8 @@ for (const file of fs.readdirSync(pagesDir).filter((f) => f.endsWith('.html')).s
   if (!title || !description) throw new Error(`${file}: missing <!--title:--> or <!--description:-->`);
   body = body.replace(/<!--\s*(title|description):[\s\S]*?-->\s*/g, '').trim();
 
-  const after = body.includes('id="after-book"') ? '' : partial('after-book');
   const isDashboard = slug === 'dashboard';
+  const after = isDashboard || body.includes('id="after-book"') ? '' : partial('after-book');
   const isLegalPage = slug === 'privacy-policy' || slug === 'terms' || slug === 'refund-cancellation';
   let html = include(layout)
     .replace(/\{\{slider\}\}/g, () => (isDashboard || isLegalPage || slug === 'home' ? '' : sliderHtml(slug)))
