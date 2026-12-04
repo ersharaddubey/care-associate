@@ -26,4 +26,6 @@ VITE_API_URL="${VITE_API_URL:-https://server-beryl-three-35.vercel.app}" \
 mkdir -p "$DIST/admin"
 cp "$DIST/dashboard/index.html" "$DIST/admin/index.html"
 
+node tools/verify-build.mjs
+
 echo "Done. Deploy the folder: $DIST"
