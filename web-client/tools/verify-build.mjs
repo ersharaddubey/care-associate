@@ -5,11 +5,11 @@ import path from 'node:path';
 const root = path.resolve(process.cwd(), '..', 'dist');
 const required = [
   'index.html',
-  'pages/services/index.html',
-  'pages/safety/index.html',
-  'pages/faq/index.html',
-  'pages/contact/index.html',
-  'pages/how-it-works/index.html',
+  'services/index.html',
+  'safety/index.html',
+  'faq/index.html',
+  'contact/index.html',
+  'how-it-works/index.html',
   'terms.html',
   'privacy-policy.html',
   'refund-cancellation.html',
@@ -25,10 +25,10 @@ if (process.exitCode) process.exit();
 
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 const home = read('index.html');
-const services = read('pages/services/index.html');
-const safety = read('pages/safety/index.html');
-const faq = read('pages/faq/index.html');
-const contact = read('pages/contact/index.html');
+const services = read('services/index.html');
+const safety = read('safety/index.html');
+const faq = read('faq/index.html');
+const contact = read('contact/index.html');
 const terms = read('terms.html');
 const features = read('features/index.html');
 const checks = [
