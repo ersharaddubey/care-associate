@@ -126,7 +126,8 @@ main { display: block; min-height: 55vh; }
 .topbar span, .topbar a { display: inline-flex; align-items: center; gap: 8px; }
 .topbar a { text-decoration: none; color: #fff; font-weight: 600; }
 .topbar a:hover { text-decoration: underline; }
-.topbar-right { gap: 22px; }
+.topbar-right { gap: 12px; }
+.topbar-ambulance { white-space: nowrap; }
 .topbar .emergency { color: #ffd2d2; font-weight: 700; }
 .topbar .emergency b { color: #fff; }
 
@@ -373,7 +374,8 @@ a.contact-card:hover { border-color: #bcd3e4; }
   .logo { font-size: 21px; }
   .logo-mark { width: 36px; height: 36px; font-size: 20px; }
   .topbar-right { gap: 14px; font-size: 12px; }
-  .topbar-right .topbar-phone { display: none; }
+  .topbar-right { justify-content: center; width: 100%; }
+  .topbar-ambulance { font-size: 12px; }
   .grid2, .grid3, .grid4, .action-grid, .how, .truststrip .wrap { grid-template-columns: 1fr; }
   .footgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
   .footgrid .footbrand { grid-column: 1 / -1; }
@@ -432,7 +434,7 @@ a.contact-card:hover { border-color: #bcd3e4; }
 @media(max-width:620px){.legal-hero{padding:38px 0 34px}.legal-section{padding-top:30px}.legal-content{padding:22px 19px;border-radius:16px}.legal-content h2{font-size:1.16rem;margin-top:28px}.legal-content p,.legal-content li{font-size:.94rem}.legal-aside{padding:19px}}
 
 /* Patient-first homepage improvements */
-.hero-assurance,.price-note,.callback-note{color:var(--muted);font-size:.92rem;margin-top:14px}.hero-assurance{font-weight:650}.hospital-finder{max-width:760px;padding:26px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-sm)}.hospital-finder label,.callback-form label{display:block;margin:0 0 7px;color:var(--navy);font-weight:750}.hospital-search-row{display:flex;gap:10px;flex-wrap:wrap}.hospital-search-row input,.callback-form input{min-width:0;flex:1;padding:14px 15px;border:1px solid #b8cbd8;border-radius:11px;font:inherit;color:var(--ink);background:#fff}#hospitalResults{margin:14px 0 0;color:var(--muted);font-weight:600}.callback-panel{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;padding:clamp(24px,4vw,48px);background:linear-gradient(130deg,#fff,#edf6f8);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}.callback-panel h2{margin-bottom:12px}.callback-panel p{color:var(--muted)}.callback-form{display:grid;gap:8px;padding:22px;background:#fff;border:1px solid var(--line);border-radius:16px}.callback-form .btn{min-height:48px;margin-top:8px}.language-toggle{min-height:44px;padding:8px 13px;border:1px solid #b7cfe2;border-radius:10px;background:#fff;color:var(--navy);font:700 14px var(--font-body);cursor:pointer}@media(max-width:700px){.callback-panel{grid-template-columns:1fr}.hospital-search-row{display:grid}.hospital-search-row .btn{width:100%}.language-toggle{width:100%}}
+.hero-assurance,.price-note,.callback-note{color:var(--muted);font-size:.92rem;margin-top:14px}.hero-assurance{font-weight:650}.hospital-finder{max-width:760px;padding:26px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-sm)}.hospital-finder label,.callback-form label{display:block;margin:0 0 7px;color:var(--navy);font-weight:750}.hospital-search-row{display:flex;gap:10px;flex-wrap:wrap}.hospital-search-row input,.callback-form input{min-width:0;flex:1;padding:14px 15px;border:1px solid #b8cbd8;border-radius:11px;font:inherit;color:var(--ink);background:#fff}#hospitalResults{margin:14px 0 0;color:var(--muted);font-weight:600}.callback-panel{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;padding:clamp(24px,4vw,48px);background:linear-gradient(130deg,#fff,#edf6f8);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}.callback-panel h2{margin-bottom:12px}.callback-panel p{color:var(--muted)}.callback-form{display:grid;gap:8px;padding:22px;background:#fff;border:1px solid var(--line);border-radius:16px}.callback-form .btn{min-height:48px;margin-top:8px}@media(max-width:700px){.callback-panel{grid-template-columns:1fr}.hospital-search-row{display:grid}.hospital-search-row .btn{width:100%}}
 
 
 /* Larger controls and explicit consent layout for accessibility */
