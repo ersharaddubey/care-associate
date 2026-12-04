@@ -14,6 +14,7 @@ mkdir -p "$DIST"
 cp home.html "$DIST/index.html"
 cp icon.svg favicon.svg site.css site.js "$DIST/"
 cp -R pages/* "$DIST/"
+cp ../docs/privacy-policy.html ../docs/terms.html ../docs/refund-cancellation.html "$DIST/"
 cp content.default.json "$DIST/content.json"
 cp -R assets "$DIST/assets"
 
