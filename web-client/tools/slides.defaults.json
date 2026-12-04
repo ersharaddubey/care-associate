@@ -11,7 +11,7 @@
     "foundation": { "image": "/assets/slides/companion.svg", "title": "Community support", "caption": "Reward donations that help patients and families in need." },
     "safety": { "image": "/assets/slides/reports.svg", "title": "Safety and privacy first", "caption": "Verified associates, clear boundaries and private documents." },
     "about": { "image": "/assets/slides/companion.svg", "title": "Care without the runaround", "caption": "We make hospital visits calmer for patients and their families." },
-    "contact": { "image": "/assets/slides/medicine.svg", "title": "We are here to help", "caption": "Call, WhatsApp or write to us. Medical emergency? Call 112." },
+    "contact": { "image": "/assets/slides/medicine.svg", "title": "We are here to help", "caption": "Call our team to request ambulance arrangements and confirm availability. For immediate emergencies, call 112." },
     "faq": { "image": "/assets/slides/queue.svg", "title": "Answers to common questions", "caption": "Everything about booking, payment, safety and support." }
   },
   "last": { "image": "/assets/slides/companion.svg", "title": "Someone by your side", "caption": "A patient companion stays with you or your family member during the visit." }
