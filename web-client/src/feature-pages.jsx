@@ -40,19 +40,20 @@ function SimpleRecords({api,msg,page,user,onUserChange}){
 
 
 
-function VisitTools({api,msg,user}){
+function VisitTools({api,msg,user,bookingId,onBack}){
  const [rows,R]=useState([]),[selected,S]=useState(null),[visit,V]=useState(null),[chat,C]=useState([]),[message,M]=useState(''),[eta,E]=useState('30'),[note,N]=useState(''),[rating,G]=useState('5'),[comment,Q]=useState(''),[rescheduleAt,RS]=useState('');
- const load=()=>api('/bookings/mine').then(R).catch(e=>msg(e.message));useEffect(()=>{load()},[]);
+ const load=()=>api('/bookings/mine').then(data=>{R(data);return data}).catch(e=>{msg(e.message);return []});
  const open=async b=>{S(b);N('');try{const v=await api('/bookings/'+b._id+'/visit');V(v);N(v.handoverNote||'')}catch(e){V(null)}try{C(await api('/bookings/'+b._id+'/chat'))}catch(e){C([])}};
+ useEffect(()=>{load().then(data=>{if(bookingId){const match=data.find(x=>String(x._id)===String(bookingId));if(match)open(match);else msg('Booking not found in your account.')}})},[bookingId]);
  const act=async(path,body,label)=>{try{await api(path,'POST',body||{});msg(label);await load();if(selected){const fresh=(await api('/bookings/mine')).find(x=>x._id===selected._id);if(fresh){S(fresh);try{V(await api('/bookings/'+fresh._id+'/visit'))}catch{}}}}catch(e){msg(e.message)}};
  const checklist=[['arrival_confirmed','Arrival confirmed'],['identity_confirmed','Patient identity confirmed'],['task_completed','Agreed task completed'],['belongings_returned','Documents and belongings returned'],['handover_completed','Handover completed']];
  const toggle=async(key,checked)=>{try{const r=await api('/bookings/'+selected._id+'/visit/checklist','PATCH',{key,checked});V(v=>({...v,checklist:r.checklist}))}catch(e){msg(e.message)}};
  const send=async()=>{try{const r=await api('/bookings/'+selected._id+'/chat','POST',{text:message});C(old=>[...old,r]);M('')}catch(e){msg(e.message)}};
  const saveNote=async()=>{try{const r=await api('/bookings/'+selected._id+'/visit/handover','PATCH',{note});V(v=>({...v,handoverNote:r.handoverNote}));msg('Handover saved')}catch(e){msg(e.message)}};
  const review=async()=>{try{await api('/bookings/'+selected._id+'/review','POST',{rating:Number(rating),comment});msg('Review submitted');load()}catch(e){msg(e.message)}};
- if(!selected)return <Panel title={user?.role==='helper'?'Visit & safety workflow':'Visit updates'} actions={<button onClick={load}>Refresh</button>}>{rows.map(b=><article key={b._id}><div><b>{b.hospital} · {b.service}</b><p>{b.status} · {when(b.startTime)}</p></div><button onClick={()=>open(b)}>Open visit</button></article>)}{!rows.length&&<Empty/>}</Panel>;
+ if(!selected)return <Panel title="Visit details" actions={<button onClick={onBack}>Back to bookings</button>}><p className="empty">Choose a booking from My bookings or My jobs to open its visit details.</p></Panel>;
  const b=selected,helper=user?.role==='helper';
- return <Panel title={'Booking · '+b.hospital} actions={<button onClick={()=>S(null)}>All bookings</button>}>
+ return <Panel title={'Booking · '+b.hospital} actions={<button onClick={onBack}>Back to bookings</button>}>
   <p>Status: <b>{b.status}</b> · {when(b.startTime)}</p>
   {helper&&b.status==='accepted'&&<><label className="feature-field">Arrival ETA (minutes)<input type="number" min="1" max="600" value={eta} onChange={e=>E(e.target.value)}/></label><button onClick={()=>act('/bookings/'+b._id+'/eta',{minutes:Number(eta)},'ETA shared with patient')}>Share ETA</button><button onClick={()=>act('/bookings/'+b._id+'/on-the-way',{},'Marked on the way')}>Mark on the way</button><button onClick={()=>act('/bookings/'+b._id+'/start',{},'Duty started')}>Start duty</button></>}
   {helper&&b.status==='on_the_way'&&<button onClick={()=>act('/bookings/'+b._id+'/start',{},'Duty started')}>Start duty</button>}
@@ -168,7 +169,7 @@ function AdminPage({page,api,msg,openFile}){
  {!rows.length&&<pre className="data-preview">{data?JSON.stringify(data,null,2):'Loading…'}</pre>}</Panel>
 }
 
-export default function FeaturePage({page,user,api,msg,onUserChange,openFile}){
+export default function FeaturePage({page,user,api,msg,onUserChange,openFile,bookingId,onBack}){
  if(page==='profile')return <Profile user={user} api={api} msg={msg} onUserChange={onUserChange}/>;
  if(page==='family'&&user?.role==='patient')return <PatientTools api={api} msg={msg}/>;
  if(page==='emergency'&&user?.role==='admin')return <AdminPage page="emergency" api={api} msg={msg} openFile={openFile}/>;
@@ -176,7 +177,7 @@ export default function FeaturePage({page,user,api,msg,onUserChange,openFile}){
  if(page==='documents'&&user?.role==='admin')return <AdminPage page="documents" api={api} msg={msg} openFile={openFile}/>;
  if(page==='documents'&&user?.role!=='admin')return <Documents api={api} msg={msg} user={user} openFile={openFile}/>;
  if(page==='calendar'&&user?.role==='helper')return <AvailabilityTools user={user} api={api} msg={msg} onUserChange={onUserChange}/>;
- if(page==='visit')return <VisitTools api={api} msg={msg} user={user}/>;
+ if(page==='visit')return <VisitTools api={api} msg={msg} user={user} bookingId={bookingId} onBack={onBack}/>;
  if(page==='training'&&user?.role==='helper')return <TrainingCentre api={api} msg={msg}/>;
  if(page==='support'&&user?.role==='admin')return <AdminSupport api={api} msg={msg}/>;
  if(page==='support')return <Support api={api} msg={msg}/>;
