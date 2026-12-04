@@ -8,6 +8,7 @@ DIST="$ROOT/dist"
 
 npm install --no-audit --no-fund
 node tools/render-pages.mjs
+# Public legal pages, including refund-cancellation, are generated from shared-layout templates.
 
 rm -rf "$DIST"
 mkdir -p "$DIST"
