@@ -105,7 +105,7 @@ function Documents({api,msg,user,openFile}){
    <label className="feature-field">Expiry date (optional)<input type="date" value={expiry} onChange={e=>E(e.target.value)}/></label>
    <label className="feature-field consent-row"><input type="checkbox" checked={consent} onChange={e=>SC(e.target.checked)}/> I am the patient or authorised to share this document. I consent to Care Associate using it only to coordinate the selected non-medical service, subject to the <a href="/privacy-policy.html" target="_blank" rel="noreferrer">Privacy Policy</a>.</label>
    <input id="ca-document-file" type="file" accept="image/jpeg,image/png" hidden onChange={e=>upload(e.target.files?.[0])}/>
-   <button className="primary" disabled={busy||!title.trim()}>{busy?'Uploading…':'Choose file & upload'}</button>
+   <button className="primary" disabled={busy||!title.trim()||!consent}>{busy?'Uploading…':'Choose file & upload'}</button>
   </form>
   <h3>Uploaded documents</h3>{items.map(x=><article key={x.id}><div><b>{x.title}</b><p>{x.category.replace('_',' ')} · {x.reviewStatus} · {when(x.createdAt)}</p>{x.expiryAt&&<small>Expires {when(x.expiryAt)}</small>}{x.reviewNote&&<p>{x.reviewNote}</p>}</div><div><button onClick={()=>openFile?.('/documents/'+x.id+'/file')}>View</button><button onClick={()=>remove(x.id)}>Delete</button></div></article>)}{!items.length&&<Empty/>}
  </Panel>
