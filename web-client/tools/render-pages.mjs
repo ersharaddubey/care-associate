@@ -29,7 +29,7 @@ const API_URL = (process.env.VITE_API_URL || 'https://server-beryl-three-35.verc
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const include = (str) => str.replace(/\{\{>\s*([\w-]+)\s*\}\}/g, (_, n) => include(partial(n)));
 
-const PAGE_NAMES = { home: 'Home', services: 'Services', 'how-it-works': 'How it works', 'for-associates': 'For associates', foundation: 'Community', safety: 'Safety', about: 'About', contact: 'Contact', faq: 'FAQ', features: 'Features' };
+const PAGE_NAMES = { 'privacy-policy': 'Privacy Policy', terms: 'Terms of Use', home: 'Home', services: 'Services', 'how-it-works': 'How it works', 'for-associates': 'For associates', foundation: 'Community', safety: 'Safety', about: 'About', contact: 'Contact', faq: 'FAQ', features: 'Features' };
 const content = { version: 1, pages: [{ id: 'global', name: 'Header, footer & steps (all pages)' }], fields: {}, sliders: {} };
 
 /* ---- slider ---- */
@@ -115,7 +115,7 @@ for (const file of fs.readdirSync(pagesDir).filter((f) => f.endsWith('.html')).s
   if (!isDashboard) globalDone = true;
   html = dom.toString();
 
-  const out = slug === 'home' ? 'home.html' : isDashboard ? 'index.html' : `pages/${slug}/index.html`;
+  const out = slug === 'home' ? 'home.html' : isDashboard ? 'index.html' : slug === 'privacy-policy' || slug === 'terms' ? `${slug === 'privacy-policy' ? 'privacy-policy' : 'terms'}.html` : `pages/${slug}/index.html`;
   fs.mkdirSync(path.dirname(path.join(root, out)), { recursive: true });
   fs.writeFileSync(path.join(root, out), html + '\n');
   console.log('rendered', out);
