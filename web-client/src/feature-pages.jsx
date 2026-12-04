@@ -92,9 +92,9 @@ function AvailabilityTools({user,api,msg,onUserChange}){
  </Panel>
 }
 function Documents({api,msg,user,openFile}){
- const [items,D]=useState([]),[title,T]=useState(''),[category,C]=useState('medical_report'),[expiry,E]=useState(''),[busy,B]=useState(false);
+ const [items,D]=useState([]),[title,T]=useState(''),[category,C]=useState('medical_report'),[expiry,E]=useState(''),[busy,B]=useState(false),[consent,SC]=useState(false);
  const load=()=>api('/documents').then(x=>D(x.items||[])).catch(e=>msg(e.message));useEffect(()=>{load()},[]);
- const upload=async file=>{if(!file)return;if(!['image/jpeg','image/png'].includes(file.type)){msg('Only JPG and PNG are supported');return}if(file.size>5*1024*1024){msg('Document must be smaller than 5 MB');return}
+ const upload=async file=>{if(!file)return;if(!consent){msg('Please confirm that you are authorised to share this document for the selected service.');return}if(!['image/jpeg','image/png'].includes(file.type)){msg('Only JPG and PNG are supported');return}if(file.size>5*1024*1024){msg('Document must be smaller than 5 MB');return}
   const reader=new FileReader();reader.onload=async()=>{B(true);try{await api('/documents','POST',{title,category,image:reader.result,expiryDate:expiry||undefined});T('');E('');await load();msg('Document uploaded securely')}catch(e){msg(e.message)}finally{B(false)}};reader.readAsDataURL(file)};
  const remove=async id=>{if(!confirm('Delete this private document?'))return;try{await api('/documents/'+id,'DELETE');load();msg('Document deleted')}catch(e){msg(e.message)}};
  return <Panel title="Private document vault" actions={<button onClick={load}>Refresh</button>}>
@@ -103,6 +103,7 @@ function Documents({api,msg,user,openFile}){
    <Field label="Document title" required value={title} onChange={e=>T(e.target.value)}/>
    <label className="feature-field">Category<select value={category} onChange={e=>C(e.target.value)}>{[['medical_report','Medical report'],['prescription','Prescription'],['insurance','Insurance'],['identity','Identity'],['certificate','Certificate'],['other','Other']].map(([v,l])=><option key={v} value={v}>{l}</option>)}</select></label>
    <label className="feature-field">Expiry date (optional)<input type="date" value={expiry} onChange={e=>E(e.target.value)}/></label>
+   <label className="feature-field consent-row"><input type="checkbox" checked={consent} onChange={e=>SC(e.target.checked)}/> I am the patient or authorised to share this document. I consent to Care Associate using it only to coordinate the selected non-medical service, subject to the <a href="/privacy-policy.html" target="_blank" rel="noreferrer">Privacy Policy</a>.</label>
    <input id="ca-document-file" type="file" accept="image/jpeg,image/png" hidden onChange={e=>upload(e.target.files?.[0])}/>
    <button className="primary" disabled={busy||!title.trim()}>{busy?'Uploading…':'Choose file & upload'}</button>
   </form>
