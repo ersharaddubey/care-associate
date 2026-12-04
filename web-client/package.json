@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "build": "vite build",
+    "build": "bash build.sh",
     "render": "node tools/render-pages.mjs"
   },
   "dependencies": {
