@@ -1,4 +1,5 @@
 const crypto = require('crypto');
+const bcrypt = require('bcryptjs');
 const nodemailer = require('nodemailer');
 const { User, EmailOtp, Referral } = require('./models');
 
@@ -24,7 +25,7 @@ function mountEmailAuthRoutes(app, { sign, pub }) {
   app.post('/api/auth/email/request', async (req, res) => {
     try {
       const email = emailOf(req.body.email);
-      const purpose = req.body.purpose === 'register' ? 'register' : req.body.purpose === 'login' ? 'login' : '';
+      const purpose = ['register','login','reset'].includes(req.body.purpose) ? req.body.purpose : '';
       if (!validEmail(email) || !purpose) return res.status(400).json({ error: 'Enter a valid email address.' });
       // Google Play reviewer access: a dedicated, environment-configured patient
       // account can request a reusable demo code without sending an email.
@@ -36,7 +37,7 @@ function mountEmailAuthRoutes(app, { sign, pub }) {
       }
       const existing = await User.findOne({ email }).select('_id role emailVerified');
       if (purpose === 'register' && existing) return res.status(409).json({ error: 'This email is already registered. Please log in.' });
-      if (purpose === 'login' && (!existing || !existing.emailVerified || !['patient','helper'].includes(existing.role))) {
+      if ((purpose === 'login' || purpose === 'reset') && (!existing || !existing.emailVerified || !['patient','helper'].includes(existing.role))) {
         return res.json({ sent: true, message: 'If an account exists for this email, a verification code has been sent.' });
       }
       const recent = await EmailOtp.findOne({ email, purpose, createdAt: { $gt: new Date(Date.now() - 60 * 1000) }, consumedAt: null }).sort({ createdAt: -1 }).lean();
@@ -65,7 +66,7 @@ function mountEmailAuthRoutes(app, { sign, pub }) {
   app.post('/api/auth/email/verify', async (req, res) => {
     try {
       const email = emailOf(req.body.email);
-      const purpose = req.body.purpose === 'register' ? 'register' : 'login';
+      const purpose = ['register','login','reset'].includes(req.body.purpose) ? req.body.purpose : 'login';
       const code = clean(req.body.otp, 6);
       if (!validEmail(email) || !/^\d{6}$/.test(code)) return res.status(400).json({ error: 'Enter the email and 6-digit verification code.' });
       // Reusable reviewer code is enabled only for the exact email configured
@@ -141,6 +142,17 @@ function mountEmailAuthRoutes(app, { sign, pub }) {
       const consumed = await EmailOtp.findOneAndUpdate({ _id: otp._id, consumedAt: null }, { $set: { consumedAt: new Date() } }, { new: true });
       if (!consumed) return res.status(409).json({ error: 'This code has already been used. Request a new code.' });
 
+      if (purpose === 'reset') {
+        const password = typeof req.body.password === 'string' ? req.body.password : '';
+        if (password.length < 8 || password.length > 72) return res.status(400).json({ error: 'Password must be 8 to 72 characters long.' });
+        const user = await User.findOne({ email, emailVerified: true });
+        if (!user || !['patient','helper'].includes(user.role)) return res.status(404).json({ error: 'No Patient or Care Associate account found for this email.' });
+        if (user.isSuspended) return res.status(403).json({ error: 'Your account is suspended. Contact support.' });
+        user.password = await bcrypt.hash(password, 12);
+        await user.save();
+        return res.json({ passwordUpdated: true, message: 'Password updated successfully. Please sign in with your new password.' });
+      }
+
       if (purpose === 'login') {
         const user = await User.findOne({ email, emailVerified: true });
         if (!user || !['patient','helper'].includes(user.role)) return res.status(404).json({ error: 'No Patient or Care Associate account found for this email.' });
@@ -159,6 +171,8 @@ function mountEmailAuthRoutes(app, { sign, pub }) {
       const upiId = clean(req.body.upiId, 120);
       const hospitalCoverage = role === 'helper' && Array.isArray(req.body.hospitalCoverage) ? req.body.hospitalCoverage.slice(0,30).map(h=>({name:clean(h.hospital,160),nameKey:clean(h.hospital,160).toLowerCase(),city:clean(h.city,80).toLowerCase()})).filter(h=>h.name&&h.city) : [];
       const referralCode = clean(req.body.referralCode, 20).toUpperCase();
+      const password = typeof req.body.password === 'string' ? req.body.password : '';
+      if (password.length < 8 || password.length > 72) return res.status(400).json({ error: 'Password must be 8 to 72 characters long.' });
       const UPI_RE = /^[a-zA-Z0-9.\-_]{2,256}@[a-zA-Z]{2,64}$/;
       if (!name || !phone || !city) return res.status(400).json({ error: 'Please fill in your name, mobile number and city.' });
       if (!['patient','helper'].includes(role)) return res.status(400).json({ error: 'Invalid account type.' });
@@ -174,7 +188,7 @@ function mountEmailAuthRoutes(app, { sign, pub }) {
       const ownReferralCode = 'CA' + crypto.randomBytes(5).toString('hex').toUpperCase();
       const ownCouponCode = 'SAVE' + crypto.randomBytes(4).toString('hex').toUpperCase();
       const user = await User.create({
-        name, phone, email, emailVerified: true, city, role,
+        name, phone, email, emailVerified: true, city, role, password: await bcrypt.hash(password, 12),
         upiId: role === 'helper' ? upiId : undefined,
         hospitalCoverage: role === 'helper' ? hospitalCoverage : [],
         referralCode: ownReferralCode, permanentCouponCode: ownCouponCode,
