@@ -1,0 +1,54 @@
+#!/usr/bin/env node
+import fs from 'node:fs';
+import path from 'node:path';
+
+const root = path.resolve(process.cwd(), '..', 'dist');
+const required = [
+  'index.html',
+  'pages/services/index.html',
+  'pages/safety/index.html',
+  'pages/faq/index.html',
+  'pages/contact/index.html',
+  'pages/how-it-works/index.html',
+  'terms.html',
+  'privacy-policy.html',
+  'refund-cancellation.html',
+  'features/index.html',
+  'dashboard/index.html',
+  'admin/index.html'
+];
+const fail = (message) => { console.error('Build audit failed:', message); process.exitCode = 1; };
+for (const file of required) {
+  if (!fs.existsSync(path.join(root, file))) fail('Missing output file: ' + file);
+}
+if (process.exitCode) process.exit();
+
+const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
+const home = read('index.html');
+const services = read('pages/services/index.html');
+const safety = read('pages/safety/index.html');
+const faq = read('pages/faq/index.html');
+const contact = read('pages/contact/index.html');
+const terms = read('terms.html');
+const features = read('features/index.html');
+const checks = [
+  ['shared header and footer on homepage', home.includes('class="sitehead"') && home.includes('class="sitefoot"')],
+  ['shared header and footer on refund policy', read('refund-cancellation.html').includes('class="sitehead"') && read('refund-cancellation.html').includes('class="sitefoot"')],
+  ['no public Hindi language toggle', !/languageToggle|language-toggle/.test(home)],
+  ['homepage hero has one primary booking CTA', (home.match(/class="btn" href="\/dashboard\/\?auth=login&amp;next=book"/g) || []).length === 1],
+  ['homepage has quick FAQs', home.includes('id="home-faq"')],
+  ['homepage describes ambulance service', /Ambulance service/.test(home) && home.includes('+91 89220 96699')],
+  ['services page explains ambulance availability', services.includes('confirm vehicle availability')],
+  ['safety page explains ambulance availability', safety.includes('confirm availability')],
+  ['FAQ includes ambulance guidance', faq.includes('Can I request an ambulance?')],
+  ['contact page offers ambulance phone support', contact.includes('Phone &amp; ambulance service')],
+  ['terms explain ambulance arrangement', terms.includes('helps arrange ambulance service')],
+  ['public feature directory hides internal Admin wording', !/\bAdmin\b/.test(features)],
+  ['organization structured data present', home.includes('"@type":"Organization"')],
+  ['home slider removed', !home.includes('data-slider="home"')]
+];
+for (const [label, ok] of checks) {
+  console.log((ok ? 'PASS ' : 'FAIL ') + label);
+  if (!ok) process.exitCode = 1;
+}
+if (!process.exitCode) console.log('Build audit passed: shared pages, ambulance copy, navigation and homepage checks are consistent.');
