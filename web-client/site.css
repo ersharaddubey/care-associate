@@ -443,3 +443,5 @@ button:not(.filter-btn):not(.slider-btn):not(.slider-pause){min-height:44px}
 .consent-row{display:flex;align-items:flex-start;gap:10px;padding:14px;border:1px solid var(--line);border-radius:12px;background:#f5f9fb;color:var(--ink);font-size:14px;line-height:1.55}
 .consent-row input[type=checkbox]{width:20px;height:20px;min-width:20px;margin:2px 0 0;accent-color:var(--teal)}
 .consent-row a{color:var(--teal);font-weight:750;text-decoration:underline}
+
+/* Header and ambulance messaging fit the public-site navigation. */
