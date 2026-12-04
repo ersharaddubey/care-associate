@@ -29,7 +29,7 @@ const API_URL = (process.env.VITE_API_URL || 'https://server-beryl-three-35.verc
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const include = (str) => str.replace(/\{\{>\s*([\w-]+)\s*\}\}/g, (_, n) => include(partial(n)));
 
-const PAGE_NAMES = { home: 'Home', services: 'Services', 'how-it-works': 'How it works', 'for-associates': 'For associates', foundation: 'Community', safety: 'Safety', about: 'About', contact: 'Contact', faq: 'FAQ' };
+const PAGE_NAMES = { home: 'Home', services: 'Services', 'how-it-works': 'How it works', 'for-associates': 'For associates', foundation: 'Community', safety: 'Safety', about: 'About', contact: 'Contact', faq: 'FAQ', features: 'Features' };
 const content = { version: 1, pages: [{ id: 'global', name: 'Header, footer & steps (all pages)' }], fields: {}, sliders: {} };
 
 /* ---- slider ---- */
@@ -38,7 +38,7 @@ const slideHtml = (s, i) => `<div class="slide${i === 0 ? ' is-active' : ''}" st
 const sliderHtml = (slug) => {
   const slides = defaultSlides(slug);
   content.sliders[slug] = slides;
-  return `<section class="slider" data-slider="${slug}" aria-roledescription="carousel" aria-label="Highlights"><div class="slides">${slides.map(slideHtml).join('')}</div><button class="slider-btn prev" type="button" aria-label="Previous slide">&#8249;</button><button class="slider-btn next" type="button" aria-label="Next slide">&#8250;</button><div class="slider-dots"></div></section>`;
+  return `<section class="slider" data-slider="${slug}" aria-roledescription="carousel" aria-label="Highlights"><div class="slides">${slides.map(slideHtml).join('')}</div><button class="slider-btn prev" type="button" aria-label="Previous slide">&#8249;</button><button class="slider-btn next" type="button" aria-label="Next slide">&#8250;</button><button class="slider-pause" type="button" aria-pressed="false" aria-label="Pause automatic slides">Pause</button><div class="slider-dots"></div></section>`;
 };
 
 /* ---- editable text: tag every leaf text element with data-cms="<scope>.<n>" ---- */
