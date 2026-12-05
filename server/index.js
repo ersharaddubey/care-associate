@@ -635,7 +635,11 @@ app.post('/api/bookings/create-payment', auth('patient'), wrap(async (req, res) 
   }
 
   const selectedIds=bookingType==='hourly'&&Array.isArray(req.body.donationCouponIds)?[...new Set(req.body.donationCouponIds.map(String))]:[];
-  if(selectedIds.length>10)throw new Error('You can select up to 10 donated coupons per booking');
+  const selectedCodes=bookingType==='hourly'&&Array.isArray(req.body.donationCouponCodes)?[...new Set(req.body.donationCouponCodes.map(code=>cleanText(code,32).toUpperCase()).filter(Boolean))]:[];
+  if(selectedCodes.length>10||selectedIds.length+selectedCodes.length>10)throw new Error('You can apply up to 10 donated coupons per booking');
+  if(selectedCodes.length){const codeCoupons=await DonationCoupon.find({code:{$in:selectedCodes},active:true,remainingAmount:{$gt:0}}).select('_id').lean();if(codeCoupons.length!==selectedCodes.length)throw new Error('One or more coupon codes are invalid or no longer available');selectedIds.push(...codeCoupons.map(c=>String(c._id)));}
+  const uniqueSelectedIds=[...new Set(selectedIds)];
+  selectedIds.splice(0,selectedIds.length,...uniqueSelectedIds);
   if(bookingType==='hourly'&&req.body.useReferralReward===true){
     const freshPatient=await User.findById(req.user._id).select('referralRewardBalance');
     referralRewardUsed=Math.min(payable,Number(freshPatient?.referralRewardBalance||0));
