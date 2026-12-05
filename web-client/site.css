@@ -942,3 +942,128 @@ body :where(main,.site-main,.page-main) :is(.mobile-actionbar,.mobile-quickbar){
 @media(prefers-reduced-motion:reduce){
   body :where(main,.site-main,.page-main) *,body :where(main,.site-main,.page-main) *::before,body :where(main,.site-main,.page-main) *::after{transition:none!important;animation:none!important}
 }
+
+
+/* ==========================================================================
+   CARE ASSOCIATE — VISIBLE GLASS MEDICAL FINISH
+   Shared by every public page and the portal. Dark .sitefoot is untouched.
+   ========================================================================== */
+:root{
+  --ca-glass-bg:rgba(255,255,255,.54);
+  --ca-glass-border:rgba(255,255,255,.88);
+  --ca-glass-blur:blur(22px) saturate(165%);
+  --ca-glass-shadow:0 18px 48px rgba(34,82,105,.10),inset 0 1px 0 rgba(255,255,255,.92);
+  --ca-glass-shadow-hover:0 24px 58px rgba(34,82,105,.16),inset 0 1px 0 rgba(255,255,255,.98);
+}
+html body{
+  background:
+    radial-gradient(ellipse at 8% 8%,rgba(151,215,224,.30),transparent 34%),
+    radial-gradient(ellipse at 92% 28%,rgba(176,218,232,.28),transparent 36%),
+    linear-gradient(145deg,#f4fafc 0%,#e9f3f7 48%,#f7fbfc 100%)!important;
+  color:#18384d!important;
+}
+html body :where(main,.site-main,.page-main){
+  background:transparent!important;
+  color:#18384d!important;
+}
+html body :where(main,.site-main,.page-main) > :is(section,.hero,.band,.cta,.truststrip,.slider){
+  background:linear-gradient(135deg,rgba(245,251,253,.52),rgba(226,241,246,.40))!important;
+  border-top:1px solid rgba(255,255,255,.66)!important;
+  border-bottom:1px solid rgba(255,255,255,.66)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.58)!important;
+}
+html body :where(main,.site-main,.page-main) > :is(section,.hero,.band,.cta,.truststrip):nth-of-type(even){
+  background:linear-gradient(135deg,rgba(255,255,255,.62),rgba(226,243,239,.46))!important;
+}
+html body :where(main,.site-main,.page-main) :is(
+  article,.tile,.ticket,.step-card,.feature-card,.feature-group,.feature-tools,
+  .contact-card,.contact-option,.callback-card,.callback-panel,.faq-item,
+  .action-tile,.how li,.safety ul,.hospital-result,.trust-item,.finder-panel,
+  .card,.panel,.content-card,.feature-panel,.price-card,.ambulance-card,
+  .community-feature-card,.home-community-card,.dashboard-card,.stat-card,
+  .admin-card,.admin-panel,.auth-card,.login-card,.profile-card,.booking-card,
+  .booking-panel,.modal-content,.dialog,.popover-panel,.table-wrap,
+  [class*="glass-card"],[class*="glass-panel"]
+){
+  background:rgba(255,255,255,.52)!important;
+  border:1px solid rgba(255,255,255,.92)!important;
+  border-radius:22px!important;
+  box-shadow:var(--ca-glass-shadow)!important;
+  backdrop-filter:var(--ca-glass-blur)!important;
+  -webkit-backdrop-filter:var(--ca-glass-blur)!important;
+  color:#18384d!important;
+}
+html body :where(main,.site-main,.page-main) :is(
+  .tile,.ticket,.step-card,.feature-card,.contact-card,.contact-option,
+  .faq-item,.action-tile,.card,.panel,.dashboard-card,.stat-card,
+  .admin-card,.admin-panel,.auth-card,.login-card,.profile-card,.booking-card,
+  [class*="glass-card"],[class*="glass-panel"]
+){
+  transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease,background .28s ease!important;
+}
+html body :where(main,.site-main,.page-main) :is(
+  .tile,.step-card,.feature-card,.contact-card,.contact-option,.action-tile,
+  .card,.panel,.dashboard-card,.stat-card,.admin-card,.auth-card,
+  .profile-card,.booking-card,[class*="glass-card"]
+):hover{
+  transform:translateY(-3px);
+  border-color:rgba(91,166,183,.58)!important;
+  box-shadow:var(--ca-glass-shadow-hover)!important;
+}
+html body :where(main,.site-main,.page-main) :is(h1,h2,h3,h4,h5){
+  color:#153b52!important;
+}
+html body :where(main,.site-main,.page-main) :is(p,li,label,small,.muted,.eyebrow,.section-head p,.form-hint,.help-text){
+  color:#496779!important;
+}
+html body :where(main,.site-main,.page-main) :is(input:not([type=checkbox]):not([type=radio]),select,textarea){
+  background:rgba(255,255,255,.78)!important;
+  border:1px solid rgba(125,169,187,.48)!important;
+  border-radius:13px!important;
+  color:#18384d!important;
+  box-shadow:inset 0 1px 3px rgba(30,74,94,.04)!important;
+}
+html body :where(main,.site-main,.page-main) :is(input,select,textarea):focus{
+  border-color:#4a9ba0!important;
+  box-shadow:0 0 0 4px rgba(55,145,151,.14)!important;
+  outline:0!important;
+}
+html body :where(main,.site-main,.page-main) :is(.btn:not(.light):not(.ghost),button[type=submit],.navcta){
+  background:linear-gradient(135deg,#168b8a,#287c9a)!important;
+  border:1px solid rgba(255,255,255,.82)!important;
+  border-radius:13px!important;
+  color:#fff!important;
+  box-shadow:0 10px 24px rgba(23,117,133,.19),inset 0 1px 0 rgba(255,255,255,.25)!important;
+}
+html body :where(main,.site-main,.page-main) :is(.btn.secondary,.btn.o,.btn.ghost,.btn.light){
+  background:rgba(255,255,255,.76)!important;
+  border:1px solid rgba(255,255,255,.96)!important;
+  border-radius:13px!important;
+  color:#15566a!important;
+  box-shadow:0 8px 22px rgba(28,72,92,.07),inset 0 1px 0 #fff!important;
+}
+html body :where(main,.site-main,.page-main) :is(th){
+  background:rgba(220,239,244,.78)!important;color:#19465d!important;
+}
+html body :where(main,.site-main,.page-main) :is(td){
+  background:rgba(255,255,255,.40)!important;color:#29495d!important;
+}
+html body :where(main,.site-main,.page-main) :is(.sitehead,.topbar){
+  background:rgba(246,251,253,.78)!important;
+  border-color:rgba(255,255,255,.82)!important;
+  backdrop-filter:blur(20px) saturate(155%)!important;
+  -webkit-backdrop-filter:blur(20px) saturate(155%)!important;
+}
+html body :where(main,.site-main,.page-main) :is(.sidebar,.dashboard-sidebar,.admin-sidebar){
+  background:rgba(236,247,250,.68)!important;
+  border:1px solid rgba(255,255,255,.92)!important;
+  box-shadow:var(--ca-glass-shadow)!important;
+  backdrop-filter:var(--ca-glass-blur)!important;
+  -webkit-backdrop-filter:var(--ca-glass-blur)!important;
+}
+/* Footer remains exactly as designed: dark, solid and unblurred. */
+html body footer.sitefoot,
+html body .sitefoot{background:#102b46!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+@media(prefers-reduced-motion:reduce){
+  html body :where(main,.site-main,.page-main) *{transition:none!important}
+}
