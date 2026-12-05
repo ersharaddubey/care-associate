@@ -217,3 +217,88 @@ body{background:radial-gradient(ellipse at 8% 4%,rgba(208,232,246,.34),transpare
 
 /* Keep main canvas transparent; preserve individual section surface styling. */
 .site-main,.page-main,main{background:transparent}
+
+
+/* CARE ASSOCIATE HEALTHCARE LIGHT SURFACES
+   The footer is the only intentionally dark full-width area. */
+body{
+  color:#19384f!important;
+  background:linear-gradient(180deg,#f7fbfd 0%,#f3f8fa 52%,#f8fbfc 100%)!important;
+}
+.topbar{
+  background:rgba(239,247,250,.94)!important;
+  color:#35566b!important;
+  border-bottom:1px solid #e0ebf0!important;
+}
+.topbar :is(a,b,strong,span){color:inherit}
+:where(main,.site-main,.page-main) > .hero{
+  background:linear-gradient(125deg,#e8f4f9 0%,#f7fbfd 58%,#eaf5f3 100%)!important;
+  color:#19384f!important;
+}
+:where(main,.site-main,.page-main) > .hero :is(h1,h2,h3,p,.eyebrow,.muted,.crumbs){
+  color:#19384f!important;
+}
+:where(main,.site-main,.page-main) > .section.white{
+  background:linear-gradient(135deg,#ffffff 0%,#f8fbfd 100%)!important;
+  color:#19384f!important;
+}
+:where(main,.site-main,.page-main) > .section.tint{
+  background:linear-gradient(135deg,#eaf5f3 0%,#f4faf9 100%)!important;
+  color:#19384f!important;
+}
+:where(main,.site-main,.page-main) > .section:not(.white):not(.tint){
+  background:linear-gradient(135deg,#edf5fa 0%,#f7fafc 100%)!important;
+  color:#19384f!important;
+}
+:where(main,.site-main,.page-main) > .section :is(h1,h2,h3,h4,p,li,b,strong,.eyebrow,.muted){
+  color:#19384f;
+}
+:where(main,.site-main,.page-main) > .band,
+:where(main,.site-main,.page-main) > .cta{
+  background:linear-gradient(125deg,#e4f1f5 0%,#edf7f6 55%,#f4f9fb 100%)!important;
+  border:1px solid #d7e8ec!important;
+  color:#19384f!important;
+  box-shadow:0 16px 38px rgba(25,64,87,.07)!important;
+}
+:where(main,.site-main,.page-main) > .band :is(h1,h2,h3,p,span,strong),
+:where(main,.site-main,.page-main) > .cta :is(h1,h2,h3,p,span,strong){
+  color:#19384f!important;
+}
+:where(main,.site-main,.page-main) > .truststrip{
+  background:linear-gradient(135deg,#f1f8fa,#e8f4f3)!important;
+  border-block:1px solid #dfebee!important;
+}
+.mobile-actionbar,.mobile-quickbar{
+  background:rgba(247,251,253,.96)!important;
+  border:1px solid #dce9ee!important;
+  box-shadow:0 -8px 28px rgba(21,57,78,.09)!important;
+}
+.mobile-actionbar a,.mobile-quickbar a{color:#17465c!important}
+.mobile-actionbar a:last-child,.mobile-quickbar a:last-child{
+  background:#dff1ef!important;color:#105b5a!important;
+}
+
+
+/* Final pass: the shared promotional slider was another dark band on every page.
+   Keep any slide photography, but use a light overlay and readable dark copy. */
+.slider,.slide{
+  background-color:#edf6f9!important;
+}
+.slide::before{
+  background:linear-gradient(90deg,rgba(241,248,251,.96) 0%,rgba(241,248,251,.84) 42%,rgba(241,248,251,.10) 78%)!important;
+}
+.slide-text,.slide-title{color:#19384f!important}
+.slide-caption{color:#405f72!important}
+.slider-pause{
+  background:rgba(255,255,255,.92)!important;
+  color:#17465c!important;
+  border-color:#cbdfe7!important;
+}
+.slider-btn{
+  background:rgba(255,255,255,.94)!important;
+  color:#17465c!important;
+  border:1px solid #d7e7ec!important;
+}
+/* Avoid accidental dark backgrounds on generic content wrappers.
+   The only full-width dark surface remains the shared site footer. */
+main{background:transparent!important}

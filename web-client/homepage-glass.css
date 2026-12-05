@@ -178,3 +178,90 @@ body{
 }
 #main > .truststrip{background:linear-gradient(135deg,rgba(226,244,249,.94),rgba(242,250,251,.92))!important}
 #main > .truststrip :is(b,span){color:#17364d!important}
+
+
+/* HOME PAGE: distinct light healthcare section palette.
+   No dark bands or dark canvas; the shared footer remains dark. */
+body{
+  background:linear-gradient(180deg,#f7fbfd 0%,#f0f7fa 48%,#f8fbfc 100%)!important;
+  color:#19384f!important;
+}
+.topbar{background:rgba(239,247,250,.96)!important;color:#35566b!important}
+#main > section.hero.home{
+  background:linear-gradient(125deg,#e5f2f8 0%,#f7fbfd 58%,#e8f5f2 100%)!important;
+  color:#19384f!important;
+}
+#main > section.hero.home :is(h1,h2,p,.eyebrow,.hero-note){color:#19384f!important}
+#main > section.home-community{
+  background:linear-gradient(135deg,#f0f7fa 0%,#e9f5f2 100%)!important;
+  color:#19384f!important;
+}
+#main > section.home-community :is(h2,p,.eyebrow){color:#19384f!important}
+#main > .truststrip{
+  background:linear-gradient(135deg,#ffffff 0%,#edf7f6 100%)!important;
+  border-block:1px solid #dfebee!important;
+}
+#main > section#services{
+  background:linear-gradient(135deg,#f8fbfd 0%,#eaf3f8 100%)!important;
+  color:#19384f!important;
+}
+#main > section#pricing{
+  background:linear-gradient(135deg,#eaf5f3 0%,#f6fbfa 100%)!important;
+  color:#19384f!important;
+}
+#main > section#hospital-finder{
+  background:linear-gradient(135deg,#e5f2f7 0%,#eff8f7 100%)!important;
+  color:#19384f!important;
+}
+#main > section#request-callback{
+  background:linear-gradient(135deg,#f9f5ed 0%,#fbfaf6 100%)!important;
+  color:#19384f!important;
+}
+#main > section#ambulance{
+  background:linear-gradient(135deg,#f9f1ec 0%,#fbf8f5 100%)!important;
+  color:#19384f!important;
+}
+#main > section#how-it-works{
+  background:linear-gradient(135deg,#edf4fa 0%,#f8fbfd 100%)!important;
+  color:#19384f!important;
+}
+#main > section.section:not(#services):not(#pricing):not(#hospital-finder):not(#request-callback):not(#ambulance):not(#how-it-works){
+  background:linear-gradient(135deg,#f4f8fa 0%,#eaf4f5 100%)!important;
+  color:#19384f!important;
+}
+#main > section :is(h1,h2,h3,h4,p,li,b,strong,.eyebrow,.muted,.section-head p){
+  color:#19384f!important;
+}
+#main > section .eyebrow{color:#147c78!important}
+#main > section .tile,
+#main > section .feature-group,
+#main > section .feature-tools,
+#main > section .faq-item,
+#main > section .finder-panel,
+#main > section .callback-panel,
+#main > section .hospital-result,
+#main > section .trust-item{
+  background:rgba(255,255,255,.82)!important;
+  border:1px solid rgba(255,255,255,.98)!important;
+  box-shadow:0 14px 36px rgba(24,61,83,.075),inset 0 1px 0 #fff!important;
+  color:#19384f!important;
+}
+#main > section .tile :is(h2,h3,h4,p),
+#main > section .feature-group :is(h2,h3,h4,p),
+#main > section .faq-item :is(summary,p){color:#19384f!important}
+#main > section .cta{
+  background:linear-gradient(135deg,#e4f1f5,#eef7f6)!important;
+  border:1px solid #d6e7eb!important;
+  color:#19384f!important;
+}
+#main > section .cta :is(h2,p,span,strong){color:#19384f!important}
+#main > section .cta .btn.ghost{
+  background:#fff!important;color:#155e68!important;border:1px solid #cfe1e5!important;
+}
+#main > section .cta .btn.light{background:#176b78!important;color:#fff!important;border-color:#176b78!important}
+.mobile-actionbar{
+  background:rgba(247,251,253,.97)!important;
+  border:1px solid #dce9ee!important;
+}
+.mobile-actionbar a{color:#17465c!important}
+.mobile-actionbar a:last-child{background:#dff1ef!important;color:#105b5a!important}
