@@ -224,3 +224,78 @@ main#main .number{color:#078b88!important}
 @media(prefers-reduced-motion:reduce){
  .hero.home .hero-grid>*,.home-community-card,.home-community-icon{animation:none!important;transition:none!important;transform:none!important}
 }
+
+
+/* One restrained brand system: no mixed button palettes or decorative color variants */
+main#main .btn,
+main#main .btn.secondary,
+main#main .btn.light,
+main#main .btn.ghost,
+main#main .actions .btn,
+main#main #contact .cta-actions .btn,
+.sitehead .navlinks .navcta{
+  background:#087f86!important;
+  background-image:none!important;
+  color:#fff!important;
+  border:1px solid #087f86!important;
+  border-radius:10px!important;
+  box-shadow:0 5px 14px rgba(8,127,134,.14)!important;
+  font-weight:750!important;
+  text-decoration:none!important;
+  transition:background-color .18s ease,box-shadow .18s ease,transform .18s ease!important;
+}
+main#main .btn:hover,
+main#main .btn.secondary:hover,
+main#main .btn.light:hover,
+main#main .btn.ghost:hover,
+.sitehead .navlinks .navcta:hover{
+  background:#066b72!important;
+  color:#fff!important;
+  border-color:#066b72!important;
+  box-shadow:0 8px 18px rgba(8,107,114,.2)!important;
+  transform:translateY(-1px)!important;
+}
+main#main .btn:focus-visible,.sitehead .navlinks .navcta:focus-visible{
+  outline:3px solid rgba(8,127,134,.28)!important;outline-offset:3px!important;
+}
+main#main .ico,
+main#main .tile .ico,
+main#main .trust-item .ico,
+main#main .safety .ico{
+  background:#e1f2f2!important;
+  color:#087f86!important;
+  border-color:rgba(8,127,134,.12)!important;
+}
+main#main .ico.blue,main#main .ico.gold{
+  background:#e1f2f2!important;color:#087f86!important;
+}
+main#main .home-community-card,
+main#main .tile,
+main#main .trust-item,
+main#main .hospital-finder,
+main#main .callback-panel,
+main#main .callback-form,
+main#main .safety ul,
+main#main .faq details{
+  border-color:#dce8ed!important;
+  box-shadow:0 10px 28px rgba(15,48,68,.055)!important;
+}
+main#main .home-community-card:before,
+main#main .home-community-card:after,
+main#main .home-community-orbit{
+  opacity:.12!important;
+}
+main#main .home-community-kicker,
+main#main .home-community-link,
+main#main .number,
+main#main .section-head .eyebrow,
+main#main .home-community-heading .eyebrow{
+  color:#087f86!important;
+}
+main#main .donate-card,main#main .rewards-card,main#main .referrals-card{
+  background:rgba(255,255,255,.82)!important;
+}
+main#main .notice.danger{border-radius:12px!important}
+@media(max-width:680px){
+  main#main .btn,main#main .btn.secondary,main#main .btn.light,main#main .btn.ghost{min-height:46px!important}
+}
