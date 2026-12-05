@@ -687,3 +687,35 @@ button:not(.filter-btn):not(.slider-btn):not(.slider-pause){min-height:44px}
  .steps-list li i,.ticket-label::before{animation:none!important}
  .tile .ico,.trust-item .ico{transition:none!important}
 }
+
+
+/* Care Associate signature motion: layered light, crisp reveals and tactile feature tiles.
+   Footer is intentionally excluded and remains unchanged. */
+@keyframes ca-home-hero-arrive{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes ca-tile-shimmer{0%{transform:translateX(-130%) skewX(-18deg);opacity:0}18%{opacity:.5}55%,100%{transform:translateX(230%) skewX(-18deg);opacity:0}}
+@keyframes ca-orbit-breathe{0%,100%{transform:scale(1);opacity:.45}50%{transform:scale(1.07);opacity:.8}}
+.hero .hero-grid>*{animation:ca-home-hero-arrive .75s cubic-bezier(.2,.75,.25,1) both}
+.hero .hero-grid>*:nth-child(2){animation-delay:.12s}
+:where(.site-main,.page-main,main) :is(.tile,.step-card,.feature-card,.contact-card,.faq-item,.action-tile){
+  position:relative;isolation:isolate;overflow:hidden;
+  border:1px solid color-mix(in srgb,var(--teal) 13%,var(--line));
+  box-shadow:0 8px 24px rgba(11,42,69,.045);
+  transition:transform .32s cubic-bezier(.2,.75,.25,1),box-shadow .32s,border-color .32s,background-color .32s;
+}
+:where(.site-main,.page-main,main) :is(.tile,.step-card,.feature-card,.contact-card,.faq-item,.action-tile)::after{
+  content:"";position:absolute;z-index:0;top:0;bottom:0;left:0;width:38%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.52),transparent);
+  transform:translateX(-130%) skewX(-18deg);opacity:0;
+}
+:where(.site-main,.page-main,main) :is(.tile,.step-card,.feature-card,.contact-card,.action-tile):hover{
+  transform:translateY(-7px);border-color:color-mix(in srgb,var(--teal) 42%,var(--line));
+  box-shadow:0 22px 44px rgba(11,42,69,.12),0 0 0 4px rgba(15,118,110,.045);
+}
+:where(.site-main,.page-main,main) :is(.tile,.step-card,.feature-card,.contact-card,.action-tile):hover::after{animation:ca-tile-shimmer .9s ease-out}
+:where(.site-main,.page-main,main) .tile .ico{filter:drop-shadow(0 5px 8px rgba(15,118,110,.12))}
+.hero::before{animation:ca-orbit-breathe 8s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){
+ .hero .hero-grid>*,.hero::before{animation:none!important}
+ :where(.site-main,.page-main,main) :is(.tile,.step-card,.feature-card,.contact-card,.faq-item,.action-tile){transition:none!important;transform:none!important}
+ :where(.site-main,.page-main,main) :is(.tile,.step-card,.feature-card,.contact-card,.action-tile)::after{display:none!important}
+}
