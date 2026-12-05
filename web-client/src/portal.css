@@ -762,3 +762,57 @@
 @media(prefers-reduced-motion:reduce){
   :where(.appshell) *,:where(.appshell) *::before,:where(.appshell) *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 }
+
+
+/* ==========================================================================
+   UNIFIED WORKSPACE GLASS SYSTEM — patient, associate and admin console
+   ========================================================================== */
+.appshell{min-height:100vh;background:radial-gradient(ellipse at 10% 0%,rgba(56,189,248,.16),transparent 34%),radial-gradient(ellipse at 94% 18%,rgba(20,184,166,.14),transparent 32%),linear-gradient(145deg,#edf7fb 0%,#eaf3f8 54%,#f6fafc 100%)!important}
+.app-main{width:min(100%,1440px);padding:clamp(18px,3vw,38px) clamp(14px,3.2vw,42px) 56px}
+.page-head{min-height:92px;margin-bottom:26px;padding:0 0 20px;border-bottom:1px solid rgba(113,157,180,.24)}
+.page-head h1{font-family:var(--font-body);font-size:clamp(25px,3vw,36px);font-weight:800;letter-spacing:-.045em;color:#0b2a45}
+.app-crumbs{color:#688398}.app-crumbs a{color:#0c8290}.app-crumbs b{color:#0b2a45}
+.head-right{padding:7px 9px 7px 14px;border:1px solid rgba(255,255,255,.9);border-radius:999px;background:rgba(255,255,255,.48);box-shadow:0 8px 22px rgba(11,42,69,.06);backdrop-filter:blur(14px)}
+.head-right span{background:rgba(20,184,166,.1)!important;border:1px solid rgba(20,184,166,.18)!important;color:#087d79!important}.head-right b{box-shadow:0 5px 15px rgba(20,184,166,.2)}
+.sidebar{width:var(--sidebar);padding:22px 14px 18px;background:linear-gradient(165deg,rgba(7,31,52,.97),rgba(8,67,78,.96))!important;border-right:1px solid rgba(255,255,255,.16);box-shadow:14px 0 42px rgba(7,34,52,.13)}
+.side-user{padding:8px 8px 20px;margin-bottom:12px}.side-user b{width:46px;height:46px;border:1px solid rgba(255,255,255,.32);box-shadow:0 7px 20px rgba(20,184,166,.22)}.side-user span{font-size:14px}.side-user small{color:#9fd9d8}
+.side-label{padding:17px 12px 5px;color:#8ebac7;font-size:10px;letter-spacing:.16em}
+.sidebar .nav{min-height:42px;padding:10px 12px;border-radius:12px;font-size:13.5px}.sidebar .nav:hover{transform:translateX(2px);background:rgba(255,255,255,.105);border-color:rgba(255,255,255,.1)}
+.sidebar .nav.active{background:linear-gradient(100deg,rgba(20,184,166,.25),rgba(255,255,255,.09));border-color:rgba(156,242,223,.22);box-shadow:inset 3px 0 #8fe6d4,inset 0 1px 0 rgba(255,255,255,.08)}
+.side-foot{gap:10px}.side-foot button{min-height:42px;border-radius:12px;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2)}.health{color:#a8c8d4}
+:where(.appshell) :is(.card,.listing,.profile,.booking,.auth,.feature-panel,.apphero,.stat,.trust>div,.services article,.quiz-question,.feature-row,.donate-section,.donate-balance,.donate-record,.donate-thanks,.referral-code-card,.reward-balance,.cms-bar,.cms-pages,.cms-tabs,.admin-data-table,.modal,.dialog,.panel,.empty-state,.feature-tile){background:rgba(255,255,255,.67)!important;border:1px solid rgba(255,255,255,.9)!important;border-radius:20px;box-shadow:0 17px 42px rgba(11,42,69,.075),inset 0 1px 0 rgba(255,255,255,.86);backdrop-filter:blur(20px) saturate(145%);-webkit-backdrop-filter:blur(20px) saturate(145%)}
+:where(.appshell) :is(.card,.listing,.profile,.booking,.auth,.feature-panel,.cms-bar,.cms-pages,.cms-tabs,.admin-data-table,.modal,.dialog,.panel){padding:clamp(18px,2.5vw,30px)}
+:where(.appshell) :is(.stat,.trust>div,.services article,.donate-balance,.donate-record,.donate-thanks,.reward-balance,.feature-tile){transition:transform .22s,box-shadow .22s,border-color .22s}
+:where(.appshell) :is(.stat,.trust>div,.services article,.donate-balance,.donate-record,.donate-thanks,.reward-balance,.feature-tile):hover{transform:translateY(-3px);border-color:rgba(20,184,166,.32)!important;box-shadow:0 22px 48px rgba(11,42,69,.12),inset 0 1px 0 #fff}
+:where(.appshell) .section-title{margin:30px 0 16px;padding-bottom:14px;border-bottom:1px solid rgba(112,153,174,.2)}
+:where(.appshell) .section-title h2{font-family:var(--font-body);font-size:clamp(19px,2vw,25px);font-weight:800;letter-spacing:-.035em;color:#0b2a45}
+:where(.appshell) .stat b{font-family:var(--font-body);font-size:clamp(1.7rem,2.5vw,2.25rem);font-weight:800;color:#087e82}:where(.appshell) .stat span{color:#24475d}
+:where(.appshell) .listing article{border:1px solid rgba(255,255,255,.8)!important;background:rgba(255,255,255,.38)!important;border-radius:15px;padding:15px 17px;margin:10px 0}
+:where(.appshell) .listing article:hover{background:rgba(255,255,255,.68)!important}
+:where(.appshell) :is(button.primary,.primary){background:linear-gradient(125deg,#14b8a6,#0d91a5)!important;border:1px solid rgba(255,255,255,.5)!important;color:#062c40!important;border-radius:999px!important;font-weight:800;box-shadow:0 10px 24px rgba(9,129,135,.17),inset 0 1px 0 rgba(255,255,255,.25)}
+:where(.appshell) :is(button.secondary,.secondary){border-radius:999px!important;background:rgba(255,255,255,.7)!important;border:1px solid rgba(255,255,255,.95)!important;color:#16435c!important}
+:where(.appshell) :is(input:not([type=checkbox]):not([type=radio]),select,textarea){background:rgba(255,255,255,.78)!important;border:1px solid rgba(125,165,187,.36)!important;border-radius:13px!important;min-height:44px;color:#17364d}
+:where(.appshell) :is(input,select,textarea):focus-visible{outline:3px solid rgba(20,184,166,.22);outline-offset:2px}
+:where(.appshell) .empty{background:rgba(255,255,255,.38);border:1px dashed rgba(92,145,170,.45);border-radius:16px;padding:22px;color:#536e80}
+:where(.appshell) .admin-data-table{overflow-x:auto}:where(.appshell) .admin-data-table table{min-width:720px;border-collapse:separate;border-spacing:0}
+:where(.appshell) .admin-data-table thead th{position:sticky;top:0;background:rgba(219,239,245,.92);color:#173d55;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+:where(.appshell) .admin-data-table tbody td{background:rgba(255,255,255,.2);border-bottom:1px solid rgba(117,157,178,.17)}:where(.appshell) .admin-data-table tbody tr:hover td{background:rgba(213,240,239,.58)}
+:where(.appshell) .admin-table-actions button{border-radius:999px;background:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.95);color:#16445c;padding:7px 12px}
+:where(.appshell) .cms-bar,:where(.appshell) .cms-pages,:where(.appshell) .cms-tabs{background:rgba(255,255,255,.52)!important}
+:where(.appshell) .cms-title{font-family:var(--font-body);font-weight:800;letter-spacing:-.04em;color:#0b2a45!important}
+:where(.appshell) .cms-pages button,:where(.appshell) .cms-tabs button{border-radius:999px!important}
+:where(.appshell) .toast{border:1px solid rgba(255,255,255,.5);border-radius:16px;backdrop-filter:blur(18px);box-shadow:0 18px 42px rgba(11,42,69,.2)}
+.admin-workspace{background:radial-gradient(ellipse at 8% 0%,rgba(20,184,166,.15),transparent 34%),radial-gradient(ellipse at 95% 20%,rgba(56,189,248,.15),transparent 32%),linear-gradient(145deg,#eaf5fa,#edf5f8 60%,#f6fafc)!important}
+.admin-workspace .sidebar{background:linear-gradient(165deg,rgba(5,25,45,.99),rgba(8,55,75,.97))!important}
+.admin-workspace .page-head{padding:18px 22px;margin:0 0 26px;border:1px solid rgba(255,255,255,.88);border-radius:21px;background:rgba(255,255,255,.5);box-shadow:0 12px 30px rgba(11,42,69,.055);backdrop-filter:blur(18px)}
+.admin-workspace .page-head h1{font-size:clamp(26px,3vw,35px)}
+.admin-workspace .cms-bar{padding:22px 24px!important;border-radius:20px!important}
+.admin-workspace .cms-pages{padding:12px!important}.admin-workspace .cms-tabs{padding:8px!important}
+.admin-workspace .cms-field{padding:15px;border:1px solid rgba(255,255,255,.84);border-radius:16px;background:rgba(255,255,255,.38)}
+.admin-workspace .admin-staff-form,:where(.admin-workspace) .admin-booking-actions{border:1px solid rgba(255,255,255,.85);border-radius:17px;background:rgba(255,255,255,.48);padding:18px}
+.admin-workspace .status-pill{border-radius:999px;backdrop-filter:blur(10px)}
+.associate-workspace .sidebar .side-user b{background:linear-gradient(140deg,#14b8a6,#38bdf8)}
+.patient-workspace .sidebar .side-user b{background:linear-gradient(140deg,#38bdf8,#14b8a6)}
+@media(max-width:900px){.app-main{padding:18px 20px 36px}.sidebar{width:100%;height:auto;position:relative;top:auto;box-shadow:0 12px 32px rgba(7,34,52,.12)}.appshell:not(.guest){grid-template-columns:1fr}.sidebar .side-user{padding-bottom:12px}.sidebar .side-label{display:none}.sidebar .nav{flex:0 0 auto;white-space:nowrap}.sidebar{display:flex;flex-direction:row;align-items:center;overflow-x:auto;gap:5px}.sidebar .side-user{flex:0 0 auto;border:0;margin:0 8px 0 0}.sidebar .nav{width:auto}.sidebar .side-foot{margin:0 0 0 auto;padding:0;flex:0 0 auto}.sidebar .health{display:none}}
+@media(max-width:620px){.app-main{padding:12px 12px 28px}.page-head{padding:15px 0 16px;min-height:0}.admin-workspace .page-head{padding:16px;border-radius:17px}.sidebar{padding:12px 10px}.sidebar .side-user b{width:38px;height:38px}.sidebar .nav{padding:9px 11px;font-size:12px}.side-foot button{padding:9px 11px}.appshell :is(.card,.listing,.profile,.booking,.auth,.feature-panel,.apphero){border-radius:17px!important}.admin-workspace .cms-field{padding:12px}.admin-workspace .cms-bar{padding:17px!important}}
+@media(prefers-reduced-motion:reduce){:where(.appshell) *,:where(.appshell) *:before,:where(.appshell) *:after{transition:none!important;animation:none!important;scroll-behavior:auto!important;transform:none!important}}
