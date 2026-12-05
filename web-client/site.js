@@ -7,6 +7,15 @@
       if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     }
+    // Clicking the home logo while already on the homepage should return to the hero,
+    // not leave the visitor at their previous scroll position.
+    document.querySelectorAll('.sitehead .logo[href="/"]').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        if (location.pathname !== '/' || location.hash) return;
+        event.preventDefault();
+        window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+      });
+    });
     const cityInput=document.getElementById('hospitalCity'), hospitalButton=document.getElementById('findHospitals'), hospitalResults=document.getElementById('hospitalResults'), hospitalSearch=document.getElementById('hospitalSearch'), hospitalSuggestions=document.getElementById('coveredHospitalNames');
     const apiBase=(window.CA_API||'https://server-beryl-three-35.vercel.app').replace(/\/$/,'');
     if(cityInput&&hospitalButton&&hospitalResults){
