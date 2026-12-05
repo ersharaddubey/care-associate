@@ -157,12 +157,21 @@ function NotificationPreferences({api,msg}){
 }
 
 const ADMIN={
- services:'/admin/services',referrals:'/admin/referrals',wallet:'/admin/wallet/withdrawals',payouts:'/admin/reconciliation',audit:'/admin/audit-logs?limit=100',delivery:'/admin/notification-deliveries?limit=100',diagnostics:'/admin/client-diagnostics',finance:'/admin/finance',users:'/admin/users',staff:'/admin/staff',emergency:'/admin/emergency',incidents:'/admin/incidents',documents:'/admin/documents?status=pending'
+ services:'/admin/services',donations:'/admin/donations',referrals:'/admin/referrals',wallet:'/admin/wallet/withdrawals',payouts:'/admin/reconciliation',audit:'/admin/audit-logs?limit=100',delivery:'/admin/notification-deliveries?limit=100',diagnostics:'/admin/client-diagnostics',finance:'/admin/finance',users:'/admin/users',staff:'/admin/staff',emergency:'/admin/emergency',incidents:'/admin/incidents',documents:'/admin/documents?status=pending'
 };
 
 function ReportsExport({openFile}){
  const [city,C]=useState('');
  return <Panel title="Operations report export"><p>Download the administrator operations report as a CSV file. Leave city blank to export all cities.</p><Field label="Filter by city (optional)" value={city} onChange={e=>C(e.target.value)}/><button className="primary" onClick={()=>openFile?.('/admin/reports/operations.csv'+(city.trim()?'?city='+encodeURIComponent(city.trim()):''))}>Download CSV report</button></Panel>
+}
+
+function DonationAdmin({api,msg}){
+ const [items,I]=useState([]),[form,F]=useState({companyName:'',companyLogo:'',companyEmail:'',code:'',amount:''}),[editing,E]=useState(''),[busy,B]=useState(false);
+ const load=()=>api('/admin/donations').then(x=>I(x.items||[])).catch(e=>msg(e.message));useEffect(()=>{load()},[]);
+ const create=async e=>{e.preventDefault();B(true);try{if(editing)await api('/admin/donations/'+editing,'PATCH',{...form,amount:Number(form.amount)});else await api('/admin/donations/company-coupons','POST',{...form,amount:Number(form.amount)});F({companyName:'',companyLogo:'',companyEmail:'',code:'',amount:''});E('');msg(editing?'Company coupon updated':'Company coupon published');load()}catch(e){msg(e.message)}finally{B(false)}};
+ const toggle=async x=>{try{await api('/admin/donations/'+x._id,'PATCH',{active:!x.active});msg('Coupon status updated');load()}catch(e){msg(e.message)}};
+ return <><Panel title="Create company coupon"><form onSubmit={create}><Field label="Company name" required value={form.companyName} onChange={e=>F({...form,companyName:e.target.value})}/><Field label="Company logo URL" value={form.companyLogo} onChange={e=>F({...form,companyLogo:e.target.value})}/><Field label="Company email for usage reports" required type="email" value={form.companyEmail} onChange={e=>F({...form,companyEmail:e.target.value})}/><div className="two"><Field label="Coupon code" required value={form.code} onChange={e=>F({...form,code:e.target.value.toUpperCase()})}/><Field label="Coupon amount (₹)" required type="number" min="1" step="1" value={form.amount} onChange={e=>F({...form,amount:e.target.value})}/></div><div className="btn-row"><button className="primary" disabled={busy}>{busy?(editing?'Saving…':'Publishing…'):(editing?'Save coupon changes':'Publish company coupon')}</button>{editing&&<button type="button" onClick={()=>{E('');F({companyName:'',companyLogo:'',companyEmail:'',code:'',amount:''})}}>Cancel edit</button>}</div></form></Panel>
+ <Panel title="All donor & company coupons" actions={<button onClick={load}>Refresh</button>}>{items.length?items.map(x=><article key={x._id}><div><b>{x.kind==='company'?x.companyName:(x.donor?.name||'Donor')} · {x.code}</b><p>Original ₹{Number(x.originalAmount||0).toLocaleString('en-IN')} · Remaining ₹{Number(x.remainingAmount||0).toLocaleString('en-IN')} · {x.kind} · {x.active?'Active':'Inactive'}</p><small>{x.kind==='company'?x.companyEmail:(x.donor?.email||'Donor email unavailable')}</small>{(x.redemptions||[]).filter(r=>r.status==='used').map((r,i)=><small key={r._id||i}>Used ₹{r.amount} by {r.patient?.name||'Patient'} · {r.usedAt?when(r.usedAt):''} · Email {r.emailSentAt?'sent':'not sent'}</small>)}</div><div className="btn-row">{x.kind==='company'&&<button onClick={()=>{E(x._id);F({companyName:x.companyName||'',companyLogo:x.companyLogo||'',companyEmail:x.companyEmail||'',code:x.code||'',amount:String(x.originalAmount||'')});window.scrollTo({top:0,behavior:'smooth'})}}>Edit</button>}<button onClick={()=>toggle(x)}>{x.active?'Deactivate':'Activate'}</button></div></article>):<Empty/>}</Panel></>;
 }
 
 function AdminPage({page,api,msg,openFile}){
@@ -203,6 +212,7 @@ export default function FeaturePage({page,user,api,msg,onUserChange,openFile,boo
  if(page==='preferences')return <><NotificationPreferences api={api} msg={msg}/><AccountPrivacy api={api} msg={msg} user={user}/></>;
  if(page==='reports'&&user?.role==='admin')return <ReportsExport openFile={openFile}/>;
  if(['emergency','safety','performance','earnings','jobs'].includes(page))return <SimpleRecords page={page} api={api} msg={msg} user={user} onUserChange={onUserChange}/>;
+ if(page==='donations'&&user?.role==='admin')return <DonationAdmin api={api} msg={msg}/>;
  if(ADMIN[page])return <AdminPage page={page} api={api} msg={msg} openFile={openFile}/>;
  return null;
 }

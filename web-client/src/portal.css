@@ -817,16 +817,13 @@
 @media(max-width:620px){.app-main{padding:12px 12px 28px}.page-head{padding:15px 0 16px;min-height:0}.admin-workspace .page-head{padding:16px;border-radius:17px}.sidebar{padding:12px 10px}.sidebar .side-user b{width:38px;height:38px}.sidebar .nav{padding:9px 11px;font-size:12px}.side-foot button{padding:9px 11px}.appshell :is(.card,.listing,.profile,.booking,.auth,.feature-panel,.apphero){border-radius:17px!important}.admin-workspace .cms-field{padding:12px}.admin-workspace .cms-bar{padding:17px!important}}
 @media(prefers-reduced-motion:reduce){:where(.appshell) *,:where(.appshell) *:before,:where(.appshell) *:after{transition:none!important;animation:none!important;scroll-behavior:auto!important;transform:none!important}}
 
+.company-donate-record{align-items:center;gap:14px}
+.company-donate-record img{width:64px;height:54px;object-fit:contain;background:#fff;border:1px solid #e0e9ee;border-radius:12px;padding:6px}
+.company-donate-record>div{flex:1;min-width:0}
+.donate-workspace .donate-section{margin-bottom:18px}
 
-/* SHARED MARBLE BACKDROP — patient, associate and admin workspaces */
-.appshell,.admin-workspace{
-  background-color:#f4f8fb!important;
-  background-image:
-    radial-gradient(ellipse at 12% 8%,rgba(255,255,255,.96) 0,transparent 38%),
-    radial-gradient(ellipse at 88% 24%,rgba(201,226,237,.48) 0,transparent 34%),
-    radial-gradient(ellipse at 38% 86%,rgba(218,237,239,.58) 0,transparent 40%),
-    repeating-linear-gradient(128deg,transparent 0 118px,rgba(119,157,177,.055) 119px,rgba(255,255,255,.42) 121px,transparent 125px),
-    repeating-linear-gradient(43deg,transparent 0 204px,rgba(151,184,197,.045) 205px,rgba(255,255,255,.34) 207px,transparent 211px),
-    linear-gradient(135deg,#f9fbfd 0%,#eaf2f7 48%,#f8fbfc 100%)!important;
-  background-attachment:fixed!important;
-}
+
+/* SITE-WIDE RESTORE — prevent decorative marble/photo layers in workspaces */
+html,body,.appshell,.admin-workspace,.adminshell{background-image:none!important}
+html::before,html::after,body::before,body::after{content:none!important;display:none!important;background-image:none!important}
+.appshell,.admin-workspace{background-color:#f7f9fb!important}

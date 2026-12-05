@@ -7,12 +7,22 @@ const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const crypto = require('crypto');
-const { User, Booking, PrivateDocument, Referral, DonationCoupon, Notification, RewardWithdrawal, CallbackRequest } = require('./models');
+const nodemailer = require('nodemailer');
+const { User, Booking, PrivateDocument, Referral, DonationCoupon, DonationPayment, Notification, RewardWithdrawal, CallbackRequest } = require('./models');
 const { mountEmailAuthRoutes } = require('./emailAuth');
 const { calculatePrice, calculateTokenPrice } = require('./pricing');
 const { createCashfreeOrder, fetchCashfreeOrder, verifyWebhookSignature } = require('./cashfree');
 const { sendPushToUser, notifyBooking } = require('./notifications');
 const { uploadAadhaar, uploadPrivateDocument, deleteAadhaar, deletePrivateDocument, downloadAadhaar } = require('./cloudinary');
+
+let donationMailer;
+async function emailDonationUse({to,coupon,booking,patient}) {
+  if(!to||!process.env.SMTP_USER||!process.env.SMTP_PASS)return false;
+  if(!donationMailer)donationMailer=nodemailer.createTransport({host:process.env.SMTP_HOST||'smtp.gmail.com',port:Number(process.env.SMTP_PORT||465),secure:String(process.env.SMTP_SECURE||'true').toLowerCase()==='true',auth:{user:process.env.SMTP_USER,pass:process.env.SMTP_PASS}});
+  const amount=Number((coupon.redemptions||[]).find(r=>String(r.booking)===String(booking._id))?.amount||0);
+  await donationMailer.sendMail({from:process.env.SMTP_FROM||process.env.SMTP_USER,to,subject:'Your Care Associate donation coupon was used',text:`Thank you for supporting Care Associate. Your coupon ${coupon.code} was used for ₹${amount.toFixed(2)} by ${patient?.name||'a registered patient'} for assistance at ${booking.hospital}, ${booking.city} on ${new Date(booking.startTime).toLocaleString('en-IN')}. Booking reference: ${booking._id}. Patient contact details are not shared.`,html:`<div style="font-family:Arial,sans-serif;color:#14233a;max-width:560px;margin:auto;padding:24px"><h2>Care Associate · Donation update</h2><p>Thank you for supporting someone in need.</p><p>Your coupon <b>${coupon.code}</b> was used for <b>₹${amount.toFixed(2)}</b>.</p><p><b>Used by:</b> ${String(patient?.name||'A registered patient').replace(/[<>]/g,'')}<br><b>Hospital:</b> ${String(booking.hospital||'').replace(/[<>]/g,'')}<br><b>City:</b> ${String(booking.city||'').replace(/[<>]/g,'')}<br><b>Date:</b> ${new Date(booking.startTime).toLocaleString('en-IN')}<br><b>Booking reference:</b> ${booking._id}</p><p>For privacy, patient phone and email are not shared.</p></div>`});
+  return true;
+}
 
 const app = express();
 app.set('trust proxy', 1); // Vercel forwards the originating client IP
@@ -625,7 +635,11 @@ app.post('/api/bookings/create-payment', auth('patient'), wrap(async (req, res) 
   }
 
   const selectedIds=bookingType==='hourly'&&Array.isArray(req.body.donationCouponIds)?[...new Set(req.body.donationCouponIds.map(String))]:[];
-  if(selectedIds.length>10)throw new Error('You can select up to 10 donated coupons per booking');
+  const selectedCodes=bookingType==='hourly'&&Array.isArray(req.body.donationCouponCodes)?[...new Set(req.body.donationCouponCodes.map(code=>cleanText(code,32).toUpperCase()).filter(Boolean))]:[];
+  if(selectedCodes.length>10||selectedIds.length+selectedCodes.length>10)throw new Error('You can apply up to 10 donated coupons per booking');
+  if(selectedCodes.length){const codeCoupons=await DonationCoupon.find({code:{$in:selectedCodes},active:true,remainingAmount:{$gt:0}}).select('_id').lean();if(codeCoupons.length!==selectedCodes.length)throw new Error('One or more coupon codes are invalid or no longer available');selectedIds.push(...codeCoupons.map(c=>String(c._id)));}
+  const uniqueSelectedIds=[...new Set(selectedIds)];
+  selectedIds.splice(0,selectedIds.length,...uniqueSelectedIds);
   if(bookingType==='hourly'&&req.body.useReferralReward===true){
     const freshPatient=await User.findById(req.user._id).select('referralRewardBalance');
     referralRewardUsed=Math.min(payable,Number(freshPatient?.referralRewardBalance||0));
@@ -716,9 +730,17 @@ async function syncCashfreePayment(orderId) {
         if(claimed){
           for(const use of booking.donationCouponUses||[]){
             await DonationCoupon.updateOne({_id:use.coupon,redemptions:{$elemMatch:{patient:booking.patient,status:'reserved'}}},{$set:{'redemptions.$.status':'used','redemptions.$.booking':booking._id,'redemptions.$.usedAt':new Date()}});
-            const coupon=await DonationCoupon.findById(use.coupon).select('donor');
+            const coupon=await DonationCoupon.findById(use.coupon);
             if(coupon?.donor){
               await Notification.create({recipient:coupon.donor,title:'Your donation helped someone ❤️',body:'A patient used ₹'+Number(use.amount).toFixed(0)+' from your donated coupon. Thank you for helping someone.',data:{type:'donation_coupon_used',bookingId:String(booking._id),couponId:String(use.coupon),amount:use.amount}});
+            }
+            const recipient=coupon?.kind==='company'?coupon.companyEmail:(coupon?.donor?((await User.findById(coupon.donor).select('email'))?.email):'');
+            if(recipient){
+              try{
+                const patient=await User.findById(booking.patient).select('name');
+                const sent=await emailDonationUse({to:recipient,coupon,booking,patient});
+                if(sent)await DonationCoupon.updateOne({_id:coupon._id,'redemptions.booking':booking._id},{$set:{'redemptions.$.emailSentAt':new Date()}});
+              }catch(mailError){console.warn('Donation usage email failed:',mailError.message);}
             }
           }
           if(booking.personalCouponOwner&&Number(booking.personalCouponCommission)>0){
@@ -765,7 +787,11 @@ app.post('/api/payments/cashfree/webhook', wrap(async (req, res) => {
   );
   if (!valid) return res.status(401).json({ error: 'Invalid Cashfree webhook signature' });
   const orderId = req.body?.data?.order?.order_id || req.body?.data?.payment?.order_id;
-  if (orderId) await syncCashfreePayment(String(orderId));
+  if (orderId) {
+    const id=String(orderId);
+    if(await DonationPayment.exists({cashfreeOrderId:id}))await syncDonationPayment(id);
+    else await syncCashfreePayment(id);
+  }
   res.json({ received: true });
 }));
 
@@ -1023,10 +1049,77 @@ app.get('/api/referrals/mine',auth('patient','helper'),wrap(async(req,res)=>{
  const withdrawals=await RewardWithdrawal.find({user:req.user._id}).sort('-createdAt').limit(30).lean();
  res.json({code:user.referralCode||'',permanentCouponCode:user.permanentCouponCode||'',referralRewardBalance:Number(user.referralRewardBalance||0),couponCommissionBalance:Number(user.couponCommissionBalance||0),pendingCommission:Number((user.pendingCouponCommissions||[]).reduce((s,x)=>s+Number(x.amount||0),0)),items,withdrawals,summary:{total:items.length,qualified:items.filter(x=>x.status==='qualified').length,pending:items.filter(x=>x.status==='pending').length,rewardTotal:items.reduce((sum,x)=>sum+Number(x.rewardAmount||0),0)}});
 }));
-app.get('/api/donations/coupons',auth('patient','helper'),wrap(async(req,res)=>{
- const items=await DonationCoupon.find({active:true,remainingAmount:{$gt:0}}).populate('donor','name').sort('-createdAt').limit(100).lean();
- res.json({items:items.map(x=>({_id:x._id,code:x.code,donorName:x.donor?.name||'Care Associate community',originalAmount:x.originalAmount,remainingAmount:x.remainingAmount,createdAt:x.createdAt}))});
+app.get('/api/donations/coupons',wrap(async(req,res)=>{
+ const items=await DonationCoupon.find({kind:'donor',active:true,remainingAmount:{$gt:0}}).populate('donor','name').sort('-createdAt').limit(100).lean();
+ res.json({items:items.map(x=>({_id:x._id,kind:x.kind,code:x.code,donorName:x.donor?.name||'Care Associate community',originalAmount:x.originalAmount,remainingAmount:x.remainingAmount,createdAt:x.createdAt}))});
 }));
+app.post('/api/donations/payment-order',auth('patient','helper'),wrap(async(req,res)=>{
+ const amount=Number(req.body.amount);
+ if(!Number.isInteger(amount)||amount<1||amount>100000)throw new Error('Enter a whole donation amount between ₹1 and ₹100000');
+ if(!req.user.email||!/^\S+@\S+\.\S+$/.test(req.user.email))throw new Error('Add and verify your email address before donating');
+ const orderId='cad_'+crypto.randomBytes(12).toString('hex');
+ const payment=await DonationPayment.create({donor:req.user._id,amount,cashfreeOrderId:orderId});
+ try{
+  const order=await createCashfreeOrder({orderId,amount,customerId:req.user._id,customerPhone:req.user.phone,customerEmail:req.user.email,orderNote:'Care Associate community donation',returnUrl:`${String(process.env.WEB_APP_URL||'https://care-associate-website.vercel.app').replace(/\/$/,'')}/app/?donation_payment=return&order_id={order_id}`});
+  payment.cashfreeOrderId=order.order_id||orderId;payment.paymentSessionId=order.payment_session_id;await payment.save();
+  res.status(201).json({orderId:payment.cashfreeOrderId,paymentSessionId:order.payment_session_id,environment:order.environment,amount});
+ }catch(error){await DonationPayment.deleteOne({_id:payment._id,paymentStatus:'pending'});throw error;}
+}));
+async function syncDonationPayment(orderId){
+ const payment=await DonationPayment.findOne({cashfreeOrderId:orderId});
+ if(!payment)throw new Error('Donation payment order was not found');
+ const order=await fetchCashfreeOrder(orderId);
+ if(Number(order.order_amount)!==Number(payment.amount))throw new Error('Cashfree donation amount does not match');
+ if(order.order_status==='PAID'&&payment.paymentStatus!=='paid'){
+  const code='DONATE'+crypto.randomBytes(5).toString('hex').toUpperCase();
+  let coupon=await DonationCoupon.findOne({payment:payment._id});
+  if(!coupon)coupon=await DonationCoupon.create({donor:payment.donor,kind:'donor',payment:payment._id,source:'cashfree',originalAmount:payment.amount,remainingAmount:payment.amount,code});
+  payment.paymentStatus='paid';payment.paymentAt=new Date();payment.coupon=coupon._id;await payment.save();
+ }
+ if(['EXPIRED','TERMINATED'].includes(order.order_status)&&payment.paymentStatus==='pending'){payment.paymentStatus='failed';await payment.save();}
+ return {paymentStatus:payment.paymentStatus,amount:payment.amount,coupon:payment.coupon?await DonationCoupon.findById(payment.coupon).select('code originalAmount remainingAmount').lean():null};
+}
+app.post('/api/donations/payment-verify',auth('patient','helper'),wrap(async(req,res)=>{
+ const orderId=cleanText(req.body.orderId,80);
+ const payment=await DonationPayment.findOne({cashfreeOrderId:orderId,donor:req.user._id});
+ if(!payment)throw new Error('Donation payment order not found');
+ res.json(await syncDonationPayment(orderId));
+}));
+app.get('/api/donations/mine',auth('patient','helper'),wrap(async(req,res)=>{
+ const items=await DonationCoupon.find({donor:req.user._id,kind:'donor'}).populate({path:'redemptions.patient',select:'name'}).sort('-createdAt').limit(100).lean();
+ res.json({items:items.map(c=>({_id:c._id,code:c.code,originalAmount:c.originalAmount,remainingAmount:c.remainingAmount,createdAt:c.createdAt,redemptions:(c.redemptions||[]).filter(r=>r.status==='used').map(r=>({amount:r.amount,usedAt:r.usedAt,patientName:r.patient?.name||'Registered patient',bookingId:r.booking}))}))});
+}));
+app.get('/api/donations/company-coupons',wrap(async(req,res)=>{
+ const items=await DonationCoupon.find({kind:'company',active:true,remainingAmount:{$gt:0}}).select('code companyName companyLogo originalAmount remainingAmount').sort('-createdAt').limit(100).lean();
+ res.json({items});
+}));
+app.get('/api/admin/donations',auth('admin'),wrap(async(req,res)=>{
+ const items=await DonationCoupon.find().populate('donor','name email phone').populate('redemptions.patient','name').sort('-createdAt').limit(500).lean();
+ res.json({items});
+}));
+app.post('/api/admin/donations/company-coupons',auth('admin'),wrap(async(req,res)=>{
+ const companyName=cleanText(req.body.companyName,120),companyLogo=cleanText(req.body.companyLogo,1000),companyEmail=cleanText(req.body.companyEmail,254).toLowerCase(),code=cleanText(req.body.code,32).toUpperCase(),amount=Number(req.body.amount);
+ if(!companyName||!code||!companyEmail||!Number.isInteger(amount)||amount<1||amount>100000)throw new Error('Enter company name, company email, coupon code and a whole amount from ₹1 to ₹100000');
+ if(!/^\S+@\S+\.\S+$/.test(companyEmail))throw new Error('Enter a valid company email');
+ if(companyLogo&&!/^https:\/\//i.test(companyLogo))throw new Error('Company logo must use a secure HTTPS URL');
+ if(!/^[A-Z0-9_-]{4,32}$/.test(code))throw new Error('Coupon code must be 4–32 letters, numbers, hyphens or underscores');
+ const coupon=await DonationCoupon.create({kind:'company',source:'company',companyName,companyLogo,companyEmail,code,originalAmount:amount,remainingAmount:amount});
+ res.status(201).json({coupon});
+}));
+app.patch('/api/admin/donations/:id',auth('admin'),wrap(async(req,res)=>{
+ if(!mongoose.isValidObjectId(req.params.id))throw new Error('Invalid donation coupon');
+ const coupon=await DonationCoupon.findById(req.params.id);if(!coupon)throw new Error('Donation coupon not found');
+ if(req.body.active!==undefined)coupon.active=!!req.body.active;
+ if(coupon.kind==='company'){
+  if(req.body.companyName!==undefined)coupon.companyName=cleanText(req.body.companyName,120);
+  if(req.body.companyLogo!==undefined){const logo=cleanText(req.body.companyLogo,1000);if(logo&&!/^https:\/\//i.test(logo))throw new Error('Company logo must use a secure HTTPS URL');coupon.companyLogo=logo;}
+  if(req.body.companyEmail!==undefined){const email=cleanText(req.body.companyEmail,254).toLowerCase();if(!/^\S+@\S+\.\S+$/.test(email))throw new Error('Enter a valid company email');coupon.companyEmail=email;}
+  if(req.body.code!==undefined){const code=cleanText(req.body.code,32).toUpperCase();if(!/^[A-Z0-9_-]{4,32}$/.test(code))throw new Error('Coupon code must be 4–32 letters, numbers, hyphens or underscores');coupon.code=code;}
+  if(req.body.amount!==undefined){const amount=Number(req.body.amount),used=(coupon.redemptions||[]).filter(r=>r.status==='used').reduce((sum,r)=>sum+Number(r.amount||0),0);if(!Number.isInteger(amount)||amount<used||amount>100000)throw new Error('New amount must be a whole amount that is not below the amount already used');coupon.originalAmount=amount;coupon.remainingAmount=amount-used;}
+ }
+ await coupon.save();res.json({coupon});
+}));
+
 app.post('/api/donations/create',auth('patient','helper'),wrap(async(req,res)=>{
  const source=req.body.source;
  const amount=Number(req.body.amount);

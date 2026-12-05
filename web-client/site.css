@@ -805,3 +805,18 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 @media(max-width:900px){.navlinks a{padding:9px 10px}.hero-grid,.hg{gap:34px}}
 @media(max-width:640px){.hero.home{padding-block:54px}.ticket{padding:23px}.tile{padding:22px}}
 @media(prefers-reduced-motion:reduce){.hero .hero-grid>*,:where(main,.site-main,.page-main) .tile:after{animation:none!important}.btn,.tile,.contact-option{transition:none!important;transform:none!important}}
+
+/* Donation page: three clear participation areas and live coupon cards. */
+.donation-live-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.donation-live-card{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-width:0}
+.donation-live-card h3{margin:4px 0;color:#12334b}
+.donation-live-card p{margin:0;color:#53697a}
+.donation-live-card .donation-code{font-weight:800;letter-spacing:.12em;color:#145e65;background:#eaf5f4;border:1px dashed #8ab9b4;border-radius:10px;padding:11px 14px;max-width:100%;overflow-wrap:anywhere}
+.donation-company-logo{width:76px;height:58px;object-fit:contain;background:#fff;border:1px solid #e0e9ee;border-radius:12px;padding:7px}
+.donation-live-card .btn{margin-top:auto}
+@media(max-width:640px){.donation-live-grid{grid-template-columns:1fr}.donation-live-card{padding:20px}}
+
+
+/* SITE-WIDE RESTORE — remove the unwanted marble/photo layer on every page */
+html,body{background-color:#f7f9fb!important;background-image:none!important;background-attachment:scroll!important}
+html::before,html::after,body::before,body::after{content:none!important;display:none!important;background-image:none!important}
