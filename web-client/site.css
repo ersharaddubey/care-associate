@@ -1067,3 +1067,66 @@ html body .sitefoot{background:#102b46!important;backdrop-filter:none!important;
 @media(prefers-reduced-motion:reduce){
   html body :where(main,.site-main,.page-main) *{transition:none!important}
 }
+
+
+/* CARE ASSOCIATE — unified clinical glass system (site-wide final layer) */
+:root{
+  --ca-ink:#18384d;--ca-muted:#587184;--ca-teal:#147f83;
+  --ca-line:rgba(120,157,174,.24);--ca-surface:rgba(255,255,255,.84);
+}
+html{background:#eef5f8}
+body{
+  color:var(--ca-ink)!important;
+  background:
+    radial-gradient(ellipse at 8% 2%,rgba(125,190,207,.17),transparent 30%),
+    radial-gradient(ellipse at 94% 22%,rgba(119,190,180,.13),transparent 32%),
+    linear-gradient(145deg,#f5fafc 0%,#edf5f8 52%,#f7fafb 100%)!important;
+}
+:where(main,.site-main,.page-main){background:transparent!important;color:var(--ca-ink)!important}
+:where(main,.site-main,.page-main)>section:not(.slider){
+  position:relative;isolation:isolate;
+  margin-block:0!important;padding-block:clamp(48px,6vw,76px)!important;
+  border-block:1px solid rgba(255,255,255,.76)!important;
+  background:linear-gradient(135deg,rgba(255,255,255,.74),rgba(228,241,246,.66))!important;
+  color:var(--ca-ink)!important;
+}
+:where(main,.site-main,.page-main)>section:not(.slider):nth-of-type(even){
+  background:linear-gradient(135deg,rgba(225,242,241,.82),rgba(246,250,251,.88))!important;
+}
+:where(main,.site-main,.page-main)>section :is(h1,h2,h3,h4,h5,p,li,b,strong,label,small,summary,.muted,.eyebrow){
+  color:var(--ca-ink)!important;
+}
+:where(main,.site-main,.page-main)>section .eyebrow{color:var(--ca-teal)!important}
+:where(main,.site-main,.page-main) :is(.tile,.card,.panel,.content-card,.feature-card,.feature-group,.feature-tools,.faq-item,.finder-panel,.callback-panel,.hospital-result,.trust-item,.community-steps,.community-faq,.safety ul,.price-card,.ambulance-card,.ticket,.help-card,.cta){
+  background:var(--ca-surface)!important;color:var(--ca-ink)!important;
+  border:1px solid rgba(255,255,255,.96)!important;border-radius:20px!important;
+  box-shadow:0 14px 34px rgba(24,63,83,.075),inset 0 1px 0 #fff!important;
+  backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);
+}
+:where(main,.site-main,.page-main) :is(input,select,textarea){
+  background:#fff!important;color:var(--ca-ink)!important;border:1px solid #c5d7df!important;
+}
+:where(main,.site-main,.page-main) :is(input,select,textarea)::placeholder{color:#718898!important}
+:where(main,.site-main,.page-main) .btn:not(.ghost):not(.light){
+  background:linear-gradient(135deg,#147f83,#267b9a)!important;color:#fff!important;
+  border:1px solid rgba(255,255,255,.8)!important;
+}
+:where(main,.site-main,.page-main) :is(.btn.ghost,.btn.light,.btn.secondary){
+  background:#fff!important;color:#15566a!important;border:1px solid #c8dce3!important;
+}
+/* One coherent footer treatment: deep clinical blue with a restrained teal glow. */
+html body footer.sitefoot,html body .sitefoot{
+  background:radial-gradient(ellipse at 85% 0%,rgba(24,126,135,.32),transparent 38%),linear-gradient(120deg,#102c46 0%,#123c53 58%,#104b55 100%)!important;
+  color:#dceaf0!important;border-top:1px solid rgba(143,207,210,.28)!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+html body .sitefoot :is(.logo,b,strong){color:#f5fbfd!important}
+html body .sitefoot p{color:#c0d4df!important}
+html body .sitefoot a:not(.logo){color:#d0e3eb!important}
+html body .sitefoot a:not(.logo):hover{color:#fff!important}
+html body .sitefoot .footer-contact-strip a{background:rgba(255,255,255,.075)!important;border-color:rgba(206,232,239,.22)!important;color:#eff8fa!important}
+html body .sitefoot .footer-contact-strip small{color:#b7d0dc!important}
+html body .sitefoot .copyright,html body .sitefoot .footer-legal a{color:#b5cbd7!important}
+@media(max-width:640px){
+  :where(main,.site-main,.page-main)>section:not(.slider){padding-block:42px!important}
+}
