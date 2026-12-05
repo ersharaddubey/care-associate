@@ -320,3 +320,112 @@ html body :where(main,.site-main,.page-main) .slide::before{background:linear-gr
 html body :where(main,.site-main,.page-main) :is(.slide-text,.slide-title){color:#19384f!important}
 html body :where(main,.site-main,.page-main) .slide-caption{color:#405f72!important}
 /* .sitefoot remains the sole intentionally dark full-width section. */
+
+
+/* ==========================================================================
+   CARE ASSOCIATE HOMEPAGE — FINAL MEDICAL GLASS PALETTE
+   Light clinical canvas, readable dark typography, and a deliberately dark
+   promotional slider for clear visual separation. Footer is not modified.
+   ========================================================================== */
+html,body{
+  background:
+    radial-gradient(ellipse at 7% 4%,rgba(111,190,207,.20),transparent 31%),
+    radial-gradient(ellipse at 94% 18%,rgba(112,181,190,.16),transparent 34%),
+    linear-gradient(145deg,#f4fafc 0%,#eaf3f7 48%,#f7fbfc 100%)!important;
+  color:#18384d!important;
+}
+#main{background:transparent!important}
+#main > section.hero.home{
+  background:
+    radial-gradient(ellipse at 82% 18%,rgba(92,176,190,.18),transparent 36%),
+    linear-gradient(125deg,#e2f0f6 0%,#f5fafc 56%,#e4f2ef 100%)!important;
+  border-bottom:1px solid rgba(255,255,255,.9)!important;
+}
+#main > section#services{background:linear-gradient(135deg,#f7fbfd 0%,#e8f2f7 100%)!important}
+#main > section#pricing{background:linear-gradient(135deg,#e8f4f2 0%,#f5faf9 100%)!important}
+#main > section#hospital-finder{background:linear-gradient(135deg,#e5f1f7 0%,#f0f8f8 100%)!important}
+#main > section#request-callback{background:linear-gradient(135deg,#f4f8fa 0%,#e7f1f5 100%)!important}
+#main > section#safety{background:linear-gradient(135deg,#f8fbfc 0%,#eaf3f5 100%)!important}
+#main > section#community-support,#main > section#features{
+  background:linear-gradient(135deg,#e8f3f2 0%,#f4f9fb 100%)!important
+}
+#main > section#how-it-works{background:linear-gradient(135deg,#eaf2f8 0%,#f7fafc 100%)!important}
+#main > section#faq{background:linear-gradient(135deg,#f7fafc 0%,#e7f1f5 100%)!important}
+#main > section#contact{background:linear-gradient(135deg,#e6f1f5 0%,#f4f9fa 100%)!important}
+#main > section :is(h1,h2,h3,h4,h5,p,li,b,strong,label,small,summary,.muted,.section-head p,.feature-note,.pricing-note,.callback-note){
+  color:#18384d!important;
+}
+#main > section .eyebrow{color:#087e82!important}
+#main > section :is(.tile,.ticket,.help-card,.feature-group,.feature-tools,.faq-item,.finder-panel,.callback-panel,.hospital-result,.trust-item,.community-steps,.community-faq,.safety ul,.price-card,.ambulance-card,.cta){
+  background:rgba(255,255,255,.60)!important;
+  border:1px solid rgba(255,255,255,.94)!important;
+  border-radius:22px!important;
+  box-shadow:0 16px 42px rgba(27,72,94,.09),inset 0 1px 0 rgba(255,255,255,.96)!important;
+  backdrop-filter:blur(20px) saturate(155%)!important;
+  -webkit-backdrop-filter:blur(20px) saturate(155%)!important;
+}
+#main > section :is(.tile,.ticket,.help-card,.feature-group,.feature-tools,.faq-item,.finder-panel,.callback-panel,.hospital-result,.trust-item,.community-steps,.community-faq,.safety ul,.price-card,.ambulance-card,.cta) :is(h2,h3,h4,p,li,b,strong,label,summary,span){
+  color:#294b60!important;
+}
+#main > section :is(input,select,textarea){
+  background:rgba(255,255,255,.88)!important;
+  color:#18384d!important;
+  border:1px solid rgba(119,163,181,.48)!important;
+  border-radius:13px!important;
+}
+#main > section :is(input,select,textarea)::placeholder{color:#718b9b!important}
+#main > section .btn:not(.ghost):not(.light){
+  background:linear-gradient(135deg,#168b8a,#287c9a)!important;
+  color:#fff!important;
+  border:1px solid rgba(255,255,255,.82)!important;
+  box-shadow:0 10px 24px rgba(23,117,133,.18)!important;
+}
+#main > section .btn.ghost,#main > section .btn.light{
+  background:rgba(255,255,255,.82)!important;
+  color:#15566a!important;
+  border:1px solid rgba(255,255,255,.96)!important;
+}
+
+/* The home carousel is intentionally dark so it reads as a distinct feature. */
+#main > section.slider,
+#main > section.slider .slides,
+#main > section.slider .slide{
+  background-color:#092b45!important;
+  background-image:linear-gradient(112deg,rgba(5,25,43,.97) 0%,rgba(8,52,73,.90) 48%,rgba(8,92,101,.68) 100%)!important;
+  border-color:rgba(141,213,220,.30)!important;
+}
+#main > section.slider{
+  width:min(1160px,calc(100% - 40px))!important;
+  margin:30px auto!important;
+  min-height:300px!important;
+  border:1px solid rgba(127,207,215,.34)!important;
+  border-radius:26px!important;
+  overflow:hidden!important;
+  box-shadow:0 24px 58px rgba(6,34,54,.24),inset 0 1px 0 rgba(255,255,255,.12)!important;
+}
+#main > section.slider .slide::before{
+  background:linear-gradient(90deg,rgba(4,23,40,.94) 0%,rgba(5,37,57,.82) 56%,rgba(5,49,66,.42) 100%)!important;
+}
+#main > section.slider :is(.slide-text,.slide-title){color:#fff!important}
+#main > section.slider .slide-caption{color:#d8edf2!important}
+#main > section.slider .slider-btn{
+  background:rgba(232,247,250,.94)!important;
+  color:#0b3049!important;
+  border:1px solid rgba(255,255,255,.72)!important;
+  box-shadow:0 6px 18px rgba(0,0,0,.20)!important;
+}
+#main > section.slider .slider-dots button{background:rgba(222,242,246,.48)!important}
+#main > section.slider .slider-dots button[aria-current=true]{background:#fff!important}
+#main > section.slider .slider-pause{
+  background:rgba(4,27,45,.88)!important;
+  color:#fff!important;
+  border-color:rgba(255,255,255,.45)!important;
+}
+@media(max-width:700px){
+  #main > section.slider{width:calc(100% - 24px)!important;margin:20px auto!important;border-radius:20px!important}
+  #main > section.slider .slides{height:280px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #main > section.slider *{transition:none!important;animation:none!important}
+}
+/* Preserve the approved solid dark footer exactly as-is. */
