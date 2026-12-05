@@ -277,3 +277,28 @@ body{
 .mobile-actionbar a:last-child,.mobile-quickbar a:last-child{
   background:#dff1ef!important;color:#105b5a!important;
 }
+
+
+/* Final pass: the shared promotional slider was another dark band on every page.
+   Keep any slide photography, but use a light overlay and readable dark copy. */
+.slider,.slide{
+  background-color:#edf6f9!important;
+}
+.slide::before{
+  background:linear-gradient(90deg,rgba(241,248,251,.96) 0%,rgba(241,248,251,.84) 42%,rgba(241,248,251,.10) 78%)!important;
+}
+.slide-text,.slide-title{color:#19384f!important}
+.slide-caption{color:#405f72!important}
+.slider-pause{
+  background:rgba(255,255,255,.92)!important;
+  color:#17465c!important;
+  border-color:#cbdfe7!important;
+}
+.slider-btn{
+  background:rgba(255,255,255,.94)!important;
+  color:#17465c!important;
+  border:1px solid #d7e7ec!important;
+}
+/* Avoid accidental dark backgrounds on generic content wrappers.
+   The only full-width dark surface remains the shared site footer. */
+main{background:transparent!important}
