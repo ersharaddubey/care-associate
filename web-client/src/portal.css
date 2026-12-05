@@ -818,15 +818,4 @@
 @media(prefers-reduced-motion:reduce){:where(.appshell) *,:where(.appshell) *:before,:where(.appshell) *:after{transition:none!important;animation:none!important;scroll-behavior:auto!important;transform:none!important}}
 
 
-/* SHARED MARBLE BACKDROP — patient, associate and admin workspaces */
-.appshell,.admin-workspace{
-  background-color:#f4f8fb!important;
-  background-image:
-    radial-gradient(ellipse at 12% 8%,rgba(255,255,255,.96) 0,transparent 38%),
-    radial-gradient(ellipse at 88% 24%,rgba(201,226,237,.48) 0,transparent 34%),
-    radial-gradient(ellipse at 38% 86%,rgba(218,237,239,.58) 0,transparent 40%),
-    repeating-linear-gradient(128deg,transparent 0 118px,rgba(119,157,177,.055) 119px,rgba(255,255,255,.42) 121px,transparent 125px),
-    repeating-linear-gradient(43deg,transparent 0 204px,rgba(151,184,197,.045) 205px,rgba(255,255,255,.34) 207px,transparent 211px),
-    linear-gradient(135deg,#f9fbfd 0%,#eaf2f7 48%,#f8fbfc 100%)!important;
-  background-attachment:fixed!important;
-}
+/* Workspace surfaces use their own neutral backgrounds; no marble texture. */
