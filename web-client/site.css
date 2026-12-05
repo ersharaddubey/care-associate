@@ -589,3 +589,22 @@ button:not(.filter-btn):not(.slider-btn):not(.slider-pause){min-height:44px}
 @media(max-width:900px){.home-community{padding:62px 0}.home-community-grid{gap:15px}.home-community-card{min-height:320px;padding:24px 21px}}
 @media(max-width:640px){.home-community{padding:52px 0 58px}.home-community-heading{margin-bottom:27px}.home-community-grid{grid-template-columns:1fr;gap:14px}.home-community-card{min-height:250px;padding:24px}.home-community-icon{margin-bottom:18px}}
 @media(prefers-reduced-motion:reduce){.home-community::before,.home-community::after,.home-community-card,.home-community-icon,.home-community-orbit,.home-community-heading{animation:none!important;opacity:1!important;transform:none!important}.home-community-card{transition:none!important}}
+
+
+/* Site-wide motion system — public pages only; footer is intentionally excluded */
+:where(.site-main,.page-main,main) :is(.hero-grid>*,.section-head,.grid3>*,.grid2>*,.tile,.step-card,.feature-card,.feature-group,.bandrow,.contact-card,.faq-item,.community-feature-grid>*){transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
+:where(.site-main,.page-main,main) :is(.tile,.step-card,.feature-card,.contact-card,.faq-item){will-change:transform}
+:where(.site-main,.page-main,main) :is(.tile,.step-card,.feature-card,.contact-card){transform:translateY(0);transition:transform .28s cubic-bezier(.2,.7,.2,1),box-shadow .28s,border-color .28s}
+:where(.site-main,.page-main,main) :is(.tile,.step-card,.feature-card,.contact-card):hover{transform:translateY(-5px);box-shadow:0 16px 36px rgba(11,42,69,.11);border-color:#b8d0df}
+:where(.site-main,.page-main,main) .btn{transition:transform .22s ease,box-shadow .22s ease,background-color .22s ease}
+:where(.site-main,.page-main,main) .btn:hover{transform:translateY(-2px);box-shadow:0 9px 20px rgba(11,42,69,.13)}
+:where(.site-main,.page-main,main) a:not(.btn){transition:color .2s ease}
+.motion-ready .motion-item{opacity:0;transform:translateY(22px);transition:opacity .65s cubic-bezier(.2,.7,.2,1),transform .65s cubic-bezier(.2,.7,.2,1)}
+.motion-ready .motion-item.is-visible{opacity:1;transform:translateY(0)}
+.motion-ready .motion-item.motion-left{transform:translateX(-22px)}
+.motion-ready .motion-item.motion-left.is-visible{transform:translateX(0)}
+.motion-ready .motion-item.motion-right{transform:translateX(22px)}
+.motion-ready .motion-item.motion-right.is-visible{transform:translateX(0)}
+.motion-ready .motion-item:nth-child(3n){transition-delay:90ms}
+.motion-ready .motion-item:nth-child(3n+2){transition-delay:45ms}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}:where(.site-main,.page-main,main) *, .motion-ready .motion-item{animation:none!important;transition:none!important;transform:none!important;opacity:1!important;scroll-behavior:auto!important}}
