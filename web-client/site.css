@@ -805,3 +805,26 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 @media(max-width:900px){.navlinks a{padding:9px 10px}.hero-grid,.hg{gap:34px}}
 @media(max-width:640px){.hero.home{padding-block:54px}.ticket{padding:23px}.tile{padding:22px}}
 @media(prefers-reduced-motion:reduce){.hero .hero-grid>*,:where(main,.site-main,.page-main) .tile:after{animation:none!important}.btn,.tile,.contact-option{transition:none!important;transform:none!important}}
+
+
+/* SITE-WIDE MARBLE PHOTO BACKDROP — shared by every public page */
+html{min-height:100%;background:#edf2f5}
+body{
+  min-height:100vh;
+  background-color:#edf2f5!important;
+  background-image:linear-gradient(rgba(255,255,255,.38),rgba(255,255,255,.46)),url('/assets/care-associate-marble.webp')!important;
+  background-position:center center;
+  background-size:cover;
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+}
+main,.section,.section.white,.section.tint,.hero,.hospital-finder{background:transparent!important}
+.sitehead{background:rgba(255,255,255,.72)!important;backdrop-filter:blur(22px) saturate(145%);-webkit-backdrop-filter:blur(22px) saturate(145%)}
+:where(main,.site-main,.page-main) :is(.tile,.step-card,.feature-card,.feature-group,.contact-card,.contact-option,.callback-card,.faq-item,.faq details,.action-tile,.how li,.safety ul,.hospital-result,.trust-item,.notice:not(.danger),.finder-panel,.cta,.card,.panel,.content-card,.feature-panel){
+  background:rgba(255,255,255,.66)!important;
+  border:1px solid rgba(255,255,255,.86);
+  box-shadow:0 18px 46px rgba(11,42,69,.10),inset 0 1px 0 rgba(255,255,255,.78);
+  backdrop-filter:blur(20px) saturate(145%);
+  -webkit-backdrop-filter:blur(20px) saturate(145%);
+}
+@media(max-width:700px){body{background-attachment:scroll}}
