@@ -1045,9 +1045,9 @@ app.get('/api/referrals/mine',auth('patient','helper'),wrap(async(req,res)=>{
  const withdrawals=await RewardWithdrawal.find({user:req.user._id}).sort('-createdAt').limit(30).lean();
  res.json({code:user.referralCode||'',permanentCouponCode:user.permanentCouponCode||'',referralRewardBalance:Number(user.referralRewardBalance||0),couponCommissionBalance:Number(user.couponCommissionBalance||0),pendingCommission:Number((user.pendingCouponCommissions||[]).reduce((s,x)=>s+Number(x.amount||0),0)),items,withdrawals,summary:{total:items.length,qualified:items.filter(x=>x.status==='qualified').length,pending:items.filter(x=>x.status==='pending').length,rewardTotal:items.reduce((sum,x)=>sum+Number(x.rewardAmount||0),0)}});
 }));
-app.get('/api/donations/coupons',auth('patient','helper'),wrap(async(req,res)=>{
- const items=await DonationCoupon.find({active:true,remainingAmount:{$gt:0}}).populate('donor','name').sort('-createdAt').limit(100).lean();
- res.json({items:items.map(x=>({_id:x._id,code:x.code,donorName:x.donor?.name||'Care Associate community',originalAmount:x.originalAmount,remainingAmount:x.remainingAmount,createdAt:x.createdAt}))});
+app.get('/api/donations/coupons',wrap(async(req,res)=>{
+ const items=await DonationCoupon.find({kind:'donor',active:true,remainingAmount:{$gt:0}}).populate('donor','name').sort('-createdAt').limit(100).lean();
+ res.json({items:items.map(x=>({_id:x._id,kind:x.kind,code:x.code,donorName:x.donor?.name||'Care Associate community',originalAmount:x.originalAmount,remainingAmount:x.remainingAmount,createdAt:x.createdAt}))});
 }));
 app.post('/api/donations/payment-order',auth('patient','helper'),wrap(async(req,res)=>{
  const amount=Number(req.body.amount);
@@ -1095,8 +1095,9 @@ app.get('/api/admin/donations',auth('admin'),wrap(async(req,res)=>{
 }));
 app.post('/api/admin/donations/company-coupons',auth('admin'),wrap(async(req,res)=>{
  const companyName=cleanText(req.body.companyName,120),companyLogo=cleanText(req.body.companyLogo,1000),companyEmail=cleanText(req.body.companyEmail,254).toLowerCase(),code=cleanText(req.body.code,32).toUpperCase(),amount=Number(req.body.amount);
- if(!companyName||!code||!Number.isInteger(amount)||amount<1||amount>100000)throw new Error('Enter company name, coupon code and a whole amount from ₹1 to ₹100000');
- if(companyEmail&&!/^\S+@\S+\.\S+$/.test(companyEmail))throw new Error('Enter a valid company email');
+ if(!companyName||!code||!companyEmail||!Number.isInteger(amount)||amount<1||amount>100000)throw new Error('Enter company name, company email, coupon code and a whole amount from ₹1 to ₹100000');
+ if(!/^\S+@\S+\.\S+$/.test(companyEmail))throw new Error('Enter a valid company email');
+ if(companyLogo&&!/^https:\/\//i.test(companyLogo))throw new Error('Company logo must use a secure HTTPS URL');
  if(!/^[A-Z0-9_-]{4,32}$/.test(code))throw new Error('Coupon code must be 4–32 letters, numbers, hyphens or underscores');
  const coupon=await DonationCoupon.create({kind:'company',source:'company',companyName,companyLogo,companyEmail,code,originalAmount:amount,remainingAmount:amount});
  res.status(201).json({coupon});
