@@ -302,3 +302,20 @@ body{
 /* Avoid accidental dark backgrounds on generic content wrappers.
    The only full-width dark surface remains the shared site footer. */
 main{background:transparent!important}
+
+
+/* FINAL CONTRAST RESET — light healthcare content surfaces; footer intentionally excluded. */
+body{background:linear-gradient(180deg,#f8fbfd 0%,#eef5f8 52%,#f8fbfc 100%)!important;color:#19384f!important}
+main,.site-main,.page-main{background:transparent!important;color:#19384f!important}
+:where(main,.site-main,.page-main) > .hero,:where(main,.site-main,.page-main) > .section,:where(main,.site-main,.page-main) > .band,:where(main,.site-main,.page-main) > .cta{background:linear-gradient(135deg,#f7fbfd 0%,#eaf3f7 100%)!important;color:#19384f!important}
+:where(main,.site-main,.page-main) > .section:nth-of-type(even){background:linear-gradient(135deg,#ffffff 0%,#eef7f5 100%)!important}
+:where(main,.site-main,.page-main) :is(h1,h2,h3,h4,p,li,b,strong,label,small,.eyebrow,.muted,.section-head p){color:#19384f!important}
+:where(main,.site-main,.page-main) :is(.tile,.step-card,.feature-card,.feature-group,.contact-card,.contact-option,.callback-card,.faq-item,.faq details,.action-tile,.how li,.safety ul,.hospital-result,.trust-item,.notice:not(.danger),.finder-panel,.cta,.card,.panel,.content-card,.feature-panel,.help-card,.callback-panel,.community-steps,.community-faq,.price-card,.ambulance-card){background:rgba(255,255,255,.94)!important;border:1px solid #dce8ed!important;color:#19384f!important;box-shadow:0 12px 32px rgba(25,64,87,.07)!important}
+:where(main,.site-main,.page-main) :is(input,select,textarea){background:#fff!important;color:#19384f!important;border:1px solid #bfd2dc!important}
+:where(main,.site-main,.page-main) :is(input,select,textarea)::placeholder{color:#718797!important}
+:where(main,.site-main,.page-main) a:not(.btn):not(.navcta){color:#126b78}
+:where(main,.site-main,.page-main) .btn.secondary,:where(main,.site-main,.page-main) .btn.ghost{background:#fff!important;color:#15566a!important;border:1px solid #c7dce4!important}
+.topbar{background:#edf5f8!important;color:#35566b!important;border-color:#dce8ed!important}.topbar :is(a,b,strong,span){color:#35566b!important}
+.sitehead{background:rgba(250,253,255,.96)!important;border-color:#dce8ed!important}.logo,.navlinks a:not(.navcta){color:#17465c!important}.navlinks a:not(.navcta):hover{background:#e7f2f6!important;color:#105b68!important}
+.slider,.slide{background:#edf6f9!important}.slide::before{background:linear-gradient(90deg,rgba(245,250,252,.98),rgba(245,250,252,.88) 55%,rgba(245,250,252,.16))!important}.slide-text,.slide-title{color:#19384f!important}.slide-caption{color:#405f72!important}
+/* Preserve the shared footer's original dark styling. */
