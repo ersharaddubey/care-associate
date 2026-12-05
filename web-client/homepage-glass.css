@@ -139,3 +139,42 @@ body{
   margin-block:28px 34px;
 }
 
+
+
+/* FINAL HOMEPAGE SECTION SURFACES — override legacy transparent section reset */
+#main > section.hero.home{
+  background:radial-gradient(ellipse at 82% 8%,rgba(91,174,192,.22),transparent 38%),linear-gradient(135deg,rgba(235,247,252,.97),rgba(213,235,244,.94))!important;
+  color:#17364d!important;
+}
+#main > section.hero.home :is(h1,p,.eyebrow,.hero-note){color:#17364d!important}
+#main > section.hero.home .hero-note{opacity:.78}
+#main > section#services{
+  background:linear-gradient(135deg,rgba(7,29,51,.97),rgba(9,57,75,.94))!important;
+}
+#main > section#pricing{
+  background:linear-gradient(135deg,rgba(224,242,248,.97),rgba(240,249,250,.96))!important;
+  color:#17364d!important;
+}
+#main > section#pricing :is(h2,p,.eyebrow){color:#17364d!important}
+#main > section#hospital-finder{
+  background:linear-gradient(135deg,rgba(8,42,65,.97),rgba(8,82,91,.95))!important;
+}
+#main > section#request-callback{
+  background:linear-gradient(135deg,rgba(225,243,249,.97),rgba(240,249,250,.96))!important;
+  color:#17364d!important;
+}
+#main > section#request-callback :is(h2,p,.eyebrow){color:#17364d!important}
+#main > section#ambulance{
+  background:linear-gradient(135deg,rgba(7,31,52,.97),rgba(9,66,81,.95))!important;
+}
+#main > section#how-it-works{
+  background:linear-gradient(135deg,rgba(225,243,249,.97),rgba(240,249,250,.96))!important;
+  color:#17364d!important;
+}
+#main > section#how-it-works :is(h2,p,.eyebrow){color:#17364d!important}
+#main > section#how-it-works .step :is(h3,p,b){color:#17364d!important}
+#main > section.section:not(#pricing):not(#request-callback):not(#how-it-works):not(#services):not(#hospital-finder):not(#ambulance){
+  background:linear-gradient(135deg,rgba(7,31,52,.96),rgba(8,65,79,.94))!important;
+}
+#main > .truststrip{background:linear-gradient(135deg,rgba(226,244,249,.94),rgba(242,250,251,.92))!important}
+#main > .truststrip :is(b,span){color:#17364d!important}
