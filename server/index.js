@@ -263,16 +263,18 @@ app.post('/api/auth/login', wrap(async (req, res) => {
 
 
 app.post('/api/auth/password/login', rateLimit({scope:'password-login',limit:10,windowMs:15*60*1000}), wrap(async (req, res) => {
-  const email = cleanText(req.body.email, 254).toLowerCase();
+  const identifier = cleanText(req.body.identifier || req.body.email, 254).trim();
   const password = typeof req.body.password === 'string' ? req.body.password : '';
   const role = req.body.role;
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !password) throw new Error('Enter your registered email and password.');
-  const user = await User.findOne({ email, emailVerified: true });
+  if (!identifier || !password) throw new Error('Enter your registered email or mobile number and password.');
+  const isEmail = identifier.includes('@');
+  const lookup = isEmail ? { email: identifier.toLowerCase(), emailVerified: true } : { phone: identifier.replace(/[\\s()-]/g, '') };
+  const user = await User.findOne(lookup);
   if (!user || !['patient','helper'].includes(user.role) || !(await bcrypt.compare(password, user.password || ''))) {
-    throw new Error('Incorrect email or password.');
+    throw new Error('Incorrect email/mobile number or password.');
   }
   if (['patient','helper'].includes(role) && user.role !== role) {
-    throw new Error(role === 'helper' ? 'This email is not registered as a Care Associate account.' : 'This email is not registered as a Patient account.');
+    throw new Error(role === 'helper' ? 'This email/mobile is not registered as a Care Associate account.' : 'This email/mobile is not registered as a Patient account.');
   }
   if (user.isSuspended) throw new Error('Your account is suspended. Contact support.');
   res.json({ token: sign(user), user: pub(user) });
