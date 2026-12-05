@@ -90,3 +90,100 @@ body{background:var(--paper,#f8fafc)}
   .tile,.feature-card,.contact-card,.hospital-result,.btn{transition:none}
   .tile:hover,.feature-card:hover,.contact-card:hover,.hospital-result:hover,.btn:hover{transform:none}
 }
+
+
+/* ==========================================================================
+   COMPLETE GLASS EXPERIENCE — public website
+   Shared visual language for every public page. Footer intentionally excluded.
+   ========================================================================== */
+:root{
+  --ca-glass-bg:rgba(255,255,255,.68);
+  --ca-glass-bg-strong:rgba(255,255,255,.84);
+  --ca-glass-border:rgba(255,255,255,.92);
+  --ca-glass-edge:rgba(120,166,190,.24);
+  --ca-glass-blur:blur(22px) saturate(155%);
+  --ca-glass-shadow:0 18px 48px rgba(11,42,69,.09),inset 0 1px 0 rgba(255,255,255,.82);
+  --ca-glass-shadow-hover:0 24px 58px rgba(11,42,69,.14),inset 0 1px 0 rgba(255,255,255,.96);
+}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 8% 4%,rgba(208,232,246,.34),transparent 34%),radial-gradient(ellipse at 94% 30%,rgba(208,239,237,.26),transparent 32%),var(--paper,#f8fafc)}
+.sitehead{
+  background:rgba(248,252,255,.76);
+  border-bottom:1px solid rgba(255,255,255,.88);
+  box-shadow:0 10px 32px rgba(11,42,69,.07);
+  backdrop-filter:var(--ca-glass-blur);
+  -webkit-backdrop-filter:var(--ca-glass-blur);
+}
+.sitehead .wrap{position:relative}
+.navlinks a:not(.navcta){border:1px solid transparent;transition:background .22s,border-color .22s,color .22s,transform .22s}
+.navlinks a:not(.navcta):hover,.navlinks a[aria-current=page]{
+  background:rgba(224,241,248,.72);
+  border-color:rgba(255,255,255,.9);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9);
+}
+.hero{
+  background:radial-gradient(ellipse at 82% 8%,rgba(91,174,192,.18),transparent 36%),radial-gradient(ellipse at 10% 88%,rgba(195,225,240,.3),transparent 38%),linear-gradient(135deg,#f9fcff 0%,#eaf4fa 100%);
+}
+.hero-grid .ticket,.ticket{
+  background:rgba(255,255,255,.76);
+  border:1px solid rgba(255,255,255,.94);
+  box-shadow:0 26px 64px rgba(11,42,69,.12),inset 0 1px 0 #fff;
+  backdrop-filter:var(--ca-glass-blur);-webkit-backdrop-filter:var(--ca-glass-blur);
+}
+:where(main,.site-main,.page-main) :is(.tile,.step-card,.feature-card,.feature-group,.contact-card,.contact-option,.callback-card,.faq-item,.faq details,.action-tile,.how li,.safety ul,.hospital-result,.trust-item,.notice:not(.danger),.finder-panel,.cta,.card,.panel,.content-card,.feature-panel){
+  background:var(--ca-glass-bg);
+  border:1px solid var(--ca-glass-border);
+  box-shadow:var(--ca-glass-shadow);
+  backdrop-filter:var(--ca-glass-blur);
+  -webkit-backdrop-filter:var(--ca-glass-blur);
+}
+:where(main,.site-main,.page-main) :is(.tile,.step-card,.feature-card,.feature-group,.contact-card,.contact-option,.callback-card,.faq-item,.faq details,.action-tile,.hospital-result,.finder-panel,.cta,.card,.panel,.content-card,.feature-panel){
+  border-radius:22px;
+}
+:where(main,.site-main,.page-main) :is(.tile,.step-card,.feature-card,.contact-card,.contact-option,.callback-card,.faq-item,.faq details,.action-tile,.hospital-result){
+  transition:transform .26s cubic-bezier(.2,.7,.2,1),box-shadow .26s,border-color .26s,background .26s;
+}
+:where(main,.site-main,.page-main) :is(.tile,.step-card,.feature-card,.contact-card,.contact-option,.callback-card,.faq-item,.faq details,.action-tile,.hospital-result):hover{
+  transform:translateY(-4px);
+  background:rgba(255,255,255,.82);
+  border-color:rgba(112,174,194,.55);
+  box-shadow:var(--ca-glass-shadow-hover);
+}
+:where(main,.site-main,.page-main) :is(.tile,.feature-card,.feature-group,.contact-card,.contact-option,.callback-card,.faq-item,.faq details,.action-tile) :is(h2,h3,h4){color:var(--navy,#0b2a45)}
+:where(main,.site-main,.page-main) :is(.ico,.iconbox,.step-num){
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 8px 20px rgba(11,42,69,.055);
+}
+:where(main,.site-main,.page-main) :is(input:not([type=checkbox]):not([type=radio]),select,textarea){
+  background:rgba(255,255,255,.82);
+  border:1px solid rgba(151,181,198,.48);
+  border-radius:14px;
+  box-shadow:inset 0 1px 2px rgba(11,42,69,.025);
+  transition:border-color .2s,box-shadow .2s,background .2s;
+}
+:where(main,.site-main,.page-main) :is(input:not([type=checkbox]):not([type=radio]),select,textarea):focus{
+  background:rgba(255,255,255,.98);
+  border-color:#62a6b4;
+  box-shadow:0 0 0 4px rgba(75,151,166,.13),0 6px 18px rgba(11,42,69,.045);
+}
+:where(main,.site-main,.page-main) :is(.btn,.navcta){
+  border-radius:999px;
+  box-shadow:0 10px 24px rgba(11,72,88,.16),inset 0 1px 0 rgba(255,255,255,.2);
+  transition:transform .22s,box-shadow .22s,filter .22s;
+}
+:where(main,.site-main,.page-main) :is(.btn,.navcta):hover{transform:translateY(-2px);box-shadow:0 15px 30px rgba(11,72,88,.2)}
+:where(main,.site-main,.page-main) .btn.secondary,:where(main,.site-main,.page-main) .btn.o{
+  background:rgba(255,255,255,.76);border:1px solid rgba(255,255,255,.95);
+  box-shadow:0 8px 20px rgba(11,42,69,.06),inset 0 1px 0 #fff;
+}
+:where(main,.site-main,.page-main) :is(.crumbs,.badge,.tag,.pill){backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+:where(main,.site-main,.page-main) .notice{background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.92);box-shadow:0 10px 26px rgba(11,42,69,.055)}
+:where(main,.site-main,.page-main) .hospital-finder{background:linear-gradient(145deg,#eaf4fa,#f5fafc 58%,#eaf6f5)}
+:where(main,.site-main,.page-main) .finder-panel{background:rgba(255,255,255,.62)}
+:where(main,.site-main,.page-main) .truststrip{background:rgba(255,255,255,.58);backdrop-filter:var(--ca-glass-blur);-webkit-backdrop-filter:var(--ca-glass-blur)}
+@media(max-width:700px){
+  .sitehead{background:rgba(248,252,255,.9)}
+  :where(main,.site-main,.page-main) :is(.tile,.step-card,.feature-card,.contact-card,.contact-option,.callback-card,.faq-item,.faq details,.action-tile,.card,.panel,.content-card,.feature-panel){border-radius:18px}
+}
+@media(prefers-reduced-motion:reduce){
+  :where(main,.site-main,.page-main) :is(.tile,.step-card,.feature-card,.contact-card,.contact-option,.callback-card,.faq-item,.faq details,.action-tile,.btn,.navcta){transition:none!important;transform:none!important}
+}

@@ -640,3 +640,125 @@
 @media(max-width:900px){.app-main{padding:20px 20px 44px}.admin-main{padding:24px 18px 56px}}
 @media(max-width:620px){.app-main .listing{padding:19px}.cms-bar{padding:19px}.cms-field{padding:12px}.admin-top{padding-inline:16px}.admin-brand{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.app-main *,.adminshell *{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+
+/* ==========================================================================
+   COMPLETE GLASS EXPERIENCE — dashboard, associate workspace and admin
+   Loaded after the workspace base styles so every app screen shares one system.
+   ========================================================================== */
+:root{
+  --ca-app-glass:rgba(255,255,255,.72);
+  --ca-app-glass-strong:rgba(255,255,255,.86);
+  --ca-app-glass-line:rgba(255,255,255,.94);
+  --ca-app-glass-shadow:0 16px 42px rgba(13,48,75,.085),inset 0 1px 0 rgba(255,255,255,.9);
+  --ca-app-glass-hover:0 22px 48px rgba(13,48,75,.13),inset 0 1px 0 #fff;
+}
+.appshell{
+  background:radial-gradient(ellipse at 12% 0%,rgba(195,224,241,.48),transparent 36%),radial-gradient(ellipse at 95% 24%,rgba(201,235,231,.34),transparent 32%),linear-gradient(145deg,#f5faff 0%,#edf5f9 56%,#f7fafc 100%)!important;
+}
+.app-main{position:relative;padding-top:26px}
+.sidebar{
+  background:linear-gradient(160deg,rgba(12,43,69,.96),rgba(17,69,88,.94))!important;
+  border-right:1px solid rgba(255,255,255,.16);
+  box-shadow:12px 0 42px rgba(9,35,56,.12);
+  backdrop-filter:blur(24px) saturate(145%);
+  -webkit-backdrop-filter:blur(24px) saturate(145%);
+}
+.side-user{border-bottom-color:rgba(255,255,255,.16)}
+.sidebar .nav{
+  border:1px solid transparent;
+  border-radius:13px;
+  margin:3px 0;
+  transition:background .2s,border-color .2s,transform .2s,color .2s;
+}
+.sidebar .nav:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.13);transform:translateX(2px)}
+.sidebar .nav.active,.sidebar .nav[aria-current=page]{
+  background:linear-gradient(110deg,rgba(115,205,207,.25),rgba(255,255,255,.1));
+  border-color:rgba(180,231,231,.22);
+  box-shadow:inset 3px 0 #8bd4d0,inset 0 1px 0 rgba(255,255,255,.1);
+}
+.side-foot button{border-radius:13px;background:rgba(255,255,255,.07);backdrop-filter:blur(12px)}
+.page-head{border-bottom:1px solid rgba(144,177,196,.25)}
+.page-head h1{letter-spacing:-.035em}
+.page-head .head-right span{background:rgba(255,255,255,.62);border-color:rgba(255,255,255,.9);box-shadow:inset 0 1px 0 #fff}
+:where(.appshell) :is(.card,.stat,.listing,.profile,.booking,.auth,.feature-panel,.apphero,.story,.trust>div,.services article,.quiz-question,.feature-row,.donate-section,.donate-balance,.donate-record,.donate-thanks,.referral-code-card,.reward-balance,.cms-bar,.cms-pages,.cms-tabs,.admin-data-table,.modal,.dialog,.panel,.empty-state){
+  background:var(--ca-app-glass);
+  border:1px solid var(--ca-app-glass-line);
+  box-shadow:var(--ca-app-glass-shadow);
+  backdrop-filter:blur(20px) saturate(150%);
+  -webkit-backdrop-filter:blur(20px) saturate(150%);
+}
+:where(.appshell) :is(.card,.stat,.listing,.profile,.booking,.auth,.feature-panel,.apphero,.services article,.quiz-question,.feature-row,.donate-section,.donate-balance,.donate-record,.donate-thanks,.referral-code-card,.reward-balance,.cms-bar,.cms-pages,.cms-tabs,.admin-data-table,.modal,.dialog,.panel){
+  border-radius:21px;
+}
+:where(.appshell) :is(.card,.stat,.feature-panel,.services article,.trust>div,.quiz-question,.feature-row,.donate-section,.donate-balance,.donate-record,.donate-thanks,.referral-code-card,.reward-balance,.cms-bar,.cms-pages,.cms-tabs,.admin-data-table,.modal,.dialog,.panel){
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease,background .22s ease;
+}
+:where(.appshell) :is(.card,.stat,.feature-panel,.services article,.trust>div,.donate-section,.donate-balance,.donate-record,.donate-thanks,.reward-balance):hover{
+  border-color:rgba(112,174,194,.48);
+  box-shadow:var(--ca-app-glass-hover);
+}
+:where(.appshell) .apphero{
+  background:radial-gradient(ellipse at 90% 8%,rgba(120,201,205,.22),transparent 38%),linear-gradient(135deg,rgba(255,255,255,.84),rgba(226,241,249,.76));
+  border:1px solid rgba(255,255,255,.94);
+}
+:where(.appshell) .story{
+  background:linear-gradient(145deg,rgba(20,73,105,.96),rgba(11,42,69,.94));
+  border:1px solid rgba(255,255,255,.2);
+  box-shadow:0 22px 50px rgba(11,42,69,.18);
+  backdrop-filter:blur(20px);
+}
+:where(.appshell) .auth,:where(.appshell) .booking,:where(.appshell) .listing,:where(.appshell) .profile{padding:clamp(22px,3vw,36px)}
+:where(.appshell) :is(input:not([type=checkbox]):not([type=radio]),select,textarea){
+  background:rgba(255,255,255,.78)!important;
+  border:1px solid rgba(137,170,190,.48)!important;
+  border-radius:13px!important;
+  box-shadow:inset 0 1px 2px rgba(11,42,69,.025);
+  transition:border-color .2s,box-shadow .2s,background .2s;
+}
+:where(.appshell) :is(input:not([type=checkbox]):not([type=radio]),select,textarea):focus{
+  background:rgba(255,255,255,.98)!important;
+  border-color:#63a8b3!important;
+  box-shadow:0 0 0 4px rgba(75,151,166,.13),0 7px 18px rgba(11,42,69,.05)!important;
+}
+:where(.appshell) :is(button.primary,.primary,button.secondary,.secondary,.head-right button,.section-title button,.listing article button,.feature-panel article button,.feature-panel>button,.side-foot button){
+  border-radius:999px;
+  transition:transform .2s,box-shadow .2s,background .2s,border-color .2s;
+}
+:where(.appshell) :is(button.primary,.primary){
+  box-shadow:0 9px 22px rgba(15,92,112,.16),inset 0 1px 0 rgba(255,255,255,.16);
+}
+:where(.appshell) :is(button.primary,.primary):not(:disabled):hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(15,92,112,.2)}
+:where(.appshell) :is(button.secondary,.secondary,.head-right button,.section-title button,.listing article button:not(.primary),.feature-panel article button:not(.primary),.feature-panel>button){
+  background:rgba(255,255,255,.74);
+  border:1px solid rgba(255,255,255,.95);
+  box-shadow:0 7px 18px rgba(11,42,69,.055),inset 0 1px 0 #fff;
+}
+:where(.appshell) .listing article{border-top-color:rgba(140,174,193,.25);background:rgba(255,255,255,.34);border-radius:14px;padding-inline:14px}
+:where(.appshell) .trust>div{border-radius:17px}
+:where(.appshell) .feature-row{background:rgba(255,255,255,.54);border-radius:16px}
+:where(.appshell) .quiz-question{background:rgba(255,255,255,.56)}
+:where(.appshell) .data-preview{border:1px solid rgba(255,255,255,.15);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);border-radius:16px}
+:where(.appshell) .toast{backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.22);box-shadow:0 18px 44px rgba(11,42,69,.2)}
+:where(.appshell) .admin-data-table{overflow:hidden}
+:where(.appshell) .admin-data-table table{border-collapse:separate;border-spacing:0}
+:where(.appshell) .admin-data-table thead th{background:rgba(228,240,247,.76);color:#23445e}
+:where(.appshell) .admin-data-table tbody tr:hover td{background:rgba(226,242,247,.62)}
+:where(.appshell) .cms-field input,:where(.appshell) .cms-field textarea,:where(.appshell) .cms-search,:where(.appshell) .cms-slide-fields input,:where(.appshell) .cms-url{
+  border-radius:13px!important;box-shadow:inset 0 1px 2px rgba(11,42,69,.025);
+}
+:where(.appshell) .cms-pages button,:where(.appshell) .cms-tabs button{border-radius:999px!important}
+:where(.appshell) .referral-code-motion{background:linear-gradient(125deg,rgba(255,255,255,.86),rgba(225,243,247,.72))}
+:where(.appshell) .donate-progress{background:rgba(195,218,229,.55);border:1px solid rgba(255,255,255,.8)}
+@media(max-width:900px){
+  .app-main{padding:18px 22px 32px}
+  .sidebar{box-shadow:0 12px 36px rgba(9,35,56,.16)}
+}
+@media(max-width:620px){
+  .app-main{padding:14px 14px 28px}
+  :where(.appshell) :is(.card,.stat,.listing,.profile,.booking,.auth,.feature-panel,.apphero,.services article,.donate-section,.modal,.dialog,.panel){border-radius:17px}
+  .page-head{gap:12px;align-items:flex-start;padding:18px 0}
+}
+@media(prefers-reduced-motion:reduce){
+  :where(.appshell) *,:where(.appshell) *::before,:where(.appshell) *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
