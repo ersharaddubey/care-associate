@@ -24,3 +24,53 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 @media(max-width:900px){.navlinks{background:rgba(7,29,51,.96);border:1px solid rgba(255,255,255,.18);border-radius:0 0 20px 20px}.truststrip>.wrap{grid-template-columns:repeat(2,1fr)}.safety{grid-template-columns:1fr}.safety ul{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.wrap{width:min(100% - 28px,1160px)}.topbar>.wrap{justify-content:center;text-align:center;flex-wrap:wrap}.topbar-left{display:inline}.navrow{min-height:66px}.glass-hero{padding-top:40px}.hero-grid{grid-template-columns:1fr}.hero h1{font-size:clamp(2.5rem,12vw,3.6rem)}.help-card{margin-top:4px}.truststrip>.wrap{grid-template-columns:1fr 1fr;gap:8px}.trust-item{padding:12px;align-items:flex-start}.trust-item .ico{display:none}.grid3{grid-template-columns:1fr}.slider{width:calc(100% - 28px)}.finder-panel,.callback-panel{grid-template-columns:1fr}.finder-panel label:nth-of-type(2){grid-column:auto}.finder-panel button{grid-column:auto;width:100%}.safety ul{grid-template-columns:1fr}.ambulance-card{align-items:flex-start;flex-direction:column}.cta-actions{display:grid;grid-template-columns:1fr}.cta-actions .btn{width:100%;justify-content:center}.mobile-actionbar{position:fixed;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;left:10px;right:10px;bottom:10px;z-index:90;padding:8px;border:1px solid rgba(255,255,255,.25);border-radius:18px;background:rgba(5,27,46,.88);backdrop-filter:blur(18px);box-shadow:0 10px 30px #00182766}.mobile-actionbar a{text-align:center;padding:12px 8px;border-radius:12px;color:#fff;text-decoration:none;font-weight:800}.mobile-actionbar a:last-child{background:var(--teal);color:#05283c}body{padding-bottom:76px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+
+/* HOMEPAGE MARBLE + READABLE GLASS OVERRIDES */
+body{
+  color:#17364d!important;
+  background-color:#f4f8fb!important;
+  background-image:
+    radial-gradient(ellipse at 12% 8%,rgba(255,255,255,.96) 0,transparent 38%),
+    radial-gradient(ellipse at 88% 24%,rgba(201,226,237,.5) 0,transparent 34%),
+    radial-gradient(ellipse at 38% 86%,rgba(218,237,239,.58) 0,transparent 40%),
+    repeating-linear-gradient(128deg,transparent 0 118px,rgba(119,157,177,.06) 119px,rgba(255,255,255,.48) 121px,transparent 125px),
+    repeating-linear-gradient(43deg,transparent 0 204px,rgba(151,184,197,.05) 205px,rgba(255,255,255,.38) 207px,transparent 211px),
+    linear-gradient(135deg,#f9fbfd 0%,#eaf2f7 48%,#f8fbfc 100%)!important;
+  background-attachment:fixed!important;
+}
+.topbar{background:rgba(7,38,59,.9)!important;color:#eef8fb!important}
+.sitehead{background:rgba(250,253,255,.82)!important;border-bottom:1px solid rgba(255,255,255,.9)!important;box-shadow:0 10px 30px rgba(11,42,69,.08)!important;backdrop-filter:blur(20px) saturate(150%)!important;-webkit-backdrop-filter:blur(20px) saturate(150%)!important}
+.logo,.navlinks a{color:#12334d!important}
+.navlinks a:hover{color:#087e82!important}
+.section,.hero,.glass-hero,.section.tint,.section.white,.truststrip,.hospital-finder{background:transparent!important;color:#17364d!important}
+.hero h1,.section-head h2{color:#0b2a45!important}
+.hero-copy>p:not(.hero-note),.hero-note,.section-head p,.tile p,.feature-note{color:#456579!important}
+.eyebrow{color:#087e82!important}
+.help-card,.tile,.finder-panel,.callback-panel,.community-steps,.community-faq,.feature-tools,.feature-group,.safety ul,.hospital-result,.faq-item,.price-card,.ambulance-card,.trust-item{
+  background:rgba(255,255,255,.62)!important;
+  border:1px solid rgba(255,255,255,.94)!important;
+  box-shadow:0 18px 48px rgba(11,42,69,.09),inset 0 1px 0 rgba(255,255,255,.95)!important;
+  backdrop-filter:blur(22px) saturate(150%)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(150%)!important;
+  color:#17364d!important;
+}
+.tile h3,.feature-group h3,.community-steps h3,.community-faq h3,.price-card h3,.callback-panel h2,.ambulance-card h2{color:#0b2a45!important}
+.help-list li,.finder-panel label,.callback-form label,.faq-item summary,.safety li b,.safety li span,.faq-item p,.trust-item b,.trust-item span:not(.ico),.ambulance-card p{color:#294c61!important}
+.ticket-label,.price-kicker{color:#087e82!important}
+.trust-item{background:rgba(255,255,255,.68)!important}
+.trust-item b{color:#0b2a45!important}
+.trust-item span:not(.ico){color:#4d6d80!important}
+.finder-panel input,.finder-panel select,.callback-form input,.feature-search input{background:rgba(255,255,255,.88)!important;color:#17364d!important;border-color:rgba(130,165,184,.42)!important}
+.finder-panel input::placeholder,.callback-form input::placeholder{color:#718b9b!important}
+.filter-btn{background:rgba(255,255,255,.72)!important;color:#17465c!important;border-color:rgba(125,165,185,.35)!important}
+.filter-btn.is-active{background:#14b8a6!important;color:#062a3c!important}
+.cta{
+  background:linear-gradient(125deg,rgba(7,35,59,.97),rgba(10,67,83,.96) 58%,rgba(8,91,103,.95))!important;
+  border:1px solid rgba(177,235,239,.48)!important;
+  box-shadow:0 24px 60px rgba(3,25,43,.2),inset 0 1px 0 rgba(255,255,255,.18)!important;
+  color:#f7fbff!important;
+}
+.cta h2,.cta p,.cta :is(span,strong,small){color:#fff!important}
+.cta .btn.ghost{background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.42)!important;color:#fff!important}
+.cta .btn.light{background:#fff!important;border:1px solid #fff!important;color:#0b2a45!important}
