@@ -719,3 +719,89 @@ button:not(.filter-btn):not(.slider-btn):not(.slider-pause){min-height:44px}
  :where(.site-main,.page-main,main) :is(.tile,.step-card,.feature-card,.contact-card,.faq-item,.action-tile){transition:none!important;transform:none!important}
  :where(.site-main,.page-main,main) :is(.tile,.step-card,.feature-card,.contact-card,.action-tile)::after{display:none!important}
 }
+
+
+/* ==========================================================================
+   CARE ASSOCIATE — SIGNATURE DESIGN SYSTEM
+   Premium, calm, accessible healthcare-service experience.
+   Footer layout and content intentionally remain unchanged.
+   ========================================================================== */
+:root{
+  --navy:#102b46;--ink:#183149;--blue:#176b78;--blue-dark:#10545f;--teal:#147c78;
+  --teal-soft:#e8f4f2;--sky:#edf4f8;--paper:#f6f8fa;--white:#fff;--line:#dce5eb;
+  --muted:#526779;--gold:#bd8a3b;--cta:#b94e2d;--cta-dark:#963b22;
+  --radius-sm:10px;--radius:16px;--radius-lg:24px;
+  --shadow-sm:0 2px 8px rgba(16,43,70,.045);
+  --shadow:0 12px 30px rgba(16,43,70,.075);
+  --shadow-lg:0 24px 60px rgba(16,43,70,.12);
+  --container:1200px;--section-y:84px;
+}
+body{background:#f7f9fb;color:var(--ink);line-height:1.68}
+h1,h2,h3,h4{color:var(--navy);letter-spacing:-.025em}
+p{color:inherit}
+.wrap{max-width:calc(1200px + 48px)}
+.section{padding-block:clamp(54px,7vw,88px)}
+.section.white{background:#fff}
+.section.tint{background:linear-gradient(180deg,#f0f6f8 0%,#f8fafb 100%)}
+.eyebrow{color:#176e70;letter-spacing:.16em;font-size:11px}
+.section-head p,.intro p{color:#536a7c;line-height:1.75}
+.topbar{background:#102b46;color:#d9e6ed}
+.sitehead{background:rgba(255,255,255,.94);border-bottom:1px solid #e2e9ee}
+.logo{gap:12px;font-size:24px;letter-spacing:-.035em}
+.logo-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#174e68,#16847d);box-shadow:0 8px 20px rgba(20,103,111,.2);overflow:hidden}
+.logo-mark .icon{display:none}
+.logo-mark:before{content:"";display:block;width:100%;height:100%;background:url('/icon.svg') center/cover no-repeat}
+.navlinks{gap:4px}
+.navlinks a{border-radius:10px;color:#40596d;padding:10px 12px;transition:background .2s,color .2s,transform .2s}
+.navlinks a:hover{background:#edf5f5;color:#125f63;transform:translateY(-1px)}
+.navlinks a[aria-current=page]{background:#e9f3f2;color:#125f63}
+.navlinks .navcta{background:linear-gradient(135deg,#c65a35,#a94025);border:1px solid #a94025;border-radius:12px;padding:12px 19px;box-shadow:0 7px 16px rgba(169,64,37,.17)}
+.navlinks .navcta:hover{background:linear-gradient(135deg,#ad492c,#8e351f);box-shadow:0 10px 22px rgba(169,64,37,.22);transform:translateY(-2px)}
+.btn{min-height:48px;padding:13px 22px;border:1px solid var(--cta);border-radius:12px;background:linear-gradient(135deg,#c65a35,#a94025);box-shadow:0 7px 16px rgba(169,64,37,.14);transition:transform .2s,box-shadow .2s,background .2s,border-color .2s}
+.btn:hover{background:linear-gradient(135deg,#ad492c,#8e351f);border-color:#8e351f;box-shadow:0 11px 24px rgba(169,64,37,.2);transform:translateY(-2px)}
+.btn.secondary,.btn.o{background:#fff;color:#176b70;border:1px solid #c9dcdd;box-shadow:0 2px 7px rgba(16,43,70,.035)}
+.btn.secondary:hover,.btn.o:hover{background:#edf6f5;color:#10545f;border-color:#8ebcba;box-shadow:0 7px 16px rgba(16,43,70,.07)}
+.btn.light{background:#fff;color:#102b46;border-color:#fff}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+.hero{background:radial-gradient(ellipse at 88% 12%,rgba(27,133,129,.13),transparent 37%),linear-gradient(135deg,#fbfcfd 0%,#edf4f7 100%)}
+.hero.home{padding-block:clamp(64px,8vw,104px)}
+.hero h1{max-width:13em;line-height:1.02;letter-spacing:-.045em}
+.hero p{color:#52697c;line-height:1.8}
+.ticket{border:1px solid #e1e9ed;border-radius:26px;box-shadow:0 22px 55px rgba(16,43,70,.11);padding:32px}
+.tile,.how li,.safety ul,.contact-option,.callback-card,.faq details{
+ border:1px solid #e1e9ed;border-radius:18px;box-shadow:0 5px 18px rgba(16,43,70,.04)
+}
+.tile{padding:28px;transition:transform .26s cubic-bezier(.2,.7,.2,1),box-shadow .26s,border-color .26s}
+.tile:hover,.how li:hover,.contact-option:hover{transform:translateY(-4px);border-color:#b8d2d2;box-shadow:0 16px 34px rgba(16,43,70,.09)}
+.tile h3{color:#173b54}
+.tile .ico,.ico{background:#eaf4f2;color:#176e70;border-radius:15px}
+.ico.blue{background:#edf3f8;color:#315e7a}
+.ico.gold{background:#f8f1e5;color:#916b2d}
+.truststrip{background:#fff}
+.trust-item{padding:10px 14px}
+.band{background:linear-gradient(120deg,#102b46,#174b60)}
+.cta{box-shadow:0 20px 45px rgba(16,43,70,.1)}
+input,select,textarea{accent-color:#176b70}
+:where(main,.site-main,.page-main) input:not([type=checkbox]),:where(main,.site-main,.page-main) select,:where(main,.site-main,.page-main) textarea{
+ border:1px solid #d2dee5;border-radius:11px;background:#fff;color:#183149;min-height:46px
+}
+:where(main,.site-main,.page-main) input:focus,:where(main,.site-main,.page-main) select:focus,:where(main,.site-main,.page-main) textarea:focus{
+ outline:0;border-color:#318d88;box-shadow:0 0 0 3px rgba(49,141,136,.15)
+}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #237d82;outline-offset:3px}
+.notice{border-radius:14px}
+.emergency-notice{box-shadow:0 5px 16px rgba(125,61,28,.04)}
+/* Intentional animation hierarchy: motion supports orientation, never competes with content. */
+@keyframes ca-brand-arrive{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes ca-brand-sheen{0%{transform:translateX(-140%) skewX(-18deg)}100%{transform:translateX(260%) skewX(-18deg)}}
+.hero .hero-grid>*{animation:ca-brand-arrive .7s cubic-bezier(.2,.7,.2,1) both}
+.hero .hero-grid>*:nth-child(2){animation-delay:.12s}
+:where(main,.site-main,.page-main) .tile{isolation:isolate}
+:where(main,.site-main,.page-main) .tile:after{
+ content:"";position:absolute;inset:0 auto 0 -55%;width:36%;pointer-events:none;
+ background:linear-gradient(100deg,transparent,rgba(255,255,255,.62),transparent);transform:skewX(-18deg);opacity:0
+}
+:where(main,.site-main,.page-main) .tile:hover:after{opacity:1;animation:ca-brand-sheen .8s ease-out}
+@media(max-width:900px){.navlinks a{padding:9px 10px}.hero-grid,.hg{gap:34px}}
+@media(max-width:640px){.hero.home{padding-block:54px}.ticket{padding:23px}.tile{padding:22px}}
+@media(prefers-reduced-motion:reduce){.hero .hero-grid>*,:where(main,.site-main,.page-main) .tile:after{animation:none!important}.btn,.tile,.contact-option{transition:none!important;transform:none!important}}
