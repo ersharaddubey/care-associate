@@ -259,3 +259,84 @@
 .referral-code-card small,.referral-code-card b{display:block}
 .referral-code-card b{font:700 25px var(--font-head);letter-spacing:.08em;color:var(--blue);margin:4px 0}
 @media(max-width:620px){.referral-code-card{align-items:flex-start;flex-direction:column}.app-main .listing article{padding:15px}}
+
+
+/* ==========================================================================
+   Professional dashboard system — refined surfaces, data tables and controls
+   ========================================================================== */
+.appshell{background:#f4f7fb}
+.app-main{max-width:1480px;padding:28px 38px 56px}
+.sidebar{background:linear-gradient(180deg,#102f4c 0%,#0b2a45 100%);border-right:1px solid rgba(255,255,255,.08);padding:25px 15px}
+.side-user{padding:7px 10px 22px;margin-bottom:12px}
+.nav{min-height:42px;border-radius:9px;padding:10px 13px;color:#c6d7e5}
+.nav:hover{background:rgba(255,255,255,.075)}
+.nav.active{background:rgba(43,157,172,.2);box-shadow:inset 3px 0 #42b7c2;color:#fff}
+.page-head{min-height:88px;margin-bottom:26px;border-bottom:1px solid #dfe7ef}
+.page-head h1{font-size:clamp(25px,2.5vw,33px);letter-spacing:-.035em}
+.page-head small,.section-title small{letter-spacing:.11em}
+.app-main>.card,.app-main>.listing,.app-main>.feature-panel,.app-main>.booking{border:1px solid #dce5ee;border-radius:16px;background:#fff;box-shadow:0 3px 14px rgba(25,53,79,.045)}
+.app-main .listing{padding:26px}
+.app-main .listing h2,.app-main .feature-panel h2{font-size:23px;letter-spacing:-.025em}
+.app-main .section-title{margin:0 0 18px;padding-bottom:15px;border-bottom:1px solid #e8eef4}
+.app-main .section-title h2{margin:0}
+.app-main .stats{gap:14px;margin:20px 0 6px}
+.app-main .stat,.app-main .stats .stat{padding:20px 22px;border:1px solid #dfe7ef;border-radius:14px;background:#fff;box-shadow:0 2px 8px rgba(25,53,79,.035)}
+.app-main .stat b{font-size:30px;letter-spacing:-.04em}
+.app-main .stat span{font-size:13px;color:#536b80}
+.app-main .trust div{border:1px solid #e0e8ef;border-radius:13px;background:#fbfdff}
+.app-main .listing article{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 18px;margin:9px 0;border:1px solid #e3eaf1;border-radius:12px;background:#fff;box-shadow:none}
+.app-main .listing article:hover{border-color:#c8d8e6;background:#fcfdff}
+.app-main .listing article p{line-height:1.5}
+.app-main .listing article>div:first-child{min-width:0}
+.app-main .listing input,.app-main .listing select,.app-main .listing textarea,.app-main .feature-panel input,.app-main .feature-panel select,.app-main .feature-panel textarea{min-height:42px;padding:9px 12px;border:1px solid #d5e0e9;border-radius:9px;background:#fff;color:#17344d;box-shadow:inset 0 1px 2px rgba(20,45,67,.025)}
+.app-main .listing input:focus,.app-main .listing select:focus,.app-main .listing textarea:focus,.app-main .feature-panel input:focus,.app-main .feature-panel select:focus,.app-main .feature-panel textarea:focus{outline:none;border-color:#3999aa;box-shadow:0 0 0 3px rgba(57,153,170,.12)}
+.app-main button.primary,.app-main a.primary{min-height:40px;border-radius:9px;padding:10px 17px;font-size:13px;box-shadow:none}
+.app-main button.secondary,.app-main a.secondary,.app-main .head-right button,.app-main .section-title button{min-height:39px;border:1px solid #cbd9e5;border-radius:9px;padding:9px 15px;background:#fff;color:#1d587f;font-size:13px;box-shadow:none}
+.app-main button.secondary:hover,.app-main .head-right button:hover,.app-main .section-title button:hover{background:#f1f7fb;border-color:#9db9ce}
+.app-main .appnotice{border-radius:10px;border:1px solid #e8d9ac;border-left:4px solid #d6aa4d;background:#fffaf0;padding:13px 16px}
+.app-main .empty,.admin-empty-state{padding:34px 20px;border:1px dashed #d2dee8;border-radius:12px;background:#f9fbfd;color:#687e91;text-align:center}
+.app-main .feature-panel{padding:25px}
+.app-main .feature-row{background:#f8fafc;border:1px solid #e1e9f0;border-radius:11px}
+.app-main .feature-panel article{border:1px solid #e3eaf1;border-radius:11px;padding:15px;background:#fff}
+.app-main .chips button{border:1px solid #d9e3eb;background:#fff}
+.app-main .chips button:hover{background:#f2f7fa;border-color:#a9c1d3}
+.app-main .toast{border-radius:10px;box-shadow:0 8px 28px rgba(13,39,62,.2)}
+
+/* Admin records are real data tables, with restrained borders and readable spacing. */
+.admin-table-wrap{width:100%;overflow-x:auto;margin:18px 0 8px;border:1px solid #dce5ed;border-radius:13px;background:#fff;box-shadow:0 2px 10px rgba(20,47,70,.035)}
+.admin-data-table{width:100%;min-width:900px;border-collapse:separate;border-spacing:0;font-size:13px;line-height:1.5;text-align:left}
+.admin-data-table thead th{position:sticky;top:0;z-index:1;padding:13px 15px;background:#f3f7fa;border-bottom:1px solid #dce5ed;color:#496176;font-size:11px;font-weight:800;letter-spacing:.075em;text-transform:uppercase;white-space:nowrap}
+.admin-data-table tbody td{padding:14px 15px;border-bottom:1px solid #e8eef3;color:#344f65;vertical-align:middle;background:#fff}
+.admin-data-table tbody tr:last-child td{border-bottom:0}
+.admin-data-table tbody tr:hover td{background:#f9fbfd}
+.admin-data-table td:first-child{min-width:160px;color:#163b59}
+.admin-data-table td:first-child strong{display:block;font-weight:750}
+.admin-record-id{display:block;margin-top:3px;color:#8999a8;font-size:10px;overflow-wrap:anywhere}
+.admin-data-table td:nth-child(2){min-width:115px}
+.admin-data-table td:nth-child(3){min-width:150px}
+.admin-data-table td:last-child{min-width:250px}
+.status-pill{display:inline-flex;align-items:center;max-width:150px;padding:5px 9px;border:1px solid #dce5ed;border-radius:999px;background:#f4f7fa;color:#536a7d;font-size:11px;font-weight:750;line-height:1.25;overflow-wrap:anywhere}
+.status-qualified,.status-approved,.status-paid,.status-resolved,.status-confirmed,.status-closed{border-color:#c8e8d8;background:#effaf4;color:#23734e}
+.status-pending,.status-investigating,.status-called{border-color:#f0dfb7;background:#fff9eb;color:#8a641c}
+.status-rejected,.status-dismissed,.status-failed{border-color:#f0cece;background:#fff3f3;color:#a23c3c}
+.admin-table-actions{display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-width:230px}
+.admin-table-actions button{min-height:32px;padding:6px 10px;border:1px solid #cfdae4;border-radius:7px;background:#fff;color:#315a78;font-size:11px;font-weight:700;white-space:nowrap}
+.admin-table-actions button:hover{background:#f2f7fa;border-color:#9fb8cb}
+.admin-table-actions button.is-positive{border-color:#bfe2cf;background:#f2fbf6;color:#28734f}
+.admin-table-actions button.is-danger{border-color:#edcccc;background:#fff6f6;color:#a13c3c}
+.admin-table-actions button:disabled{opacity:.45;cursor:not-allowed}
+.admin-table-actions input{width:160px;min-height:32px;padding:6px 8px;border:1px solid #d5e0e9;border-radius:7px;font-size:11px}
+.admin-table-actions .service-edit{min-width:240px}
+.admin-staff-form{margin-top:26px;padding:22px;border:1px solid #dfe7ee;border-radius:13px;background:#fbfdff}
+.admin-staff-form h3{margin:0 0 15px;font-size:17px}
+.admin-staff-form .feature-field{margin:12px 0}
+.admin-staff-form .chips{padding:12px;border:1px solid #e1e9f0;border-radius:10px;background:#fff}
+.admin-staff-form .chips label{display:inline-flex;align-items:center;gap:6px;padding:5px 8px;border-radius:6px;color:#435c71;font-size:12px}
+.admin-staff-form .chips input{min-height:0;accent-color:#1769aa}
+.adminshell{background:#f3f6fa}
+.admin-top{height:68px;box-shadow:0 2px 12px rgba(5,26,44,.12)}
+.admin-main{max-width:1200px;padding:34px 28px 70px}
+.admin-main .booking,.admin-main .card,.admin-main .listing{border:1px solid #dce5ed;border-radius:15px;box-shadow:0 3px 14px rgba(20,47,70,.05)}
+.admin-main .booking{padding:26px}
+@media(max-width:900px){.app-main{padding:22px 22px 44px}.admin-main{padding:24px 18px 54px}.admin-data-table{min-width:820px}}
+@media(max-width:620px){.app-main{padding:16px 13px 34px}.app-main .listing{padding:18px}.app-main .listing article{align-items:flex-start;flex-direction:column;padding:14px}.app-main .stats{grid-template-columns:1fr}.admin-main{padding:16px 12px 42px}.admin-main .booking{padding:17px}.admin-table-wrap{border-radius:10px}}
