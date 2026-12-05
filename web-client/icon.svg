@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1769aa"/><stop offset="1" stop-color="#0f8f9c"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#g)"/><path d="M26 12h12v14h14v12H38v14H26V38H12V26h14z" fill="#fff"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Care Associate">
+<defs><linearGradient id="bg" x1="10" y1="8" x2="118" y2="120" gradientUnits="userSpaceOnUse"><stop stop-color="#174e68"/><stop offset="1" stop-color="#16847d"/></linearGradient><linearGradient id="shine" x1="30" y1="20" x2="98" y2="112" gradientUnits="userSpaceOnUse"><stop stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<rect x="4" y="4" width="120" height="120" rx="34" fill="url(#bg)"/>
+<path d="M64 17 101 31v28c0 25-15 42-37 53C42 101 27 84 27 59V31l37-14Z" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="4"/>
+<path d="M57 39h14v18h18v14H71v18H57V71H39V57h18V39Z" fill="#fff"/>
+<path d="M64 17 101 31v28c0 25-15 42-37 53C42 101 27 84 27 59V31l37-14Z" fill="url(#shine)"/>
+<circle cx="96" cy="96" r="7" fill="#c9eee5" stroke="#fff" stroke-width="3"/>
+</svg>
