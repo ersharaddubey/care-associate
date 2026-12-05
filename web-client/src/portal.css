@@ -823,9 +823,7 @@
 .donate-workspace .donate-section{margin-bottom:18px}
 
 
-/* RESTORE CLEAN WORKSPACE BACKGROUNDS — remove all decorative textures */
-html,body,.appshell,.admin-workspace,.adminshell{
-  background-image:none!important;
-}
-.appshell{background:#f7f9fb!important}
-.admin-workspace{background:#f7f9fb!important}
+/* SITE-WIDE RESTORE — prevent decorative marble/photo layers in workspaces */
+html,body,.appshell,.admin-workspace,.adminshell{background-image:none!important}
+html::before,html::after,body::before,body::after{content:none!important;display:none!important;background-image:none!important}
+.appshell,.admin-workspace{background-color:#f7f9fb!important}
