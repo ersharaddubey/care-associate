@@ -215,19 +215,6 @@ body{background:radial-gradient(ellipse at 8% 4%,rgba(208,232,246,.34),transpare
 @media(prefers-reduced-motion:reduce){.sitefoot .footgrid a,.sitefoot .footer-contact-strip>a{transition:none!important}.sitefoot .footgrid a:hover,.sitefoot .footer-contact-strip>a:hover{transform:none}}
 
 
-/* SITE-WIDE MARBLE CANVAS — subtle pale stone with cool blue/teal veins */
-:root{--ca-marble-base:#f4f8fb}
-html,body{min-height:100%;background-color:var(--ca-marble-base)}
-body{
-  background-color:#f4f8fb!important;
-  background-image:
-    radial-gradient(ellipse at 12% 8%,rgba(255,255,255,.96) 0,rgba(255,255,255,0) 38%),
-    radial-gradient(ellipse at 88% 24%,rgba(201,226,237,.48) 0,rgba(201,226,237,0) 34%),
-    radial-gradient(ellipse at 38% 86%,rgba(218,237,239,.58) 0,rgba(218,237,239,0) 40%),
-    repeating-linear-gradient(128deg,transparent 0 118px,rgba(119,157,177,.055) 119px,rgba(255,255,255,.42) 121px,transparent 125px),
-    repeating-linear-gradient(43deg,transparent 0 204px,rgba(151,184,197,.045) 205px,rgba(255,255,255,.34) 207px,transparent 211px),
-    linear-gradient(135deg,#f9fbfd 0%,#eaf2f7 48%,#f8fbfc 100%)!important;
-  background-attachment:fixed!important;
-}
+/* Preserve page section backgrounds; no decorative marble canvas. */
 .site-main,.page-main,main{background:transparent}
 .section,.hero,.section.tint,.section.white,.hospital-finder{background:transparent}
