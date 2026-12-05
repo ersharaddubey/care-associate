@@ -31,7 +31,7 @@
         const name=callbackForm.elements.name.value.trim();
         const phone=callbackForm.elements.phone.value.trim();
         const status=document.getElementById('callbackStatus');
-        const message='Hello Care Associate, I would like to request a call back.\\nName: '+name+'\\nMobile: '+phone;
+        const message='Hello Care Associate, I would like to request a call back.\nName: '+name+'\nMobile: '+phone;
         status.textContent='Opening WhatsApp with your request…';
         window.open('https://wa.me/918922096699?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
       });
