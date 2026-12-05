@@ -215,6 +215,6 @@ body{background:radial-gradient(ellipse at 8% 4%,rgba(208,232,246,.34),transpare
 @media(prefers-reduced-motion:reduce){.sitefoot .footgrid a,.sitefoot .footer-contact-strip>a{transition:none!important}.sitefoot .footgrid a:hover,.sitefoot .footer-contact-strip>a:hover{transform:none}}
 
 
-/* RESTORE THE ORIGINAL CLEAN PAGE BACKGROUND — no marble/photo/texture */
-html,body{background-image:none!important;background-color:#f7f9fb!important;background-attachment:scroll!important}
-body{background:#f7f9fb!important}
+/* SITE-WIDE RESTORE — prevent decorative marble/photo layers on public pages */
+html,body{background-color:#f7f9fb!important;background-image:none!important;background-attachment:scroll!important}
+html::before,html::after,body::before,body::after{content:none!important;display:none!important;background-image:none!important}
