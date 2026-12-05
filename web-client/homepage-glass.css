@@ -93,3 +93,49 @@ body{
 #contact .wrap > .cta .cta-actions .btn.ghost{background:rgba(255,255,255,.13)!important;color:#fff!important;border:1px solid rgba(255,255,255,.58)!important}
 #contact .wrap > .cta .cta-actions .btn svg{width:18px!important;height:18px!important;fill:none!important;stroke:currentColor!important}
 @media(max-width:700px){#contact .wrap > .cta{grid-template-columns:1fr!important;gap:20px!important;padding:24px!important}#contact .wrap > .cta .cta-actions{grid-template-columns:1fr!important}}
+
+/* HOMEPAGE SECTION SEPARATION — keep the dark glass canvas, restore clear bands */
+#main > .section{
+  position:relative;
+  isolation:isolate;
+  padding-block:clamp(58px,7vw,88px)!important;
+  border-top:1px solid rgba(255,255,255,.16);
+  border-bottom:1px solid rgba(255,255,255,.10);
+  background:linear-gradient(135deg,rgba(255,255,255,.075),rgba(255,255,255,.025))!important;
+}
+#main > .section.tint,
+#main > .section.white{
+  background:linear-gradient(135deg,rgba(225,244,250,.96),rgba(239,249,250,.91))!important;
+  color:#17364d!important;
+  border-color:rgba(255,255,255,.72);
+}
+#main > .section.tint .section-head h2,
+#main > .section.white .section-head h2,
+#main > .section.tint .section-head p,
+#main > .section.white .section-head p,
+#main > .section.tint .eyebrow,
+#main > .section.white .eyebrow{
+  color:#17364d!important;
+}
+#main > .section:not(.tint):not(.white) .section-head h2{color:#f5fbff!important}
+#main > .section:not(.tint):not(.white) .section-head p{color:#c8e0eb!important}
+#main > .section:not(.tint):not(.white) .eyebrow{color:#9cf2df!important}
+#main > .section .tile,
+#main > .section .feature-group,
+#main > .section .feature-tools,
+#main > .section .faq-item,
+#main > .section .safety ul,
+#main > .section .finder-panel,
+#main > .section .callback-panel{
+  border-radius:22px!important;
+}
+#main > .truststrip{
+  background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.055))!important;
+  border-top:1px solid rgba(255,255,255,.14);
+  border-bottom:1px solid rgba(255,255,255,.18);
+  padding-block:18px;
+}
+#main > .slider{
+  margin-block:28px 34px;
+}
+
