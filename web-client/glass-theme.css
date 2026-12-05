@@ -213,21 +213,3 @@ body{background:radial-gradient(ellipse at 8% 4%,rgba(208,232,246,.34),transpare
 @media(max-width:1000px){.sitefoot .footgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.sitefoot{padding:42px 0 24px}.sitefoot .footgrid{grid-template-columns:1fr 1fr;gap:10px}.sitefoot .footgrid>div{padding:17px;border-radius:17px}.sitefoot .footbrand{grid-column:1/-1}.sitefoot .footgrid a:not(.logo){font-size:.83rem}.sitefoot .footer-contact-strip{grid-template-columns:1fr;gap:9px;margin-top:12px}.sitefoot .footer-contact-strip>a{padding:13px 15px}.sitefoot .footer-bottom{align-items:flex-start;flex-direction:column;gap:12px}.sitefoot .copyright{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){.sitefoot .footgrid a,.sitefoot .footer-contact-strip>a{transition:none!important}.sitefoot .footgrid a:hover,.sitefoot .footer-contact-strip>a:hover{transform:none}}
-
-
-/* SITE-WIDE MARBLE CANVAS — subtle pale stone with cool blue/teal veins */
-:root{--ca-marble-base:#f4f8fb}
-html,body{min-height:100%;background-color:var(--ca-marble-base)}
-body{
-  background-color:#f4f8fb!important;
-  background-image:
-    radial-gradient(ellipse at 12% 8%,rgba(255,255,255,.96) 0,rgba(255,255,255,0) 38%),
-    radial-gradient(ellipse at 88% 24%,rgba(201,226,237,.48) 0,rgba(201,226,237,0) 34%),
-    radial-gradient(ellipse at 38% 86%,rgba(218,237,239,.58) 0,rgba(218,237,239,0) 40%),
-    repeating-linear-gradient(128deg,transparent 0 118px,rgba(119,157,177,.055) 119px,rgba(255,255,255,.42) 121px,transparent 125px),
-    repeating-linear-gradient(43deg,transparent 0 204px,rgba(151,184,197,.045) 205px,rgba(255,255,255,.34) 207px,transparent 211px),
-    linear-gradient(135deg,#f9fbfd 0%,#eaf2f7 48%,#f8fbfc 100%)!important;
-  background-attachment:fixed!important;
-}
-.site-main,.page-main,main{background:transparent}
-.section,.hero,.section.tint,.section.white,.hospital-finder{background:transparent}
