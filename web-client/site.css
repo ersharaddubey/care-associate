@@ -815,3 +815,21 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .donation-company-logo{width:76px;height:58px;object-fit:contain;background:#fff;border:1px solid #e0e9ee;border-radius:12px;padding:7px}
 .donation-live-card .btn{margin-top:auto}
 @media(max-width:640px){.donation-live-grid{grid-template-columns:1fr}.donation-live-card{padding:20px}}
+
+
+/* SERVICES PAGE — remove the unwanted marble/photo backdrop */
+body:has(.slider[data-slider="services"]),
+body:has(.slider[data-slider="services"])::before,
+body:has(.slider[data-slider="services"])::after{
+  background:#f7f9fb!important;
+  background-image:none!important;
+}
+body:has(.slider[data-slider="services"]) main,
+body:has(.slider[data-slider="services"]) main::before,
+body:has(.slider[data-slider="services"]) main::after,
+body:has(.slider[data-slider="services"]) .hero,
+body:has(.slider[data-slider="services"]) .hero::before,
+body:has(.slider[data-slider="services"]) .hero::after{
+  background-color:#f7f9fb!important;
+  background-image:none!important;
+}
