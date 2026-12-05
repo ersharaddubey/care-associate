@@ -263,3 +263,22 @@ body{
 }
 .mobile-actionbar a{color:#17465c!important}
 .mobile-actionbar a:last-child{background:#dff1ef!important;color:#105b5a!important}
+
+
+/* FINAL HOMEPAGE CONTRAST OVERRIDE — replaces all legacy dark glass rules above. */
+body{background:linear-gradient(180deg,#f8fbfd 0%,#eef5f8 50%,#f8fbfc 100%)!important;color:#19384f!important}
+#main > section,#main > .truststrip{background:linear-gradient(135deg,#f7fbfd 0%,#eaf3f7 100%)!important;color:#19384f!important}
+#main > section:nth-of-type(even){background:linear-gradient(135deg,#ffffff 0%,#eef7f5 100%)!important}
+#main > section :is(h1,h2,h3,h4,p,li,b,strong,label,small,.eyebrow,.muted,.section-head p,.feature-note,.callback-note,.pricing-note){color:#19384f!important}
+#main > section .eyebrow{color:#087e78!important}
+#main > section :is(.tile,.help-card,.ticket,.feature-group,.feature-tools,.faq-item,.finder-panel,.callback-panel,.hospital-result,.trust-item,.community-steps,.community-faq,.safety ul,.price-card,.ambulance-card,.cta){background:rgba(255,255,255,.96)!important;border:1px solid #dce8ed!important;color:#19384f!important;box-shadow:0 12px 32px rgba(25,64,87,.07)!important}
+#main > section :is(.tile,.help-card,.ticket,.feature-group,.feature-tools,.faq-item,.finder-panel,.callback-panel,.hospital-result,.trust-item,.community-steps,.community-faq,.safety ul,.price-card,.ambulance-card,.cta) :is(h2,h3,h4,p,li,b,strong,span,label,summary){color:#294c61!important}
+#main > section :is(input,select,textarea){background:#fff!important;color:#19384f!important;border:1px solid #bfd2dc!important}
+#main > section :is(input,select,textarea)::placeholder{color:#718797!important}
+#main > section .cta{background:linear-gradient(135deg,#e8f3f6,#f5fafb)!important;color:#19384f!important}
+#main > section .cta :is(h2,p,span,strong){color:#19384f!important}
+#main > section .btn.secondary,#main > section .btn.ghost{background:#fff!important;color:#15566a!important;border:1px solid #c7dce4!important}
+#main > section .filter-btn{background:#fff!important;color:#17465c!important;border:1px solid #c7dce4!important}
+#main > section .filter-btn.is-active{background:#dff1ef!important;color:#105b5a!important}
+#main > section .ambulance-card{background:linear-gradient(135deg,#fff8f2,#fdf2eb)!important}
+#main > .slider{background:#edf6f9!important}
