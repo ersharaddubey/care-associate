@@ -26,18 +26,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
 
-/* HOMEPAGE MARBLE + READABLE GLASS OVERRIDES */
+/* HOMEPAGE READABLE GLASS OVERRIDES — no marble texture */
 body{
   color:#17364d!important;
-  background-color:#f4f8fb!important;
-  background-image:
-    radial-gradient(ellipse at 12% 8%,rgba(255,255,255,.96) 0,transparent 38%),
-    radial-gradient(ellipse at 88% 24%,rgba(201,226,237,.5) 0,transparent 34%),
-    radial-gradient(ellipse at 38% 86%,rgba(218,237,239,.58) 0,transparent 40%),
-    repeating-linear-gradient(128deg,transparent 0 118px,rgba(119,157,177,.06) 119px,rgba(255,255,255,.48) 121px,transparent 125px),
-    repeating-linear-gradient(43deg,transparent 0 204px,rgba(151,184,197,.05) 205px,rgba(255,255,255,.38) 207px,transparent 211px),
-    linear-gradient(135deg,#f9fbfd 0%,#eaf2f7 48%,#f8fbfc 100%)!important;
-  background-attachment:fixed!important;
+  background:linear-gradient(135deg,#071d33,#0b2a45 40%,#075d67 75%,#0b526b)!important;
 }
 .topbar{background:rgba(7,38,59,.9)!important;color:#eef8fb!important}
 .sitehead{background:rgba(250,253,255,.82)!important;border-bottom:1px solid rgba(255,255,255,.9)!important;box-shadow:0 10px 30px rgba(11,42,69,.08)!important;backdrop-filter:blur(20px) saturate(150%)!important;-webkit-backdrop-filter:blur(20px) saturate(150%)!important}
