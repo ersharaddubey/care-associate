@@ -543,7 +543,7 @@ app.get('/api/hospitals', wrap(async (req,res)=>{
 app.post('/api/callback-requests', wrap(async (req,res)=>{
   if (cleanText(req.body.website,120)) return res.status(202).json({ok:true});
   const name=cleanText(req.body.name,80);
-  const digits=String(req.body.phone||'').replace(/\\D/g,'');
+  const digits=String(req.body.phone||'').replace(/\D/g,'');
   const city=cleanText(req.body.city,80);
   if(name.length<2)throw new Error('Please enter your name.');
   if(digits.length<10||digits.length>15)throw new Error('Enter a valid mobile number.');
@@ -557,6 +557,13 @@ app.get('/api/admin/callback-requests', auth('admin'), wrap(async(req,res)=>{
   const filter=['pending','contacted','closed'].includes(status)?{status}:{};
   const items=await CallbackRequest.find(filter).sort({createdAt:-1}).limit(100).lean();
   res.json({items});
+}));
+app.patch('/api/admin/callback-requests/:id', auth('admin'), wrap(async(req,res)=>{
+  const status=cleanText(req.body.status,20);
+  if(!['pending','contacted','closed'].includes(status))throw new Error('Choose a valid callback request status');
+  const item=await CallbackRequest.findByIdAndUpdate(req.params.id,{status},{new:true,runValidators:true});
+  if(!item)throw new Error('Callback request not found');
+  res.json({item});
 }));
 
 // ---------- Price + availability ----------
