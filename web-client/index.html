@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Care Associate | Sign in, book assistance and manage visits</title>
 <meta name="description" content="Sign in to your Care Associate account to book non-medical hospital assistance, follow visit updates and manage family profiles, documents and rewards.">
-<meta name="theme-color" content="#0b2a45">
+<meta name="theme-color" content="#102b46">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Care Associate">
 <meta property="og:title" content="Care Associate | Sign in, book assistance and manage visits">
@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="/site.css">
 
 <script>if(location.pathname.indexOf("/admin")===0)document.documentElement.className+=" is-admin"</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Care Associate","url":"https://careassociate.in/","description":"Hospital assistance and ambulance service arrangements for patients and families.","contactPoint":[{"@type":"ContactPoint","telephone":"+91-89220-96699","contactType":"customer support","areaServed":"IN"},{"@type":"ContactPoint","telephone":"+1-917-909-4940","contactType":"customer support","areaServed":"US"}]}</script>
 </head><body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><defs>
 <symbol id="i-cross" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"></path></symbol>
@@ -48,8 +49,8 @@
 </defs></svg>
 <a class="skip" href="#main">Skip to main content</a>
 <div class="topbar"><div class="wrap">
-  <span class="topbar-left" data-cms="global.top.1"><svg class="icon"><use href="#i-shield"></use></svg>Non-medical hospital assistance for patients and families</span>
-  <span class="topbar-right"><a class="topbar-phone" href="tel:+918922096699" data-cms="global.top.2"><svg class="icon"><use href="#i-phone"></use></svg>+91 89220 96699</a><span class="emergency"><svg class="icon"><use href="#i-alert"></use></svg>Medical emergency? Call <b>112</b></span></span>
+  <span class="topbar-left" data-cms="global.top.1"><svg class="icon"><use href="#i-shield"></use></svg>Hospital assistance &amp; ambulance service</span>
+  <span class="topbar-right"><a class="topbar-ambulance" href="tel:+918922096699" data-cms="global.top.2"><svg class="icon"><use href="#i-phone"></use></svg>Ambulance service · +91 89220 96699</a></span>
 </div></div>
 <header class="sitehead"><div class="wrap navrow">
   <a class="logo" href="/" aria-label="Care Associate home"><span class="logo-mark"><svg class="icon"><use href="#i-cross"></use></svg></span>Care Associate</a>
@@ -58,35 +59,46 @@
     <a href="/services/" data-cms="global.head.1">Services</a>
     <a href="/how-it-works/" data-cms="global.head.2">How it works</a>
     <a href="/for-associates/" data-cms="global.head.3">For associates</a>
-    <a href="/foundation/" data-cms="global.head.4">Community</a>
-    <a href="/safety/" data-cms="global.head.5">Safety</a>
-    <a href="/about/" data-cms="global.head.6">About</a>
-    <a href="/contact/" data-cms="global.head.7">Contact</a>
+    <a href="/donate/" data-cms="global.head.4">Donate</a>
+    <a href="/rewards/" data-cms="global.head.5">Rewards</a>
+    <a href="/referrals/" data-cms="global.head.6">Referrals</a>
+    <a href="/safety/" data-cms="global.head.7">Safety</a>
+    <a href="/contact/" data-cms="global.head.8">Contact</a>
     <span class="nav-sep" aria-hidden="true"></span>
-    <a class="navsignin" data-guest-only href="/dashboard/?auth=login" data-cms="global.head.8">Sign in</a>
-    <a class="navsignin" data-user-only hidden href="/dashboard/" data-cms="global.head.9">My dashboard</a>
-    <a class="navcta" href="/dashboard/?next=book" data-cms="global.head.10">Book assistance</a>
+    <a class="navsignin" data-guest-only href="/dashboard/?auth=login" data-cms="global.head.9">Sign in</a>
+    <a class="navsignin" data-user-only hidden href="/dashboard/" data-cms="global.head.10">My dashboard</a>
+    <a class="navcta" href="/dashboard/?next=book" data-cms="global.head.11">Book assistance</a>
   </nav>
 </div></header>
 
 <main id="main">
 <div id="root"></div>
 <script type="module" src="/src/main.jsx"></script>
-<section class="section tint after-book" id="after-book"><div class="wrap"><div class="section-head"><span class="eyebrow">6 simple steps</span><h2>What happens after you book</h2></div><div class="grid3"><article class="tile step"><b>STEP 01</b><h3>Choose the task</h3><p>Queue, reports, medicine, companion or other.</p></article><article class="tile step"><b>STEP 02</b><h3>Add visit details</h3><p>Hospital, city, date and time.</p></article><article class="tile step"><b>STEP 03</b><h3>Pay securely</h3><p>Check the amount, then pay online.</p></article><article class="tile step"><b>STEP 04</b><h3>Get matched</h3><p>An associate covering your hospital accepts the task.</p></article><article class="tile step"><b>STEP 05</b><h3>Follow progress</h3><p>See status updates in your account.</p></article><article class="tile step"><b>STEP 06</b><h3>Handover</h3><p>Task done. Items or updates go to your family.</p></article></div><div class="actions"><a class="btn" href="/dashboard/?auth=login&amp;next=book">Book an associate <svg class="icon"><use href="#i-arrow"></use></svg></a></div></div></section>
+
 </main>
 <footer class="sitefoot"><div class="wrap">
   <div class="footgrid">
     <div class="footbrand">
       <a class="logo" href="/"><span class="logo-mark"><svg class="icon"><use href="#i-cross"></use></svg></span>Care Associate</a>
       <p data-cms="global.foot.1">Practical, non-medical hospital assistance for patients and families.</p>
-      <p class="footnote" data-cms="global.foot.2">For medical emergencies in India, call 112.</p>
+      <p class="footnote" data-cms="global.foot.2">For immediate life-threatening emergencies in India, call 112.</p>
     </div>
-    <div><b data-cms="global.foot.3">Explore</b><a href="/" data-cms="global.foot.4">Home</a><a href="/services/" data-cms="global.foot.5">Our services</a><a href="/how-it-works/" data-cms="global.foot.6">How it works</a><a href="/#features" data-cms="global.foot.7">App features</a><a href="/about/" data-cms="global.foot.8">About us</a></div>
-    <div><b data-cms="global.foot.9">Get involved</b><a href="/for-associates/" data-cms="global.foot.10">Become an associate</a><a href="/foundation/" data-cms="global.foot.11">Community support</a><a href="/contact/" data-cms="global.foot.12">Volunteer or partner</a><a data-guest-only href="/dashboard/?auth=register" data-cms="global.foot.13">Create an account</a><a data-user-only hidden href="/dashboard/" data-cms="global.foot.14">My dashboard</a></div>
-    <div class="footcontact"><b data-cms="global.foot.15">Help &amp; contact</b><a href="/faq/" data-cms="global.foot.16">FAQ</a><a href="/safety/" data-cms="global.foot.17">Safety &amp; privacy</a><a href="tel:+918922096699" data-cms="global.foot.18"><svg class="icon"><use href="#i-phone"></use></svg>+91 89220 96699</a><a href="https://wa.me/918922096699" data-cms="global.foot.19"><svg class="icon"><use href="#i-whatsapp"></use></svg>WhatsApp</a></div>
+    <div class="footnav"><b data-cms="global.foot.3">Explore</b><a href="/" data-cms="global.foot.4">Home</a><a href="/services/" data-cms="global.foot.5">Our services</a><a href="/how-it-works/" data-cms="global.foot.6">How it works</a><a href="/features/" data-cms="global.foot.7">Public app features</a><a href="/about/" data-cms="global.foot.8">About us</a></div>
+    <div class="footnav"><b data-cms="global.foot.9">Community</b><a href="/donate/" data-cms="global.foot.10">Donate</a><a href="/rewards/" data-cms="global.foot.11">Rewards</a><a href="/referrals/" data-cms="global.foot.12">Referrals</a><a href="/foundation/" data-cms="global.foot.13">Community initiatives</a><a href="/for-associates/" data-cms="global.foot.14">Become an associate</a></div>
+    <div class="footnav"><b data-cms="global.foot.15">Account</b><a href="/contact/" data-cms="global.foot.16">Volunteer or partner</a><a data-guest-only href="/dashboard/?auth=register" data-cms="global.foot.17">Create an account</a><a data-user-only hidden href="/dashboard/" data-cms="global.foot.18">My dashboard</a><a href="/faq/" data-cms="global.foot.19">FAQ</a><a href="/safety/" data-cms="global.foot.20">Safety &amp; privacy</a></div>
+    <div class="footnav"><b data-cms="global.foot.21">Help &amp; contact</b><a href="mailto:ersharaddubey@gmail.com" data-cms="global.foot.22">Email support</a><a href="mailto:ersharaddubey@gmail.com" data-cms="global.foot.23">Privacy &amp; grievance</a></div>
   </div>
-  <div class="copyright"><span>© <span data-year></span> Care Associate. All rights reserved.</span><span data-cms="global.foot.20">Non-medical assistance only. Availability depends on location and associate coverage.</span></div>
+  <div class="footer-contact-strip" aria-label="Support contacts">
+    <a href="tel:+918922096699"><svg class="icon"><use href="#i-phone"></use></svg><span><small data-cms="global.foot.24">India support</small><strong data-cms="global.foot.25">+91 89220 96699</strong></span></a>
+    <a href="tel:+19179094940"><svg class="icon"><use href="#i-phone"></use></svg><span><small data-cms="global.foot.26">USA / NRI support</small><strong data-cms="global.foot.27">+1 917 909 4940</strong></span></a>
+    <a href="https://wa.me/918922096699"><svg class="icon"><use href="#i-whatsapp"></use></svg><span><small data-cms="global.foot.28">Message us</small><strong data-cms="global.foot.29">WhatsApp</strong></span></a>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-legal"><a href="/terms.html" data-cms="global.foot.30">Terms of Use</a><a href="/privacy-policy.html" data-cms="global.foot.31">Privacy Policy</a><a href="/refund-cancellation.html" data-cms="global.foot.32">Refund &amp; Cancellation</a></div>
+    <div class="copyright"><span>© <span data-year></span> Care Associate. All rights reserved.</span><span data-cms="global.foot.33">Non-medical assistance only.</span></div>
+  </div>
 </div></footer>
+<div class="mobile-quickbar" aria-label="Quick actions"><a href="tel:+918922096699">Call</a><a href="https://wa.me/918922096699">WhatsApp</a><a href="/#hospital-finder">Hospitals</a><a href="/dashboard/?auth=login&amp;next=book">Book</a></div>
 <script>window.CA_API="https://server-beryl-three-35.vercel.app"</script>
 <script src="/site.js" defer></script>
 </body></html>
