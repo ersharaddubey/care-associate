@@ -658,3 +658,32 @@ button:not(.filter-btn):not(.slider-btn):not(.slider-pause){min-height:44px}
     transition-duration: .01ms !important;
   }
 }
+
+
+/* Subject-aware public-page motion — each cue belongs to its own feature. */
+@keyframes ca-booking-ticket-pulse{0%,100%{box-shadow:0 0 0 0 rgba(15,118,110,.13)}50%{box-shadow:0 0 0 7px rgba(15,118,110,0)}}
+@keyframes ca-step-check{0%,100%{box-shadow:0 0 0 0 rgba(15,118,110,.16)}50%{box-shadow:0 0 0 5px rgba(15,118,110,0)}}
+@keyframes ca-service-icon{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes ca-trust-sheen{0%,100%{border-color:var(--line)}50%{border-color:#b9dcd8}}
+
+/* Booking journey: animate the existing ticket indicator and completed steps only. */
+.ticket-label::before{animation:ca-booking-ticket-pulse 2.6s ease-in-out infinite}
+.steps-list li:not(.pending) i{animation:ca-step-check 3s ease-in-out infinite}
+.steps-list li:nth-child(2) i{animation-delay:.35s}
+.steps-list li:nth-child(3) i{animation-delay:.7s}
+
+/* Service cards: the icon gently responds on hover, not the whole card. */
+.tile .ico{transition:transform .22s ease,box-shadow .22s ease}
+.tile:hover .ico{transform:scale(1.035);box-shadow:0 5px 14px rgba(15,118,110,.10)}
+.how li::before{transition:color .2s ease}
+.how li:hover::before{color:var(--blue)}
+
+/* Trust and contact cues stay inside their own informational card. */
+.trust-item .ico{transition:transform .22s ease}
+.trust-item:hover .ico{transform:scale(1.04)}
+.contact-card:focus-within{border-color:#a8d4ce;box-shadow:0 8px 24px rgba(15,118,110,.08)}
+
+@media(prefers-reduced-motion:reduce){
+ .steps-list li i,.ticket-label::before{animation:none!important}
+ .tile .ico,.trust-item .ico{transition:none!important}
+}
