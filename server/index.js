@@ -7,7 +7,7 @@ const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const crypto = require('crypto');
-const { User, Booking, PrivateDocument, Referral, DonationCoupon, Notification, RewardWithdrawal } = require('./models');
+const { User, Booking, PrivateDocument, Referral, DonationCoupon, Notification, RewardWithdrawal, CallbackRequest } = require('./models');
 const { mountEmailAuthRoutes } = require('./emailAuth');
 const { calculatePrice, calculateTokenPrice } = require('./pricing');
 const { createCashfreeOrder, fetchCashfreeOrder, verifyWebhookSignature } = require('./cashfree');
@@ -129,6 +129,7 @@ app.use('/api/auth/email/verify', rateLimit({scope:'email-otp-verify',limit:10,w
 app.use('/api/bookings/create-payment', rateLimit({scope:'create-payment',limit:10,windowMs:10*60*1000}));
 app.use('/api/bookings/:id/chat', rateLimit({scope:'booking-chat',limit:40,windowMs:60*1000}));
 app.use('/api/client-diagnostics', rateLimit({scope:'client-diagnostics',limit:10,windowMs:60*60*1000}));
+app.use('/api/callback-requests', rateLimit({scope:'callback-request-public',limit:3,windowMs:60*60*1000}));
 app.use('/api/admin/cms/upload', rateLimit({scope:'cms-upload',limit:30,windowMs:10*60*1000}));
 
 
@@ -535,6 +536,27 @@ app.get('/api/hospitals', wrap(async (req,res)=>{
     {$sort:{name:1}},{$project:{_id:0,name:1,city:1}}
   ]);
   res.json({items:rows});
+}));
+
+// Public callback request: store a minimal contact request for the admin team.
+// The website uses a honeypot field and this endpoint is rate-limited above.
+app.post('/api/callback-requests', wrap(async (req,res)=>{
+  if (cleanText(req.body.website,120)) return res.status(202).json({ok:true});
+  const name=cleanText(req.body.name,80);
+  const digits=String(req.body.phone||'').replace(/\\D/g,'');
+  const city=cleanText(req.body.city,80);
+  if(name.length<2)throw new Error('Please enter your name.');
+  if(digits.length<10||digits.length>15)throw new Error('Enter a valid mobile number.');
+  if(city.length<2)throw new Error('Please enter your city.');
+  const request=await CallbackRequest.create({name,phone:digits,city,status:'pending',source:'homepage'});
+  res.status(201).json({ok:true,id:request._id,message:'Your callback request has been received. Our team will contact you.'});
+}));
+
+app.get('/api/admin/callback-requests', auth('admin'), wrap(async(req,res)=>{
+  const status=cleanText(req.query.status,20);
+  const filter=['pending','contacted','closed'].includes(status)?{status}:{};
+  const items=await CallbackRequest.find(filter).sort({createdAt:-1}).limit(100).lean();
+  res.json({items});
 }));
 
 // ---------- Price + availability ----------
