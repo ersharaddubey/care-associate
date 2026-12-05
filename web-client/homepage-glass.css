@@ -173,9 +173,7 @@ body{
 }
 #main > section#how-it-works :is(h2,p,.eyebrow){color:#17364d!important}
 #main > section#how-it-works .step :is(h3,p,b){color:#17364d!important}
-#main > section.section:not(#pricing):not(#request-callback):not(#how-it-works):not(#services):not(#hospital-finder):not(#ambulance){
-  background:linear-gradient(135deg,rgba(7,31,52,.96),rgba(8,65,79,.94))!important;
-}
+/* Removed legacy dark-section override: all homepage sections use the light healthcare palette below. */
 #main > .truststrip{background:linear-gradient(135deg,rgba(226,244,249,.94),rgba(242,250,251,.92))!important}
 #main > .truststrip :is(b,span){color:#17364d!important}
 
