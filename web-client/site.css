@@ -608,3 +608,53 @@ button:not(.filter-btn):not(.slider-btn):not(.slider-pause){min-height:44px}
 .motion-ready .motion-item:nth-child(3n){transition-delay:90ms}
 .motion-ready .motion-item:nth-child(3n+2){transition-delay:45ms}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}:where(.site-main,.page-main,main) *, .motion-ready .motion-item{animation:none!important;transition:none!important;transform:none!important;opacity:1!important;scroll-behavior:auto!important}}
+
+
+/* ---------- Site-wide live motion (keeps layout and footer untouched) ---------- */
+@keyframes ca-live-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(43, 182, 115, .28); opacity: 1; }
+  50% { box-shadow: 0 0 0 7px rgba(43, 182, 115, 0); opacity: .72; }
+}
+@keyframes ca-scroll-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes ca-soft-reveal { from { opacity: .45; } to { opacity: 1; } }
+
+/* A fine progress line responds to the visitor's real scroll position. */
+@supports (animation-timeline: scroll()) {
+  html::before {
+    content: "";
+    position: fixed;
+    z-index: 1001;
+    inset: 0 auto auto 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--teal), #62c5c0, var(--gold));
+    transform: scaleX(0);
+    transform-origin: left center;
+    pointer-events: none;
+    animation: ca-scroll-progress linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+/* Existing availability indicator gets a quiet live heartbeat — no fake counters or activity. */
+.ticket-label::before { animation: ca-live-pulse 2.2s ease-out infinite; }
+.health i.green { animation: ca-live-pulse 2.2s ease-out infinite; }
+
+/* Content gently resolves into view; no floating, sliding, or bouncing cards. */
+@supports (animation-timeline: view()) {
+  .section-head, .intro, .trust-item, .how li, .safety li, .contact-card, .faq details {
+    animation: ca-soft-reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 28%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
