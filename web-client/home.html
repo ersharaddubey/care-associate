@@ -58,11 +58,12 @@
     <a href="/services/" data-cms="global.head.1">Services</a>
     <a href="/how-it-works/" data-cms="global.head.2">How it works</a>
     <a href="/for-associates/" data-cms="global.head.3">For associates</a>
-    <a href="/foundation/" data-cms="global.head.4">Community</a>
+    <a href="/#community-support">Donate, rewards &amp; referrals</a>
     <a href="/safety/" data-cms="global.head.5">Safety</a>
     <a href="/about/" data-cms="global.head.6">About</a>
     <a href="/contact/" data-cms="global.head.7">Contact</a>
     <span class="nav-sep" aria-hidden="true"></span>
+    <a class="navsignin" data-guest-only href="/dashboard/?auth=register">Register</a>
     <a class="navsignin" data-guest-only href="/dashboard/?auth=login" data-cms="global.head.8">Sign in</a>
     <a class="navsignin" data-user-only hidden href="/dashboard/" data-cms="global.head.9">My dashboard</a>
     <a class="navcta" href="/dashboard/?next=book" data-cms="global.head.10">Book assistance</a>
@@ -86,7 +87,10 @@
     <ul class="steps-list"><li><i>✓</i>Registration done</li><li><i>✓</i>Token taken, waiting for OPD</li><li class="pending"><i></i>Reports collection</li><li class="pending"><i></i>Medicine pickup</li></ul>
   </div>
 </div></section>
-
+<section class="section hospital-finder" id="hospital-finder"><div class="wrap">
+<div class="section-head"><span class="eyebrow">Verified coverage</span><h2>Find a covered hospital</h2><p>Choose a city to see hospitals currently covered by verified Care Associates.</p></div>
+<div class="finder-panel"><label for="hospitalCity">City</label><input id="hospitalCity" list="supportedCities" value="Varanasi" autocomplete="address-level2"><datalist id="supportedCities"><option value="Varanasi"><option value="Lucknow"><option value="Prayagraj"></datalist><label for="hospitalSearch">Search hospital</label><input id="hospitalSearch" type="search" placeholder="Search BHU or hospital name"><button class="btn" id="findHospitals" type="button">Find covered hospitals</button><div id="hospitalResults" class="hospital-results" aria-live="polite">Loading verified hospitals in Varanasi…</div></div>
+</div></section>
 <div class="truststrip"><div class="wrap">
   <div class="trust-item"><span class="ico"><svg class="icon"><use href="#i-shield"></use></svg></span><div><b data-cms="home.8">Verified identity checks</b><span data-cms="home.9">Associates are checked first.</span></div></div>
   <div class="trust-item"><span class="ico blue"><svg class="icon"><use href="#i-clock"></use></svg></span><div><b data-cms="home.10">Clear booking updates</b><span data-cms="home.11">Status and notes in one place.</span></div></div>
@@ -109,6 +113,11 @@
 
 <section class="section tint after-book" id="after-book"><div class="wrap"><div class="section-head"><span class="eyebrow" data-cms="global.after.1">6 simple steps</span><h2 data-cms="global.after.2">What happens after you book</h2></div><div class="grid3"><article class="tile step"><b data-cms="global.after.3">STEP 01</b><h3 data-cms="global.after.4">Choose the task</h3><p data-cms="global.after.5">Queue, reports, medicine, companion or other.</p></article><article class="tile step"><b data-cms="global.after.6">STEP 02</b><h3 data-cms="global.after.7">Add visit details</h3><p data-cms="global.after.8">Hospital, city, date and time.</p></article><article class="tile step"><b data-cms="global.after.9">STEP 03</b><h3 data-cms="global.after.10">Pay securely</h3><p data-cms="global.after.11">Check the amount, then pay online.</p></article><article class="tile step"><b data-cms="global.after.12">STEP 04</b><h3 data-cms="global.after.13">Get matched</h3><p data-cms="global.after.14">An associate covering your hospital accepts the task.</p></article><article class="tile step"><b data-cms="global.after.15">STEP 05</b><h3 data-cms="global.after.16">Follow progress</h3><p data-cms="global.after.17">See status updates in your account.</p></article><article class="tile step"><b data-cms="global.after.18">STEP 06</b><h3 data-cms="global.after.19">Handover</h3><p data-cms="global.after.20">Task done. Items or updates go to your family.</p></article></div><div class="actions"><a class="btn" href="/dashboard/?auth=login&amp;next=book" data-cms="global.after.21">Book an associate <svg class="icon"><use href="#i-arrow"></use></svg></a></div></div></section>
 
+<section class="section tint" id="community-support"><div class="wrap"><div class="section-head"><span class="eyebrow">Get involved</span><h2>Donate, rewards &amp; referrals</h2><p>Help patients directly through the Care Associate community model.</p></div><div class="grid3">
+<article class="tile"><h3>Direct patient support</h3><p>Eligible reward balances can be converted into donation coupons for direct patient or hospital support. Care Associate does not collect or hold public donations.</p><a class="btn secondary" href="/foundation/">How direct support works</a></article>
+<article class="tile"><h3>Referral rewards</h3><p>The current registration referral reward is ₹25 when accepted under platform rules. View your balance and activity after signing in.</p><a class="btn secondary" href="/dashboard/?auth=login&amp;next=rewards">View my rewards</a></article>
+<article class="tile"><h3>Share a referral</h3><p>Invite a friend to create an account with your referral code. Eligible rewards appear in your rewards workspace.</p><a class="btn secondary" href="/dashboard/?auth=register">Create an account</a></article></div>
+<p class="feature-note"><b>Important:</b> Care Associate is not accepting public donations. No donation receipt or 80G tax benefit is promised. Direct help is between the supporter and the patient/hospital, outside Care Associate’s custody. Reward eligibility is subject to account terms.</p></div></section>
 <section class="section audience" id="who"><div class="wrap">
   <div class="section-head"><span class="eyebrow" data-cms="home.32">Who it is for</span><h2 data-cms="home.33">Who is it for?</h2></div>
   <div class="grid3">
@@ -256,10 +265,10 @@
       <p class="footnote" data-cms="global.foot.2">For medical emergencies in India, call 112.</p>
     </div>
     <div><b data-cms="global.foot.3">Explore</b><a href="/" data-cms="global.foot.4">Home</a><a href="/services/" data-cms="global.foot.5">Our services</a><a href="/how-it-works/" data-cms="global.foot.6">How it works</a><a href="/#features" data-cms="global.foot.7">App features</a><a href="/about/" data-cms="global.foot.8">About us</a></div>
-    <div><b data-cms="global.foot.9">Get involved</b><a href="/for-associates/" data-cms="global.foot.10">Become an associate</a><a href="/foundation/" data-cms="global.foot.11">Community support</a><a href="/contact/" data-cms="global.foot.12">Volunteer or partner</a><a data-guest-only href="/dashboard/?auth=register" data-cms="global.foot.13">Create an account</a><a data-user-only hidden href="/dashboard/" data-cms="global.foot.14">My dashboard</a></div>
+    <div><b data-cms="global.foot.9">Get involved</b><a href="/for-associates/" data-cms="global.foot.10">Become an associate</a><a href="/#community-support">Donate, rewards &amp; referrals</a><a href="/foundation/">Community support details</a><a href="/contact/" data-cms="global.foot.12">Volunteer or partner</a><a data-guest-only href="/dashboard/?auth=register" data-cms="global.foot.13">Create an account</a><a data-user-only hidden href="/dashboard/" data-cms="global.foot.14">My dashboard</a></div>
     <div class="footcontact"><b data-cms="global.foot.15">Help &amp; contact</b><a href="/faq/" data-cms="global.foot.16">FAQ</a><a href="/safety/" data-cms="global.foot.17">Safety &amp; privacy</a><a href="tel:+918922096699" data-cms="global.foot.18"><svg class="icon"><use href="#i-phone"></use></svg>+91 89220 96699</a><a href="https://wa.me/918922096699" data-cms="global.foot.19"><svg class="icon"><use href="#i-whatsapp"></use></svg>WhatsApp</a></div>
   </div>
-  <div class="copyright"><span>© <span data-year></span> Care Associate. All rights reserved.</span><span data-cms="global.foot.20">Non-medical assistance only. Availability depends on location and associate coverage.</span></div>
+  <div class="footer-legal"><a href="/terms/">Terms of Use</a><a href="/privacy/">Privacy Policy</a><a href="/refund/">Refund &amp; Cancellation</a><a href="/faq/">FAQ</a><a href="/safety/">Safety</a></div><div class="footer-contact-strip"><a href="tel:+918922096699">India Support: +91 89220 96699</a><a href="tel:+19179094940">USA/NRI: +1 917 909 4940</a><a href="https://wa.me/918922096699">WhatsApp</a><a href="mailto:ersharaddubey@gmail.com">Email support</a></div><div class="copyright"><span>© <span data-year></span> Care Associate. All rights reserved.</span><span>Non-medical assistance only.</span></div>
 </div></footer>
 <script>window.CA_API="https://server-beryl-three-35.vercel.app"</script>
 <script src="/site.js" defer></script>
