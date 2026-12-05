@@ -231,6 +231,3 @@ body{
 }
 .site-main,.page-main,main{background:transparent}
 .section,.hero,.section.tint,.section.white,.hospital-finder{background:transparent}
-
-/* Let the shared HTML marble canvas show through on the homepage. */
-body{background:transparent!important}
