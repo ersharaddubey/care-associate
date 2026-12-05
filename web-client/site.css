@@ -460,3 +460,18 @@ button:not(.filter-btn):not(.slider-btn):not(.slider-pause){min-height:44px}
 .footer-legal a,.footer-contact-strip a{color:inherit;text-decoration:none}
 .footer-legal a:hover,.footer-contact-strip a:hover{text-decoration:underline}
 @media(max-width:640px){.hospital-result{align-items:flex-start;flex-direction:column}.hospital-result .btn{width:100%;text-align:center}.footer-contact-strip{align-items:center;flex-direction:column;gap:8px}}
+/* Callback form, mobile quick actions and live booking estimate */
+.callback-honey{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+.callback-form .consent-row{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.5}
+.callback-form .consent-row input{flex:0 0 18px;width:18px;min-height:18px;margin:2px 0 0}
+.callback-form .consent-row span{flex:1}
+.callback-form button:disabled{opacity:.65;cursor:wait}
+.mobile-quickbar{grid-template-columns:repeat(4,minmax(0,1fr))}
+.mobile-quickbar a:nth-child(3){background:var(--sky);border-color:#cbdce8;color:var(--navy)}
+@media(max-width:620px){.mobile-quickbar a{font-size:12px}.sitefoot{padding-bottom:100px}}
+.price-estimate{margin:14px 0;padding:16px 18px;border:1px solid #cbdce8;border-radius:13px;background:#f1f7fb;color:var(--navy)}
+.price-estimate strong{font-size:1.35rem;display:block;margin-top:4px}
+.price-estimate small{display:block;color:var(--muted);margin-top:4px}
+.password-field{display:flex;gap:8px;align-items:stretch}
+.password-field input{flex:1;min-width:0}
+.password-field button{flex:0 0 auto;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:#f1f7fb;color:var(--navy);font-weight:700}
