@@ -87,7 +87,7 @@ for (const file of fs.readdirSync(pagesDir).filter((f) => f.endsWith('.html')).s
   html = html.replace(/\{\{api\}\}/g, () => API_URL.replace(/"/g, ''));
   html = html.replace(/\{\{title\}\}/g, esc(title)).replace(/\{\{description\}\}/g, esc(description));
   // The homepage-only glass layer must be injected after rendering; render-pages regenerates home.html.
-  if (slug === 'home') html = html.replace('</head>', '  <link rel="stylesheet" href="/homepage-glass.css">\\n</head>');
+  if (slug === 'home') html = html.replace('</head>', '  <link rel="stylesheet" href="/homepage-glass.css">\n</head>');
 
   // tag editable text (the dashboard shell only gets header/footer tags; its body is React)
   const dom = parse(html, { comment: true, blockTextElements: { script: true, style: true, pre: true } });
