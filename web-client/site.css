@@ -817,19 +817,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 @media(max-width:640px){.donation-live-grid{grid-template-columns:1fr}.donation-live-card{padding:20px}}
 
 
-/* SERVICES PAGE — remove the unwanted marble/photo backdrop */
-body:has(.slider[data-slider="services"]),
-body:has(.slider[data-slider="services"])::before,
-body:has(.slider[data-slider="services"])::after{
-  background:#f7f9fb!important;
-  background-image:none!important;
-}
-body:has(.slider[data-slider="services"]) main,
-body:has(.slider[data-slider="services"]) main::before,
-body:has(.slider[data-slider="services"]) main::after,
-body:has(.slider[data-slider="services"]) .hero,
-body:has(.slider[data-slider="services"]) .hero::before,
-body:has(.slider[data-slider="services"]) .hero::after{
-  background-color:#f7f9fb!important;
-  background-image:none!important;
-}
+/* SITE-WIDE RESTORE — remove the unwanted marble/photo layer on every page */
+html,body{background-color:#f7f9fb!important;background-image:none!important;background-attachment:scroll!important}
+html::before,html::after,body::before,body::after{content:none!important;display:none!important;background-image:none!important}
