@@ -2,6 +2,11 @@
 (function () {
   const ready = (fn) => document.readyState !== 'loading' ? fn() : document.addEventListener('DOMContentLoaded', fn);
   ready(function () {
+    // A fresh visit to the home page always starts at the hero, never at a restored mid-page scroll.
+    if (location.pathname === '/' && !location.hash) {
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    }
     const cityInput=document.getElementById('hospitalCity'), hospitalButton=document.getElementById('findHospitals'), hospitalResults=document.getElementById('hospitalResults'), hospitalSearch=document.getElementById('hospitalSearch'), hospitalSuggestions=document.getElementById('coveredHospitalNames');
     const apiBase=(window.CA_API||'https://server-beryl-three-35.vercel.app').replace(/\/$/,'');
     if(cityInput&&hospitalButton&&hospitalResults){
@@ -204,11 +209,11 @@
     if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     const roots=[...document.querySelectorAll('main, .site-main, .page-main')];
     if(!roots.length)return;
-    const selector='.hero-grid>*, .section-head, .grid3>*, .grid2>*, .tile, .step-card, .feature-card, .feature-group, .bandrow, .contact-card, .faq-item, .community-feature-grid>*';
+    const selector='main > section, .site-main > section, .page-main > section, .hero-grid>*, .section-head, .grid3>*, .grid2>*, .tile, .step-card, .feature-card, .feature-group, .bandrow, .contact-card, .faq-item, .community-feature-grid>*';
     const items=[...new Set(roots.flatMap(root=>[...root.querySelectorAll(selector)]))].filter(el=>!el.closest('.sitefoot, footer, [hidden]'));
     if(!items.length)return;
     document.documentElement.classList.add('motion-ready');
-    items.forEach((el,i)=>{el.classList.add('motion-item');if(i%7===3)el.classList.add('motion-left');else if(i%7===6)el.classList.add('motion-right')});
+    items.forEach(el=>el.classList.add('motion-item'));
     if(!('IntersectionObserver'in window)){items.forEach(el=>el.classList.add('is-visible'));return}
     const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}}),{threshold:.12,rootMargin:'0px 0px -36px 0px'});
     items.forEach(el=>observer.observe(el));
