@@ -29,7 +29,7 @@ const API_URL = (process.env.VITE_API_URL || 'https://server-beryl-three-35.verc
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const include = (str) => str.replace(/\{\{>\s*([\w-]+)\s*\}\}/g, (_, n) => include(partial(n)));
 
-const PAGE_NAMES = { 'privacy-policy': 'Privacy Policy', terms: 'Terms of Use', home: 'Home', services: 'Services', 'how-it-works': 'How it works', 'for-associates': 'For associates', foundation: 'Community initiatives', 'community-support': 'Donate, rewards & referrals', safety: 'Safety', about: 'About', contact: 'Contact', faq: 'FAQ', features: 'Features', 'refund-cancellation': 'Refund & Cancellation' };
+const PAGE_NAMES = { 'privacy-policy': 'Privacy Policy', terms: 'Terms of Use', home: 'Home', services: 'Services', 'how-it-works': 'How it works', 'for-associates': 'For associates', foundation: 'Community initiatives', 'community-support': 'Community benefits', donate: 'Donate', rewards: 'Rewards', referrals: 'Referrals', safety: 'Safety', about: 'About', contact: 'Contact', faq: 'FAQ', features: 'Features', 'refund-cancellation': 'Refund & Cancellation' };
 const content = { version: 1, pages: [{ id: 'global', name: 'Header, footer & steps (all pages)' }], fields: {}, sliders: {} };
 
 /* ---- slider ---- */

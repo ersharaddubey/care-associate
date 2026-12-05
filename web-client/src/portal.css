@@ -241,3 +241,21 @@
 .admin-main .booking{margin-top:40px}
 .cms-title{font:600 1.7rem/1.2 var(--font-head);margin:0 0 4px;color:var(--navy)}
 @media(max-width:620px){.admin-top nav a:last-child{display:none}.admin-main{padding:18px 14px 48px}}
+
+/* ---------- Workspace card and admin panel refinement ---------- */
+.app-main>.card,.app-main>.listing,.app-main>.feature-panel{background:linear-gradient(155deg,#fff 0%,#fbfdff 100%);border:1px solid #dce8f0;border-radius:20px;box-shadow:0 10px 28px rgba(21,61,91,.055)}
+.app-main .listing article{padding:17px 18px;margin:9px 0;border:1px solid #e4edf3;border-radius:14px;background:#fff;box-shadow:0 3px 12px rgba(21,61,91,.035)}
+.app-main .listing article:first-of-type{margin-top:16px}
+.app-main .listing article>div{min-width:0}
+.app-main .listing article p{line-height:1.55}
+.app-main .listing input,.app-main .listing select,.app-main .listing textarea{min-height:44px;border:1px solid #d5e2ec;border-radius:11px;background:#fbfdff;padding:10px 13px}
+.app-main .listing input:focus,.app-main .listing select:focus,.app-main .listing textarea:focus{outline:0;border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,143,156,.12);background:#fff}
+.app-main .section-title{padding-bottom:14px;border-bottom:1px solid #e8eff4}
+.app-main .stats .stat{border:1px solid #dce8f0;border-radius:16px;background:linear-gradient(145deg,#fff,#f4f9fc);box-shadow:0 6px 18px rgba(21,61,91,.045)}
+.app-main .admin-booking-actions{padding:12px;background:#f5f9fc;border:1px solid #e2ebf2;border-radius:13px}
+.app-main .admin-booking-actions button{min-height:38px}
+.app-main .empty{border:1px dashed #cbdbe7;border-radius:16px;background:#f8fbfd;margin-top:16px}
+.referral-code-card{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:22px;margin:18px 0;background:linear-gradient(135deg,#f1f8fc,#eaf5f7);border:1px solid #d7e8ee;border-radius:16px}
+.referral-code-card small,.referral-code-card b{display:block}
+.referral-code-card b{font:700 25px var(--font-head);letter-spacing:.08em;color:var(--blue);margin:4px 0}
+@media(max-width:620px){.referral-code-card{align-items:flex-start;flex-direction:column}.app-main .listing article{padding:15px}}
