@@ -821,3 +821,11 @@
 .company-donate-record img{width:64px;height:54px;object-fit:contain;background:#fff;border:1px solid #e0e9ee;border-radius:12px;padding:6px}
 .company-donate-record>div{flex:1;min-width:0}
 .donate-workspace .donate-section{margin-bottom:18px}
+
+
+/* RESTORE CLEAN WORKSPACE BACKGROUNDS — remove all decorative textures */
+html,body,.appshell,.admin-workspace,.adminshell{
+  background-image:none!important;
+}
+.appshell{background:#f7f9fb!important}
+.admin-workspace{background:#f7f9fb!important}
