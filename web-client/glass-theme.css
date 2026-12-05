@@ -215,6 +215,5 @@ body{background:radial-gradient(ellipse at 8% 4%,rgba(208,232,246,.34),transpare
 @media(prefers-reduced-motion:reduce){.sitefoot .footgrid a,.sitefoot .footer-contact-strip>a{transition:none!important}.sitefoot .footgrid a:hover,.sitefoot .footer-contact-strip>a:hover{transform:none}}
 
 
-/* Preserve page section backgrounds; no decorative marble canvas. */
+/* Keep main canvas transparent; preserve individual section surface styling. */
 .site-main,.page-main,main{background:transparent}
-.section,.hero,.section.tint,.section.white,.hospital-finder{background:transparent}
