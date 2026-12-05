@@ -122,6 +122,17 @@ function Support({api,msg}){
  </Panel>;
  return <><Panel title="Create support ticket"><form onSubmit={create}><Field label="Subject" required value={form.subject} onChange={e=>F({...form,subject:e.target.value})}/><label className="feature-field">Category<select value={form.category} onChange={e=>F({...form,category:e.target.value})}>{['booking','payment','account','associate','safety','other'].map(x=><option key={x}>{x}</option>)}</select></label><label className="feature-field">Message<textarea required rows={4} value={form.message} onChange={e=>F({...form,message:e.target.value})}/></label><button className="primary">Create ticket</button></form></Panel><Panel title="Your support tickets" actions={<button onClick={load}>Refresh</button>}>{items.map(x=><article key={x._id}><div><b>{x.subject}</b><p>{x.category} · {x.status} · {when(x.updatedAt)}</p></div><button onClick={()=>S(x)}>Open</button></article>)}{!items.length&&<Empty/>}</Panel></>
 }
+function CallbackRequests({api,msg}){
+ const [items,I]=useState([]),[filter,F]=useState('pending');
+ const load=()=>api('/admin/callback-requests'+(filter==='all'?'':'?status='+filter)).then(x=>I(x.items||[])).catch(e=>msg(e.message));
+ useEffect(()=>{load()},[filter]);
+ const update=async(id,status)=>{try{await api('/admin/callback-requests/'+id,'PATCH',{status});msg('Callback request updated');load()}catch(e){msg(e.message)}};
+ return <Panel title="Callback requests" actions={<button onClick={load}>Refresh</button>}>
+  <div className="chips">{['pending','contacted','closed','all'].map(x=><button key={x} className={filter===x?'active':''} onClick={()=>F(x)}>{x==='all'?'All':x[0].toUpperCase()+x.slice(1)}</button>)}</div>
+  {items.map(x=><article key={x._id}><div><b>{x.name} · {x.city}</b><p><a href={'tel:'+x.phone}>{x.phone}</a> · {when(x.createdAt)}</p><small>Status: {x.status}</small></div><div className="btn-row">{x.status!=='contacted'&&<button onClick={()=>update(x._id,'contacted')}>Mark contacted</button>}{x.status!=='closed'&&<button onClick={()=>update(x._id,'closed')}>Close</button>}{x.status!=='pending'&&<button onClick={()=>update(x._id,'pending')}>Reopen</button>}</div></article>)}
+  {!items.length&&<Empty/>}
+ </Panel>
+}
 function AdminSupport({api,msg}){
  const [items,I]=useState([]),[filter,F]=useState('open'),[replies,R]=useState({});
  const load=()=>api('/admin/support/tickets'+(filter==='all'?'':'?status='+filter)).then(x=>I(x.items||[])).catch(e=>msg(e.message));useEffect(()=>{load()},[filter]);
@@ -179,6 +190,7 @@ export default function FeaturePage({page,user,api,msg,onUserChange,openFile,boo
  if(page==='calendar'&&user?.role==='helper')return <AvailabilityTools user={user} api={api} msg={msg} onUserChange={onUserChange}/>;
  if(page==='visit')return <VisitTools api={api} msg={msg} user={user} bookingId={bookingId} onBack={onBack}/>;
  if(page==='training'&&user?.role==='helper')return <TrainingCentre api={api} msg={msg}/>;
+ if(page==='callback-requests'&&user?.role==='admin')return <CallbackRequests api={api} msg={msg}/>;
  if(page==='support'&&user?.role==='admin')return <AdminSupport api={api} msg={msg}/>;
  if(page==='support')return <Support api={api} msg={msg}/>;
  if(page==='preferences')return <><NotificationPreferences api={api} msg={msg}/><AccountPrivacy api={api} msg={msg} user={user}/></>;
