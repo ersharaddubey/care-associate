@@ -386,3 +386,17 @@
 .donate-disclaimer{margin:18px 0 0;padding:12px 14px;border-left:3px solid #8ab6bd;border-radius:7px;background:#f4f9fa;color:#637b8a;font-size:11px;line-height:1.6}
 @media(max-width:900px){.donate-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.donate-submit{grid-column:1/-1;justify-self:start}}
 @media(max-width:620px){.donate-workspace{padding:18px!important}.donate-intro{align-items:flex-start}.donate-mark{flex-basis:42px;width:42px;height:42px}.donate-balances,.donate-lower-grid{grid-template-columns:1fr}.donate-section{padding:17px}.donate-form-grid{grid-template-columns:1fr}.donate-submit{grid-column:auto;width:100%}}
+
+
+/* Dashboard motion polish — no changes to the public footer */
+@keyframes ca-dashboard-enter{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+.appshell .page-head,.appshell .card,.appshell .stat,.appshell .trust-box,.appshell .listing-row{animation:ca-dashboard-enter .48s cubic-bezier(.2,.7,.2,1) both}
+.appshell .card:nth-of-type(3n){animation-delay:70ms}
+.appshell .card:nth-of-type(3n+2){animation-delay:35ms}
+.appshell .nav{transition:background .2s ease,color .2s ease,transform .2s ease}
+.appshell .nav:hover{transform:translateX(3px)}
+.appshell .card,.appshell .stat,.appshell .listing-row{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.appshell .card:hover,.appshell .stat:hover{box-shadow:0 14px 34px rgba(11,42,69,.09)}
+.appshell button,.appshell .primary,.appshell .secondary{transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease}
+.appshell button:not(:disabled):hover{transform:translateY(-1px)}
+@media(prefers-reduced-motion:reduce){.appshell *{animation:none!important;transition:none!important;scroll-behavior:auto!important;transform:none!important}}
