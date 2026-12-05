@@ -1,0 +1,119 @@
+/* Care Associate glass design system — public pages + dashboard surfaces.
+   Deliberately excludes the footer so its approved design remains unchanged. */
+:root{
+  --ca-glass:rgba(255,255,255,.72);
+  --ca-glass-strong:rgba(255,255,255,.86);
+  --ca-glass-line:rgba(255,255,255,.82);
+  --ca-glass-shadow:0 18px 48px rgba(18,55,84,.09);
+  --ca-glass-shadow-hover:0 24px 56px rgba(18,55,84,.14);
+  --ca-glass-blue:#eaf5fb;
+  --ca-glass-teal:#e7f6f5;
+}
+/* Shared public canvas and consistent page width */
+body:not(.adminshell){
+  background:
+    radial-gradient(ellipse at 8% 8%,rgba(111,190,214,.16),transparent 34%),
+    radial-gradient(ellipse at 94% 24%,rgba(104,190,180,.12),transparent 30%),
+    linear-gradient(180deg,#f7fbfe 0%,#f1f7fa 55%,#f8fbfd 100%);
+}
+.wrap{width:min(100% - 40px,1200px);max-width:1200px;padding-inline:0}
+.section{position:relative;background:transparent}
+.section.white,.section.tint{background:transparent}
+.section-head,.intro{max-width:760px}
+.section-head p,.intro p{line-height:1.75}
+/* Frosted navigation, preserving its existing height and structure */
+.sitehead{
+  background:rgba(248,252,255,.76);
+  border-bottom:1px solid rgba(180,205,220,.55);
+  box-shadow:0 8px 28px rgba(24,66,94,.045);
+  backdrop-filter:blur(22px) saturate(155%);
+  -webkit-backdrop-filter:blur(22px) saturate(155%);
+}
+.sitehead.is-scrolled{box-shadow:0 12px 34px rgba(24,66,94,.10)}
+.navlinks a{border-radius:999px}
+.navlinks a:hover,.navlinks a[aria-current=page]{background:rgba(214,237,246,.72)}
+/* Hero and feature panels */
+.hero{
+  border:0;
+  background:
+    radial-gradient(ellipse at 78% 12%,rgba(91,178,195,.18),transparent 38%),
+    linear-gradient(135deg,rgba(250,253,255,.94),rgba(230,244,250,.78));
+}
+.hero-art,.ticket,.tile,.how li,.safety ul,.cta,.contact-card,.faq-item,
+.feature-card,.feature-group,.notice:not(.danger),.truststrip{
+  background:var(--ca-glass)!important;
+  border:1px solid var(--ca-glass-line)!important;
+  box-shadow:var(--ca-glass-shadow);
+  backdrop-filter:blur(18px) saturate(145%);
+  -webkit-backdrop-filter:blur(18px) saturate(145%);
+}
+.ticket{background:rgba(255,255,255,.82)!important}
+.hero-art{background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(224,242,248,.68))!important}
+.tile,.how li,.feature-card,.contact-card,.faq-item{border-radius:22px}
+.tile{border-top:1px solid var(--ca-glass-line)!important;padding:30px}
+.tile:hover,.feature-card:hover,.contact-card:hover{
+  transform:translateY(-4px);
+  box-shadow:var(--ca-glass-shadow-hover);
+  border-color:rgba(117,181,199,.65)!important;
+}
+.tile,.feature-card,.contact-card{transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease}
+.tile .ico,.ico{background:linear-gradient(145deg,rgba(218,241,248,.95),rgba(231,247,245,.88));border:1px solid rgba(255,255,255,.9)}
+.truststrip{border-radius:0 0 26px 26px}
+.truststrip .wrap{padding-block:28px}
+.band{background:linear-gradient(125deg,rgba(11,42,69,.97),rgba(20,91,112,.94));}
+.bandrow{gap:36px}
+.cta{background:linear-gradient(135deg,rgba(255,255,255,.82),rgba(226,243,248,.72))!important}
+.btn{border-radius:999px;box-shadow:0 8px 18px rgba(15,95,112,.12);transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(15,95,112,.18)}
+.btn.secondary,.btn.o{background:rgba(255,255,255,.76)}
+/* Keep all main content aligned to one predictable grid */
+main>.section>.wrap,.site-main>.wrap,.page-main>.wrap{width:min(100% - 40px,1200px);max-width:1200px}
+.grid2,.grid3,.grid4,.how{gap:24px}
+.prose,.prose p,.prose li{line-height:1.8}
+.crumbs{padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.55);width:max-content;max-width:100%}
+/* Consistent glass treatment for dashboard and admin workspaces */
+.appshell,.adminshell{
+  background:
+    radial-gradient(ellipse at 8% 0%,rgba(105,184,207,.15),transparent 34%),
+    radial-gradient(ellipse at 95% 18%,rgba(94,184,171,.11),transparent 30%),
+    linear-gradient(180deg,#f5faff,#eef5f8 62%,#f7fafc)!important;
+}
+.app-main,.admin-main{max-width:1280px;margin-inline:auto}
+.app-main>.card,.app-main>.listing,.app-main>.feature-panel,.app-main>.booking,
+.app-main .card,.app-main .stat,.app-main .listing article,.app-main .feature-panel,
+.admin-main .cms-bar,.admin-main .feature-panel,.admin-main .card{
+  background:rgba(255,255,255,.76)!important;
+  border:1px solid rgba(255,255,255,.92)!important;
+  border-radius:20px!important;
+  box-shadow:0 14px 38px rgba(19,57,83,.075)!important;
+  backdrop-filter:blur(18px) saturate(140%);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);
+}
+.app-main .stats .stat{background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(235,246,249,.78))!important}
+.app-main .listing article:hover,.app-main .card:hover,.admin-main .card:hover{
+  border-color:rgba(115,181,195,.58)!important;
+  box-shadow:0 18px 42px rgba(19,57,83,.11)!important;
+}
+.app-main input,.app-main select,.app-main textarea,.admin-main input,.admin-main select,.admin-main textarea{
+  border-radius:12px!important;background:rgba(255,255,255,.9)!important;
+}
+.app-main button.primary,.app-main a.primary,.app-main .primary,
+.admin-main button.primary,.admin-main .primary{
+  border-radius:999px!important;
+}
+.sidebar{box-shadow:12px 0 38px rgba(9,35,56,.13)}
+.admin-top{backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+@media(max-width:900px){
+  .wrap,main>.section>.wrap,.site-main>.wrap,.page-main>.wrap{width:min(100% - 32px,1200px)}
+  .section{padding-block:64px}
+}
+@media(max-width:620px){
+  .wrap,main>.section>.wrap,.site-main>.wrap,.page-main>.wrap{width:calc(100% - 28px)}
+  .tile{padding:23px}
+  .hero{padding-block:58px 52px}
+  .truststrip{border-radius:0 0 18px 18px}
+}
+@media(prefers-reduced-motion:reduce){
+  .tile,.feature-card,.contact-card,.btn{transition:none!important}
+  .tile:hover,.feature-card:hover,.contact-card:hover,.btn:hover{transform:none!important}
+}
