@@ -196,3 +196,22 @@
     apply();
   });
 })();
+
+
+/* Accessible scroll-reveal motion for every public page; deliberately skips the footer */
+(function(){
+  const init=()=>{
+    if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    const roots=[...document.querySelectorAll('main, .site-main, .page-main')];
+    if(!roots.length)return;
+    const selector='.hero-grid>*, .section-head, .grid3>*, .grid2>*, .tile, .step-card, .feature-card, .feature-group, .bandrow, .contact-card, .faq-item, .community-feature-grid>*';
+    const items=[...new Set(roots.flatMap(root=>[...root.querySelectorAll(selector)]))].filter(el=>!el.closest('.sitefoot, footer, [hidden]'));
+    if(!items.length)return;
+    document.documentElement.classList.add('motion-ready');
+    items.forEach((el,i)=>{el.classList.add('motion-item');if(i%7===3)el.classList.add('motion-left');else if(i%7===6)el.classList.add('motion-right')});
+    if(!('IntersectionObserver'in window)){items.forEach(el=>el.classList.add('is-visible'));return}
+    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}}),{threshold:.12,rootMargin:'0px 0px -36px 0px'});
+    items.forEach(el=>observer.observe(el));
+  };
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
