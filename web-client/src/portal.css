@@ -466,3 +466,59 @@
  .rewards-balance-grid .reward-balance b,.referral-code-motion::after,.status-pending{animation:none!important}
  .app-main .booking .primary,.donate-progress span,.donate-submit,.admin-data-table tbody tr{transition:none!important}
 }
+
+
+/* Website Content editor: preserve readable contrast in every hover/focus state. */
+.app-main .cms-field .feature-field{color:#17344d}
+.app-main .cms-label{color:#23445e}
+.app-main .cms-label i{color:#647b8e}
+.app-main .cms-field input,.app-main .cms-field textarea,.app-main .cms-search,
+.app-main .cms-slide-fields input,.app-main .cms-url{
+  color:#17344d!important;background:#fff!important;border:1px solid #cbdbe7!important;
+  transition:border-color .2s ease,box-shadow .2s ease,background-color .2s ease;
+}
+.app-main .cms-field input:hover,.app-main .cms-field textarea:hover,
+.app-main .cms-search:hover,.app-main .cms-slide-fields input:hover,.app-main .cms-url:hover{
+  color:#102f4b!important;background:#f8fcff!important;border-color:#78aeb9!important;
+}
+.app-main .cms-field input:focus,.app-main .cms-field textarea:focus,
+.app-main .cms-search:focus,.app-main .cms-slide-fields input:focus,.app-main .cms-url:focus{
+  color:#102f4b!important;background:#fff!important;border-color:#168b91!important;
+  box-shadow:0 0 0 3px rgba(22,139,145,.14)!important;outline:none;
+}
+.app-main .cms-pages button,.app-main .cms-tabs button{
+  color:#23445e!important;background:#f8fbfd!important;border:1px solid #d3e1eb!important;
+  font-weight:750;transition:color .2s,background .2s,border-color .2s,transform .2s,box-shadow .2s;
+}
+.app-main .cms-pages button:hover,.app-main .cms-tabs button:hover{
+  color:#0b5960!important;background:#e8f6f6!important;border-color:#83c2c0!important;
+  transform:translateY(-1px);box-shadow:0 5px 13px rgba(15,118,110,.09);
+}
+.app-main .cms-pages button.on,.app-main .cms-tabs button.chosen{
+  color:#fff!important;background:linear-gradient(135deg,#0f766e,#17658b)!important;
+  border-color:#0f766e!important;box-shadow:0 6px 16px rgba(15,118,110,.2);
+}
+.app-main .cms-reset{color:#0b716f!important;background:transparent!important;border:0!important}
+.app-main .cms-reset:hover{color:#084f55!important;text-decoration:underline}
+.app-main .cms-bar .primary,.app-main .cms-slide-fields .primary,
+.app-main .feature-panel .primary{
+  color:#fff!important;background:linear-gradient(120deg,#c2410c,#e05a19 55%,#b9380b)!important;
+  border:1px solid #b9380b!important;border-radius:12px!important;
+  box-shadow:0 7px 17px rgba(194,65,12,.18)!important;
+  transition:transform .22s ease,box-shadow .22s ease,filter .22s ease;
+}
+.app-main .cms-bar .primary:hover,.app-main .cms-slide-fields .primary:hover,
+.app-main .feature-panel .primary:hover{
+  color:#fff!important;background:linear-gradient(120deg,#9a3412,#c2410c)!important;
+  transform:translateY(-2px);box-shadow:0 11px 24px rgba(194,65,12,.25)!important;
+}
+.app-main .cms-bar .secondary,.app-main .cms-slide-fields button:not(.primary){
+  color:#174b69!important;background:#fff!important;border:1px solid #c7d9e6!important;border-radius:11px!important;
+}
+.app-main .cms-bar .secondary:hover,.app-main .cms-slide-fields button:not(.primary):hover{
+  color:#0b5960!important;background:#edf8f8!important;border-color:#85bfbd!important;
+}
+.cms-field{padding:14px 16px 11px;margin:0 0 10px!important;border:1px solid #e1ebf2;border-radius:14px;background:linear-gradient(145deg,#fff,#f9fcfe);transition:border-color .2s,box-shadow .2s,transform .2s}
+.cms-field:focus-within{border-color:#a4d2cf;box-shadow:0 8px 22px rgba(15,118,110,.07);transform:translateY(-1px)}
+.cms-bar{padding:22px 24px!important;background:linear-gradient(120deg,#fff,#f1f8fb)!important}
+@media(prefers-reduced-motion:reduce){.cms-field,.app-main .cms-pages button,.app-main .cms-tabs button,.app-main .cms-bar .primary{transition:none!important;transform:none!important}}
