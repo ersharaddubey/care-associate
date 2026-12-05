@@ -113,13 +113,24 @@ const clientDiagnosticSchema=new mongoose.Schema({user:{type:mongoose.Schema.Typ
 clientDiagnosticSchema.index({createdAt:1},{expireAfterSeconds:7776000});
 const referralSchema=new mongoose.Schema({referrer:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true,index:true},referredUser:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true,unique:true},code:{type:String,required:true,trim:true,uppercase:true},status:{type:String,enum:['pending','qualified','rejected'],default:'pending'},rewardAmount:{type:Number,default:0,min:0},payoutStatus:{type:String,enum:['not_eligible','pending','paid'],default:'not_eligible'},note:{type:String,default:'',maxlength:500},reviewedBy:{type:mongoose.Schema.Types.ObjectId,ref:'User'},reviewedAt:Date,paidAt:Date},{timestamps:true});
 const donationCouponSchema=new mongoose.Schema({
- donor:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true,index:true},
- source:{type:String,enum:['referral_reward','coupon_commission'],required:true},
+ donor:{type:mongoose.Schema.Types.ObjectId,ref:'User',index:true},
+ kind:{type:String,enum:['donor','company'],default:'donor',index:true},
+ companyName:{type:String,default:'',trim:true,maxlength:120},companyLogo:{type:String,default:'',maxlength:1000},companyEmail:{type:String,default:'',trim:true,lowercase:true,maxlength:254},
+ payment:{type:mongoose.Schema.Types.ObjectId,ref:'DonationPayment',unique:true,sparse:true,index:true},
+ source:{type:String,enum:['referral_reward','coupon_commission','cashfree','company'],required:true},
  originalAmount:{type:Number,required:true,min:1},
  remainingAmount:{type:Number,required:true,min:0},
  code:{type:String,required:true,unique:true,index:true},
  active:{type:Boolean,default:true},
- redemptions:{type:[{patient:{type:mongoose.Schema.Types.ObjectId,ref:'User'},booking:{type:mongoose.Schema.Types.ObjectId,ref:'Booking'},amount:{type:Number,min:0},hours:{type:Number,min:0},status:{type:String,enum:['reserved','used','released'],default:'reserved'},usedAt:{type:Date,default:Date.now}}],default:[]}
+ redemptions:{type:[{patient:{type:mongoose.Schema.Types.ObjectId,ref:'User'},booking:{type:mongoose.Schema.Types.ObjectId,ref:'Booking'},amount:{type:Number,min:0},hours:{type:Number,min:0},status:{type:String,enum:['reserved','used','released'],default:'reserved'},usedAt:{type:Date,default:Date.now},emailSentAt:Date}],default:[]}
+},{timestamps:true});
+const donationPaymentSchema=new mongoose.Schema({
+ donor:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true,index:true},
+ amount:{type:Number,required:true,min:1,max:100000},
+ cashfreeOrderId:{type:String,required:true,unique:true,index:true},
+ paymentSessionId:{type:String,select:false},
+ paymentStatus:{type:String,enum:['pending','paid','failed'],default:'pending',index:true},
+ paymentAt:Date,coupon:{type:mongoose.Schema.Types.ObjectId,ref:'DonationCoupon'}
 },{timestamps:true});
 const rewardWithdrawalSchema=new mongoose.Schema({
  user:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true,index:true},
@@ -161,4 +172,4 @@ const siteImageSchema=new mongoose.Schema({
  size:{type:Number,required:true},
  uploadedBy:{type:mongoose.Schema.Types.ObjectId,ref:'User'}
 },{timestamps:true});
-module.exports={SiteContent:mongoose.model('SiteContent',siteContentSchema),SiteImage:mongoose.model('SiteImage',siteImageSchema),User:mongoose.model('User',userSchema),Booking:mongoose.model('Booking',bookingSchema),EmergencyRequest:mongoose.model('EmergencyRequest',emergencyRequestSchema),Review:mongoose.model('Review',reviewSchema),IncidentReport:mongoose.model('IncidentReport',incidentSchema),Payout:mongoose.model('Payout',payoutSchema),AuditLog:mongoose.model('AuditLog',auditSchema),Notification:mongoose.model('Notification',notificationSchema),SupportTicket:mongoose.model('SupportTicket',supportTicketSchema),PrivateDocument:mongoose.model('PrivateDocument',privateDocumentSchema),NotificationPreference:mongoose.model('NotificationPreference',notificationPreferenceSchema),NotificationDelivery:mongoose.model('NotificationDelivery',notificationDeliverySchema),ServiceCatalog:mongoose.model('ServiceCatalog',serviceCatalogSchema),RateLimitCounter:mongoose.model('RateLimitCounter',rateLimitCounterSchema),EmailOtp:mongoose.model('EmailOtp',emailOtpSchema),Referral:mongoose.model('Referral',referralSchema),DonationCoupon:mongoose.model('DonationCoupon',donationCouponSchema),RewardWithdrawal:mongoose.model('RewardWithdrawal',rewardWithdrawalSchema),ClientDiagnostic:mongoose.model('ClientDiagnostic',clientDiagnosticSchema),CallbackRequest:mongoose.model('CallbackRequest',callbackRequestSchema)};
+module.exports={SiteContent:mongoose.model('SiteContent',siteContentSchema),SiteImage:mongoose.model('SiteImage',siteImageSchema),User:mongoose.model('User',userSchema),Booking:mongoose.model('Booking',bookingSchema),EmergencyRequest:mongoose.model('EmergencyRequest',emergencyRequestSchema),Review:mongoose.model('Review',reviewSchema),IncidentReport:mongoose.model('IncidentReport',incidentSchema),Payout:mongoose.model('Payout',payoutSchema),AuditLog:mongoose.model('AuditLog',auditSchema),Notification:mongoose.model('Notification',notificationSchema),SupportTicket:mongoose.model('SupportTicket',supportTicketSchema),PrivateDocument:mongoose.model('PrivateDocument',privateDocumentSchema),NotificationPreference:mongoose.model('NotificationPreference',notificationPreferenceSchema),NotificationDelivery:mongoose.model('NotificationDelivery',notificationDeliverySchema),ServiceCatalog:mongoose.model('ServiceCatalog',serviceCatalogSchema),RateLimitCounter:mongoose.model('RateLimitCounter',rateLimitCounterSchema),EmailOtp:mongoose.model('EmailOtp',emailOtpSchema),Referral:mongoose.model('Referral',referralSchema),DonationCoupon:mongoose.model('DonationCoupon',donationCouponSchema),DonationPayment:mongoose.model('DonationPayment',donationPaymentSchema),RewardWithdrawal:mongoose.model('RewardWithdrawal',rewardWithdrawalSchema),ClientDiagnostic:mongoose.model('ClientDiagnostic',clientDiagnosticSchema),CallbackRequest:mongoose.model('CallbackRequest',callbackRequestSchema)};
