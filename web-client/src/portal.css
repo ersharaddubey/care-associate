@@ -400,3 +400,24 @@
 .appshell button,.appshell .primary,.appshell .secondary{transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease}
 .appshell button:not(:disabled):hover{transform:translateY(-1px)}
 @media(prefers-reduced-motion:reduce){.appshell *{animation:none!important;transition:none!important;scroll-behavior:auto!important;transform:none!important}}
+
+
+/* ---------- Workspace live motion (quiet, functional, no moving cards) ---------- */
+@keyframes ca-workspace-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(67, 201, 154, .28); opacity: 1; }
+  50% { box-shadow: 0 0 0 7px rgba(67, 201, 154, 0); opacity: .72; }
+}
+@keyframes ca-workspace-reveal { from { opacity: .45; } to { opacity: 1; } }
+.health i.green { animation: ca-workspace-pulse 2.2s ease-out infinite; }
+@supports (animation-timeline: view()) {
+  .app-main > .page-head,
+  .app-main > .card,
+  .app-main > .section-title {
+    animation: ca-workspace-reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 25%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
