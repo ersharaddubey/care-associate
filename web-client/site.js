@@ -10,7 +10,22 @@
       const findHospitals=async()=>{const city=cityInput.value.trim();if(!city){hospitalResults.textContent='Please choose a city.';cityInput.focus();return}hospitalResults.textContent='Checking verified hospital coverage…';try{const response=await fetch(apiBase+'/api/hospitals?city='+encodeURIComponent(city));if(!response.ok)throw new Error('Coverage could not be checked right now.');const data=await response.json();coveredHospitals=Array.isArray(data.items)?data.items:[];renderHospitals()}catch(error){hospitalResults.textContent=error.message||'Please call India Support to check availability.'}};
       hospitalButton.addEventListener('click',findHospitals);cityInput.addEventListener('change',findHospitals);cityInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();findHospitals()}});hospitalSearch?.addEventListener('input',renderHospitals);findHospitals();
     }
-    const callbackForm=document.getElementById('callbackForm');if(callbackForm)callbackForm.addEventListener('submit',e=>{e.preventDefault();const name=callbackForm.elements.name.value.trim(),phone=callbackForm.elements.phone.value.trim(),message='Please call me back. Name: '+name+'. Mobile: '+phone+'.';window.open('https://wa.me/918922096699?text='+encodeURIComponent(message),'_blank','noopener')});
+    const callbackForm=document.getElementById('callbackForm');
+    if(callbackForm){
+      callbackForm.addEventListener('submit',async e=>{
+        e.preventDefault();
+        const status=document.getElementById('callbackStatus'),submit=callbackForm.querySelector('button[type="submit"]');
+        if(!callbackForm.elements.consent.checked){status.textContent='Please agree before submitting.';return}
+        submit.disabled=true;status.textContent='Submitting your request…';
+        try{
+          const response=await fetch(apiBase+'/api/callback-requests',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:callbackForm.elements.name.value.trim(),phone:callbackForm.elements.phone.value.trim(),city:callbackForm.elements.city.value.trim(),website:callbackForm.elements.website.value})});
+          const data=await response.json().catch(()=>({}));
+          if(!response.ok)throw new Error(data.error||'Could not submit your request. Please try again.');
+          callbackForm.reset();callbackForm.elements.city.value='Varanasi';status.textContent=data.message||'Your callback request has been received.';
+        }catch(error){status.textContent=error.message||'Please try again or contact support.'}
+        finally{submit.disabled=false}
+      });
+    }
     // Footer year
     document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
 
