@@ -429,3 +429,17 @@ html,body{
   #main > section.slider *{transition:none!important;animation:none!important}
 }
 /* Preserve the approved solid dark footer exactly as-is. */
+
+
+/* HARD OVERRIDE: home highlights carousel (data attribute survives markup changes). */
+html body #main section[data-slider="home"]{display:block!important;position:relative!important;isolation:isolate!important;width:min(1160px,calc(100% - 40px))!important;min-height:300px!important;margin:32px auto!important;overflow:hidden!important;border:1px solid #28566c!important;border-radius:26px!important;background:#082b45!important;box-shadow:0 24px 58px rgba(6,34,54,.24)!important}
+html body #main section[data-slider="home"] .slides,html body #main section[data-slider="home"] .slide{background:#082b45!important;background-image:linear-gradient(112deg,#061f35 0%,#0a3b56 55%,#08616a 100%)!important;background-color:#082b45!important}
+html body #main section[data-slider="home"] .slide{min-height:300px!important}
+html body #main section[data-slider="home"] .slide::before{content:""!important;position:absolute!important;inset:0!important;background:linear-gradient(90deg,rgba(4,23,40,.96),rgba(5,37,57,.84) 62%,rgba(5,49,66,.55))!important;pointer-events:none!important}
+html body #main section[data-slider="home"] .slide .wrap,html body #main section[data-slider="home"] .slide-text{position:relative!important;z-index:2!important}
+html body #main section[data-slider="home"] .slide-title{color:#fff!important;font-weight:800!important;text-shadow:0 2px 16px rgba(0,0,0,.28)!important}
+html body #main section[data-slider="home"] .slide-caption{color:#e0f2f6!important}
+html body #main section[data-slider="home"] .slider-btn{background:#e8f7fa!important;color:#082b45!important;border:1px solid #fff!important}
+html body #main section[data-slider="home"] .slider-dots button{background:rgba(232,247,250,.55)!important}
+html body #main section[data-slider="home"] .slider-dots button[aria-current="true"]{background:#fff!important}
+@media(max-width:700px){html body #main section[data-slider="home"]{width:calc(100% - 24px)!important;margin:22px auto!important}html body #main section[data-slider="home"] .slides,html body #main section[data-slider="home"] .slide{min-height:280px!important}}
