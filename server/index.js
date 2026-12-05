@@ -267,14 +267,15 @@ app.post('/api/auth/password/login', rateLimit({scope:'password-login',limit:10,
   const password = typeof req.body.password === 'string' ? req.body.password : '';
   const role = req.body.role;
   if (!identifier || !password) throw new Error('Enter your registered email or mobile number and password.');
-  const isEmail = identifier.includes('@');
   let user;
-  if (isEmail) {
+  if (identifier.includes('@')) {
     user = await User.findOne({ email: identifier.toLowerCase(), emailVerified: true });
   } else {
-    const digits = identifier.replace(/\\D/g, '');
-    if (!/^\\d{10,15}$/.test(digits)) throw new Error('Enter a valid email address or 10-digit mobile number.');
-    user = await User.findOne({ phone: { $regex: digits.slice(-10) + '
+    const digits = identifier.split('').filter(ch => ch >= '0' && ch <= '9').join('');
+    if (digits.length < 10 || digits.length > 15) throw new Error('Enter a valid email address or 10-digit mobile number.');
+    const phonePattern = digits.slice(-10).split('').join('[^0-9]*') + '$';
+    user = await User.findOne({ phone: { $regex: phonePattern } });
+  }
   if (!user || !['patient','helper'].includes(user.role) || !(await bcrypt.compare(password, user.password || ''))) {
     throw new Error('Incorrect email/mobile number or password.');
   }
@@ -284,7 +285,6 @@ app.post('/api/auth/password/login', rateLimit({scope:'password-login',limit:10,
   if (user.isSuspended) throw new Error('Your account is suspended. Contact support.');
   res.json({ token: sign(user), user: pub(user) });
 }));
-
 app.get('/api/me', auth(), (req, res) => res.json(pub(req.user)));
 
 // Permanent self-service account deletion for patients and Care Associates.
