@@ -1112,8 +1112,10 @@ app.patch('/api/admin/donations/:id',auth('admin'),wrap(async(req,res)=>{
  if(req.body.active!==undefined)coupon.active=!!req.body.active;
  if(coupon.kind==='company'){
   if(req.body.companyName!==undefined)coupon.companyName=cleanText(req.body.companyName,120);
-  if(req.body.companyLogo!==undefined)coupon.companyLogo=cleanText(req.body.companyLogo,1000);
-  if(req.body.companyEmail!==undefined){const email=cleanText(req.body.companyEmail,254).toLowerCase();if(email&&!/^\S+@\S+\.\S+$/.test(email))throw new Error('Enter a valid company email');coupon.companyEmail=email;}
+  if(req.body.companyLogo!==undefined){const logo=cleanText(req.body.companyLogo,1000);if(logo&&!/^https:\/\//i.test(logo))throw new Error('Company logo must use a secure HTTPS URL');coupon.companyLogo=logo;}
+  if(req.body.companyEmail!==undefined){const email=cleanText(req.body.companyEmail,254).toLowerCase();if(!/^\S+@\S+\.\S+$/.test(email))throw new Error('Enter a valid company email');coupon.companyEmail=email;}
+  if(req.body.code!==undefined){const code=cleanText(req.body.code,32).toUpperCase();if(!/^[A-Z0-9_-]{4,32}$/.test(code))throw new Error('Coupon code must be 4–32 letters, numbers, hyphens or underscores');coupon.code=code;}
+  if(req.body.amount!==undefined){const amount=Number(req.body.amount),used=(coupon.redemptions||[]).filter(r=>r.status==='used').reduce((sum,r)=>sum+Number(r.amount||0),0);if(!Number.isInteger(amount)||amount<used||amount>100000)throw new Error('New amount must be a whole amount that is not below the amount already used');coupon.originalAmount=amount;coupon.remainingAmount=amount-used;}
  }
  await coupon.save();res.json({coupon});
 }));
