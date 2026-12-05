@@ -805,3 +805,140 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 @media(max-width:900px){.navlinks a{padding:9px 10px}.hero-grid,.hg{gap:34px}}
 @media(max-width:640px){.hero.home{padding-block:54px}.ticket{padding:23px}.tile{padding:22px}}
 @media(prefers-reduced-motion:reduce){.hero .hero-grid>*,:where(main,.site-main,.page-main) .tile:after{animation:none!important}.btn,.tile,.contact-option{transition:none!important;transform:none!important}}
+
+
+/* ==========================================================================
+   CARE ASSOCIATE — SITE-WIDE GLASS DESIGN SYSTEM
+   Applied through site.css so every public page and dashboard shares one theme.
+   Footer is deliberately excluded and retains its existing dark appearance.
+   ========================================================================== */
+:root{
+  --ca-glass-bg:rgba(255,255,255,.66);
+  --ca-glass-bg-strong:rgba(255,255,255,.84);
+  --ca-glass-border:rgba(255,255,255,.88);
+  --ca-glass-line:rgba(143,174,190,.27);
+  --ca-glass-shadow:0 14px 38px rgba(20,57,79,.075),inset 0 1px 0 rgba(255,255,255,.88);
+  --ca-glass-shadow-hover:0 22px 48px rgba(20,57,79,.13),inset 0 1px 0 rgba(255,255,255,.96);
+  --ca-glass-blur:blur(18px) saturate(145%);
+}
+html{background:#f2f8fb;scroll-behavior:smooth}
+body{
+  color:#19384f!important;
+  background:
+    radial-gradient(ellipse at 8% 0%,rgba(122,190,211,.18),transparent 34%),
+    radial-gradient(ellipse at 94% 22%,rgba(119,204,190,.14),transparent 32%),
+    linear-gradient(180deg,#f7fbfd 0%,#eef6f9 52%,#f8fbfc 100%)!important;
+}
+body :where(main,.site-main,.page-main){background:transparent!important;color:#19384f}
+.topbar{
+  color:#36586c!important;
+  background:rgba(235,245,249,.72)!important;
+  border-bottom:1px solid rgba(146,180,196,.24);
+  backdrop-filter:var(--ca-glass-blur);
+  -webkit-backdrop-filter:var(--ca-glass-blur);
+}
+.topbar :is(a,b,strong,span){color:inherit}
+.sitehead{
+  position:sticky;top:0;z-index:100;
+  background:rgba(250,253,255,.76)!important;
+  border-bottom:1px solid rgba(255,255,255,.88)!important;
+  box-shadow:0 8px 28px rgba(20,57,79,.055)!important;
+  backdrop-filter:blur(22px) saturate(155%)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(155%)!important;
+}
+.sitehead .logo,.sitehead .navlinks a:not(.navcta){color:#19465d!important}
+.sitehead .navlinks a:not(.navcta):hover,
+.sitehead .navlinks a[aria-current=page]{background:rgba(216,237,243,.72)!important;color:#0d6870!important}
+.sitehead .navlinks .navcta{
+  color:#fff!important;background:linear-gradient(135deg,#168b8a,#247d9b)!important;
+  border:1px solid rgba(255,255,255,.72)!important;
+  box-shadow:0 9px 22px rgba(23,117,133,.2),inset 0 1px 0 rgba(255,255,255,.28)!important;
+}
+body :where(main,.site-main,.page-main) > :is(.hero,.section,.band,.cta,.truststrip,.slider){
+  position:relative;
+  background:linear-gradient(135deg,rgba(245,251,253,.76),rgba(231,243,247,.66))!important;
+  color:#19384f!important;
+  border-color:rgba(255,255,255,.72)!important;
+}
+body :where(main,.site-main,.page-main) > .section:nth-of-type(even){
+  background:linear-gradient(135deg,rgba(255,255,255,.72),rgba(235,247,245,.68))!important;
+}
+body :where(main,.site-main,.page-main) > :is(.hero,.section,.band,.cta,.truststrip) :is(h1,h2,h3,h4,p,li,b,strong,label,.eyebrow,.muted,.section-head p){
+  color:#19384f!important;
+}
+body :where(main,.site-main,.page-main) :is(.tile,.ticket,.step-card,.feature-card,.feature-group,.feature-tools,.contact-card,.contact-option,.callback-card,.callback-panel,.faq-item,.faq details,.action-tile,.how li,.safety ul,.hospital-result,.trust-item,.notice:not(.danger),.finder-panel,.card,.panel,.content-card,.feature-panel,.price-card,.ambulance-card,.community-feature-card,.home-community-card,.dashboard-card,.stat-card,.admin-card,.admin-panel,.auth-card,.login-card,.profile-card,.booking-card,.booking-panel,.modal-content,.dialog,.popover-panel,.dropdown-menu,.table-wrap){
+  background:var(--ca-glass-bg)!important;
+  border:1px solid var(--ca-glass-border)!important;
+  box-shadow:var(--ca-glass-shadow)!important;
+  color:#19384f!important;
+  backdrop-filter:var(--ca-glass-blur);
+  -webkit-backdrop-filter:var(--ca-glass-blur);
+}
+body :where(main,.site-main,.page-main) :is(.tile,.ticket,.step-card,.feature-card,.contact-card,.contact-option,.callback-card,.faq-item,.action-tile,.card,.panel,.content-card,.feature-panel,.dashboard-card,.stat-card,.admin-card,.admin-panel,.auth-card,.login-card,.profile-card,.booking-card){
+  border-radius:20px!important;
+}
+body :where(main,.site-main,.page-main) :is(.tile,.step-card,.feature-card,.contact-card,.contact-option,.action-tile,.card,.panel,.dashboard-card,.stat-card,.admin-card,.admin-panel,.auth-card,.login-card,.profile-card,.booking-card){
+  transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease,background .28s ease;
+}
+body :where(main,.site-main,.page-main) :is(.tile,.step-card,.feature-card,.contact-card,.contact-option,.action-tile,.card,.panel,.dashboard-card,.stat-card,.admin-card,.admin-panel,.auth-card,.login-card,.profile-card,.booking-card):hover{
+  border-color:rgba(95,165,183,.52)!important;
+  box-shadow:var(--ca-glass-shadow-hover)!important;
+}
+body :where(main,.site-main,.page-main) :is(h1,h2,h3,h4,h5,p,li,b,strong,label,small,.eyebrow,.muted,.section-head p,.form-hint,.help-text){
+  color:#19384f;
+}
+body :where(main,.site-main,.page-main) :is(.muted,.form-hint,.help-text,.section-head p){color:#597284!important}
+body :where(main,.site-main,.page-main) :is(a:not(.btn):not(.navcta)){color:#176c7a}
+body :where(main,.site-main,.page-main) :is(input:not([type=checkbox]):not([type=radio]),select,textarea){
+  color:#19384f!important;background:rgba(255,255,255,.82)!important;
+  border:1px solid rgba(130,165,184,.48)!important;border-radius:12px!important;
+  box-shadow:inset 0 1px 2px rgba(20,57,79,.035)!important;
+}
+body :where(main,.site-main,.page-main) :is(input,select,textarea)::placeholder{color:#7b909d!important}
+body :where(main,.site-main,.page-main) :is(input,select,textarea):focus{
+  outline:0!important;border-color:#4c9da0!important;
+  box-shadow:0 0 0 4px rgba(58,150,151,.13)!important;
+}
+body :where(main,.site-main,.page-main) :is(.btn,button:not(.menu):not(.slider-btn):not(.slider-pause),.navcta){
+  border-radius:12px;
+}
+body :where(main,.site-main,.page-main) .btn:not(.light):not(.ghost),
+body :where(main,.site-main,.page-main) button[type=submit]{
+  color:#fff!important;
+  background:linear-gradient(135deg,#168b8a,#247d9b)!important;
+  border:1px solid rgba(255,255,255,.76)!important;
+  box-shadow:0 9px 22px rgba(23,117,133,.16),inset 0 1px 0 rgba(255,255,255,.22)!important;
+}
+body :where(main,.site-main,.page-main) :is(.btn.secondary,.btn.o,.btn.ghost,.btn.light){
+  color:#15566a!important;background:rgba(255,255,255,.76)!important;
+  border:1px solid rgba(255,255,255,.94)!important;
+  box-shadow:0 8px 20px rgba(20,57,79,.06),inset 0 1px 0 #fff!important;
+}
+body :where(main,.site-main,.page-main) :is(table,th,td){border-color:rgba(133,169,185,.25)}
+body :where(main,.site-main,.page-main) th{background:rgba(225,240,245,.74)!important;color:#19465d!important}
+body :where(main,.site-main,.page-main) td{background:rgba(255,255,255,.46);color:#29495d}
+body :where(main,.site-main,.page-main) :is(details,summary){color:#19384f}
+body :where(main,.site-main,.page-main) :is(.notice,.alert,.status-pill,.badge,.tag,.pill){border-radius:14px}
+body :where(main,.site-main,.page-main) :is(.modal,.modal-backdrop,.dialog-backdrop){backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+body :where(main,.site-main,.page-main) :is(.modal-content,.dialog,.popover-panel,.dropdown-menu){background:rgba(250,253,255,.9)!important}
+body :where(main,.site-main,.page-main) :is(.sidebar,.dashboard-sidebar,.admin-sidebar){
+  background:rgba(239,247,250,.78)!important;border:1px solid rgba(255,255,255,.86)!important;
+  box-shadow:0 12px 32px rgba(20,57,79,.06)!important;
+  backdrop-filter:var(--ca-glass-blur);-webkit-backdrop-filter:var(--ca-glass-blur);
+}
+body :where(main,.site-main,.page-main) :is(.mobile-actionbar,.mobile-quickbar){
+  background:rgba(248,252,254,.88)!important;border:1px solid rgba(255,255,255,.92)!important;
+  box-shadow:0 -8px 28px rgba(20,57,79,.09)!important;
+  backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%);
+}
+/* Do not recolour, blur, or restyle .sitefoot: its dark footer design is intentional. */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  body :where(main,.site-main,.page-main) :is(.tile,.ticket,.step-card,.feature-card,.contact-card,.faq-item,.card,.panel,.dashboard-card,.admin-card,.auth-card){background:#fff!important}
+}
+@media(max-width:700px){
+  body :where(main,.site-main,.page-main) :is(.tile,.ticket,.step-card,.feature-card,.contact-card,.faq-item,.card,.panel){border-radius:17px!important}
+  .topbar{background:rgba(239,247,250,.92)!important}
+}
+@media(prefers-reduced-motion:reduce){
+  body :where(main,.site-main,.page-main) *,body :where(main,.site-main,.page-main) *::before,body :where(main,.site-main,.page-main) *::after{transition:none!important;animation:none!important}
+}
