@@ -3557,7 +3557,7 @@ html body #main > section[data-slider="home"] .slider-dots button[aria-current="
   color:#526a80!important;
   background:rgba(255,255,255,.78)!important;
 }
-:where(.adminshell) .admin-top{
+:where(.appshell.admin-workspace) .admin-top{
   color:#f4f8fc!important;
   background:linear-gradient(110deg,#102d49,#164b63)!important;
   border-bottom:1px solid rgba(255,255,255,.16)!important;
