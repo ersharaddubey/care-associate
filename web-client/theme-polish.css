@@ -1,0 +1,66 @@
+/* Theme color + background gradient polish */
+:root {
+  --navy: #0a2740;
+  --ink: #1a2b3c;
+  --blue: #0e7490;
+  --blue-dark: #0f5f6e;
+  --teal: #0f766e;
+  --teal-soft: #e6f7f5;
+  --sky: #eef6fb;
+  --paper: #f6f9fc;
+  --line: #d7e4ee;
+  --muted: #4b5f73;
+  --shadow-sm: 0 1px 4px rgba(10, 39, 64, .05);
+  --shadow: 0 12px 32px rgba(10, 39, 64, .08);
+  --shadow-lg: 0 24px 60px rgba(10, 39, 64, .14);
+}
+
+body {
+  background: linear-gradient(180deg, #f7fafc 0%, var(--paper) 140px) !important;
+}
+
+.hero {
+  background:
+    radial-gradient(ellipse at 92% 8%, rgba(14, 116, 144, .16), transparent 42%),
+    radial-gradient(ellipse at 6% 90%, rgba(15, 118, 110, .10), transparent 40%),
+    linear-gradient(145deg, #f7fbfe 0%, #eef5f9 45%, #e8f2f6 100%) !important;
+}
+
+.hero.home {
+  background:
+    radial-gradient(ellipse at 90% 6%, rgba(14, 116, 144, .18), transparent 40%),
+    radial-gradient(ellipse at 10% 95%, rgba(15, 118, 110, .12), transparent 38%),
+    linear-gradient(150deg, #f8fcfe 0%, #eef6fa 50%, #e7f1f6 100%) !important;
+}
+
+.section.tint {
+  background: linear-gradient(180deg, #eef6fb 0%, #f3f8fb 42%, var(--paper) 100%) !important;
+}
+
+.home-community {
+  background:
+    radial-gradient(ellipse at 8% 12%, rgba(15, 118, 110, .11), transparent 36%),
+    radial-gradient(ellipse at 92% 80%, rgba(14, 116, 144, .12), transparent 38%),
+    linear-gradient(180deg, #f7fbfd 0%, #eef5fa 100%) !important;
+}
+
+.logo-mark,
+.hero-art > .icon {
+  background: linear-gradient(145deg, #0e7490, #0f766e) !important;
+}
+
+.btn,
+.navlinks .navcta {
+  background: linear-gradient(135deg, #c65a35, #a94025) !important;
+}
+
+.btn:hover,
+.navlinks .navcta:hover {
+  background: linear-gradient(135deg, #ad492c, #8e351f) !important;
+}
+
+.band,
+.footer,
+.site-footer {
+  background: linear-gradient(120deg, #0a2740 0%, #123b53 55%, #174b60 100%) !important;
+}
