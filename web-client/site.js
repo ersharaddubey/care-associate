@@ -39,12 +39,25 @@
     // Footer year
     document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
 
-    // Signed-in state (session is written by the web app at /dashboard/): show "My dashboard" instead of "Sign in"
-    try {
-      const signedIn = !!localStorage.getItem('ca_web_token') && !!JSON.parse(localStorage.getItem('ca_web_user') || 'null');
+    // Keep the public header in sync with login/logout changes made by the dashboard app.
+    function syncHeaderAuth(user) {
+      const signedIn = !!localStorage.getItem('ca_web_token') && !!user;
       document.querySelectorAll('[data-guest-only]').forEach((el) => { el.hidden = signedIn; });
-      document.querySelectorAll('[data-user-only]').forEach((el) => { el.hidden = !signedIn; });
-    } catch (e) { /* storage unavailable: stay in guest mode */ }
+      document.querySelectorAll('[data-user-only]').forEach((el) => {
+        el.hidden = !signedIn;
+        if (signedIn) el.textContent = user.name ? user.name : 'My dashboard';
+        else if (el.dataset.cms === 'global.head.10') el.textContent = 'My dashboard';
+      });
+    }
+    try { syncHeaderAuth(JSON.parse(localStorage.getItem('ca_web_user') || 'null')); }
+    catch (e) { syncHeaderAuth(null); }
+    window.addEventListener('ca-auth-change', (event) => syncHeaderAuth(event.detail?.user || null));
+    window.addEventListener('storage', (event) => {
+      if (event.key === 'ca_web_token' || event.key === 'ca_web_user') {
+        try { syncHeaderAuth(JSON.parse(localStorage.getItem('ca_web_user') || 'null')); }
+        catch (e) { syncHeaderAuth(null); }
+      }
+    });
 
     // Mobile menu
     const btn = document.querySelector('.menu');
@@ -164,6 +177,7 @@
       .then((c) => {
         if (!c) return;
         if (c.text) applyText(c.text);
+        try { syncHeaderAuth(JSON.parse(localStorage.getItem('ca_web_user') || 'null')); } catch (e) { syncHeaderAuth(null); }
         applySettings(c.settings);
         const slug = sliderRoot && sliderRoot.dataset.slider;
         if (slug && c.sliders && Array.isArray(c.sliders[slug])) { buildSlides(sliderRoot, c.sliders[slug]); initSlider(sliderRoot); }
