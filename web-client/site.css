@@ -1130,3 +1130,35 @@ html body .sitefoot .copyright,html body .sitefoot .footer-legal a{color:#b5cbd7
 @media(max-width:640px){
   :where(main,.site-main,.page-main)>section:not(.slider){padding-block:42px!important}
 }
+
+
+/* FINAL CASCADE NORMALIZATION — keep every public page on one readable palette */
+:root{
+  --ink:#18384d!important;
+  --muted:#587184!important;
+  --paper:#f4f8fa!important;
+  --sky:#edf5f8!important;
+  --teal:#147f83!important;
+  --blue:#147f83!important;
+  --line:#d4e2e8!important;
+}
+html,body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important}
+body{font-size:16px;line-height:1.65}
+:where(h1,h2,h3,h4,h5,h6,.logo,.navlinks a,button,input,select,textarea){
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+}
+:where(main,.site-main,.page-main) :is(h1,h2,h3,h4,h5,h6){
+  color:#17394f!important;letter-spacing:-.025em;
+}
+:where(main,.site-main,.page-main) :is(p,li,label,small,summary,span){
+  color:#405e70;
+}
+:where(main,.site-main,.page-main) :is(.muted,.section-head p,.feature-note,.pricing-note,.callback-note){
+  color:#587184!important;
+}
+:where(main,.site-main,.page-main) :is(.tile,.faq-item,.price-card,.hospital-result,.finder-panel,.callback-panel,.feature-group,.feature-tools,.community-steps,.community-faq,.trust-item,.help-card,.ticket,.safety ul){
+  color:#18384d!important;
+}
+:where(main,.site-main,.page-main) :is(.tile,.faq-item,.price-card,.hospital-result,.finder-panel,.callback-panel,.feature-group,.feature-tools,.community-steps,.community-faq,.trust-item,.help-card,.ticket,.safety ul) :is(h2,h3,h4,p,li,b,strong,label,small,summary,span){
+  color:#294b60!important;
+}
