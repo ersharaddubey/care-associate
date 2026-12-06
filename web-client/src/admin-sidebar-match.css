@@ -330,3 +330,56 @@ html.is-admin .sitefoot{margin-top:34px}
     width: 100%;
   }
 }
+
+
+/* Strict 6/6 authentication form grid: every field occupies one half-width column. */
+.appshell .auth {
+  display: block;
+}
+.appshell .auth .auth-field-pair {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 20px !important;
+  align-items: start;
+}
+.appshell .auth .auth-field-pair > .auth-field,
+.appshell .auth .auth-field-pair > .auth-field:only-child {
+  grid-column: auto !important;
+  width: 100%;
+  min-width: 0;
+}
+.appshell .auth .auth-field-pair > .auth-field input,
+.appshell .auth .auth-field-pair > .auth-field .password-field {
+  width: 100%;
+  min-width: 0;
+}
+.appshell .auth .hospital-input-pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+.appshell .auth .hospital-city-control {
+  display: flex;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+.appshell .auth .hospital-city-control input {
+  width: 100%;
+  min-width: 0;
+}
+.appshell .auth .hospital-city-control .auth-remove {
+  width: auto;
+  flex: 0 0 auto;
+}
+@media (max-width: 700px) {
+  .appshell .auth .auth-field-pair,
+  .appshell .auth .hospital-input-pair {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 14px !important;
+  }
+  .appshell .auth .hospital-city-control {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .appshell .auth .hospital-city-control .auth-remove {
+    width: 100%;
+  }
+}
