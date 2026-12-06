@@ -3680,3 +3680,108 @@ html body footer.sitefoot{width:100%!important;max-width:none!important;min-widt
   .public-site #main > section#safety .safety ul{padding:8px 20px!important}
   .public-site #main > section#safety .safety-cta{width:100%;padding-inline:16px!important}
 }
+
+
+/* ================================================================
+   DISTINCT SECTION BANDS — restore visible page hierarchy.
+   Applied after legacy/glass layers so adjacent sections never blend.
+   ================================================================ */
+.public-site #main > section{
+  position:relative!important;
+  isolation:isolate;
+  border-top:1px solid rgba(95,145,177,.12)!important;
+  border-bottom:1px solid rgba(255,255,255,.88)!important;
+}
+.public-site #main > section:nth-of-type(odd){
+  background:linear-gradient(128deg,#edf5ff 0%,#e4f2fb 52%,#eaf8f7 100%)!important;
+}
+.public-site #main > section:nth-of-type(even){
+  background:linear-gradient(128deg,#f8f5ff 0%,#edf0ff 52%,#eaf5ff 100%)!important;
+}
+/* Home: each content band gets its own recognisable colour family. */
+.public-site #main > section.hero.home{
+  background:
+    radial-gradient(ellipse at 82% 12%,rgba(69,184,205,.24),transparent 38%),
+    linear-gradient(125deg,#d9edff 0%,#e8f5ff 48%,#d9f5f2 100%)!important;
+  border-top:0!important;
+}
+.public-site #main > section.home-community{
+  background:
+    radial-gradient(ellipse at 12% 20%,rgba(160,139,244,.18),transparent 38%),
+    linear-gradient(125deg,#f0eaff 0%,#f5f2ff 52%,#e9f1ff 100%)!important;
+}
+.public-site #main > .truststrip{
+  background:linear-gradient(115deg,#d7f2f0 0%,#e4f7f4 50%,#dceeff 100%)!important;
+  border-block:1px solid rgba(51,145,157,.18)!important;
+}
+.public-site #main > section#services{
+  background:
+    radial-gradient(ellipse at 88% 10%,rgba(63,147,226,.16),transparent 36%),
+    linear-gradient(125deg,#e2f0ff 0%,#edf6ff 54%,#e0f2fa 100%)!important;
+}
+.public-site #main > section#pricing{
+  background:
+    radial-gradient(ellipse at 8% 82%,rgba(54,181,157,.17),transparent 38%),
+    linear-gradient(125deg,#dcf4ed 0%,#e9f8f1 52%,#e1f3f8 100%)!important;
+}
+.public-site #main > section#hospitals,
+.public-site #main > section#hospital-finder{
+  background:
+    radial-gradient(ellipse at 85% 15%,rgba(30,181,194,.2),transparent 38%),
+    linear-gradient(125deg,#d8f4f5 0%,#e5f8f8 54%,#e1f0ff 100%)!important;
+}
+.public-site #main > section#callback,
+.public-site #main > section#request-callback{
+  background:
+    radial-gradient(ellipse at 10% 15%,rgba(135,151,244,.2),transparent 40%),
+    linear-gradient(125deg,#e9eaff 0%,#f0f1ff 52%,#e7f4ff 100%)!important;
+}
+.public-site #main > section.audience,
+.public-site #main > section#who{
+  background:
+    radial-gradient(ellipse at 88% 18%,rgba(185,146,232,.18),transparent 38%),
+    linear-gradient(125deg,#f2eaff 0%,#f8f1ff 54%,#eaf0ff 100%)!important;
+}
+.public-site #main > section#safety{
+  background:
+    radial-gradient(ellipse at 8% 12%,rgba(22,177,170,.2),transparent 38%),
+    linear-gradient(125deg,#d9f3ef 0%,#e8f8f4 52%,#e0f1ff 100%)!important;
+}
+.public-site #main > section#home-faq,
+.public-site #main > section#faq{
+  background:
+    radial-gradient(ellipse at 90% 15%,rgba(153,137,237,.17),transparent 38%),
+    linear-gradient(125deg,#e9eaff 0%,#f1f0ff 54%,#e8f3ff 100%)!important;
+}
+.public-site #main > section#contact{
+  background:
+    radial-gradient(ellipse at 12% 18%,rgba(52,187,202,.2),transparent 38%),
+    linear-gradient(125deg,#dceeff 0%,#e4f6f7 55%,#e3edff 100%)!important;
+}
+/* Other public pages: alternate clearly separated cool-toned bands by order. */
+.public-site #main > section:nth-of-type(3n+1):not(.hero):not(.home-community):not(#services):not(#pricing):not(#hospitals):not(#hospital-finder):not(#callback):not(#request-callback):not(.audience):not(#who):not(#safety):not(#home-faq):not(#faq):not(#contact){
+  background:linear-gradient(125deg,#e0f1ff 0%,#edf7ff 58%,#e3f5f2 100%)!important;
+}
+.public-site #main > section:nth-of-type(3n+2):not(.hero):not(.home-community):not(#services):not(#pricing):not(#hospitals):not(#hospital-finder):not(#callback):not(#request-callback):not(.audience):not(#who):not(#safety):not(#home-faq):not(#faq):not(#contact){
+  background:linear-gradient(125deg,#f0eaff 0%,#f6f2ff 58%,#eaf1ff 100%)!important;
+}
+.public-site #main > section:nth-of-type(3n):not(.hero):not(.home-community):not(#services):not(#pricing):not(#hospitals):not(#hospital-finder):not(#callback):not(#request-callback):not(.audience):not(#who):not(#safety):not(#home-faq):not(#faq):not(#contact){
+  background:linear-gradient(125deg,#def3ed 0%,#edf9f5 58%,#e4f1ff 100%)!important;
+}
+/* Increase the visual break between a section band and its glass content. */
+.public-site #main > section > .wrap{
+  position:relative;z-index:1;
+}
+.public-site #main > section .section-head h2,
+.public-site #main > section .section-head h3{
+  color:#123e63!important;-webkit-text-fill-color:#123e63!important;
+}
+.public-site #main > section .section-head p{
+  color:#45677f!important;-webkit-text-fill-color:#45677f!important;
+}
+.public-site #main > section .eyebrow{
+  color:#087f91!important;-webkit-text-fill-color:#087f91!important;
+}
+@media(max-width:700px){
+  .public-site #main > section{border-radius:0!important}
+}
