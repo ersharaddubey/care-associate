@@ -3581,3 +3581,54 @@ html body #main > section[data-slider="home"] .slider-dots button[aria-current="
     background:linear-gradient(100deg,#102d49,#145064)!important;
   }
 }
+
+
+/* ================================================================
+   GLOBAL CONTRAST REPAIR — light public sections + workspace sidebar
+   Fix inherited white-on-pale text without touching dark hero/footer.
+   ================================================================ */
+html body #main > .section:not(.dark):not(.band):not(.cta),
+html body #main > section.section:not(.dark):not(.band):not(.cta){
+  color:#17324b!important;
+}
+html body #main > .section:not(.dark):not(.band):not(.cta) :is(h1,h2,h3,h4),
+html body #main > section.section:not(.dark):not(.band):not(.cta) :is(h1,h2,h3,h4){
+  color:#102f4a!important;
+  -webkit-text-fill-color:#102f4a!important;
+}
+html body #main > .section:not(.dark):not(.band):not(.cta) :is(p,li,label,small,.muted,.intro,.section-head){
+  color:#405970!important;
+  -webkit-text-fill-color:#405970!important;
+}
+html body #main > .section:not(.dark):not(.band):not(.cta) .eyebrow{
+  color:#087b80!important;
+  -webkit-text-fill-color:#087b80!important;
+}
+html body #main > .section:not(.dark):not(.band):not(.cta) .tile :is(h1,h2,h3,h4,strong,b){
+  color:#102f4a!important;
+  -webkit-text-fill-color:#102f4a!important;
+}
+html body .appshell .sidebar{
+  background:linear-gradient(160deg,#102d49 0%,#123e59 58%,#145064 100%)!important;
+  color:#f3f8ff!important;
+  border-right:1px solid rgba(255,255,255,.2)!important;
+}
+html body .appshell .sidebar :is(a,button,span,b,small,.side-label,.side-user,.health){
+  color:#edf6ff!important;
+  -webkit-text-fill-color:#edf6ff!important;
+}
+html body .appshell .sidebar .nav{
+  background:transparent!important;
+  border-color:transparent!important;
+}
+html body .appshell .sidebar .nav.active,
+html body .appshell .sidebar .nav[aria-current="page"],
+html body .appshell .sidebar .nav:hover{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  background:linear-gradient(100deg,rgba(86,224,232,.28),rgba(184,166,255,.2))!important;
+  border-color:rgba(255,255,255,.22)!important;
+}
+html body .appshell .sidebar .side-foot{
+  border-top:1px solid rgba(255,255,255,.2)!important;
+}
