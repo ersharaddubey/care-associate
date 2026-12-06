@@ -3398,140 +3398,102 @@ html body #main > section.slider[data-slider] .slider-pause{z-index:5!important}
 }
 
 /* ================================================================
-   CANONICAL PUBLIC WIDTH + CONTRAST SYSTEM
-   Full-bleed slider/footer without relative left-offset hacks.
-   Keep dashboard/admin workspace styles outside these public sections.
+   FINAL LAYOUT FIX — use the actual full-width main/footer flow.
+   Avoid 100vw + negative margins: they were causing viewport clipping.
    ================================================================ */
-html,body{max-width:100%;overflow-x:clip!important}
+html,body{width:100%;max-width:100%;overflow-x:hidden!important}
+html body #main{display:flow-root!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;overflow:visible!important}
 html body #main > section.slider[data-slider]{
-  display:block!important;
-  position:relative!important;
-  left:auto!important;
-  right:auto!important;
-  width:100vw!important;
-  max-width:100vw!important;
-  margin:0 0 22px calc(50% - 50vw)!important;
-  padding:0!important;
-  border:0!important;
-  border-radius:0!important;
-  box-sizing:border-box!important;
-  overflow:hidden!important;
-  background:#092b45!important;
+  display:block!important;position:relative!important;left:auto!important;right:auto!important;
+  transform:none!important;width:100%!important;max-width:none!important;min-width:0!important;
+  margin:0 0 22px!important;padding:0!important;box-sizing:border-box!important;
+  border:0!important;border-radius:0!important;overflow:hidden!important;background:#092b45!important;
 }
 html body #main > section.slider[data-slider] .slides{
-  width:100%!important;
-  height:clamp(420px,44vw,580px)!important;
-  min-height:420px!important;
-  max-height:580px!important;
+  position:relative!important;display:block!important;width:100%!important;max-width:none!important;
+  height:clamp(420px,44vw,580px)!important;min-height:420px!important;max-height:580px!important;
+  overflow:hidden!important;background:#092b45!important;
 }
 html body #main > section.slider[data-slider] .slide{
-  width:100%!important;
-  height:100%!important;
-  min-height:0!important;
+  position:absolute!important;inset:0!important;display:flex!important;align-items:center!important;
+  width:100%!important;max-width:none!important;height:100%!important;min-height:0!important;
+  margin:0!important;overflow:hidden!important;background:#092b45!important;
 }
 html body #main > section.slider[data-slider] .slide-bg{
-  width:100%!important;height:100%!important;max-width:none!important;
-  object-fit:cover!important;object-position:center!important;
+  position:absolute!important;inset:0!important;display:block!important;width:100%!important;
+  max-width:none!important;height:100%!important;object-fit:cover!important;object-position:center!important;
 }
 html body #main > section.slider[data-slider] .slide .wrap{
-  width:100%!important;max-width:1320px!important;margin-inline:auto!important;
-  padding-inline:clamp(24px,5vw,76px)!important;
+  position:relative!important;z-index:2!important;width:100%!important;max-width:1320px!important;
+  margin-inline:auto!important;padding-inline:clamp(24px,5vw,76px)!important;
 }
-html body #main > section.slider[data-slider] .slide-text{max-width:780px!important;padding:90px 0 100px!important}
+html body #main > section.slider[data-slider] .slide-text{max-width:780px!important;padding:80px 0 96px!important}
 html body #main > section.slider[data-slider] .slide-title{
   color:#fff!important;-webkit-text-fill-color:#fff!important;
   font-size:clamp(2rem,4.5vw,3.8rem)!important;line-height:1.08!important;
 }
-html body #main > section.slider[data-slider] .slide-caption{
-  color:#e5f4fa!important;-webkit-text-fill-color:#e5f4fa!important;
-}
+html body #main > section.slider[data-slider] .slide-caption{color:#e5f4fa!important;-webkit-text-fill-color:#e5f4fa!important}
 html body #main > section.slider[data-slider] .slider-dots{
-  display:flex!important;align-items:center!important;justify-content:center!important;
-  gap:10px!important;left:0!important;right:0!important;bottom:20px!important;
+  display:flex!important;justify-content:center!important;align-items:center!important;gap:10px!important;
+  left:0!important;right:0!important;bottom:20px!important;
 }
 html body #main > section.slider[data-slider] .slider-dots button,
 html body #main > section.slider[data-slider] .slider-dots button[aria-current="true"]{
-  flex:0 0 10px!important;width:10px!important;min-width:10px!important;
-  max-width:10px!important;height:10px!important;min-height:10px!important;
-  padding:0!important;border:0!important;border-radius:50%!important;transform:none!important;
+  flex:0 0 10px!important;width:10px!important;min-width:10px!important;max-width:10px!important;
+  height:10px!important;min-height:10px!important;padding:0!important;border-radius:50%!important;
+  transform:none!important;
 }
 html body footer.sitefoot{
-  position:relative!important;left:auto!important;right:auto!important;
-  display:block!important;width:100vw!important;max-width:100vw!important;
-  margin:0 0 0 calc(50% - 50vw)!important;
-  box-sizing:border-box!important;border-radius:0!important;
+  display:block!important;position:relative!important;left:auto!important;right:auto!important;
+  transform:none!important;width:100%!important;max-width:none!important;min-width:0!important;
+  margin:0!important;box-sizing:border-box!important;border-radius:0!important;
+  padding:52px 0 24px!important;
   background:linear-gradient(125deg,#071d33 0%,#0b2a45 54%,#075565 100%)!important;
-  color:#f4f8fc!important;padding:52px 0 24px!important;
+  color:#f4f8fc!important;
 }
-html body footer.sitefoot > .wrap{
-  width:min(1160px,calc(100% - 40px))!important;
-  max-width:1160px!important;margin-inline:auto!important;
+html body footer.sitefoot>.wrap{
+  width:min(1160px,calc(100% - 40px))!important;max-width:1160px!important;margin-inline:auto!important;
 }
 html body footer.sitefoot :is(h1,h2,h3,h4,p,li,b,strong,small,span,a){
   color:#eaf4fa!important;-webkit-text-fill-color:#eaf4fa!important;
 }
 html body footer.sitefoot a:hover{color:#8fe8e5!important;-webkit-text-fill-color:#8fe8e5!important}
 
-/* Public content cards: consistent pale glass surface and dark readable copy.
-   Direct-section scoping deliberately excludes #root dashboard/admin workspaces. */
+/* Public cards only: light glass surfaces with readable dark copy. */
 html body #main > section:not([data-slider]) :is(
-  .tile,.ticket,.help-card,.feature-group,.feature-tools,.faq-item,.finder-panel,
-  .callback-panel,.hospital-result,.trust-item,.community-steps,.community-faq,
-  .price-card,.ambulance-card,.feature-card,.contact-card,.step-card,.action-tile,
-  .content-card,.feature-panel,.panel,.card
+ .tile,.ticket,.help-card,.feature-group,.feature-tools,.faq-item,.finder-panel,
+ .callback-panel,.hospital-result,.trust-item,.community-steps,.community-faq,
+ .price-card,.ambulance-card,.feature-card,.contact-card,.step-card,.action-tile,
+ .content-card,.feature-panel,.panel,.card
 ):not(.dark):not(.cta){
-  background:rgba(255,255,255,.92)!important;
-  border:1px solid rgba(185,207,219,.82)!important;
-  color:#19384f!important;
-  box-shadow:0 14px 36px rgba(20,57,79,.09),inset 0 1px 0 #fff!important;
+  background:rgba(255,255,255,.94)!important;border:1px solid rgba(185,207,219,.78)!important;
+  color:#19384f!important;box-shadow:0 14px 36px rgba(20,57,79,.09),inset 0 1px 0 #fff!important;
 }
 html body #main > section:not([data-slider]) :is(
-  .tile,.ticket,.help-card,.feature-group,.feature-tools,.faq-item,.finder-panel,
-  .callback-panel,.hospital-result,.trust-item,.community-steps,.community-faq,
-  .price-card,.ambulance-card,.feature-card,.contact-card,.step-card,.action-tile,
-  .content-card,.feature-panel,.panel,.card
+ .tile,.ticket,.help-card,.feature-group,.feature-tools,.faq-item,.finder-panel,
+ .callback-panel,.hospital-result,.trust-item,.community-steps,.community-faq,
+ .price-card,.ambulance-card,.feature-card,.contact-card,.step-card,.action-tile,
+ .content-card,.feature-panel,.panel,.card
 ):not(.dark):not(.cta) :is(h1,h2,h3,h4,p,li,b,strong,small,label,summary,.muted,.feature-note,.pricing-note,.callback-note){
   color:#294b60!important;-webkit-text-fill-color:#294b60!important;
 }
 html body #main > section:not([data-slider]) :is(
-  .tile,.ticket,.help-card,.feature-group,.feature-tools,.faq-item,.finder-panel,
-  .callback-panel,.hospital-result,.trust-item,.community-steps,.community-faq,
-  .price-card,.ambulance-card,.feature-card,.contact-card,.step-card,.action-tile,
-  .content-card,.feature-panel,.panel,.card
-):not(.dark):not(.cta) :is(h2,h3,h4,strong,b,.number,.price){
-  color:#123b54!important;-webkit-text-fill-color:#123b54!important;
+ .tile,.ticket,.help-card,.feature-group,.feature-tools,.faq-item,.finder-panel,
+ .callback-panel,.hospital-result,.trust-item,.community-steps,.community-faq,
+ .price-card,.ambulance-card,.feature-card,.contact-card,.step-card,.action-tile,
+ .content-card,.feature-panel,.panel,.card
+):not(.dark):not(.cta) a:not(.btn){color:#086b83!important;-webkit-text-fill-color:#086b83!important}
+html body #main > section:not([data-slider]) :is(.finder-panel,.callback-panel,.feature-panel) :is(input,select,textarea){
+  background:#fff!important;color:#19384f!important;-webkit-text-fill-color:#19384f!important;border:1px solid #b9cedb!important;
 }
-html body #main > section:not([data-slider]) :is(
-  .tile,.ticket,.help-card,.feature-group,.feature-tools,.faq-item,.finder-panel,
-  .callback-panel,.hospital-result,.trust-item,.community-steps,.community-faq,
-  .price-card,.ambulance-card,.feature-card,.contact-card,.step-card,.action-tile,
-  .content-card,.feature-panel,.panel,.card
-) a:not(.btn){color:#086b83!important;-webkit-text-fill-color:#086b83!important}
-html body #main > section:not([data-slider]) :is(.finder-panel,.callback-panel,.feature-panel)
-:is(input,select,textarea){
-  background:#fff!important;color:#19384f!important;
-  -webkit-text-fill-color:#19384f!important;border:1px solid #b9cedb!important;
-}
-html body #main > section:not([data-slider]) :is(.finder-panel,.callback-panel,.feature-panel)
-:is(input,select,textarea)::placeholder{color:#718797!important;-webkit-text-fill-color:#718797!important}
-html body #main > section:not([data-slider]) :is(.tile,.ticket,.help-card,.feature-group,.feature-tools,.faq-item,.finder-panel,.callback-panel,.hospital-result,.trust-item,.community-steps,.community-faq,.price-card,.ambulance-card,.feature-card,.contact-card,.step-card,.action-tile,.content-card,.feature-panel,.panel,.card)
-:is(.btn,.btn span,button,.ico,.icon){-webkit-text-fill:initial}
 html body #main > section:not([data-slider]) :is(.cta,.dark,.band) :is(h1,h2,h3,h4,p,li,b,strong,small,label,span){
   color:#f4f8fc!important;-webkit-text-fill-color:#f4f8fc!important;
 }
-html body #main > section:not([data-slider]) :is(.cta,.dark,.band) a:not(.btn){
-  color:#b9f2ef!important;-webkit-text-fill-color:#b9f2ef!important;
-}
+html body #main > section:not([data-slider]) :is(.cta,.dark,.band) a:not(.btn){color:#b9f2ef!important;-webkit-text-fill-color:#b9f2ef!important}
 @media(max-width:700px){
-  html body #main > section.slider[data-slider]{
-    width:100vw!important;max-width:100vw!important;
-    margin:0 0 22px calc(50% - 50vw)!important;
-  }
-  html body #main > section.slider[data-slider] .slides,
-  html body #main > section.slider[data-slider] .slide{
-    height:380px!important;min-height:380px!important;max-height:380px!important;
-  }
-  html body #main > section.slider[data-slider] .slide .wrap{padding-inline:22px!important}
-  html body #main > section.slider[data-slider] .slide-text{padding:72px 0 78px!important}
-  html body footer.sitefoot > .wrap{width:calc(100% - 32px)!important}
+ html body #main > section.slider[data-slider] .slides,
+ html body #main > section.slider[data-slider] .slide{height:380px!important;min-height:380px!important;max-height:380px!important}
+ html body #main > section.slider[data-slider] .slide .wrap{padding-inline:22px!important}
+ html body #main > section.slider[data-slider] .slide-text{padding:68px 0 82px!important}
+ html body footer.sitefoot>.wrap{width:calc(100% - 32px)!important}
 }
