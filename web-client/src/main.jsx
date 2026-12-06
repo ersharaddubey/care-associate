@@ -1,6 +1,6 @@
 import React,{useEffect,useState} from 'react';
 import{createRoot}from'react-dom/client';
-import'./portal.css';
+import '../global.css';
 import FeaturePage from './feature-pages.jsx';
 import CmsPage from './cms-page.jsx';
 const API=(import.meta.env.VITE_API_URL||'https://server-beryl-three-35.vercel.app').replace(/\/$/,'');
