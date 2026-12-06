@@ -2952,9 +2952,9 @@ body :is(button,input,select,textarea,a):focus-visible{outline:3px solid #168b91
 /* Full-bleed page canvas and alternating section backgrounds */
 body.public-site main{width:100%;max-width:none}
 body.public-site main>section,body.public-site main #root>section,body.public-site main #root>div>section{width:100%;max-width:none;position:relative}
-body.public-site main>section.section,body.public-site main #root>section.section,body.public-site main #root>div>section.section{padding-block:var(--section-y);background:var(--clay-bg);border-block:1px solid rgba(255,255,255,.72)}
-body.public-site main>section.section:nth-of-type(even),body.public-site main #root>section.section:nth-of-type(even),body.public-site main #root>div>section.section:nth-of-type(even){background:var(--clay-surface-blue)}
-body.public-site main>section.section:nth-of-type(3n),body.public-site main #root>section.section:nth-of-type(3n),body.public-site main #root>div>section.section:nth-of-type(3n){background:var(--clay-surface-mint)}
+
+
+
 body.public-site .hero,body.public-site .hero.home{color:var(--clay-ink);background:linear-gradient(125deg,#e4f0f7 0%,#f4f8fb 58%,#e3f0ec 100%);border:0;box-shadow:none}
 body.public-site .hero :is(h1,h2,h3),body.public-site .hero p{color:var(--clay-ink)}
 body.public-site .hero p{color:var(--clay-muted)}
@@ -3002,6 +3002,7 @@ body.public-site .slider.single .slider-btn,body.public-site .slider.single .sli
 
 
 /* Unified public section system: no legacy per-section theme layers. */
+body.public-site main>section.section{padding-block:var(--section-y);border-block:1px solid rgba(255,255,255,.72);background:var(--clay-bg)}
 body.public-site main>section:not(.slider),
 body.public-site main>.truststrip,
 body.public-site main>.home-community{
