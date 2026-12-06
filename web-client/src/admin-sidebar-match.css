@@ -513,3 +513,23 @@ html.is-admin .sitefoot{margin-top:34px}
   stroke-linecap:round!important;
   stroke-linejoin:round!important;
 }
+
+
+/* Use the full available form width whenever an auth row contains one field.
+   Two-field registration rows remain a balanced 50/50 grid. */
+.appshell.guest .app-main .auth .auth-field-pair:has(> .auth-field:only-child) {
+  grid-template-columns:minmax(0,1fr)!important;
+}
+.appshell.guest .app-main .auth .auth-field-pair:has(> .auth-field:only-child) > .auth-field {
+  grid-column:1 / -1!important;
+  width:100%!important;
+  max-width:none!important;
+}
+.appshell.guest .app-main .auth .auth-field-pair:has(> .auth-field:only-child) .password-field {
+  width:100%!important;
+}
+.appshell.guest .app-main .auth .auth-field-pair:has(> .auth-field:only-child) .password-field input {
+  flex:1 1 0!important;
+  width:100%!important;
+  min-width:0!important;
+}
