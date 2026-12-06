@@ -116,7 +116,7 @@
       slides.forEach((s, i) => {
         const slide = document.createElement('div');
         slide.className = 'slide' + (i === 0 ? ' is-active' : '');
-        slide.style.backgroundImage = "url('" + q1(assetUrl(s.image || '')) + "')";
+        const bg = document.createElement('img'); bg.className = 'slide-bg'; bg.alt = ''; bg.setAttribute('aria-hidden', 'true'); bg.src = assetUrl(s.image || ''); slide.append(bg);
         const wrap = document.createElement('div'); wrap.className = 'wrap';
         const text = document.createElement('div'); text.className = 'slide-text';
         const t = document.createElement('p'); t.className = 'slide-title'; t.textContent = s.title || '';
@@ -128,6 +128,7 @@
     function initSlider(root) {
       if (root._timer) clearInterval(root._timer);
       const slides = [...root.querySelectorAll('.slide')];
+      slides.forEach((slide) => { if (slide.dataset.image && !slide.querySelector('.slide-bg')) { const bg = document.createElement('img'); bg.className = 'slide-bg'; bg.alt = ''; bg.setAttribute('aria-hidden', 'true'); bg.src = assetUrl(slide.dataset.image); slide.prepend(bg); } });
       const dots = root.querySelector('.slider-dots');
       dots.textContent = '';
       root.hidden = slides.length === 0;

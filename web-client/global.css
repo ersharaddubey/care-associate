@@ -3205,3 +3205,21 @@ html body #main section[data-slider=home]{background:linear-gradient(115deg,#101
 html body #main section[data-slider=home] .slide-title{color:#fff!important}html body #main section[data-slider=home] .slide-caption{color:#e1f7ff!important}
 /* Footer retains its established dark treatment. */
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+/* One global stylesheet: migrated markup and component presentation. */
+.svg-sprite{display:none!important}
+.section-head.no-bottom-gap{margin-bottom:0!important}
+.ico.ico-danger{background:var(--danger-soft)!important;color:var(--danger)!important}
+.slide{position:relative;isolation:isolate;overflow:hidden}
+.slide-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.cms-actions{margin:0!important}
+.cms-slide-actions{margin:8px 0 0!important}
+.cms-thumb{overflow:hidden;position:relative}
+.cms-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.donate-progress-native{display:block;width:100%;height:10px;border:0;border-radius:999px;overflow:hidden;accent-color:#287e91;background:#dceaf4}
+.donate-progress-native::-webkit-progress-bar{background:#dceaf4;border-radius:999px}
+.donate-progress-native::-webkit-progress-value{background:linear-gradient(90deg,#397eae,#287e91,#7068b9);border-radius:999px}
+.donate-progress-native::-moz-progress-bar{background:linear-gradient(90deg,#397eae,#287e91,#7068b9);border-radius:999px}
+.notification-item{padding:15px;border-radius:10px;background:#f0f6fb}
+.notification-item.is-read{background:transparent}
