@@ -35,7 +35,7 @@ const faq = read('faq/index.html');
 const contact = read('contact/index.html');
 const terms = read('terms.html');
 const features = read('features/index.html');
-const publicPages = ['index.html','about/index.html','community-support/index.html','contact/index.html','faq/index.html','for-associates/index.html','foundation/index.html','how-it-works/index.html','safety/index.html','services/index.html','donate/index.html','rewards/index.html','referrals/index.html','terms.html','privacy-policy.html','refund-cancellation.html'].map(read).join('\\n');
+const publicPages = ['index.html','about/index.html','community-support/index.html','contact/index.html','faq/index.html','for-associates/index.html','foundation/index.html','how-it-works/index.html','safety/index.html','services/index.html','donate/index.html','rewards/index.html','referrals/index.html','terms.html','privacy-policy.html','refund-cancellation.html'].map(read).join('\n');
 const checks = [
   ['shared header and footer on homepage', home.includes('class="sitehead"') && home.includes('class="sitefoot"')],
   ['shared header and footer on refund policy', read('refund-cancellation.html').includes('class="sitehead"') && read('refund-cancellation.html').includes('class="sitefoot"')],
@@ -59,8 +59,8 @@ const checks = [
   ['homepage slider dots remain circular', css.includes('body.public-site .slider-dots button') && css.includes('border-radius:50%') && css.includes('width:10px')],
   ['dashboard and admin share the canonical Clay color system', css.includes('SINGLE CANONICAL CLAYMORPHISM THEME') && css.includes('--clay-ink:#17324a') && css.includes('body :is(.sidebar,.app-sidebar,.portal-sidebar,.workspace-sidebar)') && css.includes('body table{')],
   ['all public pages contain no legacy section variants', !/(class="section (?:tint|white)|class="band"|community-hero|contact-hero|legal-hero|legal-section|contact-hub|bandrow)/.test(publicPages)],
-  ['canonical CSS contains no obsolete theme selectors', !/(\\.section \\+ \\.section:not\\(\\.white\\):not\\(\\.tint\\)|\\.band\\b|contact-hero|legal-hero|legal-section|contact-hub|homepage-glass|Y2K|Medical Glass|glass-theme)/i.test(css)],
-  ['all public pages load the one canonical stylesheet without inline styles', (publicPages.match(/rel="stylesheet"/g)||[]).length === 16 && !/\\sstyle\\s*=/.test(publicPages)],
+  ['canonical CSS contains no obsolete theme selectors', !/(\.section \+ \.section:not\(\.white\):not\(\.tint\)|\.band\b|contact-hero|legal-hero|legal-section|contact-hub|homepage-glass|Y2K|Medical Glass|glass-theme)/i.test(css)],
+  ['all public pages load the one canonical stylesheet without inline styles', (publicPages.match(/rel="stylesheet"/g)||[]).length === 16 && !/\sstyle\s*=/.test(publicPages)],
   ['canonical stylesheet contains no old theme references', !/(homepage-glass|Y2K|Medical Glass|glass-theme)/i.test(css)],
   ['homepage keeps the booking steps section', home.includes('id="after-book"') && home.includes('What happens after you book')],
   ['dashboard does not receive the public booking steps section', !read('dashboard/index.html').includes('id="after-book"') && !read('dashboard/index.html').includes('What happens after you book')],
