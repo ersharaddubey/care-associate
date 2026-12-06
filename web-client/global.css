@@ -3645,3 +3645,135 @@ html body #main > section[data-slider="home"] .slider-dots {
     padding: 72px 0 78px !important;
   }
 }
+
+
+/* SITE-WIDE SLIDER FIX — full viewport width on every public page */
+html body #main > section.slider[data-slider]{
+  display:block!important;
+  position:relative!important;
+  isolation:isolate!important;
+  width:100vw!important;
+  max-width:none!important;
+  margin:0 0 22px calc(50% - 50vw)!important;
+  padding:0!important;
+  min-height:0!important;
+  overflow:hidden!important;
+  border:0!important;
+  border-radius:0!important;
+  background:#092b45!important;
+  box-shadow:none!important;
+}
+html body #main > section.slider[data-slider] .slides{
+  position:relative!important;
+  width:100%!important;
+  height:clamp(420px,38vw,540px)!important;
+  min-height:420px!important;
+  max-height:540px!important;
+  overflow:hidden!important;
+  background:#092b45!important;
+}
+html body #main > section.slider[data-slider] .slide{
+  position:absolute!important;
+  inset:0!important;
+  display:flex!important;
+  align-items:center!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  overflow:hidden!important;
+  background:#092b45!important;
+  opacity:0!important;
+  visibility:hidden!important;
+}
+html body #main > section.slider[data-slider] .slide.is-active{
+  opacity:1!important;
+  visibility:visible!important;
+}
+html body #main > section.slider[data-slider] .slide-bg{
+  position:absolute!important;
+  inset:0!important;
+  z-index:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  object-fit:cover!important;
+  object-position:center!important;
+}
+html body #main > section.slider[data-slider] .slide::before{
+  z-index:1!important;
+  background:linear-gradient(90deg,rgba(4,23,40,.90) 0%,rgba(5,37,57,.70) 48%,rgba(5,49,66,.20) 100%)!important;
+}
+html body #main > section.slider[data-slider] .slide .wrap{
+  position:relative!important;
+  z-index:2!important;
+  width:100%!important;
+  max-width:1320px!important;
+  margin-inline:auto!important;
+  padding-inline:clamp(24px,5vw,76px)!important;
+}
+html body #main > section.slider[data-slider] .slide-text{
+  max-width:780px!important;
+  padding:72px 0 82px!important;
+  color:#fff!important;
+}
+html body #main > section.slider[data-slider] .slide-title{
+  color:#fff!important;
+  font-size:clamp(2rem,4.2vw,3.5rem)!important;
+  line-height:1.1!important;
+  font-weight:800!important;
+  text-shadow:0 2px 16px rgba(0,0,0,.3)!important;
+}
+html body #main > section.slider[data-slider] .slide-caption{
+  max-width:680px!important;
+  color:#e5f4fa!important;
+  font-size:clamp(1rem,1.4vw,1.2rem)!important;
+  line-height:1.65!important;
+}
+html body #main > section.slider[data-slider] .slider-btn{
+  z-index:4!important;
+  background:#fff!important;
+  color:#092b45!important;
+}
+html body #main > section.slider[data-slider] .slider-dots{
+  z-index:5!important;
+  bottom:20px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:10px!important;
+}
+html body #main > section.slider[data-slider] .slider-dots button,
+html body #main > section.slider[data-slider] .slider-dots button[aria-current=true]{
+  flex:0 0 10px!important;
+  width:10px!important;
+  min-width:10px!important;
+  max-width:10px!important;
+  height:10px!important;
+  min-height:10px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:50%!important;
+}
+html body #main > section.slider[data-slider] .slider-dots button[aria-current=true]{
+  background:#fff!important;
+}
+html body #main > section.slider[data-slider] .slider-pause{
+  z-index:5!important;
+}
+@media(max-width:700px){
+  html body #main > section.slider[data-slider] .slides{
+    height:380px!important;
+    min-height:380px!important;
+    max-height:380px!important;
+  }
+  html body #main > section.slider[data-slider] .slide .wrap{
+    padding-inline:22px!important;
+  }
+  html body #main > section.slider[data-slider] .slide-text{
+    padding:58px 0 72px!important;
+  }
+  html body #main > section.slider[data-slider] .slide-title{
+    font-size:clamp(1.8rem,8vw,2.5rem)!important;
+  }
+}
