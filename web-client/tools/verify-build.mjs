@@ -49,7 +49,7 @@ const checks = [
   ['terms explain ambulance arrangement', terms.includes('helps arrange ambulance service')],
   ['public feature directory hides internal Admin wording', !/\bAdmin\b/.test(features)],
   ['organization structured data present', home.includes('"@type":"Organization"')],
-  ['home slider removed', !home.includes('data-slider="home"')],
+  ['homepage promotional slider is present', home.includes('data-slider="home"') && home.includes('slider-dots')],
   ['homepage keeps the booking steps section', home.includes('id="after-book"') && home.includes('What happens after you book')],
   ['dashboard does not receive the public booking steps section', !read('dashboard/index.html').includes('id="after-book"') && !read('dashboard/index.html').includes('What happens after you book')],
   ['dashboard bundle has no repeated public feature showcase', (() => { const dir = path.join(root, 'dashboard/assets'); const js = fs.readdirSync(dir).filter(x => x.endsWith('.js')).map(x => fs.readFileSync(path.join(dir, x), 'utf8')).join('\\n'); return !js.includes('Explore every Care Associate feature') && !js.includes('Hospital visits are hard. Getting help should be simple.'); })()]

@@ -3225,3 +3225,133 @@ html body #main section[data-slider=home] .slide-title{color:#fff!important}html
 .notification-item.is-read{background:transparent}
 
 :root,body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important}
+
+
+/* ================================================================
+   FINAL READABILITY PASS — Y2K medical glass, with strong contrast
+   This block intentionally wins over the legacy migrated rules above.
+   ================================================================ */
+:root {
+  --y2k-ink: #14243a;
+  --y2k-muted: #40536b;
+  --y2k-glass: rgba(255,255,255,.94);
+  --y2k-line: #d7e2ee;
+}
+html, body, #root, main, .ca-web-root, .ca-web-content {
+  color: #14243a !important;
+}
+body {
+  background:
+    radial-gradient(ellipse at 8% 0%, rgba(86,224,232,.18), transparent 34%),
+    radial-gradient(ellipse at 92% 8%, rgba(184,166,255,.18), transparent 32%),
+    linear-gradient(145deg,#f5f8ff 0%,#edf6ff 48%,#fff3fa 100%) !important;
+}
+:where(.tile,.ticket,.card,.panel,.content-card,.feature-panel,.price-card,
+.ambulance-card,.community-feature-card,.home-community-card,.feature-group,
+.feature-tools,.faq-item,.finder-panel,.callback-panel,.hospital-result,
+.community-steps,.community-faq,.appshell .panel,.appshell .card,
+.hospital-finder,.callback-form,.faq-list details) {
+  background: rgba(255,255,255,.96) !important;
+  border: 1px solid #d7e2ee !important;
+  color: #14243a !important;
+  box-shadow: 0 12px 30px rgba(30,55,90,.10), inset 0 1px 0 #fff !important;
+}
+:where(.section,.hero,.truststrip,.tile,.ticket,.card,.panel,.content-card,
+.feature-panel,.faq-item,.hospital-finder,.callback-panel,.home-community) {
+  color: #14243a;
+}
+:where(.section,.hero,.tile,.ticket,.card,.panel,.content-card,.feature-panel,
+.faq-item,.hospital-finder,.callback-panel,.home-community)
+:where(p,li,label,small,span:not(.ico):not(.icon):not(.eyebrow),.muted) {
+  color: #40536b;
+}
+:where(.section,.hero,.tile,.ticket,.card,.panel,.content-card,.feature-panel,
+.faq-item,.hospital-finder,.callback-panel,.home-community)
+:where(h1,h2,h3,h4,strong,b,summary) {
+  color: #102b46 !important;
+}
+.eyebrow, .ticket-label, .tile .number { color: #126b80 !important; }
+a:not(.btn):not(.logo):not(.navcta) { color: #155f9b; }
+input, select, textarea,
+input[type="text"], input[type="email"], input[type="tel"],
+input[type="number"], input[type="search"], input[type="password"],
+.ca-web-input {
+  color: #14243a !important;
+  background: #fff !important;
+  border: 1.5px solid #91a8bf !important;
+  caret-color: #155f9b !important;
+}
+input::placeholder, textarea::placeholder {
+  color: #687d93 !important;
+  opacity: 1 !important;
+}
+select option { color: #14243a !important; background: #fff !important; }
+input:focus, select:focus, textarea:focus {
+  border-color: #176da8 !important;
+  box-shadow: 0 0 0 3px rgba(23,109,168,.16) !important;
+}
+input[type="range"] {
+  accent-color: #176da8 !important;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 8px; border-radius: 99px;
+  background: linear-gradient(90deg,#176da8,#168b91) !important;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 21px; height: 21px; margin-top: -6.5px;
+  border: 3px solid #fff; border-radius: 50%;
+  background: #174f83 !important;
+  box-shadow: 0 1px 7px rgba(10,35,60,.35);
+}
+input[type="range"]::-moz-range-track {
+  height: 8px; border-radius: 99px;
+  background: linear-gradient(90deg,#176da8,#168b91) !important;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 16px; height: 16px; border: 3px solid #fff;
+  border-radius: 50%; background: #174f83 !important;
+  box-shadow: 0 1px 7px rgba(10,35,60,.35);
+}
+/* Keep the homepage slider visible, midnight-blue, and high contrast. */
+.slider:not([hidden]) { display: block !important; background: #102b46 !important; }
+.slider .slides { min-height: 280px; }
+.slider .slide {
+  min-height: 280px;
+  background-color: #102b46 !important;
+}
+.slider .slide::before {
+  background: linear-gradient(90deg,rgba(7,22,43,.88),rgba(7,22,43,.52) 62%,rgba(7,22,43,.16)) !important;
+}
+.slider .slide-text { position: relative; z-index: 1; padding: 56px 26px 66px; }
+.slider .slide-title, .slider h1, .slider h2, .slider h3 {
+  color: #fff !important;
+  text-shadow: 0 2px 12px rgba(0,0,0,.35);
+}
+.slider .slide-caption, .slider p { color: #f0f7ff !important; }
+.slider .slider-btn { background: #fff !important; color: #102b46 !important; border: 1px solid #d8e8f5 !important; }
+.slider .slider-dots button { background: #b9d3e8 !important; }
+.slider .slider-dots button[aria-current="true"] { background: #fff !important; }
+.slider .slider-pause { background: #102b46 !important; color: #fff !important; }
+.sitehead, .ca-web-header { color: #14243a !important; }
+.navlinks a { color: #263f59 !important; }
+.navlinks a[aria-current="page"] { color: #075985 !important; }
+.btn, .navlinks .navcta, button[type="submit"] {
+  color: #fff !important;
+  background: linear-gradient(110deg,#176da8,#167d87) !important;
+  border-color: #176da8 !important;
+}
+.btn.secondary, .btn.o, .btn.light, .btn.ghost {
+  color: #174365 !important;
+  background: #fff !important;
+  border: 1.5px solid #b7cadc !important;
+}
+/* Preserve established dark footer and dark dashboard navigation. */
+.sitefoot, .sitefoot :where(p,a,b,span,strong,small) { color: #f4f8fc !important; }
+.appshell .sidebar, .appshell aside { color: #f5f8ff !important; }
+.appshell .sidebar :where(a,button,span,b,small) { color: #f5f8ff !important; }
+@media (max-width: 620px) {
+  .slider .slide-text { padding: 42px 20px 62px !important; }
+  .slider .slides, .slider .slide { min-height: 250px !important; }
+}
