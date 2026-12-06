@@ -14,16 +14,28 @@
    "name": "About"
   },
   {
+   "id": "community-support",
+   "name": "Community benefits"
+  },
+  {
    "id": "foundation",
-   "name": "Community"
+   "name": "Community initiatives"
   },
   {
    "id": "contact",
    "name": "Contact"
   },
   {
+   "id": "donate",
+   "name": "Donate"
+  },
+  {
    "id": "faq",
    "name": "FAQ"
+  },
+  {
+   "id": "features",
+   "name": "Features"
   },
   {
    "id": "for-associates",
@@ -34,24 +46,44 @@
    "name": "How it works"
   },
   {
+   "id": "privacy-policy",
+   "name": "Privacy Policy"
+  },
+  {
+   "id": "referrals",
+   "name": "Referrals"
+  },
+  {
+   "id": "refund-cancellation",
+   "name": "Refund & Cancellation"
+  },
+  {
+   "id": "rewards",
+   "name": "Rewards"
+  },
+  {
    "id": "safety",
    "name": "Safety"
   },
   {
    "id": "services",
    "name": "Services"
+  },
+  {
+   "id": "terms",
+   "name": "Terms of Use"
   }
  ],
  "fields": {
   "global.top.1": {
    "page": "global",
    "tag": "span",
-   "text": "Non-medical hospital assistance for patients and families"
+   "text": "Hospital assistance & ambulance service"
   },
   "global.top.2": {
    "page": "global",
    "tag": "a",
-   "text": "+91 89220 96699"
+   "text": "Ambulance service · +91 89220 96699"
   },
   "global.head.1": {
    "page": "global",
@@ -71,34 +103,39 @@
   "global.head.4": {
    "page": "global",
    "tag": "a",
-   "text": "Community"
+   "text": "Donate"
   },
   "global.head.5": {
    "page": "global",
    "tag": "a",
-   "text": "Safety"
+   "text": "Rewards"
   },
   "global.head.6": {
    "page": "global",
    "tag": "a",
-   "text": "About"
+   "text": "Referrals"
   },
   "global.head.7": {
    "page": "global",
    "tag": "a",
-   "text": "Contact"
+   "text": "Safety"
   },
   "global.head.8": {
    "page": "global",
    "tag": "a",
-   "text": "Sign in"
+   "text": "Contact"
   },
   "global.head.9": {
    "page": "global",
    "tag": "a",
-   "text": "My dashboard"
+   "text": "Sign in"
   },
   "global.head.10": {
+   "page": "global",
+   "tag": "a",
+   "text": "My dashboard"
+  },
+  "global.head.11": {
    "page": "global",
    "tag": "a",
    "text": "Book assistance"
@@ -111,7 +148,7 @@
   "global.foot.2": {
    "page": "global",
    "tag": "p",
-   "text": "For medical emergencies in India, call 112."
+   "text": "For immediate life-threatening emergencies in India, call 112."
   },
   "global.foot.3": {
    "page": "global",
@@ -136,7 +173,7 @@
   "global.foot.7": {
    "page": "global",
    "tag": "a",
-   "text": "App features"
+   "text": "Public app features"
   },
   "global.foot.8": {
    "page": "global",
@@ -151,27 +188,27 @@
   "global.foot.10": {
    "page": "global",
    "tag": "a",
-   "text": "Become an associate"
+   "text": "Donate"
   },
   "global.foot.11": {
    "page": "global",
    "tag": "a",
-   "text": "Community support"
+   "text": "Rewards"
   },
   "global.foot.12": {
    "page": "global",
    "tag": "a",
-   "text": "Volunteer or partner"
+   "text": "Referrals"
   },
   "global.foot.13": {
    "page": "global",
    "tag": "a",
-   "text": "Create an account"
+   "text": "Community initiatives"
   },
   "global.foot.14": {
    "page": "global",
    "tag": "a",
-   "text": "My dashboard"
+   "text": "Become an associate"
   },
   "global.foot.15": {
    "page": "global",
@@ -181,24 +218,84 @@
   "global.foot.16": {
    "page": "global",
    "tag": "a",
-   "text": "FAQ"
+   "text": "Volunteer or partner"
   },
   "global.foot.17": {
    "page": "global",
    "tag": "a",
-   "text": "Safety & privacy"
+   "text": "Create an account"
   },
   "global.foot.18": {
    "page": "global",
    "tag": "a",
-   "text": "+91 89220 96699"
+   "text": "My dashboard"
   },
   "global.foot.19": {
    "page": "global",
    "tag": "a",
-   "text": "WhatsApp"
+   "text": "FAQ"
   },
   "global.foot.20": {
+   "page": "global",
+   "tag": "a",
+   "text": "Safety & privacy"
+  },
+  "global.foot.21": {
+   "page": "global",
+   "tag": "a",
+   "text": "Email support"
+  },
+  "global.foot.22": {
+   "page": "global",
+   "tag": "a",
+   "text": "Privacy & grievance"
+  },
+  "global.foot.23": {
+   "page": "global",
+   "tag": "small",
+   "text": "India support"
+  },
+  "global.foot.24": {
+   "page": "global",
+   "tag": "strong",
+   "text": "+91 89220 96699"
+  },
+  "global.foot.25": {
+   "page": "global",
+   "tag": "small",
+   "text": "USA / NRI support"
+  },
+  "global.foot.26": {
+   "page": "global",
+   "tag": "strong",
+   "text": "+1 917 909 4940"
+  },
+  "global.foot.27": {
+   "page": "global",
+   "tag": "small",
+   "text": "Message us"
+  },
+  "global.foot.28": {
+   "page": "global",
+   "tag": "strong",
+   "text": "WhatsApp"
+  },
+  "global.foot.29": {
+   "page": "global",
+   "tag": "a",
+   "text": "Terms of Use"
+  },
+  "global.foot.30": {
+   "page": "global",
+   "tag": "a",
+   "text": "Privacy Policy"
+  },
+  "global.foot.31": {
+   "page": "global",
+   "tag": "a",
+   "text": "Refund & Cancellation"
+  },
+  "global.foot.32": {
    "page": "global",
    "tag": "span",
    "text": "Non-medical assistance only. Availability depends on location and associate coverage."
@@ -393,110 +490,545 @@
    "tag": "a",
    "text": "How it works →"
   },
+  "community-support.1": {
+   "page": "community-support",
+   "tag": "div",
+   "text": "COMMUNITY & MEMBER BENEFITS"
+  },
+  "community-support.2": {
+   "page": "community-support",
+   "tag": "h1",
+   "text": "Small rewards. Meaningful support."
+  },
+  "community-support.3": {
+   "page": "community-support",
+   "tag": "p",
+   "text": "Understand how referral rewards work, how eligible balances can become booking-discount coupons, and how to connect with community support initiatives."
+  },
+  "community-support.4": {
+   "page": "community-support",
+   "tag": "a",
+   "text": "Create an account"
+  },
+  "community-support.5": {
+   "page": "community-support",
+   "tag": "a",
+   "text": "View my rewards"
+  },
+  "community-support.6": {
+   "page": "community-support",
+   "tag": "span",
+   "text": "Clear rules. Direct, practical support."
+  },
+  "community-support.7": {
+   "page": "community-support",
+   "tag": "span",
+   "text": "THREE WAYS TO PARTICIPATE"
+  },
+  "community-support.8": {
+   "page": "community-support",
+   "tag": "h2",
+   "text": "Donate rewards, earn referrals and share support"
+  },
+  "community-support.9": {
+   "page": "community-support",
+   "tag": "p",
+   "text": "These are separate activities with different eligibility rules. The current programme terms shown in your account always apply."
+  },
+  "community-support.10": {
+   "page": "community-support",
+   "tag": "h3",
+   "text": "Donate"
+  },
+  "community-support.11": {
+   "page": "community-support",
+   "tag": "p",
+   "text": "Convert an eligible referral reward or coupon commission balance into an in-app donation coupon. A patient can apply an available coupon to reduce an eligible booking amount."
+  },
+  "community-support.12": {
+   "page": "community-support",
+   "tag": "a",
+   "text": "Explore Donate"
+  },
+  "community-support.13": {
+   "page": "community-support",
+   "tag": "h3",
+   "text": "Rewards"
+  },
+  "community-support.14": {
+   "page": "community-support",
+   "tag": "p",
+   "text": "When a friend registers using your referral code and completes email verification, the referrer currently receives ₹25 in their reward balance. The referred friend does not receive a separate cash reward under the current rule."
+  },
+  "community-support.15": {
+   "page": "community-support",
+   "tag": "a",
+   "text": "Explore Rewards"
+  },
+  "community-support.16": {
+   "page": "community-support",
+   "tag": "h3",
+   "text": "Referrals"
+  },
+  "community-support.17": {
+   "page": "community-support",
+   "tag": "p",
+   "text": "Explore volunteer participation, direct patient and blood-donor connections, awareness activities and partner-led support initiatives."
+  },
+  "community-support.18": {
+   "page": "community-support",
+   "tag": "a",
+   "text": "Explore Referrals"
+  },
+  "community-support.19": {
+   "page": "community-support",
+   "tag": "span",
+   "text": "HOW IT WORKS"
+  },
+  "community-support.20": {
+   "page": "community-support",
+   "tag": "h2",
+   "text": "From eligible balance to booking support"
+  },
+  "community-support.21": {
+   "page": "community-support",
+   "tag": "b",
+   "text": "Earn an eligible balance"
+  },
+  "community-support.22": {
+   "page": "community-support",
+   "tag": "span",
+   "text": "A qualifying referral currently credits ₹25 to the referrer after the referred registration completes email verification."
+  },
+  "community-support.23": {
+   "page": "community-support",
+   "tag": "b",
+   "text": "Create a donation coupon"
+  },
+  "community-support.24": {
+   "page": "community-support",
+   "tag": "span",
+   "text": "Use the Donate dashboard to convert an available reward or commission balance into an in-app coupon."
+  },
+  "community-support.25": {
+   "page": "community-support",
+   "tag": "b",
+   "text": "Reduce an eligible booking amount"
+  },
+  "community-support.26": {
+   "page": "community-support",
+   "tag": "span",
+   "text": "A patient can apply an available coupon to reduce an eligible booking. It is a booking discount, not a cash payout."
+  },
+  "community-support.27": {
+   "page": "community-support",
+   "tag": "span",
+   "text": "IMPORTANT DETAILS"
+  },
+  "community-support.28": {
+   "page": "community-support",
+   "tag": "h2",
+   "text": "Frequently asked questions"
+  },
+  "community-support.29": {
+   "page": "community-support",
+   "tag": "summary",
+   "text": "Does Care Associate collect public donations?"
+  },
+  "community-support.30": {
+   "page": "community-support",
+   "tag": "p",
+   "text": "No. Care Associate does not accept or hold public donation funds. The in-app donation coupon is funded from a member's eligible platform balance and is used as a discount on an eligible booking."
+  },
+  "community-support.31": {
+   "page": "community-support",
+   "tag": "summary",
+   "text": "Does the coupon transfer cash to a patient or hospital?"
+  },
+  "community-support.32": {
+   "page": "community-support",
+   "tag": "p",
+   "text": "No. The coupon reduces an eligible booking amount. Any separate direct payment to a patient or hospital is arranged independently between those parties."
+  },
+  "community-support.33": {
+   "page": "community-support",
+   "tag": "summary",
+   "text": "Will I receive a donation receipt or 80G tax benefit?"
+  },
+  "community-support.34": {
+   "page": "community-support",
+   "tag": "p",
+   "text": "No donation receipt or 80G tax benefit is offered or promised for these reward coupons."
+  },
+  "community-support.35": {
+   "page": "community-support",
+   "tag": "summary",
+   "text": "How much is the referral reward?"
+  },
+  "community-support.36": {
+   "page": "community-support",
+   "tag": "p",
+   "text": "The current referral reward is ₹25 for the referrer after an eligible referred registration completes email verification. Check your Rewards dashboard for your balance and activity."
+  },
+  "community-support.37": {
+   "page": "community-support",
+   "tag": "summary",
+   "text": "Does every booking earn a reward?"
+  },
+  "community-support.38": {
+   "page": "community-support",
+   "tag": "p",
+   "text": "No fixed reward should be assumed for every booking. Other commission or coupon balances depend on the applicable programme rules shown in your account."
+  },
+  "community-support.39": {
+   "page": "community-support",
+   "tag": "h2",
+   "text": "Ready to check your rewards?"
+  },
+  "community-support.40": {
+   "page": "community-support",
+   "tag": "p",
+   "text": "Sign in to see your referral code, eligible balances and available coupons."
+  },
+  "community-support.41": {
+   "page": "community-support",
+   "tag": "a",
+   "text": "Explore Rewards →"
+  },
+  "community-support.42": {
+   "page": "community-support",
+   "tag": "b",
+   "text": "Important:"
+  },
   "contact.1": {
    "page": "contact",
    "tag": "div",
-   "text": "Contact"
+   "text": "CARE ASSOCIATE SUPPORT"
   },
   "contact.2": {
    "page": "contact",
    "tag": "h1",
-   "text": "We are here to help you navigate the next step."
+   "text": "How can we help you today?"
   },
   "contact.3": {
    "page": "contact",
    "tag": "p",
-   "text": "For booking questions, account help or associate registration, use the contact options below."
+   "text": "Talk to our team about bookings, account access, Care Associate registration or general service questions. Choose a direct contact option or request a callback."
   },
   "contact.4": {
    "page": "contact",
-   "tag": "span",
-   "text": "Talk to our team"
+   "tag": "a",
+   "text": "Call support · +91 89220 96699"
   },
   "contact.5": {
    "page": "contact",
-   "tag": "h2",
-   "text": "Choose the channel that works for you."
+   "tag": "a",
+   "text": "Request a callback"
   },
   "contact.6": {
    "page": "contact",
-   "tag": "p",
-   "text": "Please do not send passwords, OTPs or unnecessary medical records over public messaging channels."
+   "tag": "span",
+   "text": "GET IN TOUCH"
   },
   "contact.7": {
    "page": "contact",
-   "tag": "h3",
-   "text": "Phone support"
+   "tag": "h2",
+   "text": "Reach the right support channel"
   },
   "contact.8": {
    "page": "contact",
    "tag": "p",
-   "text": "Speak to the team about bookings or registration."
+   "text": "For your privacy, never share your password, OTP, payment PIN or full medical records over public messaging channels."
   },
   "contact.9": {
    "page": "contact",
-   "tag": "span",
-   "text": "+91 89220 96699"
+   "tag": "b",
+   "text": "India phone support"
   },
   "contact.10": {
    "page": "contact",
-   "tag": "h3",
-   "text": "WhatsApp"
+   "tag": "small",
+   "text": "Speak with our team about bookings and registration"
   },
   "contact.11": {
    "page": "contact",
-   "tag": "p",
-   "text": "Message the team for quick, non-sensitive questions."
+   "tag": "strong",
+   "text": "+91 89220 96699"
   },
   "contact.12": {
    "page": "contact",
    "tag": "span",
-   "text": "Message Care Associate"
+   "text": "→"
   },
   "contact.13": {
    "page": "contact",
-   "tag": "h3",
-   "text": "International line"
+   "tag": "b",
+   "text": "Phone & ambulance service"
   },
   "contact.14": {
    "page": "contact",
-   "tag": "p",
-   "text": "For families calling from outside India."
+   "tag": "small",
+   "text": "Call to ask about ambulance arrangements and confirm vehicle availability"
   },
   "contact.15": {
    "page": "contact",
-   "tag": "span",
-   "text": "+1 917 909 4940"
+   "tag": "strong",
+   "text": "+91 89220 96699"
   },
   "contact.16": {
    "page": "contact",
-   "tag": "h3",
-   "text": "Account and booking help"
+   "tag": "span",
+   "text": "→"
   },
   "contact.17": {
    "page": "contact",
-   "tag": "p",
-   "text": "Sign in to review your booking details and raise a support ticket."
+   "tag": "b",
+   "text": "WhatsApp support"
   },
   "contact.18": {
    "page": "contact",
-   "tag": "span",
-   "text": "Sign in to your account"
+   "tag": "small",
+   "text": "For quick, non-sensitive questions"
   },
   "contact.19": {
    "page": "contact",
-   "tag": "h3",
-   "text": "Email"
+   "tag": "strong",
+   "text": "Message Care Associate"
   },
   "contact.20": {
    "page": "contact",
-   "tag": "p",
-   "text": "Use the email address shown in your official booking or account communication."
+   "tag": "span",
+   "text": "→"
   },
   "contact.21": {
    "page": "contact",
    "tag": "b",
+   "text": "International support"
+  },
+  "contact.22": {
+   "page": "contact",
+   "tag": "small",
+   "text": "For families calling from outside India"
+  },
+  "contact.23": {
+   "page": "contact",
+   "tag": "strong",
+   "text": "+1 917 909 4940"
+  },
+  "contact.24": {
+   "page": "contact",
+   "tag": "span",
+   "text": "→"
+  },
+  "contact.25": {
+   "page": "contact",
+   "tag": "b",
+   "text": "Account & booking help"
+  },
+  "contact.26": {
+   "page": "contact",
+   "tag": "small",
+   "text": "Sign in to review your bookings and raise a support ticket"
+  },
+  "contact.27": {
+   "page": "contact",
+   "tag": "strong",
+   "text": "Open my dashboard"
+  },
+  "contact.28": {
+   "page": "contact",
+   "tag": "span",
+   "text": "→"
+  },
+  "contact.29": {
+   "page": "contact",
+   "tag": "b",
+   "text": "Need help with an email verification code?"
+  },
+  "contact.30": {
+   "page": "contact",
+   "tag": "p",
+   "text": "Check the inbox and spam folder for the email used during registration. Never share the 6-digit code with anyone."
+  },
+  "contact.31": {
+   "page": "contact",
+   "tag": "a",
+   "text": "Go to sign in / account access →"
+  },
+  "contact.32": {
+   "page": "contact",
+   "tag": "span",
+   "text": "WE CAN CALL YOU"
+  },
+  "contact.33": {
+   "page": "contact",
+   "tag": "h2",
+   "text": "Request a callback"
+  },
+  "contact.34": {
+   "page": "contact",
+   "tag": "p",
+   "text": "Leave your contact details and our team will receive your request."
+  },
+  "contact.35": {
+   "page": "contact",
+   "tag": "label",
+   "text": "Full name"
+  },
+  "contact.36": {
+   "page": "contact",
+   "tag": "label",
+   "text": "Mobile number"
+  },
+  "contact.37": {
+   "page": "contact",
+   "tag": "label",
+   "text": "City"
+  },
+  "contact.38": {
+   "page": "contact",
+   "tag": "label",
+   "text": "Leave this field empty"
+  },
+  "contact.39": {
+   "page": "contact",
+   "tag": "a",
+   "text": "Privacy Policy"
+  },
+  "contact.40": {
+   "page": "contact",
+   "tag": "small",
+   "text": "Your details are used to respond to this enquiry."
+  },
+  "contact.41": {
+   "page": "contact",
+   "tag": "b",
    "text": "Medical emergency?"
+  },
+  "donate.1": {
+   "page": "donate",
+   "tag": "div",
+   "text": "MEMBER-LED SUPPORT"
+  },
+  "donate.2": {
+   "page": "donate",
+   "tag": "h1",
+   "text": "Turn eligible rewards into booking support."
+  },
+  "donate.3": {
+   "page": "donate",
+   "tag": "p",
+   "text": "Use an eligible reward or coupon commission balance to create an in-app donation coupon. The coupon can reduce an eligible Care Associate booking amount."
+  },
+  "donate.4": {
+   "page": "donate",
+   "tag": "a",
+   "text": "Open Donate dashboard"
+  },
+  "donate.5": {
+   "page": "donate",
+   "tag": "a",
+   "text": "Ask a question"
+  },
+  "donate.6": {
+   "page": "donate",
+   "tag": "span",
+   "text": "A booking discount—not a cash transfer."
+  },
+  "donate.7": {
+   "page": "donate",
+   "tag": "span",
+   "text": "HOW DONATE WORKS"
+  },
+  "donate.8": {
+   "page": "donate",
+   "tag": "h2",
+   "text": "Clear, practical and account-based"
+  },
+  "donate.9": {
+   "page": "donate",
+   "tag": "h3",
+   "text": "Check eligible balance"
+  },
+  "donate.10": {
+   "page": "donate",
+   "tag": "p",
+   "text": "Sign in and review the referral reward or coupon commission balance available in your account."
+  },
+  "donate.11": {
+   "page": "donate",
+   "tag": "h3",
+   "text": "Create a donation coupon"
+  },
+  "donate.12": {
+   "page": "donate",
+   "tag": "p",
+   "text": "Choose an eligible balance source and amount in the Donate section of your dashboard."
+  },
+  "donate.13": {
+   "page": "donate",
+   "tag": "h3",
+   "text": "Apply to a booking"
+  },
+  "donate.14": {
+   "page": "donate",
+   "tag": "p",
+   "text": "An available coupon may be applied to an eligible booking in accordance with the displayed programme terms."
+  },
+  "donate.15": {
+   "page": "donate",
+   "tag": "h2",
+   "text": "Important safeguards"
+  },
+  "donate.16": {
+   "page": "donate",
+   "tag": "li",
+   "text": "Care Associate does not collect or hold public donations."
+  },
+  "donate.17": {
+   "page": "donate",
+   "tag": "li",
+   "text": "Donation coupons are booking discounts; they are not cash payouts to patients or hospitals."
+  },
+  "donate.18": {
+   "page": "donate",
+   "tag": "li",
+   "text": "No donation receipt or 80G tax benefit is offered or promised."
+  },
+  "donate.19": {
+   "page": "donate",
+   "tag": "li",
+   "text": "Any personal contribution outside the platform is arranged directly between the individual and the patient or authorised hospital."
+  },
+  "donate.20": {
+   "page": "donate",
+   "tag": "a",
+   "text": "Learn about Rewards"
+  },
+  "donate.21": {
+   "page": "donate",
+   "tag": "a",
+   "text": "Learn about Referrals"
+  },
+  "donate.22": {
+   "page": "donate",
+   "tag": "a",
+   "text": "Community initiatives"
+  },
+  "donate.23": {
+   "page": "donate",
+   "tag": "h2",
+   "text": "Check your eligible balance"
+  },
+  "donate.24": {
+   "page": "donate",
+   "tag": "p",
+   "text": "Your account shows the available options and applicable rules."
+  },
+  "donate.25": {
+   "page": "donate",
+   "tag": "a",
+   "text": "Open Donate →"
   },
   "faq.1": {
    "page": "faq",
@@ -571,57 +1103,1262 @@
   "faq.15": {
    "page": "faq",
    "tag": "summary",
-   "text": "What if I need urgent medical help?"
+   "text": "Can I request an ambulance?"
   },
   "faq.16": {
    "page": "faq",
    "tag": "p",
-   "text": "Contact the hospital emergency department or call 112 in India. Do not wait for an associate booking."
+   "text": "Yes. Call +91 89220 96699 to request ambulance arrangements and confirm vehicle availability. This is not a real-time dispatch service. For an immediate life-threatening emergency, call 112."
   },
   "faq.17": {
+   "page": "faq",
+   "tag": "summary",
+   "text": "What if I need urgent medical help?"
+  },
+  "faq.18": {
+   "page": "faq",
+   "tag": "p",
+   "text": "Contact the hospital emergency department or call 112 in India. Do not wait for a booking or availability confirmation."
+  },
+  "faq.19": {
    "page": "faq",
    "tag": "h2",
    "text": "For Care Associates"
   },
-  "faq.18": {
+  "faq.20": {
    "page": "faq",
    "tag": "summary",
    "text": "Can I choose the hospitals I cover?"
   },
-  "faq.19": {
+  "faq.21": {
    "page": "faq",
    "tag": "p",
    "text": "During registration, provide the hospital names and cities where you can genuinely provide support. Approval and availability are subject to review."
   },
-  "faq.20": {
+  "faq.22": {
    "page": "faq",
    "tag": "summary",
    "text": "Does registration guarantee work?"
   },
-  "faq.21": {
+  "faq.23": {
    "page": "faq",
    "tag": "p",
    "text": "No. Requests depend on demand, location, hospital coverage, availability and platform approval."
   },
-  "faq.22": {
+  "faq.24": {
    "page": "faq",
    "tag": "summary",
    "text": "What tasks can I accept?"
   },
-  "faq.23": {
+  "faq.25": {
    "page": "faq",
    "tag": "p",
    "text": "Only tasks within the platform's supported non-clinical scope and consistent with hospital rules."
   },
-  "faq.24": {
+  "faq.26": {
    "page": "faq",
    "tag": "h2",
    "text": "Still need help?"
   },
-  "faq.25": {
+  "faq.27": {
    "page": "faq",
    "tag": "a",
    "text": "Contact us →"
+  },
+  "features.1": {
+   "page": "features",
+   "tag": "div",
+   "text": "Explore the platform"
+  },
+  "features.2": {
+   "page": "features",
+   "tag": "h1",
+   "text": "Practical tools for hospital visits and family coordination."
+  },
+  "features.3": {
+   "page": "features",
+   "tag": "p",
+   "text": "Browse public patient, family, Care Associate and support features. Internal administration tools are not listed here."
+  },
+  "features.4": {
+   "page": "features",
+   "tag": "h2",
+   "text": "Public feature directory"
+  },
+  "features.5": {
+   "page": "features",
+   "tag": "p",
+   "text": "Search by name or filter by the part of the journey you need."
+  },
+  "features.6": {
+   "page": "features",
+   "tag": "span",
+   "text": "⌕"
+  },
+  "features.7": {
+   "page": "features",
+   "tag": "p",
+   "text": "Showing all features"
+  },
+  "features.8": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Start here · Booking to referral"
+  },
+  "features.9": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Patient registration"
+  },
+  "features.10": {
+   "page": "features",
+   "tag": "p",
+   "text": "Create a patient account with email verification and an optional referral code."
+  },
+  "features.11": {
+   "page": "features",
+   "tag": "b",
+   "text": "Open feature"
+  },
+  "features.12": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Care Associate registration"
+  },
+  "features.13": {
+   "page": "features",
+   "tag": "p",
+   "text": "Apply with contact details, UPI ID, hospital coverage and masked identity document."
+  },
+  "features.14": {
+   "page": "features",
+   "tag": "b",
+   "text": "Open feature"
+  },
+  "features.15": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Browse all assistance services"
+  },
+  "features.16": {
+   "page": "features",
+   "tag": "p",
+   "text": "Explore every supported non-medical hospital service and its workflow."
+  },
+  "features.17": {
+   "page": "features",
+   "tag": "b",
+   "text": "Open feature"
+  },
+  "features.18": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Book hospital assistance"
+  },
+  "features.19": {
+   "page": "features",
+   "tag": "p",
+   "text": "Choose service, covered hospital, date, time, duration and task details."
+  },
+  "features.20": {
+   "page": "features",
+   "tag": "b",
+   "text": "Open feature"
+  },
+  "features.21": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Check price and availability"
+  },
+  "features.22": {
+   "page": "features",
+   "tag": "p",
+   "text": "Review applicable rates and eligible Care Associate availability before payment."
+  },
+  "features.23": {
+   "page": "features",
+   "tag": "b",
+   "text": "Open feature"
+  },
+  "features.24": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Choose a preferred associate"
+  },
+  "features.25": {
+   "page": "features",
+   "tag": "p",
+   "text": "Review available, eligible associates where the booking flow offers selection."
+  },
+  "features.26": {
+   "page": "features",
+   "tag": "b",
+   "text": "Open feature"
+  },
+  "features.27": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Secure Cashfree payment"
+  },
+  "features.28": {
+   "page": "features",
+   "tag": "p",
+   "text": "Pay online; the server verifies payment before confirming the booking."
+  },
+  "features.29": {
+   "page": "features",
+   "tag": "b",
+   "text": "Open feature"
+  },
+  "features.30": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Booking status and updates"
+  },
+  "features.31": {
+   "page": "features",
+   "tag": "p",
+   "text": "Follow payment, assignment, confirmation, on-the-way, in-progress and completion states."
+  },
+  "features.32": {
+   "page": "features",
+   "tag": "b",
+   "text": "Open feature"
+  },
+  "features.33": {
+   "page": "features",
+   "tag": "h3",
+   "text": "My bookings and repeat booking"
+  },
+  "features.34": {
+   "page": "features",
+   "tag": "p",
+   "text": "Open booking history, view details and book a completed service again."
+  },
+  "features.35": {
+   "page": "features",
+   "tag": "b",
+   "text": "Open feature"
+  },
+  "features.36": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Referral code and rewards"
+  },
+  "features.37": {
+   "page": "features",
+   "tag": "p",
+   "text": "Share a referral code and follow eligible referral rewards and commission."
+  },
+  "features.38": {
+   "page": "features",
+   "tag": "b",
+   "text": "Open feature"
+  },
+  "features.39": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Reward donations and thank-you cards"
+  },
+  "features.40": {
+   "page": "features",
+   "tag": "p",
+   "text": "Create eligible reward donation coupons and view donor thank-you cards."
+  },
+  "features.41": {
+   "page": "features",
+   "tag": "b",
+   "text": "Open feature"
+  },
+  "features.42": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Patient & family workspace"
+  },
+  "features.43": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Seven hospital assistance categories"
+  },
+  "features.44": {
+   "page": "features",
+   "tag": "p",
+   "text": "Queue & token; reports; patient companion; medicine pickup; admission & discharge; insurance & Ayushman; other task."
+  },
+  "features.45": {
+   "page": "features",
+   "tag": "b",
+   "text": "Patient workspace"
+  },
+  "features.46": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Hospital and city selection"
+  },
+  "features.47": {
+   "page": "features",
+   "tag": "p",
+   "text": "Choose a hospital and city; availability is based on approved hospital coverage."
+  },
+  "features.48": {
+   "page": "features",
+   "tag": "b",
+   "text": "Patient workspace"
+  },
+  "features.49": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Hourly and token-only booking"
+  },
+  "features.50": {
+   "page": "features",
+   "tag": "p",
+   "text": "Choose hourly assistance or the queue/token flat-fee booking type where supported."
+  },
+  "features.51": {
+   "page": "features",
+   "tag": "b",
+   "text": "Patient workspace"
+  },
+  "features.52": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Saved hospitals"
+  },
+  "features.53": {
+   "page": "features",
+   "tag": "p",
+   "text": "Save frequently used hospitals and remove them when no longer needed."
+  },
+  "features.54": {
+   "page": "features",
+   "tag": "b",
+   "text": "Patient workspace"
+  },
+  "features.55": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Family profiles"
+  },
+  "features.56": {
+   "page": "features",
+   "tag": "p",
+   "text": "Add, edit and remove family member profiles for faster bookings."
+  },
+  "features.57": {
+   "page": "features",
+   "tag": "b",
+   "text": "Patient workspace"
+  },
+  "features.58": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Book for a family member"
+  },
+  "features.59": {
+   "page": "features",
+   "tag": "p",
+   "text": "Select a saved family profile and confirm the required family consent."
+  },
+  "features.60": {
+   "page": "features",
+   "tag": "b",
+   "text": "Patient workspace"
+  },
+  "features.61": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Preferred Care Associates"
+  },
+  "features.62": {
+   "page": "features",
+   "tag": "p",
+   "text": "Save or remove favourite associates after eligible bookings."
+  },
+  "features.63": {
+   "page": "features",
+   "tag": "b",
+   "text": "Patient workspace"
+  },
+  "features.64": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Associate assignment and contact"
+  },
+  "features.65": {
+   "page": "features",
+   "tag": "p",
+   "text": "View the assigned associate and available booking contact information."
+  },
+  "features.66": {
+   "page": "features",
+   "tag": "b",
+   "text": "Patient workspace"
+  },
+  "features.67": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Booking progress and ETA"
+  },
+  "features.68": {
+   "page": "features",
+   "tag": "p",
+   "text": "See booking status and estimated arrival updates; no live location tracking."
+  },
+  "features.69": {
+   "page": "features",
+   "tag": "b",
+   "text": "Patient workspace"
+  },
+  "features.70": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Booking chat"
+  },
+  "features.71": {
+   "page": "features",
+   "tag": "p",
+   "text": "Exchange supported messages with the patient, associate or support team around a booking."
+  },
+  "features.72": {
+   "page": "features",
+   "tag": "b",
+   "text": "Patient workspace"
+  },
+  "features.73": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Cancel a booking"
+  },
+  "features.74": {
+   "page": "features",
+   "tag": "p",
+   "text": "Cancel eligible bookings through the booking workflow."
+  },
+  "features.75": {
+   "page": "features",
+   "tag": "b",
+   "text": "Patient workspace"
+  },
+  "features.76": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Reschedule a booking"
+  },
+  "features.77": {
+   "page": "features",
+   "tag": "p",
+   "text": "Request a new visit time within the booking policy; restricted requests go through Support."
+  },
+  "features.78": {
+   "page": "features",
+   "tag": "b",
+   "text": "Patient workspace"
+  },
+  "features.79": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Repeat a previous booking"
+  },
+  "features.80": {
+   "page": "features",
+   "tag": "p",
+   "text": "Start a new booking using details from a completed paid booking."
+  },
+  "features.81": {
+   "page": "features",
+   "tag": "b",
+   "text": "Patient workspace"
+  },
+  "features.82": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Visit handover notes"
+  },
+  "features.83": {
+   "page": "features",
+   "tag": "p",
+   "text": "Read the associate's non-medical handover note after the visit."
+  },
+  "features.84": {
+   "page": "features",
+   "tag": "b",
+   "text": "Patient workspace"
+  },
+  "features.85": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Emergency assistance requests"
+  },
+  "features.86": {
+   "page": "features",
+   "tag": "p",
+   "text": "Submit an urgent assistance request and view its status/history."
+  },
+  "features.87": {
+   "page": "features",
+   "tag": "b",
+   "text": "Patient workspace"
+  },
+  "features.88": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Ambulance service request"
+  },
+  "features.89": {
+   "page": "features",
+   "tag": "p",
+   "text": "Request ambulance arrangements; the support team contacts you to confirm vehicle availability."
+  },
+  "features.90": {
+   "page": "features",
+   "tag": "b",
+   "text": "Patient workspace"
+  },
+  "features.91": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Safety and incident report"
+  },
+  "features.92": {
+   "page": "features",
+   "tag": "p",
+   "text": "Submit a safety/incident report and review your submitted reports."
+  },
+  "features.93": {
+   "page": "features",
+   "tag": "b",
+   "text": "Patient workspace"
+  },
+  "features.94": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Private document vault"
+  },
+  "features.95": {
+   "page": "features",
+   "tag": "p",
+   "text": "Upload, preview and delete reports, prescriptions, insurance, identity and other documents."
+  },
+  "features.96": {
+   "page": "features",
+   "tag": "b",
+   "text": "Patient workspace"
+  },
+  "features.97": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Document expiry reminders"
+  },
+  "features.98": {
+   "page": "features",
+   "tag": "p",
+   "text": "Receive local reminders ahead of saved document expiry dates."
+  },
+  "features.99": {
+   "page": "features",
+   "tag": "b",
+   "text": "Patient workspace"
+  },
+  "features.100": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Booking reminders"
+  },
+  "features.101": {
+   "page": "features",
+   "tag": "p",
+   "text": "Receive upcoming visit reminders, including 24-hour and 2-hour reminders when enabled."
+  },
+  "features.102": {
+   "page": "features",
+   "tag": "b",
+   "text": "Patient workspace"
+  },
+  "features.103": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Notification centre and preferences"
+  },
+  "features.104": {
+   "page": "features",
+   "tag": "p",
+   "text": "View, delete and mark notifications read; control push, booking, chat and announcement preferences."
+  },
+  "features.105": {
+   "page": "features",
+   "tag": "b",
+   "text": "Patient workspace"
+  },
+  "features.106": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Referral rewards balance"
+  },
+  "features.107": {
+   "page": "features",
+   "tag": "p",
+   "text": "Review referral activity and eligible reward/commission balance."
+  },
+  "features.108": {
+   "page": "features",
+   "tag": "b",
+   "text": "Patient workspace"
+  },
+  "features.109": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Use rewards on a booking"
+  },
+  "features.110": {
+   "page": "features",
+   "tag": "p",
+   "text": "Apply eligible referral reward balance or donation coupons during booking checkout."
+  },
+  "features.111": {
+   "page": "features",
+   "tag": "b",
+   "text": "Patient workspace"
+  },
+  "features.112": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Donate rewards"
+  },
+  "features.113": {
+   "page": "features",
+   "tag": "p",
+   "text": "Create donations from eligible referral reward or coupon commission balances."
+  },
+  "features.114": {
+   "page": "features",
+   "tag": "b",
+   "text": "Patient workspace"
+  },
+  "features.115": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Withdrawal request"
+  },
+  "features.116": {
+   "page": "features",
+   "tag": "p",
+   "text": "Request withdrawal of eligible reward/commission balances under the applicable rules."
+  },
+  "features.117": {
+   "page": "features",
+   "tag": "b",
+   "text": "Patient workspace"
+  },
+  "features.118": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Donation thank-you cards"
+  },
+  "features.119": {
+   "page": "features",
+   "tag": "p",
+   "text": "View thank-you messages associated with eligible donations."
+  },
+  "features.120": {
+   "page": "features",
+   "tag": "b",
+   "text": "Patient workspace"
+  },
+  "features.121": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Edit profile and language"
+  },
+  "features.122": {
+   "page": "features",
+   "tag": "p",
+   "text": "Update personal profile details, address and English/Hindi app language."
+  },
+  "features.123": {
+   "page": "features",
+   "tag": "b",
+   "text": "Patient workspace"
+  },
+  "features.124": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Account privacy and deletion"
+  },
+  "features.125": {
+   "page": "features",
+   "tag": "p",
+   "text": "Review privacy information and request permanent account deletion, subject to pending obligations."
+  },
+  "features.126": {
+   "page": "features",
+   "tag": "b",
+   "text": "Patient workspace"
+  },
+  "features.127": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Help and support tickets"
+  },
+  "features.128": {
+   "page": "features",
+   "tag": "p",
+   "text": "Contact support by phone/WhatsApp or create a ticket, reply and follow its status."
+  },
+  "features.129": {
+   "page": "features",
+   "tag": "b",
+   "text": "Patient workspace"
+  },
+  "features.130": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Care Associate workspace"
+  },
+  "features.131": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Associate onboarding and identity"
+  },
+  "features.132": {
+   "page": "features",
+   "tag": "p",
+   "text": "Register with required details, masked Aadhaar upload and UPI information."
+  },
+  "features.133": {
+   "page": "features",
+   "tag": "b",
+   "text": "Associate workspace"
+  },
+  "features.134": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Profile and verification status"
+  },
+  "features.135": {
+   "page": "features",
+   "tag": "p",
+   "text": "View profile and identity verification status; update permitted details."
+  },
+  "features.136": {
+   "page": "features",
+   "tag": "b",
+   "text": "Associate workspace"
+  },
+  "features.137": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Hospital coverage management"
+  },
+  "features.138": {
+   "page": "features",
+   "tag": "p",
+   "text": "Add and maintain the hospitals and cities you cover; no live location is used for matching."
+  },
+  "features.139": {
+   "page": "features",
+   "tag": "b",
+   "text": "Associate workspace"
+  },
+  "features.140": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Service-category job matching"
+  },
+  "features.141": {
+   "page": "features",
+   "tag": "p",
+   "text": "See eligible paid requests matched to your approved city and hospital coverage."
+  },
+  "features.142": {
+   "page": "features",
+   "tag": "b",
+   "text": "Associate workspace"
+  },
+  "features.143": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Open jobs"
+  },
+  "features.144": {
+   "page": "features",
+   "tag": "p",
+   "text": "Review available paid requests and open job details."
+  },
+  "features.145": {
+   "page": "features",
+   "tag": "b",
+   "text": "Associate workspace"
+  },
+  "features.146": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Accept a job"
+  },
+  "features.147": {
+   "page": "features",
+   "tag": "p",
+   "text": "Accept an eligible request when verified and available."
+  },
+  "features.148": {
+   "page": "features",
+   "tag": "b",
+   "text": "Associate workspace"
+  },
+  "features.149": {
+   "page": "features",
+   "tag": "h3",
+   "text": "My jobs and booking history"
+  },
+  "features.150": {
+   "page": "features",
+   "tag": "p",
+   "text": "Review accepted jobs, booking status, duty details and completed work."
+  },
+  "features.151": {
+   "page": "features",
+   "tag": "b",
+   "text": "Associate workspace"
+  },
+  "features.152": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Availability control"
+  },
+  "features.153": {
+   "page": "features",
+   "tag": "p",
+   "text": "Turn work availability on or off for new eligible requests."
+  },
+  "features.154": {
+   "page": "features",
+   "tag": "b",
+   "text": "Associate workspace"
+  },
+  "features.155": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Calendar and leave dates"
+  },
+  "features.156": {
+   "page": "features",
+   "tag": "p",
+   "text": "View upcoming commitments and mark leave/unavailable dates."
+  },
+  "features.157": {
+   "page": "features",
+   "tag": "b",
+   "text": "Associate workspace"
+  },
+  "features.158": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Mark on the way and ETA"
+  },
+  "features.159": {
+   "page": "features",
+   "tag": "p",
+   "text": "Send an on-the-way status and estimated arrival update without sharing live location."
+  },
+  "features.160": {
+   "page": "features",
+   "tag": "b",
+   "text": "Associate workspace"
+  },
+  "features.161": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Duty start and completion"
+  },
+  "features.162": {
+   "page": "features",
+   "tag": "p",
+   "text": "Record service start and end times and actual duty duration."
+  },
+  "features.163": {
+   "page": "features",
+   "tag": "b",
+   "text": "Associate workspace"
+  },
+  "features.164": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Visit task checklist"
+  },
+  "features.165": {
+   "page": "features",
+   "tag": "p",
+   "text": "Record arrival, identity confirmation, task completion, return of belongings and handover."
+  },
+  "features.166": {
+   "page": "features",
+   "tag": "b",
+   "text": "Associate workspace"
+  },
+  "features.167": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Digital handover"
+  },
+  "features.168": {
+   "page": "features",
+   "tag": "p",
+   "text": "Save the non-clinical task summary and items handed over for the patient/family."
+  },
+  "features.169": {
+   "page": "features",
+   "tag": "b",
+   "text": "Associate workspace"
+  },
+  "features.170": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Personal safety check-in/out"
+  },
+  "features.171": {
+   "page": "features",
+   "tag": "p",
+   "text": "Record duty safety check-in and check-out; this is not GPS tracking."
+  },
+  "features.172": {
+   "page": "features",
+   "tag": "b",
+   "text": "Associate workspace"
+  },
+  "features.173": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Booking communication"
+  },
+  "features.174": {
+   "page": "features",
+   "tag": "p",
+   "text": "Use supported booking chat and progress updates with patients/families."
+  },
+  "features.175": {
+   "page": "features",
+   "tag": "b",
+   "text": "Associate workspace"
+  },
+  "features.176": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Earnings dashboard"
+  },
+  "features.177": {
+   "page": "features",
+   "tag": "p",
+   "text": "Review associate earnings and completed service totals."
+  },
+  "features.178": {
+   "page": "features",
+   "tag": "b",
+   "text": "Associate workspace"
+  },
+  "features.179": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Payout statement export"
+  },
+  "features.180": {
+   "page": "features",
+   "tag": "p",
+   "text": "Share/export the earnings or payout statement."
+  },
+  "features.181": {
+   "page": "features",
+   "tag": "b",
+   "text": "Associate workspace"
+  },
+  "features.182": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Referral rewards"
+  },
+  "features.183": {
+   "page": "features",
+   "tag": "p",
+   "text": "Share your referral code and review eligible referral rewards and commission."
+  },
+  "features.184": {
+   "page": "features",
+   "tag": "b",
+   "text": "Associate workspace"
+  },
+  "features.185": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Reward donation and withdrawal"
+  },
+  "features.186": {
+   "page": "features",
+   "tag": "p",
+   "text": "Create eligible donation coupons or request withdrawal of available balances."
+  },
+  "features.187": {
+   "page": "features",
+   "tag": "b",
+   "text": "Associate workspace"
+  },
+  "features.188": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Care Associate training"
+  },
+  "features.189": {
+   "page": "features",
+   "tag": "p",
+   "text": "Read role, privacy, communication and safety lessons and complete knowledge quizzes."
+  },
+  "features.190": {
+   "page": "features",
+   "tag": "b",
+   "text": "Associate workspace"
+  },
+  "features.191": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Performance and reviews"
+  },
+  "features.192": {
+   "page": "features",
+   "tag": "p",
+   "text": "Review performance information, patient feedback and service ratings."
+  },
+  "features.193": {
+   "page": "features",
+   "tag": "b",
+   "text": "Associate workspace"
+  },
+  "features.194": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Notifications and preferences"
+  },
+  "features.195": {
+   "page": "features",
+   "tag": "p",
+   "text": "View booking/account alerts and manage push notification preferences."
+  },
+  "features.196": {
+   "page": "features",
+   "tag": "b",
+   "text": "Associate workspace"
+  },
+  "features.197": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Private document vault"
+  },
+  "features.198": {
+   "page": "features",
+   "tag": "p",
+   "text": "Upload and manage required certificates and other private documents."
+  },
+  "features.199": {
+   "page": "features",
+   "tag": "b",
+   "text": "Associate workspace"
+  },
+  "features.200": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Safety incident reporting"
+  },
+  "features.201": {
+   "page": "features",
+   "tag": "p",
+   "text": "Submit an incident report and review submitted reports."
+  },
+  "features.202": {
+   "page": "features",
+   "tag": "b",
+   "text": "Associate workspace"
+  },
+  "features.203": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Support centre"
+  },
+  "features.204": {
+   "page": "features",
+   "tag": "p",
+   "text": "Create support tickets, send replies and track ticket status."
+  },
+  "features.205": {
+   "page": "features",
+   "tag": "b",
+   "text": "Associate workspace"
+  },
+  "features.206": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Edit associate profile"
+  },
+  "features.207": {
+   "page": "features",
+   "tag": "p",
+   "text": "Update profile, address, language, UPI details and covered hospitals where permitted."
+  },
+  "features.208": {
+   "page": "features",
+   "tag": "b",
+   "text": "Associate workspace"
+  },
+  "features.209": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Shared platform, trust & support"
+  },
+  "features.210": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Email OTP authentication"
+  },
+  "features.211": {
+   "page": "features",
+   "tag": "p",
+   "text": "Register and sign in using email verification; staff access is separate and permission-based."
+  },
+  "features.212": {
+   "page": "features",
+   "tag": "b",
+   "text": "Learn more"
+  },
+  "features.213": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Role-based workspaces"
+  },
+  "features.214": {
+   "page": "features",
+   "tag": "p",
+   "text": "Separate Patient, Care Associate and staff navigation with role-based permissions."
+  },
+  "features.215": {
+   "page": "features",
+   "tag": "b",
+   "text": "Learn more"
+  },
+  "features.216": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Secure online payment verification"
+  },
+  "features.217": {
+   "page": "features",
+   "tag": "p",
+   "text": "Server-side payment verification before a booking is treated as paid/confirmed."
+  },
+  "features.218": {
+   "page": "features",
+   "tag": "b",
+   "text": "Learn more"
+  },
+  "features.219": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Push notifications"
+  },
+  "features.220": {
+   "page": "features",
+   "tag": "p",
+   "text": "Register device notifications and control supported notification preferences."
+  },
+  "features.221": {
+   "page": "features",
+   "tag": "b",
+   "text": "Learn more"
+  },
+  "features.222": {
+   "page": "features",
+   "tag": "h3",
+   "text": "English and Hindi language"
+  },
+  "features.223": {
+   "page": "features",
+   "tag": "p",
+   "text": "Choose the supported app language from profile settings."
+  },
+  "features.224": {
+   "page": "features",
+   "tag": "b",
+   "text": "Learn more"
+  },
+  "features.225": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Privacy and data controls"
+  },
+  "features.226": {
+   "page": "features",
+   "tag": "p",
+   "text": "Manage private records and account-linked data with role-based access."
+  },
+  "features.227": {
+   "page": "features",
+   "tag": "b",
+   "text": "Learn more"
+  },
+  "features.228": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Non-medical service boundary"
+  },
+  "features.229": {
+   "page": "features",
+   "tag": "p",
+   "text": "Care Associates assist with hospital errands and coordination, not medical diagnosis or treatment."
+  },
+  "features.230": {
+   "page": "features",
+   "tag": "b",
+   "text": "Learn more"
+  },
+  "features.231": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Community support initiative"
+  },
+  "features.232": {
+   "page": "features",
+   "tag": "p",
+   "text": "Read about volunteers, direct blood donor connections and direct patient-support connections."
+  },
+  "features.233": {
+   "page": "features",
+   "tag": "b",
+   "text": "Learn more"
+  },
+  "features.234": {
+   "page": "features",
+   "tag": "h3",
+   "text": "Phone and WhatsApp help"
+  },
+  "features.235": {
+   "page": "features",
+   "tag": "p",
+   "text": "Contact the support team using the published phone and WhatsApp channels."
+  },
+  "features.236": {
+   "page": "features",
+   "tag": "b",
+   "text": "Learn more"
+  },
+  "features.237": {
+   "page": "features",
+   "tag": "p",
+   "text": "Feature directory source: current Android app screens and connected backend workflows. Access depends on sign-in, account role, permissions, verification and service availability. The web portal includes core booking, family, document, support, visit, training, availability and rewards workflows. Some device-specific and advanced operations remain available only in the mobile app. Associate matching uses approved city/hospital coverage and service eligibility. Live GPS/location tracking is not offered. Care Associate does not collect or hold public donations."
+  },
+  "features.238": {
+   "page": "features",
+   "tag": "b",
+   "text": "Privacy reminder"
+  },
+  "features.239": {
+   "page": "features",
+   "tag": "a",
+   "text": "Privacy Policy"
   },
   "for-associates.1": {
    "page": "for-associates",
@@ -1301,1897 +3038,602 @@
   "home.1": {
    "page": "home",
    "tag": "span",
-   "text": "Hospital assistance · non-medical"
+   "text": "Hospital assistance, made simpler"
   },
   "home.2": {
    "page": "home",
    "tag": "h1",
-   "text": "Someone dependable beside your family at every hospital visit."
+   "text": "Your hospital visit, with a helping hand."
   },
   "home.3": {
    "page": "home",
    "tag": "p",
-   "text": "We handle queues, reports, medicines and paperwork. You stay with your patient."
+   "text": "Book practical support for queues, reports, prescribed medicine pickup and hospital paperwork. Keep your family informed at every step."
   },
   "home.4": {
    "page": "home",
    "tag": "a",
-   "text": "Book an associate"
+   "text": "Book assistance"
   },
   "home.5": {
    "page": "home",
    "tag": "a",
-   "text": "See how it works"
+   "text": "Call +91 89220 96699"
   },
   "home.6": {
    "page": "home",
-   "tag": "div",
-   "text": "Example visit · live updates"
+   "tag": "p",
+   "text": "Non-medical hospital assistance. Ambulance arrangements are available by phone, subject to confirmation."
   },
   "home.7": {
    "page": "home",
-   "tag": "small",
-   "text": "Your queue token"
+   "tag": "div",
+   "text": "How we can help"
   },
   "home.8": {
    "page": "home",
-   "tag": "b",
-   "text": "Verified identity checks"
+   "tag": "p",
+   "text": "Hospital visits, made easier"
   },
   "home.9": {
    "page": "home",
-   "tag": "span",
-   "text": "Associates are checked first."
+   "tag": "p",
+   "text": "Trusted non-medical help for queues, reports, medicine pickup and companionship."
   },
   "home.10": {
    "page": "home",
-   "tag": "b",
-   "text": "Clear booking updates"
+   "tag": "p",
+   "text": "Reports and paperwork, handled"
   },
   "home.11": {
    "page": "home",
-   "tag": "span",
-   "text": "Status and notes in one place."
+   "tag": "p",
+   "text": "Collect reports, submit forms and follow admission or discharge steps."
   },
   "home.12": {
    "page": "home",
-   "tag": "b",
-   "text": "Secure online payment"
+   "tag": "p",
+   "text": "Medicine pickup, without the rush"
   },
   "home.13": {
    "page": "home",
-   "tag": "span",
-   "text": "Verified before confirmation."
+   "tag": "p",
+   "text": "A verified associate collects prescribed medicines and brings them to you."
   },
   "home.14": {
    "page": "home",
-   "tag": "b",
-   "text": "Non-medical support"
+   "tag": "p",
+   "text": "Someone by your side"
   },
   "home.15": {
    "page": "home",
-   "tag": "span",
-   "text": "Errands only, never clinical care."
+   "tag": "p",
+   "text": "A patient companion stays with you or your family member during the visit."
   },
   "home.16": {
    "page": "home",
    "tag": "span",
-   "text": "Services"
+   "text": "More ways to be part of care"
   },
   "home.17": {
    "page": "home",
    "tag": "h2",
-   "text": "What we help with"
+   "text": "Small actions. A stronger care community."
   },
   "home.18": {
    "page": "home",
    "tag": "p",
-   "text": "Non-medical help only."
+   "text": "Support someone’s hospital journey, understand your member benefits or invite others to join."
   },
   "home.19": {
    "page": "home",
-   "tag": "h3",
-   "text": "Queue & token"
+   "tag": "span",
+   "text": "GIVE SUPPORT"
   },
   "home.20": {
    "page": "home",
-   "tag": "p",
-   "text": "Queue support, token collection and updates when your turn is near."
+   "tag": "strong",
+   "text": "Donate"
   },
   "home.21": {
    "page": "home",
-   "tag": "h3",
-   "text": "Medical reports"
+   "tag": "span",
+   "text": "Turn eligible rewards into a booking-support coupon. No public donations are collected or held."
   },
   "home.22": {
    "page": "home",
-   "tag": "p",
-   "text": "Help collecting diagnostic and lab reports and delivering them to you."
+   "tag": "span",
+   "text": "Explore Donate"
   },
   "home.23": {
    "page": "home",
-   "tag": "h3",
-   "text": "Patient companion"
+   "tag": "span",
+   "text": "MEMBER BENEFITS"
   },
   "home.24": {
    "page": "home",
-   "tag": "p",
-   "text": "A companion for non-clinical tasks and movement between departments."
+   "tag": "strong",
+   "text": "Rewards"
   },
   "home.25": {
    "page": "home",
-   "tag": "h3",
-   "text": "Medicine pickup"
+   "tag": "span",
+   "text": "See eligible referral rewards, coupon commissions and available account options."
   },
   "home.26": {
    "page": "home",
-   "tag": "p",
-   "text": "Prescription-based pharmacy pickup and medicine handover."
+   "tag": "span",
+   "text": "Explore Rewards"
   },
   "home.27": {
    "page": "home",
-   "tag": "h3",
-   "text": "Admission & discharge"
+   "tag": "span",
+   "text": "GROW TOGETHER"
   },
   "home.28": {
    "page": "home",
-   "tag": "p",
-   "text": "Forms, billing counters and hospital file formalities."
+   "tag": "strong",
+   "text": "Referrals"
   },
   "home.29": {
    "page": "home",
-   "tag": "h3",
-   "text": "Insurance assistance"
+   "tag": "span",
+   "text": "Invite friends and family to Care Associate and track qualifying activity in your account."
   },
   "home.30": {
    "page": "home",
-   "tag": "p",
-   "text": "Help with cashless paperwork, document submission and follow-ups."
+   "tag": "span",
+   "text": "Explore Referrals"
   },
   "home.31": {
    "page": "home",
-   "tag": "a",
-   "text": "See all services"
+   "tag": "b",
+   "text": "Verified identity checks"
   },
   "home.32": {
    "page": "home",
    "tag": "span",
-   "text": "Who it is for"
+   "text": "Associates are checked first."
   },
   "home.33": {
    "page": "home",
-   "tag": "h2",
-   "text": "Who is it for?"
+   "tag": "b",
+   "text": "Clear booking updates"
   },
   "home.34": {
    "page": "home",
-   "tag": "h3",
-   "text": "Patients & families"
+   "tag": "span",
+   "text": "Status and notes in one place."
   },
   "home.35": {
    "page": "home",
-   "tag": "p",
-   "text": "Book help, save family profiles and follow every visit."
+   "tag": "b",
+   "text": "Secure online payment"
   },
   "home.36": {
    "page": "home",
-   "tag": "a",
-   "text": "Create an account"
+   "tag": "span",
+   "text": "Verified before confirmation."
   },
   "home.37": {
    "page": "home",
-   "tag": "h3",
-   "text": "Care Associates"
+   "tag": "b",
+   "text": "Non-medical support"
   },
   "home.38": {
    "page": "home",
-   "tag": "p",
-   "text": "Pick your hospitals, accept paid tasks and track earnings."
+   "tag": "span",
+   "text": "Errands only, never clinical care."
   },
   "home.39": {
    "page": "home",
-   "tag": "a",
-   "text": "Become an associate"
+   "tag": "span",
+   "text": "Services"
   },
   "home.40": {
    "page": "home",
-   "tag": "h3",
-   "text": "Community & volunteers"
+   "tag": "h2",
+   "text": "What we help with"
   },
   "home.41": {
    "page": "home",
    "tag": "p",
-   "text": "Volunteer or help a patient directly."
+   "text": "Non-medical help only."
   },
   "home.42": {
    "page": "home",
-   "tag": "a",
-   "text": "Explore community support"
+   "tag": "h3",
+   "text": "Queue & token"
   },
   "home.43": {
    "page": "home",
-   "tag": "span",
-   "text": "Safety & trust"
+   "tag": "p",
+   "text": "Queue support, token collection and updates when your turn is near."
   },
   "home.44": {
    "page": "home",
-   "tag": "h2",
-   "text": "Safe and accountable"
+   "tag": "h3",
+   "text": "Medical reports"
   },
   "home.45": {
    "page": "home",
-   "tag": "a",
-   "text": "Read our safety approach"
+   "tag": "p",
+   "text": "Help collecting diagnostic and lab reports and delivering them to you."
   },
   "home.46": {
    "page": "home",
-   "tag": "b",
-   "text": "Associate verification"
+   "tag": "h3",
+   "text": "Patient companion"
   },
   "home.47": {
    "page": "home",
-   "tag": "span",
-   "text": "Identity documents are reviewed by the admin team before associates can accept work."
+   "tag": "p",
+   "text": "A companion for non-clinical tasks and movement between departments."
   },
   "home.48": {
    "page": "home",
-   "tag": "b",
-   "text": "Private documents"
+   "tag": "h3",
+   "text": "Medicine pickup"
   },
   "home.49": {
    "page": "home",
-   "tag": "span",
-   "text": "Identity and records are stored with access controls on the backend."
+   "tag": "p",
+   "text": "Pickup only against a valid prescription. No medicine substitution, dosage guidance or medical advice; handover is recorded."
   },
   "home.50": {
    "page": "home",
-   "tag": "b",
-   "text": "Visit check-ins"
+   "tag": "h3",
+   "text": "Admission & discharge"
   },
   "home.51": {
    "page": "home",
-   "tag": "span",
-   "text": "Associates can record duty start and completion, with support available."
+   "tag": "p",
+   "text": "Forms, billing counters and hospital file formalities."
   },
   "home.52": {
    "page": "home",
-   "tag": "b",
-   "text": "Not an emergency service"
+   "tag": "h3",
+   "text": "Insurance assistance"
   },
   "home.53": {
    "page": "home",
-   "tag": "span",
-   "text": "For a medical emergency call 112 or your local emergency number first."
+   "tag": "p",
+   "text": "Paperwork help only. We are not an insurer, TPA or government body and cannot approve or guarantee coverage."
   },
   "home.54": {
    "page": "home",
-   "tag": "span",
-   "text": "Feature directory"
+   "tag": "a",
+   "text": "See all services"
   },
   "home.55": {
    "page": "home",
-   "tag": "h2",
-   "text": "All features"
+   "tag": "span",
+   "text": "Clear starting rates"
   },
   "home.56": {
    "page": "home",
-   "tag": "p",
-   "text": "Browse by role or search by name."
+   "tag": "h2",
+   "text": "Know the base price before you book"
   },
   "home.57": {
    "page": "home",
-   "tag": "span",
-   "text": "⌕"
+   "tag": "p",
+   "text": "Final payable amount is shown before payment. Pickup/drop adds ₹500 when selected. Any other applicable charges are shown separately."
   },
   "home.58": {
    "page": "home",
-   "tag": "p",
-   "text": "Showing all features"
+   "tag": "span",
+   "text": "Hourly · Day"
   },
   "home.59": {
    "page": "home",
    "tag": "h3",
-   "text": "Start here · Booking to referral"
+   "text": "₹150 / hour"
   },
   "home.60": {
    "page": "home",
-   "tag": "h3",
-   "text": "Patient registration"
+   "tag": "p",
+   "text": "Day-rate base pricing (06:00–19:59)."
   },
   "home.61": {
    "page": "home",
-   "tag": "p",
-   "text": "Create a patient account with email verification and an optional referral code."
+   "tag": "span",
+   "text": "Hourly · Night"
   },
   "home.62": {
    "page": "home",
-   "tag": "b",
-   "text": "Open feature"
+   "tag": "h3",
+   "text": "₹200 / hour"
   },
   "home.63": {
    "page": "home",
-   "tag": "h3",
-   "text": "Care Associate registration"
+   "tag": "p",
+   "text": "Night-rate base pricing (20:00–05:59)."
   },
   "home.64": {
    "page": "home",
-   "tag": "p",
-   "text": "Apply with contact details, UPI ID, hospital coverage and masked identity document."
+   "tag": "span",
+   "text": "Queue token"
   },
   "home.65": {
    "page": "home",
-   "tag": "b",
-   "text": "Open feature"
+   "tag": "h3",
+   "text": "₹250 flat"
   },
   "home.66": {
    "page": "home",
-   "tag": "h3",
-   "text": "Browse all assistance services"
+   "tag": "p",
+   "text": "Token-only booking base fee. Add-ons, if selected, are shown before payment."
   },
   "home.67": {
    "page": "home",
    "tag": "p",
-   "text": "Explore every supported non-medical hospital service and its workflow."
+   "text": "No coupon discount is applied unless a valid coupon is entered. Check the final checkout summary before paying."
   },
   "home.68": {
    "page": "home",
-   "tag": "b",
-   "text": "Open feature"
+   "tag": "span",
+   "text": "Service availability"
   },
   "home.69": {
    "page": "home",
-   "tag": "h3",
-   "text": "Book hospital assistance"
+   "tag": "h2",
+   "text": "Find a covered hospital"
   },
   "home.70": {
    "page": "home",
    "tag": "p",
-   "text": "Choose service, covered hospital, date, time, duration and task details."
+   "text": "Search the city to see hospitals currently covered by verified Care Associates."
   },
   "home.71": {
    "page": "home",
-   "tag": "b",
-   "text": "Open feature"
+   "tag": "label",
+   "text": "Your city"
   },
   "home.72": {
    "page": "home",
-   "tag": "h3",
-   "text": "Check price and availability"
+   "tag": "p",
+   "text": "Enter your city to check current coverage."
   },
   "home.73": {
    "page": "home",
-   "tag": "p",
-   "text": "Review applicable rates and eligible Care Associate availability before payment."
+   "tag": "span",
+   "text": "Prefer a phone call?"
   },
   "home.74": {
    "page": "home",
-   "tag": "b",
-   "text": "Open feature"
+   "tag": "h2",
+   "text": "Request a callback"
   },
   "home.75": {
    "page": "home",
-   "tag": "h3",
-   "text": "Choose a preferred associate"
+   "tag": "p",
+   "text": "Share your name and mobile number. WhatsApp will open with your request so you can send it to our support team."
   },
   "home.76": {
    "page": "home",
    "tag": "p",
-   "text": "Review available, eligible associates where the booking flow offers selection."
+   "text": "Please do not include OTPs, payment PINs or medical reports."
   },
   "home.77": {
    "page": "home",
-   "tag": "b",
-   "text": "Open feature"
+   "tag": "label",
+   "text": "Your name"
   },
   "home.78": {
    "page": "home",
-   "tag": "h3",
-   "text": "Secure Cashfree payment"
+   "tag": "label",
+   "text": "Mobile number"
   },
   "home.79": {
    "page": "home",
-   "tag": "p",
-   "text": "Pay online; the server verifies payment before confirming the booking."
+   "tag": "b",
+   "text": "Ambulance service"
   },
   "home.80": {
    "page": "home",
-   "tag": "b",
-   "text": "Open feature"
+   "tag": "a",
+   "text": "+91 89220 96699"
   },
   "home.81": {
    "page": "home",
-   "tag": "h3",
-   "text": "Booking status and updates"
+   "tag": "span",
+   "text": "Who it is for"
   },
   "home.82": {
    "page": "home",
-   "tag": "p",
-   "text": "Follow payment, assignment, confirmation, on-the-way, in-progress and completion states."
+   "tag": "h2",
+   "text": "Who is it for?"
   },
   "home.83": {
    "page": "home",
-   "tag": "b",
-   "text": "Open feature"
+   "tag": "h3",
+   "text": "Patients & families"
   },
   "home.84": {
    "page": "home",
-   "tag": "h3",
-   "text": "My bookings and repeat booking"
+   "tag": "p",
+   "text": "Book help, save family profiles and follow every visit."
   },
   "home.85": {
    "page": "home",
-   "tag": "p",
-   "text": "Open booking history, view details and book a completed service again."
+   "tag": "a",
+   "text": "Create an account"
   },
   "home.86": {
    "page": "home",
-   "tag": "b",
-   "text": "Open feature"
+   "tag": "h3",
+   "text": "Care Associates"
   },
   "home.87": {
    "page": "home",
-   "tag": "h3",
-   "text": "Referral code and rewards"
+   "tag": "p",
+   "text": "Pick your hospitals, accept paid tasks and track earnings."
   },
   "home.88": {
    "page": "home",
-   "tag": "p",
-   "text": "Share a referral code and follow eligible referral rewards and commission."
+   "tag": "a",
+   "text": "Become an associate"
   },
   "home.89": {
    "page": "home",
-   "tag": "b",
-   "text": "Open feature"
+   "tag": "h3",
+   "text": "Community & volunteers"
   },
   "home.90": {
    "page": "home",
-   "tag": "h3",
-   "text": "Reward donations and thank-you cards"
+   "tag": "p",
+   "text": "Volunteer or help a patient directly."
   },
   "home.91": {
    "page": "home",
-   "tag": "p",
-   "text": "Create eligible reward donation coupons and view donor thank-you cards."
+   "tag": "a",
+   "text": "Explore community support"
   },
   "home.92": {
    "page": "home",
-   "tag": "b",
-   "text": "Open feature"
+   "tag": "span",
+   "text": "Safety & trust"
   },
   "home.93": {
    "page": "home",
-   "tag": "h3",
-   "text": "Patient & family workspace"
+   "tag": "h2",
+   "text": "Safe and accountable"
   },
   "home.94": {
    "page": "home",
-   "tag": "h3",
-   "text": "Seven hospital assistance categories"
+   "tag": "a",
+   "text": "Read our safety approach"
   },
   "home.95": {
    "page": "home",
-   "tag": "p",
-   "text": "Queue & token; reports; patient companion; medicine pickup; admission & discharge; insurance & Ayushman; other task."
+   "tag": "b",
+   "text": "Associate verification"
   },
   "home.96": {
    "page": "home",
-   "tag": "b",
-   "text": "Patient workspace"
+   "tag": "span",
+   "text": "Identity documents are reviewed by the admin team before associates can accept work."
   },
   "home.97": {
    "page": "home",
-   "tag": "h3",
-   "text": "Hospital and city selection"
+   "tag": "b",
+   "text": "Private documents"
   },
   "home.98": {
    "page": "home",
-   "tag": "p",
-   "text": "Choose a hospital and city; availability is based on approved hospital coverage."
+   "tag": "span",
+   "text": "Identity and records are stored with access controls on the backend."
   },
   "home.99": {
    "page": "home",
    "tag": "b",
-   "text": "Patient workspace"
+   "text": "Visit check-ins"
   },
   "home.100": {
    "page": "home",
-   "tag": "h3",
-   "text": "Hourly and token-only booking"
+   "tag": "span",
+   "text": "Associates can record duty start and completion, with support available."
   },
   "home.101": {
    "page": "home",
-   "tag": "p",
-   "text": "Choose hourly assistance or the queue/token flat-fee booking type where supported."
+   "tag": "b",
+   "text": "Ambulance service"
   },
   "home.102": {
    "page": "home",
-   "tag": "b",
-   "text": "Patient workspace"
+   "tag": "span",
+   "text": "We provide ambulance support. Call +91 89220 96699 to confirm availability. For immediate life-threatening emergencies, call 112."
   },
   "home.103": {
    "page": "home",
-   "tag": "h3",
-   "text": "Saved hospitals"
+   "tag": "span",
+   "text": "Quick answers"
   },
   "home.104": {
    "page": "home",
-   "tag": "p",
-   "text": "Save frequently used hospitals and remove them when no longer needed."
+   "tag": "h2",
+   "text": "Before you book"
   },
   "home.105": {
    "page": "home",
-   "tag": "b",
-   "text": "Patient workspace"
+   "tag": "summary",
+   "text": "What help can I book?"
   },
   "home.106": {
    "page": "home",
-   "tag": "h3",
-   "text": "Family profiles"
+   "tag": "p",
+   "text": "Queue and token assistance, report collection, prescribed medicine pickup, patient companionship and hospital paperwork, subject to hospital access and availability."
   },
   "home.107": {
    "page": "home",
-   "tag": "p",
-   "text": "Add, edit and remove family member profiles for faster bookings."
+   "tag": "summary",
+   "text": "How much does it cost?"
   },
   "home.108": {
    "page": "home",
-   "tag": "b",
-   "text": "Patient workspace"
+   "tag": "p",
+   "text": "Day assistance starts at ₹150 per hour, night assistance at ₹200 per hour and token-only booking at ₹250 flat. Pickup or drop adds ₹500 when selected. Your final amount is shown before payment."
   },
   "home.109": {
    "page": "home",
-   "tag": "h3",
-   "text": "Book for a family member"
+   "tag": "summary",
+   "text": "How do I check hospital availability?"
   },
   "home.110": {
    "page": "home",
    "tag": "p",
-   "text": "Select a saved family profile and confirm the required family consent."
+   "text": "Enter your city in the hospital finder to see hospitals currently covered by verified Care Associates."
   },
   "home.111": {
    "page": "home",
-   "tag": "b",
-   "text": "Patient workspace"
+   "tag": "summary",
+   "text": "Can I request an ambulance?"
   },
   "home.112": {
    "page": "home",
-   "tag": "h3",
-   "text": "Preferred Care Associates"
+   "tag": "p",
+   "text": "Yes. Call +91 89220 96699 to request ambulance service and confirm vehicle availability. It is not a real-time dispatch; call 112 for an immediate life-threatening emergency."
   },
   "home.113": {
    "page": "home",
-   "tag": "p",
-   "text": "Save or remove favourite associates after eligible bookings."
+   "tag": "summary",
+   "text": "Do Care Associates provide medical treatment?"
   },
   "home.114": {
    "page": "home",
-   "tag": "b",
-   "text": "Patient workspace"
+   "tag": "p",
+   "text": "No. They provide non-medical assistance only and do not diagnose, prescribe or administer treatment."
   },
   "home.115": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Associate assignment and contact"
-  },
-  "home.116": {
-   "page": "home",
-   "tag": "p",
-   "text": "View the assigned associate and available booking contact information."
-  },
-  "home.117": {
-   "page": "home",
-   "tag": "b",
-   "text": "Patient workspace"
-  },
-  "home.118": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Booking progress and ETA"
-  },
-  "home.119": {
-   "page": "home",
-   "tag": "p",
-   "text": "See booking status and estimated arrival updates; no live location tracking."
-  },
-  "home.120": {
-   "page": "home",
-   "tag": "b",
-   "text": "Patient workspace"
-  },
-  "home.121": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Booking chat"
-  },
-  "home.122": {
-   "page": "home",
-   "tag": "p",
-   "text": "Exchange supported messages with the patient, associate or admin around a booking."
-  },
-  "home.123": {
-   "page": "home",
-   "tag": "b",
-   "text": "Patient workspace"
-  },
-  "home.124": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Cancel a booking"
-  },
-  "home.125": {
-   "page": "home",
-   "tag": "p",
-   "text": "Cancel eligible bookings through the booking workflow."
-  },
-  "home.126": {
-   "page": "home",
-   "tag": "b",
-   "text": "Patient workspace"
-  },
-  "home.127": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Reschedule a booking"
-  },
-  "home.128": {
-   "page": "home",
-   "tag": "p",
-   "text": "Request a new visit time within the booking policy; restricted requests go through Support."
-  },
-  "home.129": {
-   "page": "home",
-   "tag": "b",
-   "text": "Patient workspace"
-  },
-  "home.130": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Repeat a previous booking"
-  },
-  "home.131": {
-   "page": "home",
-   "tag": "p",
-   "text": "Start a new booking using details from a completed paid booking."
-  },
-  "home.132": {
-   "page": "home",
-   "tag": "b",
-   "text": "Patient workspace"
-  },
-  "home.133": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Visit handover notes"
-  },
-  "home.134": {
-   "page": "home",
-   "tag": "p",
-   "text": "Read the associate's non-medical handover note after the visit."
-  },
-  "home.135": {
-   "page": "home",
-   "tag": "b",
-   "text": "Patient workspace"
-  },
-  "home.136": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Emergency assistance requests"
-  },
-  "home.137": {
-   "page": "home",
-   "tag": "p",
-   "text": "Submit an emergency-related assistance request and view its status/history."
-  },
-  "home.138": {
-   "page": "home",
-   "tag": "b",
-   "text": "Patient workspace"
-  },
-  "home.139": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Ambulance request to Admin"
-  },
-  "home.140": {
-   "page": "home",
-   "tag": "p",
-   "text": "Request an ambulance; the admin team contacts the requester and confirms availability."
-  },
-  "home.141": {
-   "page": "home",
-   "tag": "b",
-   "text": "Patient workspace"
-  },
-  "home.142": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Safety and incident report"
-  },
-  "home.143": {
-   "page": "home",
-   "tag": "p",
-   "text": "Submit a safety/incident report and review your submitted reports."
-  },
-  "home.144": {
-   "page": "home",
-   "tag": "b",
-   "text": "Patient workspace"
-  },
-  "home.145": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Private document vault"
-  },
-  "home.146": {
-   "page": "home",
-   "tag": "p",
-   "text": "Upload, preview and delete reports, prescriptions, insurance, identity and other documents."
-  },
-  "home.147": {
-   "page": "home",
-   "tag": "b",
-   "text": "Patient workspace"
-  },
-  "home.148": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Document expiry reminders"
-  },
-  "home.149": {
-   "page": "home",
-   "tag": "p",
-   "text": "Receive local reminders ahead of saved document expiry dates."
-  },
-  "home.150": {
-   "page": "home",
-   "tag": "b",
-   "text": "Patient workspace"
-  },
-  "home.151": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Booking reminders"
-  },
-  "home.152": {
-   "page": "home",
-   "tag": "p",
-   "text": "Receive upcoming visit reminders, including 24-hour and 2-hour reminders when enabled."
-  },
-  "home.153": {
-   "page": "home",
-   "tag": "b",
-   "text": "Patient workspace"
-  },
-  "home.154": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Notification centre and preferences"
-  },
-  "home.155": {
-   "page": "home",
-   "tag": "p",
-   "text": "View, delete and mark notifications read; control push, booking, chat and announcement preferences."
-  },
-  "home.156": {
-   "page": "home",
-   "tag": "b",
-   "text": "Patient workspace"
-  },
-  "home.157": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Referral rewards balance"
-  },
-  "home.158": {
-   "page": "home",
-   "tag": "p",
-   "text": "Review referral activity and eligible reward/commission balance."
-  },
-  "home.159": {
-   "page": "home",
-   "tag": "b",
-   "text": "Patient workspace"
-  },
-  "home.160": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Use rewards on a booking"
-  },
-  "home.161": {
-   "page": "home",
-   "tag": "p",
-   "text": "Apply eligible referral reward balance or donation coupons during booking checkout."
-  },
-  "home.162": {
-   "page": "home",
-   "tag": "b",
-   "text": "Patient workspace"
-  },
-  "home.163": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Donate rewards"
-  },
-  "home.164": {
-   "page": "home",
-   "tag": "p",
-   "text": "Create donations from eligible referral reward or coupon commission balances."
-  },
-  "home.165": {
-   "page": "home",
-   "tag": "b",
-   "text": "Patient workspace"
-  },
-  "home.166": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Withdrawal request"
-  },
-  "home.167": {
-   "page": "home",
-   "tag": "p",
-   "text": "Request withdrawal of eligible reward/commission balances under the applicable rules."
-  },
-  "home.168": {
-   "page": "home",
-   "tag": "b",
-   "text": "Patient workspace"
-  },
-  "home.169": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Donation thank-you cards"
-  },
-  "home.170": {
-   "page": "home",
-   "tag": "p",
-   "text": "View thank-you messages associated with eligible donations."
-  },
-  "home.171": {
-   "page": "home",
-   "tag": "b",
-   "text": "Patient workspace"
-  },
-  "home.172": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Edit profile and language"
-  },
-  "home.173": {
-   "page": "home",
-   "tag": "p",
-   "text": "Update personal profile details, address and English/Hindi app language."
-  },
-  "home.174": {
-   "page": "home",
-   "tag": "b",
-   "text": "Patient workspace"
-  },
-  "home.175": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Account privacy and deletion"
-  },
-  "home.176": {
-   "page": "home",
-   "tag": "p",
-   "text": "Review privacy information and request permanent account deletion, subject to pending obligations."
-  },
-  "home.177": {
-   "page": "home",
-   "tag": "b",
-   "text": "Patient workspace"
-  },
-  "home.178": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Help and support tickets"
-  },
-  "home.179": {
-   "page": "home",
-   "tag": "p",
-   "text": "Contact support by phone/WhatsApp or create a ticket, reply and follow its status."
-  },
-  "home.180": {
-   "page": "home",
-   "tag": "b",
-   "text": "Patient workspace"
-  },
-  "home.181": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Care Associate workspace"
-  },
-  "home.182": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Associate onboarding and identity"
-  },
-  "home.183": {
-   "page": "home",
-   "tag": "p",
-   "text": "Register with required details, masked Aadhaar upload and UPI information."
-  },
-  "home.184": {
-   "page": "home",
-   "tag": "b",
-   "text": "Associate workspace"
-  },
-  "home.185": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Profile and verification status"
-  },
-  "home.186": {
-   "page": "home",
-   "tag": "p",
-   "text": "View profile and identity verification status; update permitted details."
-  },
-  "home.187": {
-   "page": "home",
-   "tag": "b",
-   "text": "Associate workspace"
-  },
-  "home.188": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Hospital coverage management"
-  },
-  "home.189": {
-   "page": "home",
-   "tag": "p",
-   "text": "Add and maintain the hospitals and cities you cover; no live location is used for matching."
-  },
-  "home.190": {
-   "page": "home",
-   "tag": "b",
-   "text": "Associate workspace"
-  },
-  "home.191": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Service-category job matching"
-  },
-  "home.192": {
-   "page": "home",
-   "tag": "p",
-   "text": "See eligible paid requests matched to your approved city and hospital coverage."
-  },
-  "home.193": {
-   "page": "home",
-   "tag": "b",
-   "text": "Associate workspace"
-  },
-  "home.194": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Open jobs"
-  },
-  "home.195": {
-   "page": "home",
-   "tag": "p",
-   "text": "Review available paid requests and open job details."
-  },
-  "home.196": {
-   "page": "home",
-   "tag": "b",
-   "text": "Associate workspace"
-  },
-  "home.197": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Accept a job"
-  },
-  "home.198": {
-   "page": "home",
-   "tag": "p",
-   "text": "Accept an eligible request when verified and available."
-  },
-  "home.199": {
-   "page": "home",
-   "tag": "b",
-   "text": "Associate workspace"
-  },
-  "home.200": {
-   "page": "home",
-   "tag": "h3",
-   "text": "My jobs and booking history"
-  },
-  "home.201": {
-   "page": "home",
-   "tag": "p",
-   "text": "Review accepted jobs, booking status, duty details and completed work."
-  },
-  "home.202": {
-   "page": "home",
-   "tag": "b",
-   "text": "Associate workspace"
-  },
-  "home.203": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Availability control"
-  },
-  "home.204": {
-   "page": "home",
-   "tag": "p",
-   "text": "Turn work availability on or off for new eligible requests."
-  },
-  "home.205": {
-   "page": "home",
-   "tag": "b",
-   "text": "Associate workspace"
-  },
-  "home.206": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Calendar and leave dates"
-  },
-  "home.207": {
-   "page": "home",
-   "tag": "p",
-   "text": "View upcoming commitments and mark leave/unavailable dates."
-  },
-  "home.208": {
-   "page": "home",
-   "tag": "b",
-   "text": "Associate workspace"
-  },
-  "home.209": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Mark on the way and ETA"
-  },
-  "home.210": {
-   "page": "home",
-   "tag": "p",
-   "text": "Send an on-the-way status and estimated arrival update without sharing live location."
-  },
-  "home.211": {
-   "page": "home",
-   "tag": "b",
-   "text": "Associate workspace"
-  },
-  "home.212": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Duty start and completion"
-  },
-  "home.213": {
-   "page": "home",
-   "tag": "p",
-   "text": "Record service start and end times and actual duty duration."
-  },
-  "home.214": {
-   "page": "home",
-   "tag": "b",
-   "text": "Associate workspace"
-  },
-  "home.215": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Visit task checklist"
-  },
-  "home.216": {
-   "page": "home",
-   "tag": "p",
-   "text": "Record arrival, identity confirmation, task completion, return of belongings and handover."
-  },
-  "home.217": {
-   "page": "home",
-   "tag": "b",
-   "text": "Associate workspace"
-  },
-  "home.218": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Digital handover"
-  },
-  "home.219": {
-   "page": "home",
-   "tag": "p",
-   "text": "Save the non-clinical task summary and items handed over for the patient/family."
-  },
-  "home.220": {
-   "page": "home",
-   "tag": "b",
-   "text": "Associate workspace"
-  },
-  "home.221": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Personal safety check-in/out"
-  },
-  "home.222": {
-   "page": "home",
-   "tag": "p",
-   "text": "Record duty safety check-in and check-out; this is not GPS tracking."
-  },
-  "home.223": {
-   "page": "home",
-   "tag": "b",
-   "text": "Associate workspace"
-  },
-  "home.224": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Booking communication"
-  },
-  "home.225": {
-   "page": "home",
-   "tag": "p",
-   "text": "Use supported booking chat and progress updates with patients/families."
-  },
-  "home.226": {
-   "page": "home",
-   "tag": "b",
-   "text": "Associate workspace"
-  },
-  "home.227": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Earnings dashboard"
-  },
-  "home.228": {
-   "page": "home",
-   "tag": "p",
-   "text": "Review associate earnings and completed service totals."
-  },
-  "home.229": {
-   "page": "home",
-   "tag": "b",
-   "text": "Associate workspace"
-  },
-  "home.230": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Payout statement export"
-  },
-  "home.231": {
-   "page": "home",
-   "tag": "p",
-   "text": "Share/export the earnings or payout statement."
-  },
-  "home.232": {
-   "page": "home",
-   "tag": "b",
-   "text": "Associate workspace"
-  },
-  "home.233": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Referral rewards"
-  },
-  "home.234": {
-   "page": "home",
-   "tag": "p",
-   "text": "Share your referral code and review eligible referral rewards and commission."
-  },
-  "home.235": {
-   "page": "home",
-   "tag": "b",
-   "text": "Associate workspace"
-  },
-  "home.236": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Reward donation and withdrawal"
-  },
-  "home.237": {
-   "page": "home",
-   "tag": "p",
-   "text": "Create eligible donation coupons or request withdrawal of available balances."
-  },
-  "home.238": {
-   "page": "home",
-   "tag": "b",
-   "text": "Associate workspace"
-  },
-  "home.239": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Care Associate training"
-  },
-  "home.240": {
-   "page": "home",
-   "tag": "p",
-   "text": "Read role, privacy, communication and safety lessons and complete knowledge quizzes."
-  },
-  "home.241": {
-   "page": "home",
-   "tag": "b",
-   "text": "Associate workspace"
-  },
-  "home.242": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Performance and reviews"
-  },
-  "home.243": {
-   "page": "home",
-   "tag": "p",
-   "text": "Review performance information, patient feedback and service ratings."
-  },
-  "home.244": {
-   "page": "home",
-   "tag": "b",
-   "text": "Associate workspace"
-  },
-  "home.245": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Notifications and preferences"
-  },
-  "home.246": {
-   "page": "home",
-   "tag": "p",
-   "text": "View booking/account alerts and manage push notification preferences."
-  },
-  "home.247": {
-   "page": "home",
-   "tag": "b",
-   "text": "Associate workspace"
-  },
-  "home.248": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Private document vault"
-  },
-  "home.249": {
-   "page": "home",
-   "tag": "p",
-   "text": "Upload and manage required certificates and other private documents."
-  },
-  "home.250": {
-   "page": "home",
-   "tag": "b",
-   "text": "Associate workspace"
-  },
-  "home.251": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Safety incident reporting"
-  },
-  "home.252": {
-   "page": "home",
-   "tag": "p",
-   "text": "Submit an incident report and review submitted reports."
-  },
-  "home.253": {
-   "page": "home",
-   "tag": "b",
-   "text": "Associate workspace"
-  },
-  "home.254": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Support centre"
-  },
-  "home.255": {
-   "page": "home",
-   "tag": "p",
-   "text": "Create support tickets, send replies and track ticket status."
-  },
-  "home.256": {
-   "page": "home",
-   "tag": "b",
-   "text": "Associate workspace"
-  },
-  "home.257": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Edit associate profile"
-  },
-  "home.258": {
-   "page": "home",
-   "tag": "p",
-   "text": "Update profile, address, language, UPI details and covered hospitals where permitted."
-  },
-  "home.259": {
-   "page": "home",
-   "tag": "b",
-   "text": "Associate workspace"
-  },
-  "home.260": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Admin & operations workspace"
-  },
-  "home.261": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Admin overview dashboard"
-  },
-  "home.262": {
-   "page": "home",
-   "tag": "p",
-   "text": "Review platform activity and operational summary."
-  },
-  "home.263": {
-   "page": "home",
-   "tag": "b",
-   "text": "Admin workspace"
-  },
-  "home.264": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Care Associate approvals"
-  },
-  "home.265": {
-   "page": "home",
-   "tag": "p",
-   "text": "Review new associate applications and identity documents before approval."
-  },
-  "home.266": {
-   "page": "home",
-   "tag": "b",
-   "text": "Admin workspace"
-  },
-  "home.267": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Identity document review"
-  },
-  "home.268": {
-   "page": "home",
-   "tag": "p",
-   "text": "Open submitted masked identity documents and approve or reject verification."
-  },
-  "home.269": {
-   "page": "home",
-   "tag": "b",
-   "text": "Admin workspace"
-  },
-  "home.270": {
-   "page": "home",
-   "tag": "h3",
-   "text": "User directory"
-  },
-  "home.271": {
-   "page": "home",
-   "tag": "p",
-   "text": "View patient and Care Associate accounts and their verification status."
-  },
-  "home.272": {
-   "page": "home",
-   "tag": "b",
-   "text": "Admin workspace"
-  },
-  "home.273": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Verify or revoke verification"
-  },
-  "home.274": {
-   "page": "home",
-   "tag": "p",
-   "text": "Approve eligible associates or revoke an existing verification decision."
-  },
-  "home.275": {
-   "page": "home",
-   "tag": "b",
-   "text": "Admin workspace"
-  },
-  "home.276": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Suspend and re-enable associates"
-  },
-  "home.277": {
-   "page": "home",
-   "tag": "p",
-   "text": "Suspend an associate account or restore access through admin review."
-  },
-  "home.278": {
-   "page": "home",
-   "tag": "b",
-   "text": "Admin workspace"
-  },
-  "home.279": {
-   "page": "home",
-   "tag": "h3",
-   "text": "All booking management"
-  },
-  "home.280": {
-   "page": "home",
-   "tag": "p",
-   "text": "Filter and review bookings across payment and service statuses."
-  },
-  "home.281": {
-   "page": "home",
-   "tag": "b",
-   "text": "Admin workspace"
-  },
-  "home.282": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Manual associate assignment"
-  },
-  "home.283": {
-   "page": "home",
-   "tag": "p",
-   "text": "Assign a booking to a verified, available associate by city and approved hospital coverage."
-  },
-  "home.284": {
-   "page": "home",
-   "tag": "b",
-   "text": "Admin workspace"
-  },
-  "home.285": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Unassign and return to queue"
-  },
-  "home.286": {
-   "page": "home",
-   "tag": "p",
-   "text": "Return an eligible assigned booking to the assignment queue."
-  },
-  "home.287": {
-   "page": "home",
-   "tag": "b",
-   "text": "Admin workspace"
-  },
-  "home.288": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Emergency and ambulance queue"
-  },
-  "home.289": {
-   "page": "home",
-   "tag": "p",
-   "text": "Review emergency/ambulance requests, call requesters, confirm or reject requests and close them."
-  },
-  "home.290": {
-   "page": "home",
-   "tag": "b",
-   "text": "Admin workspace"
-  },
-  "home.291": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Incident management"
-  },
-  "home.292": {
-   "page": "home",
-   "tag": "p",
-   "text": "Investigate, resolve or dismiss submitted safety incidents."
-  },
-  "home.293": {
-   "page": "home",
-   "tag": "b",
-   "text": "Admin workspace"
-  },
-  "home.294": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Support ticket queue"
-  },
-  "home.295": {
-   "page": "home",
-   "tag": "p",
-   "text": "Review customer tickets, reply, change status and resolve support requests."
-  },
-  "home.296": {
-   "page": "home",
-   "tag": "b",
-   "text": "Admin workspace"
-  },
-  "home.297": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Document review queue"
-  },
-  "home.298": {
-   "page": "home",
-   "tag": "p",
-   "text": "Review associate documents and record approval/rejection with notes."
-  },
-  "home.299": {
-   "page": "home",
-   "tag": "b",
-   "text": "Admin workspace"
-  },
-  "home.300": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Service catalogue controls"
-  },
-  "home.301": {
-   "page": "home",
-   "tag": "p",
-   "text": "Edit customer-facing service names, descriptions, visibility and sort order."
-  },
-  "home.302": {
-   "page": "home",
-   "tag": "b",
-   "text": "Admin workspace"
-  },
-  "home.303": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Finance dashboard"
-  },
-  "home.304": {
-   "page": "home",
-   "tag": "p",
-   "text": "Review booking totals, refunds, platform fees and associate net amounts."
-  },
-  "home.305": {
-   "page": "home",
-   "tag": "b",
-   "text": "Admin workspace"
-  },
-  "home.306": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Cashfree refund requests"
-  },
-  "home.307": {
-   "page": "home",
-   "tag": "p",
-   "text": "Request refunds and sync refund status with the payment provider."
-  },
-  "home.308": {
-   "page": "home",
-   "tag": "b",
-   "text": "Admin workspace"
-  },
-  "home.309": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Associate payout management"
-  },
-  "home.310": {
-   "page": "home",
-   "tag": "p",
-   "text": "Create and manage associate payout records and transfer references."
-  },
-  "home.311": {
-   "page": "home",
-   "tag": "b",
-   "text": "Admin workspace"
-  },
-  "home.312": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Payout reconciliation"
-  },
-  "home.313": {
-   "page": "home",
-   "tag": "p",
-   "text": "Review gross collections, refunds, platform fees, associate net and payout status."
-  },
-  "home.314": {
-   "page": "home",
-   "tag": "b",
-   "text": "Admin workspace"
-  },
-  "home.315": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Referral and incentive ledger"
-  },
-  "home.316": {
-   "page": "home",
-   "tag": "p",
-   "text": "Qualify referrals, set approved rewards and record payout completion."
-  },
-  "home.317": {
-   "page": "home",
-   "tag": "b",
-   "text": "Admin workspace"
-  },
-  "home.318": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Reward withdrawal approvals"
-  },
-  "home.319": {
-   "page": "home",
-   "tag": "p",
-   "text": "Review and approve/reject reward or commission withdrawal requests."
-  },
-  "home.320": {
-   "page": "home",
-   "tag": "b",
-   "text": "Admin workspace"
-  },
-  "home.321": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Operational reports"
-  },
-  "home.322": {
-   "page": "home",
-   "tag": "p",
-   "text": "Generate filtered operational reports and export/share CSV files."
-  },
-  "home.323": {
-   "page": "home",
-   "tag": "b",
-   "text": "Admin workspace"
-  },
-  "home.324": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Attendance reports"
-  },
-  "home.325": {
-   "page": "home",
-   "tag": "p",
-   "text": "Export associate attendance/duty records as CSV."
-  },
-  "home.326": {
-   "page": "home",
-   "tag": "b",
-   "text": "Admin workspace"
-  },
-  "home.327": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Push notification delivery audit"
-  },
-  "home.328": {
-   "page": "home",
-   "tag": "p",
-   "text": "Review recent push gateway delivery outcomes and failures."
-  },
-  "home.329": {
-   "page": "home",
-   "tag": "b",
-   "text": "Admin workspace"
-  },
-  "home.330": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Notification centre"
-  },
-  "home.331": {
-   "page": "home",
-   "tag": "p",
-   "text": "Review admin notifications and mark alerts read."
-  },
-  "home.332": {
-   "page": "home",
-   "tag": "b",
-   "text": "Admin workspace"
-  },
-  "home.333": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Admin staff access control"
-  },
-  "home.334": {
-   "page": "home",
-   "tag": "p",
-   "text": "Create restricted admin staff accounts and configure granular permissions."
-  },
-  "home.335": {
-   "page": "home",
-   "tag": "b",
-   "text": "Admin workspace"
-  },
-  "home.336": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Admin audit trail"
-  },
-  "home.337": {
-   "page": "home",
-   "tag": "p",
-   "text": "Review administrative actions and audit log entries."
-  },
-  "home.338": {
-   "page": "home",
-   "tag": "b",
-   "text": "Admin workspace"
-  },
-  "home.339": {
-   "page": "home",
-   "tag": "h3",
-   "text": "App crash diagnostics"
-  },
-  "home.340": {
-   "page": "home",
-   "tag": "p",
-   "text": "Review redacted client render/crash diagnostics and component stacks."
-  },
-  "home.341": {
-   "page": "home",
-   "tag": "b",
-   "text": "Admin workspace"
-  },
-  "home.342": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Admin profile and account"
-  },
-  "home.343": {
-   "page": "home",
-   "tag": "p",
-   "text": "View and manage administrator account profile and sign-in session."
-  },
-  "home.344": {
-   "page": "home",
-   "tag": "b",
-   "text": "Admin workspace"
-  },
-  "home.345": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Shared platform, trust & support"
-  },
-  "home.346": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Email OTP authentication"
-  },
-  "home.347": {
-   "page": "home",
-   "tag": "p",
-   "text": "Register and sign in using email verification; admin has a separate secure login."
-  },
-  "home.348": {
-   "page": "home",
-   "tag": "b",
-   "text": "Learn more"
-  },
-  "home.349": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Role-based workspaces"
-  },
-  "home.350": {
-   "page": "home",
-   "tag": "p",
-   "text": "Separate Patient, Care Associate and Admin navigation and permissions."
-  },
-  "home.351": {
-   "page": "home",
-   "tag": "b",
-   "text": "Learn more"
-  },
-  "home.352": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Secure online payment verification"
-  },
-  "home.353": {
-   "page": "home",
-   "tag": "p",
-   "text": "Server-side payment verification before a booking is treated as paid/confirmed."
-  },
-  "home.354": {
-   "page": "home",
-   "tag": "b",
-   "text": "Learn more"
-  },
-  "home.355": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Push notifications"
-  },
-  "home.356": {
-   "page": "home",
-   "tag": "p",
-   "text": "Register device notifications and control supported notification preferences."
-  },
-  "home.357": {
-   "page": "home",
-   "tag": "b",
-   "text": "Learn more"
-  },
-  "home.358": {
-   "page": "home",
-   "tag": "h3",
-   "text": "English and Hindi language"
-  },
-  "home.359": {
-   "page": "home",
-   "tag": "p",
-   "text": "Choose the supported app language from profile settings."
-  },
-  "home.360": {
-   "page": "home",
-   "tag": "b",
-   "text": "Learn more"
-  },
-  "home.361": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Privacy and data controls"
-  },
-  "home.362": {
-   "page": "home",
-   "tag": "p",
-   "text": "Manage private records and account-linked data with role-based access."
-  },
-  "home.363": {
-   "page": "home",
-   "tag": "b",
-   "text": "Learn more"
-  },
-  "home.364": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Non-medical service boundary"
-  },
-  "home.365": {
-   "page": "home",
-   "tag": "p",
-   "text": "Care Associates assist with hospital errands and coordination, not medical diagnosis or treatment."
-  },
-  "home.366": {
-   "page": "home",
-   "tag": "b",
-   "text": "Learn more"
-  },
-  "home.367": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Community support initiative"
-  },
-  "home.368": {
-   "page": "home",
-   "tag": "p",
-   "text": "Read about volunteers, direct blood donor connections and direct patient-support connections."
-  },
-  "home.369": {
-   "page": "home",
-   "tag": "b",
-   "text": "Learn more"
-  },
-  "home.370": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Phone and WhatsApp help"
-  },
-  "home.371": {
-   "page": "home",
-   "tag": "p",
-   "text": "Contact the support team using the published phone and WhatsApp channels."
-  },
-  "home.372": {
-   "page": "home",
-   "tag": "b",
-   "text": "Learn more"
-  },
-  "home.373": {
-   "page": "home",
-   "tag": "p",
-   "text": "Feature directory source: current Android app screens and connected backend workflows. Access depends on sign-in, account role, permissions, verification and service availability. The web portal now includes core booking, family, document, support, visit, training, availability, rewards and admin workflows. Some device-specific and advanced operations remain available only in the mobile app. Associate matching uses approved city/hospital coverage and service eligibility. Live GPS/location tracking is not offered. Care Associate does not collect or hold public donations."
-  },
-  "home.374": {
    "page": "home",
    "tag": "h2",
    "text": "Need help at a hospital?"
   },
-  "home.375": {
+  "home.116": {
    "page": "home",
    "tag": "p",
-   "text": "Book online or call us."
+   "text": "Book online or call us. India Support: +91 89220 96699 · USA/NRI Support: +1 917 909 4940."
   },
-  "home.376": {
+  "home.117": {
    "page": "home",
    "tag": "a",
    "text": "Book an associate"
   },
-  "home.377": {
+  "home.118": {
    "page": "home",
    "tag": "a",
    "text": "Call +91 89220 96699"
   },
-  "home.378": {
+  "home.119": {
    "page": "home",
    "tag": "a",
    "text": "WhatsApp us"
   },
-  "home.379": {
+  "home.120": {
    "page": "home",
    "tag": "a",
-   "text": "Call +1 917 909 4940"
+   "text": "International / NRI line · +1 917 909 4940"
   },
   "how-it-works.1": {
    "page": "how-it-works",
@@ -3241,7 +3683,7 @@
   "how-it-works.10": {
    "page": "how-it-works",
    "tag": "li",
-   "text": "Emergency? Call 112. Do not book."
+   "text": "Ambulance request? Call +91 89220 96699 to confirm availability. For an immediate life-threatening emergency, call 112."
   },
   "how-it-works.11": {
    "page": "how-it-works",
@@ -3257,6 +3699,556 @@
    "page": "how-it-works",
    "tag": "a",
    "text": "Continue to booking →"
+  },
+  "privacy-policy.1": {
+   "page": "privacy-policy",
+   "tag": "div",
+   "text": "Your information, handled responsibly"
+  },
+  "privacy-policy.2": {
+   "page": "privacy-policy",
+   "tag": "h1",
+   "text": "Privacy Policy"
+  },
+  "privacy-policy.3": {
+   "page": "privacy-policy",
+   "tag": "p",
+   "text": "Understand what information Care Associate uses, why it is needed and the choices available to you."
+  },
+  "privacy-policy.4": {
+   "page": "privacy-policy",
+   "tag": "p",
+   "text": "Care Associate · Last updated: 4 December 2026"
+  },
+  "privacy-policy.5": {
+   "page": "privacy-policy",
+   "tag": "strong",
+   "text": "Privacy at a glance"
+  },
+  "privacy-policy.6": {
+   "page": "privacy-policy",
+   "tag": "p",
+   "text": "We do not sell personal information. Share only what is needed for a booking, and contact us to request access, correction or deletion of eligible information."
+  },
+  "privacy-policy.7": {
+   "page": "privacy-policy",
+   "tag": "a",
+   "text": "Privacy support"
+  },
+  "privacy-policy.8": {
+   "page": "privacy-policy",
+   "tag": "h2",
+   "text": "1. Information we collect"
+  },
+  "privacy-policy.9": {
+   "page": "privacy-policy",
+   "tag": "strong",
+   "text": "Account and contact information:"
+  },
+  "privacy-policy.10": {
+   "page": "privacy-policy",
+   "tag": "strong",
+   "text": "Booking and care-coordination information:"
+  },
+  "privacy-policy.11": {
+   "page": "privacy-policy",
+   "tag": "strong",
+   "text": "Family profiles:"
+  },
+  "privacy-policy.12": {
+   "page": "privacy-policy",
+   "tag": "strong",
+   "text": "Care Associate information:"
+  },
+  "privacy-policy.13": {
+   "page": "privacy-policy",
+   "tag": "strong",
+   "text": "Payment information:"
+  },
+  "privacy-policy.14": {
+   "page": "privacy-policy",
+   "tag": "strong",
+   "text": "Device and notification information:"
+  },
+  "privacy-policy.15": {
+   "page": "privacy-policy",
+   "tag": "h2",
+   "text": "2. How we use information"
+  },
+  "privacy-policy.16": {
+   "page": "privacy-policy",
+   "tag": "li",
+   "text": "Create and manage accounts, verify email addresses and help protect accounts from misuse."
+  },
+  "privacy-policy.17": {
+   "page": "privacy-policy",
+   "tag": "li",
+   "text": "Arrange bookings, match patients with available Care Associates who cover the relevant hospital/service area, and coordinate care."
+  },
+  "privacy-policy.18": {
+   "page": "privacy-policy",
+   "tag": "li",
+   "text": "Process payments, confirm transactions, issue refunds where applicable and maintain transaction records."
+  },
+  "privacy-policy.19": {
+   "page": "privacy-policy",
+   "tag": "li",
+   "text": "Send service-related notifications, booking updates, verification messages and support communications."
+  },
+  "privacy-policy.20": {
+   "page": "privacy-policy",
+   "tag": "li",
+   "text": "Verify Care Associates, prevent fraud, investigate incidents, enforce our terms and comply with legal obligations."
+  },
+  "privacy-policy.21": {
+   "page": "privacy-policy",
+   "tag": "li",
+   "text": "Maintain, secure, troubleshoot and improve the Service."
+  },
+  "privacy-policy.22": {
+   "page": "privacy-policy",
+   "tag": "h2",
+   "text": "3. When we share information"
+  },
+  "privacy-policy.23": {
+   "page": "privacy-policy",
+   "tag": "p",
+   "text": "We do not sell your personal information. We share information only as reasonably necessary for the Service and the purposes described in this policy:"
+  },
+  "privacy-policy.24": {
+   "page": "privacy-policy",
+   "tag": "strong",
+   "text": "Patients and Care Associates:"
+  },
+  "privacy-policy.25": {
+   "page": "privacy-policy",
+   "tag": "strong",
+   "text": "Service providers:"
+  },
+  "privacy-policy.26": {
+   "page": "privacy-policy",
+   "tag": "strong",
+   "text": "Legal and safety reasons:"
+  },
+  "privacy-policy.27": {
+   "page": "privacy-policy",
+   "tag": "strong",
+   "text": "Business changes:"
+  },
+  "privacy-policy.28": {
+   "page": "privacy-policy",
+   "tag": "h2",
+   "text": "4. Third-party services"
+  },
+  "privacy-policy.29": {
+   "page": "privacy-policy",
+   "tag": "p",
+   "text": "The Service may rely on providers such as Cashfree for payments, Firebase/Google and Expo services for app infrastructure or push notifications, Cloudinary for protected document storage, and email, database or hosting providers. Their handling of information is governed by their respective policies. Payment credentials such as card details and UPI PIN are handled by the payment provider, not stored by us as part of this policy."
+  },
+  "privacy-policy.30": {
+   "page": "privacy-policy",
+   "tag": "h2",
+   "text": "5. Sensitive information and consent"
+  },
+  "privacy-policy.31": {
+   "page": "privacy-policy",
+   "tag": "p",
+   "text": "Medical reports, prescriptions, insurance papers and identity documents may contain sensitive personal information. Please submit only information needed for the requested service and only for yourself or another person where you are authorised to do so. Before submitting information about another person, obtain their permission or act under valid legal authority. You may withdraw consent for future processing by contacting us; withdrawal does not affect processing already carried out or records we must retain under law."
+  },
+  "privacy-policy.32": {
+   "page": "privacy-policy",
+   "tag": "p",
+   "text": "We aim to provide clear notices about the purpose of each collection and limit access to personnel and service providers who need the information to deliver, secure or support the Service. Do not upload unrelated medical records or share OTPs, passwords or payment PINs."
+  },
+  "privacy-policy.33": {
+   "page": "privacy-policy",
+   "tag": "h2",
+   "text": "6. Data retention"
+  },
+  "privacy-policy.34": {
+   "page": "privacy-policy",
+   "tag": "p",
+   "text": "We retain personal information for as long as reasonably necessary to provide the Service, maintain accounts and bookings, handle support or disputes, protect safety, and meet legal, tax, accounting or regulatory requirements. After care is completed, we aim to delete or anonymise eligible personal information within 30 days where feasible. Certain booking, payment, safety, verification or legally required records may be retained for longer periods. Backups and records held by service providers may take additional time to expire in accordance with their retention cycles."
+  },
+  "privacy-policy.35": {
+   "page": "privacy-policy",
+   "tag": "h2",
+   "text": "7. Your choices and privacy requests"
+  },
+  "privacy-policy.36": {
+   "page": "privacy-policy",
+   "tag": "p",
+   "text": "You can keep your account details updated through the app where those controls are available. You may manage notification permissions through your device settings. You may request access, correction or deletion of personal information by contacting us at the email below."
+  },
+  "privacy-policy.37": {
+   "page": "privacy-policy",
+   "tag": "p",
+   "text": "The app provides an account-deletion flow. Before deleting an account, active bookings may need to be completed or cancelled and linked family profiles may need to be selected for deletion. We will delete or anonymise eligible account-linked personal information, including private uploaded documents, subject to records we are required or permitted to retain by law, for payment/accounting purposes, or to resolve disputes and safety matters."
+  },
+  "privacy-policy.38": {
+   "page": "privacy-policy",
+   "tag": "h2",
+   "text": "8. Security"
+  },
+  "privacy-policy.39": {
+   "page": "privacy-policy",
+   "tag": "p",
+   "text": "We use reasonable technical and organisational safeguards intended to protect information, including access controls and protected handling of sensitive uploaded documents. No internet transmission or storage system can be guaranteed to be completely secure. Please keep your device secure and never share verification codes, passwords or payment PINs."
+  },
+  "privacy-policy.40": {
+   "page": "privacy-policy",
+   "tag": "h2",
+   "text": "9. Children's and family information"
+  },
+  "privacy-policy.41": {
+   "page": "privacy-policy",
+   "tag": "p",
+   "text": "The Service may allow a user to create family profiles or arrange care for another person. Please provide another person's information only when you are authorised to do so and share only what is necessary. A parent or lawful guardian should make decisions and provide information for a child where required by applicable law. If you believe a child’s information has been provided without appropriate authorisation, contact us."
+  },
+  "privacy-policy.42": {
+   "page": "privacy-policy",
+   "tag": "h2",
+   "text": "10. Changes to this policy"
+  },
+  "privacy-policy.43": {
+   "page": "privacy-policy",
+   "tag": "p",
+   "text": "We may update this Privacy Policy as the Service or applicable requirements change. We will post the updated version on this page and revise the \"Last updated\" date. Your continued use of the Service after an update means the updated policy will apply to subsequent use."
+  },
+  "privacy-policy.44": {
+   "page": "privacy-policy",
+   "tag": "h2",
+   "text": "11. Grievance and privacy contact"
+  },
+  "privacy-policy.45": {
+   "page": "privacy-policy",
+   "tag": "p",
+   "text": "For privacy questions, requests to access, correct or erase eligible data, consent withdrawal, or complaints about personal-data handling, contact:"
+  },
+  "privacy-policy.46": {
+   "page": "privacy-policy",
+   "tag": "strong",
+   "text": "Care Associate – Privacy & Grievance Support"
+  },
+  "privacy-policy.47": {
+   "page": "privacy-policy",
+   "tag": "a",
+   "text": "ersharaddubey@gmail.com"
+  },
+  "privacy-policy.48": {
+   "page": "privacy-policy",
+   "tag": "p",
+   "text": "This policy is an operational privacy notice, not legal advice or a certification of compliance. Final data-processing practices, consent flows, retention periods and grievance procedures should be reviewed by qualified Indian counsel under the Digital Personal Data Protection Act, 2023 and applicable rules before production reliance."
+  },
+  "referrals.1": {
+   "page": "referrals",
+   "tag": "div",
+   "text": "GROW THE CARE COMMUNITY"
+  },
+  "referrals.2": {
+   "page": "referrals",
+   "tag": "h1",
+   "text": "Invite someone who could use a helping hand."
+  },
+  "referrals.3": {
+   "page": "referrals",
+   "tag": "p",
+   "text": "Share your referral code with friends and family. Your account records referral activity and any eligible reward after the required verification steps."
+  },
+  "referrals.4": {
+   "page": "referrals",
+   "tag": "a",
+   "text": "View my referral code"
+  },
+  "referrals.5": {
+   "page": "referrals",
+   "tag": "a",
+   "text": "Explore Rewards"
+  },
+  "referrals.6": {
+   "page": "referrals",
+   "tag": "span",
+   "text": "Share responsibly. No spam."
+  },
+  "referrals.7": {
+   "page": "referrals",
+   "tag": "span",
+   "text": "THREE SIMPLE STEPS"
+  },
+  "referrals.8": {
+   "page": "referrals",
+   "tag": "h2",
+   "text": "How referrals work"
+  },
+  "referrals.9": {
+   "page": "referrals",
+   "tag": "h3",
+   "text": "Find your code"
+  },
+  "referrals.10": {
+   "page": "referrals",
+   "tag": "p",
+   "text": "Sign in to the Referrals section of your dashboard to view your personal referral code."
+  },
+  "referrals.11": {
+   "page": "referrals",
+   "tag": "h3",
+   "text": "Share with a friend"
+  },
+  "referrals.12": {
+   "page": "referrals",
+   "tag": "p",
+   "text": "Send the code to someone who wants to create a Care Associate account. They enter it during registration."
+  },
+  "referrals.13": {
+   "page": "referrals",
+   "tag": "h3",
+   "text": "Check qualification"
+  },
+  "referrals.14": {
+   "page": "referrals",
+   "tag": "p",
+   "text": "Referral activity and any eligible reward appear in your account after the required verification and programme conditions are met."
+  },
+  "referrals.15": {
+   "page": "referrals",
+   "tag": "h2",
+   "text": "Current programme note"
+  },
+  "referrals.16": {
+   "page": "referrals",
+   "tag": "p",
+   "text": "The current programme describes a ₹25 reward for the referrer after an eligible referred registration completes email verification. The referred friend does not receive a separate cash reward under this rule. Eligibility and amounts are governed by the programme terms shown in your account and may be updated."
+  },
+  "referrals.17": {
+   "page": "referrals",
+   "tag": "a",
+   "text": "View Rewards"
+  },
+  "referrals.18": {
+   "page": "referrals",
+   "tag": "a",
+   "text": "Donate eligible rewards"
+  },
+  "refund-cancellation.1": {
+   "page": "refund-cancellation",
+   "tag": "div",
+   "text": "Clear booking and payment guidance"
+  },
+  "refund-cancellation.2": {
+   "page": "refund-cancellation",
+   "tag": "h1",
+   "text": "Refund & Cancellation Policy"
+  },
+  "refund-cancellation.3": {
+   "page": "refund-cancellation",
+   "tag": "p",
+   "text": "Understand how to request cancellation, rescheduling or a refund for a Care Associate booking."
+  },
+  "refund-cancellation.4": {
+   "page": "refund-cancellation",
+   "tag": "p",
+   "text": "Care Associate · Draft for legal review · Last updated: 4 December 2026"
+  },
+  "refund-cancellation.5": {
+   "page": "refund-cancellation",
+   "tag": "strong",
+   "text": "Need help with a booking?"
+  },
+  "refund-cancellation.6": {
+   "page": "refund-cancellation",
+   "tag": "p",
+   "text": "Contact our support team with your booking reference. Never share OTPs, passwords, card details or UPI PINs."
+  },
+  "refund-cancellation.7": {
+   "page": "refund-cancellation",
+   "tag": "a",
+   "text": "Call India Support"
+  },
+  "refund-cancellation.8": {
+   "page": "refund-cancellation",
+   "tag": "a",
+   "text": "WhatsApp Support"
+  },
+  "refund-cancellation.9": {
+   "page": "refund-cancellation",
+   "tag": "p",
+   "text": "This policy explains how to request cancellation, rescheduling or a refund for a Care Associate booking. Booking-specific cancellation terms and any applicable fee shown at checkout form part of the request."
+  },
+  "refund-cancellation.10": {
+   "page": "refund-cancellation",
+   "tag": "h2",
+   "text": "1. Before cancelling"
+  },
+  "refund-cancellation.11": {
+   "page": "refund-cancellation",
+   "tag": "p",
+   "text": "Review the booking status and cancellation terms shown in your account. Some bookings may already have an associate assigned or work underway, which can affect the amount eligible for refund."
+  },
+  "refund-cancellation.12": {
+   "page": "refund-cancellation",
+   "tag": "h2",
+   "text": "2. How to request cancellation"
+  },
+  "refund-cancellation.13": {
+   "page": "refund-cancellation",
+   "tag": "a",
+   "text": "+91 89220 96699"
+  },
+  "refund-cancellation.14": {
+   "page": "refund-cancellation",
+   "tag": "a",
+   "text": "WhatsApp"
+  },
+  "refund-cancellation.15": {
+   "page": "refund-cancellation",
+   "tag": "h2",
+   "text": "3. Refund review"
+  },
+  "refund-cancellation.16": {
+   "page": "refund-cancellation",
+   "tag": "p",
+   "text": "Refund eligibility is assessed against booking status, work already performed, payment confirmation and cancellation terms disclosed before payment. If approved, a refund is initiated through the original payment channel where supported. The payment provider and bank may take additional time to reflect the credit. We will share the status through the contact details associated with the booking."
+  },
+  "refund-cancellation.17": {
+   "page": "refund-cancellation",
+   "tag": "h2",
+   "text": "4. Duplicate or failed payments"
+  },
+  "refund-cancellation.18": {
+   "page": "refund-cancellation",
+   "tag": "p",
+   "text": "If your account shows a failed or pending booking but your bank/payment provider shows a debit, contact support with the payment/order reference and booking reference. Never share your card PIN, CVV, UPI PIN or OTP."
+  },
+  "refund-cancellation.19": {
+   "page": "refund-cancellation",
+   "tag": "h2",
+   "text": "5. Rescheduling"
+  },
+  "refund-cancellation.20": {
+   "page": "refund-cancellation",
+   "tag": "p",
+   "text": "Rescheduling depends on associate and hospital availability. Submit the request through your account or contact support. A reschedule is not confirmed until accepted and shown in your booking."
+  },
+  "refund-cancellation.21": {
+   "page": "refund-cancellation",
+   "tag": "h2",
+   "text": "6. Contact"
+  },
+  "refund-cancellation.22": {
+   "page": "refund-cancellation",
+   "tag": "a",
+   "text": "+91 89220 96699"
+  },
+  "refund-cancellation.23": {
+   "page": "refund-cancellation",
+   "tag": "a",
+   "text": "Care Associate"
+  },
+  "refund-cancellation.24": {
+   "page": "refund-cancellation",
+   "tag": "a",
+   "text": "ersharaddubey@gmail.com"
+  },
+  "refund-cancellation.25": {
+   "page": "refund-cancellation",
+   "tag": "strong",
+   "text": "Important:"
+  },
+  "rewards.1": {
+   "page": "rewards",
+   "tag": "div",
+   "text": "MEMBER BENEFITS"
+  },
+  "rewards.2": {
+   "page": "rewards",
+   "tag": "h1",
+   "text": "Your eligible rewards, clearly explained."
+  },
+  "rewards.3": {
+   "page": "rewards",
+   "tag": "p",
+   "text": "Review referral reward balances and coupon commissions in your account. Available balances, qualification and withdrawal options are shown in your dashboard."
+  },
+  "rewards.4": {
+   "page": "rewards",
+   "tag": "a",
+   "text": "View my rewards"
+  },
+  "rewards.5": {
+   "page": "rewards",
+   "tag": "a",
+   "text": "How referrals work"
+  },
+  "rewards.6": {
+   "page": "rewards",
+   "tag": "span",
+   "text": "Transparent balances and activity."
+  },
+  "rewards.7": {
+   "page": "rewards",
+   "tag": "span",
+   "text": "YOUR REWARD ACCOUNT"
+  },
+  "rewards.8": {
+   "page": "rewards",
+   "tag": "h2",
+   "text": "What you can review"
+  },
+  "rewards.9": {
+   "page": "rewards",
+   "tag": "h3",
+   "text": "Referral reward balance"
+  },
+  "rewards.10": {
+   "page": "rewards",
+   "tag": "p",
+   "text": "Eligible reward credits earned from qualifying referrals, subject to the programme rules in effect."
+  },
+  "rewards.11": {
+   "page": "rewards",
+   "tag": "h3",
+   "text": "Coupon commission"
+  },
+  "rewards.12": {
+   "page": "rewards",
+   "tag": "p",
+   "text": "Commission balance and pending amounts are displayed separately so you can understand their status."
+  },
+  "rewards.13": {
+   "page": "rewards",
+   "tag": "h3",
+   "text": "Withdrawal requests"
+  },
+  "rewards.14": {
+   "page": "rewards",
+   "tag": "p",
+   "text": "Where withdrawal is enabled, submit a request and track its status and reference in your account."
+  },
+  "rewards.15": {
+   "page": "rewards",
+   "tag": "h2",
+   "text": "Reward eligibility"
+  },
+  "rewards.16": {
+   "page": "rewards",
+   "tag": "p",
+   "text": "Rewards are not guaranteed for every registration or booking. A qualifying referral must meet the verification and programme conditions shown in your account. Amounts and eligibility may change under published programme terms."
+  },
+  "rewards.17": {
+   "page": "rewards",
+   "tag": "p",
+   "text": "Care Associate does not promise a fixed reward for every booking. Please check the latest balance and terms in your dashboard before making a decision."
+  },
+  "rewards.18": {
+   "page": "rewards",
+   "tag": "a",
+   "text": "Use eligible rewards for a donation coupon"
+  },
+  "rewards.19": {
+   "page": "rewards",
+   "tag": "a",
+   "text": "Share your referral code"
   },
   "safety.1": {
    "page": "safety",
@@ -3351,12 +4343,12 @@
   "safety.19": {
    "page": "safety",
    "tag": "p",
-   "text": "Care Associate is not an emergency response provider. If someone has severe symptoms, is in immediate danger or needs urgent medical attention, contact the hospital emergency department or call 112 in India."
+   "text": "Care Associate helps arrange ambulance service. Call +91 89220 96699 to request a vehicle and confirm availability. This is not a real-time dispatch service. If someone has severe symptoms, is in immediate danger or needs urgent medical attention, contact the hospital emergency department or call 112 in India."
   },
   "safety.20": {
    "page": "safety",
    "tag": "p",
-   "text": "Do not wait for an associate booking or app response during an emergency. Personal and health information should be shared only with authorised people involved in care."
+   "text": "Do not wait for a booking or ambulance availability confirmation during a life-threatening emergency. Call 112 or contact the hospital emergency department immediately. Personal and health information should be shared only with authorised people involved in care. Review the Privacy Policy for data use, retention, correction and deletion requests."
   },
   "safety.21": {
    "page": "safety",
@@ -3456,7 +4448,7 @@
   "services.17": {
    "page": "services",
    "tag": "p",
-   "text": "Prescription-based pharmacy collection and handover to the designated family member."
+   "text": "Pickup is only against a valid prescription. We do not substitute medicines, advise on dosage or provide medical advice. Handover to the designated recipient is recorded."
   },
   "services.18": {
    "page": "services",
@@ -3476,7 +4468,7 @@
   "services.21": {
    "page": "services",
    "tag": "p",
-   "text": "Non-advisory help organising and submitting documents for hospital insurance processes."
+   "text": "Paperwork assistance only. Care Associate is not an insurer, TPA or government body; we cannot interpret policy coverage or guarantee an insurance/Ayushman approval."
   },
   "services.22": {
    "page": "services",
@@ -3510,48 +4502,228 @@
   },
   "services.28": {
    "page": "services",
-   "tag": "div",
-   "text": "Important boundaries"
+   "tag": "h3",
+   "text": "Ambulance service"
   },
   "services.29": {
    "page": "services",
-   "tag": "h2",
-   "text": "Support, not medical treatment."
+   "tag": "p",
+   "text": "Call our support team to request ambulance arrangements and confirm vehicle availability before relying on the service."
   },
   "services.30": {
    "page": "services",
-   "tag": "p",
-   "text": "Care Associates are not doctors, nurses or emergency responders through this service. They do not diagnose, prescribe, administer treatment or make clinical decisions."
+   "tag": "a",
+   "text": "Call +91 89220 96699"
   },
   "services.31": {
    "page": "services",
-   "tag": "li",
-   "text": "Medical decisions remain with qualified healthcare professionals."
+   "tag": "b",
+   "text": "Ambulance service availability"
   },
   "services.32": {
    "page": "services",
-   "tag": "li",
-   "text": "Tasks must follow hospital rules and patient/family instructions."
+   "tag": "a",
+   "text": "+91 89220 96699"
   },
   "services.33": {
    "page": "services",
-   "tag": "li",
-   "text": "Some requests may not be available at every hospital or time."
+   "tag": "div",
+   "text": "Important boundaries"
   },
   "services.34": {
    "page": "services",
    "tag": "h2",
-   "text": "Need help at a hospital?"
+   "text": "Support, not medical treatment."
   },
   "services.35": {
    "page": "services",
    "tag": "p",
-   "text": "Share the hospital, city, task and preferred time to start a request."
+   "text": "Care Associates are not doctors, nurses or emergency responders through this service. They do not diagnose, prescribe, administer treatment or make clinical decisions."
   },
   "services.36": {
    "page": "services",
+   "tag": "li",
+   "text": "Medical decisions remain with qualified healthcare professionals."
+  },
+  "services.37": {
+   "page": "services",
+   "tag": "li",
+   "text": "Tasks must follow hospital rules and patient/family instructions."
+  },
+  "services.38": {
+   "page": "services",
+   "tag": "li",
+   "text": "Some requests may not be available at every hospital or time."
+  },
+  "services.39": {
+   "page": "services",
+   "tag": "h2",
+   "text": "Need help at a hospital?"
+  },
+  "services.40": {
+   "page": "services",
+   "tag": "p",
+   "text": "Share the hospital, city, task and preferred time to start a request."
+  },
+  "services.41": {
+   "page": "services",
    "tag": "a",
    "text": "Book an associate →"
+  },
+  "terms.1": {
+   "page": "terms",
+   "tag": "div",
+   "text": "Clear expectations"
+  },
+  "terms.2": {
+   "page": "terms",
+   "tag": "h1",
+   "text": "Terms of Use"
+  },
+  "terms.3": {
+   "page": "terms",
+   "tag": "p",
+   "text": "Please read these terms before creating an account, placing a booking or using Care Associate."
+  },
+  "terms.4": {
+   "page": "terms",
+   "tag": "p",
+   "text": "Care Associate · Draft for legal review · Last updated: 4 December 2026"
+  },
+  "terms.5": {
+   "page": "terms",
+   "tag": "strong",
+   "text": "In short"
+  },
+  "terms.6": {
+   "page": "terms",
+   "tag": "p",
+   "text": "Care Associate coordinates non-medical hospital assistance. Bookings depend on availability, hospital access rules and associate coverage. It is not an emergency response or medical-care provider."
+  },
+  "terms.7": {
+   "page": "terms",
+   "tag": "a",
+   "text": "Read our safety guidance"
+  },
+  "terms.8": {
+   "page": "terms",
+   "tag": "a",
+   "text": "Privacy Policy"
+  },
+  "terms.9": {
+   "page": "terms",
+   "tag": "a",
+   "text": "Refund & Cancellation Policy"
+  },
+  "terms.10": {
+   "page": "terms",
+   "tag": "h2",
+   "text": "1. Non-medical service only"
+  },
+  "terms.11": {
+   "page": "terms",
+   "tag": "p",
+   "text": "Care Associates may help with queues, tokens, collection and handover of reports, prescription-based medicine pickup, non-clinical companionship, paperwork and coordination. They do not diagnose, prescribe, administer treatment, provide nursing or medical advice, make clinical decisions or replace hospital staff."
+  },
+  "terms.12": {
+   "page": "terms",
+   "tag": "h2",
+   "text": "2. No emergency response"
+  },
+  "terms.13": {
+   "page": "terms",
+   "tag": "p",
+   "text": "Care Associate helps arrange ambulance service on request. Call +91 89220 96699 to confirm vehicle availability; a request is not a real-time dispatch or a guarantee that a vehicle is available. In an immediate life-threatening emergency, contact the hospital emergency department or call 112."
+  },
+  "terms.14": {
+   "page": "terms",
+   "tag": "h2",
+   "text": "3. User responsibilities"
+  },
+  "terms.15": {
+   "page": "terms",
+   "tag": "li",
+   "text": "Provide accurate booking, hospital, contact and task information."
+  },
+  "terms.16": {
+   "page": "terms",
+   "tag": "li",
+   "text": "Obtain the patient's permission or other lawful authority before sharing another person's personal or health information."
+  },
+  "terms.17": {
+   "page": "terms",
+   "tag": "li",
+   "text": "Follow hospital rules and confirm the authorised recipient for documents, reports or medicines."
+  },
+  "terms.18": {
+   "page": "terms",
+   "tag": "li",
+   "text": "For medicine pickup, provide a valid prescription where required. We do not substitute medicines or advise on dosage."
+  },
+  "terms.19": {
+   "page": "terms",
+   "tag": "li",
+   "text": "Do not request clinical care, unlawful activity or tasks that create an unreasonable safety risk."
+  },
+  "terms.20": {
+   "page": "terms",
+   "tag": "h2",
+   "text": "4. Booking, availability and fees"
+  },
+  "terms.21": {
+   "page": "terms",
+   "tag": "p",
+   "text": "A booking is subject to service availability, hospital access rules, associate coverage and confirmation shown in the booking flow. Applicable service fees, taxes and transport charges must be reviewed in checkout before payment. A request or payment attempt alone does not mean an associate or ambulance has been assigned."
+  },
+  "terms.22": {
+   "page": "terms",
+   "tag": "h2",
+   "text": "5. Insurance and government schemes"
+  },
+  "terms.23": {
+   "page": "terms",
+   "tag": "p",
+   "text": "Care Associate is not an insurer, third-party administrator (TPA), hospital, government department or Ayushman Bharat authority. Any support is limited to non-advisory paperwork coordination. Coverage, eligibility and claim decisions belong to the relevant insurer, hospital or government authority."
+  },
+  "terms.24": {
+   "page": "terms",
+   "tag": "h2",
+   "text": "6. Payments and cancellations"
+  },
+  "terms.25": {
+   "page": "terms",
+   "tag": "a",
+   "text": "Refund & Cancellation Policy"
+  },
+  "terms.26": {
+   "page": "terms",
+   "tag": "h2",
+   "text": "7. Accounts and privacy"
+  },
+  "terms.27": {
+   "page": "terms",
+   "tag": "a",
+   "text": "Privacy Policy"
+  },
+  "terms.28": {
+   "page": "terms",
+   "tag": "h2",
+   "text": "8. Changes and contact"
+  },
+  "terms.29": {
+   "page": "terms",
+   "tag": "a",
+   "text": "ersharaddubey@gmail.com"
+  },
+  "terms.30": {
+   "page": "terms",
+   "tag": "a",
+   "text": "+91 89220 96699"
+  },
+  "terms.31": {
+   "page": "terms",
+   "tag": "strong",
+   "text": "Important:"
   }
  },
  "sliders": {
@@ -3577,11 +4749,55 @@
     "caption": "A patient companion stays with you or your family member during the visit."
    }
   ],
+  "community-support": [
+   {
+    "image": "/assets/slides/queue.svg",
+    "title": "Hospital visits, made easier",
+    "caption": "Trusted non-medical help for queues, reports, medicine pickup and companionship."
+   },
+   {
+    "image": "/assets/slides/reports.svg",
+    "title": "Reports and paperwork, handled",
+    "caption": "Collect reports, submit forms and follow admission or discharge steps."
+   },
+   {
+    "image": "/assets/slides/medicine.svg",
+    "title": "Medicine pickup, without the rush",
+    "caption": "A verified associate collects prescribed medicines and brings them to you."
+   },
+   {
+    "image": "/assets/slides/companion.svg",
+    "title": "Someone by your side",
+    "caption": "A patient companion stays with you or your family member during the visit."
+   }
+  ],
   "contact": [
    {
     "image": "/assets/slides/medicine.svg",
     "title": "We are here to help",
-    "caption": "Call, WhatsApp or write to us. Medical emergency? Call 112."
+    "caption": "Call our team to request ambulance arrangements and confirm availability. For immediate emergencies, call 112."
+   },
+   {
+    "image": "/assets/slides/reports.svg",
+    "title": "Reports and paperwork, handled",
+    "caption": "Collect reports, submit forms and follow admission or discharge steps."
+   },
+   {
+    "image": "/assets/slides/medicine.svg",
+    "title": "Medicine pickup, without the rush",
+    "caption": "A verified associate collects prescribed medicines and brings them to you."
+   },
+   {
+    "image": "/assets/slides/companion.svg",
+    "title": "Someone by your side",
+    "caption": "A patient companion stays with you or your family member during the visit."
+   }
+  ],
+  "donate": [
+   {
+    "image": "/assets/slides/queue.svg",
+    "title": "Hospital visits, made easier",
+    "caption": "Trusted non-medical help for queues, reports, medicine pickup and companionship."
    },
    {
     "image": "/assets/slides/reports.svg",
@@ -3604,6 +4820,28 @@
     "image": "/assets/slides/queue.svg",
     "title": "Answers to common questions",
     "caption": "Everything about booking, payment, safety and support."
+   },
+   {
+    "image": "/assets/slides/reports.svg",
+    "title": "Reports and paperwork, handled",
+    "caption": "Collect reports, submit forms and follow admission or discharge steps."
+   },
+   {
+    "image": "/assets/slides/medicine.svg",
+    "title": "Medicine pickup, without the rush",
+    "caption": "A verified associate collects prescribed medicines and brings them to you."
+   },
+   {
+    "image": "/assets/slides/companion.svg",
+    "title": "Someone by your side",
+    "caption": "A patient companion stays with you or your family member during the visit."
+   }
+  ],
+  "features": [
+   {
+    "image": "/assets/slides/queue.svg",
+    "title": "Hospital visits, made easier",
+    "caption": "Trusted non-medical help for queues, reports, medicine pickup and companionship."
    },
    {
     "image": "/assets/slides/reports.svg",
@@ -3665,7 +4903,29 @@
     "caption": "A patient companion stays with you or your family member during the visit."
    }
   ],
-  "home": [
+  "how-it-works": [
+   {
+    "image": "/assets/slides/reports.svg",
+    "title": "Book, pay, track",
+    "caption": "Choose the task, pay securely and follow every update in your account."
+   },
+   {
+    "image": "/assets/slides/reports.svg",
+    "title": "Reports and paperwork, handled",
+    "caption": "Collect reports, submit forms and follow admission or discharge steps."
+   },
+   {
+    "image": "/assets/slides/medicine.svg",
+    "title": "Medicine pickup, without the rush",
+    "caption": "A verified associate collects prescribed medicines and brings them to you."
+   },
+   {
+    "image": "/assets/slides/companion.svg",
+    "title": "Someone by your side",
+    "caption": "A patient companion stays with you or your family member during the visit."
+   }
+  ],
+  "referrals": [
    {
     "image": "/assets/slides/queue.svg",
     "title": "Hospital visits, made easier",
@@ -3687,11 +4947,11 @@
     "caption": "A patient companion stays with you or your family member during the visit."
    }
   ],
-  "how-it-works": [
+  "rewards": [
    {
-    "image": "/assets/slides/reports.svg",
-    "title": "Book, pay, track",
-    "caption": "Choose the task, pay securely and follow every update in your account."
+    "image": "/assets/slides/queue.svg",
+    "title": "Hospital visits, made easier",
+    "caption": "Trusted non-medical help for queues, reports, medicine pickup and companionship."
    },
    {
     "image": "/assets/slides/reports.svg",
