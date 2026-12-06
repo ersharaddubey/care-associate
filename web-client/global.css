@@ -3019,21 +3019,3 @@ input[type="range"]::-moz-range-thumb {
   .sitehead .menu{display:none!important}
   .sitehead .navlinks{display:flex!important;position:static;max-height:none;overflow:visible}
 }
-
-/* Explicit readable contrast on every public page and the portal. */
-body :where(main,.site-main,.page-main) :is(h1,h2,h3,h4,h5,h6){
-  color:#153b52!important;
-}
-body :where(main,.site-main,.page-main) :is(p,li,label,small,summary){
-  color:#405d70!important;
-}
-body :where(main,.site-main,.page-main) :is(.muted,.section-head p,.intro p,.form-hint,.help-text,.feature-note,.pricing-note,.callback-note){
-  color:#536f80!important;
-}
-body :where(main,.site-main,.page-main) :is(.tile,.ticket,.card,.panel,.faq-item,.contact-card,.callback-panel,.hospital-finder,.feature-card,.action-tile) :is(h2,h3,h4,b,strong){
-  color:#153b52!important;
-}
-body :where(main,.site-main,.page-main) :is(.tile,.ticket,.card,.panel,.faq-item,.contact-card,.callback-panel,.hospital-finder,.feature-card,.action-tile) :is(p,li,small,span:not(.icon)){
-  color:#405d70!important;
-}
-body :where(main,.site-main,.page-main) .eyebrow{color:#147f83!important}
