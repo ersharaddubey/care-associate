@@ -4259,3 +4259,65 @@ html body .appshell .sidebar .nav:hover{
 html body .appshell .sidebar .side-foot{
   border-top:1px solid rgba(255,255,255,.2)!important;
 }
+
+
+/* HOMEPAGE SLIDER — true edge-to-edge and taller display */
+html body #main > section[data-slider="home"] {
+  display: block !important;
+  position: relative !important;
+  width: 100vw !important;
+  max-width: none !important;
+  margin-inline: calc(50% - 50vw) !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  overflow: hidden !important;
+}
+html body #main > section[data-slider="home"] .slides {
+  width: 100% !important;
+  height: clamp(460px, 43vw, 600px) !important;
+  min-height: 460px !important;
+  max-height: 600px !important;
+}
+html body #main > section[data-slider="home"] .slide {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+}
+html body #main > section[data-slider="home"] .slide .wrap {
+  width: 100% !important;
+  max-width: 1320px !important;
+  padding-inline: clamp(24px, 5vw, 76px) !important;
+}
+html body #main > section[data-slider="home"] .slide-text {
+  max-width: 780px !important;
+  padding: 90px 0 100px !important;
+}
+html body #main > section[data-slider="home"] .slide-title {
+  font-size: clamp(2rem, 4.5vw, 3.8rem) !important;
+  line-height: 1.08 !important;
+}
+html body #main > section[data-slider="home"] .slide-caption {
+  max-width: 650px !important;
+  font-size: clamp(1rem, 1.35vw, 1.2rem) !important;
+  line-height: 1.65 !important;
+}
+html body #main > section[data-slider="home"] .slider-dots {
+  bottom: 24px !important;
+}
+@media (max-width: 700px) {
+  html body #main > section[data-slider="home"] {
+    width: 100vw !important;
+    margin-inline: calc(50% - 50vw) !important;
+  }
+  html body #main > section[data-slider="home"] .slides {
+    height: 390px !important;
+    min-height: 390px !important;
+    max-height: 390px !important;
+  }
+  html body #main > section[data-slider="home"] .slide .wrap {
+    padding-inline: 22px !important;
+  }
+  html body #main > section[data-slider="home"] .slide-text {
+    padding: 72px 0 78px !important;
+  }
+}
