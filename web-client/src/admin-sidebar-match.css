@@ -1,8 +1,30 @@
-/* Admin and dashboard use the exact same sidebar surface. */
+/* Keep admin/dashboard sidebar backgrounds and labels readable. */
 .appshell > .sidebar {
   background: linear-gradient(165deg, rgba(7,31,52,.97), rgba(8,67,78,.96)) !important;
   border-right: 1px solid rgba(255,255,255,.16) !important;
+  color: #e7f1f7 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
 }
-.appshell.admin-workspace > .sidebar {
-  background: linear-gradient(165deg, rgba(7,31,52,.97), rgba(8,67,78,.96)) !important;
+.appshell > .sidebar .side-user span,
+.appshell > .sidebar .nav,
+.appshell > .sidebar .side-foot button {
+  color: #e7f1f7 !important;
+  -webkit-text-fill-color: #e7f1f7 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+.appshell > .sidebar .side-user small,
+.appshell > .sidebar .side-label,
+.appshell > .sidebar .health {
+  color: #b8d2df !important;
+  -webkit-text-fill-color: #b8d2df !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+.appshell > .sidebar .nav:hover,
+.appshell > .sidebar .nav.active,
+.appshell > .sidebar .nav[aria-current="page"] {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
 }
