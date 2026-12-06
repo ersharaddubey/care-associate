@@ -1092,7 +1092,7 @@ app.get('/api/donations/thanks',auth('patient','helper'),wrap(async(req,res)=>{
 
 app.get('/api/admin/donations',auth('admin'),wrap(async(req,res)=>{
  const [donorCoupons,memberCoupons,donations]=await Promise.all([
-  DonationCoupon.find({source:'public_donor'}).sort('-createdAt').limit(500).lean(),
+  DonationCoupon.find({source:'public_donor'}).populate('redemptions.patient','name').populate('redemptions.booking','hospital city').sort('-createdAt').limit(500).lean(),
   DonationCoupon.find({source:{$in:['referral_reward','coupon_commission']}}).populate('donor','name email phone').sort('-createdAt').limit(500).lean(),
   PublicDonation.find().sort('-createdAt').limit(500).lean()
  ]);
