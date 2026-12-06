@@ -3396,3 +3396,111 @@ html body #main > section.slider[data-slider] .slider-pause{z-index:5!important}
   html body #main > section.slider[data-slider] .slide-text{padding:72px 0 78px!important}
   html body #main > section.slider[data-slider] .slide-title{font-size:clamp(1.8rem,8vw,2.5rem)!important}
 }
+
+/* ================================================================
+   FINAL WIDTH + CONTRAST REPAIR
+   Full-bleed slider/footer; predictable readable text on glass cards.
+   Scoped to public site surfaces; app workspaces retain their palette.
+   ================================================================ */
+html,body{max-width:100%;overflow-x:clip!important}
+html body #main > section.slider[data-slider],
+html body main > section.slider[data-slider]{
+  position:relative!important;
+  left:50%!important;
+  width:100vw!important;
+  max-width:100vw!important;
+  margin-left:-50vw!important;
+  margin-right:0!important;
+  padding:0!important;
+  border-radius:0!important;
+}
+html body #main > section.slider[data-slider] .slides,
+html body main > section.slider[data-slider] .slides{
+  width:100%!important;
+}
+html body footer.sitefoot,
+html body > .sitefoot,
+html body .sitefoot{
+  position:relative!important;
+  left:50%!important;
+  width:100vw!important;
+  max-width:100vw!important;
+  margin-left:-50vw!important;
+  margin-right:0!important;
+  border-radius:0!important;
+  background:linear-gradient(125deg,#071d33 0%,#0b2a45 54%,#075565 100%)!important;
+  color:#f4f8fc!important;
+  padding:48px 0 24px!important;
+}
+html body .sitefoot>.wrap,
+html body footer.sitefoot>.wrap{
+  width:min(1160px,calc(100% - 40px))!important;
+  max-width:1160px!important;
+  margin-inline:auto!important;
+}
+html body .sitefoot :is(h1,h2,h3,h4,p,li,b,strong,small,span,label),
+html body .sitefoot a,
+html body .sitefoot .footer-bottom,
+html body .sitefoot .footer-legal a{
+  color:#f4f8fc!important;
+  -webkit-text-fill-color:#f4f8fc!important;
+}
+html body .sitefoot a:hover{color:#8fe8e5!important;-webkit-text-fill-color:#8fe8e5!important}
+html body #main :is(.tile,.ticket,.help-card,.feature-group,.feature-tools,.faq-item,
+.finder-panel,.callback-panel,.hospital-result,.trust-item,.community-steps,
+.community-faq,.price-card,.ambulance-card,.feature-card,.contact-card,
+.step-card,.action-tile,.content-card,.feature-panel,.panel,.card):not(.dark):not(.cta){
+  background:rgba(255,255,255,.94)!important;
+  border:1px solid rgba(185,207,219,.78)!important;
+  color:#19384f!important;
+  box-shadow:0 14px 36px rgba(20,57,79,.09),inset 0 1px 0 #fff!important;
+}
+html body #main :is(.tile,.ticket,.help-card,.feature-group,.feature-tools,.faq-item,
+.finder-panel,.callback-panel,.hospital-result,.trust-item,.community-steps,
+.community-faq,.price-card,.ambulance-card,.feature-card,.contact-card,
+.step-card,.action-tile,.content-card,.feature-panel,.panel,.card):not(.dark):not(.cta)
+:is(h1,h2,h3,h4,p,li,b,strong,small,label,summary,span,.muted,.feature-note,.pricing-note){
+  color:#294b60!important;
+  -webkit-text-fill-color:#294b60!important;
+}
+html body #main :is(.tile,.ticket,.help-card,.feature-group,.feature-tools,.faq-item,
+.finder-panel,.callback-panel,.hospital-result,.trust-item,.community-steps,
+.community-faq,.price-card,.ambulance-card,.feature-card,.contact-card,
+.step-card,.action-tile,.content-card,.feature-panel,.panel,.card):not(.dark):not(.cta)
+:is(h2,h3,h4,strong,b,.number,.price){
+  color:#123b54!important;
+  -webkit-text-fill-color:#123b54!important;
+}
+html body #main :is(.tile,.ticket,.help-card,.feature-group,.feature-tools,.faq-item,
+.finder-panel,.callback-panel,.hospital-result,.trust-item,.community-steps,
+.community-faq,.price-card,.ambulance-card,.feature-card,.contact-card,
+.step-card,.action-tile,.content-card,.feature-panel,.panel,.card) a:not(.btn){
+  color:#086b83!important;
+  -webkit-text-fill-color:#086b83!important;
+}
+html body #main :is(.finder-panel,.callback-panel) :is(input,select,textarea){
+  background:#fff!important;color:#19384f!important;border:1px solid #b9cedb!important;
+  -webkit-text-fill-color:#19384f!important;
+}
+html body #main :is(.finder-panel,.callback-panel) :is(input,select,textarea)::placeholder{
+  color:#718797!important;-webkit-text-fill-color:#718797!important;
+}
+html body #main :is(.cta,.dark,.band) :is(h1,h2,h3,h4,p,li,b,strong,small,label,span){
+  color:#f4f8fc!important;-webkit-text-fill-color:#f4f8fc!important;
+}
+html body #main :is(.cta,.dark,.band) a:not(.btn){
+  color:#b9f2ef!important;-webkit-text-fill-color:#b9f2ef!important;
+}
+html body #main > section.slider[data-slider] .slide-title,
+html body main > section.slider[data-slider] .slide-title{
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+html body #main > section.slider[data-slider] .slide-caption,
+html body main > section.slider[data-slider] .slide-caption{
+  color:#e5f4fa!important;-webkit-text-fill-color:#e5f4fa!important;
+}
+@media(max-width:700px){
+  html body #main > section.slider[data-slider],
+  html body main > section.slider[data-slider]{left:50%!important;margin-left:-50vw!important}
+  html body .sitefoot>.wrap{width:calc(100% - 32px)!important}
+}
