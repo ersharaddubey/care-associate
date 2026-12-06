@@ -3217,3 +3217,70 @@ body :where(.tile,.card,.panel,.dashboard-card,.stat-card,.admin-card,.feature-c
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
+
+/* ==========================================================================
+   CLAY CONTRAST PASS — shared public pages + homepage
+   Keep readable ink on raised light clay; reserve white text for dark anchors.
+   ========================================================================== */
+:root {
+  --clay-text-primary:#263449;
+  --clay-text-secondary:#586678;
+  --clay-text-on-dark:#f7f8fb;
+  --clay-text-on-dark-muted:#d5dce6;
+}
+body,body.public-site { color:var(--clay-text-primary)!important; }
+body :is(h1,h2,h3,h4,h5,h6,label,legend,strong,b,th,td) {
+  color:var(--clay-text-primary);
+}
+body :is(p,li,small,.muted,.help-text,.form-hint,.description,.subtitle) {
+  color:var(--clay-text-secondary);
+}
+body :is(.tile,.ticket,.hero-art,.feature-card,.step-card,.feature-group,
+.contact-card,.contact-option,.callback-card,.callback-panel,.faq-item,
+.action-tile,.hospital-result,.trust-item,.finder-panel,.card,.panel,
+.content-card,.feature-panel,.price-card,.community-feature-card,
+.home-community-card,.dashboard-card,.stat-card,.admin-card,.admin-panel,
+.auth-card,.login-card,.profile-card,.booking-card,.booking-panel,
+.modal-content,.dialog,.popover-panel,.dropdown-menu,.table-wrap,
+.workspace-card,.workspace-panel,.content-editor,.settings-card,.summary-card)
+:is(h1,h2,h3,h4,h5,h6,label,legend,strong,b) {
+  color:var(--clay-text-primary)!important;
+}
+body :is(.tile,.ticket,.hero-art,.feature-card,.step-card,.feature-group,
+.contact-card,.contact-option,.callback-card,.callback-panel,.faq-item,
+.action-tile,.hospital-result,.trust-item,.finder-panel,.card,.panel,
+.content-card,.feature-panel,.price-card,.community-feature-card,
+.home-community-card,.dashboard-card,.stat-card,.admin-card,.admin-panel,
+.auth-card,.login-card,.profile-card,.booking-card,.booking-panel,
+.modal-content,.dialog,.popover-panel,.dropdown-menu,.table-wrap,
+.workspace-card,.workspace-panel,.content-editor,.settings-card,.summary-card) p,
+body :is(.tile,.feature-card,.step-card,.card,.panel,.dashboard-card,
+.stat-card,.admin-card,.profile-card,.booking-card) li {
+  color:var(--clay-text-secondary)!important;
+}
+body.public-site :is(.hero,.band,.cta,.slider,.slide,.sitefoot) {
+  color:var(--clay-text-on-dark)!important;
+}
+body.public-site :is(.hero,.band,.cta,.slider,.slide,.sitefoot)
+:is(h1,h2,h3,h4,h5,h6,p,li,small,strong,b,label,legend,.eyebrow,.muted) {
+  color:var(--clay-text-on-dark)!important;
+}
+body.public-site :is(.hero,.band,.cta,.slider,.slide,.sitefoot) a:not(.btn):not(.navcta) {
+  color:var(--clay-text-on-dark)!important;
+}
+body.public-site :is(.hero,.band,.cta,.slider,.slide,.sitefoot) :is(.help-card,.ticket,.hero-art,.art-note) {
+  color:var(--clay-text-on-dark)!important;
+}
+body.public-site :is(.hero,.band,.cta,.slider,.slide,.sitefoot) :is(.help-card,.ticket,.hero-art,.art-note)
+:is(h1,h2,h3,h4,h5,h6,p,li,small,strong,b,span) {
+  color:var(--clay-text-on-dark)!important;
+}
+body.public-site #main > .section:not(.hero) :is(.section-head h1,.section-head h2,.section-head h3,.section-head p) {
+  color:var(--clay-text-primary);
+}
+body.public-site #main > .section:not(.hero) .section-head p {
+  color:var(--clay-text-secondary);
+}
+body.public-site .sitefoot :is(a,a:hover) { color:var(--clay-text-on-dark)!important; }
+body :is(input,select,textarea)::placeholder { color:#697586!important; opacity:1; }
+body :is(input,select,textarea),body select option { color:var(--clay-text-primary)!important; }
