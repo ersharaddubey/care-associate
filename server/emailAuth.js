@@ -209,4 +209,17 @@ function mountEmailAuthRoutes(app, { sign, pub }) {
   });
 }
 
-module.exports = { mountEmailAuthRoutes };
+
+const escapeHtml=value=>String(value||'').replace(/[&<>\"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[ch]));
+async function sendDonationUsageEmail({to,donorName,patientName,amount,bookingRef,hospital,city}){
+  if(!validEmail(emailOf(to)))return false;
+  await mailer().sendMail({
+    from:process.env.SMTP_FROM||process.env.SMTP_USER,to:emailOf(to),
+    subject:'Your Care Associate donation supported a booking',
+    text:'Hello '+clean(donorName,100)+', your donation coupon supported a booking for '+clean(patientName,100)+'. Amount used: ₹'+Number(amount||0).toFixed(0)+'. Booking reference: '+clean(bookingRef,80)+'. Hospital: '+clean(hospital,120)+'. City: '+clean(city,80)+'. Thank you for supporting patients and families.',
+    html:'<div style="font-family:Arial,sans-serif;max-width:520px;margin:auto;padding:24px;color:#142b40"><h2>Care Associate</h2><p>Hello '+escapeHtml(donorName)+',</p><p>Your donation coupon supported a booking for <b>'+escapeHtml(patientName)+'</b>.</p><p><b>Amount used:</b> ₹'+Number(amount||0).toFixed(0)+'<br><b>Booking reference:</b> '+escapeHtml(bookingRef)+'<br><b>Hospital:</b> '+escapeHtml(hospital)+'<br><b>City:</b> '+escapeHtml(city)+'</p><p>Thank you for helping patients and families.</p></div>'
+  });
+  return true;
+}
+
+module.exports = { mountEmailAuthRoutes, sendDonationUsageEmail };
