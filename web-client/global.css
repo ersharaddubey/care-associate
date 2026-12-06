@@ -1,5 +1,5 @@
 
-/* ===== Migrated from web-client/site.css ===== */
+/* Public website structural layout foundation — visual styles live in the canonical theme below. */
 /* ==========================================================================
    Care Associate — public website theme
    One file, one design system. Used by home + every page in /pages.
@@ -505,60 +505,7 @@ button:not(.filter-btn):not(.slider-btn):not(.slider-pause){min-height:44px}
 :where(.site-main,.page-main,main) *, .motion-ready .motion-item{scroll-behavior:auto!important}
 
 
-/* ---------- Site-wide live motion (keeps layout and footer untouched) ---------- */
-@keyframes ca-live-pulse {
-  0%, 100% {  }
-}
-@keyframes ca-scroll-progress { from { } }
-@keyframes ca-soft-reveal { from { } }
-
-/* A fine progress line responds to the visitor's real scroll position. */
-@supports (animation-timeline: scroll()) {
-  html::before {
-    content: "";
-    position: fixed;
-    z-index: 1001;
-    inset: 0 auto auto 0;
-    width: 100%;
-    height: 3px;
-    
-    transform-origin: left center;
-    pointer-events: none;
-    
-  }
-}
-
-/* Content gently resolves into view; no floating, sliding, or bouncing cards. */
-@supports (animation-timeline: view()) {
-  .section-head, .intro, .trust-item, .how li, .safety li, .contact-card, .faq details {
-    
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    
-    scroll-behavior: auto !important;
-  }
-}
-
-
-/* Subject-aware public-page motion — each cue belongs to its own feature. */
-@keyframes ca-booking-ticket-pulse{0%,100%{}}
-@keyframes ca-step-check{0%,100%{}}
-@keyframes ca-service-icon{0%,100%{}}
-@keyframes ca-trust-sheen{0%,100%{}}
-.steps-list li:nth-child(3) i{}
-.how li:hover::before{}
-.contact-card:focus-within{}
-
-@media(prefers-reduced-motion:reduce){
- .steps-list li i,.ticket-label::before{}
-}
-
-
-/* ===== Migrated from web-client/src/portal.css ===== */
+/* Dashboard and admin structural layout foundation — visual styles live in the canonical theme below. */
 /* ==========================================================================
    Care Associate — web app (/dashboard) theme
    Same design tokens as the public website (site.css) so both feel like one product.
@@ -891,61 +838,6 @@ button:not(.filter-btn):not(.slider-btn):not(.slider-pause){min-height:44px}
 @media(max-width:620px){.donate-workspace{padding:18px!important}.donate-intro{align-items:flex-start}.donate-mark{flex-basis:42px;width:42px;height:42px}.donate-balances,.donate-lower-grid{grid-template-columns:1fr}.donate-section{padding:17px}.donate-form-grid{grid-template-columns:1fr}.donate-submit{grid-column:auto;width:100%}}
 
 
-/* Dashboard motion polish — no changes to the public footer */
-@keyframes ca-dashboard-enter{from{}}
-.appshell .nav{}
-.appshell button,.appshell .primary,.appshell .secondary{}
-@media(prefers-reduced-motion:reduce){.appshell *{scroll-behavior:auto!important;}}
-
-
-/* ---------- Workspace live motion (quiet, functional, no moving cards) ---------- */
-@keyframes ca-workspace-pulse {
-  0%, 100% {  }
-}
-@keyframes ca-workspace-reveal { from { } }
-@supports (animation-timeline: view()) {
-  .app-main > .page-head,
-  .app-main > .card,
-  .app-main > .section-title {
-    
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {  }
-}
-
-
-/* Subject-aware micro-interactions: motion stays inside the feature it describes. */
-@keyframes ca-booking-orbit{0%,100%{}}
-@keyframes ca-reward-glint{0%,100%{}}
-@keyframes ca-referral-sweep{0%{}}
-@keyframes ca-donate-fill{from{}}
-@keyframes ca-status-heartbeat{0%,100%{}}
-
-/* Booking: the form's own teal accent gives a quiet "next step" cue. */
-.app-main .booking{position:relative;overflow:hidden}
-.app-main .booking .primary:not(:disabled):hover{}
-
-/* Rewards: only real balances returned by the account API receive a soft glint. */
-.rewards-balance-grid .reward-balance b{display:inline-block;}
-
-/* Referrals: the real referral code card gets a restrained scanning highlight. */
-.referral-code-motion{position:relative;overflow:hidden}
-.referral-code-motion::after{content:"";position:absolute;inset:0;pointer-events:none;}
-.referral-code-motion>*{position:relative;z-index:1}
-
-/* Donation: progress width is driven by the amount entered vs the real available balance. */
-.donate-progress{height:7px;margin:10px 0 4px;overflow:hidden;}
-.donate-progress span{display:block;height:100%;transform-origin:left center;}
-.admin-data-table tbody tr{}
-
-/* Active dashboard tabs feel connected to the selected workspace section. */
-.sidebar .nav{position:relative;}
-
-/* Keep all subject motion subtle and fully optional for reduced-motion users. */
-@media(prefers-reduced-motion:reduce){
- .rewards-balance-grid .reward-balance b,.referral-code-motion::after,.status-pending{}
-}
 .app-main .cms-field input,.app-main .cms-field textarea,.app-main .cms-search,
 .app-main .cms-slide-fields input,.app-main .cms-url{
   
