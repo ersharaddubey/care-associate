@@ -8,41 +8,7 @@
    ========================================================================== */
 
 /* ---------- 1. Tokens ---------- */
-:root {
-  --navy: #0b2a45;
-  --ink: #1e293b;
-  --blue: #0f766e;
-  --blue-dark: #115e59;
-  --teal: #0f766e;
-  --teal-soft: #e5f4f6;
-  --sky: #eef5fb;
-  --paper: #f8fafc;
-  --white: #fff;
-  --line: #dbe6ee;
-  --muted: #475569;
-  --gold: #e8b34f;
-  --danger: #b91c1c;
-  --danger-soft: #fef2f2;
-  --cta: #c2410c;
-  --cta-dark: #9a3412;
-  --success: #15803d;
-  --accent-top: 4px solid var(--teal);   /* teal top border on main cards only. Set to  0 solid transparent  to switch it off everywhere */
 
-  --font-body: Figtree, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-  --font-head: Newsreader, Georgia, "Times New Roman", serif;
-
-  --radius-sm: 10px;
-  --radius: 16px;
-  --radius-lg: 24px;
-  --shadow-sm: 0 1px 4px rgba(11, 42, 69, .05);
-  --shadow: 0 10px 30px rgba(11, 42, 69, .08);
-  --shadow-lg: 0 24px 60px rgba(11, 42, 69, .14);
-
-  --container: 1200px;
-  --gutter: 24px;
-  --section-y: 88px;
-  --header-h: 72px;
-}
 
 /* ---------- 2. Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -730,16 +696,7 @@ button:not(.filter-btn):not(.slider-btn):not(.slider-pause){min-height:44px}
    Premium, calm, accessible healthcare-service experience.
    Footer layout and content intentionally remain unchanged.
    ========================================================================== */
-:root{
-  --navy:#102b46;--ink:#183149;--blue:#176b78;--blue-dark:#10545f;--teal:#147c78;
-  --teal-soft:#e8f4f2;--sky:#edf4f8;--paper:#f6f8fa;--white:#fff;--line:#dce5eb;
-  --muted:#526779;--gold:#bd8a3b;--cta:#b94e2d;--cta-dark:#963b22;
-  --radius-sm:10px;--radius:16px;--radius-lg:24px;
-  --shadow-sm:0 2px 8px rgba(16,43,70,.045);
-  --shadow:0 12px 30px rgba(16,43,70,.075);
-  --shadow-lg:0 24px 60px rgba(16,43,70,.12);
-  --container:1200px;--section-y:84px;
-}
+
 body{background:#f7f9fb;color:var(--ink);line-height:1.68}
 h1,h2,h3,h4{color:var(--navy);letter-spacing:-.025em}
 p{color:inherit}
@@ -816,15 +773,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
    Applied through site.css so every public page and dashboard shares one theme.
    Footer is deliberately excluded and retains its existing dark appearance.
    ========================================================================== */
-:root{
-  --ca-glass-bg:rgba(255,255,255,.66);
-  --ca-glass-bg-strong:rgba(255,255,255,.84);
-  --ca-glass-border:rgba(255,255,255,.88);
-  --ca-glass-line:rgba(143,174,190,.27);
-  --ca-glass-shadow:0 14px 38px rgba(20,57,79,.075),inset 0 1px 0 rgba(255,255,255,.88);
-  --ca-glass-shadow-hover:0 22px 48px rgba(20,57,79,.13),inset 0 1px 0 rgba(255,255,255,.96);
-  --ca-glass-blur:blur(18px) saturate(145%);
-}
+
 html{background:#f2f8fb;scroll-behavior:smooth}
 body{
   color:#19384f!important;
@@ -952,13 +901,7 @@ body :where(main,.site-main,.page-main) :is(.mobile-actionbar,.mobile-quickbar){
    CARE ASSOCIATE — VISIBLE GLASS MEDICAL FINISH
    Shared by every public page and the portal. Dark .sitefoot is untouched.
    ========================================================================== */
-:root{
-  --ca-glass-bg:rgba(255,255,255,.54);
-  --ca-glass-border:rgba(255,255,255,.88);
-  --ca-glass-blur:blur(22px) saturate(165%);
-  --ca-glass-shadow:0 18px 48px rgba(34,82,105,.10),inset 0 1px 0 rgba(255,255,255,.92);
-  --ca-glass-shadow-hover:0 24px 58px rgba(34,82,105,.16),inset 0 1px 0 rgba(255,255,255,.98);
-}
+
 html body{
   background:
     radial-gradient(ellipse at 8% 8%,rgba(151,215,224,.30),transparent 34%),
@@ -1074,10 +1017,7 @@ html body .sitefoot{background:#102b46!important;backdrop-filter:none!important;
 
 
 /* CARE ASSOCIATE — unified clinical glass system (site-wide final layer) */
-:root{
-  --ca-ink:#18384d;--ca-muted:#587184;--ca-teal:#147f83;
-  --ca-line:rgba(120,157,174,.24);--ca-surface:rgba(255,255,255,.84);
-}
+
 html{background:#eef5f8}
 body{
   color:var(--ca-ink)!important;
@@ -1137,15 +1077,7 @@ html body .sitefoot .copyright,html body .sitefoot .footer-legal a{color:#b5cbd7
 
 
 /* FINAL CASCADE NORMALIZATION — keep every public page on one readable palette */
-:root{
-  --ink:#18384d!important;
-  --muted:#587184!important;
-  --paper:#f4f8fa!important;
-  --sky:#edf5f8!important;
-  --teal:#147f83!important;
-  --blue:#147f83!important;
-  --line:#d4e2e8!important;
-}
+
 html,body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important}
 body{font-size:16px;line-height:1.65}
 :where(h1,h2,h3,h4,h5,h6,.logo,.navlinks a,button,input,select,textarea){
@@ -1170,12 +1102,7 @@ body{font-size:16px;line-height:1.65}
 
 /* ===== Migrated from web-client/glass-theme.css ===== */
 /* Refined glass layer: preserve the original Care Associate colour system and layout. */
-:root{
-  --ca-glass:rgba(255,255,255,.76);
-  --ca-glass-line:rgba(255,255,255,.88);
-  --ca-glass-shadow:0 16px 42px rgba(11,42,69,.10);
-  --ca-glass-shadow-hover:0 22px 48px rgba(11,42,69,.15);
-}
+
 /* Keep the original paper/blue backgrounds, typography and page grid intact. */
 body{background:var(--paper,#f8fafc)}
 .wrap{width:100%;max-width:calc(var(--container,1200px) + var(--gutter,24px)*2);padding-inline:var(--gutter,24px)}
@@ -1267,15 +1194,7 @@ body{background:var(--paper,#f8fafc)}
    COMPLETE GLASS EXPERIENCE — public website
    Shared visual language for every public page. Footer intentionally excluded.
    ========================================================================== */
-:root{
-  --ca-glass-bg:rgba(255,255,255,.68);
-  --ca-glass-bg-strong:rgba(255,255,255,.84);
-  --ca-glass-border:rgba(255,255,255,.92);
-  --ca-glass-edge:rgba(120,166,190,.24);
-  --ca-glass-blur:blur(22px) saturate(155%);
-  --ca-glass-shadow:0 18px 48px rgba(11,42,69,.09),inset 0 1px 0 rgba(255,255,255,.82);
-  --ca-glass-shadow-hover:0 24px 58px rgba(11,42,69,.14),inset 0 1px 0 rgba(255,255,255,.96);
-}
+
 html{scroll-behavior:smooth}
 body{background:radial-gradient(ellipse at 8% 4%,rgba(208,232,246,.34),transparent 34%),radial-gradient(ellipse at 94% 30%,rgba(208,239,237,.26),transparent 32%),var(--paper,#f8fafc)}
 .sitehead{
@@ -1512,7 +1431,7 @@ html body :where(main,.site-main,.page-main) :is(.btn.secondary,.btn.o,.btn.ghos
 
 
 /* ===== Migrated from web-client/homepage-glass.css ===== */
-:root{--navy:#0B2A45;--teal:#14B8A6;--sky:#38BDF8;--mint:#b9f6df;--glass:rgba(255,255,255,.14);--gb:rgba(255,255,255,.28);--ink:#f7fbff;--muted:rgba(240,249,255,.78)}
+
 html{scroll-behavior:smooth;scroll-padding-top:100px}body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:linear-gradient(135deg,#071d33,#0b2a45 40%,#075d67 75%,#0b526b);background-attachment:fixed;overflow-x:hidden}
 body:before,body:after,#top:after{content:"";position:fixed;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(75px);opacity:.38}
 body:before{width:34rem;height:34rem;left:-12rem;top:8rem;background:#14b8a6}body:after{width:38rem;height:38rem;right:-15rem;top:32rem;background:#38bdf8}#top:after{width:25rem;height:25rem;left:35%;bottom:-10rem;background:#7ce7c4;opacity:.2}
@@ -2181,7 +2100,7 @@ html body #main > section[data-slider="home"] + section {
    Same design tokens as the public website (site.css) so both feel like one product.
    Class names are unchanged, so main.jsx / feature-pages.jsx keep working.
    ========================================================================== */
-:root{--sidebar:260px}   /* all other tokens come from site.css */
+   /* all other tokens come from site.css */
 /* Base rules (reset, body, links, focus) come from site.css - the app only scopes its own typography */
 .appshell{color:var(--ink);font:15px/1.6 var(--font-body)}
 :where(.appshell) :is(button,input,select,textarea){font:inherit}
@@ -2706,7 +2625,7 @@ html body #main > section[data-slider="home"] + section {
    CARE ASSOCIATE — APPLICATION & ADMIN EXPERIENCE
    Shared visual language, accessible interaction states, readable CMS editor.
    ========================================================================== */
-:root{--sidebar:272px}
+
 .appshell{background:#f5f8fa;color:#183149}
 .sidebar{background:linear-gradient(180deg,#112f49 0%,#10283e 100%);padding:26px 17px}
 .side-user{padding:7px 10px 23px}
@@ -2824,13 +2743,7 @@ html body #main > section[data-slider="home"] + section {
    COMPLETE GLASS EXPERIENCE — dashboard, associate workspace and admin
    Loaded after the workspace base styles so every app screen shares one system.
    ========================================================================== */
-:root{
-  --ca-app-glass:rgba(255,255,255,.72);
-  --ca-app-glass-strong:rgba(255,255,255,.86);
-  --ca-app-glass-line:rgba(255,255,255,.94);
-  --ca-app-glass-shadow:0 16px 42px rgba(13,48,75,.085),inset 0 1px 0 rgba(255,255,255,.9);
-  --ca-app-glass-hover:0 22px 48px rgba(13,48,75,.13),inset 0 1px 0 #fff;
-}
+
 .appshell{
   background:radial-gradient(ellipse at 12% 0%,rgba(195,224,241,.48),transparent 36%),radial-gradient(ellipse at 95% 24%,rgba(201,235,231,.34),transparent 32%),linear-gradient(145deg,#f5faff 0%,#edf5f9 56%,#f7fafc 100%)!important;
 }
@@ -3001,7 +2914,7 @@ html body #main > section[data-slider="home"] + section {
 
 /* ===== Migrated from web-client/src/web.css ===== */
 /* Remote font import removed; use the local system font stack. */
-:root{font-family:'DM Sans',sans-serif;color:#152b43;background:#f4f7fb;font-synthesis:none;text-rendering:optimizeLegibility}
+
 *{box-sizing:border-box}
 html,body,#root{min-height:100%;margin:0}
 body{background:#f4f7fb!important;font-family:'DM Sans',sans-serif!important}
@@ -3168,7 +3081,7 @@ button,input,textarea,select{font:inherit}
    CARE ASSOCIATE — UNIFIED Y2K MEDICAL GLASS SYSTEM
    One stylesheet for public pages, dashboard, and admin.
    ================================================================ */
-:root{--y2k-ink:#14243a;--y2k-muted:#53647b;--y2k-cyan:#56e0e8;--y2k-blue:#6b8cff;--y2k-lilac:#b8a6ff;--y2k-pink:#ffb8d8;--y2k-paper:#f5f7ff;--y2k-glass:rgba(255,255,255,.72);--y2k-line:rgba(255,255,255,.92);--y2k-shadow:0 18px 48px rgba(48,63,115,.13)}
+
 html,body{background:radial-gradient(ellipse at 8% 0%,rgba(86,224,232,.22),transparent 34%),radial-gradient(ellipse at 92% 8%,rgba(184,166,255,.22),transparent 32%),linear-gradient(145deg,#f5f8ff 0%,#edf6ff 48%,#fff3fa 100%);color:var(--y2k-ink)}
 body{font-family:var(--font-body,Inter,system-ui,sans-serif)}
 :where(.tile,.ticket,.card,.panel,.content-card,.feature-panel,.price-card,.ambulance-card,.community-feature-card,.home-community-card,.feature-group,.feature-tools,.faq-item,.finder-panel,.callback-panel,.hospital-result,.community-steps,.community-faq,.appshell .panel,.appshell .card){background:var(--y2k-glass)!important;border:1px solid var(--y2k-line)!important;border-radius:22px!important;box-shadow:var(--y2k-shadow),inset 0 1px 0 #fff!important;backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%)}
@@ -3214,12 +3127,7 @@ html body #main section[data-slider=home] .slide-title{color:#fff!important}html
    FINAL READABILITY PASS — Y2K medical glass, with strong contrast
    This block intentionally wins over the legacy migrated rules above.
    ================================================================ */
-:root {
-  --y2k-ink: #14243a;
-  --y2k-muted: #40536b;
-  --y2k-glass: rgba(255,255,255,.94);
-  --y2k-line: #d7e2ee;
-}
+
 html, body, #root, main, .ca-web-root, .ca-web-content {
   color: #14243a !important;
 }
@@ -3315,7 +3223,79 @@ input[type="range"]::-moz-range-thumb {
 .slider .slide-caption, .slider p { color: #f0f7ff !important; }
 .slider .slider-btn { background: #fff !important; color: #102b46 !important; border: 1px solid #d8e8f5 !important; }
 .slider .slider-dots button { background: #b9d3e8 !important; }
-.slider .slider-dots button[aria-current="true"] { background: #fff !important; }
+.slider .sl:root {
+  --navy:#0B2A45;
+  --ink:#18384d!important;
+  --blue:#147f83!important;
+  --blue-dark:#10545f;
+  --teal:#147f83!important;
+  --teal-soft:#e8f4f2;
+  --sky:#edf5f8!important;
+  --paper:#f4f8fa!important;
+  --white:#fff;
+  --line:#d4e2e8!important;
+  --muted:#587184!important;
+  --gold:#bd8a3b;
+  --danger: #b91c1c;
+  --danger-soft: #fef2f2;
+  --cta:#b94e2d;
+  --cta-dark:#963b22;
+  --success: #15803d;
+  --accent-top: 4px solid var(--teal);
+  /* teal top border on main cards only. Set to  0 solid transparent  to switch it off everywhere */
+
+  --font-body: Figtree, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-head: Newsreader, Georgia, "Times New Roman", serif;
+  --radius-sm:10px;
+  --radius:16px;
+  --radius-lg:24px;
+  --shadow-sm:0 2px 8px rgba(16,43,70,.045);
+  --shadow:0 12px 30px rgba(16,43,70,.075);
+  --shadow-lg:0 24px 60px rgba(16,43,70,.12);
+  --container:1200px;
+  --gutter: 24px;
+  --section-y:84px;
+  --header-h: 72px;
+  --ca-glass-bg:rgba(255,255,255,.68);
+  --ca-glass-bg-strong:rgba(255,255,255,.84);
+  --ca-glass-border:rgba(255,255,255,.92);
+  --ca-glass-line:rgba(255,255,255,.88);
+  --ca-glass-shadow:0 18px 48px rgba(11,42,69,.09),inset 0 1px 0 rgba(255,255,255,.82);
+  --ca-glass-shadow-hover:0 24px 58px rgba(11,42,69,.14),inset 0 1px 0 rgba(255,255,255,.96);
+  --ca-glass-blur:blur(22px) saturate(155%);
+  --ca-ink:#18384d;
+  --ca-muted:#587184;
+  --ca-teal:#147f83;
+  --ca-line:rgba(120,157,174,.24);
+  --ca-surface:rgba(255,255,255,.84);
+  --ca-glass:rgba(255,255,255,.76);
+  --ca-glass-edge:rgba(120,166,190,.24);
+  --mint:#b9f6df;
+  --glass:rgba(255,255,255,.14);
+  --gb:rgba(255,255,255,.28);
+  --sidebar:272px;
+  --ca-app-glass:rgba(255,255,255,.72);
+  --ca-app-glass-strong:rgba(255,255,255,.86);
+  --ca-app-glass-line:rgba(255,255,255,.94);
+  --ca-app-glass-shadow:0 16px 42px rgba(13,48,75,.085),inset 0 1px 0 rgba(255,255,255,.9);
+  --ca-app-glass-hover:0 22px 48px rgba(13,48,75,.13),inset 0 1px 0 #fff;
+  font-family:'DM Sans',sans-serif;
+  color:#152b43;
+  background:#f4f7fb;
+  font-synthesis:none;
+  text-rendering:optimizeLegibility;
+  --y2k-ink: #14243a;
+  --y2k-muted: #40536b;
+  --y2k-cyan:#56e0e8;
+  --y2k-blue:#6b8cff;
+  --y2k-lilac:#b8a6ff;
+  --y2k-pink:#ffb8d8;
+  --y2k-paper:#f5f7ff;
+  --y2k-glass: rgba(255,255,255,.94);
+  --y2k-line: #d7e2ee;
+  --y2k-shadow:0 18px 48px rgba(48,63,115,.13);
+}
+ider-dots button[aria-current="true"] { background: #fff !important; }
 .slider .slider-pause { background: #102b46 !important; color: #fff !important; }
 .sitehead, .ca-web-header { color: #14243a !important; }
 .navlinks a { color: #263f59 !important; }
