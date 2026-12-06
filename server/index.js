@@ -130,6 +130,7 @@ app.use('/api/bookings/create-payment', rateLimit({scope:'create-payment',limit:
 app.use('/api/bookings/:id/chat', rateLimit({scope:'booking-chat',limit:40,windowMs:60*1000}));
 app.use('/api/client-diagnostics', rateLimit({scope:'client-diagnostics',limit:10,windowMs:60*60*1000}));
 app.use('/api/callback-requests', rateLimit({scope:'callback-request-public',limit:3,windowMs:60*60*1000}));
+app.use('/api/donations/public/order', rateLimit({scope:'public-donation-order',limit:5,windowMs:60*60*1000}));
 app.use('/api/admin/cms/upload', rateLimit({scope:'cms-upload',limit:30,windowMs:10*60*1000}));
 
 
@@ -639,7 +640,7 @@ app.post('/api/bookings/create-payment', auth('patient'), wrap(async (req, res) 
   let donationDiscount=0, donationReservations=[];
   try{
     if(selectedIds.length){
-      const coupons=await DonationCoupon.find({_id:{$in:selectedIds},active:true,remainingAmount:{$gt:0}});
+      const coupons=await DonationCoupon.find({_id:{$in:selectedIds},active:true,remainingAmount:{$gt:0},$or:[{validUntil:{$exists:false}},{validUntil:null},{validUntil:{$gt:new Date()}}]});
       if(coupons.length!==selectedIds.length)throw new Error('One or more selected donation coupons are no longer available');
       for(const coupon of coupons){
         const useAmount=Math.min(Number(coupon.remainingAmount),Math.max(0,payable-donationDiscount));
