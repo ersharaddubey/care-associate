@@ -1,5 +1,8 @@
-/* Keep the admin workspace sidebar identical to the dashboard sidebar. */
+/* Admin and dashboard use the exact same sidebar surface. */
+.appshell > .sidebar {
+  background: linear-gradient(165deg, rgba(7,31,52,.97), rgba(8,67,78,.96)) !important;
+  border-right: 1px solid rgba(255,255,255,.16) !important;
+}
 .appshell.admin-workspace > .sidebar {
-  background: linear-gradient(180deg, #102f4c 0%, #0b2a45 100%) !important;
-  border-right: 1px solid rgba(255, 255, 255, .08) !important;
+  background: linear-gradient(165deg, rgba(7,31,52,.97), rgba(8,67,78,.96)) !important;
 }
