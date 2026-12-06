@@ -3682,106 +3682,158 @@ html body footer.sitefoot{width:100%!important;max-width:none!important;min-widt
 }
 
 
+
 /* ================================================================
-   DISTINCT SECTION BANDS — restore visible page hierarchy.
-   Applied after legacy/glass layers so adjacent sections never blend.
+   Y2K MEDICAL GLASS — unified public website design system
+   Clean clinical whites, deep medical navy, electric cyan accents,
+   restrained glass surfaces and clear section hierarchy.
    ================================================================ */
+.public-site{
+  --ca-ink:#102f4b;
+  --ca-muted:#526d83;
+  --ca-blue:#1769b2;
+  --ca-cyan:#20c5d2;
+  --ca-line:rgba(55,117,157,.17);
+  --ca-glass:rgba(255,255,255,.78);
+  --ca-shadow:0 18px 48px rgba(19,67,105,.10);
+  background:#f3f8fc!important;
+  color:var(--ca-ink)!important;
+}
+.public-site body{background:#f3f8fc}
+.public-site #main{background:#f3f8fc}
 .public-site #main > section{
   position:relative!important;
   isolation:isolate;
-  border-top:1px solid rgba(95,145,177,.12)!important;
-  border-bottom:1px solid rgba(255,255,255,.88)!important;
+  border-block:1px solid var(--ca-line)!important;
+  padding-block:clamp(52px,6.5vw,84px);
 }
 .public-site #main > section:nth-of-type(odd){
-  background:linear-gradient(128deg,#edf5ff 0%,#e4f2fb 52%,#eaf8f7 100%)!important;
+  background:linear-gradient(180deg,#f8fbfe 0%,#edf5fb 100%)!important;
 }
 .public-site #main > section:nth-of-type(even){
-  background:linear-gradient(128deg,#f8f5ff 0%,#edf0ff 52%,#eaf5ff 100%)!important;
+  background:linear-gradient(180deg,#eaf4fb 0%,#f4f9fd 100%)!important;
 }
-/* Home: each content band gets its own recognisable colour family. */
+/* One consistent medical palette; variation comes from lightness, not rainbow hues. */
 .public-site #main > section.hero.home{
+  min-height:clamp(440px,48vw,610px);
+  display:flex;align-items:center;
   background:
-    radial-gradient(ellipse at 82% 12%,rgba(69,184,205,.24),transparent 38%),
-    linear-gradient(125deg,#d9edff 0%,#e8f5ff 48%,#d9f5f2 100%)!important;
-  border-top:0!important;
+    radial-gradient(ellipse at 82% 16%,rgba(35,211,222,.24),transparent 34%),
+    radial-gradient(ellipse at 8% 100%,rgba(50,129,210,.25),transparent 42%),
+    linear-gradient(118deg,#082c4b 0%,#104d79 56%,#087f98 100%)!important;
+  border:0!important;
+  color:#fff!important;
+  overflow:hidden;
 }
-.public-site #main > section.home-community{
-  background:
-    radial-gradient(ellipse at 12% 20%,rgba(160,139,244,.18),transparent 38%),
-    linear-gradient(125deg,#f0eaff 0%,#f5f2ff 52%,#e9f1ff 100%)!important;
+.public-site .hero.home:before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:34px 34px;
+  mask-image:linear-gradient(90deg,transparent,#000 45%,#000);
 }
+.public-site .hero.home .wrap{position:relative;z-index:1}
+.public-site .hero.home h1,.public-site .hero.home p{color:#f5fbff!important;-webkit-text-fill-color:#f5fbff!important}
+.public-site .hero.home h1{max-width:760px;font-weight:800;letter-spacing:-.045em;text-shadow:0 3px 22px rgba(0,20,40,.22)}
+.public-site .hero.home .eyebrow{color:#7cecf0!important;-webkit-text-fill-color:#7cecf0!important}
+.public-site .hero.home .hero-assurance{color:#d5eaf4!important;-webkit-text-fill-color:#d5eaf4!important}
+.public-site .hero.home .text-link{color:#b9f5f5!important}
+.public-site .hero.home .ticket{
+  background:rgba(238,250,255,.13)!important;
+  border:1px solid rgba(205,245,255,.34)!important;
+  border-radius:26px!important;
+  box-shadow:0 24px 60px rgba(0,20,45,.25),inset 0 1px 0 rgba(255,255,255,.22)!important;
+  backdrop-filter:blur(22px) saturate(145%);
+}
+.public-site .hero.home .ticket-label{color:#9ff4f2!important}
+.public-site .hero.home .steps-list li{color:#f4fbff!important;border-color:rgba(220,246,255,.18)!important}
+.public-site .hero.home .steps-list i{background:rgba(64,222,220,.18)!important;color:#a9ffff!important;border:1px solid rgba(135,255,250,.4)}
+.public-site .hero.home .btn,
+.public-site .navlinks .navcta{
+  color:#062e4a!important;background:linear-gradient(115deg,#a8f6f2,#55d9e5)!important;
+  border:1px solid rgba(255,255,255,.75)!important;
+  box-shadow:0 10px 26px rgba(15,196,208,.22),inset 0 1px 0 rgba(255,255,255,.7)!important;
+  font-weight:800!important;
+}
+.public-site .hero.home .btn:hover,.public-site .navlinks .navcta:hover{transform:translateY(-2px);filter:brightness(1.03)}
+/* Full-width dark Y2K carousel directly below the navigation. */
+.public-site .slider{
+  width:100%!important;max-width:none!important;margin:0!important;
+  border-radius:0!important;overflow:hidden;
+  background:linear-gradient(112deg,#071f38 0%,#0c4267 58%,#087d91 100%)!important;
+  border-block:1px solid rgba(115,229,238,.3)!important;
+  box-shadow:0 12px 30px rgba(5,35,61,.18)!important;
+}
+.public-site .slider .slide{background-color:#082b49!important;background-image:linear-gradient(90deg,rgba(4,25,45,.88),rgba(5,47,73,.45))!important}
+.public-site .slider .slide-title,.public-site .slider .slide-caption{color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 2px 12px rgba(0,0,0,.38)}
+.public-site .slider .slider-dots{display:flex!important;align-items:center;justify-content:center;gap:9px!important}
+.public-site .slider .slider-dots button{width:9px!important;height:9px!important;min-width:9px!important;padding:0!important;border-radius:50%!important;background:rgba(225,249,255,.48)!important;border:1px solid rgba(255,255,255,.6)!important}
+.public-site .slider .slider-dots button[aria-current="true"],.public-site .slider .slider-dots button.active{width:10px!important;height:10px!important;border-radius:50%!important;background:#65edf0!important;box-shadow:0 0 0 4px rgba(101,237,240,.16)!important}
+.public-site .slider .slider-btn,.public-site .slider .slider-pause{background:rgba(5,35,58,.58)!important;color:#fff!important;border:1px solid rgba(220,250,255,.4)!important;backdrop-filter:blur(12px)}
+/* Header and navigation: quiet, legible, glass rather than bulky. */
+.public-site .topbar{background:#082c49!important;color:#e8f8ff!important}
+.public-site .topbar a,.public-site .topbar span{color:#e8f8ff!important}
+.public-site .sitehead{
+  background:rgba(248,252,255,.88)!important;
+  border-bottom:1px solid rgba(72,132,169,.18)!important;
+  box-shadow:0 8px 28px rgba(18,64,96,.07)!important;
+  backdrop-filter:blur(20px) saturate(150%);
+}
+.public-site .logo,.public-site .navlinks a{color:#143e5e!important}
+.public-site .logo-mark{background:linear-gradient(135deg,#0d5c9b,#19b9c4)!important;color:#fff!important;box-shadow:0 7px 18px rgba(20,142,174,.2)}
+.public-site .navlinks a:hover,.public-site .navlinks a[aria-current=page]{background:rgba(32,197,210,.12)!important;color:#075f8d!important}
+/* Trust strip and content bands. */
 .public-site #main > .truststrip{
-  background:linear-gradient(115deg,#d7f2f0 0%,#e4f7f4 50%,#dceeff 100%)!important;
-  border-block:1px solid rgba(51,145,157,.18)!important;
+  background:linear-gradient(105deg,#dff3f5 0%,#e9f5fb 52%,#dcecf8 100%)!important;
+  border-block:1px solid rgba(31,139,164,.2)!important;
 }
-.public-site #main > section#services{
-  background:
-    radial-gradient(ellipse at 88% 10%,rgba(63,147,226,.16),transparent 36%),
-    linear-gradient(125deg,#e2f0ff 0%,#edf6ff 54%,#e0f2fa 100%)!important;
-}
-.public-site #main > section#pricing{
-  background:
-    radial-gradient(ellipse at 8% 82%,rgba(54,181,157,.17),transparent 38%),
-    linear-gradient(125deg,#dcf4ed 0%,#e9f8f1 52%,#e1f3f8 100%)!important;
-}
+.public-site #main > section.home-community{background:linear-gradient(180deg,#edf5fb,#e5f1f8)!important}
+.public-site #main > section#services{background:linear-gradient(180deg,#f8fbfe,#eaf4fb)!important}
+.public-site #main > section#pricing{background:linear-gradient(180deg,#e7f3fa,#f3f8fc)!important}
 .public-site #main > section#hospitals,
-.public-site #main > section#hospital-finder{
-  background:
-    radial-gradient(ellipse at 85% 15%,rgba(30,181,194,.2),transparent 38%),
-    linear-gradient(125deg,#d8f4f5 0%,#e5f8f8 54%,#e1f0ff 100%)!important;
+.public-site #main > section#hospital-finder{background:linear-gradient(135deg,#dff3f4,#eaf5fb 72%,#f5f9fc)!important}
+.public-site #main > section#callback{background:linear-gradient(180deg,#f5f9fc,#e5f0f8)!important}
+.public-site #main > section#who{background:linear-gradient(180deg,#eaf4fa,#f7fafc)!important}
+.public-site #main > section#safety{background:linear-gradient(135deg,#dceff3,#e9f4fa 58%,#f6fafc)!important}
+.public-site #main > section#home-faq{background:linear-gradient(180deg,#f7fafc,#eaf3f9)!important}
+.public-site #main > section#contact{background:linear-gradient(120deg,#0b3657,#0c5879 62%,#087f91)!important;color:#fff!important}
+.public-site #main > section#contact h2,.public-site #main > section#contact p{color:#fff!important;-webkit-text-fill-color:#fff!important}
+/* Cards: one glass language across the public site. */
+.public-site #main .tile,
+.public-site #main .home-community-card,
+.public-site #main .hospital-finder,
+.public-site #main .callback-panel,
+.public-site #main .safety ul,
+.public-site #main .faq details,
+.public-site #main .ticket{
+  background:rgba(255,255,255,.78)!important;
+  border:1px solid rgba(255,255,255,.94)!important;
+  border-radius:22px!important;
+  box-shadow:0 14px 36px rgba(20,68,102,.09),inset 0 1px 0 rgba(255,255,255,.95)!important;
+  backdrop-filter:blur(18px) saturate(135%);
 }
-.public-site #main > section#callback,
-.public-site #main > section#request-callback{
-  background:
-    radial-gradient(ellipse at 10% 15%,rgba(135,151,244,.2),transparent 40%),
-    linear-gradient(125deg,#e9eaff 0%,#f0f1ff 52%,#e7f4ff 100%)!important;
+.public-site #main .tile h3,.public-site #main .home-community-card strong,
+.public-site #main .section-head h2,.public-site #main .safety li b,
+.public-site #main .faq summary{color:#123d5d!important;-webkit-text-fill-color:#123d5d!important}
+.public-site #main .tile p,.public-site #main .home-community-copy,
+.public-site #main .section-head p,.public-site #main .safety li div>span,
+.public-site #main .faq details p{color:#526d83!important;-webkit-text-fill-color:#526d83!important}
+.public-site #main .eyebrow,.public-site #main .home-community-kicker{color:#087e98!important;-webkit-text-fill-color:#087e98!important}
+.public-site #main .ico,.public-site #main .home-community-icon{color:#087ca5!important}
+.public-site #main .btn,.public-site #main .actions .btn{
+  background:linear-gradient(115deg,#126db0,#0ba7b5)!important;color:#fff!important;
+  border:1px solid rgba(255,255,255,.8)!important;border-radius:999px!important;
+  box-shadow:0 9px 22px rgba(17,112,165,.2)!important;
 }
-.public-site #main > section.audience,
-.public-site #main > section#who{
-  background:
-    radial-gradient(ellipse at 88% 18%,rgba(185,146,232,.18),transparent 38%),
-    linear-gradient(125deg,#f2eaff 0%,#f8f1ff 54%,#eaf0ff 100%)!important;
-}
-.public-site #main > section#safety{
-  background:
-    radial-gradient(ellipse at 8% 12%,rgba(22,177,170,.2),transparent 38%),
-    linear-gradient(125deg,#d9f3ef 0%,#e8f8f4 52%,#e0f1ff 100%)!important;
-}
-.public-site #main > section#home-faq,
-.public-site #main > section#faq{
-  background:
-    radial-gradient(ellipse at 90% 15%,rgba(153,137,237,.17),transparent 38%),
-    linear-gradient(125deg,#e9eaff 0%,#f1f0ff 54%,#e8f3ff 100%)!important;
-}
-.public-site #main > section#contact{
-  background:
-    radial-gradient(ellipse at 12% 18%,rgba(52,187,202,.2),transparent 38%),
-    linear-gradient(125deg,#dceeff 0%,#e4f6f7 55%,#e3edff 100%)!important;
-}
-/* Other public pages: alternate clearly separated cool-toned bands by order. */
-.public-site #main > section:nth-of-type(3n+1):not(.hero):not(.home-community):not(#services):not(#pricing):not(#hospitals):not(#hospital-finder):not(#callback):not(#request-callback):not(.audience):not(#who):not(#safety):not(#home-faq):not(#faq):not(#contact){
-  background:linear-gradient(125deg,#e0f1ff 0%,#edf7ff 58%,#e3f5f2 100%)!important;
-}
-.public-site #main > section:nth-of-type(3n+2):not(.hero):not(.home-community):not(#services):not(#pricing):not(#hospitals):not(#hospital-finder):not(#callback):not(#request-callback):not(.audience):not(#who):not(#safety):not(#home-faq):not(#faq):not(#contact){
-  background:linear-gradient(125deg,#f0eaff 0%,#f6f2ff 58%,#eaf1ff 100%)!important;
-}
-.public-site #main > section:nth-of-type(3n):not(.hero):not(.home-community):not(#services):not(#pricing):not(#hospitals):not(#hospital-finder):not(#callback):not(#request-callback):not(.audience):not(#who):not(#safety):not(#home-faq):not(#faq):not(#contact){
-  background:linear-gradient(125deg,#def3ed 0%,#edf9f5 58%,#e4f1ff 100%)!important;
-}
-/* Increase the visual break between a section band and its glass content. */
-.public-site #main > section > .wrap{
-  position:relative;z-index:1;
-}
-.public-site #main > section .section-head h2,
-.public-site #main > section .section-head h3{
-  color:#123e63!important;-webkit-text-fill-color:#123e63!important;
-}
-.public-site #main > section .section-head p{
-  color:#45677f!important;-webkit-text-fill-color:#45677f!important;
-}
-.public-site #main > section .eyebrow{
-  color:#087f91!important;-webkit-text-fill-color:#087f91!important;
-}
+.public-site #main .btn.secondary{background:rgba(255,255,255,.76)!important;color:#155a85!important;border:1px solid #b9d8e9!important}
+.public-site #main .safety-cta{background:linear-gradient(115deg,#126db0,#0ba7b5)!important;color:#fff!important}
+.public-site #main .notice{border-radius:16px}
+.public-site .sitefoot{background:#071f35!important;color:#d8eaf5!important;width:100%!important}
+.public-site .sitefoot a,.public-site .sitefoot p,.public-site .sitefoot b{color:#d8eaf5!important}
+.public-site .sitefoot .logo{color:#fff!important}
 @media(max-width:700px){
-  .public-site #main > section{border-radius:0!important}
+  .public-site #main > section{padding-block:44px;border-radius:0!important}
+  .public-site .hero.home{min-height:0;padding-block:58px!important}
+  .public-site .hero.home .ticket{margin-top:26px}
+  .public-site .slider{border-radius:0!important}
+  .public-site #main .tile,.public-site #main .home-community-card,.public-site #main .hospital-finder,.public-site #main .callback-panel{border-radius:18px!important}
 }
