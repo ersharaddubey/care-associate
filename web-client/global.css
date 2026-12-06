@@ -1417,3 +1417,17 @@ body :is(.warning,.alert-warning){color:#76520c;background:#fff4d8}
 @media(max-width:900px){:root{--section-y:68px;--gutter:20px}}
 @media(max-width:640px){:root{--section-y:54px;--gutter:16px;--header-h:64px}body.public-site .slides{height:clamp(240px,68vw,340px)}body.public-site .slide::before{background:linear-gradient(90deg,rgba(10,34,54,.86),rgba(10,34,54,.38))}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Explicit dashboard/admin surfaces: no inherited dark or glass workspace layers */
+body .appshell,body .adminshell{background:var(--clay-bg)!important;color:var(--clay-ink)!important}
+body :where(.apphero,.story,.stat,.listing,.profile,.booking,.auth,.services article,.trust>div,.quiz-question,.feature-row,.donate-section,.donate-balance,.donate-record,.donate-thanks,.referral-code-card,.reward-balance,.cms-bar,.cms-pages,.cms-tabs,.admin-data-table,.empty-state,.cms-field){
+  color:var(--clay-ink)!important;background:var(--clay-surface)!important;border:1px solid var(--clay-line)!important;
+  border-radius:var(--radius)!important;box-shadow:var(--clay-shadow-sm)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important
+}
+body :where(.apphero,.story,.stat,.listing,.profile,.booking,.auth,.services article,.trust>div,.quiz-question,.feature-row,.donate-section,.donate-balance,.donate-record,.donate-thanks,.referral-code-card,.reward-balance,.cms-bar,.cms-pages,.cms-tabs,.admin-data-table,.empty-state,.cms-field) :is(h1,h2,h3,h4,b,strong,label){color:var(--clay-ink)!important}
+body :where(.apphero,.story,.stat,.listing,.profile,.booking,.auth,.services article,.trust>div,.quiz-question,.feature-row,.donate-section,.donate-balance,.donate-record,.donate-thanks,.referral-code-card,.reward-balance,.cms-bar,.cms-pages,.cms-tabs,.admin-data-table,.empty-state,.cms-field) p,
+body :where(.apphero,.story,.stat,.listing,.profile,.booking,.auth,.services article,.trust>div,.quiz-question,.feature-row,.donate-section,.donate-balance,.donate-record,.donate-thanks,.referral-code-card,.reward-balance,.cms-bar,.cms-pages,.cms-tabs,.admin-data-table,.empty-state,.cms-field) small{color:var(--clay-muted)!important}
+body .admin-top{background:var(--clay-surface)!important;color:var(--clay-ink)!important;border-bottom:1px solid var(--clay-line)!important;box-shadow:var(--clay-shadow-sm)!important}
+body .admin-top :is(a,button,.admin-brand){color:var(--clay-ink)!important}
+body .admin-top nav a:hover{color:var(--clay-blue-deep)!important;background:var(--clay-surface-blue)!important}
+body .admin-brand .logo-mark{background:var(--clay-surface-blue)!important;box-shadow:var(--clay-shadow-sm)!important}
