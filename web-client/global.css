@@ -544,7 +544,7 @@ button:not(.filter-btn):not(.slider-btn):not(.slider-pause){min-height:44px}
 .sitefoot .footer-contact-strip a{display:flex;align-items:center;justify-content:center;gap:12px;min-width:0;margin:0;padding:12px 16px;border:1px solid rgba(205,225,240,.16);border-radius:12px;background:rgba(255,255,255,.055);color:#e4eff7;text-decoration:none}
 .sitefoot .footer-contact-strip a:hover{background:rgba(255,255,255,.11);text-decoration:none}
 .sitefoot .footer-contact-strip .icon{width:20px;height:20px;flex:0 0 20px}
-.sitefoot .footer-contact-strip span{display:flex;flex-direction:column;gap:3px;text-align:left}
+
 .sitefoot .footer-contact-strip small{color:#9eb8cb;font-size:11px}
 .sitefoot .footer-contact-strip strong{color:#fff;font-size:14px;font-weight:650}
 .sitefoot .footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:18px}
@@ -699,7 +699,7 @@ button:not(.filter-btn):not(.slider-btn):not(.slider-pause){min-height:44px}
 @keyframes ca-tile-shimmer{0%{transform:translateX(-130%) skewX(-18deg);opacity:0}18%{opacity:.5}55%,100%{transform:translateX(230%) skewX(-18deg);opacity:0}}
 @keyframes ca-orbit-breathe{0%,100%{transform:scale(1);opacity:.45}50%{transform:scale(1.07);opacity:.8}}
 .hero .hero-grid>*{animation:ca-home-hero-arrive .75s cubic-bezier(.2,.75,.25,1) both}
-.hero .hero-grid>*:nth-child(2){animation-delay:.12s}
+
 :where(.site-main,.page-main,main) :is(.tile,.step-card,.feature-card,.contact-card,.faq-item,.action-tile){
   position:relative;isolation:isolate;overflow:hidden;
   border:1px solid color-mix(in srgb,var(--teal) 13%,var(--line));
@@ -1458,7 +1458,7 @@ body{
 .slide::before{
   background:linear-gradient(90deg,rgba(241,248,251,.96) 0%,rgba(241,248,251,.84) 42%,rgba(241,248,251,.10) 78%)!important;
 }
-.slide-text,.slide-title{color:#19384f!important}
+
 .slide-caption{color:#405f72!important}
 .slider-pause{
   background:rgba(255,255,255,.92)!important;
@@ -1493,40 +1493,21 @@ main,.site-main,.page-main{background:transparent!important;color:#19384f!import
 
 
 /* Final glass cascade: wins over page-specific legacy homepage/theme rules. */
-html body :where(main,.site-main,.page-main) > :is(.hero,.section,.band,.cta,.truststrip,.slider){
-  background:linear-gradient(135deg,rgba(246,252,254,.78),rgba(230,244,247,.68))!important;
-  color:#19384f!important;border-color:rgba(255,255,255,.84)!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.72)!important;
-}
-html body :where(main,.site-main,.page-main) > .section:nth-of-type(even){
-  background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(233,247,244,.7))!important;
-}
-html body :where(main,.site-main,.page-main) > :is(.hero,.section,.band,.cta,.truststrip) :is(h1,h2,h3,h4,p,li,b,strong,.eyebrow,.muted,.section-head p){
-  color:#19384f!important;
-}
-html body :where(main,.site-main,.page-main) :is(.tile,.ticket,.step-card,.feature-card,.feature-group,.feature-tools,.contact-card,.contact-option,.callback-card,.callback-panel,.faq-item,.faq details,.action-tile,.how li,.safety ul,.hospital-result,.trust-item,.notice:not(.danger),.finder-panel,.card,.panel,.content-card,.feature-panel,.price-card,.ambulance-card,.community-feature-card,.home-community-card){
-  background:rgba(255,255,255,.68)!important;
-  border:1px solid rgba(255,255,255,.9)!important;
-  box-shadow:0 14px 36px rgba(20,57,79,.075),inset 0 1px 0 rgba(255,255,255,.92)!important;
-  color:#19384f!important;
-  backdrop-filter:blur(18px) saturate(145%)!important;
-  -webkit-backdrop-filter:blur(18px) saturate(145%)!important;
-}
-html body :where(main,.site-main,.page-main) :is(h1,h2,h3,h4,p,li,b,strong,label,small,.eyebrow,.muted,.section-head p){color:#19384f!important}
-html body :where(main,.site-main,.page-main) :is(input,select,textarea){background:rgba(255,255,255,.86)!important;color:#19384f!important;border-color:rgba(130,165,184,.5)!important}
-html body :where(main,.site-main,.page-main) :is(.btn:not(.light):not(.ghost),button[type=submit]){
-  background:linear-gradient(135deg,#168b8a,#247d9b)!important;color:#fff!important;
-  border:1px solid rgba(255,255,255,.8)!important;
-  box-shadow:0 9px 22px rgba(23,117,133,.17),inset 0 1px 0 rgba(255,255,255,.24)!important;
-}
+
+
+
+
+
+
+
 html body :where(main,.site-main,.page-main) :is(.btn.secondary,.btn.o,.btn.ghost,.btn.light){
   background:rgba(255,255,255,.82)!important;color:#15566a!important;border:1px solid rgba(255,255,255,.96)!important;
 }
-html body :where(main,.site-main,.page-main) :is(.cta,.band) :is(h1,h2,h3,p,span,strong){color:#19384f!important}
-html body :where(main,.site-main,.page-main) :is(.slider,.slide){background-color:#edf6f9!important}
-html body :where(main,.site-main,.page-main) .slide::before{background:linear-gradient(90deg,rgba(245,250,252,.96),rgba(245,250,252,.82) 55%,rgba(245,250,252,.12))!important}
-html body :where(main,.site-main,.page-main) :is(.slide-text,.slide-title){color:#19384f!important}
-html body :where(main,.site-main,.page-main) .slide-caption{color:#405f72!important}
+
+
+
+
+
 /* .sitefoot remains the sole intentionally dark full-width section. */
 
 
@@ -1550,7 +1531,7 @@ main{position:relative}.section,.hero{background:transparent!important;color:var
 #how-it-works .step>b{color:#a5f4df}#who .tile{display:flex;flex-direction:column;align-items:flex-start}#who .tile .btn{margin-top:auto}
 .safety{display:grid;grid-template-columns:.8fr 1.2fr;gap:32px;align-items:start}.safety ul{padding:22px;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px}.safety li{display:flex;gap:12px;padding:16px;border-radius:18px;background:rgba(255,255,255,.08)}.safety li b{display:block;color:#fff}.safety li span{display:block}
 .faq-list{display:grid;gap:12px}.faq-item{padding:0 22px}.faq-item summary{cursor:pointer;list-style:none;padding:20px 28px 20px 0;color:#fff;font-weight:800;position:relative}.faq-item summary::-webkit-details-marker{display:none}.faq-item summary:after{content:"+";position:absolute;right:0;top:16px;color:#a9f5e2;font-size:1.4rem}.faq-item[open] summary:after{content:"−"}.faq-item p{color:#d5eaf1;margin:0 0 20px}
-.cta{padding:clamp(24px,4vw,44px);background:linear-gradient(125deg,rgba(7,35,59,.96),rgba(10,67,83,.94) 58%,rgba(8,91,103,.92))!important;border:1px solid rgba(177,235,239,.34)!important;box-shadow:0 24px 60px rgba(3,25,43,.22),inset 0 1px 0 rgba(255,255,255,.16)!important;color:#f7fbff!important}.cta h2{color:#fff!important}.cta p{color:#d9edf4!important}.cta .btn.ghost{background:rgba(255,255,255,.10)!important;border:1px solid rgba(255,255,255,.32)!important;color:#fff!important}.cta .btn.light{background:#fff!important;border:1px solid #fff!important;color:#0b2a45!important}.cta-actions{display:flex;flex-wrap:wrap;gap:10px}
+.cta{padding:clamp(24px,4vw,44px);background:linear-gradient(125deg,rgba(7,35,59,.96),rgba(10,67,83,.94) 58%,rgba(8,91,103,.92))!important;border:1px solid rgba(177,235,239,.34)!important;box-shadow:0 24px 60px rgba(3,25,43,.22),inset 0 1px 0 rgba(255,255,255,.16)!important;color:#f7fbff!important}.cta h2{color:#fff!important}.cta p{color:#d9edf4!important}.cta .btn.ghost{background:rgba(255,255,255,.10)!important;border:1px solid rgba(255,255,255,.32)!important;color:#fff!important}.cta-actions{display:flex;flex-wrap:wrap;gap:10px}
 .community-steps,.community-faq,.feature-tools,.feature-group{padding:22px}.feature-group{margin-top:18px}.feature-group h3,.community-steps h3,.community-faq h3{color:#fff}.feature-search input{background:rgba(3,25,43,.45);color:#fff;border-color:rgba(255,255,255,.25)}.filter-btn{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.22)}.filter-btn.is-active{background:var(--teal);color:#062a3c}
 a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #a8f2e0;outline-offset:3px}.mobile-actionbar{display:none}.skip{z-index:1000}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.tile,.help-card,.finder-panel,.callback-panel,.community-steps,.community-faq,.feature-tools,.feature-group,.safety ul,.cta,.faq-item,.price-card,.ambulance-card,.trust-item{background:#153c56!important}}
@@ -1785,7 +1766,7 @@ body{
   border:1px solid #d6e7eb!important;
   color:#19384f!important;
 }
-#main > section .cta :is(h2,p,span,strong){color:#19384f!important}
+
 #main > section .cta .btn.ghost{
   background:#fff!important;color:#155e68!important;border:1px solid #cfe1e5!important;
 }
@@ -2944,7 +2925,7 @@ html body #main > section[data-slider="home"] + section {
 :where(.appshell) .cms-field input,:where(.appshell) .cms-field textarea,:where(.appshell) .cms-search,:where(.appshell) .cms-slide-fields input,:where(.appshell) .cms-url{
   border-radius:13px!important;box-shadow:inset 0 1px 2px rgba(11,42,69,.025);
 }
-:where(.appshell) .cms-pages button,:where(.appshell) .cms-tabs button{border-radius:999px!important}
+
 :where(.appshell) .referral-code-motion{background:linear-gradient(125deg,rgba(255,255,255,.86),rgba(225,243,247,.72))}
 :where(.appshell) .donate-progress{background:rgba(195,218,229,.55);border:1px solid rgba(255,255,255,.8)}
 @media(max-width:900px){
