@@ -176,6 +176,9 @@ html.is-admin .sitefoot{margin-top:34px}
   padding:0;
   align-items:start;
 }
+.appshell.guest .app-main .auth-field-pair.auth-field-single > .auth-field {
+  grid-column:1 / -1;
+}
 .appshell.guest .app-main .auth-field-pair > .auth-field {
   display:flex;
   flex-direction:column;
