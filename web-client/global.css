@@ -1431,3 +1431,88 @@ body .admin-top{background:var(--clay-surface)!important;color:var(--clay-ink)!i
 body .admin-top :is(a,button,.admin-brand){color:var(--clay-ink)!important}
 body .admin-top nav a:hover{color:var(--clay-blue-deep)!important;background:var(--clay-surface-blue)!important}
 body .admin-brand .logo-mark{background:var(--clay-surface-blue)!important;box-shadow:var(--clay-shadow-sm)!important}
+
+/* ==========================================================================
+   FINAL LEGACY-DESIGN RESET
+   Structural layout rules remain; every former visual treatment is replaced
+   by the canonical Claymorphism tokens above.
+   ========================================================================== */
+body.public-site main>section:not(.sitefoot),
+body.public-site main #root>section:not(.sitefoot),
+body.public-site main #root>div>section:not(.sitefoot){
+  width:100%;max-width:none;color:var(--clay-ink);background:var(--clay-bg);
+  background-image:none;border:0;border-radius:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none
+}
+body.public-site :is(.hospital-finder,.contact-hero,.home-community,.band,.cta,.story,.trust-strip,.trust,.feature-directory,.community-steps){
+  color:var(--clay-ink);background:var(--clay-surface-blue);background-image:none;
+  border-color:var(--clay-line);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none
+}
+body.public-site :is(.hospital-finder,.contact-hero,.home-community,.band,.cta,.story) :is(h1,h2,h3,h4,b,strong){color:var(--clay-ink)}
+body.public-site :is(.hospital-finder,.contact-hero,.home-community,.band,.cta,.story) :is(p,li,small){color:var(--clay-muted)}
+body.public-site :is(.hero,.hero.home,.hero-art,.ticket,.band,.cta,.story,.hospital-finder,.contact-hero,.home-community)::before,
+body.public-site :is(.hero,.hero.home,.hero-art,.ticket,.band,.cta,.story,.hospital-finder,.contact-hero,.home-community)::after{
+  animation:none!important;box-shadow:none
+}
+body.public-site :is(.tile,.step-card,.feature-card,.contact-card,.contact-option,.callback-card,.callback-panel,.faq-item,.faq details,.action-tile,.how li,.safety ul,.hospital-result,.trust-item,.finder-panel,.feature-group,.feature-tools,.home-community-card){
+  color:var(--clay-ink);background:var(--clay-surface);background-image:none;border:1px solid var(--clay-line);
+  border-radius:var(--radius);box-shadow:var(--clay-shadow-sm);backdrop-filter:none;-webkit-backdrop-filter:none
+}
+body.public-site :is(.tile,.step-card,.feature-card,.contact-card,.contact-option,.callback-card,.callback-panel,.faq-item,.faq details,.action-tile,.how li,.safety ul,.hospital-result,.trust-item,.finder-panel,.feature-group,.feature-tools,.home-community-card) :is(h2,h3,h4,b,strong){color:var(--clay-ink)}
+body.public-site :is(.tile,.step-card,.feature-card,.contact-card,.contact-option,.callback-card,.callback-panel,.faq-item,.faq details,.action-tile,.how li,.safety ul,.hospital-result,.trust-item,.finder-panel,.feature-group,.feature-tools,.home-community-card) :is(p,li,small){color:var(--clay-muted)}
+body.public-site :is(.band,.cta,.story) a:not(.btn){color:var(--clay-blue-deep)}
+body.public-site :is(.site-main,.page-main,main) :is(.tile,.step-card,.feature-card,.contact-card,.btn):hover{transform:none}
+body.public-site :is(.btn,.btn.primary,.btn.secondary,.btn.ghost,.primary,.secondary,.navcta){
+  color:#fff;background:var(--clay-blue);background-image:none;border:1px solid var(--clay-blue);
+  box-shadow:var(--clay-shadow-sm);text-shadow:none
+}
+body.public-site :is(.btn,.btn.primary,.btn.secondary,.btn.ghost,.primary,.secondary,.navcta):hover{
+  color:#fff;background:var(--clay-blue-deep);background-image:none;border-color:var(--clay-blue-deep);box-shadow:var(--clay-shadow-sm)
+}
+body.public-site :is(.btn.secondary,.secondary,.btn.ghost){color:var(--clay-blue-deep);background:#fff;border-color:var(--clay-line)}
+body.public-site :is(.btn.secondary,.secondary,.btn.ghost):hover{color:var(--clay-blue-deep);background:var(--clay-surface-blue);border-color:var(--clay-line)}
+body.public-site .sitehead{background:#fff;background-image:none}
+body.public-site .sitehead :is(a,button){color:var(--clay-muted)}
+body.public-site .sitehead :is(a,button):hover{color:var(--clay-blue-deep);background:var(--clay-surface-blue)}
+body.public-site .sitefoot{background:#173b58;background-image:none;color:#e4eef5}
+body.public-site .sitefoot :is(h1,h2,h3,h4,b,strong,a){color:#fff}
+body.public-site .sitefoot p,body.public-site .sitefoot small{color:#d4e2ed}
+
+/* Dashboard/admin: remove former navy sidebar, gradient panels and orange/teal CMS buttons */
+body :is(.appshell,.adminshell){color:var(--clay-ink);background:var(--clay-bg);background-image:none}
+body :is(.sidebar,.app-sidebar,.portal-sidebar,.workspace-sidebar){color:var(--clay-ink);background:var(--clay-surface);background-image:none;border:1px solid var(--clay-line);box-shadow:var(--clay-shadow-sm)}
+body :is(.side-user span,.side-user small,.side-label,.form-kicker,.health,.nav,.side-foot button){color:var(--clay-muted)}
+body .nav{background:transparent;border:0;box-shadow:none}
+body .nav:hover,body .nav.active{color:var(--clay-blue-deep);background:var(--clay-surface-blue);box-shadow:none}
+body .side-foot button{background:#fff;border:1px solid var(--clay-line)}
+body .side-foot button:hover{color:var(--clay-blue-deep);background:var(--clay-surface-blue)}
+body .app-main :is(.apphero,.story,.auth,.booking,.listing,.feature-panel,.cms-bar,.cms-field,.referral-code-card,.donate-section,.donate-balance,.donate-record,.donate-thanks,.admin-staff-form,.admin-table-wrap,.appnotice,.empty,.admin-empty-state,.feature-row){
+  color:var(--clay-ink);background:var(--clay-surface);background-image:none;border-color:var(--clay-line);
+  box-shadow:var(--clay-shadow-sm);backdrop-filter:none;-webkit-backdrop-filter:none
+}
+body .app-main :is(.apphero,.story,.auth,.booking,.listing,.feature-panel,.cms-bar,.cms-field,.referral-code-card,.donate-section,.donate-balance,.donate-record,.donate-thanks,.admin-staff-form,.admin-table-wrap,.appnotice,.empty,.admin-empty-state,.feature-row) :is(h1,h2,h3,h4,b,strong,label){color:var(--clay-ink)}
+body .app-main :is(.apphero,.story,.auth,.booking,.listing,.feature-panel,.cms-bar,.cms-field,.referral-code-card,.donate-section,.donate-balance,.donate-record,.donate-thanks,.admin-staff-form,.admin-table-wrap,.appnotice,.empty,.admin-empty-state,.feature-row) :is(p,small,span,li){color:var(--clay-muted)}
+body .app-main .story :is(h2,p,li,small,footer){color:var(--clay-ink)}
+body .app-main :is(.primary,.btn.primary,button.primary,a.primary,.feature-panel .primary){
+  color:#fff;background:var(--clay-blue);background-image:none;border:1px solid var(--clay-blue);box-shadow:var(--clay-shadow-sm)
+}
+body .app-main :is(.primary,.btn.primary,button.primary,a.primary,.feature-panel .primary):hover{
+  color:#fff;background:var(--clay-blue-deep);background-image:none;border-color:var(--clay-blue-deep);box-shadow:var(--clay-shadow-sm)
+}
+body .app-main :is(.secondary,button.secondary,a.secondary,.head-right button,.section-title button,.cms-reset){
+  color:var(--clay-blue-deep);background:#fff;background-image:none;border:1px solid var(--clay-line);box-shadow:var(--clay-shadow-sm)
+}
+body .app-main :is(.secondary,button.secondary,a.secondary,.head-right button,.section-title button,.cms-reset):hover{color:var(--clay-blue-deep);background:var(--clay-surface-blue);border-color:var(--clay-line)}
+body .app-main :is(.cms-pages,.cms-tabs){background:var(--clay-surface-soft);background-image:none;border:1px solid var(--clay-line)}
+body .app-main :is(.cms-pages button,.cms-tabs button){color:var(--clay-muted);background:#fff;border:1px solid var(--clay-line)}
+body .app-main :is(.cms-pages button:hover,.cms-tabs button:hover){color:var(--clay-blue-deep);background:var(--clay-surface-blue)}
+body .app-main :is(.cms-pages button.on,.cms-tabs button.chosen){color:#fff;background:var(--clay-blue);border-color:var(--clay-blue)}
+body .admin-top{background:#fff;background-image:none;color:var(--clay-ink);border-bottom:1px solid var(--clay-line);box-shadow:var(--clay-shadow-sm)}
+body .admin-top :is(a,button,.admin-brand){color:var(--clay-ink)}
+body .admin-top nav a:hover{color:var(--clay-blue-deep);background:var(--clay-surface-blue)}
+body :is(.apphero,.story,.hero-art,.home-community,.home-community-card,.referral-code-motion)::before,
+body :is(.apphero,.story,.hero-art,.home-community,.home-community-card,.referral-code-motion)::after{animation:none!important;box-shadow:none}
+
+/* The slider is the intentional dark visual feature; all other public sections stay light. */
+body.public-site .slider,body.public-site .slider .slide{background:#173b58;background-image:none;color:#fff}
+body.public-site .slider .slide :is(h1,h2,h3,p,.slide-title,.slide-caption){color:#fff}
+body.public-site .slider .slide::before{background:linear-gradient(90deg,rgba(10,34,54,.88),rgba(10,34,54,.22))}
