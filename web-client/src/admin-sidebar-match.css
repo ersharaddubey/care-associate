@@ -42,7 +42,7 @@ html.is-admin .sitefoot{margin-top:34px}
 
 /* ==========================================================================
    CARE ASSOCIATE AUTH — SINGLE SOURCE OF TRUTH
-   All auth form presentation lives here. No legacy auth rules below/above.
+   Uses the exact public-site design tokens from global.css.
    ========================================================================== */
 .appshell.guest .app-main .auth-grid {
   width:100%;
@@ -53,9 +53,9 @@ html.is-admin .sitefoot{margin-top:34px}
   justify-content:center;
   align-items:stretch;
   background:
-    radial-gradient(ellipse at 8% 12%,rgba(26,102,184,.12),transparent 34%),
-    radial-gradient(ellipse at 92% 88%,rgba(15,76,138,.10),transparent 38%),
-    #eef3f9;
+    radial-gradient(ellipse at 8% 12%,rgba(15,118,110,.10),transparent 34%),
+    radial-gradient(ellipse at 92% 88%,rgba(11,42,69,.08),transparent 38%),
+    var(--sky);
 }
 .appshell.guest .app-main .auth {
   box-sizing:border-box;
@@ -66,10 +66,11 @@ html.is-admin .sitefoot{margin-top:34px}
   max-width:1240px;
   margin:0 auto;
   padding:42px clamp(28px,4vw,56px) 38px 44%;
-  border:1px solid #dce5f0;
-  border-radius:18px;
-  background:#fff;
-  box-shadow:0 22px 58px rgba(20,35,58,.12);
+  border:1px solid var(--line);
+  border-radius:var(--radius-lg);
+  background:var(--white);
+  color:var(--ink);
+  box-shadow:var(--shadow-lg);
   animation:ca-auth-enter .38s ease-out both;
 }
 .appshell.guest .app-main .auth::before {
@@ -80,10 +81,10 @@ html.is-admin .sitefoot{margin-top:34px}
   width:40%;
   border-right:1px solid rgba(255,255,255,.16);
   background:
-    radial-gradient(circle at 18% 56%,transparent 0 100px,rgba(255,255,255,.28) 101px 102px,transparent 103px),
-    radial-gradient(circle at 82% 56%,transparent 0 100px,rgba(255,255,255,.23) 101px 102px,transparent 103px),
-    radial-gradient(circle at 50% 56%,transparent 0 100px,rgba(255,255,255,.17) 101px 102px,transparent 103px),
-    linear-gradient(155deg,#0F4C8A 0%,#14233A 58%,#0A3A6B 100%);
+    radial-gradient(circle at 18% 56%,transparent 0 100px,rgba(255,255,255,.22) 101px 102px,transparent 103px),
+    radial-gradient(circle at 82% 56%,transparent 0 100px,rgba(255,255,255,.18) 101px 102px,transparent 103px),
+    radial-gradient(circle at 50% 56%,transparent 0 100px,rgba(255,255,255,.14) 101px 102px,transparent 103px),
+    linear-gradient(155deg,var(--navy) 0%,#124b58 58%,var(--teal) 100%);
 }
 .appshell.guest .app-main .auth::after {
   content:"CARE THAT\A GOES BEYOND\A THE HOSPITAL";
@@ -93,10 +94,10 @@ html.is-admin .sitefoot{margin-top:34px}
   top:clamp(58px,7vw,92px);
   left:5%;
   width:31%;
-  color:#fff;
-  font-family:Georgia,"Times New Roman",serif;
+  color:var(--white);
+  font-family:var(--font-head);
   font-size:clamp(32px,3.5vw,50px);
-  font-weight:400;
+  font-weight:500;
   line-height:1.12;
   letter-spacing:-.04em;
   pointer-events:none;
@@ -106,33 +107,33 @@ html.is-admin .sitefoot{margin-top:34px}
   display:inline-flex;
   margin:0 0 8px;
   padding:6px 10px;
-  border:1px solid #d6e6f5;
-  border-radius:7px;
-  background:#eef5fc;
-  color:#0F4C8A;
+  border:1px solid var(--line);
+  border-radius:var(--radius-sm);
+  background:var(--teal-soft);
+  color:var(--blue-dark);
   font-size:10px;
   font-weight:800;
   letter-spacing:.13em;
 }
 .appshell.guest .app-main .auth h2 {
   margin:4px 0 7px;
-  color:#14233A;
-  font-family:Georgia,"Times New Roman",serif;
+  color:var(--navy);
+  font-family:var(--font-head);
   font-size:clamp(29px,3vw,39px);
-  font-weight:500;
+  font-weight:600;
   line-height:1.12;
   letter-spacing:-.035em;
 }
 .appshell.guest .app-main .auth > p {
   margin:0 0 20px;
-  color:#5B6B80;
+  color:var(--muted);
   font-size:13px;
   line-height:1.55;
 }
 .appshell.guest .app-main .auth > label {
   display:block;
   margin:0 0 8px;
-  color:#29485d;
+  color:var(--navy);
   font-size:11px;
   font-weight:800;
   letter-spacing:.08em;
@@ -144,9 +145,9 @@ html.is-admin .sitefoot{margin-top:34px}
   gap:8px;
   margin:0 0 20px;
   padding:5px;
-  border:1px solid #dce5f0;
-  border-radius:12px;
-  background:#f3f7fc;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  background:var(--sky);
 }
 .appshell.guest .app-main .auth .roles button {
   width:100%;
@@ -154,17 +155,17 @@ html.is-admin .sitefoot{margin-top:34px}
   min-height:44px;
   padding:9px 10px;
   border:1px solid transparent;
-  border-radius:9px;
+  border-radius:var(--radius-sm);
   background:transparent;
-  color:#365267;
+  color:var(--navy);
   font-size:13px;
   box-shadow:none;
 }
 .appshell.guest .app-main .auth .roles button.chosen {
-  border-color:#0F4C8A;
-  background:linear-gradient(135deg,#1A66B8,#0F4C8A);
-  color:#fff;
-  box-shadow:0 5px 12px rgba(15,76,138,.16);
+  border-color:var(--teal);
+  background:linear-gradient(135deg,var(--teal),var(--blue-dark));
+  color:var(--white);
+  box-shadow:0 5px 12px rgba(15,118,110,.18);
 }
 .appshell.guest .app-main .auth-field-pair {
   display:grid;
@@ -185,7 +186,7 @@ html.is-admin .sitefoot{margin-top:34px}
 .appshell.guest .app-main .auth .auth-field label {
   display:block;
   margin:0;
-  color:#29485d;
+  color:var(--navy);
   font-size:10px;
   font-weight:800;
   line-height:1.35;
@@ -197,21 +198,22 @@ html.is-admin .sitefoot{margin-top:34px}
   display:block;
   width:100%;
   min-width:0;
-  min-height:44px;
+  min-height:46px;
   padding:10px 12px;
-  border:1px solid #d5e0eb;
-  border-radius:9px;
-  background:#fbfdff;
-  color:#14233A;
-  font-size:13px;
+  border:1px solid var(--line);
+  border-radius:var(--radius-sm);
+  background:var(--paper);
+  color:var(--ink);
+  font:500 13px/1.4 var(--font-body);
   box-shadow:none;
   transition:border-color .18s,box-shadow .18s,background .18s;
 }
+.appshell.guest .app-main .auth input:not([type=checkbox])::placeholder { color:#8292a2; opacity:1; }
 .appshell.guest .app-main .auth input:not([type=checkbox]):focus {
   outline:0;
-  border-color:#1A66B8;
-  background:#fff;
-  box-shadow:0 0 0 3px rgba(26,102,184,.12);
+  border-color:var(--teal);
+  background:var(--white);
+  box-shadow:0 0 0 3px rgba(15,118,110,.13);
 }
 .appshell.guest .app-main .auth .password-field {
   display:flex;
@@ -222,7 +224,7 @@ html.is-admin .sitefoot{margin-top:34px}
 }
 .appshell.guest .app-main .auth .password-field input { flex:1 1 auto; }
 .appshell.guest .app-main .auth .auth-field small {
-  color:#687d8c;
+  color:var(--muted);
   font-size:10px;
   line-height:1.4;
 }
@@ -233,22 +235,22 @@ html.is-admin .sitefoot{margin-top:34px}
   gap:10px;
   margin:18px 0 12px;
   padding:12px 14px;
-  border:1px solid #dce5f0;
-  border-radius:11px;
-  background:#f2f7fc;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  background:var(--sky);
 }
 .appshell.guest .app-main .auth .section-title h3 {
   margin:0;
-  color:#0F4C8A;
+  color:var(--navy);
   font-size:15px;
   font-weight:800;
 }
 .appshell.guest .app-main .auth .hospital-input-pair {
   margin:0 0 12px;
   padding:12px;
-  border:1px solid #dce5f0;
-  border-radius:11px;
-  background:#fbfdff;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  background:var(--paper);
 }
 .appshell.guest .app-main .auth .hospital-city-control {
   display:flex;
@@ -259,19 +261,20 @@ html.is-admin .sitefoot{margin-top:34px}
 .appshell.guest .app-main .auth .hospital-city-control input { flex:1 1 auto; }
 .appshell.guest .app-main .auth button {
   min-height:40px;
-  padding:9px 13px;
-  border:1px solid #1A66B8;
-  border-radius:10px;
-  background:linear-gradient(135deg,#1A66B8,#0F4C8A);
-  color:#fff;
-  font-size:12px;
-  font-weight:750;
-  box-shadow:0 5px 13px rgba(15,76,138,.15);
-  transition:transform .18s,box-shadow .18s,background .18s;
+  padding:9px 15px;
+  border:1px solid var(--cta);
+  border-radius:12px;
+  background:var(--cta);
+  color:var(--white);
+  font:700 12px/1.2 var(--font-body);
+  box-shadow:0 5px 13px rgba(194,65,12,.14);
+  transition:transform .18s,box-shadow .18s,background .18s,border-color .18s;
 }
 .appshell.guest .app-main .auth button:hover:not(:disabled) {
+  border-color:var(--cta-dark);
+  background:var(--cta-dark);
   transform:translateY(-1px);
-  box-shadow:0 8px 17px rgba(15,76,138,.2);
+  box-shadow:0 8px 17px rgba(154,52,18,.18);
 }
 .appshell.guest .app-main .auth button:disabled {
   opacity:.55;
@@ -279,15 +282,17 @@ html.is-admin .sitefoot{margin-top:34px}
   transform:none;
   box-shadow:none;
 }
-.appshell.guest .app-main .auth .roles button { background:transparent; }
+.appshell.guest .app-main .auth .roles button { background:transparent; box-shadow:none; }
 .appshell.guest .app-main .auth .roles button.chosen {
-  background:linear-gradient(135deg,#1A66B8,#0F4C8A);
+  border-color:var(--teal);
+  background:linear-gradient(135deg,var(--teal),var(--blue-dark));
+  box-shadow:0 5px 12px rgba(15,118,110,.18);
 }
 .appshell.guest .app-main .auth .password-field button {
-  flex:0 0 42px;
-  width:42px;
-  min-width:42px;
-  min-height:44px;
+  flex:0 0 44px;
+  width:44px;
+  min-width:44px;
+  min-height:46px;
   padding:0;
 }
 .appshell.guest .app-main .auth .section-title button,
@@ -298,20 +303,20 @@ html.is-admin .sitefoot{margin-top:34px}
 .appshell.guest .app-main .auth button.primary {
   display:flex;
   width:100%;
-  min-height:49px;
+  min-height:50px;
   margin:10px 0 0;
-  border-radius:11px;
+  border-radius:12px;
   font-size:14px;
 }
 .appshell.guest .app-main .auth .switch {
   margin:15px 0 8px;
-  color:#5B6B80;
+  color:var(--muted);
   font-size:12px;
   text-align:center;
 }
 .appshell.guest .app-main .auth .switch button {
-  min-height:32px;
-  padding:6px 10px;
+  min-height:34px;
+  padding:6px 11px;
   box-shadow:none;
 }
 .appshell.guest .app-main .auth > a.back {
@@ -321,7 +326,7 @@ html.is-admin .sitefoot{margin-top:34px}
   border:0;
   background:transparent;
   box-shadow:none;
-  color:#1A66B8;
+  color:var(--teal);
   font-weight:700;
 }
 @keyframes ca-auth-enter {
@@ -342,7 +347,7 @@ html.is-admin .sitefoot{margin-top:34px}
   .appshell.guest .app-main .auth {
     min-height:0;
     padding:26px 18px 24px;
-    border-radius:14px;
+    border-radius:var(--radius);
   }
   .appshell.guest .app-main .auth::before {
     inset:0 0 auto;
@@ -350,7 +355,7 @@ html.is-admin .sitefoot{margin-top:34px}
     height:145px;
     border-right:0;
     border-bottom:1px solid rgba(255,255,255,.16);
-    background:linear-gradient(120deg,#0F4C8A,#14233A 65%,#0A3A6B);
+    background:linear-gradient(120deg,var(--navy),#124b58 65%,var(--teal));
   }
   .appshell.guest .app-main .auth::after {
     content:"CARE THAT GOES BEYOND THE HOSPITAL";
