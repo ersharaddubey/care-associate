@@ -3001,7 +3001,7 @@ body.public-site .slider-dots button[aria-current=true]{background:#fff}
 body.public-site .slider.single .slider-btn,body.public-site .slider.single .slider-dots{display:none}
 
 
-/* Unified public section system: no legacy per-section theme layers. */
+/* Unified public section system. */
 body.public-site main>section.section{padding-block:var(--section-y);border-block:1px solid rgba(255,255,255,.72);background:var(--clay-bg)}
 body.public-site main>section:not(.slider),
 body.public-site main>.truststrip,
