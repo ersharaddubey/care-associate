@@ -34,7 +34,7 @@ const content = { version: 1, pages: [{ id: 'global', name: 'Header, footer & st
 
 /* ---- slider ---- */
 const defaultSlides = (slug) => [slideDefaults.first[slug] || slideDefaults.first.home, ...slideDefaults.common, slideDefaults.last];
-const slideHtml = (s, i) => `<div class="slide${i === 0 ? ' is-active' : ''}" style="background-image:url('${esc(s.image)}')"><div class="wrap"><div class="slide-text"><p class="slide-title">${esc(s.title)}</p><p class="slide-caption">${esc(s.caption)}</p></div></div></div>`;
+const slideHtml = (s, i) => `<div class="slide${i === 0 ? ' is-active' : ''}" data-image="${esc(s.image)}"><div class="wrap"><div class="slide-text"><p class="slide-title">${esc(s.title)}</p><p class="slide-caption">${esc(s.caption)}</p></div></div></div>`;
 const sliderHtml = (slug) => {
   const slides = defaultSlides(slug);
   content.sliders[slug] = slides;
