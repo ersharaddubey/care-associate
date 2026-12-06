@@ -175,7 +175,7 @@ function mountEmailAuthRoutes(app, { sign, pub }) {
       const city = clean(req.body.city, 80).toLowerCase();
       const role = req.body.role;
       const upiId = clean(req.body.upiId, 120);
-      const hospitalCoverage = role === 'helper' && Array.isArray(req.body.hospitalCoverage) ? req.body.hospitalCoverage.slice(0,30).map(h=>({name:clean(h.hospital,160),nameKey:clean(h.hospital,160).toLowerCase(),city:clean(h.city,80).toLowerCase()})).filter(h=>h.name&&h.city) : [];
+      const hospitalCoverage = role === 'helper' && Array.isArray(req.body.hospitalCoverage) ? req.body.hospitalCoverage.slice(0,30).map(h=>({name:clean(h.hospital || h.name,160),nameKey:clean(h.hospital || h.name,160).toLowerCase(),city:clean(h.city,80).toLowerCase(),address:clean(h.address,300)})).filter(h=>h.name&&h.city) : [];
       const referralCode = clean(req.body.referralCode, 20).toUpperCase();
       const password = typeof req.body.password === 'string' ? req.body.password : '';
       if (password.length < 8 || password.length > 72) return res.status(400).json({ error: 'Password must be 8 to 72 characters long.' });
