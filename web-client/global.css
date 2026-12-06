@@ -364,7 +364,6 @@ tion{padding-top:52px}
 @media(max-width:620px){.legal-hero{padding:38px 0 34px}.legal-section{padding-top:30px}.legal-content{padding:22px 19px;border-radius:16px}.legal-content h2{font-size:1.16rem;margin-top:28px}.legal-content p,.legal-content li{font-size:.94rem}.legal-aside{padding:19px}}
 
 /* Patient-first homepage improvements */
-x}
 .hospital-result .btn{white-space:nowrap}
 .footer-legal,.footer-contact-strip{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 24px;padding:14px 0;border-top:1px solid rgba(255,255,255,.14);font-size:.92rem}
 .footer-legal a,.footer-contact-strip a{color:inherit;text-decoration:none}
