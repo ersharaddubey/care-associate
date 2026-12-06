@@ -1385,17 +1385,9 @@ main,.site-main,.page-main{background:transparent!important;color:#19384f!import
 /* Final glass cascade: wins over page-specific legacy homepage/theme rules. */
 
 
-
-
-
-
-
 html body :where(main,.site-main,.page-main) :is(.btn.secondary,.btn.o,.btn.ghost,.btn.light){
   background:rgba(255,255,255,.82)!important;color:#15566a!important;border:1px solid rgba(255,255,255,.96)!important;
 }
-
-
-
 
 
 /* .sitefoot remains the sole intentionally dark full-width section. */
@@ -1539,7 +1531,6 @@ body{
   border-bottom:1px solid rgba(255,255,255,.18);
   padding-block:18px;
 }
-
 
 
 /* FINAL HOMEPAGE SECTION SURFACES — override legacy transparent section reset */
@@ -2876,32 +2867,6 @@ button,input,textarea,select{font:inherit}
 }
 
 
-/* ================================================================
-   CARE ASSOCIATE — UNIFIED Y2K MEDICAL GLASS SYSTEM
-   One stylesheet for public pages, dashboard, and admin.
-   ================================================================ */
-
-html,body{background:radial-gradient(ellipse at 8% 0%,rgba(86,224,232,.22),transparent 34%),radial-gradient(ellipse at 92% 8%,rgba(184,166,255,.22),transparent 32%),linear-gradient(145deg,#f5f8ff 0%,#edf6ff 48%,#fff3fa 100%);color:var(--y2k-ink)}
-body{font-family:var(--font-body,Inter,system-ui,sans-serif)}
-:where(.tile,.ticket,.card,.panel,.content-card,.feature-panel,.price-card,.ambulance-card,.community-feature-card,.home-community-card,.feature-group,.feature-tools,.faq-item,.finder-panel,.callback-panel,.hospital-result,.community-steps,.community-faq,.appshell .panel,.appshell .card){background:var(--y2k-glass)!important;border:1px solid var(--y2k-line)!important;border-radius:22px!important;box-shadow:var(--y2k-shadow),inset 0 1px 0 #fff!important;backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%)}
-:where(button,.btn,.navcta,.slider-btn){transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
-:where(button,.btn,.navcta):hover{filter:saturate(1.12);transform:translateY(-1px)}
-:where(input,select,textarea){border-radius:13px}
-/* Y2K signature: chrome-like cyan/lilac accents, crisp typography and glass surfaces. */
-:where(.eyebrow,.tile .number,.ticket-label){letter-spacing:.14em}
-:where(.appshell .sidebar,.appshell aside){background:linear-gradient(160deg,#142a50,#253b69 55%,#304d78)!important}
-:where(.appshell .sidebar,.appshell aside) :where(a,button,span){color:#f5f8ff}
-:where(.appshell .sidebar) a[aria-current],:where(.appshell .sidebar) a.active{background:linear-gradient(100deg,rgba(86,224,232,.24),rgba(184,166,255,.22))!important;border:1px solid rgba(255,255,255,.22)}
-:where(.sitehead,.ca-web-header){background:rgba(255,255,255,.78)!important;backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);border-bottom:1px solid rgba(255,255,255,.9)!important}
-:where(.btn,.navlinks .navcta,button[type=submit]){background:linear-gradient(110deg,#397eae,#287e91 55%,#7068b9)!important;color:#fff!important;border:1px solid rgba(255,255,255,.8)!important;box-shadow:0 10px 24px rgba(64,100,163,.2),inset 0 1px 0 rgba(255,255,255,.3)!important}
-:where(.btn.secondary,.btn.o,.btn.light,.btn.ghost){background:rgba(255,255,255,.82)!important;color:#31516f!important;border:1px solid rgba(255,255,255,.95)!important}
-/* Keep the homepage promotional carousel intentionally midnight-blue. */
-html body #main section[data-slider=home]{background:linear-gradient(115deg,#101d3c,#123f5a 58%,#225e72)!important;border:1px solid rgba(86,224,232,.55)!important;box-shadow:0 26px 64px rgba(12,27,59,.28),0 0 0 7px rgba(255,255,255,.55)!important}
-html body #main section[data-slider=home] .slide-title{color:#fff!important}html body #main section[data-slider=home] .slide-caption{color:#e1f7ff!important}
-/* Footer retains its established dark treatment. */
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
-
-
 /* One global stylesheet: migrated markup and component presentation. */
 .svg-sprite{display:none!important}
 .section-head.no-bottom-gap{margin-bottom:0!important}
@@ -2918,93 +2883,6 @@ html body #main section[data-slider=home] .slide-title{color:#fff!important}html
 .donate-progress-native::-moz-progress-bar{background:linear-gradient(90deg,#397eae,#287e91,#7068b9);border-radius:999px}
 .notification-item{padding:15px;border-radius:10px;background:#f0f6fb}
 .notification-item.is-read{background:transparent}
-
-:root,body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important}
-
-
-/* ================================================================
-   FINAL READABILITY PASS — Y2K medical glass, with strong contrast
-   This block intentionally wins over the legacy migrated rules above.
-   ================================================================ */
-
-html, body, #root, main, .ca-web-root, .ca-web-content {
-  color: #14243a !important;
-}
-body {
-  background:
-    radial-gradient(ellipse at 8% 0%, rgba(86,224,232,.18), transparent 34%),
-    radial-gradient(ellipse at 92% 8%, rgba(184,166,255,.18), transparent 32%),
-    linear-gradient(145deg,#f5f8ff 0%,#edf6ff 48%,#fff3fa 100%) !important;
-}
-:where(.tile,.ticket,.card,.panel,.content-card,.feature-panel,.price-card,
-.ambulance-card,.community-feature-card,.home-community-card,.feature-group,
-.feature-tools,.faq-item,.finder-panel,.callback-panel,.hospital-result,
-.community-steps,.community-faq,.appshell .panel,.appshell .card,
-.hospital-finder,.callback-form,.faq-list details) {
-  background: rgba(255,255,255,.96) !important;
-  border: 1px solid #d7e2ee !important;
-  color: #14243a !important;
-  box-shadow: 0 12px 30px rgba(30,55,90,.10), inset 0 1px 0 #fff !important;
-}
-:where(.section,.hero,.truststrip,.tile,.ticket,.card,.panel,.content-card,
-.feature-panel,.faq-item,.hospital-finder,.callback-panel,.home-community) {
-  color: #14243a;
-}
-:where(.section,.hero,.tile,.ticket,.card,.panel,.content-card,.feature-panel,
-.faq-item,.hospital-finder,.callback-panel,.home-community)
-:where(p,li,label,small,span:not(.ico):not(.icon):not(.eyebrow),.muted) {
-  color: #40536b;
-}
-:where(.section,.hero,.tile,.ticket,.card,.panel,.content-card,.feature-panel,
-.faq-item,.hospital-finder,.callback-panel,.home-community)
-:where(h1,h2,h3,h4,strong,b,summary) {
-  color: #102b46 !important;
-}
-.eyebrow, .ticket-label, .tile .number { color: #126b80 !important; }
-a:not(.btn):not(.logo):not(.navcta) { color: #155f9b; }
-input, select, textarea,
-input[type="text"], input[type="email"], input[type="tel"],
-input[type="number"], input[type="search"], input[type="password"],
-.ca-web-input {
-  color: #14243a !important;
-  background: #fff !important;
-  border: 1.5px solid #91a8bf !important;
-  caret-color: #155f9b !important;
-}
-input::placeholder, textarea::placeholder {
-  color: #687d93 !important;
-  opacity: 1 !important;
-}
-select option { color: #14243a !important; background: #fff !important; }
-input:focus, select:focus, textarea:focus {
-  border-color: #176da8 !important;
-  box-shadow: 0 0 0 3px rgba(23,109,168,.16) !important;
-}
-input[type="range"] {
-  accent-color: #176da8 !important;
-  cursor: pointer;
-}
-input[type="range"]::-webkit-slider-runnable-track {
-  height: 8px; border-radius: 99px;
-  background: linear-gradient(90deg,#176da8,#168b91) !important;
-}
-input[type="range"]::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  width: 21px; height: 21px; margin-top: -6.5px;
-  border: 3px solid #fff; border-radius: 50%;
-  background: #174f83 !important;
-  box-shadow: 0 1px 7px rgba(10,35,60,.35);
-}
-input[type="range"]::-moz-range-track {
-  height: 8px; border-radius: 99px;
-  background: linear-gradient(90deg,#176da8,#168b91) !important;
-}
-input[type="range"]::-moz-range-thumb {
-  width: 16px; height: 16px; border: 3px solid #fff;
-  border-radius: 50%; background: #174f83 !important;
-  box-shadow: 0 1px 7px rgba(10,35,60,.35);
-}
-
 
 /* ==========================================================================
    CARE ASSOCIATE — CANONICAL CLAYMORPHISM THEME
@@ -3217,70 +3095,3 @@ body :where(.tile,.card,.panel,.dashboard-card,.stat-card,.admin-card,.feature-c
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
-
-/* ==========================================================================
-   CLAY CONTRAST PASS — shared public pages + homepage
-   Keep readable ink on raised light clay; reserve white text for dark anchors.
-   ========================================================================== */
-:root {
-  --clay-text-primary:#263449;
-  --clay-text-secondary:#586678;
-  --clay-text-on-dark:#f7f8fb;
-  --clay-text-on-dark-muted:#d5dce6;
-}
-body,body.public-site { color:var(--clay-text-primary)!important; }
-body :is(h1,h2,h3,h4,h5,h6,label,legend,strong,b,th,td) {
-  color:var(--clay-text-primary);
-}
-body :is(p,li,small,.muted,.help-text,.form-hint,.description,.subtitle) {
-  color:var(--clay-text-secondary);
-}
-body :is(.tile,.ticket,.hero-art,.feature-card,.step-card,.feature-group,
-.contact-card,.contact-option,.callback-card,.callback-panel,.faq-item,
-.action-tile,.hospital-result,.trust-item,.finder-panel,.card,.panel,
-.content-card,.feature-panel,.price-card,.community-feature-card,
-.home-community-card,.dashboard-card,.stat-card,.admin-card,.admin-panel,
-.auth-card,.login-card,.profile-card,.booking-card,.booking-panel,
-.modal-content,.dialog,.popover-panel,.dropdown-menu,.table-wrap,
-.workspace-card,.workspace-panel,.content-editor,.settings-card,.summary-card)
-:is(h1,h2,h3,h4,h5,h6,label,legend,strong,b) {
-  color:var(--clay-text-primary)!important;
-}
-body :is(.tile,.ticket,.hero-art,.feature-card,.step-card,.feature-group,
-.contact-card,.contact-option,.callback-card,.callback-panel,.faq-item,
-.action-tile,.hospital-result,.trust-item,.finder-panel,.card,.panel,
-.content-card,.feature-panel,.price-card,.community-feature-card,
-.home-community-card,.dashboard-card,.stat-card,.admin-card,.admin-panel,
-.auth-card,.login-card,.profile-card,.booking-card,.booking-panel,
-.modal-content,.dialog,.popover-panel,.dropdown-menu,.table-wrap,
-.workspace-card,.workspace-panel,.content-editor,.settings-card,.summary-card) p,
-body :is(.tile,.feature-card,.step-card,.card,.panel,.dashboard-card,
-.stat-card,.admin-card,.profile-card,.booking-card) li {
-  color:var(--clay-text-secondary)!important;
-}
-body.public-site :is(.hero,.band,.cta,.slider,.slide,.sitefoot) {
-  color:var(--clay-text-on-dark)!important;
-}
-body.public-site :is(.hero,.band,.cta,.slider,.slide,.sitefoot)
-:is(h1,h2,h3,h4,h5,h6,p,li,small,strong,b,label,legend,.eyebrow,.muted) {
-  color:var(--clay-text-on-dark)!important;
-}
-body.public-site :is(.hero,.band,.cta,.slider,.slide,.sitefoot) a:not(.btn):not(.navcta) {
-  color:var(--clay-text-on-dark)!important;
-}
-body.public-site :is(.hero,.band,.cta,.slider,.slide,.sitefoot) :is(.help-card,.ticket,.hero-art,.art-note) {
-  color:var(--clay-text-on-dark)!important;
-}
-body.public-site :is(.hero,.band,.cta,.slider,.slide,.sitefoot) :is(.help-card,.ticket,.hero-art,.art-note)
-:is(h1,h2,h3,h4,h5,h6,p,li,small,strong,b,span) {
-  color:var(--clay-text-on-dark)!important;
-}
-body.public-site #main > .section:not(.hero) :is(.section-head h1,.section-head h2,.section-head h3,.section-head p) {
-  color:var(--clay-text-primary);
-}
-body.public-site #main > .section:not(.hero) .section-head p {
-  color:var(--clay-text-secondary);
-}
-body.public-site .sitefoot :is(a,a:hover) { color:var(--clay-text-on-dark)!important; }
-body :is(input,select,textarea)::placeholder { color:#697586!important; opacity:1; }
-body :is(input,select,textarea),body select option { color:var(--clay-text-primary)!important; }
