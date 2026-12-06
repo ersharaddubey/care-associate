@@ -183,3 +183,68 @@ html.is-admin .sitefoot{margin-top:34px}
   .appshell .auth .hospital-city-control{align-items:stretch;flex-direction:column}
   .appshell .auth .hospital-city-control button{width:100%}
 }
+
+
+/* Subtle, accessible motion for the authentication and hospital forms. */
+@keyframes ca-form-enter {
+  from { opacity: 0; transform: translateY(14px) scale(.992); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes ca-field-enter {
+  from { opacity: 0; transform: translateY(7px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.appshell .auth {
+  transform-origin: 50% 20%;
+  animation: ca-form-enter .48s cubic-bezier(.2,.75,.25,1) both;
+}
+.appshell .auth .auth-field-pair,
+.appshell .auth > label,
+.appshell .auth .roles,
+.appshell .auth .section-title,
+.appshell .auth .hospital-input-pair,
+.appshell .auth .appnotice {
+  animation: ca-field-enter .38s ease-out both;
+}
+.appshell .auth .auth-field-pair:nth-of-type(2) { animation-delay: .04s; }
+.appshell .auth .auth-field-pair:nth-of-type(3) { animation-delay: .08s; }
+.appshell .auth .hospital-input-pair { transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease; }
+.appshell .auth .hospital-input-pair:hover {
+  border-color: var(--teal) !important;
+  box-shadow: 0 7px 20px rgba(11,42,69,.07);
+  transform: translateY(-2px);
+}
+.appshell .auth button {
+  transition: background-color .18s ease, border-color .18s ease, color .18s ease,
+    box-shadow .18s ease, transform .18s ease;
+}
+.appshell .auth .roles button:hover,
+.appshell .auth .section-title button:hover,
+.appshell .auth .hospital-city-control button:hover,
+.appshell .auth .password-field button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(15,118,110,.12);
+}
+.appshell .auth input:not([type=checkbox]) {
+  transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
+}
+.appshell .auth input:not([type=checkbox]):focus {
+  box-shadow: 0 0 0 3px rgba(15,118,110,.13) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .appshell .auth,
+  .appshell .auth .auth-field-pair,
+  .appshell .auth > label,
+  .appshell .auth .roles,
+  .appshell .auth .section-title,
+  .appshell .auth .hospital-input-pair,
+  .appshell .auth .appnotice {
+    animation: none !important;
+  }
+  .appshell .auth *,
+  .appshell .auth *::before,
+  .appshell .auth *::after {
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
