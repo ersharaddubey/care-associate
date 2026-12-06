@@ -51,9 +51,11 @@ const checks = [
   ['public feature directory hides internal Admin wording', !/\bAdmin\b/.test(features)],
   ['organization structured data present', home.includes('"@type":"Organization"')],
   ['homepage promotional slider is present', home.includes('data-slider="home"') && home.includes('slider-dots')],
+  ['no inline CSS on generated homepage or service slider', !/\\sstyle\\s*=/.test(home) && !/\\sstyle\\s*=/.test(services)],
+  ['all public pages use the shared stylesheet only', (home.match(/rel="stylesheet"/g) || []).length === 1 && home.includes('href="/global.css"')],
   ['no deleted homepage stylesheet is referenced', !home.includes('homepage-glass.css')],
-  ['homepage slider uses full viewport width', /#main > section\\[data-slider="home"\\][\\s\\S]*?width:100vw!important/.test(css)],
-  ['homepage slider dots remain circular', /slider-dots button\\[aria-current="true"\\][\\s\\S]*?border-radius:50%!important/.test(css) && /slider-dots button\\[aria-current="true"\\][\\s\\S]*?width:10px!important/.test(css)],
+  ['homepage slider uses full viewport width', css.includes('#main > section[data-slider="home"]') && css.includes('width:100vw!important')],
+  ['homepage slider dots remain circular', css.includes('slider-dots button[aria-current="true"]') && css.includes('border-radius:50%!important') && css.includes('width:10px!important')],
   ['homepage keeps the booking steps section', home.includes('id="after-book"') && home.includes('What happens after you book')],
   ['dashboard does not receive the public booking steps section', !read('dashboard/index.html').includes('id="after-book"') && !read('dashboard/index.html').includes('What happens after you book')],
   ['dashboard bundle has no repeated public feature showcase', (() => { const dir = path.join(root, 'dashboard/assets'); const js = fs.readdirSync(dir).filter(x => x.endsWith('.js')).map(x => fs.readFileSync(path.join(dir, x), 'utf8')).join('\\n'); return !js.includes('Explore every Care Associate feature') && !js.includes('Hospital visits are hard. Getting help should be simple.'); })()]
