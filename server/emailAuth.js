@@ -221,4 +221,5 @@ async function sendDonationUsageEmail({to,donorName,patientName,amount,bookingRe
   });
   return true;
 }
-\nmodule.exports = { mountEmailAuthRoutes, sendDonationUsageEmail };
+
+module.exports = { mountEmailAuthRoutes, sendDonationUsageEmail };
