@@ -51,7 +51,7 @@ const checks = [
   ['public feature directory hides internal Admin wording', !/\bAdmin\b/.test(features)],
   ['organization structured data present', home.includes('"@type":"Organization"')],
   ['homepage promotional slider is present', home.includes('data-slider="home"') && home.includes('slider-dots')],
-  ['no inline CSS on generated homepage or service slider', !/\\sstyle\\s*=/.test(home) && !/\\sstyle\\s*=/.test(services)],
+  ['no inline CSS on generated homepage or service slider', !home.includes(' style=') && !services.includes(' style=')],
   ['all public pages use the shared stylesheet only', (home.match(/rel="stylesheet"/g) || []).length === 1 && home.includes('href="/global.css"')],
   ['no deleted homepage stylesheet is referenced', !home.includes('homepage-glass.css')],
   ['homepage slider uses full viewport width', css.includes('#main > section[data-slider="home"]') && css.includes('width:100vw!important')],
