@@ -50,11 +50,7 @@ main{
 }
 .section{
   padding: var(--section-y) 0;
-}
-.section + .section:not(.white):not(.tint){
-  padding-top: calc(var(--section-y) * .55);
-}
-.eyebrow{
+}.eyebrow{
   display: inline-block;
   margin-bottom: 14px;
 }
@@ -575,24 +571,12 @@ main{
 }
 .notice > div{
   flex: 1;
-}
-.band{
-  padding: 64px 0;
-}
-.band p{
-  max-width: 640px;
-  margin: 10px 0 0;
-}
-.bandrow{
+}.section-cta-row{
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 32px;
-}
-.band .btn{
-  white-space: nowrap;
-}
-.cta{
+}.cta{
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
   gap: 40px;
@@ -855,7 +839,7 @@ details p{
 .grid3, .action-grid{
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-.bandrow{
+.section-cta-row{
   flex-direction: column;
   align-items: flex-start;
   gap: 22px;
@@ -919,14 +903,7 @@ details p{
 }
 .safety ul{
   padding: 4px 18px;
-}
-.band{
-  padding: 48px 0;
-}
-.band .btn{
-  width: 100%;
-}
-.sitefoot{
+}.sitefoot{
   padding: 48px 0 22px;
 }
 .sitefoot .copyright{
@@ -938,7 +915,7 @@ details p{
 }
 }
 @media print{
-.topbar, .sitehead, .menu, .band, .cta, .sitefoot{
+.topbar, .sitehead, .menu, .cta, .sitefoot{
   display: none !important;
 }
 }
@@ -971,24 +948,9 @@ details p{
 .mobile-quickbar{
   display:none;
 }
-}
-.legal-hero{
-  padding:58px 0 54px;
-}
-.legal-hero h1{
-  max-width:900px;
-  margin:12px 0 14px;
-}
-.legal-hero .muted{
-  max-width:760px;
-}
-.legal-meta{
+}.legal-meta{
   margin:18px 0 0;
-}
-.legal-section{
-  padding-top:52px;
-}
-.legal-layout{
+}.legal-layout{
   display:grid;
   grid-template-columns:minmax(220px,.34fr) minmax(0,1fr);
   gap:42px;
@@ -1046,14 +1008,7 @@ details p{
   position:static;
 }
 }
-@media(max-width:620px){
-.legal-hero{
-  padding:38px 0 34px;
-}
-.legal-section{
-  padding-top:30px;
-}
-.legal-content{
+@media(max-width:620px){.legal-content{
   padding:22px 19px;
 }
 .legal-content h2{
@@ -1283,23 +1238,7 @@ button:not(.filter-btn):not(.slider-btn):not(.slider-pause){
 .community-steps ol{
   grid-template-columns:1fr;
 }
-}
-.contact-hero{
-  padding:68px 0 62px;
-}
-.contact-hero .wrap{
-  max-width:980px;
-}
-.contact-hero h1{
-  max-width:780px;
-}
-.contact-hero p{
-  max-width:720px;
-}
-.contact-hub{
-  padding-top:58px;
-}
-.contact-intro{
+}.contact-intro{
   max-width:760px;
   margin:0 auto 34px;
 }
@@ -1391,11 +1330,7 @@ button:not(.filter-btn):not(.slider-btn):not(.slider-pause){
   max-width:none;
 }
 }
-@media(max-width:620px){
-.contact-hero{
-  padding:44px 0;
-}
-.contact-option{
+@media(max-width:620px){.contact-option{
   grid-template-columns:44px 1fr 18px;
   padding:15px;
   gap:11px;
@@ -1406,11 +1341,7 @@ button:not(.filter-btn):not(.slider-btn):not(.slider-pause){
 }
 .contact-emergency{
   align-items:flex-start;
-}
-.contact-hub{
-  padding-top:42px;
-}
-}
+}}
 .sitefoot{
   padding:52px 0 24px;
 }
@@ -2955,7 +2886,7 @@ body.public-site main>section,body.public-site main #root>section,body.public-si
 
 
 
-body.public-site .hero,body.public-site .hero.home{color:var(--clay-ink);background:linear-gradient(125deg,#e4f0f7 0%,#f4f8fb 58%,#e3f0ec 100%);border:0;box-shadow:none}
+body.public-site .hero,body.public-site .hero.home{color:var(--clay-ink);background:var(--clay-surface-blue);border:0;box-shadow:none}
 body.public-site .hero :is(h1,h2,h3),body.public-site .hero p{color:var(--clay-ink)}
 body.public-site .hero p{color:var(--clay-muted)}
 body.public-site .eyebrow{color:var(--clay-teal)}
@@ -2972,7 +2903,7 @@ body :where(.ico,.icon-badge,.number,.step-number,.help-icon){color:var(--clay-b
 body .section .wrap{width:100%;max-width:calc(var(--container) + var(--gutter)*2);margin-inline:auto}
 
 /* Header and navigation */
-.sitehead{background:rgba(255,255,255,.96);border:0;border-bottom:1px solid var(--clay-line);box-shadow:0 5px 18px rgba(30,70,96,.08);backdrop-filter:blur(12px)}
+.sitehead{background:rgba(255,255,255,.96);border:0;border-bottom:1px solid var(--clay-line);box-shadow:0 5px 18px rgba(30,70,96,.08);backdrop-filter:none}
 .sitehead.is-scrolled{box-shadow:0 8px 22px rgba(30,70,96,.12)}
 .logo,.logo-mark{color:var(--clay-ink)}
 .logo-mark{background:var(--clay-surface-blue);box-shadow:var(--clay-shadow-sm)}
