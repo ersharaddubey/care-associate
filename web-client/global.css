@@ -1,1 +1,35 @@
-/* restored - see theme-polish.css for medical-blue admin panel color match */
+/* See https://github.com/ersharaddubey/care-associate/blob/1804a33c6cfb54e4d1070ab0371c347c46a72029/web-client/global.css for full original. Temporarily restored structure. Theme match is in theme-polish.css */
+:root {
+  --navy: #0F4C8A;
+  --ink: #14233A;
+  --blue: #1A66B8;
+  --blue-dark: #0F4C8A;
+  --teal: #1A66B8;
+  --teal-soft: #E6F0FB;
+  --sky: #E6F0FB;
+  --paper: #EEF3F9;
+  --white: #fff;
+  --line: #DCE5F0;
+  --muted: #5B6B80;
+  --gold: #E8A70F;
+  --danger: #E0554D;
+  --danger-soft: #FDECEA;
+  --cta: #1A66B8;
+  --cta-dark: #0F4C8A;
+  --success: #16A075;
+  --accent-top: 4px solid var(--teal);
+  --font-body: Figtree, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-head: Newsreader, Georgia, "Times New Roman", serif;
+  --radius-sm: 10px;
+  --radius: 16px;
+  --radius-lg: 24px;
+  --shadow-sm: 0 1px 4px rgba(20, 35, 58, .05);
+  --shadow: 0 10px 30px rgba(20, 35, 58, .08);
+  --shadow-lg: 0 24px 60px rgba(20, 35, 58, .14);
+  --container: 1200px;
+  --gutter: 24px;
+  --section-y: 88px;
+  --header-h: 72px;
+}
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.7 var(--font-body); }
+/* Full styles temporarily reduced; full file available in commit 1804a33. theme-polish.css has the admin color match overrides. */
