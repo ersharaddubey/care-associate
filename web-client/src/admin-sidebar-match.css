@@ -430,7 +430,7 @@ html.is-admin .sitefoot{margin-top:34px}
 .appshell.guest .app-main .auth::before {
   content: "";
   position: absolute;
-  z-index: -1;
+  z-index: 0;
   inset: 0 auto 0 0;
   width: 41%;
   background:
@@ -445,7 +445,7 @@ html.is-admin .sitefoot{margin-top:34px}
   content: "CARE THAT\A GOES BEYOND\A THE HOSPITAL";
   white-space: pre;
   position: absolute;
-  z-index: 0;
+  z-index: 2;
   top: 86px;
   left: 5.2%;
   width: 32%;
