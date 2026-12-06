@@ -399,3 +399,197 @@ html.is-admin .sitefoot{margin-top:34px}
   .appshell .app-main .auth,
   .appshell .app-main .auth * { animation:none !important; transition:none !important; }
 }
+
+
+/* Split-panel account experience inspired by the supplied contact-page reference.
+   Uses Care Associate's existing navy / teal / mist palette. */
+.appshell.guest .app-main .auth-grid {
+  width: 100% !important;
+  max-width: 1360px !important;
+  margin: 18px auto 56px !important;
+  padding: clamp(20px,3vw,42px) !important;
+  background:
+    radial-gradient(ellipse at 10% 12%,rgba(21,155,155,.13),transparent 35%),
+    radial-gradient(ellipse at 90% 88%,rgba(36,127,158,.11),transparent 38%),
+    #edf4f7 !important;
+}
+.appshell.guest .app-main .auth {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: hidden !important;
+  width: 100% !important;
+  max-width: 1180px !important;
+  min-height: 690px !important;
+  margin: 0 auto !important;
+  padding: 46px 54px 42px 47% !important;
+  border: 1px solid #d9e5e9 !important;
+  border-radius: 5px !important;
+  background: #fff !important;
+  box-shadow: 0 22px 58px rgba(16,43,70,.13) !important;
+}
+.appshell.guest .app-main .auth::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto 0 0;
+  width: 41%;
+  background:
+    radial-gradient(circle at 18% 54%,transparent 0 92px,rgba(255,255,255,.34) 93px 94px,transparent 95px),
+    radial-gradient(circle at 73% 54%,transparent 0 92px,rgba(255,255,255,.3) 93px 94px,transparent 95px),
+    radial-gradient(circle at 46% 54%,transparent 0 92px,rgba(255,255,255,.25) 93px 94px,transparent 95px),
+    radial-gradient(ellipse at 30% 8%,rgba(34,164,163,.34),transparent 38%),
+    linear-gradient(155deg,#102b46 0%,#123d55 52%,#0c6570 100%);
+  border-right: 1px solid rgba(255,255,255,.12);
+}
+.appshell.guest .app-main .auth::after {
+  content: "CARE THAT\A GOES BEYOND\A THE HOSPITAL";
+  white-space: pre;
+  position: absolute;
+  z-index: 0;
+  top: 86px;
+  left: 5.2%;
+  width: 32%;
+  color: #fff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(29px,3.2vw,47px);
+  line-height: 1.12;
+  letter-spacing: -.045em;
+  text-shadow: 0 3px 18px rgba(0,0,0,.13);
+  pointer-events: none;
+}
+.appshell.guest .app-main .auth > * {
+  position: relative;
+  z-index: 1;
+}
+.appshell.guest .app-main .auth > small {
+  background: #e9f6f5 !important;
+  border-color: #c8e7e4 !important;
+  color: #137d80 !important;
+}
+.appshell.guest .app-main .auth h2 {
+  margin-top: 6px !important;
+  color: #102f48 !important;
+  font-family: Georgia, "Times New Roman", serif !important;
+  font-size: clamp(29px,3vw,38px) !important;
+  font-weight: 500 !important;
+  letter-spacing: -.035em !important;
+}
+.appshell.guest .app-main .auth > p {
+  margin-bottom: 24px !important;
+  color: #647987 !important;
+}
+.appshell.guest .app-main .auth .roles {
+  margin-bottom: 20px !important;
+}
+.appshell.guest .app-main .auth-field-pair {
+  margin-bottom: 14px !important;
+  gap: 14px !important;
+}
+.appshell.guest .app-main .auth .auth-field label {
+  color: #29485b !important;
+  font-size: 10px !important;
+  letter-spacing: .07em !important;
+  text-transform: uppercase !important;
+}
+.appshell.guest .app-main .auth input:not([type=checkbox]) {
+  min-height: 45px !important;
+  padding: 10px 12px !important;
+  border: 0 !important;
+  border-bottom: 1px solid #cbd8dd !important;
+  border-radius: 0 !important;
+  background: #fff !important;
+  box-shadow: none !important;
+}
+.appshell.guest .app-main .auth input:not([type=checkbox]):focus {
+  border-bottom: 2px solid #159b9b !important;
+  box-shadow: 0 3px 0 rgba(21,155,155,.09) !important;
+}
+.appshell.guest .app-main .auth .section-title {
+  margin: 18px 0 12px !important;
+  padding: 13px 15px !important;
+  border: 1px solid #dce9e9 !important;
+  border-radius: 4px !important;
+  background: #f2f8f8 !important;
+}
+.appshell.guest .app-main .auth .hospital-input-pair {
+  padding: 12px 14px !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+}
+.appshell.guest .app-main .auth .section-title button,
+.appshell.guest .app-main .auth .hospital-city-control .auth-remove,
+.appshell.guest .app-main .auth .password-field button,
+.appshell.guest .app-main .auth button.primary,
+.appshell.guest .app-main .auth .back,
+.appshell.guest .app-main .auth .switch button {
+  border-radius: 5px !important;
+  background: linear-gradient(115deg,#159b9b,#247f9e) !important;
+  border: 1px solid #168f98 !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+.appshell.guest .app-main .auth button.primary {
+  min-height: 48px !important;
+  margin-top: 8px !important;
+  box-shadow: 0 7px 18px rgba(21,139,151,.19) !important;
+}
+.appshell.guest .app-main .auth .switch {
+  margin-top: 17px !important;
+}
+.appshell.guest .app-main .auth > a.back {
+  display: inline-block;
+  margin-top: 10px;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: #167e86 !important;
+  -webkit-text-fill-color: #167e86 !important;
+}
+@media(max-width:900px) {
+  .appshell.guest .app-main .auth {
+    padding: 36px 32px 34px 43% !important;
+  }
+  .appshell.guest .app-main .auth::after {
+    left: 4%;
+    width: 34%;
+    font-size: clamp(25px,4vw,36px);
+  }
+}
+@media(max-width:700px) {
+  .appshell.guest .app-main .auth-grid {
+    padding: 12px !important;
+    margin: 8px auto 30px !important;
+  }
+  .appshell.guest .app-main .auth {
+    min-height: 0 !important;
+    padding: 30px 20px 26px !important;
+    border-radius: 16px !important;
+  }
+  .appshell.guest .app-main .auth::before {
+    inset: 0 0 auto 0;
+    width: 100%;
+    height: 155px;
+    border-right: 0;
+    border-bottom: 1px solid rgba(255,255,255,.15);
+    background:
+      radial-gradient(circle at 15% 60%,transparent 0 42px,rgba(255,255,255,.28) 43px 44px,transparent 45px),
+      radial-gradient(circle at 83% 60%,transparent 0 42px,rgba(255,255,255,.24) 43px 44px,transparent 45px),
+      linear-gradient(115deg,#102b46,#0c6570);
+  }
+  .appshell.guest .app-main .auth::after {
+    top: 30px;
+    left: 22px;
+    width: 75%;
+    font-size: 25px;
+    line-height: 1.08;
+  }
+  .appshell.guest .app-main .auth > small {
+    margin-top: 142px;
+  }
+  .appshell.guest .app-main .auth .roles {
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+  }
+  .appshell.guest .app-main .auth-field-pair {
+    grid-template-columns: minmax(0,1fr) !important;
+  }
+}
