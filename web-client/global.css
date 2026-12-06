@@ -1,1 +1,44 @@
-PLACEHOLDER_WILL_REPLACE
+/* ===== Migrated from web-client/site.css ===== */
+/* ==========================================================================
+   Care Associate — public website theme
+   One file, one design system. Used by home + every page in /pages.
+   Sections: tokens · base · layout · buttons · header · hero · sections ·
+   cards · steps · faq · contact · features directory · cta · footer · responsive
+   ========================================================================== */
+
+/* ---------- 1. Tokens ---------- */
+:root {
+  --navy: #0b2a45;
+  --ink: #1e293b;
+  --blue: #0f766e;
+  --blue-dark: #115e59;
+  --teal: #0f766e;
+  --teal-soft: #e5f4f6;
+  --sky: #eef5fb;
+  --paper: #f8fafc;
+  --white: #fff;
+  --line: #dbe6ee;
+  --muted: #475569;
+  --gold: #e8b34f;
+  --danger: #b91c1c;
+  --danger-soft: #fef2f2;
+  --cta: #c2410c;
+  --cta-dark: #9a3412;
+  --success: #15803d;
+  --accent-top: 4px solid var(--teal);
+
+  --font-body: Figtree, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-head: Newsreader, Georgia, "Times New Roman", serif;
+
+  --radius-sm: 10px;
+  --radius: 16px;
+  --radius-lg: 24px;
+  --shadow-sm: 0 1px 4px rgba(11, 42, 69, .05);
+  --shadow: 0 10px 30px rgba(11, 42, 69, .08);
+  --shadow-lg: 0 24px 60px rgba(11, 42, 69, .14);
+
+  --container: 1200px;
+  --gutter: 24px;
+  --section-y: 88px;
+  --header-h: 72px;
+}
