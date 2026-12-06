@@ -1,2 +1,5 @@
-/* Temporary restore: load last known-good stylesheet while the in-repo file is repaired */
-@import url("https://raw.githubusercontent.com/ersharaddubey/care-associate/91b25cfe/web-client/global.css");
+/* Temporary restore of public website styles.
+ * Full file was accidentally reduced to a placeholder.
+ * Serving the last known-good copy from commit 91b25cfe until the complete stylesheet is committed again.
+ */
+@import url("https://cdn.jsdelivr.net/gh/ersharaddubey/care-associate@91b25cfe/web-client/global.css");
