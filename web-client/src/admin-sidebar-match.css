@@ -460,3 +460,56 @@ html.is-admin .sitefoot{margin-top:34px}
   color:#176b73!important;
   box-shadow:none!important;
 }
+
+
+/* Role selector hover must never inherit the generic orange auth-button hover. */
+.appshell.guest .app-main .auth .roles button:hover:not(:disabled):not(.chosen) {
+  color:#125f63!important;
+  background:#dff1ef!important;
+  border-color:#a8d4d0!important;
+  box-shadow:none!important;
+  transform:none!important;
+}
+.appshell.guest .app-main .auth .roles button.chosen,
+.appshell.guest .app-main .auth .roles button.chosen:hover:not(:disabled) {
+  color:#fff!important;
+  background:linear-gradient(120deg,#168b8a,#247d9b)!important;
+  border-color:rgba(255,255,255,.82)!important;
+  box-shadow:0 7px 16px rgba(23,117,133,.18)!important;
+  transform:none!important;
+}
+
+/* Minimal eye icon: no coloured tile behind it. */
+.appshell.guest .app-main .auth .password-field button {
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:36px!important;
+  min-width:36px!important;
+  flex:0 0 36px!important;
+  min-height:40px!important;
+  height:40px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:8px!important;
+  background:transparent!important;
+  color:#527481!important;
+  box-shadow:none!important;
+}
+.appshell.guest .app-main .auth .password-field button:hover:not(:disabled) {
+  background:#eaf5f4!important;
+  border:0!important;
+  color:#126b78!important;
+  box-shadow:none!important;
+  transform:none!important;
+}
+.appshell.guest .app-main .auth .password-field button svg {
+  display:block!important;
+  width:20px!important;
+  height:20px!important;
+  stroke:currentColor!important;
+  fill:none!important;
+  stroke-width:1.8!important;
+  stroke-linecap:round!important;
+  stroke-linejoin:round!important;
+}
