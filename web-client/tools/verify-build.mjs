@@ -57,7 +57,6 @@ const checks = [
   ['every generated public page has the shared public-site theme scope', ['index.html','about/index.html','community-support/index.html','contact/index.html','faq/index.html','for-associates/index.html','foundation/index.html','how-it-works/index.html','safety/index.html','services/index.html','donate/index.html','rewards/index.html','referrals/index.html','terms.html','privacy-policy.html','refund-cancellation.html'].every((p) => /<body[^>]*class="public-site"/.test(read(p)))],
   ['dashboard and admin stay outside the public-site theme scope', !read('dashboard/index.html').includes('class="public-site"') && !read('admin/index.html').includes('class="public-site"')],
   ['canonical public theme variables are declared', ['--clay-bg:', '--clay-surface:', '--clay-ink:', '--clay-muted:', '--clay-blue:', '--clay-teal:'].every((v) => css.includes(v))],
-') + '\\\\s*:').test(css))],
   ['no deleted homepage stylesheet is referenced', !home.includes('homepage-glass.css')],
   ['homepage slider uses full viewport width', css.includes('body.public-site .slider{') && css.includes('width:100vw;') && css.includes('margin-left:calc(50% - 50vw)')],
   ['homepage slider dots remain circular', css.includes('body.public-site .slider-dots button') && css.includes('border-radius:50%') && css.includes('width:10px')],
