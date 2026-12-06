@@ -765,7 +765,7 @@ app.post('/api/payments/cashfree/webhook', wrap(async (req, res) => {
   );
   if (!valid) return res.status(401).json({ error: 'Invalid Cashfree webhook signature' });
   const orderId = req.body?.data?.order?.order_id || req.body?.data?.payment?.order_id;
-  if (orderId) await syncCashfreePayment(String(orderId));
+  if (orderId) { if(String(orderId).startsWith('ca_don_')) await syncPublicDonation(String(orderId)); else await syncCashfreePayment(String(orderId)); }
   res.json({ received: true });
 }));
 
@@ -1043,24 +1043,21 @@ app.post('/api/donations/public/order',wrap(async(req,res)=>{
   res.status(201).json({orderId,paymentSessionId:order.payment_session_id,environment:order.environment,amount});
  }catch(error){await PublicDonation.deleteOne({_id:donation._id});throw error;}
 }));
-app.get('/api/donations/public/verify/:orderId',wrap(async(req,res)=>{
- const item=await PublicDonation.findOne({orderId:cleanText(req.params.orderId,80)});
+async function syncPublicDonation(orderId){
+ const item=await PublicDonation.findOne({orderId:cleanText(orderId,80)});
  if(!item)throw new Error('Donation order not found');
- if(item.paymentStatus==='paid'&&item.coupon){const coupon=await DonationCoupon.findById(item.coupon).lean();return res.json({paymentStatus:'paid',coupon:{code:coupon?.code,amount:coupon?.originalAmount}})}
  const order=await fetchCashfreeOrder(item.orderId);
  if(Number(order.order_amount)!==Number(item.amount))throw new Error('Cashfree amount does not match donation amount');
- if(order.order_status!=='PAID')return res.json({paymentStatus:String(order.order_status||'pending').toLowerCase()});
- const claimed=await PublicDonation.findOneAndUpdate({_id:item._id,paymentStatus:'pending'},{$set:{paymentStatus:'paid',paidAt:new Date()}},{new:true});
- if(claimed){
-  const code='DONOR'+crypto.randomBytes(5).toString('hex').toUpperCase();
-  const coupon=await DonationCoupon.create({donorName:item.donorName,donorEmail:item.donorEmail,donorPhone:item.donorPhone,source:'public_donor',originalAmount:item.amount,remainingAmount:item.amount,code});
-  claimed.coupon=coupon._id;await claimed.save();
-  return res.json({paymentStatus:'paid',coupon:{code:coupon.code,amount:coupon.originalAmount}});
- }
- const fresh=await PublicDonation.findById(item._id).populate('coupon').lean();
- res.json({paymentStatus:fresh?.paymentStatus||'pending',coupon:fresh?.coupon?{code:fresh.coupon.code,amount:fresh.coupon.originalAmount}:null});
+ if(order.order_status!=='PAID')return {paymentStatus:String(order.order_status||'pending').toLowerCase(),coupon:null};
+ await PublicDonation.updateOne({_id:item._id},{$set:{paymentStatus:'paid',paidAt:item.paidAt||new Date()}});
+ const code='DONOR'+String(item._id).slice(-10).toUpperCase();
+ const coupon=await DonationCoupon.findOneAndUpdate({code},{$setOnInsert:{donorName:item.donorName,donorEmail:item.donorEmail,donorPhone:item.donorPhone,source:'public_donor',originalAmount:item.amount,remainingAmount:item.amount,code,active:true}},{new:true,upsert:true,setDefaultsOnInsert:true});
+ await PublicDonation.updateOne({_id:item._id},{$set:{coupon:coupon._id}});
+ return {paymentStatus:'paid',coupon:{code:coupon.code,amount:coupon.originalAmount}};
+}
+app.get('/api/donations/public/verify/:orderId',wrap(async(req,res)=>{
+ res.json(await syncPublicDonation(req.params.orderId));
 }));
-
 app.post('/api/donations/create',auth('patient','helper'),wrap(async(req,res)=>{
  const source=req.body.source;
  const amount=Number(req.body.amount);
