@@ -59,7 +59,7 @@
       btn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
       nav.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
-      window.addEventListener('resize', () => { if (window.innerWidth > 1240) setMenu(false); });
+      window.addEventListener('resize', () => { if (window.innerWidth > 1320) setMenu(false); });
     }
 
     // Active nav link
