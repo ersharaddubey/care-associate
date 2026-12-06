@@ -3557,10 +3557,22 @@ html body #main > section[data-slider="home"] .slider-dots button[aria-current="
   color:#526a80!important;
   background:rgba(255,255,255,.78)!important;
 }
-:where(.appshell.admin-workspace) .admin-top{
+.appshell.admin-workspace .page-head{
   color:#f4f8fc!important;
-  background:linear-gradient(110deg,#102d49,#164b63)!important;
-  border-bottom:1px solid rgba(255,255,255,.16)!important;
+  background:linear-gradient(110deg,#102d49 0%,#164b63 58%,#17677a 100%)!important;
+  border:1px solid rgba(255,255,255,.18)!important;
+  border-radius:20px!important;
+  padding:20px 24px!important;
+  box-shadow:0 14px 34px rgba(16,45,73,.18)!important;
+}
+.appshell.admin-workspace .page-head h1{color:#fff!important}
+.appshell.admin-workspace .page-head .app-crumbs,
+.appshell.admin-workspace .page-head .app-crumbs a,
+.appshell.admin-workspace .page-head .app-crumbs b{color:#e4f4fb!important}
+.appshell.admin-workspace .page-head .head-right button{
+  color:#17324b!important;
+  background:#fff!important;
+  border:1px solid #d5e5ef!important;
 }
 @media(max-width:820px){
   :where(.appshell,.adminshell) .sidebar{
