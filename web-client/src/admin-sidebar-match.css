@@ -396,3 +396,67 @@ html.is-admin .sitefoot{margin-top:34px}
   .appshell.guest .app-main .auth,
   .appshell.guest .app-main .auth * { animation:none; transition:none; }
 }
+
+
+/* Auth controls: follow the public header's teal gradient and keep password
+   visibility controls visually quiet. These scoped rules intentionally win
+   over the later global dashboard theme overrides. */
+.appshell.guest .app-main .auth button.primary,
+.appshell.guest .app-main .auth .roles button.chosen,
+.appshell.guest .app-main .auth .section-title button,
+.appshell.guest .app-main .auth .hospital-city-control button.auth-remove,
+.appshell.guest .app-main .auth > button:not(.back):not(.primary):not(.switch button):not(.password-field button) {
+  color:#fff!important;
+  background:linear-gradient(120deg,#168b8a,#247d9b)!important;
+  border:1px solid rgba(255,255,255,.82)!important;
+  box-shadow:0 8px 18px rgba(23,117,133,.16)!important;
+}
+.appshell.guest .app-main .auth button.primary:hover:not(:disabled),
+.appshell.guest .app-main .auth .section-title button:hover:not(:disabled),
+.appshell.guest .app-main .auth .hospital-city-control button.auth-remove:hover:not(:disabled) {
+  background:linear-gradient(120deg,#117b7b,#1c6987)!important;
+  border-color:rgba(255,255,255,.9)!important;
+}
+.appshell.guest .app-main .auth .password-field button {
+  flex:0 0 44px!important;
+  width:44px!important;
+  min-width:44px!important;
+  min-height:46px!important;
+  padding:0!important;
+  border:1px solid #c9e1e1!important;
+  border-radius:12px!important;
+  background:#eaf5f4!important;
+  color:#176b73!important;
+  box-shadow:none!important;
+}
+.appshell.guest .app-main .auth .password-field button:hover:not(:disabled) {
+  background:#dcefed!important;
+  border-color:#9fcaca!important;
+  color:#125f63!important;
+  transform:none!important;
+  box-shadow:none!important;
+}
+.appshell.guest .app-main .auth > button.back {
+  min-height:30px!important;
+  margin:4px 0 0!important;
+  padding:3px 0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#176b73!important;
+  box-shadow:none!important;
+  text-align:left;
+}
+.appshell.guest .app-main .auth > button.back:hover:not(:disabled) {
+  background:transparent!important;
+  color:#0d5962!important;
+  text-decoration:underline;
+  transform:none!important;
+  box-shadow:none!important;
+}
+.appshell.guest .app-main .auth .switch button {
+  background:transparent!important;
+  border:0!important;
+  color:#176b73!important;
+  box-shadow:none!important;
+}
