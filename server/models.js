@@ -114,7 +114,7 @@ clientDiagnosticSchema.index({createdAt:1},{expireAfterSeconds:7776000});
 const referralSchema=new mongoose.Schema({referrer:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true,index:true},referredUser:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true,unique:true},code:{type:String,required:true,trim:true,uppercase:true},status:{type:String,enum:['pending','qualified','rejected'],default:'pending'},rewardAmount:{type:Number,default:0,min:0},payoutStatus:{type:String,enum:['not_eligible','pending','paid'],default:'not_eligible'},note:{type:String,default:'',maxlength:500},reviewedBy:{type:mongoose.Schema.Types.ObjectId,ref:'User'},reviewedAt:Date,paidAt:Date},{timestamps:true});
 const donationCouponSchema=new mongoose.Schema({
  donor:{type:mongoose.Schema.Types.ObjectId,ref:'User',index:true},
- donorName:{type:String,default:'',trim:true,maxlength:100},donorEmail:{type:String,default:'',lowercase:true,trim:true,maxlength:254},donorPhone:{type:String,default:'',trim:true,maxlength:20},companyName:{type:String,default:'',trim:true,maxlength:120},logoUrl:{type:String,default:'',trim:true,maxlength:1000},
+ donorName:{type:String,default:'',trim:true,maxlength:100},donorEmail:{type:String,default:'',lowercase:true,trim:true,maxlength:254},donorPhone:{type:String,default:'',trim:true,maxlength:20},companyName:{type:String,default:'',trim:true,maxlength:120},logoUrl:{type:String,default:'',trim:true,maxlength:1000},description:{type:String,default:'',trim:true,maxlength:500},validUntil:Date,
  source:{type:String,enum:['referral_reward','coupon_commission','public_donor','company_sponsor'],required:true},
  originalAmount:{type:Number,required:true,min:1},
  remainingAmount:{type:Number,required:true,min:0},
