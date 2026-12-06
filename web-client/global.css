@@ -3355,3 +3355,143 @@ input[type="range"]::-moz-range-thumb {
   .slider .slide-text { padding: 42px 20px 62px !important; }
   .slider .slides, .slider .slide { min-height: 250px !important; }
 }
+
+
+/* HOME SLIDER — deterministic layout and readable copy (final scoped rule) */
+html body #main > section[data-slider="home"]{
+  display:block!important;
+  position:relative!important;
+  width:100%!important;
+  max-width:none!important;
+  min-height:0!important;
+  height:clamp(320px,36vw,440px)!important;
+  margin:28px 0 36px!important;
+  padding:0!important;
+  overflow:hidden!important;
+  isolation:isolate!important;
+  border-radius:0!important;
+  background:#082b45!important;
+}
+html body #main > section[data-slider="home"] .slides{
+  position:relative!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  overflow:hidden!important;
+}
+html body #main > section[data-slider="home"] .slide{
+  position:absolute!important;
+  inset:0!important;
+  display:flex!important;
+  align-items:center!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  opacity:0!important;
+  visibility:hidden!important;
+  overflow:hidden!important;
+  background-color:#082b45!important;
+  background-size:cover!important;
+  background-position:center!important;
+  transition:opacity .45s ease,visibility .45s ease!important;
+}
+html body #main > section[data-slider="home"] .slide.is-active{
+  opacity:1!important;
+  visibility:visible!important;
+}
+html body #main > section[data-slider="home"] .slide::before{
+  content:""!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:0!important;
+  background:linear-gradient(90deg,rgba(4,20,37,.94) 0%,rgba(4,30,49,.78) 58%,rgba(4,30,49,.24) 100%)!important;
+  pointer-events:none!important;
+}
+html body #main > section[data-slider="home"] .slide > .wrap{
+  position:relative!important;
+  z-index:1!important;
+  display:flex!important;
+  align-items:center!important;
+  width:min(1160px,calc(100% - 48px))!important;
+  max-width:1160px!important;
+  height:100%!important;
+  margin:0 auto!important;
+  padding:0!important;
+}
+html body #main > section[data-slider="home"] .slide-text{
+  position:relative!important;
+  z-index:2!important;
+  width:min(100%,720px)!important;
+  max-width:720px!important;
+  margin:0!important;
+  padding:32px 24px 54px!important;
+  color:#fff!important;
+}
+html body #main > section[data-slider="home"] .slide-title{
+  display:block!important;
+  margin:0!important;
+  color:#fff!important;
+  font-size:clamp(1.8rem,3.5vw,3.1rem)!important;
+  line-height:1.14!important;
+  font-weight:800!important;
+  overflow-wrap:anywhere!important;
+}
+html body #main > section[data-slider="home"] .slide-caption{
+  display:block!important;
+  max-width:620px!important;
+  margin:14px 0 0!important;
+  color:#edf8ff!important;
+  font-size:clamp(.98rem,1.4vw,1.15rem)!important;
+  line-height:1.65!important;
+}
+html body #main > section[data-slider="home"] .slider-dots{
+  position:absolute!important;
+  left:0!important;
+  right:0!important;
+  bottom:18px!important;
+  z-index:5!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:10px!important;
+}
+html body #main > section[data-slider="home"] .slider-dots button,
+html body #main > section[data-slider="home"] .slider-dots button[aria-current="true"]{
+  flex:0 0 10px!important;
+  width:10px!important;
+  min-width:10px!important;
+  max-width:10px!important;
+  height:10px!important;
+  min-height:10px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:50%!important;
+  transform:none!important;
+}
+html body #main > section[data-slider="home"] .slider-dots button{background:rgba(255,255,255,.55)!important}
+html body #main > section[data-slider="home"] .slider-dots button[aria-current="true"]{background:#fff!important}
+html body #main > section[data-slider="home"] .slider-btn{
+  position:absolute!important;
+  top:50%!important;
+  z-index:5!important;
+  width:44px!important;
+  height:44px!important;
+  min-width:44px!important;
+  min-height:44px!important;
+  margin:0!important;
+  transform:translateY(-50%)!important;
+  border-radius:50%!important;
+  background:#f3fbff!important;
+  color:#082b45!important;
+}
+html body #main > section[data-slider="home"] .slider-btn.prev{left:18px!important}
+html body #main > section[data-slider="home"] .slider-btn.next{right:18px!important}
+@media(max-width:700px){
+  html body #main > section[data-slider="home"]{height:320px!important;margin:20px 0 28px!important}
+  html body #main > section[data-slider="home"] .slide > .wrap{width:calc(100% - 36px)!important}
+  html body #main > section[data-slider="home"] .slide-text{padding:28px 14px 54px!important}
+  html body #main > section[data-slider="home"] .slider-btn{display:none!important}
+}
