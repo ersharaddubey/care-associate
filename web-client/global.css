@@ -3355,3 +3355,111 @@ input[type="range"]::-moz-range-thumb {
   .slider .slide-text { padding: 42px 20px 62px !important; }
   .slider .slides, .slider .slide { min-height: 250px !important; }
 }
+
+
+/* FINAL HOMEPAGE CAROUSEL FIX — full-bleed width, layered slides, circular dots. */
+html body #main > section[data-slider="home"]{
+  display:block!important;
+  position:relative!important;
+  isolation:isolate!important;
+  clear:both!important;
+  width:100vw!important;
+  max-width:none!important;
+  min-height:0!important;
+  height:auto!important;
+  margin:36px calc(50% - 50vw)!important;
+  padding:0!important;
+  overflow:hidden!important;
+  border-left:0!important;
+  border-right:0!important;
+  border-radius:0!important;
+  background:#082b45!important;
+}
+html body #main > section[data-slider="home"] .slides{
+  position:relative!important;
+  width:100%!important;
+  height:clamp(280px,34vw,420px)!important;
+  min-height:0!important;
+  overflow:hidden!important;
+}
+html body #main > section[data-slider="home"] .slide{
+  position:absolute!important;
+  inset:0!important;
+  display:flex!important;
+  align-items:center!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  opacity:0!important;
+  visibility:hidden!important;
+  overflow:hidden!important;
+}
+html body #main > section[data-slider="home"] .slide.is-active{
+  opacity:1!important;
+  visibility:visible!important;
+}
+html body #main > section[data-slider="home"] .slide-bg{
+  position:absolute!important;
+  inset:0!important;
+  z-index:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+}
+html body #main > section[data-slider="home"] .slide::before{
+  z-index:1!important;
+  background:linear-gradient(90deg,rgba(4,23,40,.94) 0%,rgba(5,37,57,.78) 58%,rgba(5,49,66,.30) 100%)!important;
+}
+html body #main > section[data-slider="home"] .slide .wrap{
+  position:relative!important;
+  z-index:2!important;
+  width:100%!important;
+  max-width:1200px!important;
+  margin-inline:auto!important;
+}
+html body #main > section[data-slider="home"] .slide-text{
+  max-width:720px!important;
+  padding:72px 74px 78px!important;
+}
+html body #main > section[data-slider="home"] .slider-dots{
+  position:absolute!important;
+  left:0!important;
+  right:0!important;
+  bottom:18px!important;
+  z-index:5!important;
+  display:flex!important;
+  justify-content:center!important;
+  align-items:center!important;
+  gap:10px!important;
+}
+html body #main > section[data-slider="home"] .slider-dots button,
+html body #main > section[data-slider="home"] .slider-dots button[aria-current="true"]{
+  flex:0 0 10px!important;
+  width:10px!important;
+  min-width:10px!important;
+  max-width:10px!important;
+  height:10px!important;
+  min-height:10px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:50%!important;
+  transform:none!important;
+}
+html body #main > section[data-slider="home"] .slider-dots button[aria-current="true"]{
+  background:#fff!important;
+  box-shadow:0 0 0 3px rgba(255,255,255,.18)!important;
+}
+@media(max-width:700px){
+  html body #main > section[data-slider="home"]{
+    width:100vw!important;
+    margin:24px calc(50% - 50vw)!important;
+    border-radius:0!important;
+  }
+  html body #main > section[data-slider="home"] .slides{
+    height:280px!important;
+  }
+  html body #main > section[data-slider="home"] .slide-text{
+    padding:52px 26px 68px!important;
+  }
+}
