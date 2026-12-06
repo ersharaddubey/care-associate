@@ -515,7 +515,7 @@ ome-community{position:relative;isolation:isolate;overflow:hidden;padding:76px 0
 .motion-ready .motion-item.motion-right.is-visible{transform:translateX(0)}
 .motion-ready .motion-item:nth-child(3n){transition-delay:90ms}
 .motion-ready .motion-item:nth-child(3n+2){transition-delay:45ms}
-:where(.site-main,.page-main,main) *, .motion-ready .motion-item{animation:none!important;transition:none!important;transform:none!important;opacity:1!important;scroll-behavior:auto!important}}
+:where(.site-main,.page-main,main) *, .motion-ready .motion-item{animation:none!important;transition:none!important;transform:none!important;opacity:1!important;scroll-behavior:auto!important}
 
 
 /* ---------- Site-wide live motion (keeps layout and footer untouched) ---------- */
