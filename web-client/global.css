@@ -2968,7 +2968,7 @@ body :where(.tile,.ticket,.feature-card,.step-card,.card,.panel,.dashboard-card,
 body :where(.tile,.ticket,.feature-card,.step-card,.card,.panel,.dashboard-card,.stat-card,.admin-card,.profile-card,.booking-card) :is(h2,h3,h4,b,strong){color:var(--clay-ink)}
 body :where(.tile,.ticket,.feature-card,.step-card,.card,.panel,.dashboard-card,.stat-card,.admin-card,.profile-card,.booking-card) p{color:var(--clay-muted)}
 body :where(.ico,.icon-badge,.number,.step-number,.help-icon){color:var(--clay-blue);background:var(--clay-surface-blue);border-radius:14px;box-shadow:var(--clay-shadow-in)}
-body .section.tint,body .section.white{background:var(--clay-surface-blue)}
+
 body .section .wrap{width:100%;max-width:calc(var(--container) + var(--gutter)*2);margin-inline:auto}
 
 /* Header and navigation */
@@ -2999,6 +2999,80 @@ body.public-site .slider-dots{display:flex;justify-content:center;gap:9px}
 body.public-site .slider-dots button,body.public-site .slider-dots button[aria-current=true]{display:block;width:10px;height:10px;min-width:10px;min-height:10px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.48);box-shadow:none}
 body.public-site .slider-dots button[aria-current=true]{background:#fff}
 body.public-site .slider.single .slider-btn,body.public-site .slider.single .slider-dots{display:none}
+
+
+/* Unified public section system: no legacy per-section theme layers. */
+body.public-site main>section:not(.slider),
+body.public-site main>.truststrip,
+body.public-site main>.home-community{
+  width:100%;
+  max-width:none;
+  position:relative;
+}
+body.public-site main>section.section:nth-of-type(3n + 1){background:var(--clay-bg)}
+body.public-site main>section.section:nth-of-type(3n + 2){background:var(--clay-surface-blue)}
+body.public-site main>section.section:nth-of-type(3n){background:var(--clay-surface-mint)}
+body.public-site .truststrip{
+  padding:24px 0;
+  background:var(--clay-surface-lilac);
+  border-block:1px solid var(--clay-line);
+}
+body.public-site .truststrip .trust-item{
+  background:transparent;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  backdrop-filter:none;
+}
+body.public-site .home-community{
+  padding-block:var(--section-y);
+  background:var(--clay-surface-mint);
+  border-block:1px solid var(--clay-line);
+}
+body.public-site .home-community-heading,
+body.public-site .home-community-grid{
+  width:100%;
+  max-width:calc(var(--container) + var(--gutter)*2);
+  margin-inline:auto;
+  padding-inline:var(--gutter);
+}
+body.public-site .home-community-card{
+  min-height:260px;
+  padding:28px;
+  color:var(--clay-ink);
+  background:var(--clay-surface);
+  border:1px solid var(--clay-line);
+  border-radius:var(--radius);
+  box-shadow:var(--clay-shadow-sm);
+  text-decoration:none;
+}
+body.public-site .home-community-card :is(strong,.home-community-kicker,.home-community-copy,.home-community-link){
+  color:var(--clay-ink);
+}
+body.public-site .home-community-card .home-community-icon{
+  color:var(--clay-blue);
+  background:var(--clay-surface-blue);
+  box-shadow:var(--clay-shadow-in);
+}
+body.public-site .home-community-card:hover{
+  color:var(--clay-ink);
+  transform:translateY(-2px);
+  box-shadow:var(--clay-shadow);
+}
+body.public-site .callback-panel{
+  background:var(--clay-surface);
+  border:1px solid var(--clay-line);
+  border-radius:var(--radius);
+  box-shadow:var(--clay-shadow-sm);
+}
+body.public-site .notice:not(.danger){
+  color:var(--clay-ink);
+  background:var(--clay-surface-blue);
+  border:1px solid var(--clay-line);
+}
+body.public-site .section-head{max-width:780px}
+body.public-site .section-head :is(h1,h2,h3){color:var(--clay-ink)}
+body.public-site .section-head p{color:var(--clay-muted)}
 
 /* Footer is the only dark content section */
 body.public-site .sitefoot{width:100%;background:#173b58;color:#e4eef5;border:0;border-radius:0;box-shadow:none}
