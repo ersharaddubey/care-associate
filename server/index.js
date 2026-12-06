@@ -1026,8 +1026,8 @@ app.get('/api/referrals/mine',auth('patient','helper'),wrap(async(req,res)=>{
  res.json({code:user.referralCode||'',permanentCouponCode:user.permanentCouponCode||'',referralRewardBalance:Number(user.referralRewardBalance||0),couponCommissionBalance:Number(user.couponCommissionBalance||0),pendingCommission:Number((user.pendingCouponCommissions||[]).reduce((s,x)=>s+Number(x.amount||0),0)),items,withdrawals,summary:{total:items.length,qualified:items.filter(x=>x.status==='qualified').length,pending:items.filter(x=>x.status==='pending').length,rewardTotal:items.reduce((sum,x)=>sum+Number(x.rewardAmount||0),0)}});
 }));
 app.get('/api/donations/coupons',auth('patient','helper'),wrap(async(req,res)=>{
- const items=await DonationCoupon.find({active:true,remainingAmount:{$gt:0}}).populate('donor','name').sort('-createdAt').limit(100).lean();
- res.json({items:items.map(x=>({_id:x._id,code:x.code,donorName:x.donor?.name||'Care Associate community',originalAmount:x.originalAmount,remainingAmount:x.remainingAmount,createdAt:x.createdAt}))});
+ const items=await DonationCoupon.find({active:true,remainingAmount:{$gt:0},$or:[{validUntil:{$exists:false}},{validUntil:null},{validUntil:{$gt:new Date()}}]}).populate('donor','name').sort('-createdAt').limit(100).lean();
+ res.json({items:items.map(x=>({_id:x._id,code:x.code,donorName:x.donor?.name||x.companyName||'Care Associate community',companyName:x.companyName||'',logoUrl:x.logoUrl||'',source:x.source,originalAmount:x.originalAmount,remainingAmount:x.remainingAmount,createdAt:x.createdAt}))});
 }));
 
 app.get('/api/donate/public',wrap(async(req,res)=>{
