@@ -91,6 +91,9 @@ for (const file of fs.readdirSync(pagesDir).filter((f) => f.endsWith('.html')).s
   const dom = parse(html, { comment: true, blockTextElements: { script: true, style: true, pre: true } });
   const pageId = isDashboard ? null : slug;
   const doc = dom.querySelector('body');
+  // Keep every generated public page on the same global theme; never apply it to the dashboard shell.
+  if (doc && !isDashboard) doc.classList.add('public-site');
+  if (doc && isDashboard) doc.classList.remove('public-site');
   const regions = [['global.top', '.topbar'], ['global.head', '.sitehead'], ['global.foot', '.sitefoot']];
   for (const [scope, sel] of regions) {
     const el = dom.querySelector(sel);
