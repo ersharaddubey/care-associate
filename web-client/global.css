@@ -3950,3 +3950,92 @@ body.public-site #main :is(a.btn,button.btn)[aria-disabled="true"]{
   body.public-site #main > section#safety,
   body.public-site #main > section#home-faq{padding-block:46px!important}
 }
+
+
+
+/* ================================================================
+   Y2K COMMUNITY GRAPHICS — shared across every public website section
+   Reuses the soft orbital/radial language of “Small actions…”.
+   Hero/slider and the dark footer retain their own treatments.
+   ================================================================ */
+body.public-site #main > section:not(.hero):not(.slider):not(.home-community){
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  border-block:1px solid rgba(107,140,255,.13)!important;
+  background:
+    radial-gradient(ellipse at 8% 14%,rgba(86,224,232,.15),transparent 33%),
+    radial-gradient(ellipse at 92% 84%,rgba(184,166,255,.17),transparent 35%),
+    linear-gradient(145deg,#f5f9ff 0%,#edf5ff 52%,#fbf5ff 100%)!important;
+}
+body.public-site #main > section:not(.hero):not(.slider):not(.home-community)::before,
+body.public-site #main > section:not(.hero):not(.slider):not(.home-community)::after{
+  content:""!important;
+  position:absolute!important;
+  z-index:-1!important;
+  display:block!important;
+  width:clamp(190px,25vw,330px)!important;
+  height:clamp(190px,25vw,330px)!important;
+  border:1px solid rgba(107,140,255,.16)!important;
+  border-radius:50%!important;
+  pointer-events:none!important;
+  opacity:.78!important;
+}
+body.public-site #main > section:not(.hero):not(.slider):not(.home-community)::before{
+  top:-190px!important;left:7%!important;
+  box-shadow:0 0 0 26px rgba(86,224,232,.035),0 0 0 56px rgba(107,140,255,.025),0 0 0 88px rgba(184,166,255,.018)!important;
+  animation:community-orbit 32s linear infinite!important;
+}
+body.public-site #main > section:not(.hero):not(.slider):not(.home-community)::after{
+  right:-205px!important;bottom:-220px!important;
+  border-color:rgba(86,224,232,.19)!important;
+  box-shadow:0 0 0 28px rgba(86,224,232,.035),0 0 0 60px rgba(255,184,216,.025)!important;
+  animation:community-orbit 38s linear infinite reverse!important;
+}
+body.public-site #main > section:not(.hero):not(.slider):not(.home-community):nth-of-type(3n+1){
+  background:
+    radial-gradient(ellipse at 9% 16%,rgba(86,224,232,.17),transparent 34%),
+    radial-gradient(ellipse at 91% 86%,rgba(184,166,255,.15),transparent 36%),
+    linear-gradient(145deg,#eaf8ff 0%,#f5f9ff 54%,#f2efff 100%)!important;
+}
+body.public-site #main > section:not(.hero):not(.slider):not(.home-community):nth-of-type(3n+2){
+  background:
+    radial-gradient(ellipse at 90% 12%,rgba(255,184,216,.19),transparent 34%),
+    radial-gradient(ellipse at 8% 88%,rgba(86,224,232,.13),transparent 36%),
+    linear-gradient(145deg,#fff2f8 0%,#fbf8ff 54%,#eaf7ff 100%)!important;
+}
+body.public-site #main > section:not(.hero):not(.slider):not(.home-community):nth-of-type(3n){
+  background:
+    radial-gradient(ellipse at 12% 12%,rgba(184,166,255,.2),transparent 34%),
+    radial-gradient(ellipse at 92% 86%,rgba(86,224,232,.16),transparent 36%),
+    linear-gradient(145deg,#f0efff 0%,#f7faff 54%,#e9fbfa 100%)!important;
+}
+body.public-site #main > section:not(.hero):not(.slider):not(.home-community) > .wrap{
+  position:relative!important;z-index:1!important;
+}
+body.public-site #main > section:not(.hero):not(.slider):not(.home-community) :is(.tile,.feature-card,.step-card,.contact-card,.faq details,.hospital-finder,.callback-panel,.safety ul){
+  background:rgba(255,255,255,.76)!important;
+  border:1px solid rgba(255,255,255,.94)!important;
+  border-radius:22px!important;
+  box-shadow:0 14px 36px rgba(42,70,125,.075),inset 0 1px 0 rgba(255,255,255,.9)!important;
+  backdrop-filter:blur(16px) saturate(145%)!important;
+}
+body.public-site #main > section:not(.hero):not(.slider):not(.home-community) .section-head{
+  position:relative!important;z-index:1!important;
+}
+body.public-site #main > section:not(.hero):not(.slider):not(.home-community) .section-head h2{
+  color:#1c3152!important;-webkit-text-fill-color:#1c3152!important;
+}
+body.public-site #main > section:not(.hero):not(.slider):not(.home-community) .section-head p{
+  color:#43566e!important;-webkit-text-fill-color:#43566e!important;
+}
+@media(prefers-reduced-motion:reduce){
+  body.public-site #main > section:not(.hero):not(.slider):not(.home-community)::before,
+  body.public-site #main > section:not(.hero):not(.slider):not(.home-community)::after{animation:none!important}
+}
+@media(max-width:700px){
+  body.public-site #main > section:not(.hero):not(.slider):not(.home-community)::before,
+  body.public-site #main > section:not(.hero):not(.slider):not(.home-community)::after{
+    width:180px!important;height:180px!important
+  }
+}
