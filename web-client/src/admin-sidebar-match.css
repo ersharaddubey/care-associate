@@ -593,3 +593,148 @@ html.is-admin .sitefoot{margin-top:34px}
     grid-template-columns: minmax(0,1fr) !important;
   }
 }
+
+
+/* Reference option 1: refined split-panel account form. */
+.appshell.guest .app-main .auth-grid {
+  max-width: 1440px !important;
+  margin: 12px auto 48px !important;
+  padding: clamp(18px,3vw,38px) !important;
+  background:
+    radial-gradient(ellipse at 7% 10%,rgba(21,155,155,.12),transparent 34%),
+    radial-gradient(ellipse at 95% 92%,rgba(36,127,158,.10),transparent 38%),
+    #edf3f6 !important;
+}
+.appshell.guest .app-main .auth {
+  max-width: 1240px !important;
+  min-height: 720px !important;
+  padding: 48px clamp(32px,5vw,68px) 42px 49% !important;
+  border: 1px solid #d9e4e9 !important;
+  border-radius: 3px !important;
+  background: linear-gradient(110deg,#f9fbfc 0%,#fff 100%) !important;
+  box-shadow: 0 22px 64px rgba(15,43,65,.13) !important;
+}
+.appshell.guest .app-main .auth::before {
+  width: 43% !important;
+  background:
+    radial-gradient(circle at 17% 55%,transparent 0 105px,rgba(226,245,245,.55) 106px 107px,transparent 108px),
+    radial-gradient(circle at 83% 55%,transparent 0 105px,rgba(226,245,245,.5) 106px 107px,transparent 108px),
+    radial-gradient(circle at 50% 55%,transparent 0 105px,rgba(226,245,245,.24) 106px 107px,transparent 108px),
+    radial-gradient(ellipse at 30% 8%,rgba(28,148,151,.32),transparent 40%),
+    linear-gradient(155deg,#102b46 0%,#123e56 56%,#0b6570 100%) !important;
+}
+.appshell.guest .app-main .auth::after {
+  content: "WE’RE HERE\A TO HELP YOU" !important;
+  top: 82px !important;
+  left: 5.5% !important;
+  width: 33% !important;
+  font-family: Georgia,"Times New Roman",serif !important;
+  font-size: clamp(34px,3.6vw,52px) !important;
+  line-height: 1.08 !important;
+  letter-spacing: -.045em !important;
+}
+.appshell.guest .app-main .auth > small {
+  margin-bottom: 7px !important;
+  letter-spacing: .16em !important;
+}
+.appshell.guest .app-main .auth h2 {
+  margin: 4px 0 7px !important;
+  font-size: clamp(32px,3.2vw,42px) !important;
+}
+.appshell.guest .app-main .auth > p {
+  margin: 0 0 25px !important;
+  font-size: 13px !important;
+}
+.appshell.guest .app-main .auth > label {
+  color: #526b79 !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  letter-spacing: .12em !important;
+  text-transform: uppercase !important;
+}
+.appshell.guest .app-main .auth .roles {
+  margin: 8px 0 22px !important;
+  padding: 4px !important;
+  border-radius: 3px !important;
+  background: #edf3f5 !important;
+}
+.appshell.guest .app-main .auth .roles button {
+  min-height: 44px !important;
+  border-radius: 3px !important;
+}
+.appshell.guest .app-main .auth-field-pair {
+  grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+  gap: 18px !important;
+  margin-bottom: 15px !important;
+}
+.appshell.guest .app-main .auth .auth-field label {
+  color: #28495b !important;
+  font-size: 9px !important;
+  letter-spacing: .1em !important;
+}
+.appshell.guest .app-main .auth input:not([type=checkbox]) {
+  min-height: 42px !important;
+  padding: 8px 2px !important;
+  border: 0 !important;
+  border-bottom: 1px solid #c8d5db !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  font-size: 13px !important;
+}
+.appshell.guest .app-main .auth input:not([type=checkbox]):focus {
+  border-bottom: 2px solid #159b9b !important;
+  box-shadow: none !important;
+}
+.appshell.guest .app-main .auth .section-title {
+  margin: 19px 0 11px !important;
+  padding: 11px 13px !important;
+  border-radius: 3px !important;
+  background: #edf6f6 !important;
+}
+.appshell.guest .app-main .auth .hospital-input-pair {
+  padding: 12px 13px !important;
+  border-radius: 3px !important;
+}
+.appshell.guest .app-main .auth .section-title button,
+.appshell.guest .app-main .auth .hospital-city-control .auth-remove,
+.appshell.guest .app-main .auth .password-field button,
+.appshell.guest .app-main .auth button.primary,
+.appshell.guest .app-main .auth .switch button {
+  border-radius: 3px !important;
+}
+.appshell.guest .app-main .auth button.primary {
+  min-height: 48px !important;
+  margin-top: 8px !important;
+  letter-spacing: .03em !important;
+}
+.appshell.guest .app-main .auth .switch {
+  text-align: left !important;
+  margin: 17px 0 8px !important;
+}
+@media(max-width:900px) {
+  .appshell.guest .app-main .auth {
+    padding-left: 47% !important;
+  }
+  .appshell.guest .app-main .auth::before { width: 41% !important; }
+}
+@media(max-width:700px) {
+  .appshell.guest .app-main .auth {
+    min-height: 0 !important;
+    padding: 26px 19px 25px !important;
+  }
+  .appshell.guest .app-main .auth::before {
+    width: 100% !important;
+    height: 155px !important;
+  }
+  .appshell.guest .app-main .auth::after {
+    content: "WE’RE HERE TO HELP YOU" !important;
+    top: 30px !important;
+    left: 22px !important;
+    width: 78% !important;
+    font-size: 28px !important;
+  }
+  .appshell.guest .app-main .auth > small { margin-top: 140px !important; }
+  .appshell.guest .app-main .auth-field-pair {
+    grid-template-columns: minmax(0,1fr) !important;
+  }
+}
