@@ -205,3 +205,197 @@ html.is-admin .sitefoot{margin-top:34px}
 .appshell .app-main .auth .section-title {
   margin-top: 22px;
 }
+
+
+/* Premium registration form refresh — visual hierarchy, spacing and clear actions. */
+.appshell .app-main .auth-grid {
+  max-width: 1240px !important;
+  padding: clamp(24px,4vw,54px) 24px 72px !important;
+  background:
+    radial-gradient(ellipse at 12% 5%,rgba(28,150,166,.11),transparent 34%),
+    radial-gradient(ellipse at 92% 18%,rgba(41,111,183,.10),transparent 32%),
+    linear-gradient(180deg,#f4f8fc 0%,#edf4f8 100%) !important;
+}
+.appshell .app-main .auth {
+  max-width: 1000px !important;
+  padding: clamp(26px,4vw,48px) !important;
+  border: 1px solid #dce8ef !important;
+  border-top: 0 !important;
+  border-radius: 26px !important;
+  background: rgba(255,255,255,.97) !important;
+  box-shadow: 0 24px 65px rgba(24,55,78,.11),0 3px 12px rgba(24,55,78,.035) !important;
+}
+.appshell .app-main .auth > small {
+  padding: 7px 12px !important;
+  border: 1px solid #cce8e9 !important;
+  border-radius: 8px !important;
+  background: #eaf7f6 !important;
+  color: #147b80 !important;
+  font-size: 10px !important;
+  letter-spacing: .13em !important;
+}
+.appshell .app-main .auth h2 {
+  margin: 16px 0 7px !important;
+  color: #153b54 !important;
+  font-size: clamp(27px,3vw,36px) !important;
+  font-weight: 800 !important;
+  letter-spacing: -.04em !important;
+}
+.appshell .app-main .auth > p {
+  margin: 0 0 27px !important;
+  color: #687d8c !important;
+  font-size: 14px !important;
+}
+.appshell .app-main .auth > label {
+  margin: 0 0 10px !important;
+  color: #365267 !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase;
+}
+.appshell .app-main .auth .roles {
+  display: grid !important;
+  grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+  gap: 12px !important;
+  padding: 6px !important;
+  margin: 0 0 28px !important;
+  border: 1px solid #e0eaf0 !important;
+  border-radius: 16px !important;
+  background: #f4f8fa !important;
+}
+.appshell .app-main .auth .roles button {
+  min-height: 54px !important;
+  border: 1px solid transparent !important;
+  border-radius: 12px !important;
+  background: transparent !important;
+  color: #526c7b !important;
+  -webkit-text-fill-color: #526c7b !important;
+  box-shadow: none !important;
+}
+.appshell .app-main .auth .roles button.chosen {
+  border-color: #168f98 !important;
+  background: linear-gradient(120deg,#159b9b,#247f9e) !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  box-shadow: 0 5px 13px rgba(21,139,151,.2) !important;
+}
+.appshell .app-main .auth-field-pair {
+  gap: clamp(14px,2vw,22px) !important;
+  margin-bottom: 21px !important;
+}
+.appshell .app-main .auth .auth-field label {
+  margin-bottom: 2px !important;
+  color: #29485d !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+}
+.appshell .app-main .auth input:not([type=checkbox]) {
+  min-height: 52px !important;
+  padding: 13px 15px !important;
+  border: 1px solid #d7e3ea !important;
+  border-radius: 13px !important;
+  background: #fbfdfe !important;
+  color: #18384e !important;
+  font-size: 14px !important;
+  box-shadow: inset 0 1px 2px rgba(16,45,65,.025) !important;
+}
+.appshell .app-main .auth input:not([type=checkbox]):hover {
+  border-color: #a9cbd0 !important;
+  background: #fff !important;
+}
+.appshell .app-main .auth input:not([type=checkbox]):focus {
+  border-color: #178f98 !important;
+  background: #fff !important;
+  box-shadow: 0 0 0 4px rgba(23,143,152,.12) !important;
+}
+.appshell .app-main .auth .section-title {
+  margin: 28px 0 15px !important;
+  padding: 17px 19px !important;
+  border: 1px solid #d7e9e9 !important;
+  border-radius: 16px !important;
+  background: linear-gradient(110deg,#f0f9f8,#f2f7fb) !important;
+}
+.appshell .app-main .auth .section-title h3 {
+  color: #174d61 !important;
+  font-size: 16px !important;
+  font-weight: 800 !important;
+}
+.appshell .app-main .auth .hospital-input-pair {
+  margin-bottom: 13px !important;
+  padding: 18px !important;
+  border: 1px solid #e1eaef !important;
+  border-radius: 16px !important;
+  background: #fcfefe !important;
+  box-shadow: 0 4px 14px rgba(23,57,77,.035) !important;
+}
+.appshell .app-main .auth .hospital-input-pair:hover {
+  border-color: #c2dcdf !important;
+  background: #fff !important;
+  transform: translateY(-1px);
+}
+.appshell .app-main .auth .section-title button,
+.appshell .app-main .auth .hospital-city-control .auth-remove,
+.appshell .app-main .auth .password-field button,
+.appshell .app-main .auth button.primary,
+.appshell .app-main .auth .back,
+.appshell .app-main .auth .switch button {
+  border: 1px solid #168f98 !important;
+  border-radius: 12px !important;
+  background: linear-gradient(120deg,#159b9b 0%,#247f9e 100%) !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  font-weight: 800 !important;
+  box-shadow: 0 6px 15px rgba(21,139,151,.17) !important;
+}
+.appshell .app-main .auth .section-title button,
+.appshell .app-main .auth .hospital-city-control .auth-remove {
+  min-height: 42px !important;
+  padding: 10px 17px !important;
+}
+.appshell .app-main .auth button.primary {
+  min-height: 56px !important;
+  margin-top: 12px !important;
+  border-radius: 14px !important;
+  font-size: 15px !important;
+  letter-spacing: .01em !important;
+}
+.appshell .app-main .auth .password-field button {
+  min-width: 48px !important;
+  min-height: 48px !important;
+  border-radius: 13px !important;
+}
+.appshell .app-main .auth .switch {
+  margin: 22px 0 12px !important;
+  color: #647c8b !important;
+  text-align: center;
+}
+.appshell .app-main .auth .switch button {
+  min-height: 36px !important;
+  padding: 7px 13px !important;
+  box-shadow: none !important;
+}
+.appshell .app-main .auth button:not(:disabled):hover,
+.appshell .app-main .auth .back:hover {
+  background: linear-gradient(120deg,#117f88 0%,#176b8b 100%) !important;
+  border-color: #117f88 !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  transform: translateY(-1px);
+  box-shadow: 0 9px 20px rgba(21,139,151,.22) !important;
+}
+.appshell .app-main .auth button:focus-visible {
+  outline: 3px solid rgba(23,143,152,.25) !important;
+  outline-offset: 3px !important;
+}
+@media(max-width:700px) {
+  .appshell .app-main .auth-grid { padding: 18px 12px 38px !important; }
+  .appshell .app-main .auth { padding: 24px 18px !important; border-radius: 20px !important; }
+  .appshell .app-main .auth .roles { grid-template-columns: 1fr !important; }
+  .appshell .app-main .auth-field-pair { grid-template-columns: minmax(0,1fr) !important; }
+  .appshell .app-main .auth .section-title { align-items: center !important; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .appshell .app-main .auth,
+  .appshell .app-main .auth * { animation:none !important; transition:none !important; }
+}
