@@ -1,0 +1,26 @@
+/* Force circular homepage slider dots — overrides any stretched active-pill rules */
+.slider-dots button,
+.slider-dots button[aria-current="true"],
+.slider-dots button[aria-current=true],
+body > .slider .slider-dots button,
+body > .slider .slider-dots button[aria-current=true],
+body > .slider .slider-dots button[aria-current="true"] {
+  display: block !important;
+  width: 10px !important;
+  min-width: 10px !important;
+  height: 10px !important;
+  min-height: 10px !important;
+  border-radius: 50% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  flex: 0 0 10px !important;
+  box-shadow: none !important;
+}
+.slider-dots button[aria-current="true"],
+.slider-dots button[aria-current=true],
+body > .slider .slider-dots button[aria-current=true],
+body > .slider .slider-dots button[aria-current="true"] {
+  background: #fff !important;
+  border-color: #fff !important;
+  transform: scale(1.25) !important;
+}
