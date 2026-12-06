@@ -3004,1038 +3004,202 @@ input[type="range"]::-moz-range-thumb {
   border-radius: 50%; background: #174f83 !important;
   box-shadow: 0 1px 7px rgba(10,35,60,.35);
 }
+
+
+/* ==========================================================================
+   CARE ASSOCIATE — CANONICAL CLAYMORPHISM THEME
+   One stylesheet for the public website, dashboard and admin workspace.
+   Structural layout rules above are retained; legacy Y2K/glass visual layers
+   are replaced by this final, consistent clay surface system.
+   ========================================================================== */
 :root {
-  /* Y2K Aesthetic — one shared design-token set */
-  --navy:#14243a;
-  --ink:#14243a;
-  --blue:#6b8cff;
-  --blue-dark:#526fe0;
-  --teal:#56e0e8;
-  --teal-soft:#e8fbff;
-  --sky:#edf1ff;
-  --paper:#f5f7ff;
-  --white:#ffffff;
-  --line:#d7e2ee;
-  --muted:#40536b;
-  --gold:#b8a6ff;
-  --danger:#b91c1c;
-  --danger-soft:#fef2f2;
-  --cta:#6b8cff;
-  --cta-dark:#526fe0;
-  --success:#15803d;
-  --accent-top:4px solid var(--teal);
-  --font-body:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  --font-head:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  --radius-sm:12px;
-  --radius:18px;
-  --radius-lg:26px;
-  --shadow-sm:0 4px 14px rgba(48,63,115,.07);
-  --shadow:0 18px 48px rgba(48,63,115,.13);
-  --shadow-lg:0 28px 70px rgba(48,63,115,.18);
-  --container:1200px;
-  --gutter:24px;
-  --section-y:84px;
-  --header-h:72px;
-  --sidebar:272px;
-  --ca-glass-bg:rgba(255,255,255,.72);
-  --ca-glass-bg-strong:rgba(255,255,255,.9);
-  --ca-glass-border:rgba(255,255,255,.96);
-  --ca-glass-line:rgba(255,255,255,.88);
-  --ca-glass-shadow:0 18px 48px rgba(48,63,115,.13),inset 0 1px 0 rgba(255,255,255,.92);
-  --ca-glass-shadow-hover:0 24px 58px rgba(48,63,115,.18),inset 0 1px 0 #fff;
-  --ca-glass-blur:blur(22px) saturate(155%);
-  --ca-ink:#14243a;
-  --ca-muted:#40536b;
-  --ca-teal:#56e0e8;
-  --ca-line:rgba(107,140,255,.2);
-  --ca-surface:rgba(255,255,255,.88);
-  --ca-glass:rgba(255,255,255,.78);
-  --ca-glass-edge:rgba(107,140,255,.2);
-  --mint:#b8a6ff;
-  --glass:rgba(255,255,255,.18);
-  --gb:rgba(255,255,255,.34);
-  --ca-app-glass:rgba(255,255,255,.76);
-  --ca-app-glass-strong:rgba(255,255,255,.9);
-  --ca-app-glass-line:rgba(255,255,255,.96);
-  --ca-app-glass-shadow:0 16px 42px rgba(48,63,115,.11),inset 0 1px 0 rgba(255,255,255,.94);
-  --ca-app-glass-hover:0 22px 48px rgba(48,63,115,.16),inset 0 1px 0 #fff;
-  --y2k-ink:#14243a;
-  --y2k-muted:#40536b;
-  --y2k-cyan:#56e0e8;
-  --y2k-blue:#6b8cff;
-  --y2k-lilac:#b8a6ff;
-  --y2k-pink:#ffb8d8;
-  --y2k-paper:#f5f7ff;
-  --y2k-glass:rgba(255,255,255,.94);
-  --y2k-line:#d7e2ee;
-  --y2k-shadow:0 18px 48px rgba(48,63,115,.13);
-}
-.slider-dots button[aria-current="true"] { background: #fff !important; }
-.slider .slider-pause { background: #102b46 !important; color: #fff !important; }
-.sitehead, .ca-web-header { color: #14243a !important; }
-.navlinks a { color: #263f59 !important; }
-.navlinks a[aria-current="page"] { color: #075985 !important; }
-.btn, .navlinks .navcta, button[type="submit"] {
-  color: #fff !important;
-  background: linear-gradient(110deg,#176da8,#167d87) !important;
-  border-color: #176da8 !important;
-}
-.btn.secondary, .btn.o, .btn.light, .btn.ghost {
-  color: #174365 !important;
-  background: #fff !important;
-  border: 1.5px solid #b7cadc !important;
-}
-/* Preserve established dark footer and dark dashboard navigation. */
-.sitefoot, .sitefoot :where(p,a,b,span,strong,small) { color: #f4f8fc !important; }
-.appshell .sidebar, .appshell aside { color: #f5f8ff !important; }
-.appshell .sidebar :where(a,button,span,b,small) { color: #f5f8ff !important; }
-
-
-/* ================================================================
-   DASHBOARD + ADMIN COLOR ISOLATION
-   Keep the public Y2K glass theme, but give authenticated workspaces
-   their own high-contrast medical palette. These scoped rules must win
-   over the public-page readability pass above.
-   ================================================================ */
-:where(.appshell,.adminshell){
-  color:#17324b!important;
-  background:
-    radial-gradient(ellipse at 12% 0%,rgba(120,205,226,.18),transparent 36%),
-    radial-gradient(ellipse at 94% 18%,rgba(159,180,255,.14),transparent 34%),
-    linear-gradient(145deg,#f3f8fd 0%,#edf4fa 58%,#f7f9fd 100%)!important;
-}
-:where(.appshell,.adminshell) :where(.app-main,.admin-main){
-  color:#17324b!important;
-}
-:where(.appshell,.adminshell) :where(h1,h2,h3,h4,strong,b,th){
-  color:#102b46!important;
-}
-:where(.appshell,.adminshell) :where(p,li,label,small,td,span,.muted){
-  color:#405970;
-}
-:where(.appshell,.adminshell) :where(.card,.listing,.feature-panel,.booking,.profile,.panel,.stat,.trust-box,.listing-row,.admin-data-table,.modal,.dialog,.cms-bar,.cms-pages,.cms-tabs,.feature-tile,.feature-row,.quiz-question,.donate-section,.donate-balance,.referral-code-card,.reward-balance){
-  background:rgba(255,255,255,.94)!important;
-  color:#17324b!important;
-  border:1px solid #d7e4ef!important;
-  box-shadow:0 14px 34px rgba(22,54,84,.09),inset 0 1px 0 rgba(255,255,255,.96)!important;
-  backdrop-filter:blur(18px) saturate(145%);
-  -webkit-backdrop-filter:blur(18px) saturate(145%);
-}
-:where(.appshell,.adminshell) :where(.listing article,.admin-data-table tr,.admin-table-wrap){
-  background:rgba(255,255,255,.82)!important;
-  color:#17324b!important;
-  border-color:#dce7f0!important;
-}
-:where(.appshell,.adminshell) :where(.listing article p,.listing article small,.section-title small,.page-head small,.app-crumbs,.cms-bar p,.cms-label,.cms-label i){
-  color:#526a80!important;
-}
-:where(.appshell,.adminshell) :where(.page-head,.section-title){
-  border-color:#d5e2ed!important;
-}
-:where(.appshell,.adminshell) .sidebar{
-  background:linear-gradient(160deg,#102d49 0%,#123e59 58%,#145064 100%)!important;
-  color:#f3f8ff!important;
-  border-right:1px solid rgba(255,255,255,.18)!important;
-}
-:where(.appshell,.adminshell) .sidebar :where(a,button,span,b,small,.side-label,.side-user){
-  color:#e8f3fb!important;
-}
-:where(.appshell,.adminshell) .sidebar :where(.nav:hover,.nav.active,.nav[aria-current=page]){
-  color:#fff!important;
-  background:linear-gradient(100deg,rgba(86,224,232,.25),rgba(184,166,255,.18))!important;
-  border-color:rgba(255,255,255,.22)!important;
-}
-:where(.appshell,.adminshell) :where(.head-right span,.nav-badge){
-  color:#15506b!important;
-  background:#e5f4f8!important;
-  border:1px solid #c8e4ec!important;
-}
-:where(.appshell,.adminshell) :where(input,select,textarea,.cms-search,.cms-url){
-  color:#17324b!important;
-  background:#fff!important;
-  border:1.5px solid #a9bdcf!important;
-  caret-color:#176da8!important;
-}
-:where(.appshell,.adminshell) :where(input,textarea)::placeholder{
-  color:#71869a!important;
-  opacity:1!important;
-}
-:where(.appshell,.adminshell) :where(input,select,textarea,.cms-search,.cms-url):focus{
-  border-color:#197b91!important;
-  box-shadow:0 0 0 3px rgba(25,123,145,.16)!important;
-}
-:where(.appshell,.adminshell) :where(button.primary,a.primary,.primary,button[type=submit]){
-  color:#fff!important;
-  background:linear-gradient(110deg,#176da8,#167d87 58%,#536bb4)!important;
-  border:1px solid #176da8!important;
-  box-shadow:0 8px 20px rgba(23,109,168,.18)!important;
-}
-:where(.appshell,.adminshell) :where(button.secondary,a.secondary,.secondary,.head-right button,.section-title button){
-  color:#174365!important;
-  background:rgba(255,255,255,.96)!important;
-  border:1px solid #b9cddd!important;
-}
-:where(.appshell,.adminshell) :where(table,thead,tbody,tr,th,td){
-  color:#17324b!important;
-  border-color:#dce7f0!important;
-}
-:where(.appshell,.adminshell) .empty{
-  color:#526a80!important;
-  background:rgba(255,255,255,.78)!important;
-}
-.appshell.admin-workspace .page-head{
-  color:#f4f8fc!important;
-  background:linear-gradient(110deg,#102d49 0%,#164b63 58%,#17677a 100%)!important;
-  border:1px solid rgba(255,255,255,.18)!important;
-  border-radius:20px!important;
-  padding:20px 24px!important;
-  box-shadow:0 14px 34px rgba(16,45,73,.18)!important;
-}
-.appshell.admin-workspace .page-head h1{color:#fff!important}
-.appshell.admin-workspace .page-head .app-crumbs,
-.appshell.admin-workspace .page-head .app-crumbs a,
-.appshell.admin-workspace .page-head .app-crumbs b{color:#e4f4fb!important}
-.appshell.admin-workspace .page-head .head-right button{
-  color:#17324b!important;
-  background:#fff!important;
-  border:1px solid #d5e5ef!important;
-}
-@media(max-width:820px){
-  :where(.appshell,.adminshell) .sidebar{
-    background:linear-gradient(100deg,#102d49,#145064)!important;
-  }
-}
-
-
-/* ================================================================
-   GLOBAL CONTRAST REPAIR — light public sections + workspace sidebar
-   Fix inherited white-on-pale text without touching dark hero/footer.
-   ================================================================ */
-html body #main > .section:not(.dark):not(.band):not(.cta),
-html body #main > section.section:not(.dark):not(.band):not(.cta){
-  color:#17324b!important;
-}
-html body #main > .section:not(.dark):not(.band):not(.cta) :is(h1,h2,h3,h4),
-html body #main > section.section:not(.dark):not(.band):not(.cta) :is(h1,h2,h3,h4){
-  color:#102f4a!important;
-  -webkit-text-fill-color:#102f4a!important;
-}
-html body #main > .section:not(.dark):not(.band):not(.cta) :is(p,li,label,small,.muted,.intro,.section-head){
-  color:#405970!important;
-  -webkit-text-fill-color:#405970!important;
-}
-html body #main > .section:not(.dark):not(.band):not(.cta) .eyebrow{
-  color:#087b80!important;
-  -webkit-text-fill-color:#087b80!important;
-}
-html body #main > .section:not(.dark):not(.band):not(.cta) .tile :is(h1,h2,h3,h4,strong,b){
-  color:#102f4a!important;
-  -webkit-text-fill-color:#102f4a!important;
-}
-html body .appshell .sidebar{
-  background:linear-gradient(160deg,#102d49 0%,#123e59 58%,#145064 100%)!important;
-  color:#f3f8ff!important;
-  border-right:1px solid rgba(255,255,255,.2)!important;
-}
-html body .appshell .sidebar :is(a,button,span,b,small,.side-label,.side-user,.health){
-  color:#edf6ff!important;
-  -webkit-text-fill-color:#edf6ff!important;
-}
-html body .appshell .sidebar .nav{
-  background:transparent!important;
-  border-color:transparent!important;
-}
-html body .appshell .sidebar .nav.active,
-html body .appshell .sidebar .nav[aria-current="page"],
-html body .appshell .sidebar .nav:hover{
-  color:#fff!important;
-  -webkit-text-fill-color:#fff!important;
-  background:linear-gradient(100deg,rgba(86,224,232,.28),rgba(184,166,255,.2))!important;
-  border-color:rgba(255,255,255,.22)!important;
-}
-html body .appshell .sidebar .side-foot{
-  border-top:1px solid rgba(255,255,255,.2)!important;
-}
-
-/* SINGLE CANONICAL PUBLIC SLIDER — full-bleed width, fixed height, readable overlay */
-html body > section.slider[data-slider]{
-  display:block!important;
-  position:relative!important;
-  isolation:isolate!important;
-  width:100vw!important;
-  max-width:none!important;
-  margin:0 0 22px calc(50% - 50vw)!important;
-  padding:0!important;
-  min-height:0!important;
-  overflow:hidden!important;
-  border:0!important;
-  border-radius:0!important;
-  background:#092b45!important;
-  box-shadow:none!important;
-}
-html body > section.slider[data-slider] .slides{
-  position:relative!important;
-  width:100%!important;
-  height:clamp(460px,43vw,600px)!important;
-  min-height:460px!important;
-  max-height:600px!important;
-  overflow:hidden!important;
-  background:#092b45!important;
-}
-html body > section.slider[data-slider] .slide{
-  position:absolute!important;
-  inset:0!important;
-  display:flex!important;
-  align-items:center!important;
-  width:100%!important;
-  height:100%!important;
-  min-height:0!important;
-  overflow:hidden!important;
-  background:#092b45!important;
-  opacity:0!important;
-  visibility:hidden!important;
-}
-html body > section.slider[data-slider] .slide.is-active{
-  opacity:1!important;
-  visibility:visible!important;
-}
-html body > section.slider[data-slider] .slide-bg{
-  position:absolute!important;
-  inset:0!important;
-  z-index:0!important;
-  display:block!important;
-  width:100%!important;
-  height:100%!important;
-  max-width:none!important;
-  object-fit:cover!important;
-  object-position:center!important;
-}
-html body > section.slider[data-slider] .slide::before{
-  content:""!important;
-  position:absolute!important;
-  inset:0!important;
-  z-index:1!important;
-  pointer-events:none!important;
-  background:linear-gradient(90deg,rgba(4,23,40,.90) 0%,rgba(5,37,57,.70) 48%,rgba(5,49,66,.20) 100%)!important;
-}
-html body > section.slider[data-slider] .slide .wrap{
-  position:relative!important;
-  z-index:2!important;
-  width:100%!important;
-  max-width:1320px!important;
-  margin-inline:auto!important;
-  padding-inline:clamp(24px,5vw,76px)!important;
-}
-html body > section.slider[data-slider] .slide-text{
-  max-width:780px!important;
-  padding:90px 0 100px!important;
-  color:#fff!important;
-}
-html body > section.slider[data-slider] .slide-title{
-  color:#fff!important;
-  font-size:clamp(2rem,4.5vw,3.8rem)!important;
-  line-height:1.08!important;
-  font-weight:800!important;
-  text-shadow:0 2px 16px rgba(0,0,0,.3)!important;
-}
-html body > section.slider[data-slider] .slide-caption{
-  max-width:680px!important;
-  color:#e5f4fa!important;
-  font-size:clamp(1rem,1.4vw,1.2rem)!important;
-  line-height:1.65!important;
-}
-html body > section.slider[data-slider] .slider-btn{
-  z-index:4!important;
-  background:#fff!important;
-  color:#092b45!important;
-}
-html body > section.slider[data-slider] .slider-dots{
-  position:absolute!important;
-  left:0!important;
-  right:0!important;
-  bottom:20px!important;
-  z-index:5!important;
-  display:flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  gap:10px!important;
-}
-html body > section.slider[data-slider] .slider-dots button,
-html body > section.slider[data-slider] .slider-dots button[aria-current="true"]{
-  flex:0 0 10px!important;
-  width:10px!important;
-  min-width:10px!important;
-  max-width:10px!important;
-  height:10px!important;
-  min-height:10px!important;
-  padding:0!important;
-  border:0!important;
-  border-radius:50%!important;
-  transform:none!important;
-}
-html body > section.slider[data-slider] .slider-dots button[aria-current="true"]{
-  background:#fff!important;
-  box-shadow:0 0 0 3px rgba(255,255,255,.18)!important;
-}
-html body > section.slider[data-slider] .slider-pause{z-index:5!important}
-@media(max-width:700px){
-  html body > section.slider[data-slider] .slides{
-    height:390px!important;
-    min-height:390px!important;
-    max-height:390px!important;
-  }
-  html body > section.slider[data-slider] .slide .wrap{padding-inline:22px!important}
-  html body > section.slider[data-slider] .slide-text{padding:72px 0 78px!important}
-  html body > section.slider[data-slider] .slide-title{font-size:clamp(1.8rem,8vw,2.5rem)!important}
-}
-
-/* ================================================================
-   FINAL LAYOUT FIX — break the slider out of the content column to the viewport edges.
-   ================================================================ */
-html,body{width:100%;max-width:100%;overflow-x:hidden!important}
-html body #main{display:flow-root!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;overflow:visible!important}
-html body > section.slider[data-slider]{
-  display:block!important;position:relative!important;
-  left:50%!important;right:auto!important;transform:translateX(-50%)!important;
-  width:100vw!important;max-width:100vw!important;min-width:100vw!important;
-  margin:0 0 22px!important;padding:0!important;box-sizing:border-box!important;
-  border:0!important;border-radius:0!important;overflow:hidden!important;background:#092b45!important;
-}
-html body > section.slider[data-slider] .slides{
-  position:relative!important;display:block!important;width:100%!important;max-width:none!important;
-  height:clamp(420px,44vw,580px)!important;min-height:420px!important;max-height:580px!important;
-  overflow:hidden!important;background:#092b45!important;
-}
-html body > section.slider[data-slider] .slide{
-  position:absolute!important;inset:0!important;display:flex!important;align-items:center!important;
-  width:100%!important;max-width:none!important;height:100%!important;min-height:0!important;
-  margin:0!important;overflow:hidden!important;background:#092b45!important;
-}
-html body > section.slider[data-slider] .slide-bg{
-  position:absolute!important;inset:0!important;display:block!important;width:100%!important;
-  max-width:none!important;height:100%!important;object-fit:cover!important;object-position:center!important;
-}
-html body > section.slider[data-slider] .slide .wrap{
-  position:relative!important;z-index:2!important;width:100%!important;max-width:1320px!important;
-  margin-inline:auto!important;padding-inline:clamp(24px,5vw,76px)!important;
-}
-html body > section.slider[data-slider] .slide-text{max-width:780px!important;padding:80px 0 96px!important}
-html body > section.slider[data-slider] .slide-title{
-  color:#fff!important;-webkit-text-fill-color:#fff!important;
-  font-size:clamp(2rem,4.5vw,3.8rem)!important;line-height:1.08!important;
-}
-html body > section.slider[data-slider] .slide-caption{color:#e5f4fa!important;-webkit-text-fill-color:#e5f4fa!important}
-html body > section.slider[data-slider] .slider-dots{
-  display:flex!important;justify-content:center!important;align-items:center!important;gap:10px!important;
-  left:0!important;right:0!important;bottom:20px!important;
-}
-html body > section.slider[data-slider] .slider-dots button,
-html body > section.slider[data-slider] .slider-dots button[aria-current="true"]{
-  flex:0 0 10px!important;width:10px!important;min-width:10px!important;max-width:10px!important;
-  height:10px!important;min-height:10px!important;padding:0!important;border-radius:50%!important;
-  transform:none!important;
-}
-html body footer.sitefoot{
-  display:block!important;position:relative!important;left:auto!important;right:auto!important;
-  transform:none!important;width:100%!important;max-width:none!important;min-width:0!important;
-  margin:0!important;box-sizing:border-box!important;border-radius:0!important;
-  padding:52px 0 24px!important;
-  background:linear-gradient(125deg,#071d33 0%,#0b2a45 54%,#075565 100%)!important;
-  color:#f4f8fc!important;
-}
-html body footer.sitefoot>.wrap{
-  width:min(1160px,calc(100% - 40px))!important;max-width:1160px!important;margin-inline:auto!important;
-}
-html body footer.sitefoot :is(h1,h2,h3,h4,p,li,b,strong,small,span,a){
-  color:#eaf4fa!important;-webkit-text-fill-color:#eaf4fa!important;
-}
-html body footer.sitefoot a:hover{color:#8fe8e5!important;-webkit-text-fill-color:#8fe8e5!important}
-
-/* Public cards only: light glass surfaces with readable dark copy. */
-html body #main > section:not([data-slider]) :is(
- .tile,.ticket,.help-card,.feature-group,.feature-tools,.faq-item,.finder-panel,
- .callback-panel,.hospital-result,.trust-item,.community-steps,.community-faq,
- .price-card,.ambulance-card,.feature-card,.contact-card,.step-card,.action-tile,
- .content-card,.feature-panel,.panel,.card
-):not(.dark):not(.cta){
-  background:rgba(255,255,255,.94)!important;border:1px solid rgba(185,207,219,.78)!important;
-  color:#19384f!important;box-shadow:0 14px 36px rgba(20,57,79,.09),inset 0 1px 0 #fff!important;
-}
-html body #main > section:not([data-slider]) :is(
- .tile,.ticket,.help-card,.feature-group,.feature-tools,.faq-item,.finder-panel,
- .callback-panel,.hospital-result,.trust-item,.community-steps,.community-faq,
- .price-card,.ambulance-card,.feature-card,.contact-card,.step-card,.action-tile,
- .content-card,.feature-panel,.panel,.card
-):not(.dark):not(.cta) :is(h1,h2,h3,h4,p,li,b,strong,small,label,summary,.muted,.feature-note,.pricing-note,.callback-note){
-  color:#294b60!important;-webkit-text-fill-color:#294b60!important;
-}
-html body #main > section:not([data-slider]) :is(
- .tile,.ticket,.help-card,.feature-group,.feature-tools,.faq-item,.finder-panel,
- .callback-panel,.hospital-result,.trust-item,.community-steps,.community-faq,
- .price-card,.ambulance-card,.feature-card,.contact-card,.step-card,.action-tile,
- .content-card,.feature-panel,.panel,.card
-):not(.dark):not(.cta) a:not(.btn){color:#086b83!important;-webkit-text-fill-color:#086b83!important}
-html body #main > section:not([data-slider]) :is(.finder-panel,.callback-panel,.feature-panel) :is(input,select,textarea){
-  background:#fff!important;color:#19384f!important;-webkit-text-fill-color:#19384f!important;border:1px solid #b9cedb!important;
-}
-html body #main > section:not([data-slider]) :is(.cta,.dark,.band) :is(h1,h2,h3,h4,p,li,b,strong,small,label,span){
-  color:#f4f8fc!important;-webkit-text-fill-color:#f4f8fc!important;
-}
-html body #main > section:not([data-slider]) :is(.cta,.dark,.band) a:not(.btn){color:#b9f2ef!important;-webkit-text-fill-color:#b9f2ef!important}
-@media(max-width:700px){
- html body > section.slider[data-slider] .slides,
- html body > section.slider[data-slider] .slide{height:380px!important;min-height:380px!important;max-height:380px!important}
- 
- html body > section.slider[data-slider] .slide-text{padding:68px 0 82px!important}
- html body footer.sitefoot>.wrap{width:calc(100% - 32px)!important}
-}
-
-
-/* SHARED FULL-BLEED SLIDER — placed immediately after the site header on every public page */
-html body > section.slider[data-slider]{
-  display:block!important;position:relative!important;left:50%!important;right:auto!important;
-  transform:translateX(-50%)!important;width:100vw!important;max-width:100vw!important;min-width:100vw!important;
-  margin:0 0 22px!important;padding:0!important;box-sizing:border-box!important;
-  border:0!important;border-radius:0!important;overflow:hidden!important;background:#092b45!important;
-}
-html body > section.slider[data-slider] .slides{
-  display:block!important;position:relative!important;width:100%!important;max-width:none!important;
-  height:clamp(420px,44vw,580px)!important;min-height:420px!important;max-height:580px!important;
-  overflow:hidden!important;background:#092b45!important;
-}
-
-html body > section.slider[data-slider] .slide-bg{
-  position:absolute!important;inset:0!important;display:block!important;width:100%!important;max-width:none!important;
-  height:100%!important;object-fit:cover!important;object-position:center!important;
-}
-
-html body > section.slider[data-slider] .slide-title{color:#fff!important;-webkit-text-fill-color:#fff!important}
-
-
-html body > section.slider[data-slider] .slider-dots button{
-  flex:0 0 10px!important;width:10px!important;min-width:10px!important;max-width:10px!important;
-  height:10px!important;min-height:10px!important;padding:0!important;border-radius:50%!important;transform:none!important;
-}
-html body #main > section#contact .cta{
-  background:linear-gradient(125deg,#071d33 0%,#0b2a45 54%,#075565 100%)!important;
-  border:1px solid rgba(177,235,239,.38)!important;color:#fff!important;
-}
-html body #main > section#contact .cta :is(h1,h2,h3,h4,p,li,b,strong,small,label,span){
-  color:#fff!important;-webkit-text-fill-color:#fff!important;opacity:1!important;
-}
-html body #main > section#contact .cta .btn.light{background:#fff!important;color:#082b46!important;-webkit-text-fill-color:#082b46!important}
-html body #main > section#contact .cta .btn.ghost{background:rgba(255,255,255,.13)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border-color:rgba(255,255,255,.58)!important}
-html body footer.sitefoot{width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;box-sizing:border-box!important}
-@media(max-width:700px){
-  
-  
-  
-  
-}
-
-
-/* ================================================================
-   Y2K MEDICAL GLASS THEME — public pages only
-   Ice blue, electric aqua and soft periwinkle with high-contrast copy.
-   ================================================================ */
-.public-site{
-  --paper:#f2f8ff;
-  --white:#ffffff;
-  --ink:#163b58;
-  --navy:#103b64;
-  --blue:#2879d7;
-  --blue-dark:#1558a7;
-  --teal:#13aeb8;
-  --teal-soft:#d9f7f7;
-  --sky:#e3f1ff;
-  --muted:#526f86;
-  --line:#d5e6f3;
-  --cta:#246fd0;
-  --cta-dark:#1557a8;
-  --gold:#d49b37;
-  --font-body:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-  --font-head:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-  background:
-    radial-gradient(ellipse at 8% 0%,rgba(122,180,255,.15),transparent 32%),
-    radial-gradient(ellipse at 95% 18%,rgba(74,220,216,.12),transparent 30%),
-    #f2f8ff!important;
-  color:#163b58!important;
-}
-.public-site .sitehead{
-  background:rgba(248,252,255,.84)!important;
-  border-bottom:1px solid rgba(154,190,216,.42)!important;
-  box-shadow:0 10px 34px rgba(33,83,121,.09)!important;
-  backdrop-filter:blur(24px) saturate(165%)!important;
-}
-.public-site .navrow{gap:16px;min-height:78px}
-.public-site .logo{font-size:22px;color:#123f68!important}
-.public-site .logo-mark{
-  border:1px solid rgba(255,255,255,.8);
-  background:linear-gradient(145deg,#2879d7 0%,#16b9bd 58%,#8b9cf4 100%)!important;
-  box-shadow:0 8px 22px rgba(40,121,215,.24)!important;
-}
-.public-site .navlinks{gap:3px}
-.public-site .navlinks a{
-  padding:9px 11px;font-size:13px;font-weight:700;color:#315873!important;
-  border-radius:999px;transition:background .18s ease,color .18s ease,transform .18s ease;
-}
-.public-site .navlinks a:hover,
-.public-site .navlinks a[aria-current=page]{
-  color:#145da8!important;background:rgba(206,231,255,.76)!important;
-}
-.public-site .navlinks .navsignin{color:#155fae!important}
-.public-site .navlinks .navcta{
-  padding:11px 17px;margin-left:5px;color:#fff!important;
-  background:linear-gradient(120deg,#2879d7,#12aeb8)!important;
-  border:1px solid rgba(255,255,255,.8);box-shadow:0 8px 20px rgba(35,126,190,.2);
-}
-.public-site .navlinks .navcta:hover{color:#fff!important;transform:translateY(-1px)}
-.public-site .menu{
-  border:1px solid #c9e0f1!important;background:rgba(255,255,255,.82)!important;
-  color:#155b9e!important;box-shadow:0 5px 16px rgba(25,81,122,.08);
-}
-.public-site #main > section#safety{
-  padding-block:clamp(58px,7vw,92px)!important;
-  background:
-    radial-gradient(ellipse at 12% 15%,rgba(124,175,255,.19),transparent 42%),
-    linear-gradient(135deg,#edf6ff 0%,#e5f7f7 52%,#f0efff 100%)!important;
-}
-.public-site #main > section#safety .safety{gap:clamp(28px,5vw,68px);align-items:center}
-.public-site #main > section#safety .section-head{
-  padding:clamp(26px,4vw,42px);
-  margin:0;
-  border:1px solid rgba(255,255,255,.92);
-  border-radius:28px;
-  background:rgba(255,255,255,.66);
-  box-shadow:0 18px 46px rgba(38,91,126,.10),inset 0 1px 0 #fff;
-  backdrop-filter:blur(22px) saturate(155%);
-}
-.public-site #main > section#safety .section-head h2{
-  color:#143f63!important;-webkit-text-fill-color:#143f63!important;
-  font-size:clamp(2rem,3.5vw,3rem);letter-spacing:-.04em;
-}
-.public-site #main > section#safety .section-head .eyebrow{
-  color:#078b9b!important;-webkit-text-fill-color:#078b9b!important;
-}
-.public-site #main > section#safety .safety ul{
-  padding:12px 30px!important;border-radius:26px!important;
-  background:rgba(255,255,255,.82)!important;
-  border:1px solid rgba(255,255,255,.98)!important;
-  box-shadow:0 20px 48px rgba(38,91,126,.11),inset 0 1px 0 #fff!important;
-}
-.public-site #main > section#safety .safety li b{
-  color:#173f5c!important;-webkit-text-fill-color:#173f5c!important;
-}
-.public-site #main > section#safety .safety li div>span{
-  color:#526f86!important;-webkit-text-fill-color:#526f86!important;
-}
-.public-site #main > section#safety .safety-cta{
-  display:inline-flex!important;align-items:center;justify-content:center;gap:12px;
-  min-height:54px;padding:0 24px!important;margin-top:10px!important;
-  border:1px solid rgba(255,255,255,.9)!important;border-radius:999px!important;
-  background:linear-gradient(115deg,#246fd0 0%,#168fbd 54%,#11aeb0 100%)!important;
-  color:#fff!important;-webkit-text-fill-color:#fff!important;
-  font-size:15px!important;font-weight:800!important;letter-spacing:.01em;
-  text-decoration:none!important;
-  box-shadow:0 12px 26px rgba(27,119,178,.26),inset 0 1px 0 rgba(255,255,255,.3)!important;
-  text-shadow:0 1px 2px rgba(5,43,79,.2);
-  transition:transform .2s ease,box-shadow .2s ease;
-}
-.public-site #main > section#safety .safety-cta:hover{
-  transform:translateY(-2px);
-  box-shadow:0 16px 32px rgba(27,119,178,.32),inset 0 1px 0 rgba(255,255,255,.3)!important;
-  color:#fff!important;-webkit-text-fill-color:#fff!important;
-}
-.public-site #main > section#safety .safety-cta :is(span,svg){
-  color:#fff!important;-webkit-text-fill-color:#fff!important;
-}
-.public-site #main > section#safety .safety-cta .icon{width:18px;height:18px}
-@media(max-width:1100px){
-  .public-site .navrow{min-height:72px}
-  .public-site .navlinks{background:rgba(247,252,255,.97)!important;border:1px solid rgba(190,218,236,.75)!important;border-radius:0 0 22px 22px;box-shadow:0 20px 36px rgba(24,72,111,.14)!important}
-  .public-site .navlinks a{font-size:15px;padding:13px 16px}
-}
-@media(max-width:620px){
-  .public-site .logo{font-size:20px}
-  .public-site #main > section#safety .section-head{padding:26px 22px;border-radius:22px}
-  .public-site #main > section#safety .safety ul{padding:8px 20px!important}
-  .public-site #main > section#safety .safety-cta{width:100%;padding-inline:16px!important}
-}
-
-
-
-
-/* ================================================================
-   Y2K AESTHETIC — single public-site visual system
-   Palette: midnight ink, electric blue, cyan, lilac and soft pink.
-   Glass surfaces, clear contrast, and restrained section variation.
-   ================================================================ */
+  color-scheme: light;
+  --clay-bg:#e9e8e3; --clay-bg-soft:#efeee9; --clay-surface:#eeede8;
+  --clay-surface-hi:#f7f6f1; --clay-surface-low:#deddd7;
+  --clay-ink:#263449; --clay-muted:#5b6878; --clay-blue:#4169c8;
+  --clay-blue-deep:#2e4f9f; --clay-cyan:#3e9fa8; --clay-lilac:#8170b8;
+  --clay-pink:#b46e91; --clay-line:#d2d2cc;
+  --clay-shadow-out:9px 9px 20px rgba(145,145,136,.32),-9px -9px 20px rgba(255,255,250,.88);
+  --clay-shadow-out-sm:5px 5px 12px rgba(145,145,136,.25),-5px -5px 12px rgba(255,255,250,.82);
+  --clay-shadow-in:inset 4px 4px 9px rgba(145,145,136,.24),inset -4px -4px 9px rgba(255,255,250,.86);
+  --clay-shadow-press:inset 3px 3px 7px rgba(120,120,112,.25),inset -3px -3px 7px rgba(255,255,250,.72);
+  --clay-radius:22px; --clay-radius-sm:14px;
+  --paper:var(--clay-bg); --white:var(--clay-surface); --ink:var(--clay-ink);
+  --navy:#263449; --blue:var(--clay-blue); --blue-dark:var(--clay-blue-deep);
+  --teal:var(--clay-cyan); --teal-soft:#dcebea; --sky:#e2e6ed;
+  --muted:var(--clay-muted); --line:var(--clay-line); --cta:var(--clay-blue);
+  --cta-dark:var(--clay-blue-deep); --gold:var(--clay-lilac);
+  --radius:var(--clay-radius); --radius-lg:28px; --radius-sm:var(--clay-radius-sm);
+  --shadow:var(--clay-shadow-out); --shadow-sm:var(--clay-shadow-out-sm);
+  --shadow-lg:12px 12px 26px rgba(145,145,136,.34),-12px -12px 26px rgba(255,255,250,.9);
+  --ca-glass-bg:var(--clay-surface); --ca-glass-bg-strong:var(--clay-surface-hi);
+  --ca-glass-border:var(--clay-line); --ca-glass-line:var(--clay-line);
+  --ca-glass-shadow:var(--clay-shadow-out);
+  --ca-glass-shadow-hover:12px 12px 24px rgba(145,145,136,.35),-12px -12px 24px rgba(255,255,250,.92);
+  --ca-glass-blur:none; --ca-ink:var(--clay-ink); --ca-muted:var(--clay-muted);
+  --ca-teal:var(--clay-cyan); --ca-line:var(--clay-line);
+  --ca-surface:var(--clay-surface); --ca-glass:var(--clay-surface);
+  --ca-glass-edge:var(--clay-line);
+}
+html{background:var(--clay-bg)}
+body{color:var(--clay-ink)!important;background:var(--clay-bg)!important}
 body.public-site{
-  --ca-ink:#14243a;
-  --ca-muted:#40536b;
-  --ca-blue:#6b8cff;
-  --ca-cyan:#56e0e8;
-  --ca-lilac:#b8a6ff;
-  --ca-pink:#ffb8d8;
-  --ca-border:#d7e2ee;
-  background:
-    radial-gradient(ellipse at 8% 0%,rgba(86,224,232,.18),transparent 34%),
-    radial-gradient(ellipse at 92% 8%,rgba(184,166,255,.18),transparent 32%),
-    linear-gradient(145deg,#f5f7ff 0%,#edf6ff 52%,#fff4fa 100%)!important;
-  color:var(--ca-ink)!important;
+  --paper:var(--clay-bg);--white:var(--clay-surface);--ink:var(--clay-ink);
+  --navy:#263449;--blue:var(--clay-blue);--blue-dark:var(--clay-blue-deep);
+  --teal:var(--clay-cyan);--teal-soft:#dcebea;--sky:#e2e6ed;
+  --muted:var(--clay-muted);--line:var(--clay-line);
+  background:var(--clay-bg)!important
 }
-body.public-site #main{background:transparent!important}
-body.public-site #main>section{
-  position:relative!important;
-  isolation:isolate;
-  padding-block:clamp(52px,6vw,82px)!important;
-  border-block:1px solid rgba(107,140,255,.12)!important;
+body :is(h1,h2,h3,h4,h5,h6,label,legend,strong,b){color:var(--clay-ink)}
+body :is(p,li,small,.muted,.help-text,.form-hint){color:var(--clay-muted)}
+body a:not(.btn):not(.navcta){color:var(--clay-blue-deep)}
+body a:not(.btn):not(.navcta):hover{color:var(--clay-cyan)}
+
+/* Soft clay section canvases and raised content surfaces */
+body.public-site #main>section:not(.slider):not(.band):not(.sitefoot){
+  position:relative;isolation:isolate;background:var(--clay-bg)!important;
+  border-block:1px solid rgba(255,255,255,.48)
 }
-/* Dark indigo hero: the main visual anchor of the Y2K system. */
-body.public-site #main>section.hero{
-  min-height:330px;
-  display:flex;align-items:center;
-  color:#f8f9ff!important;
-  background:
-    radial-gradient(ellipse at 86% 12%,rgba(86,224,232,.26),transparent 34%),
-    radial-gradient(ellipse at 12% 100%,rgba(184,166,255,.2),transparent 42%),
-    linear-gradient(118deg,#14243a 0%,#263b68 62%,#394f83 100%)!important;
-  border:0!important;overflow:hidden;
+body.public-site #main>section:not(.slider):not(.band):not(.sitefoot):nth-of-type(3n+2){background:#e5e5e0!important}
+body.public-site #main>section:not(.slider):not(.band):not(.sitefoot):nth-of-type(3n){background:#edede8!important}
+body :where(
+ .tile,.ticket,.hero-art,.feature-card,.step-card,.feature-group,.feature-tools,
+ .contact-card,.contact-option,.callback-card,.callback-panel,.faq-item,.faq details,
+ .action-tile,.how li,.safety ul,.hospital-result,.trust-item,.notice:not(.danger),
+ .finder-panel,.card,.panel,.content-card,.feature-panel,.price-card,.ambulance-card,
+ .community-feature-card,.home-community-card,.dashboard-card,.stat-card,.admin-card,
+ .admin-panel,.auth-card,.login-card,.profile-card,.booking-card,.booking-panel,
+ .modal-content,.dialog,.popover-panel,.dropdown-menu,.table-wrap,.workspace-card,
+ .workspace-panel,.content-editor,.settings-card,.summary-card
+){
+ color:var(--clay-ink);background:var(--clay-surface)!important;
+ border:1px solid rgba(255,255,255,.72)!important;border-radius:var(--clay-radius)!important;
+ box-shadow:var(--clay-shadow-out)!important;
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important
 }
-body.public-site #main>section.hero .wrap{position:relative;z-index:1}
-body.public-site #main>section.hero :is(h1,h2,p,.muted){color:#f8f9ff!important;-webkit-text-fill-color:#f8f9ff!important}
-body.public-site #main>section.hero .eyebrow{color:#8df4f4!important;-webkit-text-fill-color:#8df4f4!important}
-body.public-site #main>section.hero .crumbs,
-body.public-site #main>section.hero .crumbs a{color:#e4e9ff!important}
-body.public-site #main>section.hero .hero-art{
-  color:#a9f7f5!important;background:rgba(255,255,255,.12)!important;
-  border:1px solid rgba(255,255,255,.28)!important;border-radius:28px!important;
-  box-shadow:0 22px 55px rgba(10,20,48,.22),inset 0 1px 0 rgba(255,255,255,.24)!important;
-  backdrop-filter:blur(20px) saturate(145%);
+body :where(.tile,.feature-card,.step-card,.card,.panel,.dashboard-card,.stat-card,.admin-card,.profile-card,.booking-card){
+ transition:box-shadow .2s ease,transform .2s ease,background .2s ease
 }
-body.public-site #main>section.hero.home{min-height:clamp(440px,48vw,610px)}
-body.public-site #main>section.hero.home:before{
-  content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
-  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
-  background-size:34px 34px;
+body :where(.tile,.feature-card,.step-card,.card,.panel,.dashboard-card,.stat-card,.admin-card,.profile-card,.booking-card):hover{
+ transform:translateY(-2px);
+ box-shadow:12px 12px 24px rgba(145,145,136,.34),-12px -12px 24px rgba(255,255,250,.9)!important
 }
-body.public-site #main>section.hero.home .hero-assurance{color:#e4e9ff!important;-webkit-text-fill-color:#e4e9ff!important}
-body.public-site #main>section.hero.home .ticket{
-  background:rgba(255,255,255,.13)!important;border:1px solid rgba(255,255,255,.3)!important;
-  border-radius:26px!important;box-shadow:0 24px 60px rgba(10,20,48,.24),inset 0 1px 0 rgba(255,255,255,.24)!important;
-  backdrop-filter:blur(22px) saturate(145%);
-}
-body.public-site #main>section.hero.home .ticket-label{color:#8df4f4!important}
-body.public-site #main>section.hero.home .steps-list li{color:#f8f9ff!important;border-color:rgba(255,255,255,.2)!important}
-body.public-site #main>section.hero.home .steps-list i{background:rgba(86,224,232,.18)!important;color:#a9ffff!important;border:1px solid rgba(86,224,232,.4)}
-/* Full-width dark slider with circular pagination. */
-body.public-site>.slider,body.public-site .slider{
-  display:block;width:100%!important;max-width:none!important;margin:0!important;
-  border-radius:0!important;overflow:hidden;
-  background:linear-gradient(112deg,#111d36 0%,#263b68 58%,#40528a 100%)!important;
-  border-block:1px solid rgba(86,224,232,.32)!important;
-  box-shadow:0 12px 30px rgba(20,25,60,.2)!important;
-}
-body.public-site .slider .slide{background-color:#14243a!important}
-body.public-site .slider .slide-title,body.public-site .slider .slide-caption{color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 2px 12px rgba(0,0,0,.38)}
-body.public-site .slider .slider-dots{display:flex!important;align-items:center;justify-content:center;gap:9px!important}
-body.public-site .slider .slider-dots button{
-  box-sizing:border-box!important;width:9px!important;height:9px!important;min-width:9px!important;min-height:9px!important;
-  padding:0!important;border-radius:50%!important;background:rgba(255,255,255,.48)!important;
-  border:1px solid rgba(255,255,255,.65)!important;flex:0 0 9px!important;
-}
-body.public-site .slider .slider-dots button[aria-current="true"],
-body.public-site .slider .slider-dots button.active{
-  width:10px!important;height:10px!important;min-width:10px!important;min-height:10px!important;
-  flex-basis:10px!important;background:#56e0e8!important;box-shadow:0 0 0 4px rgba(86,224,232,.18)!important;
-}
-body.public-site .slider .slider-btn,body.public-site .slider .slider-pause{
-  background:rgba(20,36,58,.72)!important;color:#fff!important;
-  border:1px solid rgba(255,255,255,.42)!important;backdrop-filter:blur(12px);
-}
-/* Frosted navigation and consistent blue/cyan actions. */
-body.public-site .topbar{background:#14243a!important;color:#e9efff!important}
-body.public-site .topbar a,body.public-site .topbar span{color:#e9efff!important}
-body.public-site .sitehead{
-  background:rgba(255,255,255,.78)!important;border-bottom:1px solid rgba(255,255,255,.9)!important;
-  box-shadow:0 8px 28px rgba(48,63,115,.08)!important;backdrop-filter:blur(22px) saturate(160%);
-}
-body.public-site .logo,body.public-site .navlinks a{color:#263b68!important}
-body.public-site .logo-mark{background:linear-gradient(135deg,#6b8cff,#56e0e8)!important;color:#14243a!important}
-body.public-site .navlinks a:hover,body.public-site .navlinks a[aria-current=page]{background:rgba(107,140,255,.12)!important;color:#405bd1!important}
-body.public-site .navlinks .navcta,
-body.public-site #main .btn,
-body.public-site #main .actions .btn{
-  color:#14243a!important;background:linear-gradient(110deg,#56e0e8 0%,#8fc9ff 52%,#b8a6ff 100%)!important;
-  border:1px solid rgba(255,255,255,.9)!important;border-radius:999px!important;
-  box-shadow:0 9px 22px rgba(83,112,190,.2)!important;font-weight:750!important;
-}
-body.public-site .hero.home .btn{color:#14243a!important;background:linear-gradient(110deg,#56e0e8,#b8a6ff)!important}
-body.public-site #main .btn.secondary{background:rgba(255,255,255,.86)!important;color:#405bd1!important;border:1px solid #cbd6f5!important}
-/* Soft alternating section tones keep page hierarchy visible. */
-body.public-site #main>section:not(.hero):not(#contact):nth-of-type(odd){background:linear-gradient(180deg,#f9faff 0%,#edf6ff 100%)!important}
-body.public-site #main>section:not(.hero):not(#contact):nth-of-type(even){background:linear-gradient(180deg,#f0efff 0%,#f7f8ff 100%)!important}
-body.public-site #main>.truststrip{background:linear-gradient(105deg,#dcfaff,#e9edff 58%,#fceefa)!important;border-block:1px solid #d9e3fa!important}
-body.public-site #main>section#services{background:linear-gradient(180deg,#f9faff,#edf6ff)!important}
-body.public-site #main>section#pricing{background:linear-gradient(180deg,#f0efff,#f7f8ff)!important}
-body.public-site #main>section#hospitals,body.public-site #main>section#hospital-finder{background:linear-gradient(130deg,#e2faff,#eef2ff 70%,#fafaff)!important}
-body.public-site #main>section#safety{background:linear-gradient(130deg,#e5f0ff,#f3efff 65%,#fbf9ff)!important}
-body.public-site #main>section#contact{background:linear-gradient(115deg,#14243a,#263b68 64%,#40528a)!important;color:#fff!important}
-body.public-site #main>section#contact h2,body.public-site #main>section#contact p{color:#fff!important;-webkit-text-fill-color:#fff!important}
-/* One glass-card language, with readable text on every surface. */
-body.public-site #main .tile,
-body.public-site #main .home-community-card,
-body.public-site #main .hospital-finder,
-body.public-site #main .callback-panel,
-body.public-site #main .safety ul,
-body.public-site #main .faq details,
-body.public-site #main .ticket{
-  background:rgba(255,255,255,.86)!important;border:1px solid rgba(255,255,255,.98)!important;
-  border-radius:22px!important;box-shadow:0 14px 36px rgba(48,63,115,.1),inset 0 1px 0 #fff!important;
-  backdrop-filter:blur(18px) saturate(140%);
-}
-body.public-site #main .tile h3,body.public-site #main .home-community-card strong,
-body.public-site #main .section-head h2,body.public-site #main .safety li b,
-body.public-site #main .faq summary{color:#263b68!important;-webkit-text-fill-color:#263b68!important}
-body.public-site #main .tile p,body.public-site #main .home-community-copy,
-body.public-site #main .section-head p,body.public-site #main .safety li div>span,
-body.public-site #main .faq details p{color:#40536b!important;-webkit-text-fill-color:#40536b!important}
-body.public-site #main .eyebrow,body.public-site #main .home-community-kicker{color:#405bd1!important;-webkit-text-fill-color:#405bd1!important}
-body.public-site #main .ico,body.public-site #main .home-community-icon{color:#526fe0!important}
-body.public-site #main .safety-cta{background:linear-gradient(110deg,#56e0e8,#b8a6ff)!important;color:#14243a!important}
-body.public-site .sitefoot{width:100%!important;background:#111d36!important;color:#e9efff!important}
-body.public-site .sitefoot a,body.public-site .sitefoot p,body.public-site .sitefoot b{color:#e9efff!important}
-body.public-site .sitefoot .logo{color:#fff!important}
-@media(max-width:700px){
-  body.public-site #main>section{padding-block:44px!important}
-  body.public-site #main>section.hero{min-height:0;padding-block:52px!important}
-  body.public-site #main>section.hero.home{padding-block:58px!important}
-  body.public-site #main>section.hero.home .ticket{margin-top:26px}
-  body.public-site #main .tile,body.public-site #main .home-community-card,
-  body.public-site #main .hospital-finder,body.public-site #main .callback-panel{border-radius:18px!important}
+body :where(.tile,.feature-card,.step-card,.card,.panel,.dashboard-card,.stat-card,.admin-card) :is(h2,h3,h4,b,strong){color:var(--clay-ink)!important}
+body :where(.tile,.feature-card,.step-card,.card,.panel,.dashboard-card,.stat-card,.admin-card) p{color:var(--clay-muted)!important}
+body :where(.ico,.icon-badge,.number,.step-number){
+ border-radius:16px;background:var(--clay-surface)!important;color:var(--clay-blue)!important;
+ box-shadow:var(--clay-shadow-in)
 }
 
+/* Header and navigation */
+.sitehead{
+ background:var(--clay-surface)!important;border:0!important;
+ box-shadow:0 5px 16px rgba(145,145,136,.22),0 -3px 12px rgba(255,255,250,.65)!important;
+ backdrop-filter:none!important
+}
+.sitehead.is-scrolled{box-shadow:var(--clay-shadow-out)!important}
+.logo,.logo-mark{color:var(--clay-ink)!important}
+.logo-mark{background:var(--clay-surface)!important;box-shadow:var(--clay-shadow-out-sm)!important}
+.navlinks a{color:var(--clay-muted)!important;border-radius:13px!important}
+.navlinks a:hover,.navlinks a[aria-current=page]{
+ color:var(--clay-blue-deep)!important;background:var(--clay-surface)!important;box-shadow:var(--clay-shadow-in)!important
+}
+.menu{color:var(--clay-ink)!important;background:var(--clay-surface)!important;border:0!important;box-shadow:var(--clay-shadow-out-sm)!important}
+.topbar{color:#f4f5f7!important;background:#303d50!important}
 
+/* Raised primary buttons and recessed secondary buttons */
+body :is(button,.btn,[type=button],[type=submit],[role=button]){
+ border-radius:14px;transition:transform .16s ease,box-shadow .16s ease,background .16s ease,color .16s ease
+}
+body :is(a.btn,button.btn,.navlinks .navcta,[type=submit]){
+ color:#fff!important;background:var(--clay-blue)!important;border:1px solid rgba(255,255,255,.58)!important;
+ box-shadow:5px 5px 11px rgba(145,145,136,.32),-5px -5px 11px rgba(255,255,250,.8)!important;text-shadow:none!important
+}
+body :is(a.btn,button.btn,.navlinks .navcta,[type=submit]):hover{
+ color:#fff!important;background:var(--clay-blue-deep)!important;transform:translateY(-1px);
+ box-shadow:3px 3px 7px rgba(145,145,136,.28),-3px -3px 7px rgba(255,255,250,.75)!important
+}
+body :is(a.btn,button.btn,.navlinks .navcta,[type=submit]):active{transform:translateY(1px);box-shadow:var(--clay-shadow-press)!important}
+body :is(a.btn.secondary,button.btn.secondary,a.btn.o,button.btn.o){
+ color:var(--clay-blue-deep)!important;background:var(--clay-surface)!important;
+ border-color:rgba(255,255,255,.8)!important;box-shadow:var(--clay-shadow-out-sm)!important
+}
+body :is(a.btn.secondary,button.btn.secondary,a.btn.o,button.btn.o):hover{
+ color:var(--clay-blue-deep)!important;background:var(--clay-surface-hi)!important;box-shadow:var(--clay-shadow-in)!important
+}
+body :is(a.btn.light,button.btn.light){color:var(--clay-ink)!important;background:var(--clay-surface-hi)!important;border-color:rgba(255,255,255,.8)!important}
+body :is(a.btn.ghost,button.btn.ghost){
+ color:#fff!important;background:rgba(255,255,255,.1)!important;border-color:rgba(255,255,255,.55)!important;
+ box-shadow:inset 2px 2px 5px rgba(0,0,0,.12),inset -2px -2px 5px rgba(255,255,255,.1)!important
+}
+body :is(a.btn,button.btn):focus-visible,body :is(button,input,select,textarea,a):focus-visible{outline:3px solid var(--clay-cyan)!important;outline-offset:3px!important}
+body :is(button,a.btn):disabled,body :is(button,a.btn)[aria-disabled=true]{opacity:.55;cursor:not-allowed;transform:none}
 
-/* ================================================================
-   Y2K PUBLIC HOME — section hierarchy + accessible button states
-   Keep dashboard/admin styles scoped and untouched.
-   ================================================================ */
-body.public-site #main > section#services{
-  background:linear-gradient(145deg,#eaf6ff 0%,#f6faff 58%,#e9f4ff 100%)!important;
+/* Recessed input wells */
+body :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){
+ color:var(--clay-ink)!important;background:#e7e6e0!important;border:1px solid rgba(255,255,255,.85)!important;
+ border-radius:13px!important;box-shadow:var(--clay-shadow-in)!important;outline-color:var(--clay-cyan)
 }
-body.public-site #main > section#pricing{
-  background:linear-gradient(145deg,#eeeaff 0%,#f8f5ff 58%,#f2efff 100%)!important;
+body :is(input,select,textarea)::placeholder{color:#7b8490!important;opacity:1}
+body input[type=checkbox],body input[type=radio],body input[type=range]{accent-color:var(--clay-blue)}
+body :is(label,legend){color:var(--clay-ink)!important}
+body :is(.form-group,.field,.form-row) :is(small,.hint,.help-text){color:var(--clay-muted)!important}
+
+/* Dark clay anchors: hero, slider, CTA and footer */
+body.public-site .hero,body.public-site .band,body.public-site .cta,
+body.public-site .slider,body.public-site .slide,body.public-site .sitefoot{
+ color:#f7f8fb!important;background:#303d50!important;border-color:rgba(255,255,255,.08)!important;
+ box-shadow:inset 5px 5px 13px rgba(0,0,0,.2),inset -5px -5px 13px rgba(255,255,255,.045)!important
 }
-body.public-site #main > section#hospitals{
-  background:linear-gradient(145deg,#e2fbfa 0%,#f2ffff 58%,#e7f4ff 100%)!important;
+body.public-site .hero h1,body.public-site .hero h2,body.public-site .band h2,
+body.public-site .cta h2,body.public-site .sitefoot :is(h2,h3,h4,b,strong){color:#fff!important}
+body.public-site .hero p,body.public-site .band p,body.public-site .cta p,
+body.public-site .sitefoot p,body.public-site .sitefoot li{color:#d5dce6!important}
+body.public-site .hero-art,body.public-site .ticket{
+ background:#39485c!important;border:1px solid rgba(255,255,255,.1)!important;
+ box-shadow:7px 7px 16px rgba(0,0,0,.24),-5px -5px 13px rgba(255,255,255,.055)!important
 }
-body.public-site #main > section#callback{
-  background:linear-gradient(145deg,#fff0f7 0%,#fff8fc 58%,#f1efff 100%)!important;
+body.public-site .art-note{color:#f4f6fa!important;background:#39485c!important;box-shadow:var(--clay-shadow-in)!important}
+body.public-site .slide::before{background:linear-gradient(90deg,rgba(22,32,47,.88),rgba(22,32,47,.48))!important}
+body.public-site .slider-btn,body.public-site .slider-pause{
+ color:#fff!important;background:#39485c!important;border:1px solid rgba(255,255,255,.14)!important;
+ box-shadow:4px 4px 9px rgba(0,0,0,.22),-3px -3px 8px rgba(255,255,255,.06)!important
 }
-body.public-site #main > section#who{
-  background:linear-gradient(145deg,#f0edff 0%,#faf8ff 58%,#eaf5ff 100%)!important;
+body.public-site .slider-dots button{
+ width:10px!important;height:10px!important;min-width:10px!important;padding:0!important;border-radius:50%!important;
+ background:rgba(255,255,255,.38)!important;box-shadow:none!important
 }
-body.public-site #main > section#safety{
-  background:linear-gradient(145deg,#e8f3ff 0%,#f5f9ff 58%,#e7fbfb 100%)!important;
+body.public-site .slider-dots button[aria-current=true]{width:10px!important;height:10px!important;background:#fff!important}
+body.public-site .sitefoot{border-radius:0!important;box-shadow:inset 0 8px 20px rgba(0,0,0,.18)!important}
+
+/* Dashboard and admin surfaces, navigation and data tables */
+body :is(.sidebar,.app-sidebar,.portal-sidebar,.workspace-sidebar){
+ background:var(--clay-surface)!important;border:0!important;
+ box-shadow:6px 0 16px rgba(145,145,136,.2),-4px 0 12px rgba(255,255,250,.55)!important
 }
-body.public-site #main > section#home-faq{
-  background:linear-gradient(145deg,#fff3f8 0%,#fffaff 58%,#f0f2ff 100%)!important;
+body :is(.sidebar,.app-sidebar,.portal-sidebar,.workspace-sidebar) a{border-radius:12px}
+body :is(.sidebar,.app-sidebar,.portal-sidebar,.workspace-sidebar) a:hover,
+body :is(.sidebar,.app-sidebar,.portal-sidebar,.workspace-sidebar) a.active,
+body :is(.sidebar,.app-sidebar,.portal-sidebar,.workspace-sidebar) a[aria-current=page]{
+ background:var(--clay-surface)!important;color:var(--clay-blue-deep)!important;box-shadow:var(--clay-shadow-in)!important
 }
-body.public-site #main > section#contact{
-  background:linear-gradient(120deg,#14243a 0%,#263b68 58%,#394f83 100%)!important;
-}
-body.public-site #main > section#contact .cta{
-  background:rgba(255,255,255,.09)!important;
-  border:1px solid rgba(255,255,255,.24)!important;
-  box-shadow:0 22px 54px rgba(8,18,42,.24),inset 0 1px 0 rgba(255,255,255,.14)!important;
-  backdrop-filter:blur(18px) saturate(145%);
-}
-body.public-site #main > section#contact .cta :is(h2,p){color:#f8f9ff!important;-webkit-text-fill-color:#f8f9ff!important}
-body.public-site #main > section#contact .cta p{color:#e2eaff!important;-webkit-text-fill-color:#e2eaff!important}
-body.public-site #main > section#contact .cta .btn.light{
-  background:#f8f9ff!important;color:#182b49!important;-webkit-text-fill-color:#182b49!important;
-  border:1px solid #fff!important;
-}
-body.public-site .truststrip{
-  background:linear-gradient(105deg,#dffaff 0%,#e8f0ff 55%,#f9eefa 100%)!important;
-  border-block:1px solid #d4e3f6!important;
-}
-body.public-site .truststrip .trust-item{
-  background:rgba(255,255,255,.68)!important;border:1px solid rgba(255,255,255,.94)!important;
-  border-radius:18px!important;box-shadow:0 8px 22px rgba(42,70,125,.07)!important;
-}
-body.public-site .truststrip .trust-item :is(b,span){color:#263b68!important;-webkit-text-fill-color:#263b68!important}
-body.public-site .home-community{
-  background:linear-gradient(135deg,#e5fbff 0%,#f0edff 52%,#fff0f7 100%)!important;
-  border-block:1px solid rgba(107,140,255,.18)!important;
-}
-body.public-site #main .section-head :is(h2,p),
-body.public-site #main .intro :is(h2,p),
-body.public-site #main .faq :is(h2,p),
-body.public-site #main .tile :is(h3,p){
-  text-shadow:none!important;
-}
-body.public-site #main .section-head h2,
-body.public-site #main .intro h2,
-body.public-site #main .faq h2,
-body.public-site #main .tile h3{
-  color:#1c3152!important;-webkit-text-fill-color:#1c3152!important;
-}
-body.public-site #main .section-head p,
-body.public-site #main .intro p,
-body.public-site #main .tile p,
-body.public-site #main .faq p{
-  color:#43566e!important;-webkit-text-fill-color:#43566e!important;
-}
-/* Primary, secondary and dark-surface button states use explicit contrast. */
-body.public-site #main a.btn:not(.secondary):not(.light):not(.ghost),
-body.public-site #main button.btn:not(.secondary):not(.light):not(.ghost),
-body.public-site .navlinks .navcta{
-  color:#14243a!important;-webkit-text-fill-color:#14243a!important;
-  background:linear-gradient(115deg,#56e0e8 0%,#8fc9ff 52%,#b8a6ff 100%)!important;
-  border:1px solid rgba(255,255,255,.96)!important;
-  box-shadow:0 9px 22px rgba(63,91,167,.2),inset 0 1px 0 rgba(255,255,255,.55)!important;
-  text-decoration:none!important;transition:transform .18s ease,filter .18s ease,box-shadow .18s ease!important;
-}
-body.public-site #main a.btn:not(.secondary):not(.light):not(.ghost):hover,
-body.public-site #main button.btn:not(.secondary):not(.light):not(.ghost):hover,
-body.public-site .navlinks .navcta:hover{
-  color:#101f39!important;-webkit-text-fill-color:#101f39!important;
-  filter:brightness(1.06) saturate(1.08)!important;
-  transform:translateY(-2px)!important;
-  box-shadow:0 14px 28px rgba(63,91,167,.28),inset 0 1px 0 rgba(255,255,255,.72)!important;
-}
-body.public-site #main a.btn.secondary,
-body.public-site #main button.btn.secondary{
-  color:#344cbd!important;-webkit-text-fill-color:#344cbd!important;
-  background:rgba(255,255,255,.9)!important;border:1px solid #c9d5f4!important;
-  box-shadow:0 6px 18px rgba(52,76,189,.08)!important;
-}
-body.public-site #main a.btn.secondary:hover,
-body.public-site #main button.btn.secondary:hover{
-  color:#263a9b!important;-webkit-text-fill-color:#263a9b!important;
-  background:#fff!important;border-color:#91a7ee!important;transform:translateY(-2px)!important;
-  box-shadow:0 11px 24px rgba(52,76,189,.15)!important;
-}
-body.public-site #main a.btn.light,
-body.public-site #main button.btn.light{
-  color:#182b49!important;-webkit-text-fill-color:#182b49!important;background:#fff!important;
-  border:1px solid #fff!important;
-}
-body.public-site #main a.btn.ghost,
-body.public-site #main button.btn.ghost{
-  color:#fff!important;-webkit-text-fill-color:#fff!important;background:rgba(255,255,255,.08)!important;
-  border:1px solid rgba(255,255,255,.48)!important;
-}
-body.public-site #main a.btn.ghost:hover,
-body.public-site #main button.btn.ghost:hover{
-  color:#14243a!important;-webkit-text-fill-color:#14243a!important;
-  background:#e9faff!important;border-color:#e9faff!important;transform:translateY(-2px)!important;
-}
-body.public-site #main :is(a.btn,button.btn):focus-visible,
-body.public-site .navlinks .navcta:focus-visible{
-  outline:3px solid #14243a!important;outline-offset:4px!important;
-}
-body.public-site #main :is(a.btn,button.btn):disabled,
-body.public-site #main :is(a.btn,button.btn)[aria-disabled="true"]{
-  opacity:.58!important;cursor:not-allowed!important;transform:none!important;filter:none!important;
+body table{border-collapse:separate;border-spacing:0;color:var(--clay-ink);background:var(--clay-surface);border-radius:16px;overflow:hidden}
+body :is(th,td){color:var(--clay-ink);border-color:var(--clay-line)!important}
+body th{background:#e2e2dc!important}
+body tr:hover td{background:rgba(255,255,255,.32)}
+body :is(.badge,.chip,.status,.tag,.pill){border-radius:999px;box-shadow:var(--clay-shadow-in)}
+body :is(.modal,.modal-content,.dialog,.popover-panel,.dropdown-menu){background:var(--clay-surface)!important;color:var(--clay-ink)!important}
+
+/* Remove orbital/glass effects; preserve accessible motion preferences */
+body.public-site #main>section::before,body.public-site #main>section::after{animation:none!important}
+body :where(.tile,.card,.panel,.dashboard-card,.stat-card,.admin-card,.feature-card){
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important
 }
 @media(max-width:700px){
-  body.public-site #main > section#services,
-  body.public-site #main > section#pricing,
-  body.public-site #main > section#hospitals,
-  body.public-site #main > section#callback,
-  body.public-site #main > section#who,
-  body.public-site #main > section#safety,
-  body.public-site #main > section#home-faq{padding-block:46px!important}
-}
-
-
-
-/* ================================================================
-   Y2K COMMUNITY GRAPHICS — shared across every public website section
-   Reuses the soft orbital/radial language of “Small actions…”.
-   Hero/slider and the dark footer retain their own treatments.
-   ================================================================ */
-body.public-site #main > section:not(.hero):not(.slider):not(.home-community){
-  position:relative!important;
-  isolation:isolate!important;
-  overflow:hidden!important;
-  border-block:1px solid rgba(107,140,255,.13)!important;
-  background:
-    radial-gradient(ellipse at 8% 14%,rgba(86,224,232,.15),transparent 33%),
-    radial-gradient(ellipse at 92% 84%,rgba(184,166,255,.17),transparent 35%),
-    linear-gradient(145deg,#f5f9ff 0%,#edf5ff 52%,#fbf5ff 100%)!important;
-}
-body.public-site #main > section:not(.hero):not(.slider):not(.home-community)::before,
-body.public-site #main > section:not(.hero):not(.slider):not(.home-community)::after{
-  content:""!important;
-  position:absolute!important;
-  z-index:-1!important;
-  display:block!important;
-  width:clamp(190px,25vw,330px)!important;
-  height:clamp(190px,25vw,330px)!important;
-  border:1px solid rgba(107,140,255,.16)!important;
-  border-radius:50%!important;
-  pointer-events:none!important;
-  opacity:.78!important;
-}
-body.public-site #main > section:not(.hero):not(.slider):not(.home-community)::before{
-  top:-190px!important;left:7%!important;
-  box-shadow:0 0 0 26px rgba(86,224,232,.035),0 0 0 56px rgba(107,140,255,.025),0 0 0 88px rgba(184,166,255,.018)!important;
-  animation:community-orbit 32s linear infinite!important;
-}
-body.public-site #main > section:not(.hero):not(.slider):not(.home-community)::after{
-  right:-205px!important;bottom:-220px!important;
-  border-color:rgba(86,224,232,.19)!important;
-  box-shadow:0 0 0 28px rgba(86,224,232,.035),0 0 0 60px rgba(255,184,216,.025)!important;
-  animation:community-orbit 38s linear infinite reverse!important;
-}
-body.public-site #main > section:not(.hero):not(.slider):not(.home-community):nth-of-type(3n+1){
-  background:
-    radial-gradient(ellipse at 9% 16%,rgba(86,224,232,.17),transparent 34%),
-    radial-gradient(ellipse at 91% 86%,rgba(184,166,255,.15),transparent 36%),
-    linear-gradient(145deg,#eaf8ff 0%,#f5f9ff 54%,#f2efff 100%)!important;
-}
-body.public-site #main > section:not(.hero):not(.slider):not(.home-community):nth-of-type(3n+2){
-  background:
-    radial-gradient(ellipse at 90% 12%,rgba(255,184,216,.19),transparent 34%),
-    radial-gradient(ellipse at 8% 88%,rgba(86,224,232,.13),transparent 36%),
-    linear-gradient(145deg,#fff2f8 0%,#fbf8ff 54%,#eaf7ff 100%)!important;
-}
-body.public-site #main > section:not(.hero):not(.slider):not(.home-community):nth-of-type(3n){
-  background:
-    radial-gradient(ellipse at 12% 12%,rgba(184,166,255,.2),transparent 34%),
-    radial-gradient(ellipse at 92% 86%,rgba(86,224,232,.16),transparent 36%),
-    linear-gradient(145deg,#f0efff 0%,#f7faff 54%,#e9fbfa 100%)!important;
-}
-body.public-site #main > section:not(.hero):not(.slider):not(.home-community) > .wrap{
-  position:relative!important;z-index:1!important;
-}
-body.public-site #main > section:not(.hero):not(.slider):not(.home-community) :is(.tile,.feature-card,.step-card,.contact-card,.faq details,.hospital-finder,.callback-panel,.safety ul){
-  background:rgba(255,255,255,.76)!important;
-  border:1px solid rgba(255,255,255,.94)!important;
-  border-radius:22px!important;
-  box-shadow:0 14px 36px rgba(42,70,125,.075),inset 0 1px 0 rgba(255,255,255,.9)!important;
-  backdrop-filter:blur(16px) saturate(145%)!important;
-}
-body.public-site #main > section:not(.hero):not(.slider):not(.home-community) .section-head{
-  position:relative!important;z-index:1!important;
-}
-body.public-site #main > section:not(.hero):not(.slider):not(.home-community) .section-head h2{
-  color:#1c3152!important;-webkit-text-fill-color:#1c3152!important;
-}
-body.public-site #main > section:not(.hero):not(.slider):not(.home-community) .section-head p{
-  color:#43566e!important;-webkit-text-fill-color:#43566e!important;
+ body :where(.tile,.card,.panel,.dashboard-card,.stat-card,.admin-card,.feature-card){
+  border-radius:18px!important;box-shadow:var(--clay-shadow-out-sm)!important
+ }
 }
 @media(prefers-reduced-motion:reduce){
-  body.public-site #main > section:not(.hero):not(.slider):not(.home-community)::before,
-  body.public-site #main > section:not(.hero):not(.slider):not(.home-community)::after{animation:none!important}
-}
-@media(max-width:700px){
-  body.public-site #main > section:not(.hero):not(.slider):not(.home-community)::before,
-  body.public-site #main > section:not(.hero):not(.slider):not(.home-community)::after{
-    width:180px!important;height:180px!important
-  }
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
