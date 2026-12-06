@@ -3463,3 +3463,107 @@ html body #main > section[data-slider="home"] .slider-dots button[aria-current="
     padding:52px 26px 68px!important;
   }
 }
+
+
+/* ================================================================
+   DASHBOARD + ADMIN COLOR ISOLATION
+   Keep the public Y2K glass theme, but give authenticated workspaces
+   their own high-contrast medical palette. These scoped rules must win
+   over the public-page readability pass above.
+   ================================================================ */
+:where(.appshell,.adminshell){
+  color:#17324b!important;
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(120,205,226,.18),transparent 36%),
+    radial-gradient(ellipse at 94% 18%,rgba(159,180,255,.14),transparent 34%),
+    linear-gradient(145deg,#f3f8fd 0%,#edf4fa 58%,#f7f9fd 100%)!important;
+}
+:where(.appshell,.adminshell) :where(.app-main,.admin-main){
+  color:#17324b!important;
+}
+:where(.appshell,.adminshell) :where(h1,h2,h3,h4,strong,b,th){
+  color:#102b46!important;
+}
+:where(.appshell,.adminshell) :where(p,li,label,small,td,span,.muted){
+  color:#405970;
+}
+:where(.appshell,.adminshell) :where(.card,.listing,.feature-panel,.booking,.profile,.panel,.stat,.trust-box,.listing-row,.admin-data-table,.modal,.dialog,.cms-bar,.cms-pages,.cms-tabs,.feature-tile,.feature-row,.quiz-question,.donate-section,.donate-balance,.referral-code-card,.reward-balance){
+  background:rgba(255,255,255,.94)!important;
+  color:#17324b!important;
+  border:1px solid #d7e4ef!important;
+  box-shadow:0 14px 34px rgba(22,54,84,.09),inset 0 1px 0 rgba(255,255,255,.96)!important;
+  backdrop-filter:blur(18px) saturate(145%);
+  -webkit-backdrop-filter:blur(18px) saturate(145%);
+}
+:where(.appshell,.adminshell) :where(.listing article,.admin-data-table tr,.admin-table-wrap){
+  background:rgba(255,255,255,.82)!important;
+  color:#17324b!important;
+  border-color:#dce7f0!important;
+}
+:where(.appshell,.adminshell) :where(.listing article p,.listing article small,.section-title small,.page-head small,.app-crumbs,.cms-bar p,.cms-label,.cms-label i){
+  color:#526a80!important;
+}
+:where(.appshell,.adminshell) :where(.page-head,.section-title){
+  border-color:#d5e2ed!important;
+}
+:where(.appshell,.adminshell) .sidebar{
+  background:linear-gradient(160deg,#102d49 0%,#123e59 58%,#145064 100%)!important;
+  color:#f3f8ff!important;
+  border-right:1px solid rgba(255,255,255,.18)!important;
+}
+:where(.appshell,.adminshell) .sidebar :where(a,button,span,b,small,.side-label,.side-user){
+  color:#e8f3fb!important;
+}
+:where(.appshell,.adminshell) .sidebar :where(.nav:hover,.nav.active,.nav[aria-current=page]){
+  color:#fff!important;
+  background:linear-gradient(100deg,rgba(86,224,232,.25),rgba(184,166,255,.18))!important;
+  border-color:rgba(255,255,255,.22)!important;
+}
+:where(.appshell,.adminshell) :where(.head-right span,.nav-badge){
+  color:#15506b!important;
+  background:#e5f4f8!important;
+  border:1px solid #c8e4ec!important;
+}
+:where(.appshell,.adminshell) :where(input,select,textarea,.cms-search,.cms-url){
+  color:#17324b!important;
+  background:#fff!important;
+  border:1.5px solid #a9bdcf!important;
+  caret-color:#176da8!important;
+}
+:where(.appshell,.adminshell) :where(input,textarea)::placeholder{
+  color:#71869a!important;
+  opacity:1!important;
+}
+:where(.appshell,.adminshell) :where(input,select,textarea,.cms-search,.cms-url):focus{
+  border-color:#197b91!important;
+  box-shadow:0 0 0 3px rgba(25,123,145,.16)!important;
+}
+:where(.appshell,.adminshell) :where(button.primary,a.primary,.primary,button[type=submit]){
+  color:#fff!important;
+  background:linear-gradient(110deg,#176da8,#167d87 58%,#536bb4)!important;
+  border:1px solid #176da8!important;
+  box-shadow:0 8px 20px rgba(23,109,168,.18)!important;
+}
+:where(.appshell,.adminshell) :where(button.secondary,a.secondary,.secondary,.head-right button,.section-title button){
+  color:#174365!important;
+  background:rgba(255,255,255,.96)!important;
+  border:1px solid #b9cddd!important;
+}
+:where(.appshell,.adminshell) :where(table,thead,tbody,tr,th,td){
+  color:#17324b!important;
+  border-color:#dce7f0!important;
+}
+:where(.appshell,.adminshell) .empty{
+  color:#526a80!important;
+  background:rgba(255,255,255,.78)!important;
+}
+:where(.adminshell) .admin-top{
+  color:#f4f8fc!important;
+  background:linear-gradient(110deg,#102d49,#164b63)!important;
+  border-bottom:1px solid rgba(255,255,255,.16)!important;
+}
+@media(max-width:820px){
+  :where(.appshell,.adminshell) .sidebar{
+    background:linear-gradient(100deg,#102d49,#145064)!important;
+  }
+}
