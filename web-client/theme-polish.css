@@ -1,66 +1,114 @@
-/* Theme color + background gradient polish */
+/* Theme color + background gradient polish — matched to medical-blue (mobile theme.js) */
 :root {
-  --navy: #0a2740;
-  --ink: #1a2b3c;
-  --blue: #0e7490;
-  --blue-dark: #0f5f6e;
-  --teal: #0f766e;
-  --teal-soft: #e6f7f5;
-  --sky: #eef6fb;
-  --paper: #f6f9fc;
-  --line: #d7e4ee;
-  --muted: #4b5f73;
-  --shadow-sm: 0 1px 4px rgba(10, 39, 64, .05);
-  --shadow: 0 12px 32px rgba(10, 39, 64, .08);
-  --shadow-lg: 0 24px 60px rgba(10, 39, 64, .14);
+  --navy: #0F4C8A;
+  --ink: #14233A;
+  --blue: #1A66B8;
+  --blue-dark: #0F4C8A;
+  --teal: #1A66B8;
+  --teal-soft: #E6F0FB;
+  --sky: #E6F0FB;
+  --paper: #EEF3F9;
+  --line: #DCE5F0;
+  --muted: #5B6B80;
+  --shadow-sm: 0 1px 4px rgba(20, 35, 58, .05);
+  --shadow: 0 12px 32px rgba(20, 35, 58, .08);
+  --shadow-lg: 0 24px 60px rgba(20, 35, 58, .14);
 }
 
 body {
-  background: linear-gradient(180deg, #f7fafc 0%, var(--paper) 140px) !important;
+  background: linear-gradient(180deg, #F3F7FC 0%, var(--paper) 140px) !important;
+  color: var(--ink) !important;
 }
 
 .hero {
   background:
-    radial-gradient(ellipse at 92% 8%, rgba(14, 116, 144, .16), transparent 42%),
-    radial-gradient(ellipse at 6% 90%, rgba(15, 118, 110, .10), transparent 40%),
-    linear-gradient(145deg, #f7fbfe 0%, #eef5f9 45%, #e8f2f6 100%) !important;
+    radial-gradient(ellipse at 92% 8%, rgba(26, 102, 184, .16), transparent 42%),
+    radial-gradient(ellipse at 6% 90%, rgba(15, 76, 138, .10), transparent 40%),
+    linear-gradient(145deg, #F7FBFE 0%, #EEF3F9 45%, #E6F0FB 100%) !important;
 }
 
 .hero.home {
   background:
-    radial-gradient(ellipse at 90% 6%, rgba(14, 116, 144, .18), transparent 40%),
-    radial-gradient(ellipse at 10% 95%, rgba(15, 118, 110, .12), transparent 38%),
-    linear-gradient(150deg, #f8fcfe 0%, #eef6fa 50%, #e7f1f6 100%) !important;
+    radial-gradient(ellipse at 90% 6%, rgba(26, 102, 184, .18), transparent 40%),
+    radial-gradient(ellipse at 10% 95%, rgba(15, 76, 138, .12), transparent 38%),
+    linear-gradient(150deg, #F8FCFE 0%, #EEF3F9 50%, #E6F0FB 100%) !important;
 }
 
 .section.tint {
-  background: linear-gradient(180deg, #eef6fb 0%, #f3f8fb 42%, var(--paper) 100%) !important;
+  background: linear-gradient(180deg, #E6F0FB 0%, #F3F7FC 42%, var(--paper) 100%) !important;
 }
 
 .home-community {
   background:
-    radial-gradient(ellipse at 8% 12%, rgba(15, 118, 110, .11), transparent 36%),
-    radial-gradient(ellipse at 92% 80%, rgba(14, 116, 144, .12), transparent 38%),
-    linear-gradient(180deg, #f7fbfd 0%, #eef5fa 100%) !important;
+    radial-gradient(ellipse at 8% 12%, rgba(15, 76, 138, .11), transparent 36%),
+    radial-gradient(ellipse at 92% 80%, rgba(26, 102, 184, .12), transparent 38%),
+    linear-gradient(180deg, #F7FBFD 0%, #EEF3F9 100%) !important;
 }
 
 .logo-mark,
 .hero-art > .icon {
-  background: linear-gradient(145deg, #0e7490, #0f766e) !important;
+  background: linear-gradient(145deg, #1A66B8, #0F4C8A) !important;
 }
 
+/* Primary buttons match medical blue (admin + public consistency) */
 .btn,
 .navlinks .navcta {
-  background: linear-gradient(135deg, #c65a35, #a94025) !important;
+  background: linear-gradient(135deg, #1A66B8, #0F4C8A) !important;
+  border-color: #1A66B8 !important;
+  color: #fff !important;
 }
 
 .btn:hover,
 .navlinks .navcta:hover {
-  background: linear-gradient(135deg, #ad492c, #8e351f) !important;
+  background: linear-gradient(135deg, #0F4C8A, #0A3A6B) !important;
+  border-color: #0F4C8A !important;
 }
 
 .band,
 .footer,
 .site-footer {
-  background: linear-gradient(120deg, #0a2740 0%, #123b53 55%, #174b60 100%) !important;
+  background: linear-gradient(120deg, #0F4C8A 0%, #14233A 55%, #0A3A6B 100%) !important;
+}
+
+/* Admin / dashboard text + surface consistency */
+.appshell,
+.adminshell {
+  color: #14233A !important;
+  background: linear-gradient(180deg, #F3F7FC, #EEF3F9 62%, #F7FAFC) !important;
+}
+
+.appshell h1, .appshell h2, .appshell h3,
+.adminshell h1, .adminshell h2, .adminshell h3,
+.app-main h1, .app-main h2, .app-main h3,
+.admin-main h1, .admin-main h2, .admin-main h3 {
+  color: #0F4C8A !important;
+}
+
+.appshell .muted, .adminshell .muted,
+.app-main .muted, .admin-main .muted,
+.app-main small, .admin-main small {
+  color: #5B6B80 !important;
+}
+
+.primary,
+button.primary,
+.app-main .primary,
+.admin-main .primary {
+  background: #1A66B8 !important;
+  border-color: #1A66B8 !important;
+  color: #fff !important;
+}
+
+.primary:hover,
+button.primary:hover {
+  background: #0F4C8A !important;
+  border-color: #0F4C8A !important;
+}
+
+.sidebar {
+  background: linear-gradient(180deg, #0F4C8A 0%, #14233A 100%) !important;
+}
+
+.admin-top {
+  background: linear-gradient(120deg, #0F4C8A, #14233A) !important;
 }
