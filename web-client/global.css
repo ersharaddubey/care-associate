@@ -3551,3 +3551,132 @@ html body footer.sitefoot{width:100%!important;max-width:none!important;min-widt
   html body > section.slider[data-slider] .slide-text{padding:68px 0 82px!important}
   html body footer.sitefoot>.wrap{width:calc(100% - 32px)!important}
 }
+
+
+/* ================================================================
+   Y2K MEDICAL GLASS THEME — public pages only
+   Ice blue, electric aqua and soft periwinkle with high-contrast copy.
+   ================================================================ */
+.public-site{
+  --paper:#f2f8ff;
+  --white:#ffffff;
+  --ink:#163b58;
+  --navy:#103b64;
+  --blue:#2879d7;
+  --blue-dark:#1558a7;
+  --teal:#13aeb8;
+  --teal-soft:#d9f7f7;
+  --sky:#e3f1ff;
+  --muted:#526f86;
+  --line:#d5e6f3;
+  --cta:#246fd0;
+  --cta-dark:#1557a8;
+  --gold:#d49b37;
+  --font-body:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-head:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:
+    radial-gradient(ellipse at 8% 0%,rgba(122,180,255,.15),transparent 32%),
+    radial-gradient(ellipse at 95% 18%,rgba(74,220,216,.12),transparent 30%),
+    #f2f8ff!important;
+  color:#163b58!important;
+}
+.public-site .sitehead{
+  background:rgba(248,252,255,.84)!important;
+  border-bottom:1px solid rgba(154,190,216,.42)!important;
+  box-shadow:0 10px 34px rgba(33,83,121,.09)!important;
+  backdrop-filter:blur(24px) saturate(165%)!important;
+}
+.public-site .navrow{gap:16px;min-height:78px}
+.public-site .logo{font-size:22px;color:#123f68!important}
+.public-site .logo-mark{
+  border:1px solid rgba(255,255,255,.8);
+  background:linear-gradient(145deg,#2879d7 0%,#16b9bd 58%,#8b9cf4 100%)!important;
+  box-shadow:0 8px 22px rgba(40,121,215,.24)!important;
+}
+.public-site .navlinks{gap:3px}
+.public-site .navlinks a{
+  padding:9px 11px;font-size:13px;font-weight:700;color:#315873!important;
+  border-radius:999px;transition:background .18s ease,color .18s ease,transform .18s ease;
+}
+.public-site .navlinks a:hover,
+.public-site .navlinks a[aria-current=page]{
+  color:#145da8!important;background:rgba(206,231,255,.76)!important;
+}
+.public-site .navlinks .navsignin{color:#155fae!important}
+.public-site .navlinks .navcta{
+  padding:11px 17px;margin-left:5px;color:#fff!important;
+  background:linear-gradient(120deg,#2879d7,#12aeb8)!important;
+  border:1px solid rgba(255,255,255,.8);box-shadow:0 8px 20px rgba(35,126,190,.2);
+}
+.public-site .navlinks .navcta:hover{color:#fff!important;transform:translateY(-1px)}
+.public-site .menu{
+  border:1px solid #c9e0f1!important;background:rgba(255,255,255,.82)!important;
+  color:#155b9e!important;box-shadow:0 5px 16px rgba(25,81,122,.08);
+}
+.public-site #main > section#safety{
+  padding-block:clamp(58px,7vw,92px)!important;
+  background:
+    radial-gradient(ellipse at 12% 15%,rgba(124,175,255,.19),transparent 42%),
+    linear-gradient(135deg,#edf6ff 0%,#e5f7f7 52%,#f0efff 100%)!important;
+}
+.public-site #main > section#safety .safety{gap:clamp(28px,5vw,68px);align-items:center}
+.public-site #main > section#safety .section-head{
+  padding:clamp(26px,4vw,42px);
+  margin:0;
+  border:1px solid rgba(255,255,255,.92);
+  border-radius:28px;
+  background:rgba(255,255,255,.66);
+  box-shadow:0 18px 46px rgba(38,91,126,.10),inset 0 1px 0 #fff;
+  backdrop-filter:blur(22px) saturate(155%);
+}
+.public-site #main > section#safety .section-head h2{
+  color:#143f63!important;-webkit-text-fill-color:#143f63!important;
+  font-size:clamp(2rem,3.5vw,3rem);letter-spacing:-.04em;
+}
+.public-site #main > section#safety .section-head .eyebrow{
+  color:#078b9b!important;-webkit-text-fill-color:#078b9b!important;
+}
+.public-site #main > section#safety .safety ul{
+  padding:12px 30px!important;border-radius:26px!important;
+  background:rgba(255,255,255,.82)!important;
+  border:1px solid rgba(255,255,255,.98)!important;
+  box-shadow:0 20px 48px rgba(38,91,126,.11),inset 0 1px 0 #fff!important;
+}
+.public-site #main > section#safety .safety li b{
+  color:#173f5c!important;-webkit-text-fill-color:#173f5c!important;
+}
+.public-site #main > section#safety .safety li div>span{
+  color:#526f86!important;-webkit-text-fill-color:#526f86!important;
+}
+.public-site #main > section#safety .safety-cta{
+  display:inline-flex!important;align-items:center;justify-content:center;gap:12px;
+  min-height:54px;padding:0 24px!important;margin-top:10px!important;
+  border:1px solid rgba(255,255,255,.9)!important;border-radius:999px!important;
+  background:linear-gradient(115deg,#246fd0 0%,#168fbd 54%,#11aeb0 100%)!important;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  font-size:15px!important;font-weight:800!important;letter-spacing:.01em;
+  text-decoration:none!important;
+  box-shadow:0 12px 26px rgba(27,119,178,.26),inset 0 1px 0 rgba(255,255,255,.3)!important;
+  text-shadow:0 1px 2px rgba(5,43,79,.2);
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.public-site #main > section#safety .safety-cta:hover{
+  transform:translateY(-2px);
+  box-shadow:0 16px 32px rgba(27,119,178,.32),inset 0 1px 0 rgba(255,255,255,.3)!important;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+.public-site #main > section#safety .safety-cta :is(span,svg){
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+.public-site #main > section#safety .safety-cta .icon{width:18px;height:18px}
+@media(max-width:1100px){
+  .public-site .navrow{min-height:72px}
+  .public-site .navlinks{background:rgba(247,252,255,.97)!important;border:1px solid rgba(190,218,236,.75)!important;border-radius:0 0 22px 22px;box-shadow:0 20px 36px rgba(24,72,111,.14)!important}
+  .public-site .navlinks a{font-size:15px;padding:13px 16px}
+}
+@media(max-width:620px){
+  .public-site .logo{font-size:20px}
+  .public-site #main > section#safety .section-head{padding:26px 22px;border-radius:22px}
+  .public-site #main > section#safety .safety ul{padding:8px 20px!important}
+  .public-site #main > section#safety .safety-cta{width:100%;padding-inline:16px!important}
+}
