@@ -2696,32 +2696,6 @@ button,input,textarea,select{font:inherit}
 }
 
 
-/* ================================================================
-   CARE ASSOCIATE — UNIFIED Y2K MEDICAL GLASS SYSTEM
-   One stylesheet for public pages, dashboard, and admin.
-   ================================================================ */
-:root{--y2k-ink:#14243a;--y2k-muted:#53647b;--y2k-cyan:#56e0e8;--y2k-blue:#6b8cff;--y2k-lilac:#b8a6ff;--y2k-pink:#ffb8d8;--y2k-paper:#f5f7ff;--y2k-glass:rgba(255,255,255,.72);--y2k-line:rgba(255,255,255,.92);--y2k-shadow:0 18px 48px rgba(48,63,115,.13)}
-html,body{background:radial-gradient(ellipse at 8% 0%,rgba(86,224,232,.22),transparent 34%),radial-gradient(ellipse at 92% 8%,rgba(184,166,255,.22),transparent 32%),linear-gradient(145deg,#f5f8ff 0%,#edf6ff 48%,#fff3fa 100%);color:var(--y2k-ink)}
-body{font-family:var(--font-body,Inter,system-ui,sans-serif)}
-:where(.tile,.ticket,.card,.panel,.content-card,.feature-panel,.price-card,.ambulance-card,.community-feature-card,.home-community-card,.feature-group,.feature-tools,.faq-item,.finder-panel,.callback-panel,.hospital-result,.community-steps,.community-faq,.appshell .panel,.appshell .card){background:var(--y2k-glass)!important;border:1px solid var(--y2k-line)!important;border-radius:22px!important;box-shadow:var(--y2k-shadow),inset 0 1px 0 #fff!important;backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%)}
-:where(button,.btn,.navcta,.slider-btn){transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
-:where(button,.btn,.navcta):hover{filter:saturate(1.12);transform:translateY(-1px)}
-:where(input,select,textarea){border-radius:13px}
-/* Y2K signature: chrome-like cyan/lilac accents, crisp typography and glass surfaces. */
-:where(.eyebrow,.tile .number,.ticket-label){letter-spacing:.14em}
-:where(.appshell .sidebar,.appshell aside){background:linear-gradient(160deg,#142a50,#253b69 55%,#304d78)!important}
-:where(.appshell .sidebar,.appshell aside) :where(a,button,span){color:#f5f8ff}
-:where(.appshell .sidebar) a[aria-current],:where(.appshell .sidebar) a.active{background:linear-gradient(100deg,rgba(86,224,232,.24),rgba(184,166,255,.22))!important;border:1px solid rgba(255,255,255,.22)}
-:where(.sitehead,.ca-web-header){background:rgba(255,255,255,.78)!important;backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);border-bottom:1px solid rgba(255,255,255,.9)!important}
-:where(.btn,.navlinks .navcta,button[type=submit]){background:linear-gradient(110deg,#397eae,#287e91 55%,#7068b9)!important;color:#fff!important;border:1px solid rgba(255,255,255,.8)!important;box-shadow:0 10px 24px rgba(64,100,163,.2),inset 0 1px 0 rgba(255,255,255,.3)!important}
-:where(.btn.secondary,.btn.o,.btn.light,.btn.ghost){background:rgba(255,255,255,.82)!important;color:#31516f!important;border:1px solid rgba(255,255,255,.95)!important}
-/* Keep the homepage promotional carousel intentionally midnight-blue. */
-html body #main section[data-slider=home]{background:linear-gradient(115deg,#101d3c,#123f5a 58%,#225e72)!important;border:1px solid rgba(86,224,232,.55)!important;box-shadow:0 26px 64px rgba(12,27,59,.28),0 0 0 7px rgba(255,255,255,.55)!important}
-html body #main section[data-slider=home] .slide-title{color:#fff!important}html body #main section[data-slider=home] .slide-caption{color:#e1f7ff!important}
-/* Footer retains its established dark treatment. */
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
-
-
 /* One global stylesheet: migrated markup and component presentation. */
 .svg-sprite{display:none!important}
 .section-head.no-bottom-gap{margin-bottom:0!important}
