@@ -214,7 +214,7 @@ html.is-admin .sitefoot{margin-top:34px}
 .appshell.guest .app-main .auth input:not([type=checkbox])::placeholder { color:#8292a2; opacity:1; }
 .appshell.guest .app-main .auth input:not([type=checkbox]):focus {
   outline:0;
-  border-color:var(--cta);
+  border-color:var(--teal);
   background:var(--white);
   box-shadow:0 0 0 3px rgba(15,118,110,.13);
 }
