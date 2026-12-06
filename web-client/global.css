@@ -3355,3 +3355,170 @@ input[type="range"]::-moz-range-thumb {
   .slider .slide-text { padding: 42px 20px 62px !important; }
   .slider .slides, .slider .slide { min-height: 250px !important; }
 }
+
+/* ==========================================================================
+   GLOBAL LAYOUT REPAIR — slider, navigation and readable text
+   Keep these shared rules in global.css; no page-specific stylesheet required.
+   ========================================================================== */
+.slider{
+  display:block;
+  position:relative;
+  width:100%;
+  max-width:none;
+  margin-inline:0;
+  overflow:hidden;
+  background:#102b46!important;
+}
+.slider .slides{
+  position:relative;
+  display:block;
+  width:100%;
+  height:clamp(300px,38vw,520px);
+  min-height:280px;
+  overflow:hidden;
+}
+.slider .slide{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  isolation:isolate;
+  background:#102b46!important;
+}
+.slider .slide-bg{
+  position:absolute;
+  inset:0;
+  z-index:0;
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:none;
+  object-fit:cover;
+  object-position:center;
+  pointer-events:none;
+}
+.slider .slide::before{
+  z-index:1;
+  pointer-events:none;
+  background:linear-gradient(90deg,rgba(7,30,49,.88) 0%,rgba(7,30,49,.66) 43%,rgba(7,30,49,.16) 100%)!important;
+}
+.slider .slide .wrap{
+  position:relative;
+  z-index:2;
+  width:100%;
+  max-width:1248px;
+  margin-inline:auto;
+}
+.slider .slide-text{
+  position:relative;
+  z-index:2;
+  max-width:min(620px,80%);
+  color:#fff!important;
+  text-shadow:0 2px 18px rgba(0,0,0,.22);
+}
+.slider .slide-title{
+  color:#fff!important;
+  font-size:clamp(1.8rem,4vw,3.25rem);
+  line-height:1.12;
+}
+.slider .slide-caption{
+  color:#f1f7fb!important;
+  font-size:clamp(1rem,1.6vw,1.2rem);
+  line-height:1.65;
+}
+.slider .slider-dots{
+  left:0;right:0;bottom:18px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  min-height:0;
+}
+.slider .slider-dots button,
+.slider .slider-dots button[aria-current="true"]{
+  display:block;
+  flex:0 0 10px;
+  width:10px!important;
+  min-width:10px!important;
+  height:10px!important;
+  min-height:10px!important;
+  padding:0!important;
+  border:1px solid rgba(255,255,255,.8)!important;
+  border-radius:50%!important;
+  background:rgba(255,255,255,.55)!important;
+  box-shadow:none!important;
+  transform:none!important;
+}
+.slider .slider-dots button[aria-current="true"]{
+  background:#fff!important;
+  border-color:#fff!important;
+  transform:scale(1.25)!important;
+}
+.slider .slider-btn{z-index:4}
+.slider .slider-pause{z-index:4}
+@media(max-width:640px){
+  .slider .slides{height:340px;min-height:340px}
+  .slider .slide::before{
+    background:linear-gradient(90deg,rgba(7,30,49,.88),rgba(7,30,49,.58))!important;
+  }
+  .slider .slide-text{max-width:calc(100% - 24px)}
+  .slider .slide-title{font-size:clamp(1.65rem,7vw,2.25rem)}
+  .slider .slider-dots{bottom:14px}
+}
+
+/* Keep the full navigation on wide screens and switch to the menu before it wraps. */
+.sitehead .wrap{position:relative}
+@media(max-width:1240px){
+  .sitehead .menu{display:inline-flex!important;flex:0 0 44px}
+  .sitehead .navlinks{
+    display:none!important;
+    position:absolute;
+    top:100%;
+    left:0;
+    right:0;
+    z-index:110;
+    flex-direction:column;
+    align-items:stretch;
+    gap:4px;
+    max-height:calc(100vh - var(--header-h));
+    overflow-y:auto;
+    padding:14px var(--gutter) 22px;
+    background:rgba(250,253,255,.98)!important;
+    border:1px solid #d7e5eb;
+    border-top:0;
+    border-radius:0 0 18px 18px;
+    box-shadow:0 18px 36px rgba(11,42,69,.14);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+  }
+  .sitehead .navlinks.open{display:flex!important}
+  .sitehead .navlinks a{display:flex;justify-content:flex-start;width:100%;min-height:44px}
+  .sitehead .navlinks .nav-sep{display:none}
+  .sitehead .navlinks .navsignin{justify-content:center;margin-top:6px}
+  .sitehead .navlinks .navcta{justify-content:center;margin:8px 0 0}
+}
+@media(min-width:1241px){
+  .sitehead .menu{display:none!important}
+  .sitehead .navlinks{display:flex!important;position:static;max-height:none;overflow:visible}
+}
+
+/* Explicit readable contrast on every public page and the portal. */
+body :where(main,.site-main,.page-main) :is(h1,h2,h3,h4,h5,h6){
+  color:#153b52!important;
+}
+body :where(main,.site-main,.page-main) :is(p,li,label,small,summary){
+  color:#405d70!important;
+}
+body :where(main,.site-main,.page-main) :is(.muted,.section-head p,.intro p,.form-hint,.help-text,.feature-note,.pricing-note,.callback-note){
+  color:#536f80!important;
+}
+body :where(main,.site-main,.page-main) :is(.tile,.ticket,.card,.panel,.faq-item,.contact-card,.callback-panel,.hospital-finder,.feature-card,.action-tile) :is(h2,h3,h4,b,strong){
+  color:#153b52!important;
+}
+body :where(main,.site-main,.page-main) :is(.tile,.ticket,.card,.panel,.faq-item,.contact-card,.callback-panel,.hospital-finder,.feature-card,.action-tile) :is(p,li,small,span:not(.icon)){
+  color:#405d70!important;
+}
+body :where(main,.site-main,.page-main) .eyebrow{color:#147f83!important}
