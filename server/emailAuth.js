@@ -130,7 +130,7 @@ function mountEmailAuthRoutes(app, { sign, pub }) {
         return res.json({ token: sign(reviewer), user: pub(reviewer) });
       }
 
-      if (purpose === 'register' || purpose === 'reset') {
+      if (purpose === 'register') {
         const password = typeof req.body.password === 'string' ? req.body.password : '';
         if (password.length < 8 || password.length > 72) return res.status(400).json({ error: 'Password must be 8 to 72 characters long.' });
       }
@@ -143,18 +143,20 @@ function mountEmailAuthRoutes(app, { sign, pub }) {
         otp.attempts += 1; await otp.save();
         return res.status(400).json({ error: 'Incorrect verification code.' });
       }
+      const resetUser = purpose === 'reset' ? await User.findOne({ email, emailVerified: true }) : null;
+      if (purpose === 'reset' && (!resetUser || !['patient','helper'].includes(resetUser.role))) return res.status(404).json({ error: 'No Patient or Care Associate account found for this email.' });
+      if (purpose === 'reset' && resetUser.isSuspended) return res.status(403).json({ error: 'Your account is suspended. Contact support.' });
+
       const consumed = await EmailOtp.findOneAndUpdate({ _id: otp._id, consumedAt: null }, { $set: { consumedAt: new Date() } }, { new: true });
       if (!consumed) return res.status(409).json({ error: 'This code has already been used. Request a new code.' });
 
       if (purpose === 'reset') {
-        const password = typeof req.body.password === 'string' ? req.body.password : '';
-        if (password.length < 8 || password.length > 72) return res.status(400).json({ error: 'Password must be 8 to 72 characters long.' });
-        const user = await User.findOne({ email, emailVerified: true });
-        if (!user || !['patient','helper'].includes(user.role)) return res.status(404).json({ error: 'No Patient or Care Associate account found for this email.' });
-        if (user.isSuspended) return res.status(403).json({ error: 'Your account is suspended. Contact support.' });
-        user.password = await bcrypt.hash(password, 12);
-        await user.save();
-        return res.json({ passwordUpdated: true, message: 'Password updated successfully. Please sign in with your new password.' });
+        const resetToken = crypto.randomBytes(32).toString('hex');
+        consumed.resetTokenHash = crypto.createHash('sha256').update(resetToken).digest('hex');
+        consumed.resetTokenExpiresAt = new Date(Date.now() + 10 * 60 * 1000);
+        consumed.resetUsedAt = undefined;
+        await consumed.save();
+        return res.json({ verified: true, resetToken, message: 'Email verified. You can now choose a new password.' });
       }
 
       if (purpose === 'login') {
@@ -205,6 +207,31 @@ function mountEmailAuthRoutes(app, { sign, pub }) {
     } catch (error) {
       if (error.code === 11000) return res.status(409).json({ error: 'This email or mobile number is already registered.' });
       res.status(400).json({ error: error.message || 'Verification failed.' });
+    }
+  });
+
+  app.post('/api/auth/password/reset', async (req, res) => {
+    try {
+      const email = emailOf(req.body.email);
+      const resetToken = clean(req.body.resetToken, 128);
+      const password = typeof req.body.password === 'string' ? req.body.password : '';
+      if (!validEmail(email) || !/^[a-f0-9]{64}$/.test(resetToken)) return res.status(400).json({ error: 'Complete email verification before resetting your password.' });
+      if (password.length < 8 || password.length > 72) return res.status(400).json({ error: 'Password must be 8 to 72 characters long.' });
+      const resetTokenHash = crypto.createHash('sha256').update(resetToken).digest('hex');
+      const ticket = await EmailOtp.findOneAndUpdate(
+        { email, purpose: 'reset', resetTokenHash, resetTokenExpiresAt: { $gt: new Date() }, resetUsedAt: null },
+        { $set: { resetUsedAt: new Date() } },
+        { new: true }
+      );
+      if (!ticket) return res.status(400).json({ error: 'Password reset session expired or already used. Request a new code.' });
+      const user = await User.findOne({ email, emailVerified: true });
+      if (!user || !['patient','helper'].includes(user.role)) return res.status(404).json({ error: 'No Patient or Care Associate account found for this email.' });
+      if (user.isSuspended) return res.status(403).json({ error: 'Your account is suspended. Contact support.' });
+      user.password = await bcrypt.hash(password, 12);
+      await user.save();
+      return res.json({ passwordUpdated: true, message: 'Password updated successfully. Please sign in.' });
+    } catch (error) {
+      return res.status(400).json({ error: error.message || 'Could not reset password.' });
     }
   });
 }
