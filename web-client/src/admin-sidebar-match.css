@@ -137,3 +137,71 @@ html.is-admin .sitefoot{margin-top:34px}
   .appshell .auth{animation:none!important}
   .appshell .auth *{transition-duration:.01ms!important}
 }
+
+
+/* Final auth-form corrections verified against the registration screenshot. */
+.appshell .app-main .auth .section-title button,
+.appshell .app-main .auth .hospital-city-control .auth-remove,
+.appshell .app-main .auth .roles button,
+.appshell .app-main .auth .password-field button,
+.appshell .app-main .auth button.primary,
+.appshell .app-main .auth .back,
+.appshell .app-main .auth .switch button {
+  background: linear-gradient(120deg,#159b9b 0%,#247f9e 100%) !important;
+  border: 1px solid #168f98 !important;
+  border-radius: 12px !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  opacity: 1 !important;
+  font-weight: 750 !important;
+  box-shadow: 0 6px 16px rgba(21,139,151,.19) !important;
+}
+.appshell .app-main .auth .section-title button:hover:not(:disabled),
+.appshell .app-main .auth .hospital-city-control .auth-remove:hover:not(:disabled),
+.appshell .app-main .auth .roles button:hover:not(:disabled),
+.appshell .app-main .auth .password-field button:hover:not(:disabled),
+.appshell .app-main .auth button.primary:hover:not(:disabled),
+.appshell .app-main .auth .back:hover,
+.appshell .app-main .auth .switch button:hover {
+  background: linear-gradient(120deg,#117f88 0%,#176b8b 100%) !important;
+  border-color: #117f88 !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  transform: translateY(-1px);
+}
+.appshell .app-main .auth .section-title button:disabled,
+.appshell .app-main .auth .hospital-city-control .auth-remove:disabled {
+  opacity: 1 !important;
+  cursor: pointer !important;
+}
+.appshell .app-main .auth .password-field button {
+  flex: 0 0 46px !important;
+  width: 46px !important;
+  min-width: 46px !important;
+  padding: 0 !important;
+}
+.appshell .app-main .auth .password-field button span {
+  display: inline-block;
+  position: relative;
+  width: 18px;
+  height: 12px;
+  overflow: visible;
+  border: 1.8px solid #fff;
+  border-radius: 100% / 75%;
+  font-size: 0 !important;
+  line-height: 0;
+}
+.appshell .app-main .auth .password-field button span::after {
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  left: 5px;
+  top: 2px;
+  border: 1.5px solid #fff;
+  border-radius: 50%;
+  background: transparent;
+}
+.appshell .app-main .auth .section-title {
+  margin-top: 22px;
+}
