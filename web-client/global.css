@@ -1711,9 +1711,7 @@ html body :where(main,.site-main,.page-main) :is(.btn:not(.light):not(.ghost),bu
   border:1px solid rgba(255,255,255,.8)!important;
   box-shadow:0 9px 22px rgba(23,117,133,.17),inset 0 1px 0 rgba(255,255,255,.24)!important;
 }
-html body :where(main,.site-main,.page-main) :is(.btn.secondary,.btn.o,.btn.ghost,.btn.light){
-  background:rgba(255,255,255,.82)!important;color:#15566a!important;border:1px solid rgba(255,255,255,.96)!important;
-}
+
 html body :where(main,.site-main,.page-main) :is(.cta,.band) :is(h1,h2,h3,p,span,strong){color:#19384f!important}
 /* .sitefoot remains the sole intentionally dark full-width section. */
 
@@ -3487,7 +3485,7 @@ html body #main > section:not([data-slider]) :is(.cta,.dark,.band) a:not(.btn){c
 @media(max-width:700px){
  html body > section.slider[data-slider] .slides,
  html body > section.slider[data-slider] .slide{height:380px!important;min-height:380px!important;max-height:380px!important}
- html body > section.slider[data-slider] .slide .wrap{padding-inline:22px!important}
+ 
  html body > section.slider[data-slider] .slide-text{padding:68px 0 82px!important}
  html body footer.sitefoot>.wrap{width:calc(100% - 32px)!important}
 }
@@ -3505,25 +3503,15 @@ html body > section.slider[data-slider] .slides{
   height:clamp(420px,44vw,580px)!important;min-height:420px!important;max-height:580px!important;
   overflow:hidden!important;background:#092b45!important;
 }
-html body > section.slider[data-slider] .slide{
-  position:absolute!important;inset:0!important;display:flex!important;align-items:center!important;
-  width:100%!important;max-width:none!important;height:100%!important;min-height:0!important;
-  margin:0!important;overflow:hidden!important;background:#092b45!important;
-}
+
 html body > section.slider[data-slider] .slide-bg{
   position:absolute!important;inset:0!important;display:block!important;width:100%!important;max-width:none!important;
   height:100%!important;object-fit:cover!important;object-position:center!important;
 }
-html body > section.slider[data-slider] .slide .wrap{
-  position:relative!important;z-index:2!important;width:100%!important;max-width:1320px!important;
-  margin-inline:auto!important;padding-inline:clamp(24px,5vw,76px)!important;
-}
+
 html body > section.slider[data-slider] .slide-title{color:#fff!important;-webkit-text-fill-color:#fff!important}
-html body > section.slider[data-slider] .slide-caption{color:#e5f4fa!important;-webkit-text-fill-color:#e5f4fa!important}
-html body > section.slider[data-slider] .slider-dots{
-  display:flex!important;justify-content:center!important;align-items:center!important;gap:10px!important;
-  left:0!important;right:0!important;bottom:20px!important;
-}
+
+
 html body > section.slider[data-slider] .slider-dots button{
   flex:0 0 10px!important;width:10px!important;min-width:10px!important;max-width:10px!important;
   height:10px!important;min-height:10px!important;padding:0!important;border-radius:50%!important;transform:none!important;
@@ -3539,11 +3527,10 @@ html body #main > section#contact .cta .btn.light{background:#fff!important;colo
 html body #main > section#contact .cta .btn.ghost{background:rgba(255,255,255,.13)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border-color:rgba(255,255,255,.58)!important}
 html body footer.sitefoot{width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;box-sizing:border-box!important}
 @media(max-width:700px){
-  html body > section.slider[data-slider] .slides,
-  html body > section.slider[data-slider] .slide{height:380px!important;min-height:380px!important;max-height:380px!important}
-  html body > section.slider[data-slider] .slide .wrap{padding-inline:22px!important}
-  html body > section.slider[data-slider] .slide-text{padding:68px 0 82px!important}
-  html body footer.sitefoot>.wrap{width:calc(100% - 32px)!important}
+  
+  
+  
+  
 }
 
 
