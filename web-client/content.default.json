@@ -107,203 +107,163 @@
   },
   "global.head.5": {
    "page": "global",
-   "tag": "summary",
-   "text": "More"
+   "tag": "a",
+   "text": "Sign in"
   },
   "global.head.6": {
    "page": "global",
    "tag": "a",
-   "text": "Donate"
+   "text": "My dashboard"
   },
   "global.head.7": {
    "page": "global",
    "tag": "a",
-   "text": "Rewards"
-  },
-  "global.head.8": {
-   "page": "global",
-   "tag": "a",
-   "text": "Referrals"
-  },
-  "global.head.9": {
-   "page": "global",
-   "tag": "a",
-   "text": "For associates"
-  },
-  "global.head.10": {
-   "page": "global",
-   "tag": "a",
-   "text": "Sign in"
-  },
-  "global.head.11": {
-   "page": "global",
-   "tag": "a",
-   "text": "My dashboard"
-  },
-  "global.head.12": {
-   "page": "global",
-   "tag": "a",
    "text": "Book assistance"
   },
-  "global.foot.1": {
-   "page": "global",
-   "tag": "p",
-   "text": "Practical, non-medical hospital assistance for patients and families."
-  },
-  "global.foot.2": {
-   "page": "global",
-   "tag": "p",
-   "text": "For immediate life-threatening emergencies in India, call 112."
-  },
-  "global.foot.3": {
+  "global.ftr.1": {
    "page": "global",
    "tag": "b",
-   "text": "Explore"
+   "text": "Services"
   },
-  "global.foot.4": {
-   "page": "global",
-   "tag": "a",
-   "text": "Home"
-  },
-  "global.foot.5": {
+  "global.ftr.2": {
    "page": "global",
    "tag": "a",
    "text": "Our services"
   },
-  "global.foot.6": {
+  "global.ftr.3": {
    "page": "global",
    "tag": "a",
    "text": "How it works"
   },
-  "global.foot.7": {
+  "global.ftr.4": {
    "page": "global",
    "tag": "a",
-   "text": "Public app features"
+   "text": "App features"
   },
-  "global.foot.8": {
+  "global.ftr.5": {
    "page": "global",
    "tag": "a",
-   "text": "About us"
+   "text": "For Associates"
   },
-  "global.foot.9": {
-   "page": "global",
-   "tag": "b",
-   "text": "Get involved"
-  },
-  "global.foot.10": {
-   "page": "global",
-   "tag": "a",
-   "text": "Donate"
-  },
-  "global.foot.11": {
-   "page": "global",
-   "tag": "a",
-   "text": "Rewards"
-  },
-  "global.foot.12": {
-   "page": "global",
-   "tag": "a",
-   "text": "Referrals"
-  },
-  "global.foot.13": {
-   "page": "global",
-   "tag": "a",
-   "text": "Community initiatives"
-  },
-  "global.foot.14": {
-   "page": "global",
-   "tag": "a",
-   "text": "Become an associate"
-  },
-  "global.foot.15": {
-   "page": "global",
-   "tag": "b",
-   "text": "Help & contact"
-  },
-  "global.foot.16": {
-   "page": "global",
-   "tag": "a",
-   "text": "Volunteer or partner"
-  },
-  "global.foot.17": {
+  "global.ftr.6": {
    "page": "global",
    "tag": "a",
    "text": "Create an account"
   },
-  "global.foot.18": {
+  "global.ftr.7": {
    "page": "global",
    "tag": "a",
    "text": "My dashboard"
   },
-  "global.foot.19": {
+  "global.ftr.8": {
+   "page": "global",
+   "tag": "b",
+   "text": "About"
+  },
+  "global.ftr.9": {
+   "page": "global",
+   "tag": "a",
+   "text": "About us"
+  },
+  "global.ftr.10": {
+   "page": "global",
+   "tag": "a",
+   "text": "Community initiatives"
+  },
+  "global.ftr.11": {
+   "page": "global",
+   "tag": "a",
+   "text": "Donate"
+  },
+  "global.ftr.12": {
+   "page": "global",
+   "tag": "a",
+   "text": "Rewards"
+  },
+  "global.ftr.13": {
+   "page": "global",
+   "tag": "a",
+   "text": "Referrals"
+  },
+  "global.ftr.14": {
+   "page": "global",
+   "tag": "a",
+   "text": "Volunteer or partner"
+  },
+  "global.ftr.15": {
+   "page": "global",
+   "tag": "b",
+   "text": "Help"
+  },
+  "global.ftr.16": {
    "page": "global",
    "tag": "a",
    "text": "FAQ"
   },
-  "global.foot.20": {
+  "global.ftr.17": {
    "page": "global",
    "tag": "a",
    "text": "Safety & privacy"
   },
-  "global.foot.21": {
+  "global.ftr.18": {
    "page": "global",
    "tag": "a",
-   "text": "Email support"
+   "text": "Contact us"
   },
-  "global.foot.22": {
+  "global.ftr.19": {
    "page": "global",
    "tag": "a",
    "text": "Privacy & grievance"
   },
-  "global.foot.23": {
+  "global.ftr.20": {
    "page": "global",
-   "tag": "small",
-   "text": "India support"
+   "tag": "a",
+   "text": "Email support"
   },
-  "global.foot.24": {
-   "page": "global",
-   "tag": "strong",
-   "text": "+91 89220 96699"
-  },
-  "global.foot.25": {
-   "page": "global",
-   "tag": "small",
-   "text": "USA / NRI support"
-  },
-  "global.foot.26": {
-   "page": "global",
-   "tag": "strong",
-   "text": "+1 917 909 4940"
-  },
-  "global.foot.27": {
-   "page": "global",
-   "tag": "small",
-   "text": "Message us"
-  },
-  "global.foot.28": {
-   "page": "global",
-   "tag": "strong",
-   "text": "WhatsApp"
-  },
-  "global.foot.29": {
+  "global.ftr.21": {
    "page": "global",
    "tag": "a",
    "text": "Terms of Use"
   },
-  "global.foot.30": {
+  "global.ftr.22": {
    "page": "global",
    "tag": "a",
    "text": "Privacy Policy"
   },
-  "global.foot.31": {
+  "global.ftr.23": {
    "page": "global",
    "tag": "a",
    "text": "Refund & Cancellation"
   },
-  "global.foot.32": {
+  "global.ftr.24": {
    "page": "global",
-   "tag": "span",
-   "text": "Non-medical assistance only. Availability depends on location and associate coverage."
+   "tag": "small",
+   "text": "India support"
+  },
+  "global.ftr.25": {
+   "page": "global",
+   "tag": "strong",
+   "text": "+91 89220 96699"
+  },
+  "global.ftr.26": {
+   "page": "global",
+   "tag": "small",
+   "text": "USA / NRI support"
+  },
+  "global.ftr.27": {
+   "page": "global",
+   "tag": "strong",
+   "text": "+1 917 909 4940"
+  },
+  "global.ftr.28": {
+   "page": "global",
+   "tag": "small",
+   "text": "Message us"
+  },
+  "global.ftr.29": {
+   "page": "global",
+   "tag": "strong",
+   "text": "WhatsApp"
   },
   "global.after.1": {
    "page": "global",
@@ -418,79 +378,149 @@
   "about.2": {
    "page": "about",
    "tag": "h1",
-   "text": "Because a hospital visit takes more than a doctor's appointment."
+   "text": "Hospitals are hard enough. The rest should not be."
   },
   "about.3": {
    "page": "about",
    "tag": "p",
-   "text": "It can mean queues, forms, counters, pharmacy visits, reports and coordination between family members. We are building a more organised way to get help with those everyday tasks."
+   "text": "Queues, counters, reports, pharmacy runs, admission forms and family coordination — a hospital visit is rarely just a doctor's appointment. Care Associate exists to make the practical side of that day clearer and less lonely."
   },
   "about.4": {
    "page": "about",
    "tag": "div",
-   "text": "Our purpose"
+   "text": "Our story"
   },
   "about.5": {
    "page": "about",
    "tag": "h2",
-   "text": "Give families more room to focus on the patient."
+   "text": "It started with one too many long hospital days."
   },
   "about.6": {
    "page": "about",
    "tag": "p",
-   "text": "Care Associate is a hospital assistance platform designed to connect people who need practical, non-medical help with local associates who can support those tasks."
+   "text": "Most families have a version of the same story: someone is unwell, the doctor’s appointment is only one piece of the day, and the rest is standing in lines, collecting reports, finding the right counter, picking up prescribed medicine, or figuring out admission paperwork while worrying about the patient."
   },
   "about.7": {
    "page": "about",
-   "tag": "p",
-   "text": "The goal is simple: make the request clear, show the next steps, coordinate the visit and keep the family informed."
+   "tag": "strong",
+   "text": "non-medical"
   },
   "about.8": {
    "page": "about",
-   "tag": "div",
-   "text": "Our principles"
+   "tag": "strong",
+   "text": "Somyalaya LLP"
   },
   "about.9": {
    "page": "about",
-   "tag": "h2",
-   "text": "Useful, respectful and transparent."
+   "tag": "div",
+   "text": "What we do"
   },
   "about.10": {
    "page": "about",
-   "tag": "h3",
-   "text": "Respect"
+   "tag": "h2",
+   "text": "Clear requests. Local help. Traceable updates."
   },
   "about.11": {
    "page": "about",
    "tag": "p",
-   "text": "Patient dignity, privacy, consent and hospital rules come first."
+   "text": "You choose the service you need — queue and token support, report collection, a companion for movement between departments, prescription-based medicine pickup, admission or discharge paperwork, insurance paperwork help, or ambulance arrangement. You see the expected scope and amount before you proceed. An available associate who covers that hospital and city can accept the request, and both sides stay updated through the platform."
   },
   "about.12": {
+   "page": "about",
+   "tag": "p",
+   "text": "We keep the boundary clear: associates do not give medical advice, diagnose, prescribe, or replace clinical staff. Hospital rules, patient consent and dignity come first."
+  },
+  "about.13": {
+   "page": "about",
+   "tag": "div",
+   "text": "Our principles"
+  },
+  "about.14": {
+   "page": "about",
+   "tag": "h2",
+   "text": "Useful, respectful and transparent."
+  },
+  "about.15": {
+   "page": "about",
+   "tag": "h3",
+   "text": "Respect"
+  },
+  "about.16": {
+   "page": "about",
+   "tag": "p",
+   "text": "Patient dignity, privacy, consent and hospital rules always come first. No task is more important than how people are treated."
+  },
+  "about.17": {
    "page": "about",
    "tag": "h3",
    "text": "Clarity"
   },
-  "about.13": {
+  "about.18": {
    "page": "about",
    "tag": "p",
-   "text": "Families should understand the service, expected task and amount before proceeding."
+   "text": "Families should understand the service, the expected task and the amount before they proceed. Surprises belong in the hospital, not in the bill for help."
   },
-  "about.14": {
+  "about.19": {
    "page": "about",
    "tag": "h3",
    "text": "Accountability"
   },
-  "about.15": {
+  "about.20": {
    "page": "about",
    "tag": "p",
-   "text": "Requests, updates and handovers should be clear and traceable through the platform."
+   "text": "Requests, status updates and handovers should be clear and traceable on the platform so everyone knows what is happening and who is responsible."
   },
-  "about.16": {
+  "about.21": {
+   "page": "about",
+   "tag": "div",
+   "text": "Who we are"
+  },
+  "about.22": {
    "page": "about",
    "tag": "h2",
-   "text": "See how it works."
+   "text": "Somyalaya LLP"
   },
-  "about.17": {
+  "about.23": {
+   "page": "about",
+   "tag": "strong",
+   "text": "Somyalaya LLP"
+  },
+  "about.24": {
+   "page": "about",
+   "tag": "strong",
+   "text": "India office"
+  },
+  "about.25": {
+   "page": "about",
+   "tag": "strong",
+   "text": "United States office"
+  },
+  "about.26": {
+   "page": "about",
+   "tag": "a",
+   "text": "+91 89220 96699"
+  },
+  "about.27": {
+   "page": "about",
+   "tag": "a",
+   "text": "+1 917 909 4940"
+  },
+  "about.28": {
+   "page": "about",
+   "tag": "a",
+   "text": "ersharaddubey@gmail.com"
+  },
+  "about.29": {
+   "page": "about",
+   "tag": "h2",
+   "text": "See how a booking works."
+  },
+  "about.30": {
+   "page": "about",
+   "tag": "p",
+   "text": "From request to associate on the ground — step by step."
+  },
+  "about.31": {
    "page": "about",
    "tag": "a",
    "text": "How it works →"

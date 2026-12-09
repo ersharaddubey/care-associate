@@ -133,16 +133,19 @@ const escHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').re
 // Footer company block: only fields that are actually filled in site.config.json are shown.
 function companyBlock() {
   const rows = [];
-  if (company.legalName) rows.push(`<p><b>${escHtml(company.legalName)}</b></p>`);
+  const block = (heading, text) => rows.push(`<p><b>${escHtml(heading)}</b>${escHtml(text)}</p>`);
   if (company.addresses.length) {
     for (const a of company.addresses) {
       const line = formatAddr(a);
-      if (line) rows.push(`<p>${a.label ? escHtml(a.label) + ': ' : ''}${escHtml(line)}</p>`);
+      if (line) block(a.label || 'Office', line);
     }
   } else if (addressLine) {
-    rows.push(`<p>Address: ${escHtml(addressLine)}</p>`);
+    block('Office', addressLine);
   }
-  if (company.registrations.length) rows.push(`<p>${company.registrations.map((r) => `${escHtml(r.label)}: ${escHtml(r.value)}`).join(' · ')}</p>`);
+  // Skip registrations that only repeat the legal name.
+  const regs = company.registrations.filter((r) => r.value !== company.legalName);
+  const operator = [company.legalName, ...regs.map((r) => `${r.label}: ${r.value}`)].filter(Boolean).join(' · ');
+  rows.push(`<p><b>Operated by</b>${escHtml(operator || cfg.brandName)}<span class="ft-copy">© <span data-year></span> ${escHtml(cfg.brandName)}. All rights reserved.</span></p>`);
   return rows.length ? `<div class="footer-company" aria-label="Company details">${rows.join('')}</div>` : '';
 }
 const proofHtml = partial('proof');
@@ -215,7 +218,7 @@ for (const file of fs.readdirSync(pagesDir).filter((f) => f.endsWith('.html')).s
   const dom = parse(html, { comment: true, blockTextElements: { script: true, style: true, pre: true } });
   const pageId = isDashboard ? null : slug;
   const doc = dom.querySelector('body');
-  const regions = [['global.top', '.topbar'], ['global.head', '.sitehead'], ['global.foot', '.sitefoot']];
+  const regions = [['global.top', '.topbar'], ['global.head', '.sitehead'], ['global.ftr', '.sitefoot']];
   for (const [scope, sel] of regions) {
     const el = dom.querySelector(sel);
     if (el) tagRegion(el, scope, 'global', globalDone ? {} : counters);
