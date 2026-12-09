@@ -11,8 +11,11 @@ const crypto = require('crypto');
 const { User, Booking, PrivateDocument, Referral, DonationCoupon, Notification, RewardWithdrawal, CallbackRequest, Review } = require('./models');
 const { buildPublicStats, limits: publicStatsLimits } = require('./publicStats');
 const { mountEmailAuthRoutes } = require('./emailAuth');
+const { visibleFeatures, featureLocks, helperState, NEEDS: NEED_KEYS, cleanNeeds, cleanPlace, cleanLanguage } = require('./tabs');
+const { ADMIN_PERMISSIONS, templateList, resolvePermissions } = require('./adminRoles');
+const { acceptChecks } = require('./eligibility');
 const { adminPasswordIsStrong, adminOtpEmail, startAdminOtp, verifyAdminOtp } = require('./adminAuth');
-const { calculatePrice, calculateTokenPrice, minPayable } = require('./pricing');
+const { calculatePrice, calculateTokenPrice, minPayable, CONFIG: PRICING } = require('./pricing');
 const { createCashfreeOrder, fetchCashfreeOrder, verifyWebhookSignature } = require('./cashfree');
 const { sendPushToUser, notifyBooking } = require('./notifications');
 const { uploadAadhaar, uploadPrivateDocument, deleteAadhaar, deletePrivateDocument, downloadAadhaar } = require('./cloudinary');
@@ -128,17 +131,27 @@ app.use(async (req, res, next) => {
 
 // Persistent per-client rate limits for sensitive write and authentication endpoints.
 const { rateLimit } = require('./rateLimit');
-app.use('/api/auth/login', rateLimit({scope:'login',limit:10,windowMs:15*60*1000}));
-app.use('/api/auth/register', rateLimit({scope:'register',limit:5,windowMs:60*60*1000}));
-app.use('/api/auth/email/request', rateLimit({scope:'email-otp-request',limit:5,windowMs:15*60*1000}));
-app.use('/api/auth/email/verify', rateLimit({scope:'email-otp-verify',limit:10,windowMs:15*60*1000}));
-app.use('/api/auth/password/reset', rateLimit({scope:'password-reset',limit:5,windowMs:15*60*1000}));
+app.use('/api/auth/login', rateLimit({scope:'login',limit:10,windowMs:15*60*1000, keyFrom: r => r.body?.phone || r.body?.email || ''}));
+app.use('/api/auth/register', rateLimit({scope:'register',limit:5,windowMs:60*60*1000, keyFrom: r => r.body?.phone || r.body?.email || ''}));
+app.use('/api/auth/email/request', rateLimit({scope:'email-otp-request',limit:5,windowMs:15*60*1000, keyFrom: r => r.body?.email || ''}));
+app.use('/api/auth/email/verify', rateLimit({scope:'email-otp-verify',limit:10,windowMs:15*60*1000, keyFrom: r => r.body?.email || ''}));
+app.use('/api/auth/password/reset', rateLimit({scope:'password-reset',limit:5,windowMs:15*60*1000, keyFrom: r => r.body?.email || r.body?.phone || ''}));
 app.use('/api/bookings/create-payment', rateLimit({scope:'create-payment',limit:10,windowMs:10*60*1000}));
 app.use('/api/bookings/:id/chat', rateLimit({scope:'booking-chat',limit:40,windowMs:60*1000}));
 app.use('/api/client-diagnostics', rateLimit({scope:'client-diagnostics',limit:10,windowMs:60*60*1000}));
 app.use('/api/callback-requests', rateLimit({scope:'callback-request-public',limit:3,windowMs:60*60*1000}));
 app.use('/api/hospital-requests', rateLimit({scope:'hospital-request-public',limit:5,windowMs:60*60*1000}));
 app.use('/api/admin/cms/upload', rateLimit({scope:'cms-upload',limit:30,windowMs:10*60*1000}));
+
+// Friendly message when the request body exceeds the platform limit (Vercel ~4.5 MB).
+// Base64 photos grow ~33%; clients must compress before upload.
+app.use((err, req, res, next) => {
+  if (err && (err.type === 'entity.too.large' || err.status === 413 || /request entity too large/i.test(String(err.message || '')))) {
+    return res.status(413).json({ error: 'Photo or document is too large. Please use a smaller image (under ~3 MB after compression) and try again.' });
+  }
+  next(err);
+});
+
 
 
 
@@ -156,6 +169,9 @@ const pub = (u) => ({
   id: u._id, name: u.name, phone: u.phone, role: u.role, adminPermissions:u.adminPermissions, city: u.city, address:u.address||'', hospitalCoverage:u.hospitalCoverage||[], verified: u.verified, isSuspended: !!u.isSuspended, ratingAverage: u.ratingAverage || 0, ratingCount: u.ratingCount || 0,
   available: u.available !== false, leaveDates: u.leaveDates || [], referralCode: u.referralCode || '', permanentCouponCode: u.permanentCouponCode || '', referralRewardBalance: Number(u.referralRewardBalance || 0), couponCommissionBalance: Number(u.couponCommissionBalance || 0),
   email: u.email || '', emailVerified: !!u.emailVerified, upiId: u.upiId || '', aadhaarUploaded: !!u.aadhaarUploaded, aadhaarAt: u.aadhaarAt, language: u.language || 'en',
+  needs: u.needs || [], uiMode: u.uiMode || 'full', onboarded: !!u.onboarded, visibleFeatures: visibleFeatures(u),
+  // Associates: why some tabs are still locked, and whether training is finished (it then moves into Performance).
+  featureLocks: u.role === 'helper' && u.uiMode === 'simple' ? featureLocks(u) : {}, trainingComplete: u.role === 'helper' ? helperState(u).trainingComplete : false,
 });
 const wrap = (fn) => (req, res) => fn(req, res).catch((e) => sendError(res, e));
 
@@ -169,8 +185,25 @@ const auth = (...roles) => async (req, res, next) => {
     if (roles.length && !roles.includes(req.user.role)) return res.status(403).json({ error: 'Not allowed' });
     if (roles.includes('admin') && req.user.role === 'admin' && Array.isArray(req.user.adminPermissions)) {
       const path=req.path;
-      const permission=path.startsWith('/api/admin/users')?'users':path.startsWith('/api/admin/bookings')?'bookings':path.startsWith('/api/admin/finance')||path.startsWith('/api/admin/payouts')||path.startsWith('/api/admin/wallet')?'finance':path.startsWith('/api/admin/reports')?'reports':path.startsWith('/api/admin/support')?'support':path.startsWith('/api/admin/incidents')||path.startsWith('/api/admin/emergency')?'safety':path.startsWith('/api/admin/documents')?'documents':path.startsWith('/api/admin/services')?'services':path.startsWith('/api/admin/referrals')?'referrals':path.startsWith('/api/admin/notification')?'notifications':path.startsWith('/api/admin/client-diagnostics')?'diagnostics':path.startsWith('/api/admin/staff')?'staff':path.startsWith('/api/admin/cms')?'website':'dashboard';
-      if (!req.user.adminPermissions.includes('all') && !req.user.adminPermissions.includes(permission)) return res.status(403).json({error:'Your admin account does not have permission for this section'});
+      let permission = null;
+      if (path.startsWith('/api/admin/users')) permission = 'users';
+      else if (path.startsWith('/api/admin/bookings')) permission = 'bookings';
+      else if (path.startsWith('/api/admin/finance') || path.startsWith('/api/admin/payouts') || path.startsWith('/api/admin/wallet')) permission = 'finance';
+      else if (path.startsWith('/api/admin/reports')) permission = 'reports';
+      else if (path.startsWith('/api/admin/support')) permission = 'support';
+      else if (path.startsWith('/api/admin/incidents') || path.startsWith('/api/admin/emergency')) permission = 'safety';
+      else if (path.startsWith('/api/admin/documents')) permission = 'documents';
+      else if (path.startsWith('/api/admin/services')) permission = 'services';
+      else if (path.startsWith('/api/admin/referrals')) permission = 'referrals';
+      else if (path.startsWith('/api/admin/notification')) permission = 'notifications';
+      else if (path.startsWith('/api/admin/client-diagnostics')) permission = 'diagnostics';
+      else if (path.startsWith('/api/admin/staff')) permission = 'staff';
+      else if (path.startsWith('/api/admin/cms')) permission = 'website';
+      else if (path.startsWith('/api/admin') || path === '/api/me' || path.startsWith('/api/me/')) permission = 'dashboard';
+      // Unmapped admin routes default to deny for staff accounts
+      if (permission === null || (!req.user.adminPermissions.includes('all') && !req.user.adminPermissions.includes(permission))) {
+        return res.status(403).json({error:'Your admin account does not have permission for this section'});
+      }
     }
     next();
   } catch (e) {
@@ -186,6 +219,7 @@ require('./notificationRoutes').mountNotificationRoutes(app, auth);
 require('./training').mountTrainingRoutes(app, auth);
 require('./support').mountSupportRoutes(app, auth);
 require('./operations').mountOperationsRoutes(app, auth);
+require('./adminTools').mountAdminTools(app, auth);
 require('./cms').mountCmsRoutes(app, auth); // website content editor (/admin)
 
 // ---------- Date helpers ----------
@@ -490,6 +524,26 @@ app.put('/api/me/profile', auth('patient','helper'), wrap(async (req,res) => {
   await req.user.save();res.json(pub(req.user));
 }));
 
+// Dashboard preferences: what the user needs help with and whether to show a simple or full menu.
+app.put('/api/me/preferences', auth('patient','helper'), wrap(async (req,res) => {
+  if(req.body.needs!==undefined)req.user.needs=cleanNeeds(req.body.needs);
+  if(req.body.uiMode!==undefined){
+    if(!['simple','full'].includes(req.body.uiMode))throw new Error('uiMode must be simple or full');
+    req.user.uiMode=req.body.uiMode;
+  }
+  if(req.body.language!==undefined)req.user.language=cleanLanguage(req.body.language);
+  // Welcome step 2: city, and optionally one hospital to remember for bookings.
+  const place=cleanPlace(req.body);
+  if(place.city)req.user.city=place.city;
+  if(place.hospital&&req.user.city){
+    const key=place.hospital.toLowerCase();
+    const saved=Array.isArray(req.user.savedHospitals)?req.user.savedHospitals:[];
+    if(!saved.some(h=>h.nameKey===key&&h.city===req.user.city)&&saved.length<30)req.user.savedHospitals.push({name:place.hospital,nameKey:key,city:req.user.city});
+  }
+  if(req.body.onboarded!==undefined)req.user.onboarded=req.body.onboarded===true;
+  await req.user.save();res.json(pub(req.user));
+}));
+
 // ---------- Care Associate: profile, availability ----------
 app.post('/api/me/upi', auth('helper'), wrap(async (req, res) => {
   const upiId = String(req.body.upiId || '').trim();
@@ -613,6 +667,9 @@ app.patch('/api/admin/callback-requests/:id', auth('admin'), wrap(async(req,res)
 }));
 
 // ---------- Price + availability ----------
+// Public rate card so every screen shows the same numbers the checkout will charge.
+app.get('/api/pricing', (req, res) => res.json({ dayRate: PRICING.dayRate, nightRate: PRICING.nightRate, tokenBase: PRICING.tokenBase, dayStartHour: PRICING.dayStartHour, nightStartHour: PRICING.nightStartHour, pickupDropFee: 500 }));
+
 app.post('/api/price', wrap(async (req, res) => {
   const base=req.body.bookingType === 'token' ? calculateTokenPrice() : calculatePrice(req.body.startTime, req.body.endTime);
   const pickupDropFee=req.body.pickupDrop===true?500:0;
@@ -625,7 +682,16 @@ app.get('/api/availability', wrap(async (req, res) => {
   const [start, end] = parseRange(req.query.startTime, req.query.endTime);
   const hospital = cleanText(req.query.hospital,160);
   const free = await freeAssociates(city, start, end, hospital);
-  res.json(free.map((u) => ({ id: u._id, name: u.name })));
+  // Rating + a couple of recent written reviews (anonymous) so patients can trust who they pick.
+  const reviewRows = free.length
+    ? await Review.find({ helper: { $in: free.map((u) => u._id) }, comment: { $ne: '' } }).sort({ createdAt: -1 }).limit(free.length * 3).select('helper rating comment').lean()
+    : [];
+  const reviewsByHelper = new Map();
+  for (const r of reviewRows) {
+    const key = String(r.helper), list = reviewsByHelper.get(key) || [];
+    if (list.length < 2) { list.push({ rating: r.rating, comment: String(r.comment).slice(0, 140) }); reviewsByHelper.set(key, list); }
+  }
+  res.json(free.map((u) => ({ id: u._id, name: u.name, ratingAverage: Number(u.ratingAverage || 0), ratingCount: Number(u.ratingCount || 0), reviews: reviewsByHelper.get(String(u._id)) || [] })));
 }));
 
 // ---------- Bookings ----------
@@ -806,12 +872,18 @@ app.post('/api/payments/verify', auth('patient'), wrap(async (req, res) => {
 
 // Cashfree server-to-server webhook: verify signature on the exact raw request body.
 app.post('/api/payments/cashfree/webhook', wrap(async (req, res) => {
+  const ts = req.headers['x-webhook-timestamp'];
   const valid = verifyWebhookSignature(
     req.headers['x-webhook-signature'],
-    req.headers['x-webhook-timestamp'],
+    ts,
     req.rawBody
   );
   if (!valid) return res.status(401).json({ error: 'Invalid Cashfree webhook signature' });
+  // Reject webhooks older than 10 minutes to limit replay risk (signature already verified)
+  const tsNum = Number(ts);
+  if (!Number.isFinite(tsNum) || Math.abs(Date.now() / 1000 - tsNum) > 600) {
+    return res.status(401).json({ error: 'Webhook timestamp too old or invalid' });
+  }
   const orderId = req.body?.data?.order?.order_id || req.body?.data?.payment?.order_id;
   if (orderId) await syncCashfreePayment(String(orderId));
   res.json({ received: true });
@@ -853,6 +925,15 @@ app.get('/api/bookings/open', auth('helper'), wrap(async (req, res) => {
     .populate('patient', 'name').sort('startTime');
   const busy=await Booking.find({helper:req.user._id,status:{$in:BUSY},startTime:{$lt:new Date(Date.now()+240*60*60*1000)},endTime:{$gt:new Date()}}).select('startTime endTime').lean();
   res.json(list.filter(b=>covered.has(String(b.hospital||'').trim().toLowerCase())&&!busy.some(x=>x.startTime<b.endTime&&x.endTime>b.startTime)));
+}));
+
+// "Accept karne se pehle" checklist: har shart pass/fail + reason (same rules as accept below).
+app.get('/api/bookings/:id/eligibility', auth('helper'), wrap(async (req, res) => {
+  if (!mongoose.isValidObjectId(req.params.id)) throw new Error('Invalid booking');
+  const b0 = await Booking.findOne({ _id: req.params.id, status: 'pending', paymentStatus: 'paid' });
+  if (!b0) throw new Error('This booking is no longer available');
+  const clash = !!(await Booking.findOne({ helper: req.user._id, status: { $in: BUSY }, startTime: { $lt: b0.endTime }, endTime: { $gt: b0.startTime } }).select('_id'));
+  res.json({ bookingId: b0._id, ...acceptChecks(req.user, b0, { clash }) });
 }));
 
 app.post('/api/bookings/:id/accept', auth('helper'), wrap(async (req, res) => {
@@ -989,7 +1070,14 @@ app.post('/api/bookings/:id/cancel', auth('patient'), wrap(async (req, res) => {
 
 // ---------- Admin ----------
 app.get('/api/admin/users', auth('admin'), wrap(async (req, res) => {
-  res.json((await User.find({ role: { $ne: 'admin' } }).sort('-createdAt')).map(pub));
+  // Optional filters: ?role=patient|helper  ?need=queue (what the patient asked help for)  ?q=name/phone/city
+  const query = { role: { $ne: 'admin' } };
+  if (['patient', 'helper'].includes(req.query.role)) query.role = req.query.role;
+  if (req.query.need === 'none') query.$or = [{ needs: { $exists: false } }, { needs: { $size: 0 } }];
+  else if (req.query.need) { if (!NEED_KEYS.includes(String(req.query.need))) throw new Error('Unknown need'); query.needs = String(req.query.need); }
+  const q = String(req.query.q || '').trim().slice(0, 60);
+  if (q) { const rx = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'); query.$and = [{ $or: [{ name: rx }, { phone: rx }, { city: rx }, { email: rx }] }]; }
+  res.json((await User.find(query).sort('-createdAt').limit(2000)).map(pub));
 }));
 
 app.get('/api/admin/users/:id/aadhaar', auth('admin'), wrap(async (req, res) => {
@@ -1149,31 +1237,28 @@ app.patch('/api/admin/referrals/:id',auth('admin'),wrap(async(req,res)=>{
  item.reviewedBy=req.user._id;item.reviewedAt=new Date();await item.save();res.json({item});
 }));
 
-const ADMIN_PERMISSIONS=['dashboard','users','bookings','finance','reports','support','safety','documents','services','referrals','notifications','staff','diagnostics','website'];
 function requireSuperAdmin(req,res){if(Array.isArray(req.user.adminPermissions)) {res.status(403).json({error:'Only the primary administrator can manage admin staff'});return false;}return true;}
 app.get('/api/admin/staff',auth('admin'),wrap(async(req,res)=>{
  if(!requireSuperAdmin(req,res))return;
- const staff=await User.find({role:'admin',adminPermissions:{$exists:true}}).select('name phone adminPermissions createdAt').sort('name');
- res.json({items:staff});
+ const staff=await User.find({role:'admin',adminPermissions:{$exists:true}}).select('name phone adminPermissions adminRoleTemplate createdAt').sort('name');
+ res.json({items:staff,templates:templateList(),permissions:ADMIN_PERMISSIONS});
 }));
 app.post('/api/admin/staff',auth('admin'),wrap(async(req,res)=>{
  if(!requireSuperAdmin(req,res))return;
  const name=cleanText(req.body.name,80),phone=cleanText(req.body.phone,20),password=typeof req.body.password==='string'?req.body.password:'';
- const permissions=Array.isArray(req.body.permissions)?[...new Set(req.body.permissions.map(x=>String(x)))]:[];
  if(!name||!phone||!/^\d{6}$/.test(password))throw new Error('Enter the staff name, mobile number and an exactly 6-digit numeric password');
- if(!permissions.length||permissions.some(x=>!ADMIN_PERMISSIONS.includes(x)))throw new Error('Choose one or more valid admin permissions');
+ const {permissions,template}=resolvePermissions(req.body); // a role template (Support staff / Finance staff) or a custom list
  if(await User.findOne({phone}))throw new Error('This phone number is already registered');
- const user=await User.create({name,phone,city:'all',role:'admin',verified:true,adminPermissions:permissions,password:await bcrypt.hash(password,12)});
- res.status(201).json({id:user._id,name:user.name,phone:user.phone,adminPermissions:user.adminPermissions});
+ const user=await User.create({name,phone,city:'all',role:'admin',verified:true,adminPermissions:permissions,adminRoleTemplate:template,password:await bcrypt.hash(password,12)});
+ res.status(201).json({id:user._id,name:user.name,phone:user.phone,adminPermissions:user.adminPermissions,adminRoleTemplate:user.adminRoleTemplate});
 }));
 app.patch('/api/admin/staff/:id',auth('admin'),wrap(async(req,res)=>{
  if(!requireSuperAdmin(req,res))return;
  if(!mongoose.isValidObjectId(req.params.id))throw new Error('Invalid admin staff account');
- const permissions=Array.isArray(req.body.permissions)?[...new Set(req.body.permissions.map(x=>String(x)))]:[];
- if(!permissions.length||permissions.some(x=>!ADMIN_PERMISSIONS.includes(x)))throw new Error('Choose one or more valid admin permissions');
- const user=await User.findOneAndUpdate({_id:req.params.id,role:'admin',adminPermissions:{$exists:true}},{$set:{adminPermissions:permissions}},{new:true});
+ const {permissions,template}=resolvePermissions(req.body);
+ const user=await User.findOneAndUpdate({_id:req.params.id,role:'admin',adminPermissions:{$exists:true}},{$set:{adminPermissions:permissions,adminRoleTemplate:template}},{new:true});
  if(!user)throw new Error('Admin staff account not found');
- res.json({id:user._id,name:user.name,phone:user.phone,adminPermissions:user.adminPermissions});
+ res.json({id:user._id,name:user.name,phone:user.phone,adminPermissions:user.adminPermissions,adminRoleTemplate:user.adminRoleTemplate});
 }));
 
 // ---------- Start ----------

@@ -35,10 +35,22 @@ const clean = (v) => String(v == null ? '' : v).trim();
 const company = {
   legalName: clean(cfg.company?.legalName),
   address: Object.fromEntries(['line1', 'line2', 'city', 'state', 'pincode'].map((k) => [k, clean(cfg.company?.address?.[k])])),
+  addresses: (cfg.company?.addresses || []).map((a) => ({
+    label: clean(a.label),
+    line1: clean(a.line1),
+    line2: clean(a.line2),
+    city: clean(a.city),
+    state: clean(a.state),
+    pincode: clean(a.pincode),
+    country: clean(a.country),
+  })).filter((a) => a.line1 || a.city),
   registrations: (cfg.company?.registrations || []).map((r) => ({ label: clean(r.label), value: clean(r.value) })).filter((r) => r.label && r.value),
 };
-const addressLine = [company.address.line1, company.address.line2, company.address.city, company.address.state, company.address.pincode].filter(Boolean).join(', ');
-const hasAddress = !!(company.address.line1 && company.address.city && company.address.state && company.address.pincode);
+const formatAddr = (a) => [a.line1, a.line2, a.city, a.state, a.pincode, a.country].filter(Boolean).join(', ');
+const addressLine = company.addresses.length
+  ? company.addresses.map(formatAddr).join(' · ')
+  : [company.address.line1, company.address.line2, company.address.city, company.address.state, company.address.pincode].filter(Boolean).join(', ');
+const hasAddress = company.addresses.length > 0 || !!(company.address.line1 && company.address.city && company.address.state && company.address.pincode);
 const SERVICE_LIST = [
   ['Queue & token assistance', 'Queue support, token collection and updates when your turn is near.'],
   ['Medical report collection', 'Help collecting diagnostic and lab reports and delivering them to you.'],
@@ -90,7 +102,23 @@ function jsonLd(slug, title, description) {
     ],
   };
   if (company.legalName) business.legalName = company.legalName;
-  if (hasAddress) business.address = { '@type': 'PostalAddress', streetAddress: [company.address.line1, company.address.line2].filter(Boolean).join(', '), addressLocality: company.address.city, addressRegion: company.address.state, postalCode: company.address.pincode, addressCountry: 'IN' };
+  if (hasAddress) {
+    const primary = company.addresses.find((a) => /india/i.test(a.country || '')) || company.addresses[0] || {
+      line1: company.address.line1, line2: company.address.line2, city: company.address.city,
+      state: company.address.state, pincode: company.address.pincode, country: 'India'
+    };
+    let countryCode = 'IN';
+    if (/united states|usa|us\b/i.test(primary.country || '')) countryCode = 'US';
+    else if (/india/i.test(primary.country || '')) countryCode = 'IN';
+    business.address = {
+      '@type': 'PostalAddress',
+      streetAddress: [primary.line1, primary.line2].filter(Boolean).join(', '),
+      addressLocality: primary.city,
+      addressRegion: primary.state,
+      postalCode: primary.pincode,
+      addressCountry: countryCode,
+    };
+  }
   const social = (cfg.social || []).map(clean).filter(Boolean);
   if (social.length) business.sameAs = social;
   // Deliberately no aggregateRating / review markup: only add it from real, consented review data.
@@ -106,7 +134,14 @@ const escHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').re
 function companyBlock() {
   const rows = [];
   if (company.legalName) rows.push(`<p><b>${escHtml(company.legalName)}</b></p>`);
-  if (addressLine) rows.push(`<p>Address: ${escHtml(addressLine)}</p>`);
+  if (company.addresses.length) {
+    for (const a of company.addresses) {
+      const line = formatAddr(a);
+      if (line) rows.push(`<p>${a.label ? escHtml(a.label) + ': ' : ''}${escHtml(line)}</p>`);
+    }
+  } else if (addressLine) {
+    rows.push(`<p>Address: ${escHtml(addressLine)}</p>`);
+  }
   if (company.registrations.length) rows.push(`<p>${company.registrations.map((r) => `${escHtml(r.label)}: ${escHtml(r.value)}`).join(' · ')}</p>`);
   return rows.length ? `<div class="footer-company" aria-label="Company details">${rows.join('')}</div>` : '';
 }
