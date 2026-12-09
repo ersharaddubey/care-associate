@@ -38,56 +38,50 @@
       more.addEventListener('click', (e) => { if (e.target.closest('a')) more.open = false; });
     }
 
-    // Price calculator: service -> hours -> pickup/drop -> total. All amounts come from the server's /api/price.
+    // Price calculator: service -> hours -> pickup/drop -> total. 
     const calc = document.getElementById('priceCalc');
     if (calc) {
       const $ = (id) => document.getElementById(id);
       const service = $('calcService'), mode = $('calcMode'), hours = $('calcHours'), start = $('calcStart'), pickup = $('calcPickup');
       const modeWrap = $('calcModeWrap'), hoursWrap = $('calcHoursWrap'), startWrap = $('calcStartWrap');
-      const lines = $('calcLines'), totalEl = $('calcTotal'), note = $('calcNote');
-      const defaultNote = note.textContent;
+      const lines = $('calcLines'), totalEl = $('calcTotal');
       for (let h = 1; h <= 12; h++) { const o = document.createElement('option'); o.value = String(h); o.textContent = h + (h === 1 ? ' hour' : ' hours'); hours.append(o); }
       hours.value = '2';
       const rupee = (n) => '₹' + Number(n || 0).toLocaleString('en-IN');
-      const pad = (n) => String(n).padStart(2, '0');
-      // Wall-clock time without a timezone: the server prices day/night in Asia/Kolkata.
-      const wall = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':00';
       const addLine = (label, amount) => { const row = document.createElement('div'); const a = document.createElement('span'); a.textContent = label; const b = document.createElement('span'); b.textContent = amount; row.append(a, b); lines.append(row); };
-      let seq = 0;
-      const update = async () => {
+      // Calculated in the browser so the total never depends on the network. Same rules as server/pricing.js;
+      // live rates replace these defaults when /api/pricing responds. Checkout is still priced by the server.
+      let rates = { dayRate: 150, nightRate: 200, tokenBase: 250, dayStartHour: 6, nightStartHour: 20, pickupDropFee: 500 };
+      const update = () => {
         const isQueue = service.value === 'queue';
         modeWrap.hidden = !isQueue;
         const token = isQueue && mode.value === 'token';
         hoursWrap.hidden = token; startWrap.hidden = token;
-        const body = { bookingType: token ? 'token' : 'hourly', pickupDrop: pickup.checked };
-        if (!token) {
-          const [hh, mm] = (start.value || '10:00').split(':').map(Number);
-          const s0 = new Date(); s0.setHours(hh, mm, 0, 0);
-          body.startTime = wall(s0); body.endTime = wall(new Date(s0.getTime() + Number(hours.value) * 3600000));
-        }
-        const mine = ++seq;
-        try {
-          const r = await fetch(apiBase + '/api/price', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-          const d = await r.json().catch(() => ({}));
-          if (mine !== seq) return;
-          if (!r.ok) throw new Error(d.error || 'Price could not be calculated.');
-          lines.replaceChildren();
-          if (d.bookingType === 'token') addLine('Queue token (flat fee)', rupee(d.baseAmount));
-          else {
-            if (d.dayHours) addLine('Day rate · ' + d.dayHours + ' h × ' + rupee(d.dayRate), rupee(d.dayHours * d.dayRate));
-            if (d.nightHours) addLine('Night rate · ' + d.nightHours + ' h × ' + rupee(d.nightRate), rupee(d.nightHours * d.nightRate));
+        lines.replaceChildren();
+        let total = 0;
+        if (token) {
+          total = rates.tokenBase;
+          addLine('Queue token (flat fee)', rupee(rates.tokenBase));
+        } else {
+          const startHour = Number((start.value || '10:00').split(':')[0]);
+          let day = 0, night = 0;
+          for (let i = 0; i < Number(hours.value); i++) {
+            const h = (startHour + i) % 24;
+            if (h >= rates.nightStartHour || h < rates.dayStartHour) night++; else day++;
           }
-          if (d.pickupDropFee) addLine('Pickup & drop', rupee(d.pickupDropFee));
-          totalEl.textContent = rupee(d.totalWithAddons);
-          note.textContent = defaultNote; note.classList.remove('calc-error');
-        } catch (err) {
-          if (mine !== seq) return;
-          lines.replaceChildren(); totalEl.textContent = '—';
-          note.textContent = (err && err.message) || 'Price could not be calculated right now.'; note.classList.add('calc-error');
+          if (day) addLine('Day rate · ' + day + ' h × ' + rupee(rates.dayRate), rupee(day * rates.dayRate));
+          if (night) addLine('Night rate · ' + night + ' h × ' + rupee(rates.nightRate), rupee(night * rates.nightRate));
+          total = day * rates.dayRate + night * rates.nightRate;
         }
+        if (pickup.checked) { total += rates.pickupDropFee; addLine('Pickup & drop', rupee(rates.pickupDropFee)); }
+        totalEl.textContent = rupee(total);
       };
-      [service, mode, hours, start, pickup].forEach((el) => el.addEventListener('change', update));
+      [service, mode, hours, start, pickup].forEach((el) => { el.addEventListener('input', update); el.addEventListener('change', update); });
       update();
+      fetch(apiBase + '/api/pricing').then((r) => (r.ok ? r.json() : null)).then((d) => {
+        if (!d || !Object.keys(rates).every((k) => Number.isFinite(d[k]))) return;
+        rates = d; update();
+      }).catch(() => {});
     }
 
 
