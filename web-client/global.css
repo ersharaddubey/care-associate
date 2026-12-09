@@ -2918,3 +2918,35 @@ button,input,textarea,select{font:inherit}
 .proof-item b{display:block;color:var(--navy);font-size:1.45rem;line-height:1.15}
 .proof-item span:not(.proof-ico){color:var(--muted);font-size:.92rem}
 .proof-note{margin:12px 2px 0;color:var(--muted);font-size:.86rem}
+
+
+/* Footer structure: clear navigation, company address and a dedicated legal baseline. */
+.sitefoot .footgrid{grid-template-columns:1.2fr repeat(4,minmax(0,1fr));gap:18px;align-items:stretch}
+.sitefoot .footgrid>div{min-width:0}
+.sitefoot .footnav a{overflow-wrap:anywhere}
+.sitefoot .footer-company{
+  align-content:start;gap:10px;padding:24px;border:1px solid rgba(255,255,255,.2);
+  border-radius:22px;background:rgba(255,255,255,.085);text-align:left;
+  box-shadow:0 18px 44px rgba(0,12,24,.18),inset 0 1px 0 rgba(255,255,255,.14);
+  backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);
+  overflow-wrap:anywhere
+}
+.sitefoot .footer-company::before{
+  content:"Company & address";display:block;margin:2px 0 6px;color:#a8f2e0;
+  font-size:.76rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase
+}
+.sitefoot .footer-company p{max-width:none;margin:0;color:#d8eaf2;font-size:.84rem;line-height:1.65}
+.sitefoot .footer-company p:first-of-type b{color:#fff;font-size:1rem}
+.sitefoot .footer-bottom{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:24px;padding-top:20px;border-top:1px solid rgba(255,255,255,.2)}
+.sitefoot .footer-legal{justify-content:flex-start;gap:10px 20px}
+.sitefoot .copyright{display:flex;justify-content:flex-end;gap:6px 18px;flex-wrap:wrap;text-align:right}
+@media(max-width:1100px){.sitefoot .footgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+@media(max-width:700px){
+  .sitefoot .footgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .sitefoot .footbrand,.sitefoot .footer-company{grid-column:1/-1}
+  .sitefoot .footgrid>div{padding:18px}
+  .sitefoot .footer-company{text-align:left}
+  .sitefoot .footer-bottom{align-items:flex-start;flex-direction:column;gap:12px}
+  .sitefoot .copyright{text-align:left;justify-content:flex-start;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){.sitefoot .footer-company{backdrop-filter:none;-webkit-backdrop-filter:none}}
