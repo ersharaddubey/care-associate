@@ -14,7 +14,7 @@ on:
       - '.github/workflows/mobile-check.yml'
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   server-tests:
@@ -52,17 +52,6 @@ jobs:
           cache-dependency-path: mobile-app/package-lock.json
       - name: Install dependencies and refresh lockfile
         run: npm install
-      - name: Commit the regenerated lockfile on main
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        working-directory: .
-        run: |
-          if ! git diff --quiet -- mobile-app/package-lock.json; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add mobile-app/package-lock.json
-            git commit -m "chore(mobile): sync npm lockfile"
-            git push origin HEAD:main
-          fi
       - name: Check Expo package compatibility
         run: npx expo install --check
       - name: Generate Android native project

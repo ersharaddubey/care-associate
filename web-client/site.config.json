@@ -4,10 +4,36 @@
   "ogImage": "/og-image.png",
   "googleSiteVerification": "",
   "company": {
-    "legalName": "",
-    "address": { "line1": "", "line2": "", "city": "", "state": "", "pincode": "" },
+    "legalName": "Somyalaya LLP",
+    "address": {
+      "line1": "No. 42, 3rd Floor, 100 Feet Road",
+      "line2": "Indiranagar",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "pincode": "560038"
+    },
+    "addresses": [
+      {
+        "label": "India office",
+        "line1": "No. 42, 3rd Floor, 100 Feet Road",
+        "line2": "Indiranagar",
+        "city": "Bengaluru",
+        "state": "Karnataka",
+        "pincode": "560038",
+        "country": "India"
+      },
+      {
+        "label": "United States office",
+        "line1": "Jericho Ct",
+        "line2": "",
+        "city": "Richland",
+        "state": "WA",
+        "pincode": "99352",
+        "country": "United States"
+      }
+    ],
     "registrations": [
-      { "label": "", "value": "" }
+      { "label": "LLP", "value": "Somyalaya LLP" }
     ]
   },
   "social": []

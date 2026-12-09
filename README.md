@@ -4,20 +4,24 @@ Care Associate helps patients arrange practical assistance during hospital visit
 
 ## Project structure
 
-- `care-associate/` — Expo / React Native mobile app
-- `care-associate-server/` — Express API, MongoDB models and pricing logic
+- `mobile-app/` — Expo / React Native mobile app
+  - `mobile-app/components/` — shared UI (CoachMark, BookingStepper, EmptyState, Phase3 tools)
+  - Note: `App.js` is still a large monolith; gradual split into `patient/`, `helper/`, `admin/` is planned (see FEATURE_ROADMAP Phase G).
+- `server/` — Express API, MongoDB models and pricing logic
+- `web-client/` — public website, `/dashboard/` (patient / associate) and `/admin/` console
+- `docs/` — legal pages and release checklists
 
 ## Run locally
 
 ### 1. Start the API
 
 ```bash
-cd care-associate-server
+cd server
 npm install
 cp .env.example .env
 ```
 
-Edit `care-associate-server/.env` and set:
+Edit `server/.env` and set:
 
 - `MONGO_URI` — your MongoDB connection string
 - `JWT_SECRET` — a unique random secret with at least 32 characters
@@ -45,7 +49,7 @@ On the first successful start, the API creates the administrator account if that
 Open a second terminal:
 
 ```bash
-cd care-associate
+cd mobile-app
 npm install
 npx expo start -c
 ```
@@ -57,7 +61,33 @@ npx expo prebuild
 npx expo run:android
 ```
 
-Use a physical Android device or emulator. The app uses port 5001 by default; if you change `PORT`, update `API_PORT` near the top of `care-associate/App.js`.
+Use a physical Android device or emulator. The deployed API URL is set via `expo.extra.apiUrl` in `app.json` or `EXPO_PUBLIC_API_URL` at build time. For local development set `EXPO_PUBLIC_API_URL=http://YOUR_LAN_IP:PORT`.
+
+## Simple dashboard (show only what the user needs)
+
+Users no longer see every tab. On first login a patient picks what they need help with (token, reports, companion, medicine, admission, insurance, other) and the menu shows only the matching features.
+
+- Rules live in `server/tabs.js` (`visibleFeatures`). The API returns `needs`, `uiMode` (`simple` or `full`), `onboarded` and `visibleFeatures` in `GET /api/me`; `PUT /api/me/preferences` saves them.
+- Always visible to patients: Book, My bookings, Emergency, Alerts, Profile, Help. Family, Documents and Visit appear only for the services that use them. Rewards, Donate and Safety stay under "Aur features" (Overview on the website, Profile in the app).
+- **Care Associates** start with only four tabs: Jobs, My jobs, Profile, Support (plus the Overview home). More unlock as they progress (`helperState` in `server/tabs.js`): Documents and Training after the first day or on admin approval; Earnings, Availability and Visit on approval. Training disappears once every module is passed and moves into Performance. Tabs that are still locked show the reason under "Aur features".
+- Admins always see everything. Existing accounts stay on the full menu until they choose a simple one.
+- `GET /api/pricing` returns the live rate card used by the service pages and Help.
+
+## Associate panel
+
+- **Jobs checklist:** before accepting, each job shows pass/fail for verified, available, city match (plus hospital coverage, leave, time clash) with a reason. `GET /api/bookings/:id/eligibility` (`server/eligibility.js`) uses the same rules as `POST /api/bookings/:id/accept`.
+- **Availability** (old "calendar"): one ON/OFF switch; leave dates are optional below it.
+- **Earnings** spells out the commission: percent, ₹ deducted per booking, refunds and net. The percent comes from the server's `PLATFORM_COMMISSION_BPS` (`GET /api/helper/earnings` → `commission`). If it is not set the associate sees a plain "rate not set yet" message, never the variable name.
+- **Payout explainer:** payouts are not automatic. The admin transfers to the associate's UPI ID manually and records the reference. The page shows payable / pending / paid and the history. Optional `PAYOUT_SCHEDULE_NOTE` lets the owner state a timeline; without it the page says there is no fixed time.
+
+## Admin panel
+
+- Menu is grouped: **Operations** (Bookings, Approvals, Emergency, Users, Documents, Support, Callbacks, Reports), **Money** (Finance, Payouts, Wallet, Referrals), **Safety** (Incidents, Audit), **Settings** (Services, Staff, Diagnostics, Website content, View as, Tab usage, notifications). Groups collapse; staff only see tabs their permissions allow.
+- **Overview → "Aaj kya karna hai":** pending approvals, emergency requests, new tickets (+ incidents, documents, payouts, withdrawals, callbacks). `GET /api/admin/today`, limited to sections the admin may open.
+- **View as** (Settings): pick a real user or a sample profile (role, simple/full, needs, associate stage) and see their menu, including hidden and locked tabs. Preview only. `GET /api/admin/users/view-as`.
+- **Role templates** (`server/adminRoles.js`): *Support staff* and *Finance staff* are one-click bundles of the existing permission matrix; "Custom" still shows the matrix. Edit `ROLE_TEMPLATES` to change what they grant.
+- **Users & needs:** the Users tab filters by what patients asked for ("Token / Queue: 120"). `GET /api/admin/users?need=queue&role=patient&q=` and `GET /api/admin/users/needs-summary`.
+- **Tab usage:** the dashboard sends `POST /api/analytics/tab` when a tab opens. Only counts per tab / role / day (and a set of user ids for "unique users") are kept for 180 days; `GET /api/admin/analytics/tabs?days=30` shows opens per tab and flags tabs with zero use.
 
 ## Phase 1 safeguards
 
@@ -89,7 +119,7 @@ The mobile checkout uses Cashfree's native React Native SDK. Expo Go cannot load
 
 ## Phase 3: messaging, notifications and booking updates
 
-- Booking push alerts use Expo Push Service. From `care-associate/`, run `npx eas-cli@latest init`, copy the generated project ID into `expo.extra.eas.projectId` in `app.json`, and configure Android FCM v1 credentials in the EAS project before testing remote push notifications.
+- Booking push alerts use Expo Push Service. From `mobile-app/`, run `npx eas-cli@latest init`, copy the generated project ID into `expo.extra.eas.projectId` in `app.json`, and configure Android FCM v1 credentials in the EAS project before testing remote push notifications.
 - Chat is private to the Patient and assigned Care Associate for confirmed bookings. Messages are retained with the booking (latest 200) and the app refreshes the open chat periodically.
 - Call actions use the device dialer and the phone number already shared with the assigned booking participant.
 - The Care Associate can share an arrival ETA (1–600 minutes) before duty starts. This is a manually supplied estimate, not a route-calculated prediction.
@@ -99,7 +129,7 @@ The mobile checkout uses Cashfree's native React Native SDK. Expo Go cannot load
 After configuring the EAS project and credentials, install and generate a fresh native build (Expo Go does not support remote push delivery):
 
 ```bash
-cd care-associate
+cd mobile-app
 npm install
 npx expo prebuild
 npx expo run:android
@@ -126,7 +156,7 @@ Test with two separate accounts/devices: Patient and verified Care Associate. Ve
 - A paid booking can be repeated from booking history; service, hospital, city and details are prefilled, while the patient must choose a new date/time and complete a new Cashfree payment.
 - Emergency assistance requests are sent to administrator devices (when push notifications are configured) and can be acknowledged or closed in the admin panel. This is not an emergency dispatch service; call 112 in India for immediate danger or medical emergencies.
 - Patients and Care Associates can switch the saved app language between English and Hindi. The main navigation labels are localized; full-screen Hindi translation remains a follow-up item.
-- Configure the optional support phone in `care-associate/app.json` under `expo.extra.supportPhone` using an international-format number (for example `+91...`). Until a real number is configured, the app does not display a non-working call button.
+- Configure the optional support phone in `mobile-app/app.json` under `expo.extra.supportPhone` using an international-format number (for example `+91...`). Until a real number is configured, the app does not display a non-working call button.
 - Booking history remains available in My bookings; the Phase 4 PDF payment record endpoint is available to authorized booking participants.
 
 ## Phase 6: smart operations, safety and trust
@@ -142,7 +172,7 @@ Test with two separate accounts/devices: Patient and verified Care Associate. Ve
 
 ### Phase 6 API integration notes
 
-The Phase 6 server endpoints and mobile/admin screens are available in the `phase-6-smart-operations` branch. The patient booking flow matches associates by selected city and hospital coverage, booking-time availability and associate ratings. Device GPS and live location are not used. Patient reviews, incident reports, admin incident handling, suspension, payout reconciliation and audit-log screens are wired into the app. Android build checks and real-device workflow testing are still required before production release.
+Phase 6 server endpoints and mobile/admin screens are merged into `main` (city/hospital matching; no device GPS). The patient booking flow matches associates by selected city and hospital coverage, booking-time availability and associate ratings. **Decision (closed):** device GPS and live location are not used (website Permissions-Policy `geolocation=()`, Android location permissions blocked in app.json, no location SDK). Matching is city + hospital coverage + availability only. Patient reviews, incident reports, admin incident handling, suspension, payout reconciliation and audit-log screens are wired into the app. Android build checks and real-device workflow testing are still required before production release.
 
 ## Website, dashboard and admin console (`web-client/`)
 
@@ -167,3 +197,8 @@ Use the primary admin mobile number and password (`ADMIN_PHONE` / `ADMIN_PASSWOR
 - Page templates: `web-client/templates/`. After changing them run `node web-client/tools/render-pages.mjs` (or the full build) and commit the regenerated `web-client/home.html`, `web-client/pages/**` and `web-client/content.default.json`.
 - Default slides: `web-client/tools/slides.defaults.json`, slide art: `web-client/assets/slides/`.
 - If the API lives on another URL, set `VITE_API_URL` in the website's Vercel project.
+
+
+## Archived mobile patch files
+
+Obsolete one-off patch scripts (`bookingCta.js`, `THEME_SOFT_GLASS.md`, etc.) live under `docs/archive/mobile-patches/`. Do not re-apply them.
