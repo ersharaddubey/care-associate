@@ -2839,3 +2839,82 @@ button,input,textarea,select{font:inherit}
   .sitehead .menu{display:none!important}
   .sitehead .navlinks{display:flex!important;position:static;max-height:none;overflow:visible}
 }
+
+/* ---------- Header "More" menu ---------- */
+.navlinks .nav-more{position:relative}
+.navlinks .nav-more>summary{display:inline-flex;align-items:center;gap:6px;padding:10px 12px;border-radius:10px;font-size:14px;font-weight:650;color:#19465d;cursor:pointer;list-style:none;user-select:none}
+.navlinks .nav-more>summary::-webkit-details-marker{display:none}
+.navlinks .nav-more>summary::after{content:"";width:7px;height:7px;margin-top:-3px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}
+.navlinks .nav-more[open]>summary::after{margin-top:3px;transform:rotate(-135deg)}
+.navlinks .nav-more>summary:hover,.navlinks .nav-more[open]>summary{background:rgba(216,237,243,.72);color:#0d6870}
+.navlinks .nav-more>summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.navlinks .nav-more-menu{display:flex;flex-direction:column;gap:2px;padding:4px 0 4px 14px}
+@media(min-width:1321px){
+  .navlinks .nav-more-menu{position:absolute;top:calc(100% + 8px);left:0;min-width:200px;padding:8px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);z-index:60}
+  .navlinks .nav-more-menu a{padding:10px 12px}
+}
+
+/* ---------- Ambulance card ---------- */
+.ambulance-strip{padding:26px 0 6px}
+.ambulance-card{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:20px;padding:22px 26px;background:var(--danger-soft);border:1px solid #f0c4c4;border-left:6px solid var(--danger);border-radius:18px;box-shadow:0 8px 22px rgba(185,28,28,.07)}
+.ambulance-icon{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:#fff;color:var(--danger);border:1px solid #f0c4c4}
+.ambulance-icon .icon{width:26px;height:26px}
+.ambulance-text h2{margin:0 0 6px;font-size:1.35rem;color:#7f1d1d}
+.ambulance-text p{margin:0;color:#5b2323;font-size:1rem;line-height:1.55}
+.ambulance-text a{color:#991b1b;font-weight:800}
+.ambulance-text .ambulance-112{margin-top:6px;font-weight:700}
+.ambulance-call{background:var(--danger)!important;border-color:var(--danger)!important;color:#fff!important;white-space:nowrap;box-shadow:none!important}
+.ambulance-call:hover{background:#991b1b!important;border-color:#991b1b!important}
+@media(max-width:760px){.ambulance-card{grid-template-columns:1fr;gap:14px;padding:20px}.ambulance-call{justify-content:center;width:100%}}
+
+/* ---------- Price calculator ---------- */
+.price-calc{margin:34px auto 0;max-width:860px;padding:clamp(20px,3vw,32px);background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-sm)}
+.price-calc h3{margin:0 0 18px;font-size:1.3rem;color:var(--navy)}
+.calc-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.calc-field label{display:block;margin:0 0 7px;color:var(--navy);font-weight:750;font-size:.95rem}
+.calc-field select,.calc-field input[type=time]{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff;color:var(--ink)}
+.calc-field select:focus-visible,.calc-field input:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+.calc-check{grid-column:1/-1}
+.calc-check .consent-row{margin:0;cursor:pointer;font-weight:650}
+.calc-result{margin-top:22px;padding-top:20px;border-top:1px dashed var(--line)}
+.calc-lines{display:grid;gap:8px;color:var(--muted);font-size:.97rem}
+.calc-lines div{display:flex;justify-content:space-between;gap:12px}
+.calc-total{display:flex;align-items:baseline;justify-content:space-between;margin:14px 0 6px;padding:14px 16px;background:var(--teal-soft);border-radius:12px;color:var(--navy);font-weight:750}
+.calc-total b{font-size:1.7rem}
+.calc-note{margin:8px 0 16px;color:var(--muted);font-size:.9rem}
+.calc-error{color:var(--danger)}
+.price-calc [hidden]{display:none!important}
+@media(max-width:640px){.calc-form{grid-template-columns:1fr}}
+
+/* ---------- Hospital finder: city chips + request form ---------- */
+.city-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.city-chip{min-height:40px!important;padding:8px 16px;border:1px solid #b7cfe2;border-radius:999px;background:#fff;color:var(--blue);font:inherit;font-weight:700;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.city-chip:hover{background:var(--sky)}
+.city-chip.is-active,.city-chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.city-chip:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.hospital-request{max-width:760px;margin:22px 0 0;padding:26px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-sm)}
+.hospital-request h3{margin:0 0 6px;color:var(--navy)}
+.hospital-request>p{margin:0 0 16px;color:var(--muted)}
+.hospital-request .callback-form{display:grid;gap:4px}
+.hospital-request .callback-form input{width:100%;min-height:48px;margin-bottom:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font:inherit}
+.hospital-request .callback-form .btn{justify-self:start;margin-top:6px}
+
+/* ---------- Homepage: lower, lighter "extras" cards ---------- */
+.home-community{padding:56px 0 60px}
+.home-community-card{min-height:230px}
+.home-community-heading h2{font-size:clamp(1.6rem,3vw,2.2rem)}
+
+/* ---------- Footer company details ---------- */
+.footer-company{display:grid;gap:4px;padding:14px 0;border-top:1px solid rgba(255,255,255,.14);color:#c5d6e4;font-size:.88rem;line-height:1.6;text-align:center}
+.footer-company p{margin:0}
+.footer-company b{color:#fff}
+
+/* ---------- Proof numbers (only shown when real data exists) ---------- */
+.proof{padding:26px 0 4px}
+.proof[hidden]{display:none!important}
+.proof-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:0;padding:0;list-style:none}
+.proof-item{display:flex;align-items:center;gap:14px;padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-sm)}
+.proof-ico{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:14px;background:var(--teal-soft);color:var(--blue)}
+.proof-item b{display:block;color:var(--navy);font-size:1.45rem;line-height:1.15}
+.proof-item span:not(.proof-ico){color:var(--muted);font-size:.92rem}
+.proof-note{margin:12px 2px 0;color:var(--muted);font-size:.86rem}

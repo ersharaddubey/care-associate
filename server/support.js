@@ -1,9 +1,10 @@
 const mongoose = require('mongoose');
 const { SupportTicket, User, Notification } = require('./models');
+const { sendError } = require('./errors');
 
 const clean = (value, max) => String(value ?? '').trim().slice(0, max);
 const validId = value => mongoose.isValidObjectId(value);
-const safe = fn => (req, res) => Promise.resolve(fn(req, res)).catch(error => res.status(400).json({ error: error.message }));
+const safe = fn => (req, res) => Promise.resolve(fn(req, res)).catch(error => sendError(res, error));
 
 function mountSupportRoutes(app, auth) {
   app.get('/api/support/tickets', auth('patient', 'helper'), safe(async (req, res) => {

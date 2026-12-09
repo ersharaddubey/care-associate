@@ -13,7 +13,7 @@ node tools/render-pages.mjs
 rm -rf "$DIST"
 mkdir -p "$DIST"
 cp home.html "$DIST/index.html"
-cp icon.svg favicon.svg global.css site.js slider-dots-fix.css theme-polish.css "$DIST/"
+cp icon.svg favicon.svg og-image.png robots.txt sitemap.xml global.css site.js slider-dots-fix.css theme-polish.css "$DIST/"
 cp -R pages/* "$DIST/"
 cp privacy-policy.html terms.html refund-cancellation.html "$DIST/"
 cp content.default.json "$DIST/content.json"

@@ -1,8 +1,9 @@
 const mongoose = require('mongoose');
 const { User, Booking, Review, IncidentReport, Payout, AuditLog } = require('./models');
+const { sendError } = require('./errors');
 const { financialBreakdown } = require('./phase4');
 
-const safe = fn => (req,res,next) => Promise.resolve(fn(req,res,next)).catch(e => res.status(400).json({error:e.message}));
+const safe = fn => (req,res,next) => Promise.resolve(fn(req,res,next)).catch(e => sendError(res,e));
 const clean = (v, n) => String(v ?? '').trim().slice(0, n);
 const money = v => Math.round((Number(v) + Number.EPSILON) * 100) / 100;
 

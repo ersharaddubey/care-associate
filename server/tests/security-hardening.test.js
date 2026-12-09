@@ -1,0 +1,85 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+process.env.JWT_SECRET=process.env.JWT_SECRET||'x'.repeat(40);
+const jwt=require('jsonwebtoken');
+const {adminPasswordIsStrong}=require('../adminAuth');
+const {createCashfreeOrder}=require('../cashfree');
+const fs=require('node:fs');
+const path=require('node:path');
+const src=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');
+
+test('admin password must be 12+ characters and not digits only',()=>{
+ assert.equal(adminPasswordIsStrong('123456'),false);
+ assert.equal(adminPasswordIsStrong('123456789012'),false);
+ assert.equal(adminPasswordIsStrong('short-Pw1!'),false);
+ assert.equal(adminPasswordIsStrong('Correct-horse-battery-9'),true);
+});
+
+test('admin sessions last 1-2 days, others 30 days',()=>{
+ const index=src('index.js');
+ assert.match(index,/Math\.min\(2, Math\.max\(1/);
+ assert.match(index,/u\.role === 'admin' \? `\$\{adminTokenDays\(\)\}d` : '30d'/);
+});
+
+test('admin login no longer returns a token before the emailed code is verified',()=>{
+ const index=src('index.js');
+ assert.match(index,/startAdminOtp\(user\)/);
+ assert.match(index,/\/api\/auth\/admin\/verify/);
+});
+
+test('a user cannot apply their own personal coupon',()=>{
+ assert.match(src('index.js'),/personalOwner\._id\)===String\(req\.user\._id\)\)throw/);
+});
+
+test('referral reward is not credited at registration, only after first completed booking',()=>{
+ assert.doesNotMatch(src('emailAuth.js'),/referralRewardBalance: 25/);
+ assert.doesNotMatch(src('index.js'),/referralRewardBalance:25\}\}\);\n\}\n  res\.json/);
+ assert.match(src('index.js'),/creditReferralReward\(b\)/);
+});
+
+test('reviewer bypass is disabled in production unless explicitly allowed, and never grants admin',()=>{
+ const e=src('emailAuth.js');
+ assert.match(e,/NODE_ENV === 'production' && String\(process\.env\.REVIEWER_ALLOW_IN_PRODUCTION/);
+ assert.doesNotMatch(e,/\['patient', 'helper', 'admin'\]/);
+});
+
+test('Cashfree order creation requires WEB_APP_URL and has no default domain',async()=>{
+ const old=process.env.WEB_APP_URL;delete process.env.WEB_APP_URL;
+ process.env.CASHFREE_CLIENT_ID='a';process.env.CASHFREE_CLIENT_SECRET='b';
+ await assert.rejects(()=>createCashfreeOrder({orderId:'o',amount:10,customerId:'c',customerPhone:'9999999999'}),/WEB_APP_URL/);
+ assert.doesNotMatch(src('cashfree.js'),/\|\|'https:\/\/care-associate-website/);
+ if(old)process.env.WEB_APP_URL=old;
+});
+
+test('CORS only allows configured origins',()=>{
+ process.env.NODE_ENV='production';process.env.WEB_APP_URL='https://careassociate.in';process.env.CORS_ORIGINS='https://admin.example.com';
+ const {allowedOrigins}=require('../cors');const o=allowedOrigins();
+ assert.ok(o.has('https://careassociate.in'));assert.ok(o.has('https://admin.example.com'));
+ assert.ok(!o.has('https://evil.example.com'));assert.ok(!o.has('http://localhost:5173'));
+ assert.doesNotMatch(src('index.js'),/app\.use\(cors\(\)\)/);
+});
+
+test('system errors are masked, validation errors pass through',()=>{
+ const {publicError}=require('../errors');
+ assert.equal(publicError(new Error('Invalid date or time')).message,'Invalid date or time');
+ const mongo=Object.assign(new Error('connect ECONNREFUSED 10.0.0.1:27017'),{name:'MongoNetworkError'});
+ assert.deepEqual(publicError(mongo),{status:500,message:'Something went wrong. Please try again.'});
+ assert.equal(publicError(new TypeError("Cannot read properties of undefined")).status,500);
+ assert.equal(publicError(Object.assign(new Error('E11000 dup key'),{code:11000})).status,409);
+ assert.equal(publicError(Object.assign(new Error('Cashfree error (401): secret'),{expose:false})).message,'Something went wrong. Please try again.');
+ assert.doesNotMatch(src('index.js'),/error: e\.message/);
+});
+
+test('minimum payable floor is enforced and configurable',()=>{
+ const {minPayable}=require('../pricing');
+ delete process.env.MIN_PAYABLE_AMOUNT;
+ assert.equal(minPayable(150),50);assert.equal(minPayable(30),30);
+ process.env.MIN_PAYABLE_AMOUNT='100';assert.equal(minPayable(150),100);delete process.env.MIN_PAYABLE_AMOUNT;
+ assert.doesNotMatch(src('index.js'),/Math\.max\(1,payable/);
+});
+
+test('website sends security headers on every route',()=>{
+ const v=JSON.parse(fs.readFileSync(path.join(__dirname,'..','..','vercel.json'),'utf8'));
+ const all=v.headers.find(h=>h.source==='/(.*)');const keys=all.headers.map(h=>h.key);
+ for(const k of ['X-Frame-Options','X-Content-Type-Options','Referrer-Policy','Strict-Transport-Security','Content-Security-Policy'])assert.ok(keys.includes(k),k);
+});

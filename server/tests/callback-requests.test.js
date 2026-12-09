@@ -18,3 +18,12 @@ test('callback request schema stores only the contact details and workflow statu
  assert.ok(CallbackRequest.schema.path('source'));
  assert.deepEqual(CallbackRequest.schema.path('status').enumValues,['pending','contacted','closed']);
 });
+
+test('hospital request route is mounted and the model stores the requested hospital',()=>{
+ assert.equal(has('post','/api/hospital-requests'),true);
+ assert.ok(CallbackRequest.schema.path('hospital'));
+});
+
+test('public stats route is mounted',()=>{
+ assert.equal(has('get','/api/public/stats'),true);
+});

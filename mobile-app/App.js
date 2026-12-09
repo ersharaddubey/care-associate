@@ -290,6 +290,7 @@ function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
   const [hospitalCoverage, setHospitalCoverage] = useState([{ hospital: '', city: '' }]);
   const [otp, setOtp] = useState('');
   const [otpSent, setOtpSent] = useState(false);
+  const [adminChallenge, setAdminChallenge] = useState('');
   const [photo, setPhoto] = useState(null);
   const [busy, setBusy] = useState(false);
   const set = (k) => (v) => setF({ ...f, [k]: v });
@@ -310,7 +311,8 @@ function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
 
   const submit = async () => {
     if (authType === 'admin') {
-      if (!f.phone.trim() || !/^\d{6}$/.test(f.password)) return notify('Enter the admin mobile number and 6-digit password.', true);
+      if (adminChallenge) { if (!/^\d{6}$/.test(otp)) return notify('Enter the 6-digit code sent to the admin email.', true); }
+      else if (!f.phone.trim() || f.password.length < 12) return notify('Enter the admin mobile number and your password (at least 12 characters).', true);
     } else {
       if (!f.email.trim()) return notify('Enter your email address.', true);
       if (mode === 'register') {
@@ -324,8 +326,15 @@ function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
     try {
       setBusy(true);
       if (authType === 'admin') {
-        const data = await api('/auth/login', 'POST', { phone: f.phone.trim(), password: f.password });
-        await finishLogin(data);
+        if (!adminChallenge) {
+          const step1 = await api('/auth/login', 'POST', { phone: f.phone.trim(), password: f.password });
+          if (step1.otpRequired) { setAdminChallenge(step1.challenge); setOtp(''); set('password')(''); notify(step1.message || 'Verification code sent to the admin email.'); }
+          else await finishLogin(step1);
+        } else {
+          const data = await api('/auth/admin/verify', 'POST', { challenge: adminChallenge, otp: otp.trim() });
+          setAdminChallenge('');
+          await finishLogin(data);
+        }
       } else if (!otpSent) {
         const result = await api('/auth/email/request', 'POST', { email: f.email.trim().toLowerCase(), purpose: mode });
         setOtpSent(true);
@@ -365,7 +374,7 @@ function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
             <View style={[s.chips,{marginBottom:14}]}><Chip label="Patient" on={f.role==='patient'} onPress={()=>setF({...f,role:'patient'})}/><Chip label="Care Associate" on={isAssoc} onPress={()=>setF({...f,role:'helper'})}/>{mode==='login'&&<Chip label="Admin" on={f.role==='admin'} onPress={()=>setF({...f,role:'admin'})}/>}</View>
             {mode==='register'&&<><Input placeholder="Full name" value={f.name} onChangeText={set('name')}/><Input placeholder="Mobile number" keyboardType="phone-pad" value={f.phone} onChangeText={set('phone')}/><Input placeholder="City" value={f.city} onChangeText={set('city')}/><Input placeholder="Referral code (optional)" autoCapitalize="characters" value={f.referralCode} onChangeText={set('referralCode')}/></>}
           </>}
-          {authType==='admin'?<><Input placeholder="Admin mobile number" keyboardType="phone-pad" value={f.phone} onChangeText={set('phone')}/><Input placeholder="6-digit admin password" secureTextEntry keyboardType="number-pad" maxLength={6} value={f.password} onChangeText={set('password')}/></>:<>
+          {authType==='admin'?<><Input placeholder="Admin mobile number" keyboardType="phone-pad" value={f.phone} onChangeText={set('phone')}/>{adminChallenge?<Input placeholder="6-digit code from admin email" keyboardType="number-pad" maxLength={6} value={otp} onChangeText={setOtp}/>:<Input placeholder="Admin password (12+ characters)" secureTextEntry autoCapitalize="none" autoCorrect={false} value={f.password} onChangeText={set('password')}/>}</>:<>
             <Text style={{color:C.text,fontSize:13,fontWeight:'800',marginTop:5}}>EMAIL ADDRESS</Text><Input placeholder="you@example.com" keyboardType="email-address" autoCapitalize="none" autoCorrect={false} value={f.email} onChangeText={set('email')} editable={!otpSent}/>
             {otpSent&&<><Text style={{color:C.text,fontSize:13,fontWeight:'800',marginTop:8}}>EMAIL VERIFICATION CODE</Text><Input placeholder="Enter 6-digit code" keyboardType="number-pad" maxLength={6} value={otp} onChangeText={setOtp}/></>}
             {mode==='register'&&isAssoc&&<>
@@ -376,9 +385,9 @@ function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
               <Text style={s.sec}>Identity verification</Text><Text style={s.muted}>Upload your masked Aadhaar card. Only the last 4 digits of the number should be visible.</Text>{photo&&<Image source={{uri:photo.uri}} style={s.preview} resizeMode="contain"/>}<Btn kind={photo?'alt':'primary'} title={photo?'Change photo':'Upload masked Aadhaar'} onPress={choose}/>
             </>}
           </>}
-          <View style={{marginTop:10}}><Btn title={busy?'Please wait...':authType==='admin'?'Sign in as admin':otpSent?'Verify code and continue':mode==='login'?'Send secure login code':'Send verification code'} disabled={busy} onPress={submit}/>
+          <View style={{marginTop:10}}><Btn title={busy?'Please wait...':authType==='admin'?(adminChallenge?'Verify code and sign in':'Continue'):otpSent?'Verify code and continue':mode==='login'?'Send secure login code':'Send verification code'} disabled={busy} onPress={submit}/>
             {authType==='email'&&<Btn kind="alt" title={otpSent?'Use a different email':mode==='login'?'New here? Create an account':'Already registered? Sign in'} onPress={otpSent?()=>{setOtpSent(false);setOtp('');}:switchMode}/>}
-            <Btn kind="alt" title={authType==='admin'?'Patient / Care Associate login':'Admin login'} onPress={()=>{setAuthType(authType==='admin'?'email':'admin');setMode('login');setOtpSent(false);setOtp('');}}/>
+            <Btn kind="alt" title={authType==='admin'?'Patient / Care Associate login':'Admin login'} onPress={()=>{setAuthType(authType==='admin'?'email':'admin');setMode('login');setOtpSent(false);setOtp('');setAdminChallenge('');}}/>
           </View>
           <View style={{borderTopWidth:1,borderTopColor:C.line,marginTop:16,paddingTop:14,alignItems:'center'}}><TouchableOpacity accessibilityRole="button" onPress={onClose} style={{padding:10}}><Text style={{color:C.p,fontSize:14,fontWeight:'800'}}>← Continue browsing as guest</Text></TouchableOpacity><Text style={{color:C.mute,fontSize:11,textAlign:'center'}}>Keep your account details secure. Care Associate provides non-medical assistance only.</Text></View>
         </View>

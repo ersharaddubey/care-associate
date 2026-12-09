@@ -14,7 +14,7 @@ This checklist separates repository/CI work from owner-controlled production set
 
 - [ ] Choose and configure a production API hosting provider and HTTPS domain.
 - [ ] Provision production MongoDB, restrict network access, enable backups and verify restore procedure.
-- [ ] Set production environment variables privately: `MONGO_URI`, a strong `JWT_SECRET`, `ADMIN_PHONE`, `ADMIN_PASSWORD`, and `PORT`. Never commit secrets.
+- [ ] Set production environment variables privately: `MONGO_URI`, a strong `JWT_SECRET`, `ADMIN_PHONE`, `ADMIN_PASSWORD` (12+ chars), `ADMIN_EMAIL` (admin OTP), `WEB_APP_URL` (your real domain) and `PORT`. Never commit secrets.
 - [ ] Confirm admin bootstrap access, password rotation and account recovery procedure.
 - [ ] Configure EAS project using `npx eas-cli@latest init`; add the generated project ID to `care-associate/app.json`.
 - [ ] Configure Android FCM v1 credentials in the EAS project and verify push delivery.
@@ -36,7 +36,10 @@ This checklist separates repository/CI work from owner-controlled production set
 - [ ] Publish a privacy policy that accurately describes identity documents, notifications, chat and retention.
 - [ ] Approve and implement an Aadhaar/identity-document retention, access, deletion and breach-response policy.
 - [ ] Approve complaint handling, incident escalation, suspension appeal and emergency escalation procedures.
-- [ ] Complete security review of authentication, admin authorization, upload access, rate limiting, logs, backups and production CORS.
+- [ ] Complete security review of authentication, admin authorization, upload access, rate limiting, logs and backups. (Production CORS is now allow-list based: set `CORS_ORIGINS` if you use extra domains.)
+- [ ] Transactional email: set `MAIL_PROVIDER`, API key and `MAIL_FROM` on your own domain; add SPF, DKIM and DMARC DNS records; send a test OTP.
+- [ ] Google Cloud Console > APIs & Services > Credentials: restrict the Android API key from `mobile-app/google-services.json` to package `com.careassociate.app` plus the release SHA-1 fingerprint, and limit it to the Firebase APIs in use.
+- [ ] Confirm `MIN_PAYABLE_AMOUNT` (default INR 50) is the business-approved minimum payable.
 - [ ] Complete business/legal review of patient and associate terms, consent language and service limitations.
 - [ ] Translate remaining screens and user-facing errors into Hindi if Hindi is advertised as a fully supported language.
 
@@ -57,3 +60,6 @@ This checklist separates repository/CI work from owner-controlled production set
 - A successful CI build does not replace real-device testing, policy approval or production security review.
 
 Do not mark owner-controlled or device-tested items complete until evidence is recorded.
+
+- [ ] In Vercel (API project) confirm `REVIEWER_ACCESS_ENABLED` is `false` or unset, and `REVIEWER_ALLOW_IN_PRODUCTION` is not `true`.
+- [ ] Confirm `WEB_APP_URL` is your real domain and a test payment returns to it.

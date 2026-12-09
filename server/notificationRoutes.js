@@ -1,7 +1,8 @@
 const mongoose = require('mongoose');
 const { Notification } = require('./models');
+const { sendError } = require('./errors');
 
-const safe = (fn) => (req, res) => Promise.resolve(fn(req, res)).catch((error) => res.status(400).json({ error: error.message }));
+const safe = (fn) => (req, res) => Promise.resolve(fn(req, res)).catch((error) => sendError(res, error));
 
 function mountNotificationRoutes(app, auth) {
   app.get('/api/notifications', auth('patient', 'helper', 'admin'), safe(async (req, res) => {

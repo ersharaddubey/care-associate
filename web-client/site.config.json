@@ -1,0 +1,14 @@
+{
+  "siteUrl": "https://careassociate.in",
+  "brandName": "Care Associate",
+  "ogImage": "/og-image.png",
+  "googleSiteVerification": "",
+  "company": {
+    "legalName": "",
+    "address": { "line1": "", "line2": "", "city": "", "state": "", "pincode": "" },
+    "registrations": [
+      { "label": "", "value": "" }
+    ]
+  },
+  "social": []
+}

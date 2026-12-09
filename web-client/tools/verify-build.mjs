@@ -18,7 +18,10 @@ const required = [
   'refund-cancellation.html',
   'features/index.html',
   'dashboard/index.html',
-  'admin/index.html'
+  'admin/index.html',
+  'robots.txt',
+  'sitemap.xml',
+  'og-image.png'
 ];
 const fail = (message) => { console.error('Build audit failed:', message); process.exitCode = 1; };
 for (const file of required) {
@@ -48,7 +51,7 @@ const checks = [
   ['separate Donate, Rewards and Referrals pages exist', ['donate/index.html','rewards/index.html','referrals/index.html'].every((p)=>fs.existsSync(path.join(root,p)))],
   ['terms explain ambulance arrangement', terms.includes('helps arrange ambulance service')],
   ['public feature directory hides internal Admin wording', !/\bAdmin\b/.test(features)],
-  ['organization structured data present', home.includes('"@type":"Organization"')],
+  ['business structured data present', home.includes('"@type":"LocalBusiness"')],
   ['homepage promotional slider is present', home.includes('data-slider="home"') && home.includes('slider-dots')],
   ['public sliders use data-image without inline CSS', (() => { const pages = required.filter((p) => !p.startsWith('dashboard/') && !p.startsWith('admin/') && !p.endsWith('.html') || ['index.html','services/index.html','safety/index.html','faq/index.html','contact/index.html','donate/index.html','rewards/index.html','referrals/index.html','how-it-works/index.html','features/index.html'].includes(p)); const html = pages.filter((p) => fs.existsSync(path.join(root, p))).map(read).join('\\n'); return /class="slide[^\"]*" data-image="/.test(html) && !/class="slide[^\"]*" style=/.test(html); })()],
   ['homepage keeps the booking steps section', home.includes('id="after-book"') && home.includes('What happens after you book')],
@@ -59,4 +62,26 @@ for (const [label, ok] of checks) {
   console.log((ok ? 'PASS ' : 'FAIL ') + label);
   if (!ok) process.exitCode = 1;
 }
+
+// ---- SEO checks: robots, sitemap, canonical, social image, structured data ----
+const sitemap = read('sitemap.xml');
+const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+const ldOf = (html) => { const m = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/); try { return m ? JSON.parse(m[1]) : null; } catch { return null; } };
+const publicPages = ['index.html', 'services/index.html', 'safety/index.html', 'faq/index.html', 'contact/index.html', 'donate/index.html', 'rewards/index.html', 'referrals/index.html', 'how-it-works/index.html', 'features/index.html', 'terms.html', 'privacy-policy.html', 'refund-cancellation.html'];
+const seoChecks = [
+  ['robots.txt points to the sitemap and blocks dashboard/admin', /Sitemap: https?:\/\/\S+\/sitemap\.xml/.test(read('robots.txt')) && /Disallow: \/admin\//.test(read('robots.txt')) && /Disallow: \/dashboard\//.test(read('robots.txt'))],
+  ['sitemap lists the homepage and no dashboard/admin URLs', sitemapUrls.some((u) => /^https?:\/\/[^/]+\/$/.test(u)) && !sitemapUrls.some((u) => /\/(dashboard|admin)\//.test(u))],
+  ['every sitemap URL exists in the build', sitemapUrls.every((u) => { const p = new URL(u).pathname; const f = p.endsWith('/') ? p + 'index.html' : p; return fs.existsSync(path.join(root, f.replace(/^\//, ''))); })],
+  ['public pages have canonical, og:image and valid LocalBusiness data', publicPages.every((f) => { const h = read(f); const ld = ldOf(h); return /<link rel="canonical" href="https?:\/\/[^"]+">/.test(h) && /<meta property="og:image" content="https?:\/\/[^"]+">/.test(h) && ld && ld['@graph'].some((n) => n['@type'] === 'LocalBusiness'); })],
+  ['homepage and services page carry Service data', ['index.html', 'services/index.html'].every((f) => ldOf(read(f))['@graph'].some((n) => n['@type'] === 'Service'))],
+  ['no invented ratings in structured data', !publicPages.some((f) => /aggregateRating|"Review"/.test(read(f)))],
+  ['dashboard is noindex and has no canonical', /name="robots" content="noindex/.test(read('dashboard/index.html')) && !/rel="canonical"/.test(read('dashboard/index.html'))],
+  ['proof section ships hidden until real data loads', /id="proof"[^>]*hidden/.test(home)]
+];
+for (const [label, ok] of seoChecks) {
+  console.log((ok ? 'PASS ' : 'FAIL ') + label);
+  if (!ok) process.exitCode = 1;
+}
+const companyFilled = /class="footer-company"/.test(home);
+console.log(companyFilled ? 'INFO footer shows company details' : 'WARN footer company name/address/registration are empty: fill web-client/site.config.json');
 if (!process.exitCode) console.log('Build audit passed: shared pages, ambulance copy, navigation and homepage checks are consistent.');

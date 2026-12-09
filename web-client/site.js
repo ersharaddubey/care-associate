@@ -20,20 +20,150 @@
     const apiBase=(window.CA_API||'https://server-beryl-three-35.vercel.app').replace(/\/$/,'');
     if(cityInput&&hospitalButton&&hospitalResults){
       let coveredHospitals=[];
-      const renderHospitals=()=>{const q=(hospitalSearch?.value||'').trim().toLowerCase();const matches=coveredHospitals.filter(x=>String(x.name||'').toLowerCase().includes(q));hospitalResults.replaceChildren();if(!matches.length){hospitalResults.textContent=coveredHospitals.length?'No hospital matches that search.':'No verified Care Associate coverage is currently listed for this city.';return}const list=document.createElement('div');list.className='hospital-result-list';matches.forEach(x=>{const card=document.createElement('article');card.className='hospital-result';const name=document.createElement('b');name.textContent=x.name;const link=document.createElement('a');link.className='btn secondary';link.href='/dashboard/?auth=login&next=book&city='+encodeURIComponent(cityInput.value.trim())+'&hospital='+encodeURIComponent(x.name);link.textContent='Book here';card.append(name,link);list.append(card)});hospitalResults.append(list)};
+      const renderHospitals=()=>{const q=(hospitalSearch?.value||'').trim().toLowerCase();const matches=coveredHospitals.filter(x=>String(x.name||'').toLowerCase().includes(q));hospitalResults.replaceChildren();if(!matches.length){hospitalResults.textContent=coveredHospitals.length?'No hospital matches that search.':'No verified Care Associate coverage is currently listed for this city. ';if(!coveredHospitals.length){const ask=document.createElement('a');ask.href='#hospital-request';ask.textContent='Request your hospital';hospitalResults.append(ask)}return}const list=document.createElement('div');list.className='hospital-result-list';matches.forEach(x=>{const card=document.createElement('article');card.className='hospital-result';const name=document.createElement('b');name.textContent=x.name;const link=document.createElement('a');link.className='btn secondary';link.href='/dashboard/?auth=login&next=book&city='+encodeURIComponent(cityInput.value.trim())+'&hospital='+encodeURIComponent(x.name);link.textContent='Book here';card.append(name,link);list.append(card)});hospitalResults.append(list)};
       const findHospitals=async()=>{const city=cityInput.value.trim();if(!city){hospitalResults.textContent='Enter your city to check current coverage.';cityInput.focus();return}hospitalResults.textContent='Checking verified hospital coverage…';try{const response=await fetch(apiBase+'/api/hospitals?city='+encodeURIComponent(city));if(!response.ok)throw new Error('Coverage could not be checked right now.');const data=await response.json();coveredHospitals=Array.isArray(data.items)?data.items:[];if(hospitalSuggestions){hospitalSuggestions.replaceChildren();coveredHospitals.forEach(x=>{const option=document.createElement('option');option.value=x.name;hospitalSuggestions.append(option)})}renderHospitals()}catch(error){hospitalResults.textContent=error.message||'Please call India Support to check availability.'}};
-      hospitalButton.addEventListener('click',findHospitals);cityInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();findHospitals()}});hospitalSearch?.addEventListener('input',renderHospitals);
+      hospitalButton.addEventListener('click',findHospitals);
+      const chips=[...document.querySelectorAll('.city-chip')];
+      const markChip=()=>{const v=cityInput.value.trim().toLowerCase();chips.forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.city.toLowerCase()===v)))};
+      chips.forEach(c=>c.addEventListener('click',()=>{cityInput.value=c.dataset.city;markChip();const hrCity=document.getElementById('hrCity');if(hrCity&&!hrCity.value.trim())hrCity.value=c.dataset.city;findHospitals()}));
+      cityInput.addEventListener('input',markChip);
+      cityInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();findHospitals()}});hospitalSearch?.addEventListener('input',renderHospitals);
+    }
+
+    // Header "More" menu: close on outside click, Escape, or choosing a link
+    const more = document.querySelector('.nav-more');
+    if (more) {
+      document.addEventListener('click', (e) => { if (more.open && !more.contains(e.target)) more.open = false; });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && more.open) { more.open = false; more.querySelector('summary').focus(); } });
+      more.addEventListener('click', (e) => { if (e.target.closest('a')) more.open = false; });
+    }
+
+    // Price calculator: service -> hours -> pickup/drop -> total. All amounts come from the server's /api/price.
+    const calc = document.getElementById('priceCalc');
+    if (calc) {
+      const $ = (id) => document.getElementById(id);
+      const service = $('calcService'), mode = $('calcMode'), hours = $('calcHours'), start = $('calcStart'), pickup = $('calcPickup');
+      const modeWrap = $('calcModeWrap'), hoursWrap = $('calcHoursWrap'), startWrap = $('calcStartWrap');
+      const lines = $('calcLines'), totalEl = $('calcTotal'), note = $('calcNote');
+      const defaultNote = note.textContent;
+      for (let h = 1; h <= 12; h++) { const o = document.createElement('option'); o.value = String(h); o.textContent = h + (h === 1 ? ' hour' : ' hours'); hours.append(o); }
+      hours.value = '2';
+      const rupee = (n) => '₹' + Number(n || 0).toLocaleString('en-IN');
+      const pad = (n) => String(n).padStart(2, '0');
+      // Wall-clock time without a timezone: the server prices day/night in Asia/Kolkata.
+      const wall = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':00';
+      const addLine = (label, amount) => { const row = document.createElement('div'); const a = document.createElement('span'); a.textContent = label; const b = document.createElement('span'); b.textContent = amount; row.append(a, b); lines.append(row); };
+      let seq = 0;
+      const update = async () => {
+        const isQueue = service.value === 'queue';
+        modeWrap.hidden = !isQueue;
+        const token = isQueue && mode.value === 'token';
+        hoursWrap.hidden = token; startWrap.hidden = token;
+        const body = { bookingType: token ? 'token' : 'hourly', pickupDrop: pickup.checked };
+        if (!token) {
+          const [hh, mm] = (start.value || '10:00').split(':').map(Number);
+          const s0 = new Date(); s0.setHours(hh, mm, 0, 0);
+          body.startTime = wall(s0); body.endTime = wall(new Date(s0.getTime() + Number(hours.value) * 3600000));
+        }
+        const mine = ++seq;
+        try {
+          const r = await fetch(apiBase + '/api/price', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+          const d = await r.json().catch(() => ({}));
+          if (mine !== seq) return;
+          if (!r.ok) throw new Error(d.error || 'Price could not be calculated.');
+          lines.replaceChildren();
+          if (d.bookingType === 'token') addLine('Queue token (flat fee)', rupee(d.baseAmount));
+          else {
+            if (d.dayHours) addLine('Day rate · ' + d.dayHours + ' h × ' + rupee(d.dayRate), rupee(d.dayHours * d.dayRate));
+            if (d.nightHours) addLine('Night rate · ' + d.nightHours + ' h × ' + rupee(d.nightRate), rupee(d.nightHours * d.nightRate));
+          }
+          if (d.pickupDropFee) addLine('Pickup & drop', rupee(d.pickupDropFee));
+          totalEl.textContent = rupee(d.totalWithAddons);
+          note.textContent = defaultNote; note.classList.remove('calc-error');
+        } catch (err) {
+          if (mine !== seq) return;
+          lines.replaceChildren(); totalEl.textContent = '—';
+          note.textContent = (err && err.message) || 'Price could not be calculated right now.'; note.classList.add('calc-error');
+        }
+      };
+      [service, mode, hours, start, pickup].forEach((el) => el.addEventListener('change', update));
+      update();
+    }
+
+
+    // Proof numbers: the section stays hidden unless the server returns real figures that passed its minimums.
+    const proof = document.getElementById('proof'), proofList = document.getElementById('proofList');
+    if (proof && proofList) {
+      fetch(apiBase + '/api/public/stats').then((r) => (r.ok ? r.json() : null)).then((d) => {
+        if (!d) return;
+        const items = [];
+        if (Number.isFinite(d.completedBookings)) items.push(['i-check', d.completedBookings.toLocaleString('en-IN'), d.completedBookings === 1 ? 'booking completed' : 'bookings completed']);
+        if (Number.isFinite(d.verifiedAssociates)) items.push(['i-shield', d.verifiedAssociates.toLocaleString('en-IN'), d.verifiedAssociates === 1 ? 'verified Care Associate' : 'verified Care Associates']);
+        if (d.reviews && Number.isFinite(d.reviews.average) && Number.isFinite(d.reviews.count)) items.push(['i-heart', d.reviews.average.toFixed(1) + ' / 5', 'average from ' + d.reviews.count.toLocaleString('en-IN') + ' patient reviews']);
+        if (!items.length) return;
+        proofList.replaceChildren();
+        items.forEach(([icon, num, label]) => {
+          const li = document.createElement('li'); li.className = 'proof-item';
+          const ico = document.createElement('span'); ico.className = 'proof-ico'; ico.setAttribute('aria-hidden', 'true');
+          const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'icon');
+          const use = document.createElementNS('http://www.w3.org/2000/svg', 'use'); use.setAttribute('href', '#' + icon); svg.append(use); ico.append(svg);
+          const box = document.createElement('div'); const b = document.createElement('b'); b.textContent = num; const sp = document.createElement('span'); sp.textContent = label; box.append(b, sp);
+          li.append(ico, box); proofList.append(li);
+        });
+        proof.hidden = false;
+      }).catch(() => { /* no data: the section simply stays hidden */ });
+    }
+    // "Request your hospital" form
+    const hrForm = document.getElementById('hospitalRequestForm');
+    if (hrForm) {
+      hrForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const status = document.getElementById('hospitalRequestStatus');
+        const submit = hrForm.querySelector('button[type="submit"]');
+        const val = (n) => hrForm.elements[n] ? hrForm.elements[n].value.trim() : '';
+        if (submit) submit.disabled = true;
+        status.textContent = 'Sending your request…';
+        try {
+          const r = await fetch(apiBase + '/api/hospital-requests', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: val('name'), phone: val('phone'), city: val('city'), hospital: val('hospital'), website: val('website') }) });
+          const d = await r.json().catch(() => ({}));
+          if (!r.ok) throw new Error(r.status === 429 ? 'Too many requests from this device. Please try again later or call us.' : (d.error || 'Could not send your request right now.'));
+          hrForm.reset();
+          status.textContent = d.message || 'Thanks. We have your hospital request and will contact you.';
+        } catch (err) {
+          status.textContent = (err && err.message) || 'Could not send your request right now.';
+        } finally {
+          if (submit) submit.disabled = false;
+        }
+      });
     }
     const callbackForm=document.getElementById('callbackForm');
     if(callbackForm){
-      callbackForm.addEventListener('submit',e=>{
+      callbackForm.addEventListener('submit',async e=>{
         e.preventDefault();
-        const name=callbackForm.elements.name.value.trim();
-        const phone=callbackForm.elements.phone.value.trim();
         const status=document.getElementById('callbackStatus');
-        const message='Hello Care Associate, I would like to request a call back.\nName: '+name+'\nMobile: '+phone;
-        status.textContent='Opening WhatsApp with your request…';
-        window.open('https://wa.me/918922096699?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
+        const submit=callbackForm.querySelector('button[type="submit"]');
+        const val=n=>callbackForm.elements[n]?callbackForm.elements[n].value.trim():'';
+        const name=val('name'), phone=val('phone'), city=val('city')||'Varanasi';
+        // WhatsApp stays available as an optional follow-up, never as the only channel.
+        const waLink=()=>{
+          const a=document.createElement('a');
+          a.href='https://wa.me/918922096699?text='+encodeURIComponent('Hello Care Associate, I would like to request a call back.\nName: '+name+'\nMobile: '+phone+'\nCity: '+city);
+          a.target='_blank';a.rel='noopener noreferrer';a.textContent='Message us on WhatsApp';return a;
+        };
+        const show=(text,withWa)=>{status.textContent=text+(withWa?' ':'');if(withWa)status.append(waLink())};
+        if(submit)submit.disabled=true;
+        status.textContent='Sending your request…';
+        try{
+          const response=await fetch(apiBase+'/api/callback-requests',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,phone,city,website:val('website')})});
+          const data=await response.json().catch(()=>({}));
+          if(!response.ok)throw new Error(response.status===429?'Too many requests from this device. Please try again later or use WhatsApp.':(data.error||'Could not send your request right now.'));
+          callbackForm.reset();
+          show(data.message||'Your callback request has been received. Our team will contact you.',true);
+        }catch(error){
+          show((error&&error.message)||'Could not send your request right now.',true);
+        }finally{
+          if(submit)submit.disabled=false;
+        }
       });
     }
     // Footer year
@@ -46,7 +176,7 @@
       document.querySelectorAll('[data-user-only]').forEach((el) => {
         el.hidden = !signedIn;
         if (signedIn) el.textContent = user.name ? user.name : 'My dashboard';
-        else if (el.dataset.cms === 'global.head.10') el.textContent = 'My dashboard';
+        else if (el.dataset.defaultLabel) el.textContent = el.dataset.defaultLabel;
       });
     }
     try { syncHeaderAuth(JSON.parse(localStorage.getItem('ca_web_user') || 'null')); }

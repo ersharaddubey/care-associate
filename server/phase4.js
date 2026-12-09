@@ -1,5 +1,6 @@
 const PDFDocument=require('pdfkit');
 const crypto=require('crypto');
+const { sendError } = require('./errors');
 const {Booking}=require('./models');
 const {createCashfreeRefund,fetchCashfreeRefunds}=require('./cashfree');
 const money=n=>Math.round((Number(n)+Number.EPSILON)*100)/100;
@@ -30,7 +31,7 @@ function mountPhase4Routes(app,auth){
     return {bookingId:String(b._id),hospital:b.hospital,service:b.service,completedAt:b.actualEnd||b.endTime,...f};
    });
    res.json({currency:'INR',gross:money(gross),platformFee:money(fee),refunded:money(refunded),associateEarning:money(net),bookings,note:'Calculated earnings only; UPI payout is a separate administrator operation.'});
-  }catch(e){res.status(503).json({error:e.message});}
+  }catch(e){sendError(res,e,503);}
  });
  app.get('/api/bookings/:id/invoice',auth('patient','helper','admin'),async(req,res)=>{
   try{
@@ -48,13 +49,13 @@ function mountPhase4Routes(app,auth){
    d.moveDown().fontSize(12).text('Patient: '+(b.patient?.name||'—')).fontSize(10).text('Hospital: '+b.hospital).text('City: '+b.city).text('Service: '+b.service).text('Care Associate: '+(b.helper?.name||'Not assigned'));
    d.moveDown().fontSize(13).text('Payment summary').fontSize(11).text('Booking amount: INR '+money(b.amount).toFixed(2)).text('Payment status: '+b.paymentStatus.toUpperCase()).text('Successful refunds: INR '+refundedTotal(b).toFixed(2)).text('Net retained: INR '+money(Number(b.amount)-refundedTotal(b)).toFixed(2));
    d.moveDown().fontSize(9).fillColor('#6b7280').text('Computer-generated payment record. This is not a GST tax invoice. Care Associate provides non-medical assistance services.');d.end();
-  }catch(e){if(!res.headersSent)res.status(400).json({error:e.message});}
+  }catch(e){sendError(res,e);}
  });
  app.get('/api/admin/finance',auth('admin'),async(req,res)=>{
   try{
    const list=await Booking.find({paymentStatus:{$in:['paid','refunded']}}).populate('patient','name phone').populate('helper','name phone upiId').sort('-paymentAt');
    res.json({currency:'INR',bookings:list.map(b=>({bookingId:String(b._id),patient:b.patient,helper:b.helper,status:b.status,paymentStatus:b.paymentStatus,...financialBreakdown(b),refunds:b.refunds||[]}))});
-  }catch(e){res.status(503).json({error:e.message});}
+  }catch(e){sendError(res,e,503);}
  });
  app.post('/api/admin/bookings/:id/refunds',auth('admin'),async(req,res)=>{
   try{
@@ -69,7 +70,7 @@ function mountPhase4Routes(app,auth){
    const remote=await createCashfreeRefund({orderId:b.cashfreeOrderId,refundId,amount,reason});
    b.refunds.push({refundId,amount,reason,status:'PENDING',cashfreeStatus:remote.refund_status||'PENDING'});
    await b.save();res.status(202).json({refundId,amount,status:'PENDING',cashfree:remote});
-  }catch(e){res.status(400).json({error:e.message});}
+  }catch(e){sendError(res,e);}
  });
  app.post('/api/admin/bookings/:id/refunds/:refundId/sync',auth('admin'),async(req,res)=>{
   try{
@@ -82,7 +83,7 @@ function mountPhase4Routes(app,auth){
    refund.status=status==='SUCCESS'?'SUCCESS':status==='FAILED'?'FAILED':'PENDING';refund.updatedAt=new Date();
    const total=refundedTotal(b);if(total>=Number(b.amount))b.paymentStatus='refunded';
    await b.save();res.json({refundId:refund.refundId,status:refund.status,paymentStatus:b.paymentStatus,refunded:total});
-  }catch(e){res.status(400).json({error:e.message});}
+  }catch(e){sendError(res,e);}
  });
 }
 module.exports={mountPhase4Routes,commissionBps,refundedTotal,financialBreakdown};

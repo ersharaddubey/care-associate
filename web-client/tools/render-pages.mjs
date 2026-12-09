@@ -26,6 +26,93 @@ const layout = read('templates/layout.html');
 const slideDefaults = JSON.parse(read('tools/slides.defaults.json'));
 // API server that stores the editable content (same server the dashboard talks to)
 const API_URL = (process.env.VITE_API_URL || 'https://server-beryl-three-35.vercel.app').replace(/\/$/, '');
+// Site-wide SEO / company settings (edit web-client/site.config.json; SITE_URL env overrides the domain)
+const cfg = JSON.parse(read('site.config.json'));
+const SITE = (process.env.SITE_URL || cfg.siteUrl).replace(/\/$/, '');
+const LEGAL = new Set(['privacy-policy', 'terms', 'refund-cancellation']);
+const pagePath = (slug) => (slug === 'home' ? '/' : LEGAL.has(slug) ? `/${slug}.html` : `/${slug}/`);
+const clean = (v) => String(v == null ? '' : v).trim();
+const company = {
+  legalName: clean(cfg.company?.legalName),
+  address: Object.fromEntries(['line1', 'line2', 'city', 'state', 'pincode'].map((k) => [k, clean(cfg.company?.address?.[k])])),
+  registrations: (cfg.company?.registrations || []).map((r) => ({ label: clean(r.label), value: clean(r.value) })).filter((r) => r.label && r.value),
+};
+const addressLine = [company.address.line1, company.address.line2, company.address.city, company.address.state, company.address.pincode].filter(Boolean).join(', ');
+const hasAddress = !!(company.address.line1 && company.address.city && company.address.state && company.address.pincode);
+const SERVICE_LIST = [
+  ['Queue & token assistance', 'Queue support, token collection and updates when your turn is near.'],
+  ['Medical report collection', 'Help collecting diagnostic and lab reports and delivering them to you.'],
+  ['Patient companion', 'A companion for non-clinical tasks and movement between hospital departments.'],
+  ['Prescription-based medicine pickup', 'Medicine pickup only against a valid prescription; no medical advice.'],
+  ['Admission & discharge paperwork', 'Forms, billing counters and hospital file formalities.'],
+  ['Insurance paperwork assistance', 'Paperwork help only; we are not an insurer, TPA or government body.'],
+  ['Ambulance service arrangements', 'Ambulance service requests arranged by phone at +91 89220 96699.'],
+];
+const SERVICE_SLUGS = new Set(['home', 'services']);
+
+function seoTags(slug, title, description) {
+  const out = [];
+  if (cfg.googleSiteVerification) out.push(`<meta name="google-site-verification" content="${esc(clean(cfg.googleSiteVerification))}">`);
+  if (slug === 'dashboard') { out.push('<meta name="robots" content="noindex,nofollow">'); return out.join('\n'); }
+  const url = SITE + pagePath(slug);
+  const img = SITE + cfg.ogImage;
+  out.push(
+    `<link rel="canonical" href="${esc(url)}">`,
+    `<meta property="og:url" content="${esc(url)}">`,
+    `<meta property="og:locale" content="en_IN">`,
+    `<meta property="og:image" content="${esc(img)}">`,
+    `<meta property="og:image:width" content="1200">`,
+    `<meta property="og:image:height" content="630">`,
+    `<meta property="og:image:alt" content="Care Associate: non-medical hospital assistance for patients and families">`,
+    `<meta name="twitter:card" content="summary_large_image">`,
+    `<meta name="twitter:title" content="${esc(title)}">`,
+    `<meta name="twitter:description" content="${esc(description)}">`,
+    `<meta name="twitter:image" content="${esc(img)}">`,
+  );
+  return out.join('\n');
+}
+
+function jsonLd(slug, title, description) {
+  if (slug === 'dashboard') return '';
+  const url = SITE + pagePath(slug);
+  const business = {
+    '@type': 'LocalBusiness',
+    '@id': SITE + '/#business',
+    name: cfg.brandName,
+    url: SITE + '/',
+    image: SITE + cfg.ogImage,
+    description: 'Non-medical hospital assistance and ambulance service arrangements for patients and families in India.',
+    telephone: '+91-89220-96699',
+    areaServed: { '@type': 'Country', name: 'India' },
+    contactPoint: [
+      { '@type': 'ContactPoint', telephone: '+91-89220-96699', contactType: 'customer support', areaServed: 'IN' },
+      { '@type': 'ContactPoint', telephone: '+1-917-909-4940', contactType: 'customer support', areaServed: 'US' },
+    ],
+  };
+  if (company.legalName) business.legalName = company.legalName;
+  if (hasAddress) business.address = { '@type': 'PostalAddress', streetAddress: [company.address.line1, company.address.line2].filter(Boolean).join(', '), addressLocality: company.address.city, addressRegion: company.address.state, postalCode: company.address.pincode, addressCountry: 'IN' };
+  const social = (cfg.social || []).map(clean).filter(Boolean);
+  if (social.length) business.sameAs = social;
+  // Deliberately no aggregateRating / review markup: only add it from real, consented review data.
+  const graph = [business, { '@type': 'WebPage', '@id': url + '#webpage', url, name: title, description, isPartOf: { '@type': 'WebSite', name: cfg.brandName, url: SITE + '/' }, about: { '@id': SITE + '/#business' } }];
+  if (slug !== 'home') graph.push({ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: PAGE_NAMES[slug] || slug, item: url }] });
+  if (SERVICE_SLUGS.has(slug)) graph.push({ '@type': 'Service', '@id': SITE + '/#service', name: 'Hospital assistance', serviceType: 'Non-medical hospital assistance', provider: { '@id': SITE + '/#business' }, areaServed: { '@type': 'Country', name: 'India' }, description: 'Non-medical help for hospital visits: queues, reports, prescribed medicine pickup, paperwork and ambulance service arrangements.', hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Care Associate services', itemListElement: SERVICE_LIST.map(([name, d]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name, description: d } })) } });
+  const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
+  return `<script type="application/ld+json">${json}</script>`;
+}
+
+const escHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+// Footer company block: only fields that are actually filled in site.config.json are shown.
+function companyBlock() {
+  const rows = [];
+  if (company.legalName) rows.push(`<p><b>${escHtml(company.legalName)}</b></p>`);
+  if (addressLine) rows.push(`<p>Address: ${escHtml(addressLine)}</p>`);
+  if (company.registrations.length) rows.push(`<p>${company.registrations.map((r) => `${escHtml(r.label)}: ${escHtml(r.value)}`).join(' · ')}</p>`);
+  return rows.length ? `<div class="footer-company" aria-label="Company details">${rows.join('')}</div>` : '';
+}
+const proofHtml = partial('proof');
+const indexable = [];
+
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const include = (str) => str.replace(/\{\{>\s*([\w-]+)\s*\}\}/g, (_, n) => include(partial(n)));
 
@@ -86,6 +173,8 @@ for (const file of fs.readdirSync(pagesDir).filter((f) => f.endsWith('.html')).s
     .replace(/\{\{after\}\}/g, () => after);
   html = html.replace(/\{\{api\}\}/g, () => API_URL.replace(/"/g, ''));
   html = html.replace(/\{\{title\}\}/g, esc(title)).replace(/\{\{description\}\}/g, esc(description));
+  html = html.replace(/\{\{seo\}\}/g, () => seoTags(slug, title, description)).replace(/\{\{jsonld\}\}/g, () => jsonLd(slug, title, description));
+  if (!isDashboard) indexable.push(slug);
 
   // tag editable text (the dashboard shell only gets header/footer tags; its body is React)
   const dom = parse(html, { comment: true, blockTextElements: { script: true, style: true, pre: true } });
@@ -115,6 +204,7 @@ for (const file of fs.readdirSync(pagesDir).filter((f) => f.endsWith('.html')).s
   }
   if (!isDashboard) globalDone = true;
   html = dom.toString();
+  html = html.replace('<!--CA:company-->', () => companyBlock()).replace('<!--CA:proof-->', () => (slug === 'home' ? proofHtml : ''));
 
   const out = slug === 'home' ? 'home.html' : isDashboard ? 'index.html' : ['privacy-policy', 'terms', 'refund-cancellation'].includes(slug) ? `${slug}.html` : `pages/${slug}/index.html`;
   fs.mkdirSync(path.dirname(path.join(root, out)), { recursive: true });
@@ -125,3 +215,9 @@ for (const file of fs.readdirSync(pagesDir).filter((f) => f.endsWith('.html')).s
 content.pages.sort((a, b) => (a.id === 'global' ? -1 : b.id === 'global' ? 1 : a.id === 'home' ? -1 : b.id === 'home' ? 1 : a.name.localeCompare(b.name)));
 fs.writeFileSync(path.join(root, 'content.default.json'), JSON.stringify(content, null, 1));
 console.log('content fields:', Object.keys(content.fields).length);
+
+// ---- sitemap.xml + robots.txt (generated from the same page list, so they never drift) ----
+const sitemapSlugs = indexable.slice().sort((a, b) => (a === 'home' ? -1 : b === 'home' ? 1 : a.localeCompare(b)));
+fs.writeFileSync(path.join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapSlugs.map((slug) => `  <url><loc>${SITE}${pagePath(slug)}</loc></url>`).join('\n')}\n</urlset>\n`);
+fs.writeFileSync(path.join(root, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /dashboard/\n\nSitemap: ${SITE}/sitemap.xml\n`);
+console.log('sitemap urls:', sitemapSlugs.length);

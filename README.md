@@ -22,7 +22,11 @@ Edit `care-associate-server/.env` and set:
 - `MONGO_URI` — your MongoDB connection string
 - `JWT_SECRET` — a unique random secret with at least 32 characters
 - `ADMIN_PHONE` — a phone number reserved for the administrator
-- `ADMIN_PASSWORD` — a unique password with at least 12 characters
+- `ADMIN_PASSWORD` — a unique password with at least 12 characters (not digits only; the server refuses to start otherwise)
+- `ADMIN_EMAIL` — private email that receives the admin sign-in code (2-step login; needs the `MAIL_*` email settings)
+- `ADMIN_TOKEN_DAYS` — admin session length, 1 or 2 days (default 1)
+- `WEB_APP_URL` — your real website domain (`https://...`); required, Cashfree returns customers here after payment
+- `REVIEWER_ACCESS_ENABLED` — keep `false` in production (also ignored when `NODE_ENV=production` unless `REVIEWER_ALLOW_IN_PRODUCTION=true`)
 - `PORT` — API port (default: 5001)
 - `CASHFREE_CLIENT_ID` and `CASHFREE_CLIENT_SECRET` — Cashfree PG credentials from the merchant dashboard
 - `CASHFREE_ENV` — `SANDBOX` for testing, then `PRODUCTION` after Cashfree activates your account
@@ -151,7 +155,7 @@ The Phase 6 server endpoints and mobile/admin screens are available in the `phas
 | `/admin/` | **Admin console.** Admin-only sign-in, all admin tools (bookings, approvals, finance, …) and **Website content** (edit text, contact numbers and slider images of every public page) |
 
 ### Signing in to `/admin/`
-Use the primary admin mobile number and password (`ADMIN_PHONE` / `ADMIN_PASSWORD` on the API project). There is no separate content password. Staff accounts need the **website** permission (or **all**) to edit website content.
+Use the primary admin mobile number and password (`ADMIN_PHONE` / `ADMIN_PASSWORD` on the API project), then enter the 6-digit code emailed to `ADMIN_EMAIL`. There is no separate content password. Staff accounts need the **website** permission (or **all**) to edit website content.
 
 ### How website edits are stored
 - The public pages ship with built-in text/slides and fetch `GET /api/content` from the API server (`window.CA_API`, set at build time from `VITE_API_URL`) to apply edits.

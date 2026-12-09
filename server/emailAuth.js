@@ -1,25 +1,22 @@
 const crypto = require('crypto');
 const bcrypt = require('bcryptjs');
-const nodemailer = require('nodemailer');
+const { mailer } = require('./mail');
+const { sendError } = require('./errors');
 const { User, EmailOtp, Referral } = require('./models');
+
+// Reviewer (Google Play) bypass: off unless explicitly enabled, and never active on a
+// production deployment unless REVIEWER_ALLOW_IN_PRODUCTION=true is also set on purpose.
+const reviewerAccessEnabled = () => {
+  if (String(process.env.REVIEWER_ACCESS_ENABLED || '').toLowerCase() !== 'true') return false;
+  if (process.env.NODE_ENV === 'production' && String(process.env.REVIEWER_ALLOW_IN_PRODUCTION || '').toLowerCase() !== 'true') return false;
+  return true;
+};
 
 const clean = (value, max = 200) => String(value || '').trim().slice(0, max);
 const emailOf = value => clean(value, 254).toLowerCase();
 const validEmail = value => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 const hashCode = (email, purpose, code) =>
   crypto.createHmac('sha256', process.env.JWT_SECRET).update(email + ':' + purpose + ':' + code).digest('hex');
-
-let transporter;
-function mailer() {
-  if (!process.env.SMTP_USER || !process.env.SMTP_PASS) throw new Error('Email OTP is not configured. Add Gmail SMTP credentials in Vercel environment variables.');
-  if (!transporter) transporter = nodemailer.createTransport({
-    host: process.env.SMTP_HOST || 'smtp.gmail.com',
-    port: Number(process.env.SMTP_PORT || 465),
-    secure: String(process.env.SMTP_SECURE || 'true').toLowerCase() === 'true',
-    auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
-  });
-  return transporter;
-}
 
 function mountEmailAuthRoutes(app, { sign, pub }) {
   app.post('/api/auth/email/request', async (req, res) => {
@@ -30,7 +27,7 @@ function mountEmailAuthRoutes(app, { sign, pub }) {
       // Google Play reviewer access: a dedicated, environment-configured patient
       // account can request a reusable demo code without sending an email.
       const reviewerEmail = emailOf(process.env.REVIEWER_EMAIL);
-      if (String(process.env.REVIEWER_ACCESS_ENABLED || '').toLowerCase() === 'true' && purpose === 'login' && reviewerEmail && email === reviewerEmail &&
+      if (reviewerAccessEnabled() && purpose === 'login' && reviewerEmail && email === reviewerEmail &&
           /^\d{6}$/.test(String(process.env.REVIEWER_OTP || '')) &&
           clean(process.env.REVIEWER_PHONE, 20)) {
         return res.json({ sent: true, message: 'Reviewer demo code is available in the Play Console sign-in instructions.' });
@@ -55,11 +52,12 @@ function mountEmailAuthRoutes(app, { sign, pub }) {
         });
       } catch (mailError) {
         await EmailOtp.deleteMany({ email, purpose, consumedAt: null });
-        throw new Error('Could not send the verification email. Check Gmail SMTP settings and try again.');
+        console.error('OTP email send failed:', mailError.message);
+        throw new Error('Could not send the verification email. Please try again in a moment.');
       }
       res.json({ sent: true, message: 'Verification code sent. Check your inbox and spam folder.' });
     } catch (error) {
-      res.status(400).json({ error: error.message || 'Could not send verification code.' });
+      sendError(res, error);
     }
   });
 
@@ -73,14 +71,14 @@ function mountEmailAuthRoutes(app, { sign, pub }) {
       // in server environment variables. It never applies to registration or other users.
       const reviewerEmail = emailOf(process.env.REVIEWER_EMAIL);
       const reviewerCode = String(process.env.REVIEWER_OTP || '');
-      if (String(process.env.REVIEWER_ACCESS_ENABLED || '').toLowerCase() === 'true' && purpose === 'login' && reviewerEmail && email === reviewerEmail &&
+      if (reviewerAccessEnabled() && purpose === 'login' && reviewerEmail && email === reviewerEmail &&
           /^\d{6}$/.test(reviewerCode) && clean(process.env.REVIEWER_PHONE, 20)) {
         const expected = Buffer.from(reviewerCode);
         const actual = Buffer.from(code);
         if (expected.length !== actual.length || !crypto.timingSafeEqual(expected, actual)) {
           return res.status(400).json({ error: 'Incorrect reviewer access code.' });
         }
-        const reviewerRole = ['patient', 'helper', 'admin'].includes(req.body.role) ? req.body.role : 'patient';
+        const reviewerRole = ['patient', 'helper'].includes(req.body.role) ? req.body.role : 'patient';
         const reviewerPhone = clean(process.env.REVIEWER_PHONE, 20);
         let reviewer = await User.findOne({ email: reviewerEmail });
         if (reviewer && reviewer.phone !== reviewerPhone) {
@@ -200,13 +198,12 @@ function mountEmailAuthRoutes(app, { sign, pub }) {
         referralCode: ownReferralCode, permanentCouponCode: ownCouponCode,
       });
       if (referrer) {
-        await Referral.create({ referrer: referrer._id, referredUser: user._id, code: referralCode, status: 'qualified', rewardAmount: 25, payoutStatus: 'not_eligible', note: '₹25 referral reward credited at registration' });
-        await User.updateOne({ _id: referrer._id }, { $inc: { referralRewardBalance: 25 } });
+        await Referral.create({ referrer: referrer._id, referredUser: user._id, code: referralCode, status: 'pending', rewardAmount: 25, payoutStatus: 'not_eligible', note: '₹25 referral reward will be credited after the first completed booking' });
       }
       res.json({ token: sign(user), user: pub(user) });
     } catch (error) {
       if (error.code === 11000) return res.status(409).json({ error: 'This email or mobile number is already registered.' });
-      res.status(400).json({ error: error.message || 'Verification failed.' });
+      sendError(res, error);
     }
   });
 
@@ -231,9 +228,9 @@ function mountEmailAuthRoutes(app, { sign, pub }) {
       await user.save();
       return res.json({ passwordUpdated: true, message: 'Password updated successfully. Please sign in.' });
     } catch (error) {
-      return res.status(400).json({ error: error.message || 'Could not reset password.' });
+      return sendError(res, error);
     }
   });
 }
 
-module.exports = { mountEmailAuthRoutes };
+module.exports = { mountEmailAuthRoutes, mailer, hashCode, emailOf, validEmail };

@@ -7,6 +7,14 @@ const CONFIG = {
   nightStartHour: 20,
 };
 
+// Minimum amount a patient must pay for the service after all coupons / rewards (INR).
+// Override with MIN_PAYABLE_AMOUNT in the server environment (default 50).
+function minPayable(serviceTotal) {
+  const v = Number(process.env.MIN_PAYABLE_AMOUNT);
+  const floor = Number.isFinite(v) && v >= 1 ? v : 50;
+  return Math.min(floor, Number(serviceTotal) || floor);
+}
+
 const HOUR_MS = 60 * 60 * 1000;
 
 function isNight(date, cfg = CONFIG) {
@@ -68,4 +76,4 @@ function calculatePrice(startTime, endTime, cfg = CONFIG) {
   };
 }
 
-module.exports = { calculatePrice, calculateTokenPrice, isNight, CONFIG };
+module.exports = { calculatePrice, calculateTokenPrice, isNight, minPayable, CONFIG };

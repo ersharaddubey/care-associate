@@ -2,21 +2,24 @@ process.env.TZ = 'Asia/Kolkata'; // for day/night rates and calendar dates
 require('dotenv').config();
 process.env.TZ = 'Asia/Kolkata';
 const express = require('express');
-const cors = require('cors');
+const { corsMiddleware } = require('./cors');
+const { sendError } = require('./errors');
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const crypto = require('crypto');
-const { User, Booking, PrivateDocument, Referral, DonationCoupon, Notification, RewardWithdrawal, CallbackRequest } = require('./models');
+const { User, Booking, PrivateDocument, Referral, DonationCoupon, Notification, RewardWithdrawal, CallbackRequest, Review } = require('./models');
+const { buildPublicStats, limits: publicStatsLimits } = require('./publicStats');
 const { mountEmailAuthRoutes } = require('./emailAuth');
-const { calculatePrice, calculateTokenPrice } = require('./pricing');
+const { adminPasswordIsStrong, adminOtpEmail, startAdminOtp, verifyAdminOtp } = require('./adminAuth');
+const { calculatePrice, calculateTokenPrice, minPayable } = require('./pricing');
 const { createCashfreeOrder, fetchCashfreeOrder, verifyWebhookSignature } = require('./cashfree');
 const { sendPushToUser, notifyBooking } = require('./notifications');
 const { uploadAadhaar, uploadPrivateDocument, deleteAadhaar, deletePrivateDocument, downloadAadhaar } = require('./cloudinary');
 
 const app = express();
 app.set('trust proxy', 1); // Vercel forwards the originating client IP
-app.use(cors());
+app.use(corsMiddleware());
 app.use(express.json({ limit: '10mb', verify: (req, res, buf) => { req.rawBody = buf.toString('utf8'); } })); // retain raw body for Cashfree webhook signature verification
 
 // Keep MongoDB connection initialization independent from admin bootstrap so
@@ -68,8 +71,11 @@ async function ensureInitialized() {
       }
       const adminPhone = cleanText(process.env.ADMIN_PHONE, 20);
       const adminPassword = process.env.ADMIN_PASSWORD || '';
-      if (!adminPhone || !/^\d{6}$/.test(adminPassword)) {
-        throw new Error('Set ADMIN_PHONE and a 6-digit numeric ADMIN_PASSWORD in the server environment');
+      if (!adminPhone || !adminPasswordIsStrong(adminPassword)) {
+        throw new Error('Set ADMIN_PHONE and a strong ADMIN_PASSWORD (12-72 characters, not digits only) in the server environment');
+      }
+      if (!adminOtpEmail()) {
+        throw new Error('Set ADMIN_EMAIL: admin login requires a one-time code sent to this email');
       }
 
       await ensureMongoConnected();
@@ -131,6 +137,7 @@ app.use('/api/bookings/create-payment', rateLimit({scope:'create-payment',limit:
 app.use('/api/bookings/:id/chat', rateLimit({scope:'booking-chat',limit:40,windowMs:60*1000}));
 app.use('/api/client-diagnostics', rateLimit({scope:'client-diagnostics',limit:10,windowMs:60*60*1000}));
 app.use('/api/callback-requests', rateLimit({scope:'callback-request-public',limit:3,windowMs:60*60*1000}));
+app.use('/api/hospital-requests', rateLimit({scope:'hospital-request-public',limit:5,windowMs:60*60*1000}));
 app.use('/api/admin/cms/upload', rateLimit({scope:'cms-upload',limit:30,windowMs:10*60*1000}));
 
 
@@ -142,13 +149,15 @@ const SERVICES = new Set(['queue', 'report', 'accompany', 'medicine', 'admission
 const MAX_BOOKING_HOURS = 240;
 const cleanText = (value, max) => String(value || '').trim().slice(0, max);
 
-const sign = (u) => jwt.sign({ id: u._id }, process.env.JWT_SECRET, { expiresIn: '30d' });
+// Admin sessions are short-lived (default 1 day, never more than 2); everyone else keeps 30 days.
+const adminTokenDays = () => Math.min(2, Math.max(1, Math.floor(Number(process.env.ADMIN_TOKEN_DAYS) || 1)));
+const sign = (u) => jwt.sign({ id: u._id }, process.env.JWT_SECRET, { expiresIn: u.role === 'admin' ? `${adminTokenDays()}d` : '30d' });
 const pub = (u) => ({
   id: u._id, name: u.name, phone: u.phone, role: u.role, adminPermissions:u.adminPermissions, city: u.city, address:u.address||'', hospitalCoverage:u.hospitalCoverage||[], verified: u.verified, isSuspended: !!u.isSuspended, ratingAverage: u.ratingAverage || 0, ratingCount: u.ratingCount || 0,
   available: u.available !== false, leaveDates: u.leaveDates || [], referralCode: u.referralCode || '', permanentCouponCode: u.permanentCouponCode || '', referralRewardBalance: Number(u.referralRewardBalance || 0), couponCommissionBalance: Number(u.couponCommissionBalance || 0),
   email: u.email || '', emailVerified: !!u.emailVerified, upiId: u.upiId || '', aadhaarUploaded: !!u.aadhaarUploaded, aadhaarAt: u.aadhaarAt, language: u.language || 'en',
 });
-const wrap = (fn) => (req, res) => fn(req, res).catch((e) => res.status(400).json({ error: e.message }));
+const wrap = (fn) => (req, res) => fn(req, res).catch((e) => sendError(res, e));
 
 const auth = (...roles) => async (req, res, next) => {
   try {
@@ -249,8 +258,7 @@ app.post('/api/auth/register', wrap(async (req, res) => {
     password: await bcrypt.hash(password, 12),
   });
   if(referrer){
-    await Referral.create({referrer:referrer._id,referredUser:user._id,code:enteredReferralCode,status:'qualified',rewardAmount:25,payoutStatus:'not_eligible',note:'₹25 referral reward credited at registration'});
-    await User.updateOne({_id:referrer._id},{$inc:{referralRewardBalance:25}});
+    await Referral.create({referrer:referrer._id,referredUser:user._id,code:enteredReferralCode,status:'pending',rewardAmount:25,payoutStatus:'not_eligible',note:'₹25 referral reward will be credited after the first completed booking'});
   }
   res.json({ token: sign(user), user: pub(user) });
 }));
@@ -260,6 +268,13 @@ app.post('/api/auth/login', wrap(async (req, res) => {
   const password = typeof req.body.password === 'string' ? req.body.password : '';
   const user = await User.findOne({ phone });
   if (!user || user.role !== 'admin' || Array.isArray(user.adminPermissions) || !(await bcrypt.compare(password, user.password || ''))) throw new Error('Admin login requires the primary admin mobile number and password. Patients and Care Associates must use their email and password.');
+  // Step 1 of 2: the password is correct, now email a one-time code. No session token is issued yet.
+  res.json(await startAdminOtp(user));
+}));
+
+// Step 2 of 2: exchange the emailed code (plus the step-1 challenge) for the admin session token.
+app.post('/api/auth/admin/verify', rateLimit({scope:'admin-otp-verify',limit:10,windowMs:15*60*1000}), wrap(async (req, res) => {
+  const user = await verifyAdminOtp(req.body.challenge, req.body.otp, User);
   res.json({ token: sign(user), user: pub(user) });
 }));
 
@@ -526,6 +541,21 @@ app.post('/api/me/leave', auth('helper'), wrap(async (req, res) => {
   res.json(pub(req.user));
 }));
 
+// Public website proof numbers (real counts only; each figure is hidden until it reaches its minimum). Cached for 5 minutes.
+let publicStatsCache = { at: 0, raw: null };
+app.get('/api/public/stats', wrap(async (req,res)=>{
+  if(!publicStatsCache.raw||Date.now()-publicStatsCache.at>5*60*1000){
+    const [completedBookings,verifiedAssociates,reviewAgg]=await Promise.all([
+      Booking.countDocuments({status:'completed'}),
+      User.countDocuments({role:'helper',verified:true,isSuspended:{$ne:true}}),
+      Review.aggregate([{$group:{_id:null,avg:{$avg:'$rating'},count:{$sum:1}}}])
+    ]);
+    publicStatsCache={at:Date.now(),raw:{completedBookings,verifiedAssociates,reviewCount:reviewAgg[0]?.count||0,reviewAverage:reviewAgg[0]?.avg||0}};
+  }
+  res.set('Cache-Control','public, max-age=300');
+  res.json(buildPublicStats(publicStatsCache.raw,publicStatsLimits()));
+}));
+
 // Public hospital directory: hospitals covered by verified Care Associates in a city.
 app.get('/api/hospitals', wrap(async (req,res)=>{
   const city=cleanText(req.query.city,80).toLowerCase();
@@ -551,6 +581,21 @@ app.post('/api/callback-requests', wrap(async (req,res)=>{
   if(city.length<2)throw new Error('Please enter your city.');
   const request=await CallbackRequest.create({name,phone:digits,city,status:'pending',source:'homepage'});
   res.status(201).json({ok:true,id:request._id,message:'Your callback request has been received. Our team will contact you.'});
+}));
+
+// Public "request your hospital": stored in the same admin queue as callback requests (source = hospital-request).
+app.post('/api/hospital-requests', wrap(async (req,res)=>{
+  if (cleanText(req.body.website,120)) return res.status(202).json({ok:true});
+  const name=cleanText(req.body.name,80);
+  const digits=String(req.body.phone||'').replace(/\D/g,'');
+  const city=cleanText(req.body.city,80);
+  const hospital=cleanText(req.body.hospital,160);
+  if(name.length<2)throw new Error('Please enter your name.');
+  if(digits.length<10||digits.length>15)throw new Error('Enter a valid mobile number.');
+  if(city.length<2)throw new Error('Please enter your city.');
+  if(hospital.length<2)throw new Error('Please enter the hospital name.');
+  const request=await CallbackRequest.create({name,phone:digits,city,hospital,status:'pending',source:'hospital-request'});
+  res.status(201).json({ok:true,id:request._id,message:'Thanks. We have your hospital request and will contact you.'});
 }));
 
 app.get('/api/admin/callback-requests', auth('admin'), wrap(async(req,res)=>{
@@ -612,28 +657,30 @@ app.post('/api/bookings/create-payment', auth('patient'), wrap(async (req, res) 
   if(helperId&&!chosen)throw new Error('This Care Associate is not free at that time');
 
   const pickupDrop=req.body.pickupDrop===true, pickupDropFee=pickupDrop?500:0;
+  const payableFloor=minPayable(price.total);
   let payable=price.total, personalOwner=null, personalCouponCode='', personalDiscount=0, personalCommission=0, referralRewardUsed=0;
   let personalCouponHours=0;
   if(req.body.personalCouponCode){
     personalCouponCode=cleanText(req.body.personalCouponCode,32).toUpperCase();
     personalOwner=await User.findOne({permanentCouponCode:personalCouponCode,isSuspended:{$ne:true}}).select('_id role');
     if(!personalOwner)throw new Error('Personal coupon code is invalid');
+    if(String(personalOwner._id)===String(req.user._id))throw new Error('You cannot use your own personal coupon code');
     personalCouponHours=price.totalHours;
     const couponRateDiscount = bookingType==='token' ? 100 : (price.dayHours*50 + price.nightHours*75);
-    personalDiscount=Math.min(payable,couponRateDiscount);
+    personalDiscount=Math.min(Math.max(0,payable-payableFloor),couponRateDiscount);
     personalCommission=bookingType==='token' ? 0 : personalCouponHours*25;
-    payable=Math.max(1,payable-personalDiscount);
+    payable=payable-personalDiscount;
   }
 
   const selectedIds=bookingType==='hourly'&&Array.isArray(req.body.donationCouponIds)?[...new Set(req.body.donationCouponIds.map(String))]:[];
   if(selectedIds.length>10)throw new Error('You can select up to 10 donated coupons per booking');
   if(bookingType==='hourly'&&req.body.useReferralReward===true){
     const freshPatient=await User.findById(req.user._id).select('referralRewardBalance');
-    referralRewardUsed=Math.min(payable,Number(freshPatient?.referralRewardBalance||0));
+    referralRewardUsed=Math.min(Math.max(0,payable-payableFloor),Number(freshPatient?.referralRewardBalance||0));
     if(referralRewardUsed>0){
       const debit=await User.updateOne({_id:req.user._id,referralRewardBalance:{$gte:referralRewardUsed}},{$inc:{referralRewardBalance:-referralRewardUsed}});
       if(!debit.modifiedCount)throw new Error('Referral reward balance changed. Refresh and try again.');
-      payable=Math.max(1,payable-referralRewardUsed);
+      payable=payable-referralRewardUsed;
     }
   }
 
@@ -643,14 +690,14 @@ app.post('/api/bookings/create-payment', auth('patient'), wrap(async (req, res) 
       const coupons=await DonationCoupon.find({_id:{$in:selectedIds},active:true,remainingAmount:{$gt:0}});
       if(coupons.length!==selectedIds.length)throw new Error('One or more selected donation coupons are no longer available');
       for(const coupon of coupons){
-        const useAmount=Math.min(Number(coupon.remainingAmount),Math.max(0,payable-donationDiscount));
+        const useAmount=Math.min(Number(coupon.remainingAmount),Math.max(0,payable-payableFloor-donationDiscount));
         if(useAmount<=0)break;
         const reserved=await DonationCoupon.updateOne({_id:coupon._id,active:true,remainingAmount:{$gte:useAmount}},{$inc:{remainingAmount:-useAmount},$push:{redemptions:{patient:req.user._id,amount:useAmount,hours:useAmount/50,status:'reserved'}}});
         if(!reserved.modifiedCount)throw new Error('A selected donation coupon was just used. Refresh and select again.');
         donationReservations.push({coupon:coupon._id,amount:useAmount,hours:useAmount/50,status:'reserved'});
         donationDiscount+=useAmount;
       }
-      payable=Math.max(1,payable-donationDiscount);
+      payable=payable-donationDiscount;
     }
     // The pickup/drop add-on is a fixed service fee and is not discounted by coupons or rewards.
     payable+=pickupDropFee;
@@ -909,8 +956,24 @@ app.post('/api/bookings/:id/end', auth('helper'), wrap(async (req, res) => {
   if (!b) throw new Error('This job has already been completed or changed');
   await notifyBooking(b, b.patient, 'Duty completed', 'Your Care Associate has completed the duty.');
   await notifyBooking(b, req.user._id, 'Duty completed', 'Your duty has been marked complete.');
+  // Referral reward is released only now: the referred user's first paid booking is complete.
+  try { await creditReferralReward(b); } catch (error) { console.error('Referral reward credit failed:', error.message); }
   res.json(b);
 }));
+
+async function creditReferralReward(booking) {
+  if (!booking || booking.paymentStatus !== 'paid' || booking.status !== 'completed') return;
+  // Atomic claim: pending -> qualified happens exactly once per referred user.
+  const referral = await Referral.findOneAndUpdate(
+    { referredUser: booking.patient, status: 'pending' },
+    { $set: { status: 'qualified', qualifiedAt: new Date(), qualifyingBooking: booking._id, note: '₹25 referral reward credited after first completed booking' } },
+    { new: true });
+  if (!referral) return;
+  const referrer = await User.findOne({ _id: referral.referrer, isSuspended: { $ne: true } }).select('_id');
+  if (!referrer) { await Referral.updateOne({ _id: referral._id }, { $set: { status: 'rejected', note: 'Referrer is no longer eligible' } }); return; }
+  await User.updateOne({ _id: referrer._id }, { $inc: { referralRewardBalance: Number(referral.rewardAmount || 25) } });
+  await Notification.create({ recipient: referrer._id, title: 'Referral reward credited', body: '₹' + Number(referral.rewardAmount || 25) + ' was added to your wallet because someone you referred completed their first booking.', data: { type: 'referral_reward', referralId: String(referral._id) } });
+}
 
 app.post('/api/bookings/:id/cancel', auth('patient'), wrap(async (req, res) => {
   const existing = await Booking.findOne({ _id: req.params.id, patient: req.user._id });

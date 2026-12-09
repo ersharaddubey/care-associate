@@ -10,7 +10,7 @@ function isConfigured() {
 
 function assertConfigured() {
   if (!isConfigured()) {
-    throw new Error('Cloudinary is not configured. Set CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY and CLOUDINARY_API_SECRET.');
+    throw Object.assign(new Error('Cloudinary is not configured. Set CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY and CLOUDINARY_API_SECRET.'),{expose:false});
   }
   cloudinary.config({
     cloud_name: process.env.CLOUDINARY_CLOUD_NAME,

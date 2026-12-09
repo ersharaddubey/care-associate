@@ -1,8 +1,9 @@
 const mongoose = require('mongoose');
 const { User, Booking, ServiceCatalog, NotificationPreference, NotificationDelivery, ClientDiagnostic } = require('./models');
+const { sendError } = require('./errors');
 const { notifyBooking } = require('./notifications');
 
-const safe = fn => (req,res) => Promise.resolve(fn(req,res)).catch(error => res.status(400).json({error:error.message}));
+const safe = fn => (req,res) => Promise.resolve(fn(req,res)).catch(error => sendError(res,error));
 const catalogDefaults = [
   ['queue','Queue & Token Assistance','Non-clinical help with hospital queues and token collection.'],
   ['report','Medical Reports Collection','Collect and deliver reports with patient authorization.'],

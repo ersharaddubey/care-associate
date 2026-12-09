@@ -129,7 +129,7 @@ function CallbackRequests({api,msg}){
  const update=async(id,status)=>{try{await api('/admin/callback-requests/'+id,'PATCH',{status});msg('Callback request updated');load()}catch(e){msg(e.message)}};
  return <Panel title="Callback requests" actions={<button onClick={load}>Refresh</button>}>
   <div className="chips">{['pending','contacted','closed','all'].map(x=><button key={x} className={filter===x?'active':''} onClick={()=>F(x)}>{x==='all'?'All':x[0].toUpperCase()+x.slice(1)}</button>)}</div>
-  {items.map(x=><article key={x._id}><div><b>{x.name} · {x.city}</b><p><a href={'tel:'+x.phone}>{x.phone}</a> · {when(x.createdAt)}</p><small>Status: {x.status}</small></div><div className="btn-row">{x.status!=='contacted'&&<button onClick={()=>update(x._id,'contacted')}>Mark contacted</button>}{x.status!=='closed'&&<button onClick={()=>update(x._id,'closed')}>Close</button>}{x.status!=='pending'&&<button onClick={()=>update(x._id,'pending')}>Reopen</button>}</div></article>)}
+  {items.map(x=><article key={x._id}><div><b>{x.name} · {x.city}</b>{x.source==='hospital-request'&&<p>Hospital request: <b>{x.hospital||'—'}</b></p>}<p><a href={'tel:'+x.phone}>{x.phone}</a> · {when(x.createdAt)}</p><small>Status: {x.status}</small></div><div className="btn-row">{x.status!=='contacted'&&<button onClick={()=>update(x._id,'contacted')}>Mark contacted</button>}{x.status!=='closed'&&<button onClick={()=>update(x._id,'closed')}>Close</button>}{x.status!=='pending'&&<button onClick={()=>update(x._id,'pending')}>Reopen</button>}</div></article>)}
   {!items.length&&<Empty/>}
  </Panel>
 }

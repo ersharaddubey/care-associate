@@ -9,15 +9,20 @@
   <nav class="navlinks" id="primary-nav" aria-label="Main navigation">
     <a href="/services/">Services</a>
     <a href="/how-it-works/">How it works</a>
-    <a href="/for-associates/">For associates</a>
-    <a href="/donate/">Donate</a>
-    <a href="/rewards/">Rewards</a>
-    <a href="/referrals/">Referrals</a>
     <a href="/safety/">Safety</a>
     <a href="/contact/">Contact</a>
+    <details class="nav-more">
+      <summary>More</summary>
+      <div class="nav-more-menu">
+        <a href="/donate/">Donate</a>
+        <a href="/rewards/">Rewards</a>
+        <a href="/referrals/">Referrals</a>
+        <a href="/for-associates/">For associates</a>
+      </div>
+    </details>
     <span class="nav-sep" aria-hidden="true"></span>
     <a class="navsignin" data-guest-only href="/dashboard/?auth=login">Sign in</a>
-    <a class="navsignin" data-user-only hidden href="/dashboard/">My dashboard</a>
+    <a class="navsignin" data-user-only data-default-label="My dashboard" hidden href="/dashboard/">My dashboard</a>
     <a class="navcta" href="/dashboard/?next=book">Book assistance</a>
   </nav>
 </div></header>

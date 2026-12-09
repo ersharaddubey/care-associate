@@ -98,44 +98,49 @@
   "global.head.3": {
    "page": "global",
    "tag": "a",
-   "text": "For associates"
+   "text": "Safety"
   },
   "global.head.4": {
    "page": "global",
    "tag": "a",
-   "text": "Donate"
+   "text": "Contact"
   },
   "global.head.5": {
    "page": "global",
-   "tag": "a",
-   "text": "Rewards"
+   "tag": "summary",
+   "text": "More"
   },
   "global.head.6": {
    "page": "global",
    "tag": "a",
-   "text": "Referrals"
+   "text": "Donate"
   },
   "global.head.7": {
    "page": "global",
    "tag": "a",
-   "text": "Safety"
+   "text": "Rewards"
   },
   "global.head.8": {
    "page": "global",
    "tag": "a",
-   "text": "Contact"
+   "text": "Referrals"
   },
   "global.head.9": {
    "page": "global",
    "tag": "a",
-   "text": "Sign in"
+   "text": "For associates"
   },
   "global.head.10": {
    "page": "global",
    "tag": "a",
-   "text": "My dashboard"
+   "text": "Sign in"
   },
   "global.head.11": {
+   "page": "global",
+   "tag": "a",
+   "text": "My dashboard"
+  },
+  "global.head.12": {
    "page": "global",
    "tag": "a",
    "text": "Book assistance"
@@ -3072,565 +3077,625 @@
   },
   "home.8": {
    "page": "home",
-   "tag": "p",
-   "text": "Hospital visits, made easier"
-  },
-  "home.9": {
-   "page": "home",
-   "tag": "p",
-   "text": "Trusted non-medical help for queues, reports, medicine pickup and companionship."
-  },
-  "home.10": {
-   "page": "home",
-   "tag": "p",
-   "text": "Reports and paperwork, handled"
-  },
-  "home.11": {
-   "page": "home",
-   "tag": "p",
-   "text": "Collect reports, submit forms and follow admission or discharge steps."
-  },
-  "home.12": {
-   "page": "home",
-   "tag": "p",
-   "text": "Medicine pickup, without the rush"
-  },
-  "home.13": {
-   "page": "home",
-   "tag": "p",
-   "text": "A verified associate collects prescribed medicines and brings them to you."
-  },
-  "home.14": {
-   "page": "home",
-   "tag": "p",
-   "text": "Someone by your side"
-  },
-  "home.15": {
-   "page": "home",
-   "tag": "p",
-   "text": "A patient companion stays with you or your family member during the visit."
-  },
-  "home.16": {
-   "page": "home",
-   "tag": "span",
-   "text": "More ways to be part of care"
-  },
-  "home.17": {
-   "page": "home",
    "tag": "h2",
-   "text": "Small actions. A stronger care community."
-  },
-  "home.18": {
-   "page": "home",
-   "tag": "p",
-   "text": "Support someone’s hospital journey, understand your member benefits or invite others to join."
-  },
-  "home.19": {
-   "page": "home",
-   "tag": "span",
-   "text": "GIVE SUPPORT"
-  },
-  "home.20": {
-   "page": "home",
-   "tag": "strong",
-   "text": "Donate"
-  },
-  "home.21": {
-   "page": "home",
-   "tag": "span",
-   "text": "Turn eligible rewards into a booking-support coupon. No public donations are collected or held."
-  },
-  "home.22": {
-   "page": "home",
-   "tag": "span",
-   "text": "Explore Donate"
-  },
-  "home.23": {
-   "page": "home",
-   "tag": "span",
-   "text": "MEMBER BENEFITS"
-  },
-  "home.24": {
-   "page": "home",
-   "tag": "strong",
-   "text": "Rewards"
-  },
-  "home.25": {
-   "page": "home",
-   "tag": "span",
-   "text": "See eligible referral rewards, coupon commissions and available account options."
-  },
-  "home.26": {
-   "page": "home",
-   "tag": "span",
-   "text": "Explore Rewards"
-  },
-  "home.27": {
-   "page": "home",
-   "tag": "span",
-   "text": "GROW TOGETHER"
-  },
-  "home.28": {
-   "page": "home",
-   "tag": "strong",
-   "text": "Referrals"
-  },
-  "home.29": {
-   "page": "home",
-   "tag": "span",
-   "text": "Invite friends and family to Care Associate and track qualifying activity in your account."
-  },
-  "home.30": {
-   "page": "home",
-   "tag": "span",
-   "text": "Explore Referrals"
-  },
-  "home.31": {
-   "page": "home",
-   "tag": "b",
-   "text": "Verified identity checks"
-  },
-  "home.32": {
-   "page": "home",
-   "tag": "span",
-   "text": "Associates are checked first."
-  },
-  "home.33": {
-   "page": "home",
-   "tag": "b",
-   "text": "Clear booking updates"
-  },
-  "home.34": {
-   "page": "home",
-   "tag": "span",
-   "text": "Status and notes in one place."
-  },
-  "home.35": {
-   "page": "home",
-   "tag": "b",
-   "text": "Secure online payment"
-  },
-  "home.36": {
-   "page": "home",
-   "tag": "span",
-   "text": "Verified before confirmation."
-  },
-  "home.37": {
-   "page": "home",
-   "tag": "b",
-   "text": "Non-medical support"
-  },
-  "home.38": {
-   "page": "home",
-   "tag": "span",
-   "text": "Errands only, never clinical care."
-  },
-  "home.39": {
-   "page": "home",
-   "tag": "span",
-   "text": "Services"
-  },
-  "home.40": {
-   "page": "home",
-   "tag": "h2",
-   "text": "What we help with"
-  },
-  "home.41": {
-   "page": "home",
-   "tag": "p",
-   "text": "Non-medical help only."
-  },
-  "home.42": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Queue & token"
-  },
-  "home.43": {
-   "page": "home",
-   "tag": "p",
-   "text": "Queue support, token collection and updates when your turn is near."
-  },
-  "home.44": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Medical reports"
-  },
-  "home.45": {
-   "page": "home",
-   "tag": "p",
-   "text": "Help collecting diagnostic and lab reports and delivering them to you."
-  },
-  "home.46": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Patient companion"
-  },
-  "home.47": {
-   "page": "home",
-   "tag": "p",
-   "text": "A companion for non-clinical tasks and movement between departments."
-  },
-  "home.48": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Medicine pickup"
-  },
-  "home.49": {
-   "page": "home",
-   "tag": "p",
-   "text": "Pickup only against a valid prescription. No medicine substitution, dosage guidance or medical advice; handover is recorded."
-  },
-  "home.50": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Admission & discharge"
-  },
-  "home.51": {
-   "page": "home",
-   "tag": "p",
-   "text": "Forms, billing counters and hospital file formalities."
-  },
-  "home.52": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Insurance assistance"
-  },
-  "home.53": {
-   "page": "home",
-   "tag": "p",
-   "text": "Paperwork help only. We are not an insurer, TPA or government body and cannot approve or guarantee coverage."
-  },
-  "home.54": {
-   "page": "home",
-   "tag": "a",
-   "text": "See all services"
-  },
-  "home.55": {
-   "page": "home",
-   "tag": "span",
-   "text": "Clear starting rates"
-  },
-  "home.56": {
-   "page": "home",
-   "tag": "h2",
-   "text": "Know the base price before you book"
-  },
-  "home.57": {
-   "page": "home",
-   "tag": "p",
-   "text": "Final payable amount is shown before payment. Pickup/drop adds ₹500 when selected. Any other applicable charges are shown separately."
-  },
-  "home.58": {
-   "page": "home",
-   "tag": "span",
-   "text": "Hourly · Day"
-  },
-  "home.59": {
-   "page": "home",
-   "tag": "h3",
-   "text": "₹150 / hour"
-  },
-  "home.60": {
-   "page": "home",
-   "tag": "p",
-   "text": "Day-rate base pricing (06:00–19:59)."
-  },
-  "home.61": {
-   "page": "home",
-   "tag": "span",
-   "text": "Hourly · Night"
-  },
-  "home.62": {
-   "page": "home",
-   "tag": "h3",
-   "text": "₹200 / hour"
-  },
-  "home.63": {
-   "page": "home",
-   "tag": "p",
-   "text": "Night-rate base pricing (20:00–05:59)."
-  },
-  "home.64": {
-   "page": "home",
-   "tag": "span",
-   "text": "Queue token"
-  },
-  "home.65": {
-   "page": "home",
-   "tag": "h3",
-   "text": "₹250 flat"
-  },
-  "home.66": {
-   "page": "home",
-   "tag": "p",
-   "text": "Token-only booking base fee. Add-ons, if selected, are shown before payment."
-  },
-  "home.67": {
-   "page": "home",
-   "tag": "p",
-   "text": "No coupon discount is applied unless a valid coupon is entered. Check the final checkout summary before paying."
-  },
-  "home.68": {
-   "page": "home",
-   "tag": "span",
-   "text": "Service availability"
-  },
-  "home.69": {
-   "page": "home",
-   "tag": "h2",
-   "text": "Find a covered hospital"
-  },
-  "home.70": {
-   "page": "home",
-   "tag": "p",
-   "text": "Search the city to see hospitals currently covered by verified Care Associates."
-  },
-  "home.71": {
-   "page": "home",
-   "tag": "label",
-   "text": "Your city"
-  },
-  "home.72": {
-   "page": "home",
-   "tag": "p",
-   "text": "Enter your city to check current coverage."
-  },
-  "home.73": {
-   "page": "home",
-   "tag": "span",
-   "text": "Prefer a phone call?"
-  },
-  "home.74": {
-   "page": "home",
-   "tag": "h2",
-   "text": "Request a callback"
-  },
-  "home.75": {
-   "page": "home",
-   "tag": "p",
-   "text": "Share your name and mobile number. WhatsApp will open with your request so you can send it to our support team."
-  },
-  "home.76": {
-   "page": "home",
-   "tag": "p",
-   "text": "Please do not include OTPs, payment PINs or medical reports."
-  },
-  "home.77": {
-   "page": "home",
-   "tag": "label",
-   "text": "Your name"
-  },
-  "home.78": {
-   "page": "home",
-   "tag": "label",
-   "text": "Mobile number"
-  },
-  "home.79": {
-   "page": "home",
-   "tag": "b",
    "text": "Ambulance service"
   },
-  "home.80": {
+  "home.9": {
    "page": "home",
    "tag": "a",
    "text": "+91 89220 96699"
   },
-  "home.81": {
-   "page": "home",
-   "tag": "span",
-   "text": "Who it is for"
-  },
-  "home.82": {
-   "page": "home",
-   "tag": "h2",
-   "text": "Who is it for?"
-  },
-  "home.83": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Patients & families"
-  },
-  "home.84": {
-   "page": "home",
-   "tag": "p",
-   "text": "Book help, save family profiles and follow every visit."
-  },
-  "home.85": {
-   "page": "home",
-   "tag": "a",
-   "text": "Create an account"
-  },
-  "home.86": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Care Associates"
-  },
-  "home.87": {
-   "page": "home",
-   "tag": "p",
-   "text": "Pick your hospitals, accept paid tasks and track earnings."
-  },
-  "home.88": {
-   "page": "home",
-   "tag": "a",
-   "text": "Become an associate"
-  },
-  "home.89": {
-   "page": "home",
-   "tag": "h3",
-   "text": "Community & volunteers"
-  },
-  "home.90": {
-   "page": "home",
-   "tag": "p",
-   "text": "Volunteer or help a patient directly."
-  },
-  "home.91": {
-   "page": "home",
-   "tag": "a",
-   "text": "Explore community support"
-  },
-  "home.92": {
-   "page": "home",
-   "tag": "span",
-   "text": "Safety & trust"
-  },
-  "home.93": {
-   "page": "home",
-   "tag": "h2",
-   "text": "Safe and accountable"
-  },
-  "home.94": {
-   "page": "home",
-   "tag": "a",
-   "text": "Read our safety approach"
-  },
-  "home.95": {
-   "page": "home",
-   "tag": "b",
-   "text": "Associate verification"
-  },
-  "home.96": {
-   "page": "home",
-   "tag": "span",
-   "text": "Identity documents are reviewed by the admin team before associates can accept work."
-  },
-  "home.97": {
-   "page": "home",
-   "tag": "b",
-   "text": "Private documents"
-  },
-  "home.98": {
-   "page": "home",
-   "tag": "span",
-   "text": "Identity and records are stored with access controls on the backend."
-  },
-  "home.99": {
-   "page": "home",
-   "tag": "b",
-   "text": "Visit check-ins"
-  },
-  "home.100": {
-   "page": "home",
-   "tag": "span",
-   "text": "Associates can record duty start and completion, with support available."
-  },
-  "home.101": {
-   "page": "home",
-   "tag": "b",
-   "text": "Ambulance service"
-  },
-  "home.102": {
-   "page": "home",
-   "tag": "span",
-   "text": "We provide ambulance support. Call +91 89220 96699 to confirm availability. For immediate life-threatening emergencies, call 112."
-  },
-  "home.103": {
-   "page": "home",
-   "tag": "span",
-   "text": "Quick answers"
-  },
-  "home.104": {
-   "page": "home",
-   "tag": "h2",
-   "text": "Before you book"
-  },
-  "home.105": {
-   "page": "home",
-   "tag": "summary",
-   "text": "What help can I book?"
-  },
-  "home.106": {
-   "page": "home",
-   "tag": "p",
-   "text": "Queue and token assistance, report collection, prescribed medicine pickup, patient companionship and hospital paperwork, subject to hospital access and availability."
-  },
-  "home.107": {
-   "page": "home",
-   "tag": "summary",
-   "text": "How much does it cost?"
-  },
-  "home.108": {
-   "page": "home",
-   "tag": "p",
-   "text": "Day assistance starts at ₹150 per hour, night assistance at ₹200 per hour and token-only booking at ₹250 flat. Pickup or drop adds ₹500 when selected. Your final amount is shown before payment."
-  },
-  "home.109": {
-   "page": "home",
-   "tag": "summary",
-   "text": "How do I check hospital availability?"
-  },
-  "home.110": {
-   "page": "home",
-   "tag": "p",
-   "text": "Enter your city in the hospital finder to see hospitals currently covered by verified Care Associates."
-  },
-  "home.111": {
-   "page": "home",
-   "tag": "summary",
-   "text": "Can I request an ambulance?"
-  },
-  "home.112": {
-   "page": "home",
-   "tag": "p",
-   "text": "Yes. Call +91 89220 96699 to request ambulance service and confirm vehicle availability. It is not a real-time dispatch; call 112 for an immediate life-threatening emergency."
-  },
-  "home.113": {
-   "page": "home",
-   "tag": "summary",
-   "text": "Do Care Associates provide medical treatment?"
-  },
-  "home.114": {
-   "page": "home",
-   "tag": "p",
-   "text": "No. They provide non-medical assistance only and do not diagnose, prescribe or administer treatment."
-  },
-  "home.115": {
-   "page": "home",
-   "tag": "h2",
-   "text": "Need help at a hospital?"
-  },
-  "home.116": {
-   "page": "home",
-   "tag": "p",
-   "text": "Book online or call us. India Support: +91 89220 96699 · USA/NRI Support: +1 917 909 4940."
-  },
-  "home.117": {
-   "page": "home",
-   "tag": "a",
-   "text": "Book an associate"
-  },
-  "home.118": {
+  "home.10": {
    "page": "home",
    "tag": "a",
    "text": "Call +91 89220 96699"
   },
+  "home.11": {
+   "page": "home",
+   "tag": "b",
+   "text": "Verified identity checks"
+  },
+  "home.12": {
+   "page": "home",
+   "tag": "span",
+   "text": "Associates are checked first."
+  },
+  "home.13": {
+   "page": "home",
+   "tag": "b",
+   "text": "Clear booking updates"
+  },
+  "home.14": {
+   "page": "home",
+   "tag": "span",
+   "text": "Status and notes in one place."
+  },
+  "home.15": {
+   "page": "home",
+   "tag": "b",
+   "text": "Secure online payment"
+  },
+  "home.16": {
+   "page": "home",
+   "tag": "span",
+   "text": "Verified before confirmation."
+  },
+  "home.17": {
+   "page": "home",
+   "tag": "b",
+   "text": "Non-medical support"
+  },
+  "home.18": {
+   "page": "home",
+   "tag": "span",
+   "text": "Errands only, never clinical care."
+  },
+  "home.19": {
+   "page": "home",
+   "tag": "span",
+   "text": "Services"
+  },
+  "home.20": {
+   "page": "home",
+   "tag": "h2",
+   "text": "What we help with"
+  },
+  "home.21": {
+   "page": "home",
+   "tag": "p",
+   "text": "Non-medical help only."
+  },
+  "home.22": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Queue & token"
+  },
+  "home.23": {
+   "page": "home",
+   "tag": "p",
+   "text": "Queue support, token collection and updates when your turn is near."
+  },
+  "home.24": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Medical reports"
+  },
+  "home.25": {
+   "page": "home",
+   "tag": "p",
+   "text": "Help collecting diagnostic and lab reports and delivering them to you."
+  },
+  "home.26": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Patient companion"
+  },
+  "home.27": {
+   "page": "home",
+   "tag": "p",
+   "text": "A companion for non-clinical tasks and movement between departments."
+  },
+  "home.28": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Medicine pickup"
+  },
+  "home.29": {
+   "page": "home",
+   "tag": "p",
+   "text": "Pickup only against a valid prescription. No medicine substitution, dosage guidance or medical advice; handover is recorded."
+  },
+  "home.30": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Admission & discharge"
+  },
+  "home.31": {
+   "page": "home",
+   "tag": "p",
+   "text": "Forms, billing counters and hospital file formalities."
+  },
+  "home.32": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Insurance assistance"
+  },
+  "home.33": {
+   "page": "home",
+   "tag": "p",
+   "text": "Paperwork help only. We are not an insurer, TPA or government body and cannot approve or guarantee coverage."
+  },
+  "home.34": {
+   "page": "home",
+   "tag": "a",
+   "text": "See all services"
+  },
+  "home.35": {
+   "page": "home",
+   "tag": "span",
+   "text": "Clear starting rates"
+  },
+  "home.36": {
+   "page": "home",
+   "tag": "h2",
+   "text": "Know the base price before you book"
+  },
+  "home.37": {
+   "page": "home",
+   "tag": "p",
+   "text": "Final payable amount is shown before payment. Pickup/drop adds ₹500 when selected. Any other applicable charges are shown separately."
+  },
+  "home.38": {
+   "page": "home",
+   "tag": "span",
+   "text": "Hourly · Day"
+  },
+  "home.39": {
+   "page": "home",
+   "tag": "h3",
+   "text": "₹150 / hour"
+  },
+  "home.40": {
+   "page": "home",
+   "tag": "p",
+   "text": "Day-rate base pricing (06:00–19:59)."
+  },
+  "home.41": {
+   "page": "home",
+   "tag": "span",
+   "text": "Hourly · Night"
+  },
+  "home.42": {
+   "page": "home",
+   "tag": "h3",
+   "text": "₹200 / hour"
+  },
+  "home.43": {
+   "page": "home",
+   "tag": "p",
+   "text": "Night-rate base pricing (20:00–05:59)."
+  },
+  "home.44": {
+   "page": "home",
+   "tag": "span",
+   "text": "Queue token"
+  },
+  "home.45": {
+   "page": "home",
+   "tag": "h3",
+   "text": "₹250 flat"
+  },
+  "home.46": {
+   "page": "home",
+   "tag": "p",
+   "text": "Token-only booking base fee. Add-ons, if selected, are shown before payment."
+  },
+  "home.47": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Price calculator"
+  },
+  "home.48": {
+   "page": "home",
+   "tag": "label",
+   "text": "1. Service"
+  },
+  "home.49": {
+   "page": "home",
+   "tag": "label",
+   "text": "Booking type"
+  },
+  "home.50": {
+   "page": "home",
+   "tag": "label",
+   "text": "2. Hours"
+  },
+  "home.51": {
+   "page": "home",
+   "tag": "label",
+   "text": "Start time"
+  },
+  "home.52": {
+   "page": "home",
+   "tag": "span",
+   "text": "3. Add pickup & drop (+₹500)"
+  },
+  "home.53": {
+   "page": "home",
+   "tag": "span",
+   "text": "Total"
+  },
+  "home.54": {
+   "page": "home",
+   "tag": "b",
+   "text": "—"
+  },
+  "home.55": {
+   "page": "home",
+   "tag": "p",
+   "text": "Coupons and rewards are not included. Your final amount is shown before you pay."
+  },
+  "home.56": {
+   "page": "home",
+   "tag": "a",
+   "text": "Book assistance"
+  },
+  "home.57": {
+   "page": "home",
+   "tag": "p",
+   "text": "No coupon discount is applied unless a valid coupon is entered. Check the final checkout summary before paying."
+  },
+  "home.58": {
+   "page": "home",
+   "tag": "span",
+   "text": "Service availability"
+  },
+  "home.59": {
+   "page": "home",
+   "tag": "h2",
+   "text": "Find a covered hospital"
+  },
+  "home.60": {
+   "page": "home",
+   "tag": "p",
+   "text": "Pick your city to see hospitals currently covered by verified Care Associates."
+  },
+  "home.61": {
+   "page": "home",
+   "tag": "label",
+   "text": "Your city"
+  },
+  "home.62": {
+   "page": "home",
+   "tag": "p",
+   "text": "Pick a city to check current coverage."
+  },
+  "home.63": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Request your hospital"
+  },
+  "home.64": {
+   "page": "home",
+   "tag": "p",
+   "text": "Can’t find your hospital? Tell us and we will check if we can cover it."
+  },
+  "home.65": {
+   "page": "home",
+   "tag": "label",
+   "text": "Your name"
+  },
+  "home.66": {
+   "page": "home",
+   "tag": "label",
+   "text": "Mobile number"
+  },
+  "home.67": {
+   "page": "home",
+   "tag": "label",
+   "text": "City"
+  },
+  "home.68": {
+   "page": "home",
+   "tag": "label",
+   "text": "Hospital name"
+  },
+  "home.69": {
+   "page": "home",
+   "tag": "label",
+   "text": "Leave this field empty"
+  },
+  "home.70": {
+   "page": "home",
+   "tag": "span",
+   "text": "Prefer a phone call?"
+  },
+  "home.71": {
+   "page": "home",
+   "tag": "h2",
+   "text": "Request a callback"
+  },
+  "home.72": {
+   "page": "home",
+   "tag": "p",
+   "text": "Share your name and mobile number. WhatsApp will open with your request so you can send it to our support team."
+  },
+  "home.73": {
+   "page": "home",
+   "tag": "p",
+   "text": "Please do not include OTPs, payment PINs or medical reports."
+  },
+  "home.74": {
+   "page": "home",
+   "tag": "label",
+   "text": "Your name"
+  },
+  "home.75": {
+   "page": "home",
+   "tag": "label",
+   "text": "Mobile number"
+  },
+  "home.76": {
+   "page": "home",
+   "tag": "label",
+   "text": "City"
+  },
+  "home.77": {
+   "page": "home",
+   "tag": "label",
+   "text": "Leave this field empty"
+  },
+  "home.78": {
+   "page": "home",
+   "tag": "span",
+   "text": "Who it is for"
+  },
+  "home.79": {
+   "page": "home",
+   "tag": "h2",
+   "text": "Who is it for?"
+  },
+  "home.80": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Patients & families"
+  },
+  "home.81": {
+   "page": "home",
+   "tag": "p",
+   "text": "Book help, save family profiles and follow every visit."
+  },
+  "home.82": {
+   "page": "home",
+   "tag": "a",
+   "text": "Create an account"
+  },
+  "home.83": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Care Associates"
+  },
+  "home.84": {
+   "page": "home",
+   "tag": "p",
+   "text": "Pick your hospitals, accept paid tasks and track earnings."
+  },
+  "home.85": {
+   "page": "home",
+   "tag": "a",
+   "text": "Become an associate"
+  },
+  "home.86": {
+   "page": "home",
+   "tag": "h3",
+   "text": "Community & volunteers"
+  },
+  "home.87": {
+   "page": "home",
+   "tag": "p",
+   "text": "Volunteer or help a patient directly."
+  },
+  "home.88": {
+   "page": "home",
+   "tag": "a",
+   "text": "Explore community support"
+  },
+  "home.89": {
+   "page": "home",
+   "tag": "span",
+   "text": "Safety & trust"
+  },
+  "home.90": {
+   "page": "home",
+   "tag": "h2",
+   "text": "Safe and accountable"
+  },
+  "home.91": {
+   "page": "home",
+   "tag": "a",
+   "text": "Read our safety approach"
+  },
+  "home.92": {
+   "page": "home",
+   "tag": "b",
+   "text": "Associate verification"
+  },
+  "home.93": {
+   "page": "home",
+   "tag": "span",
+   "text": "Identity documents are reviewed by the admin team before associates can accept work."
+  },
+  "home.94": {
+   "page": "home",
+   "tag": "b",
+   "text": "Private documents"
+  },
+  "home.95": {
+   "page": "home",
+   "tag": "span",
+   "text": "Identity and records are stored with access controls on the backend."
+  },
+  "home.96": {
+   "page": "home",
+   "tag": "b",
+   "text": "Visit check-ins"
+  },
+  "home.97": {
+   "page": "home",
+   "tag": "span",
+   "text": "Associates can record duty start and completion, with support available."
+  },
+  "home.98": {
+   "page": "home",
+   "tag": "b",
+   "text": "Ambulance service"
+  },
+  "home.99": {
+   "page": "home",
+   "tag": "span",
+   "text": "We provide ambulance support. Call +91 89220 96699 to confirm availability. For immediate life-threatening emergencies, call 112."
+  },
+  "home.100": {
+   "page": "home",
+   "tag": "span",
+   "text": "Optional extras"
+  },
+  "home.101": {
+   "page": "home",
+   "tag": "h2",
+   "text": "Rewards, referrals and giving"
+  },
+  "home.102": {
+   "page": "home",
+   "tag": "p",
+   "text": "For people who already use Care Associate."
+  },
+  "home.103": {
+   "page": "home",
+   "tag": "span",
+   "text": "GIVE"
+  },
+  "home.104": {
+   "page": "home",
+   "tag": "strong",
+   "text": "Donate"
+  },
+  "home.105": {
+   "page": "home",
+   "tag": "span",
+   "text": "Turn your rewards into a coupon that helps someone book. We never hold public donations."
+  },
+  "home.106": {
+   "page": "home",
+   "tag": "span",
+   "text": "Learn more"
+  },
+  "home.107": {
+   "page": "home",
+   "tag": "span",
+   "text": "SAVE"
+  },
+  "home.108": {
+   "page": "home",
+   "tag": "strong",
+   "text": "Rewards"
+  },
+  "home.109": {
+   "page": "home",
+   "tag": "span",
+   "text": "See what you have earned and use it on your next booking."
+  },
+  "home.110": {
+   "page": "home",
+   "tag": "span",
+   "text": "Learn more"
+  },
+  "home.111": {
+   "page": "home",
+   "tag": "span",
+   "text": "INVITE"
+  },
+  "home.112": {
+   "page": "home",
+   "tag": "strong",
+   "text": "Referrals"
+  },
+  "home.113": {
+   "page": "home",
+   "tag": "span",
+   "text": "Invite a friend. You both save on your next booking."
+  },
+  "home.114": {
+   "page": "home",
+   "tag": "span",
+   "text": "Learn more"
+  },
+  "home.115": {
+   "page": "home",
+   "tag": "span",
+   "text": "Quick answers"
+  },
+  "home.116": {
+   "page": "home",
+   "tag": "h2",
+   "text": "Before you book"
+  },
+  "home.117": {
+   "page": "home",
+   "tag": "summary",
+   "text": "What help can I book?"
+  },
+  "home.118": {
+   "page": "home",
+   "tag": "p",
+   "text": "Queue and token assistance, report collection, prescribed medicine pickup, patient companionship and hospital paperwork, subject to hospital access and availability."
+  },
   "home.119": {
+   "page": "home",
+   "tag": "summary",
+   "text": "How much does it cost?"
+  },
+  "home.120": {
+   "page": "home",
+   "tag": "p",
+   "text": "Day assistance starts at ₹150 per hour, night assistance at ₹200 per hour and token-only booking at ₹250 flat. Pickup or drop adds ₹500 when selected. Your final amount is shown before payment."
+  },
+  "home.121": {
+   "page": "home",
+   "tag": "summary",
+   "text": "How do I check hospital availability?"
+  },
+  "home.122": {
+   "page": "home",
+   "tag": "p",
+   "text": "Enter your city in the hospital finder to see hospitals currently covered by verified Care Associates."
+  },
+  "home.123": {
+   "page": "home",
+   "tag": "summary",
+   "text": "Can I request an ambulance?"
+  },
+  "home.124": {
+   "page": "home",
+   "tag": "p",
+   "text": "Yes. Call +91 89220 96699 to request ambulance service and confirm vehicle availability. It is not a real-time dispatch; call 112 for an immediate life-threatening emergency."
+  },
+  "home.125": {
+   "page": "home",
+   "tag": "summary",
+   "text": "Do Care Associates provide medical treatment?"
+  },
+  "home.126": {
+   "page": "home",
+   "tag": "p",
+   "text": "No. They provide non-medical assistance only and do not diagnose, prescribe or administer treatment."
+  },
+  "home.127": {
+   "page": "home",
+   "tag": "h2",
+   "text": "Need help at a hospital?"
+  },
+  "home.128": {
+   "page": "home",
+   "tag": "p",
+   "text": "Book online or call us. India Support: +91 89220 96699 · USA/NRI Support: +1 917 909 4940."
+  },
+  "home.129": {
+   "page": "home",
+   "tag": "a",
+   "text": "Book an associate"
+  },
+  "home.130": {
+   "page": "home",
+   "tag": "a",
+   "text": "Call +91 89220 96699"
+  },
+  "home.131": {
    "page": "home",
    "tag": "a",
    "text": "WhatsApp us"
   },
-  "home.120": {
+  "home.132": {
    "page": "home",
    "tag": "a",
    "text": "International / NRI line · +1 917 909 4940"
@@ -4886,6 +4951,28 @@
     "image": "/assets/slides/companion.svg",
     "title": "Community support",
     "caption": "Reward donations that help patients and families in need."
+   },
+   {
+    "image": "/assets/slides/reports.svg",
+    "title": "Reports and paperwork, handled",
+    "caption": "Collect reports, submit forms and follow admission or discharge steps."
+   },
+   {
+    "image": "/assets/slides/medicine.svg",
+    "title": "Medicine pickup, without the rush",
+    "caption": "A verified associate collects prescribed medicines and brings them to you."
+   },
+   {
+    "image": "/assets/slides/companion.svg",
+    "title": "Someone by your side",
+    "caption": "A patient companion stays with you or your family member during the visit."
+   }
+  ],
+  "home": [
+   {
+    "image": "/assets/slides/queue.svg",
+    "title": "Hospital visits, made easier",
+    "caption": "Trusted non-medical help for queues, reports, medicine pickup and companionship."
    },
    {
     "image": "/assets/slides/reports.svg",
