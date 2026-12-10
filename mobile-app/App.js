@@ -152,15 +152,15 @@ async function pickPhoto() {
   return { uri: r.assets[0].uri, base64: r.assets[0].base64 };
 }
 
-// ---------- Logo: shield + cross, cradled by a golden hand arc ----------
+// ---------- Official Care Associate logo ----------
+const LOGO_URI = 'https://careassociate.in/logo-icon.png';
 function Logo({ size = 64 }) {
   return (
-    <Svg width={size} height={size} viewBox="0 0 100 100">
-      <Rect width="100" height="100" rx="24" fill={C.p} />
-      <Path d="M50 14 L78 24 V48 C78 66 66 78 50 86 C34 78 22 66 22 48 V24 Z" fill={C.card} />
-      <Path d="M44 34 H56 V44 H66 V56 H56 V66 H44 V56 H34 V44 H44 Z" fill={C.p} />
-      <Path d="M16 66 C30 96 70 96 84 66" stroke={C.lilac} strokeWidth="6" strokeLinecap="round" fill="none" />
-    </Svg>
+    <Image
+      source={{ uri: LOGO_URI }}
+      style={{ width: size, height: size * 0.68, resizeMode: 'contain' }}
+      accessibilityLabel="Care Associate"
+    />
   );
 }
 
@@ -250,7 +250,7 @@ function Calendar({ value, onChange, marked = [], leave = [], allowPast = false 
 }
 
 // ---------- Booking card ----------
-function BookingCard({ b, isAssoc, admin, children }) {
+function BookingCard({ b, isAssoc, children }) {
   const sv = svcOf(b.service);
   return (
     <View style={s.card}>
@@ -270,9 +270,9 @@ function BookingCard({ b, isAssoc, admin, children }) {
       {!!b.details && <Text>{b.details}</Text>}
       <Text style={s.price}>₹{b.amount}</Text>
       {!!b.paymentStatus && <Text style={s.muted}>Payment: {b.paymentStatus === 'paid' ? 'Paid' : b.paymentStatus === 'pending' ? 'Awaiting payment' : b.paymentStatus}</Text>}
-      {b.patient?.name && (isAssoc || admin) && <Text style={s.muted}>Patient: {b.patient.name}{b.status !== 'pending' && b.patient.phone ? ' • ' + b.patient.phone : ''}</Text>}
+      {b.patient?.name && isAssoc && <Text style={s.muted}>Patient: {b.patient.name}{b.status !== 'pending' && b.patient.phone ? ' • ' + b.patient.phone : ''}</Text>}
       {b.helper?.name && !isAssoc && <Text style={s.muted}>{ROLE_NAME}: {b.helper.name} • {b.helper.phone}</Text>}
-      {admin && b.helper?.upiId && <Text style={s.muted}>Pay to UPI: {b.helper.upiId}</Text>}
+      
       {children}
     </View>
   );
@@ -281,12 +281,10 @@ function BookingCard({ b, isAssoc, admin, children }) {
 // ---------- Login / Register (opens only when needed) ----------
 function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
   const [mode, setMode] = useState(initialMode);
-  const [authType, setAuthType] = useState('email');
   const [f, setF] = useState({ name: '', email: '', phone: '', password: '', city: '', role: 'patient', upiId: '', referralCode: '' });
   const [hospitalCoverage, setHospitalCoverage] = useState([{ hospital: '', city: '' }]);
   const [otp, setOtp] = useState('');
   const [otpSent, setOtpSent] = useState(false);
-  const [adminChallenge, setAdminChallenge] = useState('');
   const [photo, setPhoto] = useState(null);
   const [busy, setBusy] = useState(false);
   const set = (k) => (v) => setF({ ...f, [k]: v });
@@ -295,6 +293,10 @@ function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
   const choose = async () => { try { const p = await pickPhoto(); if (p) setPhoto(p); } catch (e) { notify('Could not open the gallery', true); } };
 
   const finishLogin = async (data) => {
+    if (data?.user?.role === 'admin') {
+      notify('Admin accounts are managed on the web dashboard, not in the mobile app.', true);
+      return;
+    }
     TOKEN = data.token;
     await AsyncStorage.setItem('token', data.token);
     let user = data.user;
@@ -306,32 +308,17 @@ function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
   };
 
   const submit = async () => {
-    if (authType === 'admin') {
-      if (adminChallenge) { if (!/^\d{6}$/.test(otp)) return notify('Enter the 6-digit code sent to the admin email.', true); }
-      else if (!f.phone.trim() || f.password.length < 12) return notify('Enter the admin mobile number and your password (at least 12 characters).', true);
-    } else {
-      if (!f.email.trim()) return notify('Enter your email address.', true);
-      if (mode === 'register') {
-        if (!f.name.trim() || !f.phone.trim() || !f.city.trim()) return notify('Please fill in your name, mobile number and city.', true);
-        if (isAssoc && !UPI_RE.test(f.upiId.trim())) return notify('Enter a valid UPI ID, for example name@bank', true);
-        if (isAssoc && (!hospitalCoverage.length || hospitalCoverage.some(h => !h.hospital.trim() || !h.city.trim()))) return notify('Add the hospital name and city for every area you cover.', true);
-        if (isAssoc && !photo) return notify('Please upload your masked Aadhaar card', true);
-      }
-      if (otpSent && !/^\d{6}$/.test(otp)) return notify('Enter the 6-digit code sent to your email.', true);
+    if (!f.email.trim()) return notify('Enter your email address.', true);
+    if (mode === 'register') {
+      if (!f.name.trim() || !f.phone.trim() || !f.city.trim()) return notify('Please fill in your name, mobile number and city.', true);
+      if (isAssoc && !UPI_RE.test(f.upiId.trim())) return notify('Enter a valid UPI ID, for example name@bank', true);
+      if (isAssoc && (!hospitalCoverage.length || hospitalCoverage.some(h => !h.hospital.trim() || !h.city.trim()))) return notify('Add the hospital name and city for every area you cover.', true);
+      if (isAssoc && !photo) return notify('Please upload your masked Aadhaar card', true);
     }
+    if (otpSent && !/^\d{6}$/.test(otp)) return notify('Enter the 6-digit code sent to your email.', true);
     try {
       setBusy(true);
-      if (authType === 'admin') {
-        if (!adminChallenge) {
-          const step1 = await api('/auth/login', 'POST', { phone: f.phone.trim(), password: f.password });
-          if (step1.otpRequired) { setAdminChallenge(step1.challenge); setOtp(''); set('password')(''); notify(step1.message || 'Verification code sent to the admin email.'); }
-          else await finishLogin(step1);
-        } else {
-          const data = await api('/auth/admin/verify', 'POST', { challenge: adminChallenge, otp: otp.trim() });
-          setAdminChallenge('');
-          await finishLogin(data);
-        }
-      } else if (!otpSent) {
+      if (!otpSent) {
         const result = await api('/auth/email/request', 'POST', { email: f.email.trim().toLowerCase(), purpose: mode });
         setOtpSent(true);
         notify(result.message || 'Verification code sent to your email.');
@@ -346,7 +333,7 @@ function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
     } catch (e) { notify(e.message, true); } finally { setBusy(false); }
   };
 
-  const switchMode = () => { setMode(mode === 'login' ? 'register' : 'login'); setOtpSent(false); setOtp(''); setAuthType('email'); };
+  const switchMode = () => { setMode(mode === 'login' ? 'register' : 'login'); setOtpSent(false); setOtp(''); };
   const webLayout = Platform.OS === 'web';
   return (
     <ScrollView style={s.authScrollView} contentContainerStyle={[s.authScrollView2, webLayout ? s.authScrollOnView : s.authScrollOffView]} keyboardShouldPersistTaps="handled">
@@ -362,15 +349,15 @@ function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
         </View>
         <View style={[s.authBox3, webLayout ? s.authOnView2 : s.authOffView2]}> 
           {!!reason&&<View style={s.authBox4}><Text style={s.authText8}>{reason}</Text></View>}
-          <Text style={s.authText9}>{authType==='admin'?'ADMIN ACCESS':mode==='login'?'WELCOME BACK':'GET STARTED'}</Text>
-          <Text style={s.authText10}>{authType==='admin'?'Admin sign in':mode==='login'?'Sign in to your account':'Create your account'}</Text>
-          <Text style={s.authText11}>{authType==='admin'?'Use your administrator credentials to continue.':mode==='login'?'Choose your account type and enter your email to receive a secure verification code.':'Choose how you will use Care Associate and enter your details below.'}</Text>
-          {authType==='email'&&<>
+          <Text style={s.authText9}>{mode==='login'?'WELCOME BACK':'GET STARTED'}</Text>
+          <Text style={s.authText10}>{mode==='login'?'Sign in to your account':'Create your account'}</Text>
+          <Text style={s.authText11}>{mode==='login'?'Choose your account type and enter your email to receive a secure verification code.':'Choose how you will use Care Associate and enter your details below.'}</Text>
+          <>
             <Text style={s.authText12}>I AM USING CARE ASSOCIATE AS</Text>
-            <View style={[s.chips,s.authView3]}><Chip label="Patient" on={f.role==='patient'} onPress={()=>setF({...f,role:'patient'})}/><Chip label="Care Associate" on={isAssoc} onPress={()=>setF({...f,role:'helper'})}/>{mode==='login'&&<Chip label="Admin" on={f.role==='admin'} onPress={()=>setF({...f,role:'admin'})}/>}</View>
+            <View style={[s.chips,s.authView3]}><Chip label="Patient" on={f.role==='patient'} onPress={()=>setF({...f,role:'patient'})}/><Chip label="Care Associate" on={isAssoc} onPress={()=>setF({...f,role:'helper'})}/></View>
             {mode==='register'&&<><Input placeholder="Full name" value={f.name} onChangeText={set('name')}/><Input placeholder="Mobile number" keyboardType="phone-pad" value={f.phone} onChangeText={set('phone')}/><Input placeholder="City" value={f.city} onChangeText={set('city')}/><Input placeholder="Referral code (optional)" autoCapitalize="characters" value={f.referralCode} onChangeText={set('referralCode')}/></>}
           </>}
-          {authType==='admin'?<><Input placeholder="Admin mobile number" keyboardType="phone-pad" value={f.phone} onChangeText={set('phone')}/>{adminChallenge?<Input placeholder="6-digit code from admin email" keyboardType="number-pad" maxLength={6} value={otp} onChangeText={setOtp}/>:<Input placeholder="Admin password (12+ characters)" secureTextEntry autoCapitalize="none" autoCorrect={false} value={f.password} onChangeText={set('password')}/>}</>:<>
+          <>
             <Text style={s.authText13}>EMAIL ADDRESS</Text><Input placeholder="you@example.com" keyboardType="email-address" autoCapitalize="none" autoCorrect={false} value={f.email} onChangeText={set('email')} editable={!otpSent}/>
             {otpSent&&<><Text style={s.authText14}>EMAIL VERIFICATION CODE</Text><Input placeholder="Enter 6-digit code" keyboardType="number-pad" maxLength={6} value={otp} onChangeText={setOtp}/></>}
             {mode==='register'&&isAssoc&&<>
@@ -381,9 +368,9 @@ function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
               <Text style={s.sec}>Identity verification</Text><Text style={s.muted}>Upload your masked Aadhaar card. Only the last 4 digits of the number should be visible.</Text>{photo&&<Image source={{uri:photo.uri}} style={s.preview} resizeMode="contain"/>}<Btn kind={photo?'alt':'primary'} title={photo?'Change photo':'Upload masked Aadhaar'} onPress={choose}/>
             </>}
           </>}
-          <View style={s.authView4}><Btn title={busy?'Please wait...':authType==='admin'?(adminChallenge?'Verify code and sign in':'Continue'):otpSent?'Verify code and continue':mode==='login'?'Send secure login code':'Send verification code'} disabled={busy} onPress={submit}/>
-            {authType==='email'&&<Btn kind="alt" title={otpSent?'Use a different email':mode==='login'?'New here? Create an account':'Already registered? Sign in'} onPress={otpSent?()=>{setOtpSent(false);setOtp('');}:switchMode}/>}
-            <Btn kind="alt" title={authType==='admin'?'Patient / Care Associate login':'Admin login'} onPress={()=>{setAuthType(authType==='admin'?'email':'admin');setMode('login');setOtpSent(false);setOtp('');setAdminChallenge('');}}/>
+          <View style={s.authView4}><Btn title={busy?'Please wait...':otpSent?'Verify code and continue':mode==='login'?'Send secure login code':'Send verification code'} disabled={busy} onPress={submit}/>
+            <Btn kind="alt" title={otpSent?'Use a different email':mode==='login'?'New here? Create an account':'Already registered? Sign in'} onPress={otpSent?()=>{setOtpSent(false);setOtp('');}:switchMode}/>
+            
           </View>
           <View style={s.authView5}><TouchableOpacity accessibilityRole="button" onPress={onClose} style={s.authTouchView}><Text style={s.authText16}>← Continue browsing as guest</Text></TouchableOpacity><Text style={s.authText17}>Keep your account details secure. Care Associate provides non-medical assistance only.</Text></View>
         </View>
@@ -445,25 +432,6 @@ function DocumentVault({ notify }) {
   </View>;
 }
 
-function AdminDocuments({ notify }) {
-  const [items,setItems]=useState([]);
-  const [filter,setFilter]=useState('pending');
-  const [selected,setSelected]=useState(null);
-  const [notes,setNotes]=useState({});
-  const load=()=>api('/admin/documents'+(filter==='all'?'':'?status='+filter)).then(d=>setItems(d.items||[])).catch(e=>notify(e.message,true));
-  useEffect(()=>{load();},[filter]);
-  const review=async(doc,status)=>{
-    try{await api('/admin/documents/'+doc.id+'/review','PATCH',{status,note:notes[doc.id]||''});setSelected(null);load();notify('Document review saved');}
-    catch(e){notify(e.message,true);}
-  };
-  return <View>
-    <View style={s.card}><Text style={s.h2}>Helper document review</Text><View style={s.adminDocumentsRow}>{['pending','approved','rejected','all'].map(v=><Btn key={v} small kind={filter===v?'primary':'alt'} title={v} onPress={()=>setFilter(v)}/>)}</View></View>
-    {items.map(d=><TouchableOpacity key={d.id} style={s.card} onPress={()=>setSelected(d)}><Text style={s.supportCardText}>{d.title}</Text><Text style={s.muted}>{d.owner?.name} • {d.owner?.phone} • {d.owner?.city}</Text><Text style={s.muted}>{d.category} • {d.reviewStatus} • {fmt(d.createdAt)}</Text><Text style={s.documentVaultText}>Review document ›</Text></TouchableOpacity>)}
-    {!items.length&&<Text style={s.muted}>No helper documents in this queue.</Text>}
-    {selected&&<View style={s.card}><Btn kind="alt" title="Close preview" onPress={()=>setSelected(null)}/><Text style={s.h3}>{selected.title} • {selected.owner?.name}</Text><Image source={{uri:API_URL+'/api/admin/documents/'+selected.id+'/file',headers:{Authorization:'Bearer '+TOKEN}}} resizeMode="contain" style={s.documentVaultImageView}/><Input placeholder="Review note (optional)" value={notes[selected.id]||''} onChangeText={v=>setNotes(old=>({...old,[selected.id]:v}))}/><View style={s.adminDocumentsRow2}><View style={s.authScrollView}><Btn title="Approve" onPress={()=>review(selected,'approved')}/></View><View style={s.authScrollView}><Btn kind="danger" title="Reject" onPress={()=>review(selected,'rejected')}/></View></View></View>}
-  </View>;
-}
-
 function SupportCentre({ notify }) {
   const [items,setItems]=useState([]);
   const [selected,setSelected]=useState(null);
@@ -503,27 +471,6 @@ function SupportCentre({ notify }) {
   </View>;
 }
 
-function AdminSupport({ notify }) {
-  const [items,setItems]=useState([]);
-  const [filter,setFilter]=useState('open');
-  const [reply,setReply]=useState({});
-  const load=()=>api('/admin/support/tickets'+(filter==='all'?'':'?status='+filter)).then(data=>setItems(data.items||[])).catch(e=>notify(e.message,true));
-  useEffect(()=>{load();},[filter]);
-  const update=(id,body)=>api('/admin/support/tickets/'+id,'PATCH',body).then(load).catch(e=>notify(e.message,true));
-  return <View>
-    <View style={s.card}><Text style={s.h2}>Support ticket queue</Text><View style={s.adminDocumentsRow}>{['open','in_progress','resolved','closed','all'].map(v=><Btn key={v} small kind={filter===v?'primary':'alt'} title={v.replace('_',' ')} onPress={()=>setFilter(v)}/>)}</View></View>
-    {items.map(item=><View key={item._id} style={s.card}>
-      <Text style={s.h3}>{item.subject}</Text><Text style={s.muted}>{item.owner?.name||'User'} • {item.owner?.phone||''} • {item.role} • {item.category}</Text><Text style={s.muted}>Status: {item.status}</Text>
-      {(item.messages||[]).map(m=><View key={m._id} style={s.adminSupportView}><Text style={s.supportCardText}>{m.senderRole==='admin'?'Admin':'Customer'} • {fmt(m.createdAt)}</Text><Text>{m.body}</Text></View>)}
-      <Input placeholder="Reply to user" value={reply[item._id]||''} onChangeText={v=>setReply({...reply,[item._id]:v})}/>
-      <Btn title="Send reply" onPress={()=>{const message=reply[item._id]||'';if(!message.trim())return notify('Enter a reply',true);update(item._id,{message}).then(()=>setReply(old=>({...old,[item._id]:''})));}}/>
-      <View style={s.adminDocumentsRow}>{['open','in_progress','resolved','closed'].filter(v=>v!==item.status).map(v=><Btn key={v} small kind="alt" title={'Mark '+v.replace('_',' ')} onPress={()=>update(item._id,{status:v})}/>)}</View>
-    </View>)}
-    {!items.length&&<Text style={s.muted}>No tickets in this queue.</Text>}
-  </View>;
-}
-
-// ---------- Shown in "My bookings" before login ----------
 function LoginPrompt({ onLogin, onRegister }) {
   return (
     <View style={s.card}>
@@ -1182,25 +1129,6 @@ function EmergencyCentre({ notify }) {
  </View><SupportCard title="Need help before submitting? Call support" /></View>;
 }
 
-function AdminEmergency({notify}) {
- const [items,setItems]=useState([]);const load=()=>api('/admin/emergency').then(setItems).catch(e=>notify(e.message,true));
- useEffect(()=>{load();},[]);
- const setStatus=(id,status)=>api('/admin/emergency/'+id+'/status','POST',{status}).then(load).catch(e=>notify(e.message,true));
- return <View><Text style={s.h2}>Ambulance & patient assistance requests</Text>{items.map(r=><View key={r._id} style={s.card}>
-  <Text style={[s.adminEmergencyText, r.requestType === 'ambulance' ? s.calendarText3 : s.calendarText4]}>{r.requestType==='ambulance'?'AMBULANCE REQUEST':'ASSISTANCE REQUEST'}</Text>
-  <Text style={s.supportCardText}>{r.patientName} • {r.contactPhone}</Text><Text>{r.hospital}, {r.city}</Text>
-  {!!r.pickupAddress&&<Text style={s.muted}>Pickup from: {r.pickupAddress}</Text>}{!!r.dropAddress&&<Text style={s.muted}>Drop to: {r.dropAddress}</Text>}
-  <Text style={s.muted}>{r.details}</Text><Text style={s.muted}>Status: {r.status}</Text>
-  {r.requestType==='ambulance'&&<Btn title="Call patient" onPress={()=>Linking.openURL('tel:'+String(r.contactPhone||'').replace(/[^+0-9]/g,'' )).catch(()=>notify('Call patient from your phone',true))}/>}
-  {r.requestType==='ambulance'&&r.status==='pending'&&<Btn kind="alt" title="Mark as called" onPress={()=>setStatus(r._id,'called')}/>}
-  {r.requestType==='ambulance'&&['pending','called'].includes(r.status)&&<Btn title="Confirm ambulance booking" onPress={()=>setStatus(r._id,'confirmed')}/>}
-  {r.requestType==='ambulance'&&['pending','called'].includes(r.status)&&<Btn kind="danger" title="Reject request" onPress={()=>setStatus(r._id,'rejected')}/>}
-  {r.requestType!=='ambulance'&&r.status==='pending'&&<Btn title="Acknowledge" onPress={()=>setStatus(r._id,'acknowledged')}/>}
-  {r.status!=='closed'&&<Btn kind="alt" title="Close request" onPress={()=>setStatus(r._id,'closed')}/>}
- </View>)}</View>;
-}
-
-
 function IncidentCentre({notify}) {
  const [form,setForm]=useState({category:'safety',description:'',bookingId:''});
  const [items,setItems]=useState([]);
@@ -1218,358 +1146,6 @@ function IncidentCentre({notify}) {
   {items.map(x=><View key={x._id} style={s.card}><Text style={s.supportCardText}>{x.category} • {x.status}</Text><Text style={s.muted}>{fmt(x.createdAt)}</Text></View>)}
  </View>;
 }
-function AdminIncidents({notify}) {
- const [items,setItems]=useState([]);
- const load=()=>api('/admin/incidents').then(setItems).catch(e=>notify(e.message,true));
- useEffect(()=>{load();},[]);
- const update=(id,status)=>api('/admin/incidents/'+id,'PATCH',{status,resolutionNote:status==='resolved'?'Reviewed by administrator':''}).then(load).catch(e=>notify(e.message,true));
- return <View><Text style={s.h2}>Safety incidents</Text>{items.map(x=><View key={x._id} style={s.card}>
-  <Text style={s.supportCardText}>{x.category} • {x.status}</Text><Text style={s.muted}>{x.reporter?.name} • {fmt(x.createdAt)}</Text><Text>{x.description}</Text>
-  {x.booking && <Text style={s.muted}>Booking: {x.booking._id} • {x.booking.hospital}</Text>}
-  {x.status==='open'&&<Btn title="Investigate" onPress={()=>update(x._id,'investigating')}/>}
-  {x.status!=='resolved'&&<Btn kind="alt" title="Resolve" onPress={()=>update(x._id,'resolved')}/>}
-  {x.status!=='dismissed'&&<Btn kind="danger" title="Dismiss" onPress={()=>update(x._id,'dismissed')}/>}
- </View>)}</View>;
-}
-function AdminPayouts({notify}) {
- const [data,setData]=useState(null);const [users,setUsers]=useState([]);const [draft,setDraft]=useState({});
- const load=()=>{api('/admin/reconciliation').then(setData).catch(e=>notify(e.message,true));api('/admin/users').then(setUsers).catch(()=>{});};
- useEffect(()=>{load();},[]);
- const create=(id)=>{const d=draft[id]||{};api('/admin/helpers/'+id+'/payouts','POST',{amount:Number(d.amount),status:'pending'}).then(()=>{notify('Payout record created as pending');load();}).catch(e=>notify(e.message,true));};
- const markPaid=(p)=>{const ref=draft[p.helper?._id]?.reference||'';if(!ref.trim())return notify('Enter the real bank/UPI transfer reference first',true);api('/admin/payouts/'+p._id,'PATCH',{status:'paid',reference:ref}).then(()=>{notify('Payout marked paid');load();}).catch(e=>notify(e.message,true));};
- return <View>
-  <View style={s.card}><Text style={s.h2}>Payout reconciliation</Text>{data&&<Text style={s.muted}>Gross ₹{data.totals.gross} • Refunds ₹{data.totals.refunded} • Platform fee ₹{data.totals.platformFee} • Associate net ₹{data.totals.associateNet} • Paid out ₹{data.payouts.paid} • Pending ₹{data.payouts.pending}</Text>}<Btn kind="alt" title="Refresh reconciliation" onPress={load}/></View>
-  <Text style={s.h3}>Create payout record</Text>
-  {users.filter(u=>u.role==='helper').map(u=><View key={u.id} style={s.card}><Text style={s.supportCardText}>{u.name} • {u.upiId||'UPI not set'}</Text><Input placeholder="Amount ₹" keyboardType="decimal-pad" value={draft[u.id]?.amount||''} onChangeText={v=>setDraft(o=>({...o,[u.id]:{...o[u.id],amount:v}}))}/><Btn title="Create pending payout" onPress={()=>create(u.id)}/></View>)}
-  <Text style={s.h3}>Payout records</Text>
-  {(data?.records||[]).map(p=><View key={p._id} style={s.card}><Text style={s.supportCardText}>{p.helper?.name} • ₹{p.amount} • {p.status}</Text><Text style={s.muted}>{p.reference||'No transfer reference'}</Text>{p.status==='pending'&&<><Input placeholder="Actual bank/UPI transfer reference" value={draft[p.helper?._id]?.reference||''} onChangeText={v=>setDraft(o=>({...o,[p.helper?._id]:{...o[p.helper?._id],reference:v}}))}/><Btn title="Confirm transfer paid" onPress={()=>markPaid(p)}/></>}</View>)}
- </View>;
-}
-function AdminAudit({notify}) {
- const [items,setItems]=useState([]);
- const load=()=>api('/admin/audit-logs?limit=100').then(setItems).catch(e=>notify(e.message,true));
- useEffect(()=>{load();},[]);
- return <View><View style={s.card}><Text style={s.h2}>Admin audit trail</Text><Btn kind="alt" title="Refresh logs" onPress={load}/></View>{items.map(x=><View key={x._id} style={s.card}><Text style={s.supportCardText}>{x.actor?.name||'Admin'} • {x.action}</Text><Text style={s.muted}>{x.resource} • {fmt(x.at)}</Text></View>)}</View>;
-}
-
-function AdminReports({ notify }) {
-  const [city, setCity] = useState('');
-  const [report, setReport] = useState(null);
-  const [attendance, setAttendance] = useState(null);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
-  const load = async () => {
-    try {
-      setLoading(true); setError('');
-      const query = city.trim() ? '?city=' + encodeURIComponent(city.trim()) : '';
-      const [operationsData, attendanceData] = await Promise.all([api('/admin/reports/operations' + query), api('/admin/reports/attendance' + query)]);
-      setReport(operationsData); setAttendance(attendanceData);
-    } catch (e) { setError(e.message); }
-    finally { setLoading(false); }
-  };
-  useEffect(() => { load(); }, []);
-  const shareCsv = async () => {
-    try {
-      const query = city.trim() ? '?city=' + encodeURIComponent(city.trim()) : '';
-      const response = await fetch(API_URL + '/api/admin/reports/operations.csv' + query, { headers: { Authorization: 'Bearer ' + TOKEN } });
-      if (!response.ok) {
-        let message = 'Unable to export report';
-        try { message = (await response.json()).error || message; } catch (_) {}
-        throw new Error(message);
-      }
-      const csv = await response.text();
-      await Share.share({ title: 'Care Associate operations report', message: csv });
-    } catch (e) { notify(e.message, true); }
-  };
-  const moneyText = value => '₹' + Number(value || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 });
-  const shareAttendanceCsv = async () => {
-    try {
-      const query = city.trim() ? '?city=' + encodeURIComponent(city.trim()) : '';
-      const response = await fetch(API_URL + '/api/admin/reports/attendance.csv' + query, { headers: { Authorization: 'Bearer ' + TOKEN } });
-      if (!response.ok) throw new Error('Unable to export attendance report');
-      await Share.share({ title: 'Care Associate attendance report', message: await response.text() });
-    } catch(e) { notify(e.message,true); }
-  };
-  return (
-    <View>
-      <View style={s.card}>
-        <Text style={s.h2}>Operations reports</Text>
-        <Text style={s.muted}>Booking activity, service demand and collected payments for the last 30 days.</Text>
-        <Input placeholder="Filter by city (optional)" value={city} onChangeText={setCity} />
-        <View style={s.adminDocumentsRow2}>
-          <View style={s.authScrollView}><Btn title={loading ? 'Loading…' : 'Apply filter'} disabled={loading} onPress={load} /></View>
-          <View style={s.authScrollView}><Btn kind="alt" title="Share CSV" onPress={shareCsv} /></View>
-        </View>
-        {!!error && <Text style={s.earningsText}>{error}</Text>}
-      </View>
-      {loading && <ActivityIndicator color={C.p} style={s.adminReportsActivityIndicatorView} />}
-            {attendance && <View style={s.card}>
-        <Text style={s.h2}>Helper attendance & work hours</Text>
-        <Text style={s.muted}>{attendance.summary.helpers} Care Associates • {attendance.summary.duties} completed duties • {Number(attendance.summary.totalHours||0).toFixed(2)} total hours</Text>
-        <Btn kind="alt" title="Share attendance CSV" onPress={shareAttendanceCsv}/>
-        {attendance.rows.slice(0,20).map(row=><View key={row.helperId} style={s.adminReportsView}><Text style={s.supportCardText}>{row.name} • {row.city}</Text><Text style={s.muted}>{row.duties} completed duties • {Number(row.totalHours).toFixed(2)} hours</Text></View>)}
-        {attendance.rows.length===0&&<Text style={s.muted}>No completed duty hours in this period.</Text>}
-      </View>}
-      {report && <>
-        <View style={s.card}>
-          <Text style={s.h2}>Summary</Text>
-          <View style={s.rowBetween}><Text style={s.muted}>Total bookings</Text><Text style={s.supportCardText}>{report.summary.bookings}</Text></View>
-          <View style={s.rowBetween}><Text style={s.muted}>Paid bookings</Text><Text style={s.supportCardText}>{report.summary.paidBookings}</Text></View>
-          <View style={s.rowBetween}><Text style={s.muted}>Gross collected</Text><Text style={s.supportCardText}>{moneyText(report.summary.grossCollected)}</Text></View>
-          <View style={s.rowBetween}><Text style={s.muted}>Successful refunds</Text><Text style={s.supportCardText}>{moneyText(report.summary.refunds)}</Text></View>
-          <Text style={s.price}>Net collected: {moneyText(report.summary.netCollected)}</Text>
-          <Text style={s.muted}>From {fmt(report.range.from)} to {fmt(report.range.to)}</Text>
-        </View>
-        {[
-          ['Bookings by city', report.byCity],
-          ['Hospital demand', report.byHospital],
-          ['Service demand', report.byService],
-        ].map(([title, rows]) => <View key={title} style={s.card}>
-          <Text style={s.h2}>{title}</Text>
-          {rows.length === 0 && <Text style={s.muted}>No bookings in this period.</Text>}
-          {rows.map(row => <View key={row.name} style={s.adminReportsView}>
-            <Text style={s.supportCardText}>{row.name}</Text>
-            <Text style={s.muted}>{row.bookings} bookings • {row.paid} paid • Net {moneyText(row.netCollected)}</Text>
-          </View>)}
-        </View>)}
-      </>}
-    </View>
-  );
-}
-
-// ---------- Admin ----------
-function Admin({ tab, notify, onNavigate }) {
-  const [users, setUsers] = useState([]);
-  const [data, setData] = useState({ revenue: 0, bookings: [] });
-  const [finance, setFinance] = useState(null);
-  const [refundInput, setRefundInput] = useState({});
-  const [showId, setShowId] = useState(null);
-  const [adminSearch, setAdminSearch] = useState('');
-  const [userFilter, setUserFilter] = useState('all');
-  const [bookingFilter, setBookingFilter] = useState('all');
-  const [selectedUser, setSelectedUser] = useState(null);
-  const [selectedBooking, setSelectedBooking] = useState(null);
-  const [assigning, setAssigning] = useState(false);
-  const load = () => {
-    api('/admin/users').then(setUsers).catch((e) => notify(e.message, true));
-    api('/admin/bookings').then(setData).catch(() => {});
-    if (tab === 'finance') api('/admin/finance').then(setFinance).catch((e) => notify(e.message, true));
-  };
-  const requestRefund = (id) => {
-    const input = refundInput[id] || {};
-    const amount = Number(input.amount);
-    if (!Number.isFinite(amount) || amount <= 0) return notify('Enter a valid refund amount', true);
-    api(`/admin/bookings/${id}/refunds`, 'POST', { amount, reason: input.reason || 'Admin-approved refund' })
-      .then(() => { notify('Refund request sent to Cashfree'); load(); })
-      .catch((e) => notify(e.message, true));
-  };
-  const syncRefund = (id, refundId) => api(`/admin/bookings/${id}/refunds/${refundId}/sync`, 'POST')
-    .then((r) => { notify('Refund status: ' + r.status); load(); })
-    .catch((e) => notify(e.message, true));
-  const shareFinanceCsv = async () => {
-    try {
-      const response=await fetch(API_URL+'/api/admin/finance.csv',{headers:{Authorization:'Bearer '+TOKEN}});
-      if(!response.ok)throw new Error('Unable to export finance report');
-      await Share.share({title:'Care Associate finance report',message:await response.text()});
-    } catch(e) { notify(e.message,true); }
-  };
-
-  const assignHelper = async (booking, helper) => {
-    try { setAssigning(true); const result = await api('/admin/bookings/'+booking._id+'/assign','POST',{helperId:helper.id}); setSelectedBooking(result.booking); notify('Care Associate assigned successfully'); load(); }
-    catch(e) { notify(e.message,true); } finally { setAssigning(false); }
-  };
-  const unassignHelper = booking => Alert.alert('Reassign this booking?','The current Care Associate will be removed and the booking returned to the pending queue.',[
-    {text:'Cancel',style:'cancel'},
-    {text:'Reassign',style:'destructive',onPress:async()=>{try{setAssigning(true);const result=await api('/admin/bookings/'+booking._id+'/unassign','POST');setSelectedBooking(result.booking);notify('Booking returned to assignment queue');load();}catch(e){notify(e.message,true);}finally{setAssigning(false);}}}
-  ]);
-  useEffect(() => { load(); }, [tab]);
-  useEffect(() => { if(tab!=='overview') return; const timer=setInterval(()=>api('/admin/users').then(setUsers).catch(e=>console.warn('Pending approval refresh failed:',e.message)),20000); return ()=>clearInterval(timer); }, [tab]);
-  if (tab === 'reports') return <AdminReports notify={notify} />;
-  const toggle = (id) => api(`/admin/users/${id}/verify`, 'POST').then(load).catch((e) => notify(e.message, true));
-  const setSuspension = (u) => Alert.alert(u.isSuspended ? 'Re-enable associate?' : 'Suspend associate?', u.isSuspended ? 'The associate will need fresh verification before accepting jobs.' : 'This blocks the associate account until an administrator re-enables it.', [{text:'Cancel',style:'cancel'},{text:u.isSuspended?'Re-enable':'Suspend',style:u.isSuspended?'default':'destructive',onPress:()=>api(`/admin/helpers/${u.id}/suspension`,'POST',{suspended:!u.isSuspended,reason:u.isSuspended?'':'Administrative safety review'}).then(load).catch(e=>notify(e.message,true))}] );
-
-  const visibleUsers = users.filter((u) => {
-    const matchesRole = userFilter === 'all' || u.role === userFilter;
-    const q = adminSearch.trim().toLowerCase();
-    const matchesQuery = !q || [u.name, u.phone, u.city, u.role, u.upiId].filter(Boolean).join(' ').toLowerCase().includes(q);
-    return matchesRole && matchesQuery;
-  });
-  const visibleBookings = (data.bookings || []).filter((b) => {
-    const matchesStatus = bookingFilter === 'all' || b.status === bookingFilter;
-    const q = adminSearch.trim().toLowerCase();
-    const matchesQuery = !q || [b.hospital, b.city, b.service, b.patient?.name, b.patient?.phone, b.helper?.name, b.helper?.phone, b._id].filter(Boolean).join(' ').toLowerCase().includes(q);
-    return matchesStatus && matchesQuery;
-  });
-  if (tab === 'overview') {
-    const pendingApprovals=users.filter(u=>u.role==='helper'&&!u.verified);
-    const paidBookings=(data.bookings||[]).filter(b=>b.paymentStatus==='paid').length;
-    return <View>
-      <View style={s.adminBox}>
-        <Text style={s.adminText}>CARE ASSOCIATE • ADMIN</Text>
-        <Text style={s.adminText2}>Operations dashboard</Text>
-        <Text style={s.adminText3}>Monitor registrations, approve Care Associates and manage daily operations.</Text>
-        <View style={s.adminRow}>
-          <View style={s.authScrollView}><Btn title="Refresh data" kind="light" onPress={load}/></View>
-          <View style={s.authScrollView}><Btn title="View approvals" onPress={()=>onNavigate?.('approvals')}/></View>
-        </View>
-      </View>
-      <View style={s.card}>
-        <View style={s.rowBetween}><Text style={s.h3}>Pending Care Associate approvals</Text><Text style={[s.adminText4, pendingApprovals.length ? s.adminOnText : s.newBookingOnText]}>{pendingApprovals.length}</Text></View>
-        <Text style={s.muted}>New registrations waiting for your review</Text>
-        {pendingApprovals.map(u=><View key={u.id} style={s.adminView}>
-          <Text style={s.adminText5}>{u.name}</Text>
-          <Text style={s.muted}>{u.phone} • {u.city||'City not provided'}</Text>
-          <Text style={[s.adminText6, u.aadhaarUploaded && u.upiId ? s.newBookingText9 : s.adminOnText]}>{u.aadhaarUploaded?'Aadhaar uploaded':'Aadhaar missing'} • {u.upiId?'UPI added':'UPI missing'}</Text>
-          <Btn small kind="alt" title="Review & approve" onPress={()=>{setSelectedUser(u);onNavigate?.('approvals');}}/>
-        </View>)}
-        {!pendingApprovals.length&&<Text style={s.muted}>No pending Care Associate requests.</Text>}
-        <Btn kind="alt" title="Open full approvals list" onPress={()=>onNavigate?.('approvals')}/>
-      </View>
-      <View style={s.adminRow2}>
-        <View style={[s.card,s.adminView2]}>
-          <Text style={s.muted}>Pending approvals</Text>
-          <Text style={[s.price,[s.adminText7, pendingApprovals.length ? s.adminOnText : s.newBookingOnText]]}>{pendingApprovals.length}</Text>
-          <Text style={s.muted}>Care Associate requests</Text>
-        </View>
-        <View style={[s.card,s.adminView2]}>
-          <Text style={s.muted}>Total users</Text><Text style={[s.price,s.adminText7]}>{users.length}</Text>
-          <Text style={s.muted}>{users.filter(u=>u.role==='helper').length} Care Associates</Text>
-        </View>
-      </View>
-      <View style={s.adminRow2}>
-        <View style={[s.card,s.adminView2]}>
-          <Text style={s.muted}>Bookings</Text><Text style={[s.price,s.adminText8]}>{(data.bookings||[]).length}</Text>
-          <Text style={s.muted}>{paidBookings} paid</Text>
-        </View>
-        <View style={[s.card,s.adminView2]}>
-          <Text style={s.muted}>Completed revenue</Text><Text style={[s.price,s.adminText8]}>₹{data.revenue||0}</Text>
-          <Text style={s.muted}>Paid & completed</Text>
-        </View>
-      </View>
-      <View style={s.card}>
-        <Text style={s.h3}>Booking status</Text>
-        {['pending','accepted','on_the_way','ongoing','completed','cancelled'].map(status=><View key={status} style={[s.rowBetween,s.adminView3]}><Text>{STATUS[status]||status}</Text><Text style={s.newBookingText5}>{(data.bookings||[]).filter(b=>b.status===status).length}</Text></View>)}
-      </View>
-    </View>;
-  }
-  if (tab === 'approvals') {
-    const pending=users.filter(u=>u.role==='helper'&&!u.verified);
-    return <View>
-      <View style={[s.card,s.documentVaultBox]}>
-        <Text style={s.h2}>Care Associate approvals</Text>
-        <Text style={s.muted}>Review each registration, check masked Aadhaar and UPI details, then approve eligible associates.</Text>
-        <View style={s.rowBetween}><Text style={s.adminText5}>Pending requests</Text><Text style={[s.price,s.adminText9]}>{pending.length}</Text></View>
-        <Btn kind="alt" title="Refresh requests" onPress={load}/>
-      </View>
-      {pending.map(u=><View key={u.id} style={s.card}>
-        <Text style={s.h3}>{u.name}</Text>
-        <Text style={s.muted}>{u.phone} • {u.city||'City not provided'}</Text>
-        <View style={s.adminRow3}>
-          <Text style={[s.tag,u.aadhaarUploaded ? s.profileOnBox : s.profileOffBox]}>{u.aadhaarUploaded?'Aadhaar uploaded':'Aadhaar missing'}</Text>
-          <Text style={[s.tag,u.upiId ? s.profileOnBox : s.profileOffBox]}>{u.upiId?'UPI added':'UPI missing'}</Text>
-        </View>
-        <Text style={s.muted}>Registered: {fmt(u.createdAt)}</Text>
-        <Btn title="Review application" onPress={()=>setSelectedUser(u)}/>
-      </View>)}
-      {!pending.length&&<View style={s.card}><Text style={s.adminText5}>No pending requests found</Text><Text style={s.muted}>Refresh to check again. If a new registration is still missing, confirm that the person selected “Care Associate” during registration and completed the masked Aadhaar upload.</Text></View>}
-    </View>;
-  }
-  if (tab === 'emergency') return <AdminEmergency notify={notify} />;
-  if (tab === 'incidents') return <AdminIncidents notify={notify} />;
-  if (tab === 'payouts') return <AdminPayouts notify={notify} />;
-  if (tab === 'audit') return <AdminAudit notify={notify} />;
-  if ((tab === 'users' || tab === 'approvals') && selectedUser) return <View>
-    <Btn kind="alt" title={tab==='approvals'?'‹ Back to pending approvals':'‹ Back to users'} onPress={()=>{setSelectedUser(null);setShowId(null);}}/>
-    <View style={[s.card,s.documentVaultBox]}><Text style={s.h2}>User details</Text><Text style={s.muted}>Account information and administrative actions.</Text></View>
-    <View style={s.card}>
-      <Text style={s.h3}>{selectedUser.name}</Text>
-      <Text>{selectedUser.role==='helper'?ROLE_NAME:'Patient'} • {selectedUser.city||'City not provided'}</Text>
-      <Text style={s.muted}>Phone: {selectedUser.phone||'Not provided'}</Text>
-      <Text style={s.muted}>Account: {selectedUser.isSuspended?'Suspended':'Active'}</Text>
-      <Text style={s.muted}>Verification: {selectedUser.verified?'Verified':'Not verified'}</Text>
-      {selectedUser.role==='helper'&&<>
-        <Text style={s.muted}>UPI ID: {selectedUser.upiId||'Not provided'}</Text>
-        <Text style={s.muted}>Aadhaar: {selectedUser.aadhaarUploaded?'Uploaded':'Not uploaded'}</Text>
-        {selectedUser.aadhaarUploaded&&<Btn kind="alt" title={showId===selectedUser.id?'Hide Aadhaar':'View Aadhaar document'} onPress={()=>setShowId(showId===selectedUser.id?null:selectedUser.id)}/>}
-        {showId===selectedUser.id&&<Image source={{uri:`${API_URL}/api/admin/users/${selectedUser.id}/aadhaar`,headers:{Authorization:'Bearer '+TOKEN}}} style={s.preview} resizeMode="contain"/>}
-        <Btn title={selectedUser.verified?'Remove verification':'Approve Care Associate'} disabled={!selectedUser.verified&&(!selectedUser.aadhaarUploaded||!selectedUser.upiId)} onPress={()=>toggle(selectedUser.id).then(()=>setSelectedUser(null))}/>
-        {!selectedUser.verified&&(!selectedUser.aadhaarUploaded||!selectedUser.upiId)&&<Text style={s.newBookingText12}>Approval blocked: {(!selectedUser.aadhaarUploaded?'masked Aadhaar':'')+(!selectedUser.aadhaarUploaded&&!selectedUser.upiId?' and ':'')+(!selectedUser.upiId?'UPI ID':'')} missing.</Text>}
-        <Btn kind={selectedUser.isSuspended?'alt':'danger'} title={selectedUser.isSuspended?'Re-enable account':'Suspend account'} onPress={()=>setSuspension(selectedUser)}/>
-      </>}
-    </View>
-    <View style={s.card}><Text style={s.h3}>Safety & access</Text><Text style={s.muted}>Use suspension for a documented safety or policy reason. Verification requires Aadhaar and UPI to be present.</Text></View>
-  </View>;
-  if (tab === 'bookings' && selectedBooking) return <View>
-    <Btn kind="alt" title="‹ Back to bookings" onPress={()=>setSelectedBooking(null)}/>
-    <View style={[s.card,s.documentVaultBox]}><Text style={s.h2}>Booking details</Text><Text style={s.muted}>Full booking information for admin review.</Text></View>
-
-    <BookingCard b={selectedBooking} admin/>
-    <View style={s.card}><Text style={s.h3}>People</Text><Text>Patient: {selectedBooking.patient?.name||'Not assigned'}</Text><Text style={s.muted}>{selectedBooking.patient?.phone||''}</Text><Text>Care Associate: {selectedBooking.helper?.name||'Not assigned'}</Text><Text style={s.muted}>{selectedBooking.helper?.phone||''}</Text></View>
-    <View style={s.card}><Text style={s.h3}>Payment & status</Text><Text>Payment: {selectedBooking.paymentStatus||'Not available'}</Text><Text>Booking: {STATUS[selectedBooking.status]||selectedBooking.status}</Text><Text>Amount: ₹{selectedBooking.amount||0}</Text></View>
-    {selectedBooking.paymentStatus==='paid'&&selectedBooking.status==='pending'&&!selectedBooking.helper&&<View style={s.card}>
-      <Text style={s.h3}>Manual Care Associate assignment</Text><Text style={s.muted}>Verified, active associates in {selectedBooking.city} are shown. The server also checks leave and booking conflicts.</Text>
-      {users.filter(u=>u.role==='helper'&&u.verified&&!u.isSuspended&&u.available!==false&&String(u.city||'').toLowerCase()===String(selectedBooking.city||'').toLowerCase()).map(helper=><View key={helper.id} style={s.adminReportsView}><Text style={s.supportCardText}>{helper.name} • {Number(helper.ratingAverage||0).toFixed(1)} rating</Text><Text style={s.muted}>{helper.phone} • {helper.city}</Text><Btn small title={assigning?'Assigning…':'Assign this associate'} disabled={assigning} onPress={()=>assignHelper(selectedBooking,helper)}/></View>)}
-    </View>}
-    {selectedBooking.status==='accepted'&&selectedBooking.paymentStatus==='paid'&&<Btn kind="danger" title="Unassign and return to queue" disabled={assigning} onPress={()=>unassignHelper(selectedBooking)}/>}
-
-
-  </View>;
-  if (tab === 'bookings') return <View>
-    <Input placeholder="Search booking, patient, helper, hospital" value={adminSearch} onChangeText={setAdminSearch}/>
-    <View style={s.adminRow4}>
-      {['all','awaiting_payment','pending','accepted','on_the_way','ongoing','completed','cancelled'].map(v=><Btn key={v} small kind={bookingFilter===v?'primary':'light'} title={v==='all'?'All':STATUS[v]||v} onPress={()=>setBookingFilter(v)}/>)}
-    </View>
-    <Text style={s.muted}>{visibleBookings.length} bookings</Text>
-    {visibleBookings.map(b=><BookingCard key={b._id} b={b} admin><Btn kind="alt" title="View booking details ›" onPress={()=>setSelectedBooking(b)}/></BookingCard>)}
-    {visibleBookings.length===0&&<Text style={s.muted}>No bookings match these filters.</Text>}
-  </View>;
-  if (tab === 'finance') return (
-    <View>
-      <View style={s.card}>
-        <Text style={s.h2}>Payments & refunds</Text>
-        <Btn kind="alt" title="Share finance CSV" onPress={shareFinanceCsv}/>
-        {finance ? <Text style={s.muted}>Platform commission: {finance.commissionBps / 100}% • {finance.bookings.length} paid bookings</Text> : <Text style={s.muted}>Loading finance data…</Text>}
-      </View>
-      {finance?.bookings?.map((b) => <View style={s.card} key={b.bookingId}>
-        <Text style={s.supportCardText}>{b.patient?.name || 'Patient'} • {b.helper?.name || 'Unassigned'}</Text>
-        <Text style={s.muted}>Booking {b.bookingId}</Text>
-        <Text style={s.muted}>Gross ₹{b.gross.toFixed(2)} • Refunded ₹{b.refunded.toFixed(2)}</Text>
-        <Text style={s.muted}>Platform fee ₹{b.platformFee.toFixed(2)} • Associate net ₹{b.associateNet.toFixed(2)}</Text>
-        <Text style={s.muted}>Payment: {b.paymentStatus} • Booking: {b.status}</Text>
-        {(b.refunds || []).map((r) => <View key={r.refundId} style={s.rowBetween}>
-          <Text style={s.muted}>₹{r.amount.toFixed(2)} • {r.status}</Text>
-          {r.status === 'PENDING' && <Btn small kind="alt" title="Sync status" onPress={() => syncRefund(b.bookingId, r.refundId)} />}
-        </View>)}
-        {b.paymentStatus === 'paid' && <View>
-          <Input placeholder="Refund amount (₹)" keyboardType="decimal-pad" value={refundInput[b.bookingId]?.amount || ''} onChangeText={(v) => setRefundInput(old => ({ ...old, [b.bookingId]: { ...old[b.bookingId], amount: v } }))} />
-          <Input placeholder="Reason (optional)" value={refundInput[b.bookingId]?.reason || ''} onChangeText={(v) => setRefundInput(old => ({ ...old, [b.bookingId]: { ...old[b.bookingId], reason: v } }))} />
-          <Btn kind="danger" title="Request Cashfree refund" onPress={() => requestRefund(b.bookingId)} />
-        </View>}
-      </View>)}
-    </View>
-  );
-  return (
-    <View>
-      <View style={s.card}><Text style={s.supportCardText}>Paid revenue (completed bookings)</Text><Text style={s.price}>₹{data.revenue}</Text></View>
-      <View style={s.rowBetween}><Text style={s.h3}>User management</Text><Text style={s.muted}>{visibleUsers.length} users</Text></View>
-      <Input placeholder="Search name, phone, city or UPI" value={adminSearch} onChangeText={setAdminSearch}/>
-      <View style={s.adminRow5}>
-        {['all','patient','helper'].map(v=><Btn key={v} small kind={userFilter===v?'primary':'light'} title={v==='all'?'All users':v==='helper'?ROLE_NAME:'Patients'} onPress={()=>setUserFilter(v)}/>)}
-      </View>
-      {visibleUsers.map((u) => (
-        <View style={s.card} key={u.id}>
-          <Text style={s.supportCardText}>{u.name} • {u.role === 'helper' ? ROLE_NAME : 'Patient'}{u.verified ? ' • Verified' : ''}</Text>
-          <Text style={s.muted}>{u.phone} • {u.city}</Text>
-          <Text style={s.muted}>{u.isSuspended?'Suspended':'Active'} • {u.role==='helper'?(u.aadhaarUploaded?'Aadhaar uploaded':'Aadhaar missing'):'Patient account'}</Text>
-          <Btn kind="alt" title="Open user details ›" onPress={()=>{setSelectedUser(u);setShowId(null);}}/>
-        </View>
-      ))}
-      {visibleUsers.length===0&&<Text style={s.muted}>No users match this search.</Text>}
-    </View>
-  );
-}
-
-// ---------- App shell ----------
 function HelperPerformance({ notify }) {
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
@@ -1791,24 +1367,6 @@ function BookingOperations({ notify, isAssoc }) {
   </View>;
 }
 
-function AdminServiceCatalogue({notify}) {
- const [items,setItems]=useState([]),[busy,setBusy]=useState({});
- const load=()=>api('/admin/services').then(r=>setItems(r.items||[])).catch(e=>notify(e.message,true));
- useEffect(()=>{load();},[]);
- const edit=(id,field,value)=>setItems(old=>old.map(x=>x.key===id?{...x,[field]:value}:x));
- const save=async item=>{try{setBusy(v=>({...v,[item.key]:true}));await api('/admin/services/'+item.key,'PUT',{title:item.title,description:item.description,active:item.active,sortOrder:item.sortOrder});notify(item.title+' saved');await load();}catch(e){notify(e.message,true);}finally{setBusy(v=>({...v,[item.key]:false}));}};
- return <View><View style={s.card}><Text style={s.h2}>Service catalogue</Text><Text style={s.muted}>Edit customer-facing service names, descriptions and visibility. Pricing remains governed by the configured booking rate engine.</Text><Btn kind="alt" title="Refresh catalogue" onPress={load}/></View>{items.map(item=><View key={item.key} style={s.card}><Text style={s.muted}>{item.key.toUpperCase()}</Text><Input placeholder="Service title" value={item.title} onChangeText={v=>edit(item.key,'title',v)}/><Input placeholder="Description" value={item.description||''} onChangeText={v=>edit(item.key,'description',v)} multiline/><View style={s.rowBetween}><Text style={s.supportCardText}>Visible to patients</Text><Switch value={item.active!==false} onValueChange={v=>edit(item.key,'active',v)} trackColor={{true:C.p}}/></View><Btn title={busy[item.key]?'Saving…':'Save service'} disabled={!!busy[item.key]} onPress={()=>save(item)}/></View>)}</View>;
-}
-
-
-function AdminDeliveryAudit({notify}) {
- const [items,setItems]=useState([]),[loading,setLoading]=useState(true);
- const load=()=>{setLoading(true);api('/admin/notification-deliveries?limit=100').then(r=>setItems(r.items||[])).catch(e=>notify(e.message,true)).finally(()=>setLoading(false));};
- useEffect(()=>{load();},[]);
- return <View><View style={s.card}><Text style={s.h2}>Push delivery audit</Text><Text style={s.muted}>Recent push gateway outcomes. Device tokens are never displayed.</Text><Btn kind="alt" title="Refresh audit" onPress={load}/></View>{loading&&<ActivityIndicator color={C.p} />}{items.map(item=><View key={item._id} style={s.card}><View style={s.rowBetween}><Text style={s.supportCardText}>{item.user?.name||'User'} • {item.kind}</Text><Text style={[s.tag,item.status === 'sent' ? s.profileOnBox : item.status === 'failed' ? s.earningsBox : s.profileOffBox]}>{item.status.toUpperCase()}</Text></View><Text style={s.muted}>{item.user?.role||'account'} • {fmt(item.createdAt)}</Text><Text style={s.muted}>{item.providerStatus||item.errorCode||'No provider detail'}</Text></View>)}{!loading&&!items.length&&<Text style={s.muted}>No push delivery attempts have been recorded yet.</Text>}</View>;
-}
-
-
 function DonorThanksCard({notify}) {
  const [items,setItems]=useState([]);
  useEffect(()=>{api('/donations/thanks').then(r=>setItems(r.items||[])).catch(e=>{});},[]);
@@ -1891,43 +1449,6 @@ function ReferralCentre({notify,mode='rewards'}) {
   </View>
  </View>;
 }
-function AdminReferrals({notify}) {
- const [items,setItems]=useState([]),[amounts,setAmounts]=useState({});
- const load=()=>api('/admin/referrals').then(r=>setItems(r.items||[])).catch(e=>notify(e.message,true));
- useEffect(()=>{load();},[]);
- const update=async(item,body)=>{try{await api('/admin/referrals/'+item._id,'PATCH',body);notify('Referral ledger updated');load();}catch(e){notify(e.message,true);}};
- return <View><View style={s.card}><Text style={s.h2}>Referral & incentive ledger</Text><Text style={s.muted}>Qualify valid referrals, set the approved reward and mark payout only after the transfer is completed.</Text><Btn kind="alt" title="Refresh" onPress={load}/></View>{items.map(item=><View key={item._id} style={s.card}><Text style={s.supportCardText}>{item.referrer?.name||'Referrer'} → {item.referredUser?.name||'New user'}</Text><Text style={s.muted}>{item.referrer?.phone} • {item.referredUser?.phone} • Code {item.code}</Text><Text style={s.muted}>Status: {item.status} • Payout: {item.payoutStatus} • Reward ₹{Number(item.rewardAmount||0).toFixed(2)}</Text><Input placeholder="Approved reward amount (INR)" keyboardType="decimal-pad" value={amounts[item._id]??String(item.rewardAmount||'')} onChangeText={v=>setAmounts(old=>({...old,[item._id]:v}))}/><View style={s.adminDocumentsRow}><Btn small title="Qualify" onPress={()=>update(item,{status:'qualified',rewardAmount:Number(amounts[item._id]||0),payoutStatus:'pending'})}/><Btn small kind="danger" title="Reject" onPress={()=>update(item,{status:'rejected',payoutStatus:'not_eligible'})}/>{item.status==='qualified'&&item.payoutStatus!=='paid'&&<Btn small kind="alt" title="Mark reward paid" onPress={()=>update(item,{payoutStatus:'paid'})}/>}</View><Input placeholder="Admin note (optional)" value={item.note||''} onChangeText={v=>setItems(old=>old.map(x=>x._id===item._id?{...x,note:v}:x))}/><Btn small kind="alt" title="Save note" onPress={()=>update(item,{note:item.note||''})}/></View>)}{!items.length&&<Text style={s.muted}>No referrals submitted yet.</Text>}</View>;
-}
-
-
-
-function AdminRewardWithdrawals({notify}) {
- const [items,setItems]=useState([]);
- const load=()=>api('/admin/wallet/withdrawals').then(r=>setItems(r.items||[])).catch(e=>notify(e.message,true));
- useEffect(()=>{load();},[]);
- const update=async(item,status)=>{let reference='';if(status==='paid'){reference=String(item.reference||'').trim();if(!reference)return notify('Enter transfer reference in the request record before marking paid',true);}try{await api('/admin/wallet/withdrawals/'+item._id,'PATCH',{status,reference});notify('Withdrawal request updated');load();}catch(e){notify(e.message,true);}};
- return <View><View style={s.card}><Text style={s.h2}>Reward commission withdrawals</Text><Text style={s.muted}>Review manual UPI/bank transfers. Commission requests are funded from coupon-owner balances.</Text><Btn kind="alt" title="Refresh requests" onPress={load}/></View>{items.map(item=><View key={item._id} style={s.card}><Text style={s.adminEmergencyText}>{item.user?.name||'User'} • ₹{item.amount}</Text><Text style={s.muted}>{item.user?.phone} • {item.user?.upiId||'No UPI ID provided'} • {item.status.toUpperCase()}</Text><Input placeholder="Transfer reference (required for paid)" value={item.reference||''} onChangeText={v=>setItems(old=>old.map(x=>x._id===item._id?{...x,reference:v}:x))}/><View style={s.chips}><Btn small title="Mark paid" disabled={item.status!=='pending'||!String(item.reference||'').trim()} onPress={()=>update(item,'paid')}/><Btn small kind="danger" title="Reject & refund balance" disabled={item.status!=='pending'} onPress={()=>update(item,'rejected')}/></View></View>)}{!items.length&&<Text style={s.muted}>No reward withdrawal requests.</Text>}</View>;
-}
-
-function AdminStaff({notify}) {
- const permissions=['dashboard','users','bookings','finance','reports','support','safety','documents','services','referrals','notifications','staff','diagnostics'];
- const [items,setItems]=useState([]),[form,setForm]=useState({name:'',phone:'',password:''}),[selected,setSelected]=useState(['dashboard','bookings']),[busy,setBusy]=useState(false);
- const load=()=>api('/admin/staff').then(r=>setItems(r.items||[])).catch(e=>notify(e.message,true));
- useEffect(()=>{load();},[]);
- const toggle=p=>setSelected(old=>old.includes(p)?old.filter(x=>x!==p):[...old,p]);
- const create=async()=>{if(!form.name.trim()||!form.phone.trim()||!/^[0-9]{6}$/.test(form.password)||!selected.length)return notify('Enter staff details, a 6-digit numeric password and at least one permission',true);try{setBusy(true);await api('/admin/staff','POST',{...form,permissions:selected});setForm({name:'',phone:'',password:''});setSelected(['dashboard']);notify('Admin staff account created');load();}catch(e){notify(e.message,true);}finally{setBusy(false);}};
- const save=item=>api('/admin/staff/'+item._id,'PATCH',{permissions:item.adminPermissions}).then(()=>{notify('Permissions updated');load();}).catch(e=>notify(e.message,true));
- return <View><View style={s.card}><Text style={s.h2}>Admin roles & permissions</Text><Text style={s.muted}>Create restricted admin staff accounts. The primary administrator retains full access and controls staff permissions.</Text><Input placeholder="Staff full name" value={form.name} onChangeText={v=>setForm({...form,name:v})}/><Input placeholder="Mobile number" keyboardType="phone-pad" value={form.phone} onChangeText={v=>setForm({...form,phone:v})}/><Input placeholder="6-digit numeric password" secureTextEntry keyboardType="number-pad" maxLength={6} value={form.password} onChangeText={v=>setForm({...form,password:v.replace(/\D/g,'').slice(0,6)})}/><Text style={s.h3}>Grant access to</Text>{permissions.map(p=><View key={p} style={[s.rowBetween,s.notificationCentreView]}><Text>{p}</Text><Switch value={selected.includes(p)} onValueChange={()=>toggle(p)} trackColor={{true:C.p}}/></View>)}<Btn title={busy?'Creating…':'Create admin staff'} disabled={busy} onPress={create}/></View><Text style={s.h3}>Existing restricted admins</Text>{items.map(item=><View key={item._id} style={s.card}><Text style={s.supportCardText}>{item.name}</Text><Text style={s.muted}>{item.phone}</Text><Text style={s.muted}>Permissions: {(item.adminPermissions||[]).join(', ')}</Text><View style={s.adminDocumentsRow}>{permissions.map(p=><Btn key={p} small kind={(item.adminPermissions||[]).includes(p)?'primary':'alt'} title={p} onPress={()=>setItems(old=>old.map(x=>x._id===item._id?{...x,adminPermissions:(x.adminPermissions||[]).includes(p)?x.adminPermissions.filter(v=>v!==p):[...(x.adminPermissions||[]),p]}:x))}/>)}</View><Btn kind="alt" title="Save permissions" onPress={()=>save(item)}/></View>)}{!items.length&&<Text style={s.muted}>No restricted admin accounts created yet.</Text>}</View>;
-}
-
-
-function AdminDiagnostics({notify}) {
- const [items,setItems]=useState([]),[loading,setLoading]=useState(true);
- const load=()=>{setLoading(true);api('/admin/client-diagnostics').then(r=>setItems(r.items||[])).catch(e=>notify(e.message,true)).finally(()=>setLoading(false));};
- useEffect(()=>{load();},[]);
- return <View><View style={s.card}><Text style={s.h2}>App crash diagnostics</Text><Text style={s.muted}>Authenticated app render errors, with phone numbers, email addresses and bearer tokens redacted. Records expire after 90 days.</Text><Btn kind="alt" title="Refresh diagnostics" onPress={load}/></View>{loading&&<ActivityIndicator color={C.p} />}{items.map(item=><View key={item._id} style={s.card}><Text style={s.supportCardText}>{item.user?.name||'User'} • {item.role} • {item.platform}</Text><Text style={s.muted}>Version {item.appVersion||'unknown'} • {fmt(item.createdAt)}</Text><Text style={s.adminDiagnosticsText}>{item.message}</Text>{!!item.stack&&<Text selectable style={s.muted}>{item.stack}</Text>}{!!item.componentStack&&<Text selectable style={s.muted}>{item.componentStack}</Text>}</View>)}{!loading&&!items.length&&<Text style={s.muted}>No crash diagnostics have been received.</Text>}</View>;
-}
-
 function MenuIcon({ id, active = false, size = 20, plain = false }) {
   const paths = {
     menu: 'M3 6h18 M3 12h18 M3 18h18',
@@ -1985,7 +1506,6 @@ const TABS = {
   guest: [['new', 'new', 'Book'], ['mine', 'mine', 'My bookings'], ['profile', 'profile', 'Profile'], ['help', 'help', 'Help'], ['login', 'login', 'Log in'], ['register', 'register', 'Create account']],
   patient: [['new', 'new', 'Book'], ['emergency', 'emergency', 'Emergency'], ['mine', 'mine', 'My bookings'], ['referrals', 'referrals', 'Rewards'], ['donate', 'donate', 'Donate'], ['profile', 'profile', 'Profile'], ['visit', 'visit', 'Visit'], ['notifications', 'notifications', 'Alerts'], ['family', 'family', 'Family'], ['safety', 'safety', 'Report'], ['documents', 'documents', 'Documents'], ['help', 'help', 'Help']],
   helper: [['jobs', 'jobs', 'Jobs'], ['mine', 'mine', 'My jobs'], ['visit', 'visit', 'Visit'], ['referrals', 'referrals', 'Rewards'], ['donate', 'donate', 'Donate'], ['training', 'training', 'Training'], ['performance', 'performance', 'Performance'], ['notifications', 'notifications', 'Alerts'], ['cal', 'mine', 'Calendar'], ['profile', 'profile', 'Profile'], ['earnings', 'earnings', 'Earnings'], ['safety', 'safety', 'Report'], ['documents', 'documents', 'Documents'], ['support', 'support', 'Support']],
-  admin: [['overview', 'overview', 'Overview'], ['approvals', 'approvals', 'Care Associate approvals'], ['bookings', 'mine', 'Bookings'], ['profile', 'profile', 'Profile'], ['reports', 'reports', 'Reports'], ['services', 'services', 'Services'], ['referrals', 'referrals', 'Referrals'], ['delivery', 'delivery', 'Push audit'], ['staff', 'staff', 'Staff access'], ['diagnostics', 'diagnostics', 'Diagnostics'], ['notifications', 'notifications', 'Alerts'], ['users', 'users', 'Users'], ['finance', 'finance', 'Finance'], ['wallet', 'earnings', 'Reward withdrawals'], ['payouts', 'payouts', 'Payouts'], ['incidents', 'safety', 'Incidents'], ['audit', 'visit', 'Audit'], ['documents', 'documents', 'Documents'], ['support', 'support', 'Support'], ['emergency', 'emergency', 'Emergency']],
 };
 
 function AccountDeletion({ user, notify, onDeleted }) {
@@ -2067,7 +1587,7 @@ function EditProfile({ user, setUser, notify }) {
 function AccountProfile({ user, setUser, onDeleted, notify }) {
   const name = user?.name || 'Care Associate member';
   const initials = name.trim().split(/\\s+/).slice(0, 2).map(part => part[0]?.toUpperCase() || '').join('');
-  const roleLabel = user?.role === 'admin' ? 'Administrator' : user?.role === 'helper' ? 'Care Associate' : 'Patient';
+  const roleLabel = user?.role === 'helper' ? 'Care Associate' : 'Patient';
   const InfoRow = ({ icon, label, value }) => value ? (
     <View style={s.accountProfileRow}>
       <View style={s.accountProfileBox}>
@@ -2112,7 +1632,7 @@ function AccountProfile({ user, setUser, onDeleted, notify }) {
         <Text style={s.accountProfileText11}>Keep your contact details up to date.</Text>
       </View>
       {user?.role==='patient'&&<AccountDeletion user={user} notify={notify} onDeleted={onDeleted}/>}
-      {user?.role==='admin'&&<Text style={s.muted}>Administrator accounts are managed by the primary administrator.</Text>}
+      
     </View>
   );
 }
@@ -2140,14 +1660,14 @@ function Root() {
     (async () => {
       try {
         const t = await AsyncStorage.getItem('token');
-        if (t) { TOKEN = t; const current = await api('/me'); setUser(current); }
+        if (t) { TOKEN = t; const current = await api('/me'); if (current?.role === 'admin') { TOKEN = ''; await AsyncStorage.removeItem('token'); setUser(null); } else setUser(current); }
       } catch (e) { TOKEN = ''; await AsyncStorage.removeItem('token'); }
       setReady(true);
     })();
   }, []);
 
   useEffect(() => {
-    if (!user || !['patient', 'helper', 'admin'].includes(user.role)) return undefined;
+    if (!user || !['patient', 'helper'].includes(user.role)) return undefined;
     let active = true;
     (async () => {
       const projectId = Constants.expoConfig?.extra?.eas?.projectId || Constants.easConfig?.projectId;
@@ -2173,6 +1693,10 @@ function Root() {
     }
   };
   const onLogin = (u) => {
+    if (u?.role === 'admin') {
+      notify('Admin accounts are managed on the web dashboard, not in the mobile app.', true);
+      return;
+    }
     clearWebAuthRoute();
     setUser(u);
     setAuth(null);
@@ -2186,7 +1710,7 @@ function Root() {
   if (!ready) return <View style={[s.screen, s.rootView]}><Backdrop /><Logo size={90} /><ActivityIndicator style={s.editProfileView} size="large" color={C.p} /></View>;
 
   const role = user ? user.role : 'guest';
-  const tabs = TABS[role];
+  const tabs = TABS[role] || TABS.guest;
   const cur = tab && tabs.some((t) => t[0] === tab && t[0] !== 'login') ? tab : tabs[0][0];
   const logout = async () => { setMenuOpen(false); try { const pushToken = await AsyncStorage.getItem('expoPushToken'); if (pushToken) await api('/push-token', 'DELETE', { expoPushToken: pushToken }).catch(() => {}); } finally { TOKEN = ''; await AsyncStorage.multiRemove(['token', 'expoPushToken']).catch(() => {}); setUser(null); setTab(null); setAuth(null); setPendingBook(false); } };
   const onTab = (id) => {
@@ -2221,7 +1745,7 @@ function Root() {
             <Logo size={38} />
             <View style={s.rootView2}>
               <Text style={s.rootText}>Care Associate</Text>
-              <Text style={s.rootText2}>{user ? `${user.name} • ${user.role === 'helper' ? ROLE_NAME : user.role === 'admin' ? 'Admin' : 'Patient'}` : 'Hospital assistance, made simple'}</Text>
+              <Text style={s.rootText2}>{user ? `${user.name} • ${user.role === 'helper' ? ROLE_NAME : 'Patient'}` : 'Hospital assistance, made simple'}</Text>
               
             </View>
           </View>
@@ -2275,24 +1799,12 @@ function Root() {
           {role === 'helper' && cur === 'documents' && <DocumentVault notify={notify} />}
           {role === 'helper' && !['notifications','support','documents','visit','referrals','donate'].includes(cur) && <Associate user={user} setUser={setUser} notify={notify} tab={cur} onLogout={logout} />}
           {role === 'patient' && cur === 'profile' && <AccountProfile user={user} setUser={setUser} onDeleted={logout} notify={notify} />}
-          {role === 'admin' && cur === 'profile' && <AccountProfile user={user} setUser={setUser} onDeleted={logout} notify={notify} />}
-          {role === 'admin' && cur === 'services' && <AdminServiceCatalogue notify={notify} />}
-          {role === 'admin' && cur === 'referrals' && <AdminReferrals notify={notify} />}
-          {role === 'admin' && cur === 'wallet' && <AdminRewardWithdrawals notify={notify} />}
-          {role === 'admin' && cur === 'delivery' && <AdminDeliveryAudit notify={notify} />}
-          {role === 'admin' && cur === 'staff' && <AdminStaff notify={notify} />}
-          {role === 'admin' && cur === 'diagnostics' && <AdminDiagnostics notify={notify} />}
-          {role === 'admin' && cur === 'support' && <AdminSupport notify={notify} />}
-          {role === 'admin' && cur === 'documents' && <AdminDocuments notify={notify} />}
-          {role === 'admin' && !['notifications','support','documents','services','delivery','referrals','staff','diagnostics','profile'].includes(cur) && <Admin tab={cur} notify={notify} onNavigate={setTab} />}
         </ScrollView>
       </KeyboardAvoidingView>
       <View style={[s.bottomNav, dyn.navBottom(Math.max(insets.bottom, 8))]}>
         {(role === 'helper'
           ? [['jobs', 'Home', 'Home'], ['mine', 'Booking System', 'Booking System'], ['profile', 'Profile', 'Profile']]
-          : role === 'admin'
-            ? [['overview', 'Home', 'Home'], ['bookings', 'Booking System', 'Booking System'], ['profile', 'Profile', 'Profile']]
-            : [['new', 'Home', 'Home'], ['mine', 'Booking System', 'Booking System'], ['profile', 'Profile', 'Profile']]
+          : [['new', 'Home', 'Home'], ['mine', 'Booking System', 'Booking System'], ['profile', 'Profile', 'Profile']]
         ).map(([id, icon, label]) => (
           <TouchableOpacity key={id} accessibilityRole="button" onPress={() => onTab(id)} style={s.bottomNavItem}>
             <MenuIcon id={id} active={cur === id} size={19} />
@@ -2316,7 +1828,7 @@ function Root() {
                 <Logo size={48} />
                 <View style={s.rootView4}>
                   <Text style={s.drawerTitle}>Care Associate</Text>
-                  <Text style={s.muted}>{user ? user.name + ' • ' + (user.role === 'helper' ? ROLE_NAME : user.role === 'admin' ? 'Admin' : 'Patient') : 'Hospital assistance, made simple'}</Text>
+                  <Text style={s.muted}>{user ? user.name + ' • ' + (user.role === 'helper' ? ROLE_NAME : 'Patient') : 'Hospital assistance, made simple'}</Text>
                 </View>
               </View>
               <TouchableOpacity accessibilityRole="button" accessibilityLabel="Close menu" onPress={() => setMenuOpen(false)} style={s.drawerClose}>
@@ -2355,11 +1867,9 @@ function Root() {
             </TouchableOpacity>}
             <View style={[s.bottomNav, dyn.sheetBottom(Math.max(insets.bottom, 8))]}>
               {(role === 'helper'
-                ? [['jobs', 'Home', 'Home'], ['mine', 'Booking System', 'Booking System'], ['profile', 'Profile', 'Profile']]
-                : role === 'admin'
-                  ? [['overview', 'Home', 'Home'], ['bookings', 'Booking System', 'Booking System'], ['profile', 'Profile', 'Profile']]
-                  : [['new', 'Home', 'Home'], ['mine', 'Booking System', 'Booking System'], ['profile', 'Profile', 'Profile']]
-              ).map(([id, icon, label]) => (
+          ? [['jobs', 'Home', 'Home'], ['mine', 'Booking System', 'Booking System'], ['profile', 'Profile', 'Profile']]
+          : [['new', 'Home', 'Home'], ['mine', 'Booking System', 'Booking System'], ['profile', 'Profile', 'Profile']]
+        ).map(([id, icon, label]) => (
                 <TouchableOpacity key={id} accessibilityRole="button" onPress={() => onTab(id)} style={s.bottomNavItem}>
                   <MenuIcon id={id} active={cur === id} size={19} />
                   <Text style={[s.bottomNavLabel, cur === id && s.bottomNavLabelActive]}>{label}</Text>
