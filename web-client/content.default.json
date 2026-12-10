@@ -1130,6 +1130,21 @@
    "tag": "a",
    "text": "Open Donate →"
   },
+  "donate.39": {
+   "page": "donate",
+   "tag": "span",
+   "text": "OUR SPONSORS"
+  },
+  "donate.40": {
+   "page": "donate",
+   "tag": "h2",
+   "text": "Sponsored coupons"
+  },
+  "donate.41": {
+   "page": "donate",
+   "tag": "a",
+   "text": "Are you a company? Become a sponsor"
+  },
   "faq.1": {
    "page": "faq",
    "tag": "div",
