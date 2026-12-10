@@ -280,13 +280,16 @@ function BookingCard({ b, isAssoc, children }) {
 
 // ---------- Login / Register (opens only when needed) ----------
 function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
-  const [mode, setMode] = useState(initialMode);
-  const [f, setF] = useState({ name: '', email: '', phone: '', password: '', city: '', role: 'patient', upiId: '', referralCode: '' });
+  const [mode, setMode] = useState(initialMode); // login | register | reset
+  const [f, setF] = useState({ name: '', email: '', phone: '', password: '', confirmPassword: '', loginId: '', city: '', role: 'patient', upiId: '', referralCode: '' });
   const [hospitalCoverage, setHospitalCoverage] = useState([{ hospital: '', city: '' }]);
   const [otp, setOtp] = useState('');
   const [otpSent, setOtpSent] = useState(false);
+  const [resetVerified, setResetVerified] = useState(false);
+  const [resetToken, setResetToken] = useState('');
   const [photo, setPhoto] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const set = (k) => (v) => setF({ ...f, [k]: v });
   const isAssoc = f.role === 'helper';
 
@@ -308,32 +311,75 @@ function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
   };
 
   const submit = async () => {
-    if (!f.email.trim()) return notify('Enter your email address.', true);
-    if (mode === 'register') {
+    try {
+      setBusy(true);
+
+      // --- Login: email/mobile + password (same as web-client) ---
+      if (mode === 'login') {
+        if (!f.loginId.trim()) return notify('Enter your registered email or mobile number.', true);
+        if (!f.password || f.password.length < 8) return notify('Enter your password (at least 8 characters).', true);
+        const data = await api('/auth/password/login', 'POST', {
+          identifier: f.loginId.trim(),
+          password: f.password,
+          role: f.role,
+        });
+        await finishLogin(data);
+        return;
+      }
+
+      // --- Password reset ---
+      if (mode === 'reset') {
+        if (!f.email.trim()) return notify('Enter your email address.', true);
+        if (!otpSent) {
+          const d = await api('/auth/email/request', 'POST', { email: f.email.trim().toLowerCase(), purpose: 'reset' });
+          setOtpSent(true); setResetVerified(false); setResetToken('');
+          notify(d.message || 'Password reset code sent. Check your email.');
+          return;
+        }
+        if (!resetVerified) {
+          if (!/^\d{6}$/.test(otp)) return notify('Enter the 6-digit code sent to your email.', true);
+          const result = await api('/auth/email/verify', 'POST', { email: f.email.trim().toLowerCase(), otp, purpose: 'reset' });
+          setResetVerified(true); setResetToken(result.resetToken || ''); setOtp('');
+          notify(result.message || 'Email verified. You can now create a new password.');
+          return;
+        }
+        if (f.password.length < 8 || f.password.length > 72) return notify('Password must be 8 to 72 characters.', true);
+        if (f.password !== f.confirmPassword) return notify('Passwords do not match.', true);
+        await api('/auth/password/reset', 'POST', { email: f.email.trim().toLowerCase(), resetToken, password: f.password });
+        notify('Password updated successfully. Please sign in.');
+        setMode('login'); setOtpSent(false); setResetVerified(false); setResetToken(''); setOtp('');
+        setF({ ...f, password: '', confirmPassword: '' });
+        return;
+      }
+
+      // --- Register: email OTP + password (same as web-client) ---
+      if (!f.email.trim()) return notify('Enter your email address.', true);
       if (!f.name.trim() || !f.phone.trim() || !f.city.trim()) return notify('Please fill in your name, mobile number and city.', true);
+      if (f.password.length < 8 || f.password.length > 72) return notify('Password must be 8 to 72 characters.', true);
+      if (f.password !== f.confirmPassword) return notify('Passwords do not match.', true);
       if (isAssoc && !UPI_RE.test(f.upiId.trim())) return notify('Enter a valid UPI ID, for example name@bank', true);
       if (isAssoc && (!hospitalCoverage.length || hospitalCoverage.some(h => !h.hospital.trim() || !h.city.trim()))) return notify('Add the hospital name and city for every area you cover.', true);
       if (isAssoc && !photo) return notify('Please upload your masked Aadhaar card', true);
-    }
-    if (otpSent && !/^\d{6}$/.test(otp)) return notify('Enter the 6-digit code sent to your email.', true);
-    try {
-      setBusy(true);
       if (!otpSent) {
-        const result = await api('/auth/email/request', 'POST', { email: f.email.trim().toLowerCase(), purpose: mode });
+        const result = await api('/auth/email/request', 'POST', { email: f.email.trim().toLowerCase(), purpose: 'register' });
         setOtpSent(true);
         notify(result.message || 'Verification code sent to your email.');
-      } else {
-        const data = await api('/auth/email/verify', 'POST', {
-          email: f.email.trim().toLowerCase(), otp, purpose: mode,
-          name: f.name, phone: f.phone, city: f.city, role: f.role,
-          upiId: f.upiId.trim(), referralCode: f.referralCode.trim(), hospitalCoverage: isAssoc ? hospitalCoverage : [],
-        });
-        await finishLogin(data);
+        return;
       }
+      if (!/^\d{6}$/.test(otp)) return notify('Enter the 6-digit code sent to your email.', true);
+      const data = await api('/auth/email/verify', 'POST', {
+        email: f.email.trim().toLowerCase(), otp, purpose: 'register', password: f.password,
+        name: f.name, phone: f.phone, city: f.city, role: f.role,
+        upiId: f.upiId.trim(), referralCode: f.referralCode.trim(), hospitalCoverage: isAssoc ? hospitalCoverage : [],
+      });
+      await finishLogin(data);
     } catch (e) { notify(e.message, true); } finally { setBusy(false); }
   };
 
-  const switchMode = () => { setMode(mode === 'login' ? 'register' : 'login'); setOtpSent(false); setOtp(''); };
+  const switchMode = (next) => {
+    const m = next || (mode === 'login' ? 'register' : 'login');
+    setMode(m); setOtpSent(false); setOtp(''); setResetVerified(false); setResetToken('');
+  };
   const webLayout = Platform.OS === 'web';
   return (
     <ScrollView style={s.authScrollView} contentContainerStyle={[s.authScrollView2, webLayout ? s.authScrollOnView : s.authScrollOffView]} keyboardShouldPersistTaps="handled">
@@ -349,28 +395,57 @@ function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
         </View>
         <View style={[s.authBox3, webLayout ? s.authOnView2 : s.authOffView2]}> 
           {!!reason&&<View style={s.authBox4}><Text style={s.authText8}>{reason}</Text></View>}
-          <Text style={s.authText9}>{mode==='login'?'WELCOME BACK':'GET STARTED'}</Text>
-          <Text style={s.authText10}>{mode==='login'?'Sign in to your account':'Create your account'}</Text>
-          <Text style={s.authText11}>{mode==='login'?'Choose your account type and enter your email to receive a secure verification code.':'Choose how you will use Care Associate and enter your details below.'}</Text>
+          <Text style={s.authText9}>{mode==='login'?'WELCOME BACK':mode==='reset'?'RESET PASSWORD':'GET STARTED'}</Text>
+          <Text style={s.authText10}>{mode==='login'?'Sign in to your account':mode==='reset'?'Create a new password':'Create your account'}</Text>
+          <Text style={s.authText11}>{mode==='login'?'Choose your account type, then enter your email or mobile number and password.':mode==='reset'?'We will email a verification code so you can set a new password.':'Choose how you will use Care Associate and enter your details below.'}</Text>
           <>
-            <Text style={s.authText12}>I AM USING CARE ASSOCIATE AS</Text>
-            <View style={[s.chips,s.authView3]}><Chip label="Patient" on={f.role==='patient'} onPress={()=>setF({...f,role:'patient'})}/><Chip label="Care Associate" on={isAssoc} onPress={()=>setF({...f,role:'helper'})}/></View>
-            {mode==='register'&&<><Input placeholder="Full name" value={f.name} onChangeText={set('name')}/><Input placeholder="Mobile number" keyboardType="phone-pad" value={f.phone} onChangeText={set('phone')}/><Input placeholder="City" value={f.city} onChangeText={set('city')}/><Input placeholder="Referral code (optional)" autoCapitalize="characters" value={f.referralCode} onChangeText={set('referralCode')}/></>}
-          </>}
-          <>
-            <Text style={s.authText13}>EMAIL ADDRESS</Text><Input placeholder="you@example.com" keyboardType="email-address" autoCapitalize="none" autoCorrect={false} value={f.email} onChangeText={set('email')} editable={!otpSent}/>
-            {otpSent&&<><Text style={s.authText14}>EMAIL VERIFICATION CODE</Text><Input placeholder="Enter 6-digit code" keyboardType="number-pad" maxLength={6} value={otp} onChangeText={setOtp}/></>}
-            {mode==='register'&&isAssoc&&<>
-              <Text style={s.sec}>Hospitals you cover</Text><Text style={s.muted}>Add every hospital where you can provide assistance. Patients will see hospitals covered by verified Care Associates in the selected city.</Text>
-              {hospitalCoverage.map((item,index)=><View key={index} style={s.authBox5}><Text style={s.authText15}>Hospital {index+1}</Text><Input placeholder="Hospital name" value={item.hospital} onChangeText={value=>setHospitalCoverage(old=>old.map((h,i)=>i===index?{...h,hospital:value}:h))}/><Input placeholder="City" value={item.city} onChangeText={value=>setHospitalCoverage(old=>old.map((h,i)=>i===index?{...h,city:value}:h))}/>{hospitalCoverage.length>1&&<Btn kind="alt" title="Remove hospital" onPress={()=>setHospitalCoverage(old=>old.filter((_,i)=>i!==index))}/>}</View>)}
-              <Btn kind="alt" title="+ Add another hospital" onPress={()=>setHospitalCoverage(old=>[...old,{hospital:'',city:''}])}/>
-              <Text style={s.sec}>Payment details</Text><Input placeholder="UPI ID (for example name@bank)" autoCapitalize="none" autoCorrect={false} value={f.upiId} onChangeText={set('upiId')}/>
-              <Text style={s.sec}>Identity verification</Text><Text style={s.muted}>Upload your masked Aadhaar card. Only the last 4 digits of the number should be visible.</Text>{photo&&<Image source={{uri:photo.uri}} style={s.preview} resizeMode="contain"/>}<Btn kind={photo?'alt':'primary'} title={photo?'Change photo':'Upload masked Aadhaar'} onPress={choose}/>
+            {mode!=='reset'&&<>
+              <Text style={s.authText12}>I AM USING CARE ASSOCIATE AS</Text>
+              <View style={[s.chips,s.authView3]}><Chip label="Patient" on={f.role==='patient'} onPress={()=>setF({...f,role:'patient'})}/><Chip label="Care Associate" on={isAssoc} onPress={()=>setF({...f,role:'helper'})}/></View>
             </>}
-          </>}
-          <View style={s.authView4}><Btn title={busy?'Please wait...':otpSent?'Verify code and continue':mode==='login'?'Send secure login code':'Send verification code'} disabled={busy} onPress={submit}/>
-            <Btn kind="alt" title={otpSent?'Use a different email':mode==='login'?'New here? Create an account':'Already registered? Sign in'} onPress={otpSent?()=>{setOtpSent(false);setOtp('');}:switchMode}/>
-            
+            {mode==='login'&&<>
+              <Text style={s.authText13}>EMAIL OR MOBILE NUMBER</Text>
+              <Input placeholder="you@example.com or mobile number" autoCapitalize="none" autoCorrect={false} value={f.loginId} onChangeText={set('loginId')}/>
+              <Text style={s.authText13}>PASSWORD</Text>
+              <Input placeholder="Your password" secureTextEntry={!showPassword} autoCapitalize="none" autoCorrect={false} value={f.password} onChangeText={set('password')}/>
+              <Btn kind="alt" small title={showPassword?'Hide password':'Show password'} onPress={()=>setShowPassword(v=>!v)}/>
+            </>}
+            {mode==='register'&&<>
+              <Input placeholder="Full name" value={f.name} onChangeText={set('name')}/>
+              <Input placeholder="Mobile number" keyboardType="phone-pad" value={f.phone} onChangeText={set('phone')}/>
+              <Input placeholder="City" value={f.city} onChangeText={set('city')}/>
+              <Input placeholder="Referral code (optional)" autoCapitalize="characters" value={f.referralCode} onChangeText={set('referralCode')}/>
+              <Text style={s.authText13}>EMAIL ADDRESS</Text>
+              <Input placeholder="you@example.com" keyboardType="email-address" autoCapitalize="none" autoCorrect={false} value={f.email} onChangeText={set('email')} editable={!otpSent}/>
+              <Text style={s.authText13}>PASSWORD</Text>
+              <Input placeholder="Create a password (8+ characters)" secureTextEntry={!showPassword} autoCapitalize="none" autoCorrect={false} value={f.password} onChangeText={set('password')}/>
+              <Input placeholder="Confirm password" secureTextEntry={!showPassword} autoCapitalize="none" autoCorrect={false} value={f.confirmPassword} onChangeText={set('confirmPassword')}/>
+              <Btn kind="alt" small title={showPassword?'Hide password':'Show password'} onPress={()=>setShowPassword(v=>!v)}/>
+              {otpSent&&<><Text style={s.authText14}>EMAIL VERIFICATION CODE</Text><Input placeholder="Enter 6-digit code" keyboardType="number-pad" maxLength={6} value={otp} onChangeText={setOtp}/></>}
+              {isAssoc&&<>
+                <Text style={s.sec}>Hospitals you cover</Text><Text style={s.muted}>Add every hospital where you can provide assistance. Patients will see hospitals covered by verified Care Associates in the selected city.</Text>
+                {hospitalCoverage.map((item,index)=><View key={index} style={s.authBox5}><Text style={s.authText15}>Hospital {index+1}</Text><Input placeholder="Hospital name" value={item.hospital} onChangeText={value=>setHospitalCoverage(old=>old.map((h,i)=>i===index?{...h,hospital:value}:h))}/><Input placeholder="City" value={item.city} onChangeText={value=>setHospitalCoverage(old=>old.map((h,i)=>i===index?{...h,city:value}:h))}/>{hospitalCoverage.length>1&&<Btn kind="alt" title="Remove hospital" onPress={()=>setHospitalCoverage(old=>old.filter((_,i)=>i!==index))}/>}</View>)}
+                <Btn kind="alt" title="+ Add another hospital" onPress={()=>setHospitalCoverage(old=>[...old,{hospital:'',city:''}])}/>
+                <Text style={s.sec}>Payment details</Text><Input placeholder="UPI ID (for example name@bank)" autoCapitalize="none" autoCorrect={false} value={f.upiId} onChangeText={set('upiId')}/>
+                <Text style={s.sec}>Identity verification</Text><Text style={s.muted}>Upload your masked Aadhaar card. Only the last 4 digits of the number should be visible.</Text>{photo&&<Image source={{uri:photo.uri}} style={s.preview} resizeMode="contain"/>}<Btn kind={photo?'alt':'primary'} title={photo?'Change photo':'Upload masked Aadhaar'} onPress={choose}/>
+              </>}
+            </>}
+            {mode==='reset'&&<>
+              <Text style={s.authText13}>EMAIL ADDRESS</Text>
+              <Input placeholder="you@example.com" keyboardType="email-address" autoCapitalize="none" autoCorrect={false} value={f.email} onChangeText={set('email')} editable={!otpSent}/>
+              {otpSent&&!resetVerified&&<><Text style={s.authText14}>EMAIL VERIFICATION CODE</Text><Input placeholder="Enter 6-digit code" keyboardType="number-pad" maxLength={6} value={otp} onChangeText={setOtp}/></>}
+              {resetVerified&&<>
+                <Text style={s.authText13}>NEW PASSWORD</Text>
+                <Input placeholder="New password (8+ characters)" secureTextEntry={!showPassword} autoCapitalize="none" autoCorrect={false} value={f.password} onChangeText={set('password')}/>
+                <Input placeholder="Confirm new password" secureTextEntry={!showPassword} autoCapitalize="none" autoCorrect={false} value={f.confirmPassword} onChangeText={set('confirmPassword')}/>
+                <Btn kind="alt" small title={showPassword?'Hide password':'Show password'} onPress={()=>setShowPassword(v=>!v)}/>
+              </>}
+            </>}
+          </>
+          <View style={s.authView4}>
+            <Btn title={busy?'Please wait...':mode==='login'?'Sign in':mode==='reset'?(resetVerified?'Update password':otpSent?'Verify email code':'Send password reset code'):(otpSent?'Verify & create account':'Send verification code')} disabled={busy} onPress={submit}/>
+            {mode==='login'&&<Btn kind="alt" title="Forgot password?" onPress={()=>switchMode('reset')}/>}
+            <Btn kind="alt" title={otpSent&&mode!=='login'?'Use a different email':mode==='login'?'New here? Create an account':mode==='reset'?'Back to sign in':'Already registered? Sign in'} onPress={otpSent&&mode!=='login'?()=>{setOtpSent(false);setOtp('');setResetVerified(false);setResetToken('');}:()=>switchMode(mode==='login'?'register':'login')}/>
           </View>
           <View style={s.authView5}><TouchableOpacity accessibilityRole="button" onPress={onClose} style={s.authTouchView}><Text style={s.authText16}>← Continue browsing as guest</Text></TouchableOpacity><Text style={s.authText17}>Keep your account details secure. Care Associate provides non-medical assistance only.</Text></View>
         </View>
