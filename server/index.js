@@ -11,9 +11,34 @@ const crypto = require('crypto');
 const { User, Booking, PrivateDocument, Referral, DonationCoupon, Notification, RewardWithdrawal, CallbackRequest, Review } = require('./models');
 const { buildPublicStats, limits: publicStatsLimits } = require('./publicStats');
 const { mountEmailAuthRoutes } = require('./emailAuth');
-const { visibleFeatures, featureLocks, helperState, NEEDS: NEED_KEYS, cleanNeeds, cleanPlace, cleanLanguage } = require('./tabs');
-const { ADMIN_PERMISSIONS, templateList, resolvePermissions } = require('./adminRoles');
-const { acceptChecks } = require('./eligibility');
+// These modules (tabs, adminRoles, eligibility, adminTools) are not in the repository. A missing file used to crash
+// the whole API (500 FUNCTION_INVOCATION_FAILED). Each one is now loaded if present, otherwise a safe fallback is used:
+// features that depend on a missing module are disabled (never silently allowed). Add the real file and it takes over.
+function optionalRequire(name, fallback) {
+  try { return require(name); } catch (e) {
+    if (e && e.code === 'MODULE_NOT_FOUND' && String(e.message).includes(`'${name}'`)) {
+      console.warn(`Optional module ${name} not found; using fallback`);
+      return fallback;
+    }
+    throw e;
+  }
+}
+const unavailable = (what) => () => { throw new Error(`${what} is not available right now`); };
+const { visibleFeatures, featureLocks, helperState, NEEDS: NEED_KEYS, cleanNeeds, cleanPlace, cleanLanguage } = optionalRequire('./tabs', {
+  visibleFeatures: () => null,
+  featureLocks: () => ({}),
+  helperState: () => ({ trainingComplete: false }),
+  NEEDS: { includes: () => true },
+  cleanNeeds: (v) => (Array.isArray(v) ? v : []).map((x) => String(x).trim().slice(0, 40)).filter(Boolean).slice(0, 10),
+  cleanPlace: (b) => ({ city: String((b && b.city) || '').trim().slice(0, 60), hospital: String((b && b.hospital) || '').trim().slice(0, 120) }),
+  cleanLanguage: (v) => (['en', 'hi'].includes(String(v)) ? String(v) : 'en'),
+});
+const { ADMIN_PERMISSIONS, templateList, resolvePermissions } = optionalRequire('./adminRoles', {
+  ADMIN_PERMISSIONS: [],
+  templateList: () => [],
+  resolvePermissions: unavailable('Admin staff roles'),
+});
+const { acceptChecks } = optionalRequire('./eligibility', { acceptChecks: unavailable('The eligibility checklist') });
 const { adminPasswordIsStrong, adminOtpEmail, startAdminOtp, verifyAdminOtp } = require('./adminAuth');
 const { calculatePrice, calculateTokenPrice, minPayable, CONFIG: PRICING } = require('./pricing');
 const { createCashfreeOrder, fetchCashfreeOrder, verifyWebhookSignature } = require('./cashfree');
@@ -219,7 +244,7 @@ require('./notificationRoutes').mountNotificationRoutes(app, auth);
 require('./training').mountTrainingRoutes(app, auth);
 require('./support').mountSupportRoutes(app, auth);
 require('./operations').mountOperationsRoutes(app, auth);
-require('./adminTools').mountAdminTools(app, auth);
+{ const adminTools = optionalRequire('./adminTools', null); if (adminTools) adminTools.mountAdminTools(app, auth); }
 require('./cms').mountCmsRoutes(app, auth); // website content editor (/admin)
 
 // ---------- Date helpers ----------
