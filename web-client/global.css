@@ -2938,3 +2938,8 @@ button,input,textarea,select{font:inherit}
 .sitefoot .ft-wordmark text{font-family:inherit;font-size:140px;font-weight:800;fill:rgba(255,255,255,.07);stroke:rgba(255,255,255,.14);stroke-width:1}
 @media(max-width:900px){.sitefoot .footer-company,.sitefoot .ft-strip{grid-template-columns:1fr;gap:12px}.sitefoot .ft-strip a{justify-content:flex-start;min-height:74px}}
 @media(max-width:640px){.sitefoot .ft-top{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}.sitefoot .ft-col{padding:18px}.sitefoot .ft-col a{padding:6px 0}.sitefoot .ft-col:last-child{grid-column:1/-1}}
+
+/* Logo: icon only (brand name text removed) */
+.logo.logo--icon{gap:0;line-height:0}
+.logo-img{display:block;height:44px;width:auto;max-width:none}
+@media(max-width:640px){.logo-img{height:38px}}
