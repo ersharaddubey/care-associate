@@ -150,7 +150,15 @@ app.use(async (req, res, next) => {
     next();
   } catch (error) {
     console.error('API initialization failed:', error.message);
-    res.status(503).json({ error: 'Service temporarily unavailable' });
+    // Safe, value-free hint so a misconfigured deployment can be diagnosed without opening the logs.
+    const m = String(error && error.message || '');
+    const code = /non-admin account|staff account/.test(m) ? 'ADMIN_PHONE_CONFLICT'
+      : /ADMIN_EMAIL/.test(m) ? 'ADMIN_EMAIL_MISSING'
+      : /ADMIN_PASSWORD/.test(m) ? 'ADMIN_PHONE_OR_PASSWORD_INVALID'
+      : /JWT_SECRET/.test(m) ? 'JWT_SECRET_INVALID'
+      : /MONGO_URI/.test(m) ? 'MONGO_URI_MISSING'
+      : 'STARTUP_FAILED';
+    res.status(503).json({ error: 'Service temporarily unavailable', code });
   }
 });
 
