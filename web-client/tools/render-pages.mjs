@@ -216,8 +216,6 @@ for (const file of fs.readdirSync(pagesDir).filter((f) => f.endsWith('.html')).s
 
   // tag editable text (the dashboard shell only gets header/footer tags; its body is React)
   const dom = parse(html, { comment: true, blockTextElements: { script: true, style: true, pre: true } });
-  const pageId = isDashboard ? null : slug;
-  const doc = dom.querySelector('body');
   const regions = [['global.top', '.topbar'], ['global.head', '.sitehead'], ['global.ftr', '.sitefoot']];
   for (const [scope, sel] of regions) {
     const el = dom.querySelector(sel);

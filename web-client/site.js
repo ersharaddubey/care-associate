@@ -286,7 +286,6 @@
     // ---- Editable content + slider (content is managed from the admin panel at /admin/) ----
     const API = (window.CA_API || '').replace(/\/$/, '');
     const assetUrl = (u) => (u && (u.startsWith('/uploads/') || u.startsWith('/api/')) ? API + u : u);
-    const q1 = (s) => String(s).replace(/'/g, '%27');
 
     function applyText(map) {
       Object.keys(map).forEach((key) => {

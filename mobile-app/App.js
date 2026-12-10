@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { C, s, stepColors } from './theme';
+import { C, s } from './theme';
 import {
-  View, Text, TextInput, TouchableOpacity, ScrollView, FlatList, StyleSheet, Switch, ActivityIndicator, Modal,
-  Image, Alert, Keyboard, KeyboardAvoidingView, Platform, Linking, Share,
+  View, Text, TextInput, TouchableOpacity, ScrollView, StyleSheet, Switch, ActivityIndicator, Modal,
+  Image, Alert, KeyboardAvoidingView, Platform, Linking, Share,
 } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -15,13 +15,9 @@ import { BookingTools } from './Phase3';
 import { CFPaymentGatewayService } from 'react-native-cashfree-pg-sdk';
 import { CFEnvironment, CFSession } from 'cashfree-pg-api-contract';
 
-// The server address is detected automatically (the computer running "expo start").
-// Server port: change only if you changed PORT in server/.env
-const API_PORT = 5001;
 // Configure the deployed HTTPS backend with EXPO_PUBLIC_API_URL at build time,
 // or set expo.extra.apiUrl in app.json. Local Metro/emulator fallback is for development only.
 const API_OVERRIDE = String(process.env.EXPO_PUBLIC_API_URL || Constants.expoConfig?.extra?.apiUrl || '').trim().replace(/\/+$/, '');
-const devHost = (Constants.expoConfig?.hostUri || '').split(':')[0];
 // Expo Go should use the deployed API by default; use EXPO_PUBLIC_API_URL to opt into a local server.
 const API_URL = API_OVERRIDE || 'https://server-beryl-three-35.vercel.app';
 
@@ -157,16 +153,6 @@ async function pickPhoto() {
   return { uri: r.assets[0].uri, base64: r.assets[0].base64 };
 }
 
-function useKeyboard() {
-  const [shown, setShown] = useState(false);
-  useEffect(() => {
-    const a = Keyboard.addListener('keyboardDidShow', () => setShown(true));
-    const b = Keyboard.addListener('keyboardDidHide', () => setShown(false));
-    return () => { a.remove(); b.remove(); };
-  }, []);
-  return shown;
-}
-
 // ---------- Logo: shield + cross, cradled by a golden hand arc ----------
 function Logo({ size = 64 }) {
   return (
@@ -183,7 +169,7 @@ function Logo({ size = 64 }) {
 function Btn({ title, onPress, kind, disabled, small, style }) {
   const bg = kind === 'danger' ? C.err : kind === 'alt' ? C.pSoft : kind === 'light' ? '#fff' : C.p;
   return (
-    <TouchableOpacity className="ca-web-button" disabled={disabled} onPress={onPress} activeOpacity={0.8}
+    <TouchableOpacity disabled={disabled} onPress={onPress} activeOpacity={0.8}
       style={[s.btn, { backgroundColor: bg, opacity: disabled ? 0.45 : 1 }, kind === 'light' && { borderWidth: 2, borderColor: C.p }, small && s.btnSmall, style]}>
       <Text style={[s.btnTxt, (kind === 'light' || kind === 'alt') && { color: C.pDark }]}>{title}</Text>
     </TouchableOpacity>
@@ -191,7 +177,7 @@ function Btn({ title, onPress, kind, disabled, small, style }) {
 }
 function Chip({ label, on, onPress }) {
   return (
-    <TouchableOpacity className="ca-web-chip" onPress={onPress} style={[s.chip, on && s.chipOn]}>
+    <TouchableOpacity onPress={onPress} style={[s.chip, on && s.chipOn]}>
       <Text style={on ? s.chipOnText : { color: C.text, fontWeight: '600' }}>{label}</Text>
     </TouchableOpacity>
   );
@@ -200,7 +186,7 @@ function SupportCard({ title = 'Need help?' }) {
   const call = (phone) => Linking.openURL('tel:' + phone).catch(() => Alert.alert('Call support', phone));
   const whatsapp = (phone) => Linking.openURL('https://wa.me/' + phone.replace(/\D/g, '')).catch(() => Alert.alert('WhatsApp support', 'Could not open WhatsApp. Please try again.'));
   return (
-    <View className="ca-web-card" style={[s.card, s.support]}>
+    <View style={[s.card, s.support]}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}><MenuIcon id="support" size={18} /><Text style={{ fontWeight: '700' }}>{title}</Text></View>
       <Text style={s.muted}>Call or message our support team on WhatsApp:</Text>
       {SUPPORT_PHONES.map((phone) => <View key={phone} style={{ gap: 6 }}>
@@ -210,7 +196,7 @@ function SupportCard({ title = 'Need help?' }) {
     </View>
   );
 }
-const Input = (p) => <TextInput className="ca-web-input" placeholderTextColor="#5B6B80" underlineColorAndroid="transparent" selectionColor={C.p} {...p} style={[s.input, p.multiline && { height: 80, textAlignVertical: 'top' }, p.style]} />;
+const Input = (p) => <TextInput placeholderTextColor="#5B6B80" underlineColorAndroid="transparent" selectionColor={C.p} {...p} style={[s.input, p.multiline && { height: 80, textAlignVertical: 'top' }, p.style]} />;
 
 // ---------- Calendar ----------
 function Calendar({ value, onChange, marked = [], leave = [], allowPast = false }) {
@@ -257,7 +243,7 @@ function Calendar({ value, onChange, marked = [], leave = [], allowPast = false 
 function BookingCard({ b, isAssoc, admin, children }) {
   const sv = svcOf(b.service);
   return (
-    <View className="ca-web-card" style={s.card}>
+    <View style={s.card}>
       <View style={s.rowBetween}>
         <View style={{ flexDirection: 'row', alignItems: 'center', flex: 1, gap: 8 }}><MenuIcon id={sv.id} size={18} /><Text style={{ fontWeight: '700', flex: 1, color: '#14233A' }}>{sv.label}</Text></View>
         <Text style={[s.tag, { backgroundColor: STATUS_BG[b.status] }]}>{STATUS[b.status]}</Text>
@@ -353,9 +339,9 @@ function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
   const switchMode = () => { setMode(mode === 'login' ? 'register' : 'login'); setOtpSent(false); setOtp(''); setAuthType('email'); };
   const webLayout = Platform.OS === 'web';
   return (
-    <ScrollView className="ca-web-auth-scroll" style={{flex:1}} contentContainerStyle={{flexGrow:1,justifyContent:'center',alignItems:'center',padding:webLayout?28:14}} keyboardShouldPersistTaps="handled">
-      <View className="ca-web-auth-grid" style={{width:'100%',maxWidth:1080,flexDirection:'row',flexWrap:'wrap',alignItems:'stretch',gap:22}}> 
-        <View className="ca-web-auth-brand" style={{flexGrow:1,flexBasis:webLayout?300:'100%',maxWidth:webLayout?390:'100%',minHeight:420,backgroundColor:C.pDark,borderRadius:26,padding:28,justifyContent:'space-between'}}> 
+    <ScrollView style={{flex:1}} contentContainerStyle={{flexGrow:1,justifyContent:'center',alignItems:'center',padding:webLayout?28:14}} keyboardShouldPersistTaps="handled">
+      <View style={{width:'100%',maxWidth:1080,flexDirection:'row',flexWrap:'wrap',alignItems:'stretch',gap:22}}> 
+        <View style={{flexGrow:1,flexBasis:webLayout?300:'100%',maxWidth:webLayout?390:'100%',minHeight:420,backgroundColor:C.pDark,borderRadius:26,padding:28,justifyContent:'space-between'}}> 
           <View>
             <View style={{flexDirection:'row',alignItems:'center',gap:12}}><Logo size={54}/><View><Text style={{color:'#FFFFFF',fontSize:21,fontWeight:'900'}}>Care Associate</Text><Text style={{color:'#D8E8F8',fontSize:12}}>Hospital assistance, made simple</Text></View></View>
             <Text style={{color:'#FFFFFF',fontSize:30,lineHeight:37,fontWeight:'900',marginTop:38}}>A little help makes hospital visits easier.</Text>
@@ -364,7 +350,7 @@ function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
           </View>
           <View style={{borderTopWidth:1,borderTopColor:'#47749F',paddingTop:18,marginTop:28}}><Text style={{color:'#D8E8F8',fontSize:12,lineHeight:18}}>Need help? Call +91 89220 96699</Text><Text style={{color:'#D8E8F8',fontSize:12,lineHeight:18}}>For medical emergencies in India, call 112.</Text></View>
         </View>
-        <View className="ca-web-auth-panel" style={{flex:1,flexBasis:webLayout?420:'100%',minWidth:webLayout?360:'100%',backgroundColor:'#FFFFFF',borderRadius:26,borderWidth:1,borderColor:C.line,padding:webLayout?30:18,shadowColor:'#14233A',shadowOpacity:0.08,shadowRadius:22,shadowOffset:{width:0,height:10},elevation:4}}> 
+        <View style={{flex:1,flexBasis:webLayout?420:'100%',minWidth:webLayout?360:'100%',backgroundColor:'#FFFFFF',borderRadius:26,borderWidth:1,borderColor:C.line,padding:webLayout?30:18,shadowColor:'#14233A',shadowOpacity:0.08,shadowRadius:22,shadowOffset:{width:0,height:10},elevation:4}}> 
           {!!reason&&<View style={{backgroundColor:'#FFF7E6',borderColor:'#F5D99A',borderWidth:1,borderRadius:12,padding:12,marginBottom:16}}><Text style={{color:'#805A10',fontSize:13}}>{reason}</Text></View>}
           <Text style={{color:C.pDark,fontSize:12,fontWeight:'800',letterSpacing:1.2}}>{authType==='admin'?'ADMIN ACCESS':mode==='login'?'WELCOME BACK':'GET STARTED'}</Text>
           <Text style={{color:C.text,fontSize:28,fontWeight:'900',marginTop:5,marginBottom:5}}>{authType==='admin'?'Admin sign in':mode==='login'?'Sign in to your account':'Create your account'}</Text>
@@ -400,7 +386,7 @@ function Help() {
   return (
     <View>
       <SupportCard title="Need help? Call us" />
-      <View className="ca-web-card" style={s.card}>
+      <View style={s.card}>
         <Text style={s.h2}>How it works</Text>
         <Text style={s.muted}>1. Choose the service, hospital, day and time.</Text>
         <Text style={s.muted}>2. See the price and available Care Associates. No login needed so far.</Text>
@@ -437,15 +423,15 @@ function DocumentVault({ notify }) {
     ]);
   };
   return <View>
-    <View className="ca-web-card" style={[s.card,{backgroundColor:'#FFFFFF'}]}><Text style={s.h2}>Private document vault</Text><Text style={s.muted}>Upload JPG or PNG files up to 5 MB.</Text></View>
-    <View className="ca-web-card" style={s.card}><Text style={s.h3}>Add a document</Text><Input placeholder="Document title" value={title} onChangeText={setTitle}/><Input placeholder="Expiry date (YYYY-MM-DD, optional)" value={expiryDate} onChangeText={setExpiryDate}/>
+    <View style={[s.card,{backgroundColor:'#FFFFFF'}]}><Text style={s.h2}>Private document vault</Text><Text style={s.muted}>Upload JPG or PNG files up to 5 MB.</Text></View>
+    <View style={s.card}><Text style={s.h3}>Add a document</Text><Input placeholder="Document title" value={title} onChangeText={setTitle}/><Input placeholder="Expiry date (YYYY-MM-DD, optional)" value={expiryDate} onChangeText={setExpiryDate}/>
       <View style={{flexDirection:'row',flexWrap:'wrap',gap:6,marginVertical:8}}>{['medical_report','prescription','insurance','identity','certificate','other'].map(v=><Btn key={v} small kind={category===v?'primary':'alt'} title={v.replace('_',' ')} onPress={()=>setCategory(v)}/>)}</View>
       <Btn title={busy?'Uploading…':'Choose photo and upload'} disabled={busy} onPress={upload}/>
     </View>
     <Text style={s.h3}>Saved documents ({items.length})</Text>
     {items.map(d=><TouchableOpacity key={d.id} style={s.card} onPress={()=>setSelected(d)}><Text style={{fontWeight:'700'}}>{d.title}</Text><Text style={s.muted}>{d.category.replace('_',' ')} • {(d.sizeBytes/1024).toFixed(0)} KB • {fmt(d.createdAt)}{d.expiryAt?' • Expires '+new Date(d.expiryAt).toLocaleDateString():''}</Text>{d.reviewStatus!=='not_required'&&<Text style={s.muted}>Review: {d.reviewStatus}{d.reviewNote?' • '+d.reviewNote:''}</Text>}<Text style={{color:C.p,fontWeight:'700'}}>View private image ›</Text><Btn small kind="danger" title="Delete" onPress={()=>remove(d.id)}/></TouchableOpacity>)}
     {!items.length&&<Text style={s.muted}>No documents uploaded yet.</Text>}
-    {selected&&<View className="ca-web-card" style={s.card}><Btn kind="alt" title="Close preview" onPress={()=>setSelected(null)}/><Text style={s.h3}>{selected.title}</Text><Image source={{uri:API_URL+'/api/documents/'+selected.id+'/file',headers:{Authorization:'Bearer '+TOKEN}}} resizeMode="contain" style={{width:'100%',height:320}}/></View>}
+    {selected&&<View style={s.card}><Btn kind="alt" title="Close preview" onPress={()=>setSelected(null)}/><Text style={s.h3}>{selected.title}</Text><Image source={{uri:API_URL+'/api/documents/'+selected.id+'/file',headers:{Authorization:'Bearer '+TOKEN}}} resizeMode="contain" style={{width:'100%',height:320}}/></View>}
   </View>;
 }
 
@@ -461,10 +447,10 @@ function AdminDocuments({ notify }) {
     catch(e){notify(e.message,true);}
   };
   return <View>
-    <View className="ca-web-card" style={s.card}><Text style={s.h2}>Helper document review</Text><View style={{flexDirection:'row',flexWrap:'wrap',gap:6}}>{['pending','approved','rejected','all'].map(v=><Btn key={v} small kind={filter===v?'primary':'alt'} title={v} onPress={()=>setFilter(v)}/>)}</View></View>
+    <View style={s.card}><Text style={s.h2}>Helper document review</Text><View style={{flexDirection:'row',flexWrap:'wrap',gap:6}}>{['pending','approved','rejected','all'].map(v=><Btn key={v} small kind={filter===v?'primary':'alt'} title={v} onPress={()=>setFilter(v)}/>)}</View></View>
     {items.map(d=><TouchableOpacity key={d.id} style={s.card} onPress={()=>setSelected(d)}><Text style={{fontWeight:'700'}}>{d.title}</Text><Text style={s.muted}>{d.owner?.name} • {d.owner?.phone} • {d.owner?.city}</Text><Text style={s.muted}>{d.category} • {d.reviewStatus} • {fmt(d.createdAt)}</Text><Text style={{color:C.p,fontWeight:'700'}}>Review document ›</Text></TouchableOpacity>)}
     {!items.length&&<Text style={s.muted}>No helper documents in this queue.</Text>}
-    {selected&&<View className="ca-web-card" style={s.card}><Btn kind="alt" title="Close preview" onPress={()=>setSelected(null)}/><Text style={s.h3}>{selected.title} • {selected.owner?.name}</Text><Image source={{uri:API_URL+'/api/admin/documents/'+selected.id+'/file',headers:{Authorization:'Bearer '+TOKEN}}} resizeMode="contain" style={{width:'100%',height:320}}/><Input placeholder="Review note (optional)" value={notes[selected.id]||''} onChangeText={v=>setNotes(old=>({...old,[selected.id]:v}))}/><View style={{flexDirection:'row',gap:8}}><View style={{flex:1}}><Btn title="Approve" onPress={()=>review(selected,'approved')}/></View><View style={{flex:1}}><Btn kind="danger" title="Reject" onPress={()=>review(selected,'rejected')}/></View></View></View>}
+    {selected&&<View style={s.card}><Btn kind="alt" title="Close preview" onPress={()=>setSelected(null)}/><Text style={s.h3}>{selected.title} • {selected.owner?.name}</Text><Image source={{uri:API_URL+'/api/admin/documents/'+selected.id+'/file',headers:{Authorization:'Bearer '+TOKEN}}} resizeMode="contain" style={{width:'100%',height:320}}/><Input placeholder="Review note (optional)" value={notes[selected.id]||''} onChangeText={v=>setNotes(old=>({...old,[selected.id]:v}))}/><View style={{flexDirection:'row',gap:8}}><View style={{flex:1}}><Btn title="Approve" onPress={()=>review(selected,'approved')}/></View><View style={{flex:1}}><Btn kind="danger" title="Reject" onPress={()=>review(selected,'rejected')}/></View></View></View>}
   </View>;
 }
 
@@ -488,14 +474,14 @@ function SupportCentre({ notify }) {
   };
   if(selected)return <View>
     <Btn kind="alt" small title="‹ All support tickets" onPress={()=>setSelected(null)}/>
-    <View className="ca-web-card" style={s.card}><Text style={s.h2}>{selected.subject}</Text><Text style={s.muted}>Ticket #{String(selected._id).slice(-8)} • {selected.status.replace('_',' ')}</Text>
+    <View style={s.card}><Text style={s.h2}>{selected.subject}</Text><Text style={s.muted}>Ticket #{String(selected._id).slice(-8)} • {selected.status.replace('_',' ')}</Text>
       {(selected.messages||[]).map(m=><View key={m._id} style={{paddingVertical:10,borderBottomWidth:1,borderBottomColor:C.line}}><Text style={{fontWeight:'700'}}>{m.senderRole==='admin'?'Care Associate Support':m.senderRole==='helper'?'You • Care Associate':'You'}</Text><Text>{m.body}</Text><Text style={s.muted}>{fmt(m.createdAt)}</Text></View>)}
       {['resolved','closed'].includes(selected.status)?<Text style={s.muted}>This ticket is closed. Create a new ticket if you need more help.</Text>:<><Input placeholder="Write a reply" value={reply} onChangeText={setReply}/><Btn title={busy?'Sending…':'Send reply'} disabled={busy} onPress={send}/></>}
     </View>
   </View>;
   return <View>
-    <View className="ca-web-card" style={[s.card,{backgroundColor:'#FFFFFF'}]}><Text style={s.h2}>Support centre</Text><Text style={s.muted}>Send a message to our support team. Never share passwords or OTPs.</Text></View>
-    <View className="ca-web-card" style={s.card}><Text style={s.h3}>Create a ticket</Text>
+    <View style={[s.card,{backgroundColor:'#FFFFFF'}]}><Text style={s.h2}>Support centre</Text><Text style={s.muted}>Send a message to our support team. Never share passwords or OTPs.</Text></View>
+    <View style={s.card}><Text style={s.h3}>Create a ticket</Text>
       <Input placeholder="Subject" value={form.subject} onChangeText={v=>setForm({...form,subject:v})}/>
       <View style={{flexDirection:'row',flexWrap:'wrap',gap:6,marginVertical:8}}>{['booking','payment','account','associate','safety','other'].map(v=><Btn key={v} small kind={form.category===v?'primary':'alt'} title={v} onPress={()=>setForm({...form,category:v})}/>)}</View>
       <Input placeholder="Describe the issue" value={form.message} onChangeText={v=>setForm({...form,message:v})} multiline/>
@@ -515,8 +501,8 @@ function AdminSupport({ notify }) {
   useEffect(()=>{load();},[filter]);
   const update=(id,body)=>api('/admin/support/tickets/'+id,'PATCH',body).then(load).catch(e=>notify(e.message,true));
   return <View>
-    <View className="ca-web-card" style={s.card}><Text style={s.h2}>Support ticket queue</Text><View style={{flexDirection:'row',flexWrap:'wrap',gap:6}}>{['open','in_progress','resolved','closed','all'].map(v=><Btn key={v} small kind={filter===v?'primary':'alt'} title={v.replace('_',' ')} onPress={()=>setFilter(v)}/>)}</View></View>
-    {items.map(item=><View className="ca-web-card" key={item._id} style={s.card}>
+    <View style={s.card}><Text style={s.h2}>Support ticket queue</Text><View style={{flexDirection:'row',flexWrap:'wrap',gap:6}}>{['open','in_progress','resolved','closed','all'].map(v=><Btn key={v} small kind={filter===v?'primary':'alt'} title={v.replace('_',' ')} onPress={()=>setFilter(v)}/>)}</View></View>
+    {items.map(item=><View key={item._id} style={s.card}>
       <Text style={s.h3}>{item.subject}</Text><Text style={s.muted}>{item.owner?.name||'User'} • {item.owner?.phone||''} • {item.role} • {item.category}</Text><Text style={s.muted}>Status: {item.status}</Text>
       {(item.messages||[]).map(m=><View key={m._id} style={{paddingVertical:7,borderBottomWidth:1,borderBottomColor:C.line}}><Text style={{fontWeight:'700'}}>{m.senderRole==='admin'?'Admin':'Customer'} • {fmt(m.createdAt)}</Text><Text>{m.body}</Text></View>)}
       <Input placeholder="Reply to user" value={reply[item._id]||''} onChangeText={v=>setReply({...reply,[item._id]:v})}/>
@@ -530,7 +516,7 @@ function AdminSupport({ notify }) {
 // ---------- Shown in "My bookings" before login ----------
 function LoginPrompt({ onLogin, onRegister }) {
   return (
-    <View className="ca-web-card" style={s.card}>
+    <View style={s.card}>
       <Text style={s.h2}>Log in to see your bookings</Text>
       <Text style={s.muted}>Browsing is free. You only need an account to book and track your bookings.</Text>
       <Btn title="Log in" onPress={onLogin} />
@@ -628,7 +614,7 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
     try {
       setPayBusy(true);
       const bookingPayload = {
-        ...f, bookingType, pickupDrop, personalCouponCode:personalCouponCode.trim().toUpperCase()||undefined, donationCouponIds:selectedDonationIds, useReferralReward, ...range(), helperId: pick === 'any' ? undefined : pick, familyProfileId: familyProfileId || undefined, familyConsent, hospitalLocation: hospitalLocation || undefined,
+        ...f, bookingType, pickupDrop, personalCouponCode:personalCouponCode.trim().toUpperCase()||undefined, donationCouponIds:selectedDonationIds, useReferralReward, ...range(), helperId: pick === 'any' ? undefined : pick, familyProfileId: familyProfileId || undefined, familyConsent,
       };
       const fingerprint = JSON.stringify(bookingPayload);
       if (bookingRequestRef.current.fingerprint !== fingerprint || !bookingRequestRef.current.key) {
@@ -673,16 +659,16 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
   useEffect(() => { if (resume) book(); }, [resume]);
 
   return (
-    <View className="ca-web-booking-page">
-      <View className="ca-web-card" style={[s.card,{backgroundColor:C.p,borderColor:C.p,minHeight:118,justifyContent:'center',paddingVertical:24}]}>
+    <View>
+      <View style={[s.card,{backgroundColor:C.p,borderColor:C.p,minHeight:118,justifyContent:'center',paddingVertical:24}]}>
        <Text style={{color:'#FFFFFF',fontSize:23,fontWeight:'800',letterSpacing:-0.3}}>Care that stays with you.</Text>
        <Text style={{color:'#EAF4FC',fontSize:14,marginTop:7,lineHeight:21}}>Hospital assistance, made simple.</Text>
      </View>
 
       <Text style={s.sec}>1. What do you need help with?</Text>
-      <View className="ca-web-service-grid" style={s.svcGrid}>
+      <View style={s.svcGrid}>
         {SERVICES.map((sv) => (
-          <TouchableOpacity key={sv.id} className="ca-web-service-card" style={[s.svc, f.service === sv.id && s.svcOn]} onPress={() => onOpenService ? onOpenService(sv.id) : setF({ ...f, service: sv.id })}>
+          <TouchableOpacity key={sv.id} style={[s.svc, f.service === sv.id && s.svcOn]} onPress={() => onOpenService ? onOpenService(sv.id) : setF({ ...f, service: sv.id })}>
             <MenuIcon id={sv.id} size={22} /><Text style={s.serviceLabel}>{sv.label}</Text>
           </TouchableOpacity>
         ))}
@@ -699,9 +685,9 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
       {!!patientExperience?.savedHospitals?.length && <View style={s.chips}>{patientExperience.savedHospitals.map(h => <Chip key={h._id} label={h.name} on={f.hospital === h.name && f.city === h.city} onPress={() => setF(old => ({ ...old, hospital: h.name, city: h.city }))} />)}</View>}
       <Input placeholder="Address / City" value={f.city} onChangeText={set('city')} />
       <Input placeholder="Anything we should know? (doctor, department, reports...)" multiline value={f.details} onChangeText={set('details')} />
-      <View className="ca-web-card" style={[s.card,{padding:12}]}><View style={s.rowBetween}><View style={{flex:1,paddingRight:10}}><Text style={{fontWeight:'800',color:'#14233A'}}>Pickup & Drop service</Text><Text style={s.muted}>Travel expenses will be borne by you. We will provide a Care Associate to assist you with pickup and drop for your hospital visit. Fixed service charge: ₹500. Includes 2 hours of assistance; you can add more hours below.</Text></View><Switch value={pickupDrop} onValueChange={(on)=>{setPickupDrop(on);if(on){setBookingType('hourly');setHours((h)=>Math.max(2,h));}}} trackColor={{true:C.p}} /></View></View>
+      <View style={[s.card,{padding:12}]}><View style={s.rowBetween}><View style={{flex:1,paddingRight:10}}><Text style={{fontWeight:'800',color:'#14233A'}}>Pickup & Drop service</Text><Text style={s.muted}>Travel expenses will be borne by you. We will provide a Care Associate to assist you with pickup and drop for your hospital visit. Fixed service charge: ₹500. Includes 2 hours of assistance; you can add more hours below.</Text></View><Switch value={pickupDrop} onValueChange={(on)=>{setPickupDrop(on);if(on){setBookingType('hourly');setHours((h)=>Math.max(2,h));}}} trackColor={{true:C.p}} /></View></View>
       <Text style={s.sec}>2. Booking for</Text>
-      <View className="ca-web-card" style={[s.card, { padding: 12 }]}>
+      <View style={[s.card, { padding: 12 }]}>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
           <TouchableOpacity onPress={() => { setFamilyProfileId(''); setFamilyConsent(false); }} style={{ flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderColor: !familyProfileId ? '#1A66B8' : '#D3DFEC', backgroundColor: !familyProfileId ? '#F3F7FC' : '#ffffff', borderRadius: 11, paddingVertical: 10, paddingHorizontal: 13 }}>
             <MenuIcon id="profile" active={!familyProfileId} size={17} />
@@ -725,12 +711,12 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
       </View>
 
       <Text style={s.sec}>3. Which day? (you can book in advance)</Text>
-      <View className="ca-web-card" style={s.card}><Calendar value={date} onChange={setDate} /></View>
+      <View style={s.card}><Calendar value={date} onChange={setDate} /></View>
       {!!date && <Text style={{ color: '#15803d' }}>{fmtDay(date)}</Text>}
 
-      {f.service === 'queue' && <View className="ca-web-card" style={s.card}><Text style={{fontWeight:'800',color:'#14233A'}}>Booking type</Text><View style={s.chips}><Chip label="Hourly assistance" on={bookingType==='hourly'} onPress={()=>setBookingType('hourly')} /><Chip label="Token only • ₹250 fixed" on={bookingType==='token'} onPress={()=>{if(pickupDrop){notify('Pickup & drop needs an hourly booking (2 hours included). Turn it off to choose token only.',true);return;}setBookingType('token');}} /></View>{bookingType==='token' && <Text style={s.muted}>Choose your arrival time. No hourly duration is charged.</Text>}</View>}
+      {f.service === 'queue' && <View style={s.card}><Text style={{fontWeight:'800',color:'#14233A'}}>Booking type</Text><View style={s.chips}><Chip label="Hourly assistance" on={bookingType==='hourly'} onPress={()=>setBookingType('hourly')} /><Chip label="Token only • ₹250 fixed" on={bookingType==='token'} onPress={()=>{if(pickupDrop){notify('Pickup & drop needs an hourly booking (2 hours included). Turn it off to choose token only.',true);return;}setBookingType('token');}} /></View>{bookingType==='token' && <Text style={s.muted}>Choose your arrival time. No hourly duration is charged.</Text>}</View>}
       <Text style={s.sec}>4. Schedule your care</Text>
-      <View className="ca-web-card" style={[s.card, { padding: 12 }]}>
+      <View style={[s.card, { padding: 12 }]}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
           <View style={{ flex: 1 }}>
             <Text style={{ color: '#14233A', fontSize: 13, fontWeight: '800', marginBottom: 5 }}>Preferred start time</Text>
@@ -755,7 +741,7 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
 
       {!!date && <>
         <Text style={s.sec}>5. Choose your {ROLE_NAME}</Text>
-        <View className="ca-web-card" style={s.card}>
+        <View style={s.card}>
           {free.length > 0
             ? <Text style={{ color: '#15803d' }}>{free.length} {ROLE_NAME}{free.length > 1 ? 's are' : ' is'} available</Text>
             : <Text style={s.muted}>No one is free at this time. Send a request and you will be confirmed as soon as a {ROLE_NAME} accepts it.</Text>}
@@ -764,7 +750,7 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
             {free.map((a) => <TouchableOpacity key={a.id} style={s.opt} onPress={() => setPick(a.id)}><View style={{flexDirection:'row',alignItems:'center',gap:8}}><MenuIcon id="profile" active={pick===a.id} size={18}/><Text style={{flex:1}}>{a.name} • {a.ratingAverage ? a.ratingAverage.toFixed(1)+' rating' : 'New'}</Text></View></TouchableOpacity>)}
           </>}
         </View>
-        <View className="ca-web-card" style={s.card}>
+        <View style={s.card}>
           <Text style={s.h3}>Apply coupon code</Text>
           <Text style={s.muted}>Enter a valid coupon code to get a discount.</Text>
           <TouchableOpacity onPress={()=>Linking.openURL('https://careassociate.in/donate/').catch(()=>notify('Could not open the Donate page',true))}><Text style={{color:C.p,fontWeight:'800',marginVertical:6}}>Need a coupon? Click here for coupons</Text></TouchableOpacity>
@@ -784,7 +770,7 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
           </>}
           <Text style={s.muted}>No coupon code, no discount.</Text>
         </View>
-        <View className="ca-web-card" style={s.card}>
+        <View style={s.card}>
           {!price ? <Text style={s.muted}>Calculating price…</Text> : bookingType === 'token' ? <Text style={s.muted}>Token booking • No duration • ₹250 fixed</Text> : <Text style={s.muted}>{price.totalHours} hours • Day ₹150/hr • Night ₹200/hr</Text>}
           {!!price && <Text style={s.price}>Base price (before any valid coupon): ₹{price.baseAmount ?? price.total}</Text>}
           {pickupDrop&&<Text style={s.muted}>Pickup & Drop service charge: +₹500 (travel expenses are yours)</Text>}
@@ -806,7 +792,7 @@ function ServiceDetail({ serviceId, onBack, onContinue }) {
   return (
     <View>
       <Btn kind="alt" small title="‹ Back to services" onPress={onBack} />
-      <View className="ca-web-card" style={[s.card, { backgroundColor: '#FFFFFF', borderColor: '#C9DDF3', padding: 20 }]}>
+      <View style={[s.card, { backgroundColor: '#FFFFFF', borderColor: '#C9DDF3', padding: 20 }]}>
         <MenuIcon id={service.id} size={30} />
         <Text style={[s.h2, { fontSize: 23, color: '#0F4C8A', marginTop: 8 }]}>{detail.title}</Text>
         <Text style={{ color: '#44556B', lineHeight: 21 }}>{detail.subtitle}</Text>
@@ -818,13 +804,13 @@ function ServiceDetail({ serviceId, onBack, onContinue }) {
       </View>
       <Text style={s.h3}>What this service includes</Text>
       {detail.points.map((point, i) => (
-        <View className="ca-web-card" key={point} style={[s.card, { flexDirection: 'row', alignItems: 'center', gap: 12 }]}>
+        <View key={point} style={[s.card, { flexDirection: 'row', alignItems: 'center', gap: 12 }]}>
           <Text style={{ color: C.p, fontSize: 20, fontWeight: '800' }}>✓</Text>
           <Text style={{ flex: 1, color: '#14233A', lineHeight: 20 }}>{point}</Text>
         </View>
       ))}
       <Text style={s.h3}>How it works</Text>
-      <View className="ca-web-card" style={s.card}>
+      <View style={s.card}>
         {detail.steps.map((step, i) => (
           <View key={step} style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 12, paddingVertical: 9 }}>
             <View style={{ width: 28, height: 28, borderRadius: 14, backgroundColor: '#E6F0FB', alignItems: 'center', justifyContent: 'center' }}>
@@ -834,7 +820,7 @@ function ServiceDetail({ serviceId, onBack, onContinue }) {
           </View>
         ))}
       </View>
-      <View className="ca-web-card" style={[s.card, { backgroundColor: '#FFFFFF', borderColor: '#DCE5F0' }]}>
+      <View style={[s.card, { backgroundColor: '#FFFFFF', borderColor: '#DCE5F0' }]}>
         <Text style={{ fontWeight: '700', color: '#0F4C8A' }}>Important</Text>
         <Text style={{ color: '#44556B', fontSize: 13, lineHeight: 19, marginTop: 4 }}>Care Associates provide non-medical help only. They do not provide medical treatment.</Text>
       </View>
@@ -879,20 +865,20 @@ function MyBookings({ notify, isAssoc, tick, onRepeat }) {
   if (selectedBooking) return (
     <View>
       <Btn kind="alt" title="‹ Back to my bookings" onPress={()=>setSelectedBooking(null)}/>
-      <View className="ca-web-card" style={[s.card,{backgroundColor:'#FFFFFF'}]}><Text style={s.h2}>Booking details</Text><Text style={s.muted}>Schedule, associate and booking status.</Text></View>
+      <View style={[s.card,{backgroundColor:'#FFFFFF'}]}><Text style={s.h2}>Booking details</Text><Text style={s.muted}>Schedule, associate and booking status.</Text></View>
       <BookingCard b={selectedBooking} isAssoc={isAssoc}/>
       {!isAssoc && selectedBooking.paymentStatus==='paid' && <Btn kind="light" title="Book this service again" onPress={()=>{setSelectedBooking(null);onRepeat?.(selectedBooking);}}/>}
       {!isAssoc && ['pending','accepted','on_the_way'].includes(selectedBooking.status) && <Btn kind="danger" title="Cancel booking" onPress={()=>act(selectedBooking._id,'cancel').then(()=>setSelectedBooking(null))}/>}
       {isAssoc && selectedBooking.status==='accepted' && <Btn kind="alt" title="I am on the way" onPress={()=>markOnTheWay(selectedBooking._id)}/>}
-      {isAssoc && ['accepted','on_the_way','ongoing'].includes(selectedBooking.status) && <View className="ca-web-card" style={[s.card,s.dutyBox]}><Text style={{fontWeight:'700'}}>{selectedBooking.status==='ongoing'?'On duty':selectedBooking.status==='on_the_way'?'On the way':'Off duty'}</Text><Text style={s.muted}>Use the duty switch on My Jobs.</Text></View>}
-      {!isAssoc && selectedBooking.status==='completed' && !selectedBooking.reviewSubmittedAt && <View className="ca-web-card" style={s.card}><Text style={{fontWeight:'700'}}>Rate your Care Associate</Text><Input placeholder="Rating 1–5 (default 5)" keyboardType="number-pad" value={String(reviewRatings[selectedBooking._id]||'')} onChangeText={v=>setReviewRatings(old=>({...old,[selectedBooking._id]:v}))}/><Input placeholder="Feedback (optional)" value={reviewComments[selectedBooking._id]||''} onChangeText={v=>setReviewComments(old=>({...old,[selectedBooking._id]:v}))}/><Btn title="Submit review" onPress={()=>submitReview(selectedBooking._id)}/></View>}
+      {isAssoc && ['accepted','on_the_way','ongoing'].includes(selectedBooking.status) && <View style={[s.card,s.dutyBox]}><Text style={{fontWeight:'700'}}>{selectedBooking.status==='ongoing'?'On duty':selectedBooking.status==='on_the_way'?'On the way':'Off duty'}</Text><Text style={s.muted}>Use the duty switch on My Jobs.</Text></View>}
+      {!isAssoc && selectedBooking.status==='completed' && !selectedBooking.reviewSubmittedAt && <View style={s.card}><Text style={{fontWeight:'700'}}>Rate your Care Associate</Text><Input placeholder="Rating 1–5 (default 5)" keyboardType="number-pad" value={String(reviewRatings[selectedBooking._id]||'')} onChangeText={v=>setReviewRatings(old=>({...old,[selectedBooking._id]:v}))}/><Input placeholder="Feedback (optional)" value={reviewComments[selectedBooking._id]||''} onChangeText={v=>setReviewComments(old=>({...old,[selectedBooking._id]:v}))}/><Btn title="Submit review" onPress={()=>submitReview(selectedBooking._id)}/></View>}
       <BookingTools booking={selectedBooking} isAssoc={isAssoc} api={api} apiUrl={API_URL} notify={notify}/>
     </View>
   );
 
   return (
     <View>
-      <View className="ca-web-card" style={s.card}>
+      <View style={s.card}>
         <Calendar value={day} allowPast onChange={(d) => setDay(d === day ? null : d)}
           marked={list.filter((b) => b.status !== 'cancelled').map((b) => ymd(new Date(b.startTime)))} />
         <Text style={s.muted}>A dot marks a day with a booking. Tap a date to filter.</Text>
@@ -904,7 +890,7 @@ function MyBookings({ notify, isAssoc, tick, onRepeat }) {
         <BookingCard key={b._id} b={b} isAssoc={isAssoc}>
           <Btn kind="alt" title="View booking details ›" onPress={()=>setSelectedBooking(b)}/>
           {!isAssoc && b.paymentStatus === 'paid' && <Btn kind="light" title="Book this service again" onPress={() => onRepeat?.(b)} />}
-          {!isAssoc && b.status === 'completed' && !b.reviewSubmittedAt && <View className="ca-web-card" style={s.card}><Text style={{fontWeight:'700'}}>Rate your Care Associate</Text><Input placeholder="Rating 1–5 (default 5)" keyboardType="number-pad" value={String(reviewRatings[b._id]||'')} onChangeText={v=>setReviewRatings(old=>({...old,[b._id]:v}))}/><Input placeholder="Feedback (optional)" value={reviewComments[b._id]||''} onChangeText={v=>setReviewComments(old=>({...old,[b._id]:v}))}/><Btn title="Submit review" onPress={()=>submitReview(b._id)}/></View>}
+          {!isAssoc && b.status === 'completed' && !b.reviewSubmittedAt && <View style={s.card}><Text style={{fontWeight:'700'}}>Rate your Care Associate</Text><Input placeholder="Rating 1–5 (default 5)" keyboardType="number-pad" value={String(reviewRatings[b._id]||'')} onChangeText={v=>setReviewRatings(old=>({...old,[b._id]:v}))}/><Input placeholder="Feedback (optional)" value={reviewComments[b._id]||''} onChangeText={v=>setReviewComments(old=>({...old,[b._id]:v}))}/><Btn title="Submit review" onPress={()=>submitReview(b._id)}/></View>}
           {!isAssoc && b.helper?._id && <Btn kind="alt" title="Toggle favourite Care Associate" onPress={() => api('/patient/favourites/' + b.helper._id, 'POST').then(r => notify(r.favourite ? 'Added to favourites' : 'Removed from favourites')).catch(e => notify(e.message, true))} />}
           {!isAssoc && ['pending', 'accepted', 'on_the_way'].includes(b.status) && <Btn kind="danger" title="Cancel booking" onPress={() => act(b._id, 'cancel')} />}
           {isAssoc && b.status === 'accepted' && <Btn kind="alt" title="I am on the way" onPress={()=>markOnTheWay(b._id)}/>}
@@ -942,19 +928,19 @@ function Profile({ user, setUser, notify, onDeleted }) {
   return (
     <View>
       <EditProfile user={user} setUser={setUser} notify={notify} />
-      <View className="ca-web-card" style={s.card}>
+      <View style={s.card}>
         <Text style={s.h2}>{user.name}</Text>
         <Text style={s.muted}>{user.phone} • {user.city}</Text>
         <Text style={[s.tag, { alignSelf: 'flex-start', marginTop: 8, backgroundColor: user.verified ? '#dcfce7' : '#fef3c7' }]}>
           {user.verified ? 'Verified' : 'Verification pending'}
         </Text>
       </View>
-      <View className="ca-web-card" style={s.card}>
+      <View style={s.card}>
         <Text style={{ fontWeight: '700' }}>UPI ID for payments</Text>
         <Input placeholder="name@bank" autoCapitalize="none" autoCorrect={false} value={upi} onChangeText={setUpi} />
         <Btn title="Save UPI ID" onPress={saveUpi} />
       </View>
-      <View className="ca-web-card" style={s.card}>
+      <View style={s.card}>
         <Text style={{ fontWeight: '700' }}>Masked Aadhaar card</Text>
         <Text style={s.muted}>{user.aadhaarUploaded ? `Uploaded on ${fmt(user.aadhaarAt)}` : 'Not uploaded yet'}</Text>
         <Text style={s.muted}>Only the last 4 digits of the number should be visible. Uploading a new photo needs re-verification.</Text>
@@ -993,7 +979,7 @@ function Earnings({ notify }) {
   };
   return (
     <View>
-      <View className="ca-web-card" style={s.card}>
+      <View style={s.card}>
         <Text style={s.h2}>My earnings</Text>
         {error ? <Text style={{ color: C.err }}>{error}</Text> : !data ? <ActivityIndicator color={C.p} /> : <>
           <Text style={s.muted}>Completed paid bookings • commission {Number(data.bookings?.[0]?.commissionBps || 0) / 100}%</Text>
@@ -1004,7 +990,7 @@ function Earnings({ notify }) {
         <View style={{flexDirection:"row",gap:8}}><View style={{flex:1}}><Btn kind="alt" title="Refresh earnings" onPress={load} /></View><View style={{flex:1}}><Btn kind="alt" title="Share payout statement" onPress={exportStatement} /></View></View>
       </View>
       <Text style={s.h3}>Completed bookings</Text>
-      {data?.bookings?.map((b) => <View className="ca-web-card" key={b.bookingId} style={s.card}>
+      {data?.bookings?.map((b) => <View key={b.bookingId} style={s.card}>
         <Text style={{ fontWeight: '700' }}>{b.hospital}</Text>
         <Text style={s.muted}>{b.service} • {fmt(b.completedAt)}</Text>
         <Text style={s.muted}>Gross ₹{b.gross.toFixed(2)} • Fee ₹{b.platformFee.toFixed(2)}</Text>
@@ -1013,7 +999,7 @@ function Earnings({ notify }) {
       {data && data.bookings.length === 0 && <Text style={s.muted}>No completed paid bookings yet.</Text>}
       <Text style={s.h3}>Payout history</Text>
       {!payouts && !error && <ActivityIndicator color={C.p} />}
-      {payouts && <View className="ca-web-card" style={s.card}>
+      {payouts && <View style={s.card}>
         <Text style={s.muted}>Pending: ₹{Number(payouts.totals?.pending || 0).toFixed(2)} • Paid: ₹{Number(payouts.totals?.paid || 0).toFixed(2)}</Text>
         {payouts.records.length === 0 && <Text style={s.muted}>No payouts have been recorded yet.</Text>}
         {payouts.records.map(p => <View key={p._id} style={{ paddingVertical: 9, borderTopWidth: 1, borderTopColor: C.line }}>
@@ -1053,12 +1039,12 @@ function Associate({ user, setUser, notify, tab, onLogout }) {
   if (tab === 'jobs' && selectedJob) return (
     <View>
       <Btn kind="alt" small title="‹ Back to available jobs" onPress={() => setSelectedJob(null)} />
-      <View className="ca-web-card" style={[s.card, { backgroundColor: '#FFFFFF' }]}>
+      <View style={[s.card, { backgroundColor: '#FFFFFF' }]}>
         <Text style={s.h2}>Job details</Text>
         <Text style={s.muted}>Review the schedule, location and patient instructions before accepting.</Text>
       </View>
       <BookingCard b={selectedJob} isAssoc />
-      <View className="ca-web-card" style={s.card}>
+      <View style={s.card}>
         <Text style={s.h3}>Before you accept</Text>
         <Text style={s.muted}>• Confirm that you can reach the hospital at the scheduled time.</Text>
         <Text style={s.muted}>• Read the patient's assistance instructions carefully.</Text>
@@ -1074,7 +1060,7 @@ function Associate({ user, setUser, notify, tab, onLogout }) {
   if (tab === 'earnings') return <Earnings notify={notify} />;
   if (tab === 'mine') return <MyBookings notify={notify} isAssoc tick={tab} />;
   if (tab === 'cal') return (
-    <View className="ca-web-card" style={s.card}>
+    <View style={s.card}>
       <Text style={{ fontWeight: '700' }}>My availability calendar</Text>
       <Text style={s.muted}>Select dates you are unavailable. A dot marks a booked day.</Text>
       <Calendar onChange={toggleLeave} leave={user.leaveDates} marked={mine.filter((b) => ['accepted', 'on_the_way', 'ongoing'].includes(b.status)).map((b) => ymd(new Date(b.startTime)))} />
@@ -1084,14 +1070,14 @@ function Associate({ user, setUser, notify, tab, onLogout }) {
   const onDuty = mine.find((b) => b.status === 'ongoing');
   return (
     <View>
-      {onDuty && <View className="ca-web-card" style={[s.card, { backgroundColor: '#ede9fe' }]}><Text style={{ fontWeight: '700' }}>On duty</Text><Text style={s.muted}>{onDuty.hospital} • since {fmt(onDuty.actualStart)}. Open "My jobs" to switch off when you finish.</Text></View>}
+      {onDuty && <View style={[s.card, { backgroundColor: '#ede9fe' }]}><Text style={{ fontWeight: '700' }}>On duty</Text><Text style={s.muted}>{onDuty.hospital} • since {fmt(onDuty.actualStart)}. Open "My jobs" to switch off when you finish.</Text></View>}
       {!user.verified && (
-        <View className="ca-web-card" style={s.card}>
+        <View style={s.card}>
           <Text style={{ color: C.err }}>Your account is not verified yet. The admin will verify it before you can accept jobs.</Text>
           {(!user.aadhaarUploaded || !user.upiId) && <Text style={s.muted}>Please complete your Profile first (UPI ID and masked Aadhaar).</Text>}
         </View>
       )}
-      <View className="ca-web-card" style={[s.card, s.rowBetween]}>
+      <View style={[s.card, s.rowBetween]}>
         <View style={{ flex: 1, paddingRight: 10 }}>
           <Text style={{ fontWeight: '700' }}>I am available</Text>
           <Text style={s.muted}>When ON, patients can book you directly.</Text>
@@ -1104,7 +1090,7 @@ function Associate({ user, setUser, notify, tab, onLogout }) {
       </View>
       <Input placeholder={`Search hospital or city in ${user.city || 'your area'}`} value={jobSearch} onChangeText={setJobSearch} />
       {jobsLoading && <ActivityIndicator color={C.p} style={{ marginVertical: 12 }} />}
-      {!jobsLoading && open.length === 0 && <View className="ca-web-card" style={s.card}><Text style={{fontWeight:'700'}}>No new jobs right now</Text><Text style={s.muted}>Keep your availability on. New requests will appear here when they match your service area.</Text><Btn kind="alt" title="Refresh jobs" onPress={load}/></View>}
+      {!jobsLoading && open.length === 0 && <View style={s.card}><Text style={{fontWeight:'700'}}>No new jobs right now</Text><Text style={s.muted}>Keep your availability on. New requests will appear here when they match your service area.</Text><Btn kind="alt" title="Refresh jobs" onPress={load}/></View>}
       {open.filter((b) => [b.hospital, b.city, b.service, b.details].filter(Boolean).join(' ').toLowerCase().includes(jobSearch.trim().toLowerCase())).map((b) => (
         <BookingCard key={b._id} b={b} isAssoc>
           <Btn kind="alt" title="View job details ›" onPress={() => setSelectedJob(b)} />
@@ -1129,12 +1115,12 @@ function PatientCentre({ notify }) {
  const addHospital=()=>api('/patient/hospitals','POST',hospital).then(()=>{setHospital({name:'',city:'',address:''});load();notify('Hospital saved');}).catch(e=>notify(e.message,true));
  const removeHospital=id=>api('/patient/hospitals/'+id,'DELETE').then(load).catch(e=>notify(e.message,true));
  if(page==='home') return <View>
-  <View className="ca-web-card" style={[s.card,{backgroundColor:'#FFFFFF'}]}><Text style={s.h2}>Patient tools</Text><Text style={s.muted}>Saved family members, hospitals and favourites.</Text></View>
-  <View className="ca-web-card" style={s.card}><Text style={s.h2}>Family profiles</Text><Text style={s.muted}>{data.familyProfiles.length} saved profiles</Text><Btn title="Open family profiles ›" onPress={()=>setPage('family')}/></View>
-  <View className="ca-web-card" style={s.card}><Text style={s.h2}>Saved hospitals</Text><Text style={s.muted}>{data.savedHospitals.length} saved hospitals</Text><Btn title="Open saved hospitals ›" onPress={()=>setPage('hospitals')}/></View>
-  <View className="ca-web-card" style={s.card}><Text style={s.h2}>Favourite Care Associates</Text><Text style={s.muted}>{data.favourites.length} favourites</Text><Btn title="Open favourites ›" onPress={()=>setPage('favourites')}/></View>
+  <View style={[s.card,{backgroundColor:'#FFFFFF'}]}><Text style={s.h2}>Patient tools</Text><Text style={s.muted}>Saved family members, hospitals and favourites.</Text></View>
+  <View style={s.card}><Text style={s.h2}>Family profiles</Text><Text style={s.muted}>{data.familyProfiles.length} saved profiles</Text><Btn title="Open family profiles ›" onPress={()=>setPage('family')}/></View>
+  <View style={s.card}><Text style={s.h2}>Saved hospitals</Text><Text style={s.muted}>{data.savedHospitals.length} saved hospitals</Text><Btn title="Open saved hospitals ›" onPress={()=>setPage('hospitals')}/></View>
+  <View style={s.card}><Text style={s.h2}>Favourite Care Associates</Text><Text style={s.muted}>{data.favourites.length} favourites</Text><Btn title="Open favourites ›" onPress={()=>setPage('favourites')}/></View>
  </View>;
- if(page==='family') return <View><Btn kind="alt" small title="‹ Patient tools" onPress={()=>setPage('home')}/><View className="ca-web-card" style={s.card}><Text style={s.h2}>Family profiles</Text><Text style={s.muted}>Save details for faster family bookings.</Text>
+ if(page==='family') return <View><Btn kind="alt" small title="‹ Patient tools" onPress={()=>setPage('home')}/><View style={s.card}><Text style={s.h2}>Family profiles</Text><Text style={s.muted}>Save details for faster family bookings.</Text>
   {data.familyProfiles.map(p=><View key={p._id} style={s.rowBetween}><Text>{p.name} • {p.relation}{p.phone?' • '+p.phone:''}</Text><Btn small kind="danger" title="Remove" onPress={()=>removeFamily(p._id)}/></View>)}
   <Input placeholder="Full name" value={family.name} onChangeText={v=>setFamily({...family,name:v})}/>
   <Input placeholder="Relationship (e.g. Mother)" value={family.relation} onChangeText={v=>setFamily({...family,relation:v})}/>
@@ -1143,14 +1129,14 @@ function PatientCentre({ notify }) {
   <Input placeholder="Notes (optional)" value={family.notes} onChangeText={v=>setFamily({...family,notes:v})}/>
   <Btn title="Add family profile" onPress={addFamily}/>
  </View></View>;
- if(page==='hospitals') return <View><Btn kind="alt" small title="‹ Patient tools" onPress={()=>setPage('home')}/><View className="ca-web-card" style={s.card}><Text style={s.h2}>Saved hospitals</Text><Text style={s.muted}>Save hospitals for faster booking.</Text>
+ if(page==='hospitals') return <View><Btn kind="alt" small title="‹ Patient tools" onPress={()=>setPage('home')}/><View style={s.card}><Text style={s.h2}>Saved hospitals</Text><Text style={s.muted}>Save hospitals for faster booking.</Text>
   {data.savedHospitals.map(h=><View key={h._id} style={s.rowBetween}><Text style={{flex:1}}>{h.name} • {h.city}</Text><Btn small kind="danger" title="Remove" onPress={()=>removeHospital(h._id)}/></View>)}
   <Input placeholder="Hospital name" value={hospital.name} onChangeText={v=>setHospital({...hospital,name:v})}/>
   <Input placeholder="City" value={hospital.city} onChangeText={v=>setHospital({...hospital,city:v})}/>
   <Input placeholder="Address (optional)" value={hospital.address} onChangeText={v=>setHospital({...hospital,address:v})}/>
   <Btn title="Save hospital" onPress={addHospital}/>
  </View></View>;
- return <View><Btn kind="alt" small title="‹ Patient tools" onPress={()=>setPage('home')}/><View className="ca-web-card" style={s.card}><Text style={s.h2}>Favourite Care Associates</Text>
+ return <View><Btn kind="alt" small title="‹ Patient tools" onPress={()=>setPage('home')}/><View style={s.card}><Text style={s.h2}>Favourite Care Associates</Text>
   {data.favourites.length===0?<Text style={s.muted}>No favourites yet. Add an associate from your booking history.</Text>:data.favourites.map(h=><Text key={h._id} style={s.muted}>⭐ {h.name} • {h.city} • {h.available===false?'Unavailable':'Available'}</Text>)}
  </View></View>;
 }
@@ -1164,17 +1150,17 @@ function EmergencyCentre({ notify }) {
  useEffect(()=>{load();},[]);
  const submit=async()=>{try{setBusy(true);const r=await api('/emergency/request','POST',form);notify(r.notice);setForm({requestType:'ambulance',patientName:'',contactPhone:'',pickupAddress:'',dropAddress:'',hospital:'',city:'',details:''});load();setPage('history');}catch(e){notify(e.message,true);}finally{setBusy(false);}};
  if(page==='home') return <View>
-  <View className="ca-web-card" style={[s.card,{backgroundColor:'#fff7ed',borderWidth:1,borderColor:'#fed7aa'}]}><Text style={s.h2}>Emergency assistance</Text><Text style={{color:'#9a3412',lineHeight:20}}>For immediate danger or medical emergency in India, call 112. Care Associate is not an ambulance or emergency dispatch service.</Text><Btn kind="danger" title="Call 112" onPress={()=>Linking.openURL('tel:112').catch(()=>notify('Call 112 from your phone',true))}/></View>
-  <View className="ca-web-card" style={s.card}><Text style={s.h2}>Book Ambulance</Text><Text style={s.muted}>Your request goes directly to Admin. Admin will call you and confirm availability before the ambulance is booked.</Text><Btn kind="danger" title="Book Ambulance ›" onPress={()=>{setForm(old=>({...old,requestType:'ambulance'}));setPage('request');}}/></View>
-  <View className="ca-web-card" style={s.card}><Text style={s.h2}>Request assistance</Text><Text style={s.muted}>Send a non-ambulance assistance request to our administrators.</Text><Btn title="Create request ›" onPress={()=>{setForm(old=>({...old,requestType:'assistance'}));setPage('request');}}/></View>
-  <View className="ca-web-card" style={s.card}><Text style={s.h2}>Request history</Text><Text style={s.muted}>{requests.length} requests</Text><Btn kind="alt" title="View request history ›" onPress={()=>setPage('history')}/></View>
+  <View style={[s.card,{backgroundColor:'#fff7ed',borderWidth:1,borderColor:'#fed7aa'}]}><Text style={s.h2}>Emergency assistance</Text><Text style={{color:'#9a3412',lineHeight:20}}>For immediate danger or medical emergency in India, call 112. Care Associate is not an ambulance or emergency dispatch service.</Text><Btn kind="danger" title="Call 112" onPress={()=>Linking.openURL('tel:112').catch(()=>notify('Call 112 from your phone',true))}/></View>
+  <View style={s.card}><Text style={s.h2}>Book Ambulance</Text><Text style={s.muted}>Your request goes directly to Admin. Admin will call you and confirm availability before the ambulance is booked.</Text><Btn kind="danger" title="Book Ambulance ›" onPress={()=>{setForm(old=>({...old,requestType:'ambulance'}));setPage('request');}}/></View>
+  <View style={s.card}><Text style={s.h2}>Request assistance</Text><Text style={s.muted}>Send a non-ambulance assistance request to our administrators.</Text><Btn title="Create request ›" onPress={()=>{setForm(old=>({...old,requestType:'assistance'}));setPage('request');}}/></View>
+  <View style={s.card}><Text style={s.h2}>Request history</Text><Text style={s.muted}>{requests.length} requests</Text><Btn kind="alt" title="View request history ›" onPress={()=>setPage('history')}/></View>
   <SupportCard title="Need urgent help? Call our support team" />
  </View>;
  if(page==='history') return <View><Btn kind="alt" small title="‹ Emergency assistance" onPress={()=>setPage('home')}/><Text style={s.h3}>Your requests</Text>
-  {requests.length===0?<View className="ca-web-card" style={s.card}><Text style={s.muted}>No requests yet.</Text></View>:requests.map(r=><View className="ca-web-card" style={s.card} key={r._id}><Text style={{fontWeight:'700'}}>{r.requestType==='ambulance'?'Ambulance request':'Assistance request'} • {r.patientName}</Text><Text style={s.muted}>{r.city} • Status: {r.status==='pending'?'Waiting for Admin call':r.status==='called'?'Admin called':r.status==='confirmed'?'Ambulance confirmed':r.status}</Text>{!!r.pickupAddress&&<Text style={s.muted}>Pickup from: {r.pickupAddress}</Text>}{!!r.dropAddress&&<Text style={s.muted}>Drop to: {r.dropAddress}</Text>}<Text style={s.muted}>{r.hospital} • {r.details}</Text></View>)}
+  {requests.length===0?<View style={s.card}><Text style={s.muted}>No requests yet.</Text></View>:requests.map(r=><View style={s.card} key={r._id}><Text style={{fontWeight:'700'}}>{r.requestType==='ambulance'?'Ambulance request':'Assistance request'} • {r.patientName}</Text><Text style={s.muted}>{r.city} • Status: {r.status==='pending'?'Waiting for Admin call':r.status==='called'?'Admin called':r.status==='confirmed'?'Ambulance confirmed':r.status}</Text>{!!r.pickupAddress&&<Text style={s.muted}>Pickup from: {r.pickupAddress}</Text>}{!!r.dropAddress&&<Text style={s.muted}>Drop to: {r.dropAddress}</Text>}<Text style={s.muted}>{r.hospital} • {r.details}</Text></View>)}
   <SupportCard title="Need help with your request?" />
  </View>;
- return <View><Btn kind="alt" small title="‹ Emergency assistance" onPress={()=>setPage('home')}/><View className="ca-web-card" style={[s.card,{backgroundColor:'#fff7ed',borderWidth:1,borderColor:'#fed7aa'}]}>
+ return <View><Btn kind="alt" small title="‹ Emergency assistance" onPress={()=>setPage('home')}/><View style={[s.card,{backgroundColor:'#fff7ed',borderWidth:1,borderColor:'#fed7aa'}]}>
   <Text style={s.h2}>{form.requestType==='ambulance'?'Book Ambulance':'New assistance request'}</Text><Text style={{color:'#9a3412',lineHeight:20}}>{form.requestType==='ambulance'?'This request goes directly to Admin. Admin will call you to verify pickup, drop and availability. The ambulance is NOT booked until Admin confirms it. For an immediate medical emergency in India, call 112.':'This sends a request to Care Associate administrators. For immediate danger or medical emergency in India, call 112.'}</Text>
   <Input placeholder="Patient name" value={form.patientName} onChangeText={v=>setForm({...form,patientName:v})}/>
   <Input placeholder="Contact phone" keyboardType="phone-pad" value={form.contactPhone} onChangeText={v=>setForm({...form,contactPhone:v})}/>
@@ -1190,7 +1176,7 @@ function AdminEmergency({notify}) {
  const [items,setItems]=useState([]);const load=()=>api('/admin/emergency').then(setItems).catch(e=>notify(e.message,true));
  useEffect(()=>{load();},[]);
  const setStatus=(id,status)=>api('/admin/emergency/'+id+'/status','POST',{status}).then(load).catch(e=>notify(e.message,true));
- return <View><Text style={s.h2}>Ambulance & patient assistance requests</Text>{items.map(r=><View className="ca-web-card" key={r._id} style={s.card}>
+ return <View><Text style={s.h2}>Ambulance & patient assistance requests</Text>{items.map(r=><View key={r._id} style={s.card}>
   <Text style={{fontWeight:'800',color:r.requestType==='ambulance'?'#b91c1c':'#14233A'}}>{r.requestType==='ambulance'?'AMBULANCE REQUEST':'ASSISTANCE REQUEST'}</Text>
   <Text style={{fontWeight:'700'}}>{r.patientName} • {r.contactPhone}</Text><Text>{r.hospital}, {r.city}</Text>
   {!!r.pickupAddress&&<Text style={s.muted}>Pickup from: {r.pickupAddress}</Text>}{!!r.dropAddress&&<Text style={s.muted}>Drop to: {r.dropAddress}</Text>}
@@ -1212,14 +1198,14 @@ function IncidentCentre({notify}) {
  useEffect(()=>{load();},[]);
  const submit=()=>api('/incidents','POST',form).then(()=>{notify('Report submitted to the safety team');setForm({category:'safety',description:'',bookingId:''});load();}).catch(e=>notify(e.message,true));
  return <View>
-  <View className="ca-web-card" style={s.card}><Text style={s.h2}>Safety & incident report</Text><Text style={s.muted}>Report safety, harassment, service, payment or privacy concerns. For immediate danger in India, call 112.</Text>
+  <View style={s.card}><Text style={s.h2}>Safety & incident report</Text><Text style={s.muted}>Report safety, harassment, service, payment or privacy concerns. For immediate danger in India, call 112.</Text>
    <Input placeholder="Category: safety / harassment / service / payment / privacy / other" value={form.category} onChangeText={v=>setForm({...form,category:v.toLowerCase()})}/>
    <Input placeholder="Booking ID (optional)" value={form.bookingId} onChangeText={v=>setForm({...form,bookingId:v})}/>
    <Input multiline placeholder="Describe what happened (minimum 10 characters)" value={form.description} onChangeText={v=>setForm({...form,description:v})}/>
    <Btn title="Submit report" onPress={submit}/>
   </View>
   <Text style={s.h3}>My reports</Text>
-  {items.map(x=><View className="ca-web-card" key={x._id} style={s.card}><Text style={{fontWeight:'700'}}>{x.category} • {x.status}</Text><Text style={s.muted}>{fmt(x.createdAt)}</Text></View>)}
+  {items.map(x=><View key={x._id} style={s.card}><Text style={{fontWeight:'700'}}>{x.category} • {x.status}</Text><Text style={s.muted}>{fmt(x.createdAt)}</Text></View>)}
  </View>;
 }
 function AdminIncidents({notify}) {
@@ -1227,7 +1213,7 @@ function AdminIncidents({notify}) {
  const load=()=>api('/admin/incidents').then(setItems).catch(e=>notify(e.message,true));
  useEffect(()=>{load();},[]);
  const update=(id,status)=>api('/admin/incidents/'+id,'PATCH',{status,resolutionNote:status==='resolved'?'Reviewed by administrator':''}).then(load).catch(e=>notify(e.message,true));
- return <View><Text style={s.h2}>Safety incidents</Text>{items.map(x=><View className="ca-web-card" key={x._id} style={s.card}>
+ return <View><Text style={s.h2}>Safety incidents</Text>{items.map(x=><View key={x._id} style={s.card}>
   <Text style={{fontWeight:'700'}}>{x.category} • {x.status}</Text><Text style={s.muted}>{x.reporter?.name} • {fmt(x.createdAt)}</Text><Text>{x.description}</Text>
   {x.booking && <Text style={s.muted}>Booking: {x.booking._id} • {x.booking.hospital}</Text>}
   {x.status==='open'&&<Btn title="Investigate" onPress={()=>update(x._id,'investigating')}/>}
@@ -1242,18 +1228,18 @@ function AdminPayouts({notify}) {
  const create=(id)=>{const d=draft[id]||{};api('/admin/helpers/'+id+'/payouts','POST',{amount:Number(d.amount),status:'pending'}).then(()=>{notify('Payout record created as pending');load();}).catch(e=>notify(e.message,true));};
  const markPaid=(p)=>{const ref=draft[p.helper?._id]?.reference||'';if(!ref.trim())return notify('Enter the real bank/UPI transfer reference first',true);api('/admin/payouts/'+p._id,'PATCH',{status:'paid',reference:ref}).then(()=>{notify('Payout marked paid');load();}).catch(e=>notify(e.message,true));};
  return <View>
-  <View className="ca-web-card" style={s.card}><Text style={s.h2}>Payout reconciliation</Text>{data&&<Text style={s.muted}>Gross ₹{data.totals.gross} • Refunds ₹{data.totals.refunded} • Platform fee ₹{data.totals.platformFee} • Associate net ₹{data.totals.associateNet} • Paid out ₹{data.payouts.paid} • Pending ₹{data.payouts.pending}</Text>}<Btn kind="alt" title="Refresh reconciliation" onPress={load}/></View>
+  <View style={s.card}><Text style={s.h2}>Payout reconciliation</Text>{data&&<Text style={s.muted}>Gross ₹{data.totals.gross} • Refunds ₹{data.totals.refunded} • Platform fee ₹{data.totals.platformFee} • Associate net ₹{data.totals.associateNet} • Paid out ₹{data.payouts.paid} • Pending ₹{data.payouts.pending}</Text>}<Btn kind="alt" title="Refresh reconciliation" onPress={load}/></View>
   <Text style={s.h3}>Create payout record</Text>
-  {users.filter(u=>u.role==='helper').map(u=><View className="ca-web-card" key={u.id} style={s.card}><Text style={{fontWeight:'700'}}>{u.name} • {u.upiId||'UPI not set'}</Text><Input placeholder="Amount ₹" keyboardType="decimal-pad" value={draft[u.id]?.amount||''} onChangeText={v=>setDraft(o=>({...o,[u.id]:{...o[u.id],amount:v}}))}/><Btn title="Create pending payout" onPress={()=>create(u.id)}/></View>)}
+  {users.filter(u=>u.role==='helper').map(u=><View key={u.id} style={s.card}><Text style={{fontWeight:'700'}}>{u.name} • {u.upiId||'UPI not set'}</Text><Input placeholder="Amount ₹" keyboardType="decimal-pad" value={draft[u.id]?.amount||''} onChangeText={v=>setDraft(o=>({...o,[u.id]:{...o[u.id],amount:v}}))}/><Btn title="Create pending payout" onPress={()=>create(u.id)}/></View>)}
   <Text style={s.h3}>Payout records</Text>
-  {(data?.records||[]).map(p=><View className="ca-web-card" key={p._id} style={s.card}><Text style={{fontWeight:'700'}}>{p.helper?.name} • ₹{p.amount} • {p.status}</Text><Text style={s.muted}>{p.reference||'No transfer reference'}</Text>{p.status==='pending'&&<><Input placeholder="Actual bank/UPI transfer reference" value={draft[p.helper?._id]?.reference||''} onChangeText={v=>setDraft(o=>({...o,[p.helper?._id]:{...o[p.helper?._id],reference:v}}))}/><Btn title="Confirm transfer paid" onPress={()=>markPaid(p)}/></>}</View>)}
+  {(data?.records||[]).map(p=><View key={p._id} style={s.card}><Text style={{fontWeight:'700'}}>{p.helper?.name} • ₹{p.amount} • {p.status}</Text><Text style={s.muted}>{p.reference||'No transfer reference'}</Text>{p.status==='pending'&&<><Input placeholder="Actual bank/UPI transfer reference" value={draft[p.helper?._id]?.reference||''} onChangeText={v=>setDraft(o=>({...o,[p.helper?._id]:{...o[p.helper?._id],reference:v}}))}/><Btn title="Confirm transfer paid" onPress={()=>markPaid(p)}/></>}</View>)}
  </View>;
 }
 function AdminAudit({notify}) {
  const [items,setItems]=useState([]);
  const load=()=>api('/admin/audit-logs?limit=100').then(setItems).catch(e=>notify(e.message,true));
  useEffect(()=>{load();},[]);
- return <View><View className="ca-web-card" style={s.card}><Text style={s.h2}>Admin audit trail</Text><Btn kind="alt" title="Refresh logs" onPress={load}/></View>{items.map(x=><View className="ca-web-card" key={x._id} style={s.card}><Text style={{fontWeight:'700'}}>{x.actor?.name||'Admin'} • {x.action}</Text><Text style={s.muted}>{x.resource} • {fmt(x.at)}</Text></View>)}</View>;
+ return <View><View style={s.card}><Text style={s.h2}>Admin audit trail</Text><Btn kind="alt" title="Refresh logs" onPress={load}/></View>{items.map(x=><View key={x._id} style={s.card}><Text style={{fontWeight:'700'}}>{x.actor?.name||'Admin'} • {x.action}</Text><Text style={s.muted}>{x.resource} • {fmt(x.at)}</Text></View>)}</View>;
 }
 
 function AdminReports({ notify }) {
@@ -1296,7 +1282,7 @@ function AdminReports({ notify }) {
   };
   return (
     <View>
-      <View className="ca-web-card" style={s.card}>
+      <View style={s.card}>
         <Text style={s.h2}>Operations reports</Text>
         <Text style={s.muted}>Booking activity, service demand and collected payments for the last 30 days.</Text>
         <Input placeholder="Filter by city (optional)" value={city} onChangeText={setCity} />
@@ -1307,7 +1293,7 @@ function AdminReports({ notify }) {
         {!!error && <Text style={{ color: C.err }}>{error}</Text>}
       </View>
       {loading && <ActivityIndicator color={C.p} style={{ margin: 18 }} />}
-            {attendance && <View className="ca-web-card" style={s.card}>
+            {attendance && <View style={s.card}>
         <Text style={s.h2}>Helper attendance & work hours</Text>
         <Text style={s.muted}>{attendance.summary.helpers} Care Associates • {attendance.summary.duties} completed duties • {Number(attendance.summary.totalHours||0).toFixed(2)} total hours</Text>
         <Btn kind="alt" title="Share attendance CSV" onPress={shareAttendanceCsv}/>
@@ -1315,7 +1301,7 @@ function AdminReports({ notify }) {
         {attendance.rows.length===0&&<Text style={s.muted}>No completed duty hours in this period.</Text>}
       </View>}
       {report && <>
-        <View className="ca-web-card" style={s.card}>
+        <View style={s.card}>
           <Text style={s.h2}>Summary</Text>
           <View style={s.rowBetween}><Text style={s.muted}>Total bookings</Text><Text style={{ fontWeight: '700' }}>{report.summary.bookings}</Text></View>
           <View style={s.rowBetween}><Text style={s.muted}>Paid bookings</Text><Text style={{ fontWeight: '700' }}>{report.summary.paidBookings}</Text></View>
@@ -1328,7 +1314,7 @@ function AdminReports({ notify }) {
           ['Bookings by city', report.byCity],
           ['Hospital demand', report.byHospital],
           ['Service demand', report.byService],
-        ].map(([title, rows]) => <View className="ca-web-card" key={title} style={s.card}>
+        ].map(([title, rows]) => <View key={title} style={s.card}>
           <Text style={s.h2}>{title}</Text>
           {rows.length === 0 && <Text style={s.muted}>No bookings in this period.</Text>}
           {rows.map(row => <View key={row.name} style={{ paddingVertical: 8, borderTopWidth: 1, borderTopColor: C.line }}>
@@ -1417,7 +1403,7 @@ function Admin({ tab, notify, onNavigate }) {
           <View style={{flex:1}}><Btn title="View approvals" onPress={()=>onNavigate?.('approvals')}/></View>
         </View>
       </View>
-      <View className="ca-web-card" style={s.card}>
+      <View style={s.card}>
         <View style={s.rowBetween}><Text style={s.h3}>Pending Care Associate approvals</Text><Text style={{fontWeight:'800',fontSize:22,color:pendingApprovals.length?'#b45309':C.p}}>{pendingApprovals.length}</Text></View>
         <Text style={s.muted}>New registrations waiting for your review</Text>
         {pendingApprovals.map(u=><View key={u.id} style={{paddingVertical:11,borderTopWidth:1,borderTopColor:C.line}}>
@@ -1430,27 +1416,27 @@ function Admin({ tab, notify, onNavigate }) {
         <Btn kind="alt" title="Open full approvals list" onPress={()=>onNavigate?.('approvals')}/>
       </View>
       <View style={{flexDirection:'row',gap:10}}>
-        <View className="ca-web-card" style={[s.card,{flex:1,marginBottom:10}]}>
+        <View style={[s.card,{flex:1,marginBottom:10}]}>
           <Text style={s.muted}>Pending approvals</Text>
           <Text style={[s.price,{color:pendingApprovals.length?'#b45309':C.p,fontSize:30}]}>{pendingApprovals.length}</Text>
           <Text style={s.muted}>Care Associate requests</Text>
         </View>
-        <View className="ca-web-card" style={[s.card,{flex:1,marginBottom:10}]}>
+        <View style={[s.card,{flex:1,marginBottom:10}]}>
           <Text style={s.muted}>Total users</Text><Text style={[s.price,{fontSize:30}]}>{users.length}</Text>
           <Text style={s.muted}>{users.filter(u=>u.role==='helper').length} Care Associates</Text>
         </View>
       </View>
       <View style={{flexDirection:'row',gap:10}}>
-        <View className="ca-web-card" style={[s.card,{flex:1,marginBottom:10}]}>
+        <View style={[s.card,{flex:1,marginBottom:10}]}>
           <Text style={s.muted}>Bookings</Text><Text style={[s.price,{fontSize:27}]}>{(data.bookings||[]).length}</Text>
           <Text style={s.muted}>{paidBookings} paid</Text>
         </View>
-        <View className="ca-web-card" style={[s.card,{flex:1,marginBottom:10}]}>
+        <View style={[s.card,{flex:1,marginBottom:10}]}>
           <Text style={s.muted}>Completed revenue</Text><Text style={[s.price,{fontSize:27}]}>₹{data.revenue||0}</Text>
           <Text style={s.muted}>Paid & completed</Text>
         </View>
       </View>
-      <View className="ca-web-card" style={s.card}>
+      <View style={s.card}>
         <Text style={s.h3}>Booking status</Text>
         {['pending','accepted','on_the_way','ongoing','completed','cancelled'].map(status=><View key={status} style={[s.rowBetween,{paddingVertical:7,borderTopWidth:1,borderTopColor:C.line}]}><Text>{STATUS[status]||status}</Text><Text style={{fontWeight:'800',color:'#14233A'}}>{(data.bookings||[]).filter(b=>b.status===status).length}</Text></View>)}
       </View>
@@ -1459,13 +1445,13 @@ function Admin({ tab, notify, onNavigate }) {
   if (tab === 'approvals') {
     const pending=users.filter(u=>u.role==='helper'&&!u.verified);
     return <View>
-      <View className="ca-web-card" style={[s.card,{backgroundColor:'#FFFFFF'}]}>
+      <View style={[s.card,{backgroundColor:'#FFFFFF'}]}>
         <Text style={s.h2}>Care Associate approvals</Text>
         <Text style={s.muted}>Review each registration, check masked Aadhaar and UPI details, then approve eligible associates.</Text>
         <View style={s.rowBetween}><Text style={{fontWeight:'700',color:'#14233A'}}>Pending requests</Text><Text style={[s.price,{fontSize:24}]}>{pending.length}</Text></View>
         <Btn kind="alt" title="Refresh requests" onPress={load}/>
       </View>
-      {pending.map(u=><View className="ca-web-card" key={u.id} style={s.card}>
+      {pending.map(u=><View key={u.id} style={s.card}>
         <Text style={s.h3}>{u.name}</Text>
         <Text style={s.muted}>{u.phone} • {u.city||'City not provided'}</Text>
         <View style={{flexDirection:'row',flexWrap:'wrap',gap:6,marginTop:9}}>
@@ -1475,7 +1461,7 @@ function Admin({ tab, notify, onNavigate }) {
         <Text style={s.muted}>Registered: {fmt(u.createdAt)}</Text>
         <Btn title="Review application" onPress={()=>setSelectedUser(u)}/>
       </View>)}
-      {!pending.length&&<View className="ca-web-card" style={s.card}><Text style={{fontWeight:'700',color:'#14233A'}}>No pending requests found</Text><Text style={s.muted}>Refresh to check again. If a new registration is still missing, confirm that the person selected “Care Associate” during registration and completed the masked Aadhaar upload.</Text></View>}
+      {!pending.length&&<View style={s.card}><Text style={{fontWeight:'700',color:'#14233A'}}>No pending requests found</Text><Text style={s.muted}>Refresh to check again. If a new registration is still missing, confirm that the person selected “Care Associate” during registration and completed the masked Aadhaar upload.</Text></View>}
     </View>;
   }
   if (tab === 'emergency') return <AdminEmergency notify={notify} />;
@@ -1484,8 +1470,8 @@ function Admin({ tab, notify, onNavigate }) {
   if (tab === 'audit') return <AdminAudit notify={notify} />;
   if ((tab === 'users' || tab === 'approvals') && selectedUser) return <View>
     <Btn kind="alt" title={tab==='approvals'?'‹ Back to pending approvals':'‹ Back to users'} onPress={()=>{setSelectedUser(null);setShowId(null);}}/>
-    <View className="ca-web-card" style={[s.card,{backgroundColor:'#FFFFFF'}]}><Text style={s.h2}>User details</Text><Text style={s.muted}>Account information and administrative actions.</Text></View>
-    <View className="ca-web-card" style={s.card}>
+    <View style={[s.card,{backgroundColor:'#FFFFFF'}]}><Text style={s.h2}>User details</Text><Text style={s.muted}>Account information and administrative actions.</Text></View>
+    <View style={s.card}>
       <Text style={s.h3}>{selectedUser.name}</Text>
       <Text>{selectedUser.role==='helper'?ROLE_NAME:'Patient'} • {selectedUser.city||'City not provided'}</Text>
       <Text style={s.muted}>Phone: {selectedUser.phone||'Not provided'}</Text>
@@ -1501,16 +1487,16 @@ function Admin({ tab, notify, onNavigate }) {
         <Btn kind={selectedUser.isSuspended?'alt':'danger'} title={selectedUser.isSuspended?'Re-enable account':'Suspend account'} onPress={()=>setSuspension(selectedUser)}/>
       </>}
     </View>
-    <View className="ca-web-card" style={s.card}><Text style={s.h3}>Safety & access</Text><Text style={s.muted}>Use suspension for a documented safety or policy reason. Verification requires Aadhaar and UPI to be present.</Text></View>
+    <View style={s.card}><Text style={s.h3}>Safety & access</Text><Text style={s.muted}>Use suspension for a documented safety or policy reason. Verification requires Aadhaar and UPI to be present.</Text></View>
   </View>;
   if (tab === 'bookings' && selectedBooking) return <View>
     <Btn kind="alt" title="‹ Back to bookings" onPress={()=>setSelectedBooking(null)}/>
-    <View className="ca-web-card" style={[s.card,{backgroundColor:'#FFFFFF'}]}><Text style={s.h2}>Booking details</Text><Text style={s.muted}>Full booking information for admin review.</Text></View>
+    <View style={[s.card,{backgroundColor:'#FFFFFF'}]}><Text style={s.h2}>Booking details</Text><Text style={s.muted}>Full booking information for admin review.</Text></View>
 
     <BookingCard b={selectedBooking} admin/>
-    <View className="ca-web-card" style={s.card}><Text style={s.h3}>People</Text><Text>Patient: {selectedBooking.patient?.name||'Not assigned'}</Text><Text style={s.muted}>{selectedBooking.patient?.phone||''}</Text><Text>Care Associate: {selectedBooking.helper?.name||'Not assigned'}</Text><Text style={s.muted}>{selectedBooking.helper?.phone||''}</Text></View>
-    <View className="ca-web-card" style={s.card}><Text style={s.h3}>Payment & status</Text><Text>Payment: {selectedBooking.paymentStatus||'Not available'}</Text><Text>Booking: {STATUS[selectedBooking.status]||selectedBooking.status}</Text><Text>Amount: ₹{selectedBooking.amount||0}</Text></View>
-    {selectedBooking.paymentStatus==='paid'&&selectedBooking.status==='pending'&&!selectedBooking.helper&&<View className="ca-web-card" style={s.card}>
+    <View style={s.card}><Text style={s.h3}>People</Text><Text>Patient: {selectedBooking.patient?.name||'Not assigned'}</Text><Text style={s.muted}>{selectedBooking.patient?.phone||''}</Text><Text>Care Associate: {selectedBooking.helper?.name||'Not assigned'}</Text><Text style={s.muted}>{selectedBooking.helper?.phone||''}</Text></View>
+    <View style={s.card}><Text style={s.h3}>Payment & status</Text><Text>Payment: {selectedBooking.paymentStatus||'Not available'}</Text><Text>Booking: {STATUS[selectedBooking.status]||selectedBooking.status}</Text><Text>Amount: ₹{selectedBooking.amount||0}</Text></View>
+    {selectedBooking.paymentStatus==='paid'&&selectedBooking.status==='pending'&&!selectedBooking.helper&&<View style={s.card}>
       <Text style={s.h3}>Manual Care Associate assignment</Text><Text style={s.muted}>Verified, active associates in {selectedBooking.city} are shown. The server also checks leave and booking conflicts.</Text>
       {users.filter(u=>u.role==='helper'&&u.verified&&!u.isSuspended&&u.available!==false&&String(u.city||'').toLowerCase()===String(selectedBooking.city||'').toLowerCase()).map(helper=><View key={helper.id} style={{paddingVertical:8,borderTopWidth:1,borderTopColor:C.line}}><Text style={{fontWeight:'700'}}>{helper.name} • {Number(helper.ratingAverage||0).toFixed(1)} rating</Text><Text style={s.muted}>{helper.phone} • {helper.city}</Text><Btn small title={assigning?'Assigning…':'Assign this associate'} disabled={assigning} onPress={()=>assignHelper(selectedBooking,helper)}/></View>)}
     </View>}
@@ -1529,12 +1515,12 @@ function Admin({ tab, notify, onNavigate }) {
   </View>;
   if (tab === 'finance') return (
     <View>
-      <View className="ca-web-card" style={s.card}>
+      <View style={s.card}>
         <Text style={s.h2}>Payments & refunds</Text>
         <Btn kind="alt" title="Share finance CSV" onPress={shareFinanceCsv}/>
         {finance ? <Text style={s.muted}>Platform commission: {finance.commissionBps / 100}% • {finance.bookings.length} paid bookings</Text> : <Text style={s.muted}>Loading finance data…</Text>}
       </View>
-      {finance?.bookings?.map((b) => <View className="ca-web-card" style={s.card} key={b.bookingId}>
+      {finance?.bookings?.map((b) => <View style={s.card} key={b.bookingId}>
         <Text style={{ fontWeight: '700' }}>{b.patient?.name || 'Patient'} • {b.helper?.name || 'Unassigned'}</Text>
         <Text style={s.muted}>Booking {b.bookingId}</Text>
         <Text style={s.muted}>Gross ₹{b.gross.toFixed(2)} • Refunded ₹{b.refunded.toFixed(2)}</Text>
@@ -1554,14 +1540,14 @@ function Admin({ tab, notify, onNavigate }) {
   );
   return (
     <View>
-      <View className="ca-web-card" style={s.card}><Text style={{ fontWeight: '700' }}>Paid revenue (completed bookings)</Text><Text style={s.price}>₹{data.revenue}</Text></View>
+      <View style={s.card}><Text style={{ fontWeight: '700' }}>Paid revenue (completed bookings)</Text><Text style={s.price}>₹{data.revenue}</Text></View>
       <View style={s.rowBetween}><Text style={s.h3}>User management</Text><Text style={s.muted}>{visibleUsers.length} users</Text></View>
       <Input placeholder="Search name, phone, city or UPI" value={adminSearch} onChangeText={setAdminSearch}/>
       <View style={{flexDirection:'row',gap:8,marginBottom:10}}>
         {['all','patient','helper'].map(v=><Btn key={v} small kind={userFilter===v?'primary':'light'} title={v==='all'?'All users':v==='helper'?ROLE_NAME:'Patients'} onPress={()=>setUserFilter(v)}/>)}
       </View>
       {visibleUsers.map((u) => (
-        <View className="ca-web-card" style={s.card} key={u.id}>
+        <View style={s.card} key={u.id}>
           <Text style={{ fontWeight: '700' }}>{u.name} • {u.role === 'helper' ? ROLE_NAME : 'Patient'}{u.verified ? ' • Verified' : ''}</Text>
           <Text style={s.muted}>{u.phone} • {u.city}</Text>
           <Text style={s.muted}>{u.isSuspended?'Suspended':'Active'} • {u.role==='helper'?(u.aadhaarUploaded?'Aadhaar uploaded':'Aadhaar missing'):'Patient account'}</Text>
@@ -1581,7 +1567,7 @@ function HelperPerformance({ notify }) {
   useEffect(() => { load(); }, []);
   return (
     <View>
-      <View className="ca-web-card" style={s.card}>
+      <View style={s.card}>
         <Text style={s.h2}>My performance</Text>
         {!data && !error && <ActivityIndicator color={C.p} />}
         {error && <Text style={{ color: C.err }}>{error}</Text>}
@@ -1592,13 +1578,13 @@ function HelperPerformance({ notify }) {
         <Btn kind="alt" title="Refresh performance" onPress={load} />
       </View>
       <Text style={s.h3}>Patient feedback</Text>
-      {data?.reviews?.map(review => <View className="ca-web-card" key={review.id} style={s.card}>
+      {data?.reviews?.map(review => <View key={review.id} style={s.card}>
         <Text style={{ fontWeight: '700', color: '#a16207' }}>{review.rating}/5</Text>
         {!!review.comment && <Text style={{ color: '#14233A', marginTop: 7, lineHeight: 20 }}>{review.comment}</Text>}
         <Text style={s.muted}>{review.booking?.hospital || 'Completed booking'}{review.booking?.service ? ' • ' + review.booking.service : ''}</Text>
         <Text style={s.muted}>{fmt(review.createdAt)}</Text>
       </View>)}
-      {data && data.reviews.length === 0 && <View className="ca-web-card" style={s.card}><Text style={s.muted}>Reviews from completed bookings will appear here.</Text></View>}
+      {data && data.reviews.length === 0 && <View style={s.card}><Text style={s.muted}>Reviews from completed bookings will appear here.</Text></View>}
     </View>
   );
 }
@@ -1626,12 +1612,12 @@ function TrainingCentre({ notify }) {
     } catch (e) { notify(e.message, true); }
     finally { setSubmitting(false); }
   };
-  if (error && !catalogue) return <View className="ca-web-card" style={s.card}><Text style={{ color: C.err }}>{error}</Text><Btn title="Retry" onPress={load} /></View>;
+  if (error && !catalogue) return <View style={s.card}><Text style={{ color: C.err }}>{error}</Text><Btn title="Retry" onPress={load} /></View>;
   if (!catalogue) return <ActivityIndicator color={C.p} style={{ margin: 24 }} />;
   if (selected) return (
     <View>
       <Btn kind="alt" small title="‹ All training modules" onPress={() => { setSelectedId(null); setAnswers([]); }} />
-      <View className="ca-web-card" style={s.card}>
+      <View style={s.card}>
         <Text style={s.h2}>{selected.title}</Text>
         <Text style={s.muted}>{selected.duration} • Read each lesson, then complete the quiz (80% required)</Text>
         {selected.lessons.map((lesson, index) => <View key={index} style={{ flexDirection: 'row', marginTop: 10 }}>
@@ -1641,7 +1627,7 @@ function TrainingCentre({ notify }) {
       </View>
       <Text style={s.h3}>Knowledge check</Text>
       {selected.questions.map((question, index) => (
-        <View className="ca-web-card" key={index} style={s.card}>
+        <View key={index} style={s.card}>
           <Text style={{ fontWeight: '700', lineHeight: 21 }}>{index + 1}. {question.q}</Text>
           {question.options.map((option, optionIndex) => {
             const active = answers[index] === optionIndex;
@@ -1660,7 +1646,7 @@ function TrainingCentre({ notify }) {
   );
   return (
     <View>
-      <View className="ca-web-card" style={s.card}>
+      <View style={s.card}>
         <Text style={s.h2}>Care Associate Training</Text>
         <Text style={s.muted}>Non-clinical role, privacy, communication and safety essentials.</Text>
         <Text style={s.price}>{catalogue.completed} / {catalogue.total} completed</Text>
@@ -1669,7 +1655,7 @@ function TrainingCentre({ notify }) {
         </View>
       </View>
       {catalogue.modules.map(module => (
-        <View className="ca-web-card" key={module.id} style={s.card}>
+        <View key={module.id} style={s.card}>
           <View style={s.rowBetween}>
             <Text style={{ flex: 1, fontWeight: '700', color: '#14233A' }}>{module.title}</Text>
             <Text style={[s.tag, { backgroundColor: module.progress?.passed ? '#dcfce7' : '#fef3c7' }]}>{module.progress?.passed ? 'PASSED' : 'PENDING'}</Text>
@@ -1741,7 +1727,7 @@ function NotificationCentre({ notify }) {
   };
   return (
     <View>
-      <View className="ca-web-card" style={s.card}>
+      <View style={s.card}>
         <View style={s.rowBetween}>
           <View style={{ flex: 1 }}>
             <Text style={s.h2}>Notifications</Text>
@@ -1754,13 +1740,13 @@ function NotificationCentre({ notify }) {
         {!!unreadCount && <Btn title="Mark all as read" onPress={markAllRead} />}
       </View>
       {loading && <ActivityIndicator color={C.p} style={{ margin: 20 }} />}
-      {!!error && <View className="ca-web-card" style={s.card}><Text style={{ color: C.err }}>{error}</Text><Btn kind="alt" title="Try again" onPress={load} /></View>}
-      {!loading && !error && items.length === 0 && <View className="ca-web-card" style={s.card}>
+      {!!error && <View style={s.card}><Text style={{ color: C.err }}>{error}</Text><Btn kind="alt" title="Try again" onPress={load} /></View>}
+      {!loading && !error && items.length === 0 && <View style={s.card}>
         <Text style={s.h2}>You're all caught up</Text>
         <Text style={s.muted}>Booking confirmations, status changes and important account updates will appear here.</Text>
       </View>}
       {items.map(item => (
-        <View className="ca-web-card" key={item._id} style={[s.card, !item.readAt && { borderColor: '#9CC2EA', backgroundColor: '#FFFFFF' }]}>
+        <View key={item._id} style={[s.card, !item.readAt && { borderColor: '#9CC2EA', backgroundColor: '#FFFFFF' }]}>
           <View style={s.rowBetween}>
             <Text style={{ flex: 1, fontWeight: '700', color: '#14233A' }}>{!item.readAt ? '● ' : ''}{item.title}</Text>
             <TouchableOpacity onPress={() => remove(item._id)}><Text style={{ color: C.mute, padding: 6 }}>Delete</Text></TouchableOpacity>
@@ -1786,12 +1772,12 @@ function BookingOperations({ notify, isAssoc }) {
   const toggle=async(key,checked)=>{try{const r=await api('/bookings/'+selected._id+'/visit/checklist','PATCH',{key,checked});setVisit(v=>({...v,checklist:r.checklist}));}catch(e){notify(e.message,true);}};
   const saveNote=async()=>{try{const r=await api('/bookings/'+selected._id+'/visit/handover','PATCH',{note});setVisit(v=>({...v,handoverNote:r.handoverNote}));notify('Handover saved');}catch(e){notify(e.message,true);}};
   const safety=async(action)=>{try{const r=await api('/bookings/'+selected._id+'/safety-check-'+action,'POST');setVisit(v=>({...v,[action==='in'?'safetyCheckInAt':'safetyCheckOutAt']:action==='in'?r.checkedInAt:r.checkedOutAt}));notify(action==='in'?'Safety check-in saved':'Safety check-out saved');}catch(e){notify(e.message,true);}};
-  if(!selected)return <View><View className="ca-web-card" style={s.card}><Text style={s.h2}>{isAssoc?'Visit & safety tools':'Manage your booking'}</Text><Text style={s.muted}>Choose an upcoming or active booking to view its visit workflow.</Text></View>{items.filter(b=>!['cancelled'].includes(b.status)).map(b=><TouchableOpacity key={b._id} style={s.card} onPress={()=>setSelected(b)}><Text style={{fontWeight:'700'}}>{b.hospital}</Text><Text style={s.muted}>{b.service} • {fmt(b.startTime)} • {STATUS[b.status]||b.status}</Text><Text style={{color:C.p,fontWeight:'700',marginTop:5}}>Open visit tools ›</Text></TouchableOpacity>)}{!items.length&&<Text style={s.muted}>No bookings found.</Text>}</View>;
+  if(!selected)return <View><View style={s.card}><Text style={s.h2}>{isAssoc?'Visit & safety tools':'Manage your booking'}</Text><Text style={s.muted}>Choose an upcoming or active booking to view its visit workflow.</Text></View>{items.filter(b=>!['cancelled'].includes(b.status)).map(b=><TouchableOpacity key={b._id} style={s.card} onPress={()=>setSelected(b)}><Text style={{fontWeight:'700'}}>{b.hospital}</Text><Text style={s.muted}>{b.service} • {fmt(b.startTime)} • {STATUS[b.status]||b.status}</Text><Text style={{color:C.p,fontWeight:'700',marginTop:5}}>Open visit tools ›</Text></TouchableOpacity>)}{!items.length&&<Text style={s.muted}>No bookings found.</Text>}</View>;
   const checked=new Set((visit?.checklist||[]).filter(x=>x.checked).map(x=>x.key));
   return <View><Btn kind="alt" title="‹ All bookings" onPress={()=>setSelected(null)}/><BookingCard b={selected} isAssoc={isAssoc}/>
-    {!isAssoc&&selected.paymentStatus==='paid'&&['pending','accepted'].includes(selected.status)&&<View className="ca-web-card" style={s.card}><Text style={s.h3}>Reschedule booking</Text><Text style={s.muted}>Enter ISO date-time values. Requests within 24 hours must go through Support. Maximum two reschedules.</Text><Input placeholder="Start time (e.g. 2026-12-01T10:00:00+05:30)" value={start} onChangeText={setStart}/><Input placeholder="End time (e.g. 2026-12-01T14:00:00+05:30)" value={end} onChangeText={setEnd}/><Btn title={busy?'Saving…':'Confirm reschedule'} disabled={busy} onPress={reschedule}/></View>}
-    {isAssoc&&<View className="ca-web-card" style={s.card}><Text style={s.h3}>Visit checklist</Text>{checklist.map(([key,label])=><View key={key} style={[s.rowBetween,{paddingVertical:7}]}><Text style={{flex:1}}>{label}</Text><Switch value={checked.has(key)} onValueChange={v=>toggle(key,v)} trackColor={{true:C.p}}/></View>)}<Text style={s.h3}>Digital handover</Text><Input placeholder="Non-clinical task summary and items handed over" value={note} onChangeText={setNote} multiline/><Btn title="Save handover" onPress={saveNote}/><Text style={s.h3}>Personal safety</Text><Text style={s.muted}>Record check-in when duty begins and check-out when you leave. For immediate danger, contact local emergency services.</Text><Text style={s.muted}>Check-in: {visit?.safetyCheckInAt?fmt(visit.safetyCheckInAt):'Not recorded'} • Check-out: {visit?.safetyCheckOutAt?fmt(visit.safetyCheckOutAt):'Not recorded'}</Text><View style={{flexDirection:'row',gap:8}}><View style={{flex:1}}><Btn title="Check in" onPress={()=>safety('in')}/></View><View style={{flex:1}}><Btn kind="alt" title="Check out" onPress={()=>safety('out')}/></View></View></View>}
-    {!isAssoc&&<View className="ca-web-card" style={s.card}><Text style={s.h3}>Visit handover</Text><Text style={s.muted}>{visit?.handoverNote||'Your Care Associate has not added a handover note yet.'}</Text></View>}
+    {!isAssoc&&selected.paymentStatus==='paid'&&['pending','accepted'].includes(selected.status)&&<View style={s.card}><Text style={s.h3}>Reschedule booking</Text><Text style={s.muted}>Enter ISO date-time values. Requests within 24 hours must go through Support. Maximum two reschedules.</Text><Input placeholder="Start time (e.g. 2026-12-01T10:00:00+05:30)" value={start} onChangeText={setStart}/><Input placeholder="End time (e.g. 2026-12-01T14:00:00+05:30)" value={end} onChangeText={setEnd}/><Btn title={busy?'Saving…':'Confirm reschedule'} disabled={busy} onPress={reschedule}/></View>}
+    {isAssoc&&<View style={s.card}><Text style={s.h3}>Visit checklist</Text>{checklist.map(([key,label])=><View key={key} style={[s.rowBetween,{paddingVertical:7}]}><Text style={{flex:1}}>{label}</Text><Switch value={checked.has(key)} onValueChange={v=>toggle(key,v)} trackColor={{true:C.p}}/></View>)}<Text style={s.h3}>Digital handover</Text><Input placeholder="Non-clinical task summary and items handed over" value={note} onChangeText={setNote} multiline/><Btn title="Save handover" onPress={saveNote}/><Text style={s.h3}>Personal safety</Text><Text style={s.muted}>Record check-in when duty begins and check-out when you leave. For immediate danger, contact local emergency services.</Text><Text style={s.muted}>Check-in: {visit?.safetyCheckInAt?fmt(visit.safetyCheckInAt):'Not recorded'} • Check-out: {visit?.safetyCheckOutAt?fmt(visit.safetyCheckOutAt):'Not recorded'}</Text><View style={{flexDirection:'row',gap:8}}><View style={{flex:1}}><Btn title="Check in" onPress={()=>safety('in')}/></View><View style={{flex:1}}><Btn kind="alt" title="Check out" onPress={()=>safety('out')}/></View></View></View>}
+    {!isAssoc&&<View style={s.card}><Text style={s.h3}>Visit handover</Text><Text style={s.muted}>{visit?.handoverNote||'Your Care Associate has not added a handover note yet.'}</Text></View>}
   </View>;
 }
 
@@ -1801,7 +1787,7 @@ function AdminServiceCatalogue({notify}) {
  useEffect(()=>{load();},[]);
  const edit=(id,field,value)=>setItems(old=>old.map(x=>x.key===id?{...x,[field]:value}:x));
  const save=async item=>{try{setBusy(v=>({...v,[item.key]:true}));await api('/admin/services/'+item.key,'PUT',{title:item.title,description:item.description,active:item.active,sortOrder:item.sortOrder});notify(item.title+' saved');await load();}catch(e){notify(e.message,true);}finally{setBusy(v=>({...v,[item.key]:false}));}};
- return <View><View className="ca-web-card" style={s.card}><Text style={s.h2}>Service catalogue</Text><Text style={s.muted}>Edit customer-facing service names, descriptions and visibility. Pricing remains governed by the configured booking rate engine.</Text><Btn kind="alt" title="Refresh catalogue" onPress={load}/></View>{items.map(item=><View className="ca-web-card" key={item.key} style={s.card}><Text style={s.muted}>{item.key.toUpperCase()}</Text><Input placeholder="Service title" value={item.title} onChangeText={v=>edit(item.key,'title',v)}/><Input placeholder="Description" value={item.description||''} onChangeText={v=>edit(item.key,'description',v)} multiline/><View style={s.rowBetween}><Text style={{fontWeight:'700'}}>Visible to patients</Text><Switch value={item.active!==false} onValueChange={v=>edit(item.key,'active',v)} trackColor={{true:C.p}}/></View><Btn title={busy[item.key]?'Saving…':'Save service'} disabled={!!busy[item.key]} onPress={()=>save(item)}/></View>)}</View>;
+ return <View><View style={s.card}><Text style={s.h2}>Service catalogue</Text><Text style={s.muted}>Edit customer-facing service names, descriptions and visibility. Pricing remains governed by the configured booking rate engine.</Text><Btn kind="alt" title="Refresh catalogue" onPress={load}/></View>{items.map(item=><View key={item.key} style={s.card}><Text style={s.muted}>{item.key.toUpperCase()}</Text><Input placeholder="Service title" value={item.title} onChangeText={v=>edit(item.key,'title',v)}/><Input placeholder="Description" value={item.description||''} onChangeText={v=>edit(item.key,'description',v)} multiline/><View style={s.rowBetween}><Text style={{fontWeight:'700'}}>Visible to patients</Text><Switch value={item.active!==false} onValueChange={v=>edit(item.key,'active',v)} trackColor={{true:C.p}}/></View><Btn title={busy[item.key]?'Saving…':'Save service'} disabled={!!busy[item.key]} onPress={()=>save(item)}/></View>)}</View>;
 }
 
 
@@ -1809,7 +1795,7 @@ function AdminDeliveryAudit({notify}) {
  const [items,setItems]=useState([]),[loading,setLoading]=useState(true);
  const load=()=>{setLoading(true);api('/admin/notification-deliveries?limit=100').then(r=>setItems(r.items||[])).catch(e=>notify(e.message,true)).finally(()=>setLoading(false));};
  useEffect(()=>{load();},[]);
- return <View><View className="ca-web-card" style={s.card}><Text style={s.h2}>Push delivery audit</Text><Text style={s.muted}>Recent push gateway outcomes. Device tokens are never displayed.</Text><Btn kind="alt" title="Refresh audit" onPress={load}/></View>{loading&&<ActivityIndicator color={C.p} />}{items.map(item=><View className="ca-web-card" key={item._id} style={s.card}><View style={s.rowBetween}><Text style={{fontWeight:'700'}}>{item.user?.name||'User'} • {item.kind}</Text><Text style={[s.tag,{backgroundColor:item.status==='sent'?'#dcfce7':item.status==='failed'?'#fee2e2':'#fef3c7'}]}>{item.status.toUpperCase()}</Text></View><Text style={s.muted}>{item.user?.role||'account'} • {fmt(item.createdAt)}</Text><Text style={s.muted}>{item.providerStatus||item.errorCode||'No provider detail'}</Text></View>)}{!loading&&!items.length&&<Text style={s.muted}>No push delivery attempts have been recorded yet.</Text>}</View>;
+ return <View><View style={s.card}><Text style={s.h2}>Push delivery audit</Text><Text style={s.muted}>Recent push gateway outcomes. Device tokens are never displayed.</Text><Btn kind="alt" title="Refresh audit" onPress={load}/></View>{loading&&<ActivityIndicator color={C.p} />}{items.map(item=><View key={item._id} style={s.card}><View style={s.rowBetween}><Text style={{fontWeight:'700'}}>{item.user?.name||'User'} • {item.kind}</Text><Text style={[s.tag,{backgroundColor:item.status==='sent'?'#dcfce7':item.status==='failed'?'#fee2e2':'#fef3c7'}]}>{item.status.toUpperCase()}</Text></View><Text style={s.muted}>{item.user?.role||'account'} • {fmt(item.createdAt)}</Text><Text style={s.muted}>{item.providerStatus||item.errorCode||'No provider detail'}</Text></View>)}{!loading&&!items.length&&<Text style={s.muted}>No push delivery attempts have been recorded yet.</Text>}</View>;
 }
 
 
@@ -1817,7 +1803,7 @@ function DonorThanksCard({notify}) {
  const [items,setItems]=useState([]);
  useEffect(()=>{api('/donations/thanks').then(r=>setItems(r.items||[])).catch(e=>{});},[]);
  if(!items.length)return null;
- return <View className="ca-web-card" style={[s.card,{backgroundColor:'#FFFFFF',borderColor:'#C9DDF3'}]}>
+ return <View style={[s.card,{backgroundColor:'#FFFFFF',borderColor:'#C9DDF3'}]}>
   <Text style={[s.h3,{color:'#0F4C8A',marginTop:0}]}>Thank you for making a difference</Text>
   {items.slice(0,3).map(item=><View key={item.id} style={s.opt}><Text style={{fontWeight:'700',color:'#0F4C8A'}}>{item.title}</Text><Text style={s.muted}>{item.body}</Text><Text style={s.muted}>{fmt(item.createdAt)}</Text></View>)}
  </View>;
@@ -1843,11 +1829,11 @@ function ReferralCentre({notify,mode='rewards'}) {
  const donate=async()=>{try{const result=await api('/donations/create','POST',{source:donationSource,amount:Number(donationAmount)});notify('Donation coupon created: '+result.coupon.code);setDonationAmount('');load();}catch(e){notify(e.message,true);}};
  const withdraw=async()=>{try{const result=await api('/wallet/withdraw','POST',{amount:Number(withdrawAmount)});notify('Withdrawal request submitted for ₹'+result.request.amount);setWithdrawAmount('');load();}catch(e){notify(e.message,true);}};
  if(mode==='donate') return <View>
-  <View className="ca-web-card" style={[s.card,{backgroundColor:C.pDark,borderColor:C.pDark}]}>
+  <View style={[s.card,{backgroundColor:C.pDark,borderColor:C.pDark}]}>
    <Text style={{color:'#FFFFFF',fontSize:21,fontWeight:'800'}}>Donate</Text>
    <Text style={{color:'#FFFFFF',fontSize:14,marginTop:5}}>₹{Number(data?.referralRewardBalance||0).toFixed(2)} reward balance  ·  ₹{Number(data?.couponCommissionBalance||0).toFixed(2)} commission</Text>
   </View>
-  <View className="ca-web-card" style={s.card}>
+  <View style={s.card}>
    <Text style={s.h2}>Create a donation</Text>
    <View style={s.chips}>
     <Chip label="Referral reward" on={donationSource==='referral_reward'} onPress={()=>setDonationSource('referral_reward')}/>
@@ -1856,24 +1842,24 @@ function ReferralCentre({notify,mode='rewards'}) {
    <Input placeholder="Amount (₹)" keyboardType="number-pad" value={donationAmount} onChangeText={setDonationAmount}/>
    <Btn title="Donate" disabled={!donationAmount||Number(donationAmount)<=0} onPress={donate}/>
   </View>
-  <View className="ca-web-card" style={s.card}>
+  <View style={s.card}>
    <Text style={s.h2}>Available donation coupons</Text>
    {coupons.map(item=><View key={item._id} style={s.opt}><Text style={{fontWeight:'800',color:C.text}}>{item.code}</Text><Text style={{color:C.text,fontWeight:'700'}}>₹{item.remainingAmount} available</Text></View>)}
    {!coupons.length&&<Text style={s.muted}>No coupons available</Text>}
   </View>
-  <View className="ca-web-card" style={s.card}>
+  <View style={s.card}>
    <Text style={s.h2}>Thank you</Text>
    {thanks.map(item=><View key={item.id} style={s.opt}><Text style={{fontWeight:'800',color:C.success}}>{item.title}</Text><Text style={{color:C.text}}>{item.body}</Text><Text style={s.muted}>{fmt(item.createdAt)}</Text></View>)}
    {!thanks.length&&<Text style={s.muted}>No thank-you cards yet</Text>}
   </View>
  </View>;
  return <View>
-  <View className="ca-web-card" style={[s.card,{backgroundColor:C.pDark,borderColor:C.pDark}]}>
+  <View style={[s.card,{backgroundColor:C.pDark,borderColor:C.pDark}]}>
    <Text style={{color:'#FFFFFF',fontSize:21,fontWeight:'800'}}>Rewards</Text>
    <Text style={{color:'#FFFFFF',fontSize:14,marginTop:5}}>Referral balance  ₹{Number(data?.referralRewardBalance||0).toFixed(2)}</Text>
    <Text style={{color:'#FFFFFF',fontSize:14}}>Commission  ₹{Number(data?.couponCommissionBalance||0).toFixed(2)}</Text>
   </View>
-  <View className="ca-web-card" style={s.card}>
+  <View style={s.card}>
    <Text style={s.h2}>Your referral code</Text>
    <Text style={s.price}>{data?.code||'Loading…'}</Text>
    <Btn title="Share code" onPress={share}/>
@@ -1881,13 +1867,13 @@ function ReferralCentre({notify,mode='rewards'}) {
    <Text style={s.price}>{data?.permanentCouponCode||'Loading…'}</Text>
    <Text style={s.muted}>Pending commission  ₹{Number(data?.pendingCommission||0).toFixed(2)}</Text>
   </View>
-  {data&&<View className="ca-web-card" style={s.card}>
+  {data&&<View style={s.card}>
    <Text style={s.h2}>Referral rewards</Text>
    <Text style={s.price}>₹{Number(data.referralRewardBalance||0).toFixed(2)}</Text>
    <Text style={s.muted}>Total {data.summary?.total||0}  ·  Qualified {data.summary?.qualified||0}</Text>
    {(data.items||[]).map(item=><View key={item._id} style={s.opt}><Text style={{fontWeight:'700',color:C.text}}>{item.referredUser?.name||'New referral'}</Text><Text style={s.muted}>{fmt(item.createdAt)}  ·  ₹{Number(item.rewardAmount||0).toFixed(2)}  ·  {item.status}</Text></View>)}
   </View>}
-  <View className="ca-web-card" style={s.card}>
+  <View style={s.card}>
    <Text style={s.h2}>Withdraw commission</Text>
    <Input placeholder="Amount (₹)" keyboardType="number-pad" value={withdrawAmount} onChangeText={setWithdrawAmount}/>
    <Btn title="Request withdrawal" disabled={!withdrawAmount||Number(withdrawAmount)<=0} onPress={withdraw}/>
@@ -1900,7 +1886,7 @@ function AdminReferrals({notify}) {
  const load=()=>api('/admin/referrals').then(r=>setItems(r.items||[])).catch(e=>notify(e.message,true));
  useEffect(()=>{load();},[]);
  const update=async(item,body)=>{try{await api('/admin/referrals/'+item._id,'PATCH',body);notify('Referral ledger updated');load();}catch(e){notify(e.message,true);}};
- return <View><View className="ca-web-card" style={s.card}><Text style={s.h2}>Referral & incentive ledger</Text><Text style={s.muted}>Qualify valid referrals, set the approved reward and mark payout only after the transfer is completed.</Text><Btn kind="alt" title="Refresh" onPress={load}/></View>{items.map(item=><View className="ca-web-card" key={item._id} style={s.card}><Text style={{fontWeight:'700'}}>{item.referrer?.name||'Referrer'} → {item.referredUser?.name||'New user'}</Text><Text style={s.muted}>{item.referrer?.phone} • {item.referredUser?.phone} • Code {item.code}</Text><Text style={s.muted}>Status: {item.status} • Payout: {item.payoutStatus} • Reward ₹{Number(item.rewardAmount||0).toFixed(2)}</Text><Input placeholder="Approved reward amount (INR)" keyboardType="decimal-pad" value={amounts[item._id]??String(item.rewardAmount||'')} onChangeText={v=>setAmounts(old=>({...old,[item._id]:v}))}/><View style={{flexDirection:'row',flexWrap:'wrap',gap:6}}><Btn small title="Qualify" onPress={()=>update(item,{status:'qualified',rewardAmount:Number(amounts[item._id]||0),payoutStatus:'pending'})}/><Btn small kind="danger" title="Reject" onPress={()=>update(item,{status:'rejected',payoutStatus:'not_eligible'})}/>{item.status==='qualified'&&item.payoutStatus!=='paid'&&<Btn small kind="alt" title="Mark reward paid" onPress={()=>update(item,{payoutStatus:'paid'})}/>}</View><Input placeholder="Admin note (optional)" value={item.note||''} onChangeText={v=>setItems(old=>old.map(x=>x._id===item._id?{...x,note:v}:x))}/><Btn small kind="alt" title="Save note" onPress={()=>update(item,{note:item.note||''})}/></View>)}{!items.length&&<Text style={s.muted}>No referrals submitted yet.</Text>}</View>;
+ return <View><View style={s.card}><Text style={s.h2}>Referral & incentive ledger</Text><Text style={s.muted}>Qualify valid referrals, set the approved reward and mark payout only after the transfer is completed.</Text><Btn kind="alt" title="Refresh" onPress={load}/></View>{items.map(item=><View key={item._id} style={s.card}><Text style={{fontWeight:'700'}}>{item.referrer?.name||'Referrer'} → {item.referredUser?.name||'New user'}</Text><Text style={s.muted}>{item.referrer?.phone} • {item.referredUser?.phone} • Code {item.code}</Text><Text style={s.muted}>Status: {item.status} • Payout: {item.payoutStatus} • Reward ₹{Number(item.rewardAmount||0).toFixed(2)}</Text><Input placeholder="Approved reward amount (INR)" keyboardType="decimal-pad" value={amounts[item._id]??String(item.rewardAmount||'')} onChangeText={v=>setAmounts(old=>({...old,[item._id]:v}))}/><View style={{flexDirection:'row',flexWrap:'wrap',gap:6}}><Btn small title="Qualify" onPress={()=>update(item,{status:'qualified',rewardAmount:Number(amounts[item._id]||0),payoutStatus:'pending'})}/><Btn small kind="danger" title="Reject" onPress={()=>update(item,{status:'rejected',payoutStatus:'not_eligible'})}/>{item.status==='qualified'&&item.payoutStatus!=='paid'&&<Btn small kind="alt" title="Mark reward paid" onPress={()=>update(item,{payoutStatus:'paid'})}/>}</View><Input placeholder="Admin note (optional)" value={item.note||''} onChangeText={v=>setItems(old=>old.map(x=>x._id===item._id?{...x,note:v}:x))}/><Btn small kind="alt" title="Save note" onPress={()=>update(item,{note:item.note||''})}/></View>)}{!items.length&&<Text style={s.muted}>No referrals submitted yet.</Text>}</View>;
 }
 
 
@@ -1910,7 +1896,7 @@ function AdminRewardWithdrawals({notify}) {
  const load=()=>api('/admin/wallet/withdrawals').then(r=>setItems(r.items||[])).catch(e=>notify(e.message,true));
  useEffect(()=>{load();},[]);
  const update=async(item,status)=>{let reference='';if(status==='paid'){reference=String(item.reference||'').trim();if(!reference)return notify('Enter transfer reference in the request record before marking paid',true);}try{await api('/admin/wallet/withdrawals/'+item._id,'PATCH',{status,reference});notify('Withdrawal request updated');load();}catch(e){notify(e.message,true);}};
- return <View><View className="ca-web-card" style={s.card}><Text style={s.h2}>Reward commission withdrawals</Text><Text style={s.muted}>Review manual UPI/bank transfers. Commission requests are funded from coupon-owner balances.</Text><Btn kind="alt" title="Refresh requests" onPress={load}/></View>{items.map(item=><View className="ca-web-card" key={item._id} style={s.card}><Text style={{fontWeight:'800'}}>{item.user?.name||'User'} • ₹{item.amount}</Text><Text style={s.muted}>{item.user?.phone} • {item.user?.upiId||'No UPI ID provided'} • {item.status.toUpperCase()}</Text><Input placeholder="Transfer reference (required for paid)" value={item.reference||''} onChangeText={v=>setItems(old=>old.map(x=>x._id===item._id?{...x,reference:v}:x))}/><View style={s.chips}><Btn small title="Mark paid" disabled={item.status!=='pending'||!String(item.reference||'').trim()} onPress={()=>update(item,'paid')}/><Btn small kind="danger" title="Reject & refund balance" disabled={item.status!=='pending'} onPress={()=>update(item,'rejected')}/></View></View>)}{!items.length&&<Text style={s.muted}>No reward withdrawal requests.</Text>}</View>;
+ return <View><View style={s.card}><Text style={s.h2}>Reward commission withdrawals</Text><Text style={s.muted}>Review manual UPI/bank transfers. Commission requests are funded from coupon-owner balances.</Text><Btn kind="alt" title="Refresh requests" onPress={load}/></View>{items.map(item=><View key={item._id} style={s.card}><Text style={{fontWeight:'800'}}>{item.user?.name||'User'} • ₹{item.amount}</Text><Text style={s.muted}>{item.user?.phone} • {item.user?.upiId||'No UPI ID provided'} • {item.status.toUpperCase()}</Text><Input placeholder="Transfer reference (required for paid)" value={item.reference||''} onChangeText={v=>setItems(old=>old.map(x=>x._id===item._id?{...x,reference:v}:x))}/><View style={s.chips}><Btn small title="Mark paid" disabled={item.status!=='pending'||!String(item.reference||'').trim()} onPress={()=>update(item,'paid')}/><Btn small kind="danger" title="Reject & refund balance" disabled={item.status!=='pending'} onPress={()=>update(item,'rejected')}/></View></View>)}{!items.length&&<Text style={s.muted}>No reward withdrawal requests.</Text>}</View>;
 }
 
 function AdminStaff({notify}) {
@@ -1921,7 +1907,7 @@ function AdminStaff({notify}) {
  const toggle=p=>setSelected(old=>old.includes(p)?old.filter(x=>x!==p):[...old,p]);
  const create=async()=>{if(!form.name.trim()||!form.phone.trim()||!/^[0-9]{6}$/.test(form.password)||!selected.length)return notify('Enter staff details, a 6-digit numeric password and at least one permission',true);try{setBusy(true);await api('/admin/staff','POST',{...form,permissions:selected});setForm({name:'',phone:'',password:''});setSelected(['dashboard']);notify('Admin staff account created');load();}catch(e){notify(e.message,true);}finally{setBusy(false);}};
  const save=item=>api('/admin/staff/'+item._id,'PATCH',{permissions:item.adminPermissions}).then(()=>{notify('Permissions updated');load();}).catch(e=>notify(e.message,true));
- return <View><View className="ca-web-card" style={s.card}><Text style={s.h2}>Admin roles & permissions</Text><Text style={s.muted}>Create restricted admin staff accounts. The primary administrator retains full access and controls staff permissions.</Text><Input placeholder="Staff full name" value={form.name} onChangeText={v=>setForm({...form,name:v})}/><Input placeholder="Mobile number" keyboardType="phone-pad" value={form.phone} onChangeText={v=>setForm({...form,phone:v})}/><Input placeholder="6-digit numeric password" secureTextEntry keyboardType="number-pad" maxLength={6} value={form.password} onChangeText={v=>setForm({...form,password:v.replace(/\D/g,'').slice(0,6)})}/><Text style={s.h3}>Grant access to</Text>{permissions.map(p=><View key={p} style={[s.rowBetween,{paddingVertical:5}]}><Text>{p}</Text><Switch value={selected.includes(p)} onValueChange={()=>toggle(p)} trackColor={{true:C.p}}/></View>)}<Btn title={busy?'Creating…':'Create admin staff'} disabled={busy} onPress={create}/></View><Text style={s.h3}>Existing restricted admins</Text>{items.map(item=><View className="ca-web-card" key={item._id} style={s.card}><Text style={{fontWeight:'700'}}>{item.name}</Text><Text style={s.muted}>{item.phone}</Text><Text style={s.muted}>Permissions: {(item.adminPermissions||[]).join(', ')}</Text><View style={{flexDirection:'row',flexWrap:'wrap',gap:6}}>{permissions.map(p=><Btn key={p} small kind={(item.adminPermissions||[]).includes(p)?'primary':'alt'} title={p} onPress={()=>setItems(old=>old.map(x=>x._id===item._id?{...x,adminPermissions:(x.adminPermissions||[]).includes(p)?x.adminPermissions.filter(v=>v!==p):[...(x.adminPermissions||[]),p]}:x))}/>)}</View><Btn kind="alt" title="Save permissions" onPress={()=>save(item)}/></View>)}{!items.length&&<Text style={s.muted}>No restricted admin accounts created yet.</Text>}</View>;
+ return <View><View style={s.card}><Text style={s.h2}>Admin roles & permissions</Text><Text style={s.muted}>Create restricted admin staff accounts. The primary administrator retains full access and controls staff permissions.</Text><Input placeholder="Staff full name" value={form.name} onChangeText={v=>setForm({...form,name:v})}/><Input placeholder="Mobile number" keyboardType="phone-pad" value={form.phone} onChangeText={v=>setForm({...form,phone:v})}/><Input placeholder="6-digit numeric password" secureTextEntry keyboardType="number-pad" maxLength={6} value={form.password} onChangeText={v=>setForm({...form,password:v.replace(/\D/g,'').slice(0,6)})}/><Text style={s.h3}>Grant access to</Text>{permissions.map(p=><View key={p} style={[s.rowBetween,{paddingVertical:5}]}><Text>{p}</Text><Switch value={selected.includes(p)} onValueChange={()=>toggle(p)} trackColor={{true:C.p}}/></View>)}<Btn title={busy?'Creating…':'Create admin staff'} disabled={busy} onPress={create}/></View><Text style={s.h3}>Existing restricted admins</Text>{items.map(item=><View key={item._id} style={s.card}><Text style={{fontWeight:'700'}}>{item.name}</Text><Text style={s.muted}>{item.phone}</Text><Text style={s.muted}>Permissions: {(item.adminPermissions||[]).join(', ')}</Text><View style={{flexDirection:'row',flexWrap:'wrap',gap:6}}>{permissions.map(p=><Btn key={p} small kind={(item.adminPermissions||[]).includes(p)?'primary':'alt'} title={p} onPress={()=>setItems(old=>old.map(x=>x._id===item._id?{...x,adminPermissions:(x.adminPermissions||[]).includes(p)?x.adminPermissions.filter(v=>v!==p):[...(x.adminPermissions||[]),p]}:x))}/>)}</View><Btn kind="alt" title="Save permissions" onPress={()=>save(item)}/></View>)}{!items.length&&<Text style={s.muted}>No restricted admin accounts created yet.</Text>}</View>;
 }
 
 
@@ -1929,7 +1915,7 @@ function AdminDiagnostics({notify}) {
  const [items,setItems]=useState([]),[loading,setLoading]=useState(true);
  const load=()=>{setLoading(true);api('/admin/client-diagnostics').then(r=>setItems(r.items||[])).catch(e=>notify(e.message,true)).finally(()=>setLoading(false));};
  useEffect(()=>{load();},[]);
- return <View><View className="ca-web-card" style={s.card}><Text style={s.h2}>App crash diagnostics</Text><Text style={s.muted}>Authenticated app render errors, with phone numbers, email addresses and bearer tokens redacted. Records expire after 90 days.</Text><Btn kind="alt" title="Refresh diagnostics" onPress={load}/></View>{loading&&<ActivityIndicator color={C.p} />}{items.map(item=><View className="ca-web-card" key={item._id} style={s.card}><Text style={{fontWeight:'700'}}>{item.user?.name||'User'} • {item.role} • {item.platform}</Text><Text style={s.muted}>Version {item.appVersion||'unknown'} • {fmt(item.createdAt)}</Text><Text style={{color:C.err,marginTop:6}}>{item.message}</Text>{!!item.stack&&<Text selectable style={s.muted}>{item.stack}</Text>}{!!item.componentStack&&<Text selectable style={s.muted}>{item.componentStack}</Text>}</View>)}{!loading&&!items.length&&<Text style={s.muted}>No crash diagnostics have been received.</Text>}</View>;
+ return <View><View style={s.card}><Text style={s.h2}>App crash diagnostics</Text><Text style={s.muted}>Authenticated app render errors, with phone numbers, email addresses and bearer tokens redacted. Records expire after 90 days.</Text><Btn kind="alt" title="Refresh diagnostics" onPress={load}/></View>{loading&&<ActivityIndicator color={C.p} />}{items.map(item=><View key={item._id} style={s.card}><Text style={{fontWeight:'700'}}>{item.user?.name||'User'} • {item.role} • {item.platform}</Text><Text style={s.muted}>Version {item.appVersion||'unknown'} • {fmt(item.createdAt)}</Text><Text style={{color:C.err,marginTop:6}}>{item.message}</Text>{!!item.stack&&<Text selectable style={s.muted}>{item.stack}</Text>}{!!item.componentStack&&<Text selectable style={s.muted}>{item.componentStack}</Text>}</View>)}{!loading&&!items.length&&<Text style={s.muted}>No crash diagnostics have been received.</Text>}</View>;
 }
 
 function MenuIcon({ id, active = false, size = 20, plain = false }) {
@@ -2044,7 +2030,7 @@ function AccountDeletion({ user, notify, onDeleted }) {
       }}
     ]);
   };
-  return <View className="ca-web-card" style={s.card}>
+  return <View style={s.card}>
     <Text style={[s.h3,{color:'#991b1b',marginTop:0}]}>Privacy & account deletion</Text>
     <Text style={s.muted}>We store digital account and care-coordination data needed to provide the service. We retain it while your treatment or care is ongoing; after care ends, we aim to delete or anonymise eligible personal data within 30 days. Some booking, payment, safety or legal records may need to be retained for the period required by law or to resolve disputes. Please keep your own hard copies of prescriptions and reports; app records are not a substitute.</Text>
     {user?.role==='patient'&&<>
@@ -2127,7 +2113,7 @@ function AccountProfile({ user, setUser, onDeleted, notify }) {
         <Text style={{ color: '#E6F0FB', fontSize: 11, marginTop: 16 }}>CARE ASSOCIATE  •  YOUR TRUSTED CARE PARTNER</Text>
       </View>
       <EditProfile user={user} setUser={setUser} notify={notify} />
-      <View className="ca-web-card" style={[s.card, { paddingHorizontal: 15, paddingTop: 4 }]}>
+      <View style={[s.card, { paddingHorizontal: 15, paddingTop: 4 }]}>
         <Text style={{ color: '#14233A', fontSize: 15, fontWeight: '800', marginTop: 10, marginBottom: 2 }}>Personal information</Text>
         <InfoRow icon="profile" label="FULL NAME" value={name} />
         <InfoRow icon="support" label="MOBILE NUMBER" value={user?.phone} />
@@ -2147,7 +2133,6 @@ function AccountProfile({ user, setUser, onDeleted, notify }) {
 
 function Root() {
   const insets = useSafeAreaInsets();
-  const keyboard = useKeyboard();
   const [user, setUser] = useState(null);
   const [ready, setReady] = useState(false);
   const [tab, setTab] = useState(null);
@@ -2160,7 +2145,6 @@ function Root() {
   const [pendingBook, setPendingBook] = useState(false);
   const [resume, setResume] = useState(0);
   const [repeatBooking, setRepeatBooking] = useState(null);
-  const [serverStatus, setServerStatus] = useState('checking');
   const [servicePage, setServicePage] = useState(null);
   const [selectedService, setSelectedService] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -2174,17 +2158,6 @@ function Root() {
       } catch (e) { TOKEN = ''; await AsyncStorage.removeItem('token'); }
       setReady(true);
     })();
-  }, []);
-
-  useEffect(() => {
-    let active = true;
-    fetch(API_URL + '/api/health')
-      .then((response) => response.json().then((data) => ({ response, data })))
-      .then(({ response, data }) => {
-        if (active) setServerStatus(response.ok && data.ok && data.database === 'connected' ? 'connected' : 'degraded');
-      })
-      .catch(() => { if (active) setServerStatus('offline'); });
-    return () => { active = false; };
   }, []);
 
   useEffect(() => {
@@ -2240,7 +2213,7 @@ function Root() {
 
   if (auth) {
     return (
-      <View className="ca-web-root ca-auth-root" style={[s.screen, { backgroundColor: '#F3F7FC' }]}>
+      <View style={[s.screen, { backgroundColor: '#F3F7FC' }]}>
         <StatusBar style="dark" />
         <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
           <Auth key={auth.mode} initialMode={auth.mode} reason={auth.reason} notify={notify} onLogin={onLogin}
@@ -2252,9 +2225,9 @@ function Root() {
   }
 
   return (
-    <View className="ca-web-root" style={s.screen}>
+    <View style={s.screen}>
       <StatusBar style="dark" />
-      <View className="ca-web-header" style={[s.header, { paddingTop: insets.top + 10 }]}>
+      <View style={[s.header, { paddingTop: insets.top + 10 }]}>
         <View style={s.headerTop}>
           <View style={s.headerBrand}>
             <Logo size={38} />
@@ -2264,14 +2237,14 @@ function Root() {
               
             </View>
           </View>
-          <TouchableOpacity className="ca-web-menu-button" accessibilityRole="button" accessibilityLabel="Open navigation menu" onPress={() => setMenuOpen(true)} style={s.hamburgerButton}>
+          <TouchableOpacity accessibilityRole="button" accessibilityLabel="Open navigation menu" onPress={() => setMenuOpen(true)} style={s.hamburgerButton}>
             <MenuIcon id="menu" size={22} />
           </TouchableOpacity>
         </View>
         {Platform.OS === 'web' && (
-          <View className="ca-web-nav" accessibilityRole="navigation">
+          <View accessibilityRole="navigation">
             {tabs.filter(([id]) => id !== 'login' && id !== 'register').map(([id, icon, label]) => (
-              <TouchableOpacity key={id} className={cur === id ? 'ca-web-nav-active' : 'ca-web-nav-link'} accessibilityRole="button" onPress={() => onTab(id)} style={[s.webNavItem, cur === id && s.webNavItemActive]}>
+              <TouchableOpacity key={id} accessibilityRole="button" onPress={() => onTab(id)} style={[s.webNavItem, cur === id && s.webNavItemActive]}>
                 <MenuIcon id={id} active={cur === id} size={17} />
                 <Text style={[s.webNavLabel, cur === id && s.webNavLabelActive]}>{label}</Text>
               </TouchableOpacity>
@@ -2286,7 +2259,7 @@ function Root() {
       </View>
       {toastEl}
       <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
-        <ScrollView className="ca-web-content" style={{ flex: 1 }} contentContainerStyle={{ padding: 14, paddingBottom: 30 }} keyboardShouldPersistTaps="handled">
+        <ScrollView style={{ flex: 1 }} contentContainerStyle={{ padding: 14, paddingBottom: 30 }} keyboardShouldPersistTaps="handled">
           {user && ['patient','helper'].includes(role) && (cur === 'new' || cur === 'jobs') && <DonorThanksCard notify={notify} />}
           {servicePage && (role === 'guest' || role === 'patient') ? <ServiceDetail serviceId={servicePage} onBack={() => setServicePage(null)} onContinue={(id) => { setSelectedService(id); setServicePage(null); setTab('new'); }} /> : (role === 'guest' || role === 'patient') && (
             // NewBooking stays mounted (hidden) so a guest does not lose the form while logging in
@@ -2326,7 +2299,7 @@ function Root() {
           {role === 'admin' && !['notifications','support','documents','services','delivery','referrals','staff','diagnostics','profile'].includes(cur) && <Admin tab={cur} notify={notify} onNavigate={setTab} />}
         </ScrollView>
       </KeyboardAvoidingView>
-      <View className="ca-web-bottom-nav" style={[s.bottomNav, { paddingBottom: Math.max(insets.bottom, 8) }]}>
+      <View style={[s.bottomNav, { paddingBottom: Math.max(insets.bottom, 8) }]}>
         {(role === 'helper'
           ? [['jobs', 'Home', 'Home'], ['mine', 'Booking System', 'Booking System'], ['profile', 'Profile', 'Profile']]
           : role === 'admin'

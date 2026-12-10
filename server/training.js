@@ -1,6 +1,3 @@
-const mongoose = require('mongoose');
-const { User } = require('./models');
-
 const MODULES = [
   {
     id: 'role-boundaries',

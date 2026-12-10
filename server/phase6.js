@@ -38,7 +38,6 @@ function mountPhase6Routes(app, auth) {
         if (bookingId && event) {
           const b = await Booking.findById(bookingId).select('status statusHistory');
           if (b) {
-            const last = b.statusHistory?.[b.statusHistory.length - 1];
             if (!b.statusHistory?.some(item => item.event === event)) {
               b.statusHistory.push({ event, status: b.status, actor: actor?._id, actorRole: actor?.role || 'system', at: new Date() });
               await b.save();

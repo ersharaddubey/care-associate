@@ -1,7 +1,6 @@
 const test=require('node:test');
 const assert=require('node:assert/strict');
 process.env.JWT_SECRET=process.env.JWT_SECRET||'x'.repeat(40);
-const jwt=require('jsonwebtoken');
 const {adminPasswordIsStrong}=require('../adminAuth');
 const {createCashfreeOrder}=require('../cashfree');
 const fs=require('node:fs');

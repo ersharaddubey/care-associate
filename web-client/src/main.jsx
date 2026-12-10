@@ -43,7 +43,7 @@ async function refreshBookings(){if(!token||!user)return;const path=user.role===
 async function acceptJob(id){B(true);try{await api(`/bookings/${id}/accept`,'POST',{},token);msg('Booking accepted. Patient has been notified.');await refreshBookings()}catch(e){msg(e.message)}finally{B(false)}} 
 async function markRead(id){try{await api(`/notifications/${id}/read`,'PATCH',{},token);N(items=>items.map(x=>String(x._id)===String(id)?{...x,readAt:new Date().toISOString()}:x));UC(n=>Math.max(0,n-1))}catch(e){msg(e.message)}} 
 async function markAllRead(){try{await api('/notifications/read-all','POST',{},token);N(items=>items.map(x=>({...x,readAt:new Date().toISOString()})));UC(0)}catch(e){msg(e.message)}}
-const nav=navFor(user);const pageLabel=(nav.find(n=>n[0]===page)||[])[1]||(page==='cms'?'Website content':page==='register'?'Create account':page==='login'?'Sign in':'Overview');const roleLabel=user?.role==='helper'?'Care Associate':user?.role==='admin'?'Administrator':'Patient';
+const nav=navFor(user);const roleLabel=user?.role==='helper'?'Care Associate':user?.role==='admin'?'Administrator':'Patient';
 useEffect(()=>{if(!user&&page!=='login'&&page!=='register')P('login')},[user,page]);
 useEffect(()=>{if(user&&!params.get('payment')&&(params.get('next')||params.get('auth')))window.history.replaceState({},'',window.location.pathname)},[]);
 useEffect(()=>{window.scrollTo({top:0})},[page]);

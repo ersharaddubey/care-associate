@@ -67,7 +67,7 @@ Use a physical Android device or emulator. The deployed API URL is set via `expo
 
 Users no longer see every tab. On first login a patient picks what they need help with (token, reports, companion, medicine, admission, insurance, other) and the menu shows only the matching features.
 
-- Rules live in `server/tabs.js` (`visibleFeatures`). The API returns `needs`, `uiMode` (`simple` or `full`), `onboarded` and `visibleFeatures` in `GET /api/me`; `PUT /api/me/preferences` saves them.
+- Rules live in `server/tabs.js` (`visibleFeatures`). Note: `tabs.js` is not committed in this repo yet; `server/index.js` loads it with `optionalRequire` and falls back to "show everything" until it is added. The API returns `needs`, `uiMode` (`simple` or `full`), `onboarded` and `visibleFeatures` in `GET /api/me`; `PUT /api/me/preferences` saves them.
 - Always visible to patients: Book, My bookings, Emergency, Alerts, Profile, Help. Family, Documents and Visit appear only for the services that use them. Rewards, Donate and Safety stay under "Aur features" (Overview on the website, Profile in the app).
 - **Care Associates** start with only four tabs: Jobs, My jobs, Profile, Support (plus the Overview home). More unlock as they progress (`helperState` in `server/tabs.js`): Documents and Training after the first day or on admin approval; Earnings, Availability and Visit on approval. Training disappears once every module is passed and moves into Performance. Tabs that are still locked show the reason under "Aur features".
 - Admins always see everything. Existing accounts stay on the full menu until they choose a simple one.
@@ -199,6 +199,6 @@ Use the primary admin mobile number and password (`ADMIN_PHONE` / `ADMIN_PASSWOR
 - If the API lives on another URL, set `VITE_API_URL` in the website's Vercel project.
 
 
-## Archived mobile patch files
+## Removed mobile patch files
 
-Obsolete one-off patch scripts (`bookingCta.js`, `THEME_SOFT_GLASS.md`, etc.) live under `docs/archive/mobile-patches/`. Do not re-apply them.
+The old one-off patch scripts (`bookingCta.js`, `THEME_SOFT_GLASS.md`, `MERGE_THEME.sh`, `apply-soft-theme.py`, `APPLY_*.md`, ...) were deleted from `mobile-app/`. Their changes are already in `App.js` and `theme.js`; do not re-apply them.
