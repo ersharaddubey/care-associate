@@ -57,7 +57,11 @@
       <select id="calcHours" name="hours"></select></div>
     <div class="calc-field" id="calcStartWrap"><label for="calcStart">Start time</label>
       <input id="calcStart" name="start" type="time" value="10:00"></div>
-    <div class="calc-field calc-check"><label class="consent-row" for="calcPickup"><input id="calcPickup" name="pickup" type="checkbox"><span>3. Add pickup &amp; drop (+₹500)</span></label></div>
+    <div class="calc-field calc-check"><label class="consent-row" for="calcPickup"><input id="calcPickup" name="pickup" type="checkbox"><span>3. Add pickup &amp; drop (+₹500)<small class="calc-hint" id="calcPickupHint">Includes 2 hours of assistance. You can add more hours below.</small></span></label></div>
+    <div class="calc-field calc-coupon"><label for="calcCoupon">4. Coupon code (optional)</label>
+      <div class="coupon-row"><input id="calcCoupon" name="coupon" type="text" autocomplete="off" autocapitalize="characters" maxlength="32" placeholder="Enter coupon code"><button type="button" class="btn secondary" id="calcCouponApply">Apply</button></div>
+      <p class="coupon-status" id="calcCouponStatus" role="status" aria-live="polite"></p>
+      <p class="coupon-help">Need a coupon? <a href="/donate/">Click here for coupons</a> · <span id="calcCouponAvail">Checking available coupons…</span></p></div>
   </form>
   <div class="calc-result" role="status" aria-live="polite">
     <div class="calc-lines" id="calcLines"></div>

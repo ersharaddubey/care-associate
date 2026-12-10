@@ -2875,7 +2875,21 @@ button,input,textarea,select{font:inherit}
 .calc-field select,.calc-field input[type=time]{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff;color:var(--ink)}
 .calc-field select:focus-visible,.calc-field input:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
 .calc-check{grid-column:1/-1}
-.calc-check .consent-row{margin:0;cursor:pointer;font-weight:650}
+.calc-check .consent-row,.calc-field label.consent-row{display:flex;align-items:flex-start;gap:12px;margin:0;cursor:pointer;font-weight:650;line-height:1.5}
+.calc-check .consent-row input[type=checkbox]{flex:0 0 20px;margin:2px 0 0}
+.calc-check .consent-row span{flex:1;min-width:0}
+.calc-hint{display:block;margin-top:3px;color:var(--muted);font-size:.85rem;font-weight:500}
+.calc-coupon{grid-column:1/-1}
+.coupon-row{display:flex;gap:10px;align-items:stretch}
+.coupon-row input{flex:1;min-width:0;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font:inherit;text-transform:uppercase;background:#fff;color:var(--ink)}
+.coupon-row input:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+.coupon-row .btn{min-height:48px;padding:0 20px}
+.coupon-status{margin:8px 0 0;font-size:.9rem;min-height:1.2em;color:var(--muted)}
+.coupon-status.is-ok{color:#167c4a;font-weight:650}
+.coupon-status.is-bad{color:var(--danger)}
+.coupon-help{margin:6px 0 0;font-size:.9rem;color:var(--muted)}
+.coupon-help a{color:var(--blue);font-weight:750;text-decoration:underline}
+.calc-lines .calc-discount{color:#167c4a;font-weight:650}
 .calc-result{margin-top:22px;padding-top:20px;border-top:1px dashed var(--line)}
 .calc-lines{display:grid;gap:8px;color:var(--muted);font-size:.97rem}
 .calc-lines div{display:flex;justify-content:space-between;gap:12px}
@@ -2959,3 +2973,27 @@ button,input,textarea,select{font:inherit}
 .booking .appnotice{margin:18px 0 0}
 .booking .primary{display:block;width:100%;min-height:52px;margin-top:22px;font-size:1rem}
 @media(max-width:620px){.booking .two{grid-template-columns:1fr}.booking{padding:22px 18px}}
+
+/* ---------- Donate page: coupon slots (empty state = "No coupon available") ---------- */
+.coupon-slot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:200px;padding:24px 20px;border:1.5px dashed #c5d6e2;border-radius:18px;background:#fafcfd;text-align:center}
+.coupon-slot h3{margin:4px 0 0;color:var(--navy);font-size:1.05rem}
+.coupon-slot p{margin:0;color:var(--muted);font-size:.9rem}
+.coupon-slot-ico{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:#edf5f8;color:#7faeb0}
+.coupon-slot-state{color:#435e73;font-size:1rem}
+.coupon-slot.is-live{border-style:solid;border-color:#9fd8c8;background:var(--teal-soft)}
+.coupon-slot.is-live .coupon-slot-ico{background:#fff;color:var(--blue)}
+.coupon-slot.is-live .coupon-slot-state{color:#167c4a}
+.coupon-slots-note{margin:16px 0 0;text-align:center;color:var(--muted);font-size:.92rem}
+.coupon-slots-note a{color:var(--blue);font-weight:750;text-decoration:underline}
+
+/* Dashboard booking: pickup checkbox + coupon box */
+.booking .check-row{display:flex;align-items:flex-start;gap:12px;margin:16px 0 0;padding:14px;border:1px solid var(--line);border-radius:12px;background:#f5f9fb;cursor:pointer;font-weight:700}
+.booking .check-row input[type=checkbox]{flex:0 0 20px;width:20px;min-width:20px;min-height:20px;height:20px;margin:2px 0 0;padding:0;accent-color:var(--teal)}
+.booking .check-row span{flex:1;min-width:0}
+.booking .check-row small,.booking label small{display:block;margin-top:3px;color:var(--muted);font-weight:500}
+.coupon-box{margin-top:16px;padding:16px;border:1px dashed #b7cfe2;border-radius:14px;background:#fbfdff}
+.coupon-box>label{margin-top:0}
+.coupon-box input[type=text],.coupon-box>label>input{text-transform:uppercase}
+.coupon-list{margin-top:12px}
+.coupon-list>b{color:var(--navy);font-size:.92rem}
+.coupon-none{margin:8px 0 0;padding:12px;border:1px dashed #d5e1e9;border-radius:10px;background:#fafcfd;color:#435e73;font-weight:700;text-align:center}

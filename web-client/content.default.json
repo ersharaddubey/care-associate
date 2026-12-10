@@ -1012,55 +1012,120 @@
   },
   "donate.15": {
    "page": "donate",
+   "tag": "span",
+   "text": "AVAILABLE COUPONS"
+  },
+  "donate.16": {
+   "page": "donate",
+   "tag": "h2",
+   "text": "Coupons you can use right now"
+  },
+  "donate.17": {
+   "page": "donate",
+   "tag": "p",
+   "text": "Donated coupons appear here when they are available. Sign in to apply one at checkout."
+  },
+  "donate.18": {
+   "page": "donate",
+   "tag": "h3",
+   "text": "Coupon 1"
+  },
+  "donate.19": {
+   "page": "donate",
+   "tag": "b",
+   "text": "No coupon available"
+  },
+  "donate.20": {
+   "page": "donate",
+   "tag": "p",
+   "text": "Check back soon."
+  },
+  "donate.21": {
+   "page": "donate",
+   "tag": "h3",
+   "text": "Coupon 2"
+  },
+  "donate.22": {
+   "page": "donate",
+   "tag": "b",
+   "text": "No coupon available"
+  },
+  "donate.23": {
+   "page": "donate",
+   "tag": "p",
+   "text": "Check back soon."
+  },
+  "donate.24": {
+   "page": "donate",
+   "tag": "h3",
+   "text": "Coupon 3"
+  },
+  "donate.25": {
+   "page": "donate",
+   "tag": "b",
+   "text": "No coupon available"
+  },
+  "donate.26": {
+   "page": "donate",
+   "tag": "p",
+   "text": "Check back soon."
+  },
+  "donate.27": {
+   "page": "donate",
+   "tag": "a",
+   "text": "price calculator"
+  },
+  "donate.28": {
+   "page": "donate",
    "tag": "h2",
    "text": "Important safeguards"
   },
-  "donate.16": {
+  "donate.29": {
    "page": "donate",
    "tag": "li",
    "text": "Care Associate does not collect or hold public donations."
   },
-  "donate.17": {
+  "donate.30": {
    "page": "donate",
    "tag": "li",
    "text": "Donation coupons are booking discounts; they are not cash payouts to patients or hospitals."
   },
-  "donate.18": {
+  "donate.31": {
    "page": "donate",
    "tag": "li",
    "text": "No donation receipt or 80G tax benefit is offered or promised."
   },
-  "donate.19": {
+  "donate.32": {
    "page": "donate",
    "tag": "li",
    "text": "Any personal contribution outside the platform is arranged directly between the individual and the patient or authorised hospital."
   },
-  "donate.20": {
+  "donate.33": {
    "page": "donate",
    "tag": "a",
    "text": "Learn about Rewards"
   },
-  "donate.21": {
+  "donate.34": {
    "page": "donate",
    "tag": "a",
    "text": "Learn about Referrals"
   },
-  "donate.22": {
+  "donate.35": {
    "page": "donate",
    "tag": "a",
    "text": "Community initiatives"
   },
-  "donate.23": {
+  "donate.36": {
    "page": "donate",
    "tag": "h2",
    "text": "Check your eligible balance"
   },
-  "donate.24": {
+  "donate.37": {
    "page": "donate",
    "tag": "p",
    "text": "Your account shows the available options and applicable rules."
   },
-  "donate.25": {
+  "donate.38": {
    "page": "donate",
    "tag": "a",
    "text": "Open Donate →"
@@ -3327,405 +3392,420 @@
   },
   "home.52": {
    "page": "home",
-   "tag": "span",
-   "text": "3. Add pickup & drop (+₹500)"
+   "tag": "small",
+   "text": "Includes 2 hours of assistance. You can add more hours below."
   },
   "home.53": {
+   "page": "home",
+   "tag": "label",
+   "text": "4. Coupon code (optional)"
+  },
+  "home.54": {
+   "page": "home",
+   "tag": "a",
+   "text": "Click here for coupons"
+  },
+  "home.55": {
+   "page": "home",
+   "tag": "span",
+   "text": "Checking available coupons…"
+  },
+  "home.56": {
    "page": "home",
    "tag": "span",
    "text": "Total"
   },
-  "home.54": {
+  "home.57": {
    "page": "home",
    "tag": "b",
    "text": "—"
   },
-  "home.55": {
+  "home.58": {
    "page": "home",
    "tag": "p",
    "text": "Coupons and rewards are not included. Your final amount is shown before you pay."
   },
-  "home.56": {
+  "home.59": {
    "page": "home",
    "tag": "a",
    "text": "Book assistance"
   },
-  "home.57": {
+  "home.60": {
    "page": "home",
    "tag": "p",
    "text": "No coupon discount is applied unless a valid coupon is entered. Check the final checkout summary before paying."
   },
-  "home.58": {
+  "home.61": {
    "page": "home",
    "tag": "span",
    "text": "Service availability"
   },
-  "home.59": {
+  "home.62": {
    "page": "home",
    "tag": "h2",
    "text": "Find a covered hospital"
   },
-  "home.60": {
+  "home.63": {
    "page": "home",
    "tag": "p",
    "text": "Pick your city to see hospitals currently covered by verified Care Associates."
   },
-  "home.61": {
+  "home.64": {
    "page": "home",
    "tag": "label",
    "text": "Your city"
   },
-  "home.62": {
+  "home.65": {
    "page": "home",
    "tag": "p",
    "text": "Pick a city to check current coverage."
   },
-  "home.63": {
+  "home.66": {
    "page": "home",
    "tag": "h3",
    "text": "Request your hospital"
   },
-  "home.64": {
+  "home.67": {
    "page": "home",
    "tag": "p",
    "text": "Can’t find your hospital? Tell us and we will check if we can cover it."
   },
-  "home.65": {
-   "page": "home",
-   "tag": "label",
-   "text": "Your name"
-  },
-  "home.66": {
-   "page": "home",
-   "tag": "label",
-   "text": "Mobile number"
-  },
-  "home.67": {
-   "page": "home",
-   "tag": "label",
-   "text": "City"
-  },
   "home.68": {
    "page": "home",
    "tag": "label",
-   "text": "Hospital name"
+   "text": "Your name"
   },
   "home.69": {
    "page": "home",
    "tag": "label",
-   "text": "Leave this field empty"
-  },
-  "home.70": {
-   "page": "home",
-   "tag": "span",
-   "text": "Prefer a phone call?"
-  },
-  "home.71": {
-   "page": "home",
-   "tag": "h2",
-   "text": "Request a callback"
-  },
-  "home.72": {
-   "page": "home",
-   "tag": "p",
-   "text": "Share your name and mobile number. WhatsApp will open with your request so you can send it to our support team."
-  },
-  "home.73": {
-   "page": "home",
-   "tag": "p",
-   "text": "Please do not include OTPs, payment PINs or medical reports."
-  },
-  "home.74": {
-   "page": "home",
-   "tag": "label",
-   "text": "Your name"
-  },
-  "home.75": {
-   "page": "home",
-   "tag": "label",
    "text": "Mobile number"
   },
-  "home.76": {
+  "home.70": {
    "page": "home",
    "tag": "label",
    "text": "City"
   },
-  "home.77": {
+  "home.71": {
+   "page": "home",
+   "tag": "label",
+   "text": "Hospital name"
+  },
+  "home.72": {
    "page": "home",
    "tag": "label",
    "text": "Leave this field empty"
   },
+  "home.73": {
+   "page": "home",
+   "tag": "span",
+   "text": "Prefer a phone call?"
+  },
+  "home.74": {
+   "page": "home",
+   "tag": "h2",
+   "text": "Request a callback"
+  },
+  "home.75": {
+   "page": "home",
+   "tag": "p",
+   "text": "Share your name and mobile number. WhatsApp will open with your request so you can send it to our support team."
+  },
+  "home.76": {
+   "page": "home",
+   "tag": "p",
+   "text": "Please do not include OTPs, payment PINs or medical reports."
+  },
+  "home.77": {
+   "page": "home",
+   "tag": "label",
+   "text": "Your name"
+  },
   "home.78": {
+   "page": "home",
+   "tag": "label",
+   "text": "Mobile number"
+  },
+  "home.79": {
+   "page": "home",
+   "tag": "label",
+   "text": "City"
+  },
+  "home.80": {
+   "page": "home",
+   "tag": "label",
+   "text": "Leave this field empty"
+  },
+  "home.81": {
    "page": "home",
    "tag": "span",
    "text": "Who it is for"
   },
-  "home.79": {
+  "home.82": {
    "page": "home",
    "tag": "h2",
    "text": "Who is it for?"
   },
-  "home.80": {
+  "home.83": {
    "page": "home",
    "tag": "h3",
    "text": "Patients & families"
   },
-  "home.81": {
+  "home.84": {
    "page": "home",
    "tag": "p",
    "text": "Book help, save family profiles and follow every visit."
   },
-  "home.82": {
+  "home.85": {
    "page": "home",
    "tag": "a",
    "text": "Create an account"
   },
-  "home.83": {
+  "home.86": {
    "page": "home",
    "tag": "h3",
    "text": "Care Associates"
   },
-  "home.84": {
+  "home.87": {
    "page": "home",
    "tag": "p",
    "text": "Pick your hospitals, accept paid tasks and track earnings."
   },
-  "home.85": {
+  "home.88": {
    "page": "home",
    "tag": "a",
    "text": "Become an associate"
   },
-  "home.86": {
+  "home.89": {
    "page": "home",
    "tag": "h3",
    "text": "Community & volunteers"
   },
-  "home.87": {
+  "home.90": {
    "page": "home",
    "tag": "p",
    "text": "Volunteer or help a patient directly."
   },
-  "home.88": {
+  "home.91": {
    "page": "home",
    "tag": "a",
    "text": "Explore community support"
   },
-  "home.89": {
+  "home.92": {
    "page": "home",
    "tag": "span",
    "text": "Safety & trust"
   },
-  "home.90": {
+  "home.93": {
    "page": "home",
    "tag": "h2",
    "text": "Safe and accountable"
   },
-  "home.91": {
+  "home.94": {
    "page": "home",
    "tag": "a",
    "text": "Read our safety approach"
   },
-  "home.92": {
+  "home.95": {
    "page": "home",
    "tag": "b",
    "text": "Associate verification"
   },
-  "home.93": {
+  "home.96": {
    "page": "home",
    "tag": "span",
    "text": "Identity documents are reviewed by the admin team before associates can accept work."
   },
-  "home.94": {
+  "home.97": {
    "page": "home",
    "tag": "b",
    "text": "Private documents"
   },
-  "home.95": {
+  "home.98": {
    "page": "home",
    "tag": "span",
    "text": "Identity and records are stored with access controls on the backend."
   },
-  "home.96": {
+  "home.99": {
    "page": "home",
    "tag": "b",
    "text": "Visit check-ins"
   },
-  "home.97": {
+  "home.100": {
    "page": "home",
    "tag": "span",
    "text": "Associates can record duty start and completion, with support available."
   },
-  "home.98": {
+  "home.101": {
    "page": "home",
    "tag": "b",
    "text": "Ambulance service"
   },
-  "home.99": {
+  "home.102": {
    "page": "home",
    "tag": "span",
    "text": "We provide ambulance support. Call +91 89220 96699 to confirm availability. For immediate life-threatening emergencies, call 112."
   },
-  "home.100": {
+  "home.103": {
    "page": "home",
    "tag": "span",
    "text": "Optional extras"
   },
-  "home.101": {
+  "home.104": {
    "page": "home",
    "tag": "h2",
    "text": "Rewards, referrals and giving"
   },
-  "home.102": {
+  "home.105": {
    "page": "home",
    "tag": "p",
    "text": "For people who already use Care Associate."
   },
-  "home.103": {
+  "home.106": {
    "page": "home",
    "tag": "span",
    "text": "GIVE"
   },
-  "home.104": {
+  "home.107": {
    "page": "home",
    "tag": "strong",
    "text": "Donate"
   },
-  "home.105": {
+  "home.108": {
    "page": "home",
    "tag": "span",
    "text": "Turn your rewards into a coupon that helps someone book. We never hold public donations."
   },
-  "home.106": {
-   "page": "home",
-   "tag": "span",
-   "text": "Learn more"
-  },
-  "home.107": {
-   "page": "home",
-   "tag": "span",
-   "text": "SAVE"
-  },
-  "home.108": {
-   "page": "home",
-   "tag": "strong",
-   "text": "Rewards"
-  },
   "home.109": {
    "page": "home",
    "tag": "span",
-   "text": "See what you have earned and use it on your next booking."
+   "text": "Learn more"
   },
   "home.110": {
    "page": "home",
    "tag": "span",
-   "text": "Learn more"
+   "text": "SAVE"
   },
   "home.111": {
    "page": "home",
-   "tag": "span",
-   "text": "INVITE"
+   "tag": "strong",
+   "text": "Rewards"
   },
   "home.112": {
    "page": "home",
-   "tag": "strong",
-   "text": "Referrals"
+   "tag": "span",
+   "text": "See what you have earned and use it on your next booking."
   },
   "home.113": {
    "page": "home",
    "tag": "span",
-   "text": "Invite a friend. You both save on your next booking."
+   "text": "Learn more"
   },
   "home.114": {
    "page": "home",
    "tag": "span",
-   "text": "Learn more"
+   "text": "INVITE"
   },
   "home.115": {
+   "page": "home",
+   "tag": "strong",
+   "text": "Referrals"
+  },
+  "home.116": {
+   "page": "home",
+   "tag": "span",
+   "text": "Invite a friend. You both save on your next booking."
+  },
+  "home.117": {
+   "page": "home",
+   "tag": "span",
+   "text": "Learn more"
+  },
+  "home.118": {
    "page": "home",
    "tag": "span",
    "text": "Quick answers"
   },
-  "home.116": {
+  "home.119": {
    "page": "home",
    "tag": "h2",
    "text": "Before you book"
   },
-  "home.117": {
+  "home.120": {
    "page": "home",
    "tag": "summary",
    "text": "What help can I book?"
   },
-  "home.118": {
+  "home.121": {
    "page": "home",
    "tag": "p",
    "text": "Queue and token assistance, report collection, prescribed medicine pickup, patient companionship and hospital paperwork, subject to hospital access and availability."
   },
-  "home.119": {
+  "home.122": {
    "page": "home",
    "tag": "summary",
    "text": "How much does it cost?"
   },
-  "home.120": {
+  "home.123": {
    "page": "home",
    "tag": "p",
    "text": "Day assistance starts at ₹150 per hour, night assistance at ₹200 per hour and token-only booking at ₹250 flat. Pickup or drop adds ₹500 when selected. Your final amount is shown before payment."
   },
-  "home.121": {
+  "home.124": {
    "page": "home",
    "tag": "summary",
    "text": "How do I check hospital availability?"
   },
-  "home.122": {
+  "home.125": {
    "page": "home",
    "tag": "p",
    "text": "Enter your city in the hospital finder to see hospitals currently covered by verified Care Associates."
   },
-  "home.123": {
+  "home.126": {
    "page": "home",
    "tag": "summary",
    "text": "Can I request an ambulance?"
   },
-  "home.124": {
+  "home.127": {
    "page": "home",
    "tag": "p",
    "text": "Yes. Call +91 89220 96699 to request ambulance service and confirm vehicle availability. It is not a real-time dispatch; call 112 for an immediate life-threatening emergency."
   },
-  "home.125": {
+  "home.128": {
    "page": "home",
    "tag": "summary",
    "text": "Do Care Associates provide medical treatment?"
   },
-  "home.126": {
+  "home.129": {
    "page": "home",
    "tag": "p",
    "text": "No. They provide non-medical assistance only and do not diagnose, prescribe or administer treatment."
   },
-  "home.127": {
+  "home.130": {
    "page": "home",
    "tag": "h2",
    "text": "Need help at a hospital?"
   },
-  "home.128": {
+  "home.131": {
    "page": "home",
    "tag": "p",
    "text": "Book online or call us. India Support: +91 89220 96699 · USA/NRI Support: +1 917 909 4940."
   },
-  "home.129": {
+  "home.132": {
    "page": "home",
    "tag": "a",
    "text": "Book an associate"
   },
-  "home.130": {
+  "home.133": {
    "page": "home",
    "tag": "a",
    "text": "Call +91 89220 96699"
   },
-  "home.131": {
+  "home.134": {
    "page": "home",
    "tag": "a",
    "text": "WhatsApp us"
   },
-  "home.132": {
+  "home.135": {
    "page": "home",
    "tag": "a",
    "text": "International / NRI line · +1 917 909 4940"

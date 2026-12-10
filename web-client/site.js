@@ -38,30 +38,46 @@
       more.addEventListener('click', (e) => { if (e.target.closest('a')) more.open = false; });
     }
 
-    // Price calculator: service -> hours -> pickup/drop -> total. 
+    // Price calculator: service -> hours -> pickup/drop -> coupon -> total.
     const calc = document.getElementById('priceCalc');
     if (calc) {
       const $ = (id) => document.getElementById(id);
       const service = $('calcService'), mode = $('calcMode'), hours = $('calcHours'), start = $('calcStart'), pickup = $('calcPickup');
       const modeWrap = $('calcModeWrap'), hoursWrap = $('calcHoursWrap'), startWrap = $('calcStartWrap');
       const lines = $('calcLines'), totalEl = $('calcTotal');
-      for (let h = 1; h <= 12; h++) { const o = document.createElement('option'); o.value = String(h); o.textContent = h + (h === 1 ? ' hour' : ' hours'); hours.append(o); }
-      hours.value = '2';
+      const couponInput = $('calcCoupon'), couponApply = $('calcCouponApply'), couponStatus = $('calcCouponStatus'), couponAvail = $('calcCouponAvail');
+      const PICKUP_MIN_HOURS = 2;
       const rupee = (n) => '₹' + Number(n || 0).toLocaleString('en-IN');
-      const addLine = (label, amount) => { const row = document.createElement('div'); const a = document.createElement('span'); a.textContent = label; const b = document.createElement('span'); b.textContent = amount; row.append(a, b); lines.append(row); };
+      // Hour options: 1-12, or 2-12 when pickup & drop is selected (2 hours are included with pickup & drop).
+      const fillHours = () => {
+        const min = pickup.checked ? PICKUP_MIN_HOURS : 1;
+        const keep = Math.max(Number(hours.value) || 2, min);
+        hours.replaceChildren();
+        for (let h = min; h <= 12; h++) { const o = document.createElement('option'); o.value = String(h); o.textContent = h + (h === 1 ? ' hour' : ' hours'); hours.append(o); }
+        hours.value = String(keep);
+      };
+      fillHours();
+      hours.value = '2';
+      const addLine = (label, amount, cls) => { const row = document.createElement('div'); if (cls) row.className = cls; const a = document.createElement('span'); a.textContent = label; const b = document.createElement('span'); b.textContent = amount; row.append(a, b); lines.append(row); };
       // Calculated in the browser so the total never depends on the network. Same rules as server/pricing.js;
       // live rates replace these defaults when /api/pricing responds. Checkout is still priced by the server.
       let rates = { dayRate: 150, nightRate: 200, tokenBase: 250, dayStartHour: 6, nightStartHour: 20, pickupDropFee: 500 };
+      let coupon = null; // { code, dayHourDiscount, nightHourDiscount, tokenDiscount } once the server confirms the code
+      const MIN_PAYABLE = 50;
       const update = () => {
         const isQueue = service.value === 'queue';
+        // Pickup & drop is always an hourly booking (2 hours included), so token-only is switched off while it is ticked.
+        if (pickup.checked && mode.value === 'token') mode.value = 'hourly';
+        const tokenOpt = mode.querySelector('option[value="token"]'); if (tokenOpt) tokenOpt.disabled = pickup.checked;
         modeWrap.hidden = !isQueue;
         const token = isQueue && mode.value === 'token';
         hoursWrap.hidden = token; startWrap.hidden = token;
         lines.replaceChildren();
-        let total = 0;
+        let total = 0, discount = 0;
         if (token) {
           total = rates.tokenBase;
           addLine('Queue token (flat fee)', rupee(rates.tokenBase));
+          if (coupon) discount = coupon.tokenDiscount;
         } else {
           const startHour = Number((start.value || '10:00').split(':')[0]);
           let day = 0, night = 0;
@@ -69,21 +85,73 @@
             const h = (startHour + i) % 24;
             if (h >= rates.nightStartHour || h < rates.dayStartHour) night++; else day++;
           }
+          if (pickup.checked) addLine('Pickup & drop · ' + PICKUP_MIN_HOURS + ' h included in the hours below', '');
           if (day) addLine('Day rate · ' + day + ' h × ' + rupee(rates.dayRate), rupee(day * rates.dayRate));
           if (night) addLine('Night rate · ' + night + ' h × ' + rupee(rates.nightRate), rupee(night * rates.nightRate));
           total = day * rates.dayRate + night * rates.nightRate;
+          if (coupon) discount = day * coupon.dayHourDiscount + night * coupon.nightHourDiscount;
         }
-        if (pickup.checked) { total += rates.pickupDropFee; addLine('Pickup & drop', rupee(rates.pickupDropFee)); }
+        if (coupon) {
+          discount = Math.min(discount, Math.max(0, total - MIN_PAYABLE));
+          if (discount > 0) { addLine('Coupon ' + coupon.code, '− ' + rupee(discount), 'calc-discount'); total -= discount; }
+        }
+        if (pickup.checked) { total += rates.pickupDropFee; addLine('Pickup & drop service charge', rupee(rates.pickupDropFee)); }
         totalEl.textContent = rupee(total);
       };
-      [service, mode, hours, start, pickup].forEach((el) => { el.addEventListener('input', update); el.addEventListener('change', update); });
+      pickup.addEventListener('change', () => { fillHours(); update(); });
+      [service, mode, hours, start].forEach((el) => { el.addEventListener('input', update); el.addEventListener('change', update); });
       update();
       fetch(apiBase + '/api/pricing').then((r) => (r.ok ? r.json() : null)).then((d) => {
         if (!d || !Object.keys(rates).every((k) => Number.isFinite(d[k]))) return;
         rates = d; update();
       }).catch(() => {});
+
+      // Coupon code: checked against the server, never trusted from the browser alone.
+      const setStatus = (text, ok) => { couponStatus.textContent = text; couponStatus.className = 'coupon-status' + (ok === true ? ' is-ok' : ok === false ? ' is-bad' : ''); };
+      const applyCoupon = async () => {
+        const code = couponInput.value.trim().toUpperCase();
+        coupon = null;
+        if (!code) { setStatus('Enter a coupon code first.', false); update(); return; }
+        couponApply.disabled = true; setStatus('Checking coupon…');
+        try {
+          const r = await fetch(apiBase + '/api/coupons/check?code=' + encodeURIComponent(code));
+          const d = await r.json().catch(() => ({}));
+          if (!r.ok) throw new Error(r.status === 429 ? 'Too many attempts. Please try again in a few minutes.' : 'Could not check the coupon right now.');
+          if (d.valid && [d.dayHourDiscount, d.nightHourDiscount, d.tokenDiscount].every(Number.isFinite)) {
+            coupon = { code, dayHourDiscount: d.dayHourDiscount, nightHourDiscount: d.nightHourDiscount, tokenDiscount: d.tokenDiscount };
+            setStatus('Coupon applied. Sign in to use it at checkout.', true);
+          } else setStatus('This coupon code is not valid.', false);
+        } catch (err) { setStatus((err && err.message) || 'Could not check the coupon right now.', false); }
+        finally { couponApply.disabled = false; update(); }
+      };
+      couponApply.addEventListener('click', applyCoupon);
+      couponInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); applyCoupon(); } });
+      couponInput.addEventListener('input', () => { if (coupon && couponInput.value.trim().toUpperCase() !== coupon.code) { coupon = null; setStatus(''); update(); } });
+      // Donated coupons available right now (only the totals are public; codes are shown after sign-in).
+      fetch(apiBase + '/api/coupons/summary').then((r) => (r.ok ? r.json() : null)).then((d) => {
+        couponAvail.textContent = d && d.count > 0
+          ? d.count + (d.count === 1 ? ' donated coupon' : ' donated coupons') + ' available (' + rupee(d.totalAmount) + ') · sign in to use'
+          : 'No coupon available';
+      }).catch(() => { couponAvail.textContent = 'No coupon available'; });
     }
 
+
+    // Donate page: show how many donated coupons are available; otherwise the designed "No coupon available" slots stay.
+    const couponSlots = document.getElementById('couponSlots');
+    if (couponSlots) {
+      fetch(apiBase + '/api/coupons/summary').then((r) => (r.ok ? r.json() : null)).then((d) => {
+        if (!d || !(d.count > 0)) return;
+        const slots = couponSlots.querySelectorAll('.coupon-slot');
+        const note = document.getElementById('couponSlotsNote');
+        slots.forEach((el, i) => {
+          if (i >= d.count) return;
+          el.classList.remove('is-empty'); el.classList.add('is-live');
+          el.querySelector('.coupon-slot-state').textContent = 'Donated coupon available';
+          el.querySelector('p').textContent = 'Sign in to see the code and apply it to a booking.';
+        });
+        if (note) note.textContent = d.count + (d.count === 1 ? ' donated coupon is' : ' donated coupons are') + ' available right now. Sign in to apply one at checkout.';
+      }).catch(() => {});
+    }
 
     // Proof numbers: the section stays hidden unless the server returns real figures that passed its minimums.
     const proof = document.getElementById('proof'), proofList = document.getElementById('proofList');

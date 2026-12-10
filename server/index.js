@@ -174,6 +174,7 @@ app.use('/api/bookings/:id/chat', rateLimit({scope:'booking-chat',limit:40,windo
 app.use('/api/client-diagnostics', rateLimit({scope:'client-diagnostics',limit:10,windowMs:60*60*1000}));
 app.use('/api/callback-requests', rateLimit({scope:'callback-request-public',limit:3,windowMs:60*60*1000}));
 app.use('/api/hospital-requests', rateLimit({scope:'hospital-request-public',limit:5,windowMs:60*60*1000}));
+app.use('/api/coupons/check', rateLimit({scope:'coupon-check-public',limit:20,windowMs:10*60*1000}));
 app.use('/api/admin/cms/upload', rateLimit({scope:'cms-upload',limit:30,windowMs:10*60*1000}));
 
 // Friendly message when the request body exceeds the platform limit (Vercel ~4.5 MB).
@@ -703,6 +704,19 @@ app.patch('/api/admin/callback-requests/:id', auth('admin'), wrap(async(req,res)
 // Public rate card so every screen shows the same numbers the checkout will charge.
 app.get('/api/pricing', (req, res) => res.json({ dayRate: PRICING.dayRate, nightRate: PRICING.nightRate, tokenBase: PRICING.tokenBase, dayStartHour: PRICING.dayStartHour, nightStartHour: PRICING.nightStartHour, pickupDropFee: 500 }));
 
+// Public coupon helpers for the website calculator. Donated coupon CODES are never exposed here, only the totals.
+app.get('/api/coupons/summary', wrap(async (req, res) => {
+  const rows = await DonationCoupon.find({ active: true, remainingAmount: { $gt: 0 } }).select('remainingAmount').lean();
+  res.json({ count: rows.length, totalAmount: rows.reduce((sum, x) => sum + Number(x.remainingAmount || 0), 0) });
+}));
+app.get('/api/coupons/check', wrap(async (req, res) => {
+  const code = cleanText(req.query.code, 32).toUpperCase();
+  if (!code) return res.json({ valid: false });
+  const owner = await User.findOne({ permanentCouponCode: code, isSuspended: { $ne: true } }).select('_id').lean();
+  // Same per-hour amounts as /api/bookings/create-payment: day 50, night 75, token 100.
+  res.json({ valid: !!owner, dayHourDiscount: 50, nightHourDiscount: 75, tokenDiscount: 100 });
+}));
+
 app.post('/api/price', wrap(async (req, res) => {
   const base=req.body.bookingType === 'token' ? calculateTokenPrice() : calculatePrice(req.body.startTime, req.body.endTime);
   const pickupDropFee=req.body.pickupDrop===true?500:0;
@@ -756,6 +770,8 @@ app.post('/api/bookings/create-payment', auth('patient'), wrap(async (req, res) 
   if(helperId&&!chosen)throw new Error('This Care Associate is not free at that time');
 
   const pickupDrop=req.body.pickupDrop===true, pickupDropFee=pickupDrop?500:0;
+  if(pickupDrop&&bookingType==='token')throw new Error('Pickup & drop needs an hourly booking (minimum 2 hours)');
+  if(pickupDrop&&price.totalHours<2)throw new Error('Pickup & drop includes a minimum of 2 hours of assistance');
   const payableFloor=minPayable(price.total);
   let payable=price.total, personalOwner=null, personalCouponCode='', personalDiscount=0, personalCommission=0, referralRewardUsed=0;
   let personalCouponHours=0;

@@ -699,7 +699,7 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
       {!!patientExperience?.savedHospitals?.length && <View style={s.chips}>{patientExperience.savedHospitals.map(h => <Chip key={h._id} label={h.name} on={f.hospital === h.name && f.city === h.city} onPress={() => setF(old => ({ ...old, hospital: h.name, city: h.city }))} />)}</View>}
       <Input placeholder="Address / City" value={f.city} onChangeText={set('city')} />
       <Input placeholder="Anything we should know? (doctor, department, reports...)" multiline value={f.details} onChangeText={set('details')} />
-      <View className="ca-web-card" style={[s.card,{padding:12}]}><View style={s.rowBetween}><View style={{flex:1,paddingRight:10}}><Text style={{fontWeight:'800',color:'#14233A'}}>Pickup & Drop service</Text><Text style={s.muted}>Travel expenses will be borne by you. We will provide a Care Associate to assist you with pickup and drop for your hospital visit. Fixed service charge: ₹500.</Text></View><Switch value={pickupDrop} onValueChange={setPickupDrop} trackColor={{true:C.p}} /></View></View>
+      <View className="ca-web-card" style={[s.card,{padding:12}]}><View style={s.rowBetween}><View style={{flex:1,paddingRight:10}}><Text style={{fontWeight:'800',color:'#14233A'}}>Pickup & Drop service</Text><Text style={s.muted}>Travel expenses will be borne by you. We will provide a Care Associate to assist you with pickup and drop for your hospital visit. Fixed service charge: ₹500. Includes 2 hours of assistance; you can add more hours below.</Text></View><Switch value={pickupDrop} onValueChange={(on)=>{setPickupDrop(on);if(on){setBookingType('hourly');setHours((h)=>Math.max(2,h));}}} trackColor={{true:C.p}} /></View></View>
       <Text style={s.sec}>2. Booking for</Text>
       <View className="ca-web-card" style={[s.card, { padding: 12 }]}>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
@@ -728,7 +728,7 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
       <View className="ca-web-card" style={s.card}><Calendar value={date} onChange={setDate} /></View>
       {!!date && <Text style={{ color: '#15803d' }}>{fmtDay(date)}</Text>}
 
-      {f.service === 'queue' && <View className="ca-web-card" style={s.card}><Text style={{fontWeight:'800',color:'#14233A'}}>Booking type</Text><View style={s.chips}><Chip label="Hourly assistance" on={bookingType==='hourly'} onPress={()=>setBookingType('hourly')} /><Chip label="Token only • ₹250 fixed" on={bookingType==='token'} onPress={()=>setBookingType('token')} /></View>{bookingType==='token' && <Text style={s.muted}>Choose your arrival time. No hourly duration is charged.</Text>}</View>}
+      {f.service === 'queue' && <View className="ca-web-card" style={s.card}><Text style={{fontWeight:'800',color:'#14233A'}}>Booking type</Text><View style={s.chips}><Chip label="Hourly assistance" on={bookingType==='hourly'} onPress={()=>setBookingType('hourly')} /><Chip label="Token only • ₹250 fixed" on={bookingType==='token'} onPress={()=>{if(pickupDrop){notify('Pickup & drop needs an hourly booking (2 hours included). Turn it off to choose token only.',true);return;}setBookingType('token');}} /></View>{bookingType==='token' && <Text style={s.muted}>Choose your arrival time. No hourly duration is charged.</Text>}</View>}
       <Text style={s.sec}>4. Schedule your care</Text>
       <View className="ca-web-card" style={[s.card, { padding: 12 }]}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
@@ -767,6 +767,7 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
         <View className="ca-web-card" style={s.card}>
           <Text style={s.h3}>Apply coupon code</Text>
           <Text style={s.muted}>Enter a valid coupon code to get a discount.</Text>
+          <TouchableOpacity onPress={()=>Linking.openURL('https://careassociate.in/donate/').catch(()=>notify('Could not open the Donate page',true))}><Text style={{color:C.p,fontWeight:'800',marginVertical:6}}>Need a coupon? Click here for coupons</Text></TouchableOpacity>
           <Input placeholder="Enter personal coupon code (optional)" autoCapitalize="characters" value={personalCouponCode} onChangeText={setPersonalCouponCode}/>
           {bookingType==='hourly' && <>
           <Text style={s.muted}>Use your available reward or donated coupon.</Text>
@@ -778,7 +779,7 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
             <View style={{flexDirection:'row',alignItems:'center',gap:8}}><MenuIcon id="donate" active={selectedDonationIds.includes(item._id)} size={18}/><Text>{item.code} • ₹{item.remainingAmount} available</Text></View>
             <Text style={s.muted}>₹50/hour discount</Text>
           </TouchableOpacity>)}
-          {!donationCoupons.length&&<Text style={s.muted}>No donated coupons available at the moment.</Text>}
+          {!donationCoupons.length&&<Text style={s.muted}>No coupon available</Text>}
           {!!selectedDonationIds.length&&<Text style={s.muted}>{selectedDonationIds.length} donated coupon(s) selected.</Text>}
           </>}
           <Text style={s.muted}>No coupon code, no discount.</Text>
