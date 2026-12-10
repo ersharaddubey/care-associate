@@ -302,34 +302,6 @@ async function freeAssociates(city, start, end, hospitalName) {
 mountEmailAuthRoutes(app, { sign, pub });
 app.post('/api/auth/register', wrap(async (req, res) => {
   throw new Error('Password registration is disabled. Use email verification instead.');
-  const name = cleanText(req.body.name, 80);
-  const phone = cleanText(req.body.phone, 20);
-  const city = cleanText(req.body.city, 80).toLowerCase();
-  const password = typeof req.body.password === 'string' ? req.body.password : '';
-  const role = req.body.role;
-  const upiId = cleanText(req.body.upiId, 120);
-  const enteredReferralCode = cleanText(req.body.referralCode, 20).toUpperCase();
-  if (!name || !phone || !password || !city) throw new Error('Please fill in all the details');
-  if (!/^\d{6}$/.test(password)) throw new Error('Password must be exactly 6 digits');
-  if (!['patient', 'helper'].includes(role)) throw new Error('Invalid role');
-  if (role === 'helper' && !UPI_RE.test(upiId)) throw new Error('Please enter a valid UPI ID (for example name@bank)');
-  if (await User.findOne({ phone })) throw new Error('This phone number is already registered');
-  let referrer=null;
-  if(enteredReferralCode){
-    referrer=await User.findOne({referralCode:enteredReferralCode,isSuspended:{$ne:true},$or:[{role:'patient'},{role:'helper',verified:true}]});
-    if(!referrer)throw new Error('Referral code is invalid or the referring account is not eligible');
-  }
-  const ownReferralCode='CA'+crypto.randomBytes(5).toString('hex').toUpperCase();
-  const ownCouponCode='SAVE'+crypto.randomBytes(4).toString('hex').toUpperCase();
-  const user = await User.create({
-    name, phone, city, role, upiId: role === 'helper' ? upiId : undefined,
-    referralCode:ownReferralCode, permanentCouponCode:ownCouponCode,
-    password: await bcrypt.hash(password, 12),
-  });
-  if(referrer){
-    await Referral.create({referrer:referrer._id,referredUser:user._id,code:enteredReferralCode,status:'pending',rewardAmount:25,payoutStatus:'not_eligible',note:'₹25 referral reward will be credited after the first completed booking'});
-  }
-  res.json({ token: sign(user), user: pub(user) });
 }));
 
 app.post('/api/auth/login', wrap(async (req, res) => {

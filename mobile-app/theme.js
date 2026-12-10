@@ -23,15 +23,6 @@ const C = {
   blush: '#F7E3E8',
 };
 
-// Drawer step colours, in order: light blue, blue, teal, dark teal, soft teal. Repeats after 5.
-const stepColors = ['#2F7FC1', '#1F64A8', '#12808C', '#2A6A9E', '#3580B5'];
-
-// For expo-linear-gradient (optional)
-const gradients = {
-  screen: ['#E6F0FB', '#F4F8FC', '#FFFFFF'],
-  hero: ['#2A77C0', '#0F4C8A'],
-};
-
 const shadow = {
   shadowColor: '#14233A',
   shadowOpacity: 0.07,
@@ -196,4 +187,4 @@ const s = StyleSheet.create({
   toast: { position: 'absolute', alignSelf: 'center', backgroundColor: C.pDark, paddingVertical: 12, paddingHorizontal: 20, borderRadius: 14, zIndex: 20, maxWidth: '92%', shadowColor: '#000', shadowOpacity: 0.16, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 6 },
 });
 
-export { C, s, stepColors, gradients };
+export { C, s };

@@ -1,4 +1,4 @@
-const bcrypt=require('bcryptjs'),jwt=require('jsonwebtoken'),crypto=require('crypto'),mongoose=require('mongoose');
+const bcrypt=require('bcryptjs'),jwt=require('jsonwebtoken'),crypto=require('crypto');
 const {Company,DonationCoupon}=require('./models');
 const cf=require('./cashfree');
 const {rateLimit}=require('./rateLimit');
