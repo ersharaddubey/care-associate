@@ -35,4 +35,4 @@ async function createCashfreeRefund({orderId,refundId,amount,reason}){
  return cashfreeRequest('POST','/orders/'+encodeURIComponent(orderId)+'/refunds',{refund_id:refundId,refund_amount:Number(Number(amount).toFixed(2)),refund_note:String(reason||'Admin-approved refund').slice(0,200)},crypto.randomUUID());
 }
 async function fetchCashfreeRefunds(id){return cashfreeRequest('GET','/orders/'+encodeURIComponent(id)+'/refunds');}
-module.exports={cashfreeConfig,cashfreeRequest,createCashfreeOrder,fetchCashfreeOrder,createCashfreeRefund,fetchCashfreeRefunds,verifyWebhookSignature};
+module.exports={webAppUrl,cashfreeConfig,cashfreeRequest,createCashfreeOrder,fetchCashfreeOrder,createCashfreeRefund,fetchCashfreeRefunds,verifyWebhookSignature};

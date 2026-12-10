@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Company Panel | Care Associate</title>
+<style>body{font:15px system-ui;margin:0;background:#f4f8fb;color:#0b2a45}main{max-width:640px;margin:auto;padding:16px}section{background:#fff;border-radius:16px;padding:18px;margin:14px 0}input,textarea,button{box-sizing:border-box;width:100%;padding:11px;margin:5px 0;border:1px solid #cfdde6;border-radius:10px;font:inherit}button{background:#0c8290;color:#fff;border:0}li{margin:6px 0}</style></head><body><main>
+<h1>Company Panel</h1><p id="msg" role="status"></p>
+<section id="auth"><h2>Register or sign in</h2><form id="login"><input name="email" type="email" placeholder="Email" required><input name="password" type="password" placeholder="Password (8+ characters)" required><button>Sign in</button></form><button id="show">New company? Register</button></section>
+<div id="panel" hidden>
+<section><h2>Sponsor a coupon</h2><form id="fund"><input name="amount" type="number" min="50" max="100000" placeholder="Amount (₹)" required><button>Pay and create coupon</button></form><ul id="coupons"></ul></section>
+<section><h2>Coupon usage</h2><ul id="usage"></ul></section>
+<button id="out">Sign out</button></div>
+<section id="profile" hidden><h2>Company details and offer</h2><form id="details"><input name="name" placeholder="Company name"><input name="whatsapp" placeholder="WhatsApp number"><input name="logo" placeholder="Logo image link (https://)"><input name="website" placeholder="Website (https://)"><textarea name="about" maxlength="300" placeholder="What does your company do?"></textarea><input name="offerTitle" placeholder="Your offer, e.g. 10% off (optional)"><input name="offerCode" placeholder="Offer coupon code (optional)"><button id="save">Save</button></form></section>
+</main><script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script><script>
+const API='https://server-beryl-three-35.vercel.app/api',$=id=>document.getElementById(id),val=f=>Object.fromEntries(new FormData(f));
+let token=sessionStorage.getItem('company'),registering=false;
+async function call(p,method,body){const r=await fetch(API+p,{method:method||'GET',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:body&&JSON.stringify(body)}),d=await r.json();if(!r.ok)throw Error(d.error||d.message||'Request failed');return d}
+const run=f=>async e=>{e.preventDefault();$('msg').textContent='';try{await f(e.target)}catch(x){$('msg').textContent=x.message}};
+const list=(id,rows)=>$(id).replaceChildren(...(rows.length?rows:['Nothing yet']).map(s=>Object.assign(document.createElement('li'),{textContent:s})));
+async function load(){const d=await call('/company/me');$('auth').hidden=true;$('panel').hidden=$('profile').hidden=false;$('save').textContent='Save';for(const [k,v] of Object.entries(d.company))if($('details').elements[k])$('details').elements[k].value=v||'';
+list('coupons',d.coupons.map(c=>c.code+' · ₹'+c.amount+' · ₹'+c.remaining+' left'));list('usage',d.usage.map(u=>u.name+' used ₹'+u.amount+' ('+u.code+') on '+new Date(u.date).toLocaleDateString('en-IN')))}
+const signIn=async d=>{token=d.token;sessionStorage.setItem('company',token);registering=false;await load()};
+$('login').onsubmit=run(async f=>signIn(await call('/company/login','POST',val(f))));
+$('show').onclick=()=>{registering=true;$('profile').hidden=false;$('save').textContent='Register';$('msg').textContent='Enter email and password above, company details below, then press Register.'};
+$('details').onsubmit=run(async f=>{if(registering)return signIn(await call('/company/register','POST',{...val(f),...val($('login'))}));await call('/company/me','PATCH',val(f));$('msg').textContent='Saved'});
+$('fund').onsubmit=run(async f=>{const d=await call('/company/fund','POST',val(f));Cashfree({mode:d.environment==='PRODUCTION'?'production':'sandbox'}).checkout({paymentSessionId:d.paymentSessionId,redirectTarget:'_self'})});
+$('out').onclick=()=>{sessionStorage.removeItem('company');location.reload()};
+if(token)load().catch(()=>sessionStorage.removeItem('company'));
+</script></body></html>
