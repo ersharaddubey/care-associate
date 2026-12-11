@@ -1,6 +1,18 @@
 # Role-based login & register options (mobile)
 
-## What changed in `App.js`
+## IMPORTANT before merge
+
+`mobile-app/App.js` on this branch was accidentally overwritten. Restore and apply the patch:
+
+```bash
+# from repo root, on this branch:
+curl -sL "https://raw.githubusercontent.com/ersharaddubey/care-associate/main/mobile-app/App.js" -o mobile-app/App.js
+patch -p1 < mobile-app/App.js.role-fix.patch
+git add mobile-app/App.js
+git commit -m "Apply role-based login fix to App.js"
+```
+
+## What the patch changes
 
 1. **Care Associate login shows associate UI only**
    - After successful login, the app opens the role home tab:
