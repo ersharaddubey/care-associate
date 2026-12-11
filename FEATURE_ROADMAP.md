@@ -17,6 +17,7 @@ This roadmap separates implemented workflows from planned work. A UI screen is n
 - Production API health indicator and recoverable React error boundary
 - Dedicated patient service pages, family/emergency subpages, helper job details and booking details
 - Admin overview, searchable user list, user detail, searchable/filterable booking list and booking detail
+- Guest emergency request (no account) + status lookup by phone + auto-link on later login with same phone
 
 ---
 
@@ -25,12 +26,17 @@ This roadmap separates implemented workflows from planned work. A UI screen is n
 These items are ordered for maximum drop-off reduction and speed. Implement in sequence A → D.
 
 ### Phase UX-A — Auth + Guest path (biggest drop-off)
-- Phone OTP login as primary (password optional later)
-- Register = name + phone OTP only; email later in Profile
-- Guest session cookie/token after emergency request so history works without full account
-- “Continue with this number” after guest ambulance — one tap to attach account
-- Forgot password path shorter; show mobile recovery clearly
-- Never block Help / 112 / support call behind login anywhere
+
+**Decision (Dec 2026):** Keep **Email OTP** as the primary verification method for now. Phone OTP / WhatsApp OTP deferred to a later phase (cost + setup).
+
+- [ ] Email OTP login as clear primary option (password remains available)
+- [ ] Register keeps name + email OTP + phone + city (phone still required for payments/Cashfree)
+- [x] Guest emergency request without account (already live)
+- [x] Guest status lookup by phone + request id
+- [x] Guest emergency requests auto-link when user later logs in with matching phone
+- [ ] Stronger “Create account / Continue with this email” after guest emergency success
+- [ ] Forgot password path stays short and clear (already Email OTP based)
+- [x] Never block Help / 112 / support call behind login (already visible on emergency + help)
 
 ### Phase UX-B — Book flow + Active visit
 - 3 steps max — Service → Place & time → Pay
@@ -65,7 +71,7 @@ These items are ordered for maximum drop-off reduction and speed. Implement in s
 - Duplicate phone highlight if same number spam-requests
 - City filter default to high-volume cities
 - Same guest emergency on website header/home (not only app)
-- Same phone OTP story on web dashboard login
+- Same phone OTP story on web dashboard login (deferred with Phone OTP)
 
 ### Phase UX-D — Onboarding + Trust + Consistency
 - 3-screen onboarding — What we do / What we don’t (no clinical care) / How to get help in under a minute
