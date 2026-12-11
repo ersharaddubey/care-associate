@@ -276,11 +276,21 @@
       if (clean(u.pathname) === here && !a.classList.contains('navcta')) a.setAttribute('aria-current', 'page');
     });
 
-    // Header shadow on scroll
+    // Header solid style after scrolling past the cinematic slider (or a small threshold)
     const head = document.querySelector('.sitehead');
     if (head) {
-      const onScroll = () => head.classList.toggle('is-scrolled', window.scrollY > 8);
-      onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+      const slider = document.querySelector('.slider.cinematic, .slider[data-slider]');
+      const onScroll = () => {
+        let threshold = 24;
+        if (slider) {
+          const rect = slider.getBoundingClientRect();
+          // solid once the bottom of the slider is near the top of the viewport
+          threshold = Math.max(40, slider.offsetHeight - 80);
+        }
+        head.classList.toggle('is-scrolled', window.scrollY > threshold);
+      };
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
     }
 
     // ---- Editable content + slider (content is managed from the admin panel at /admin/) ----

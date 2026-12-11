@@ -344,3 +344,139 @@
     opacity: 0.25;
   }
 }
+
+/* ========== Transparent header over cinematic slider ========== */
+/* Pull slider under sticky header so hero fills the viewport behind nav */
+body:has(.slider.cinematic) .topbar,
+body:has(.slider[data-slider]) .topbar {
+  background: transparent !important;
+  border-bottom: none !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  position: relative;
+  z-index: 60;
+}
+body:has(.slider.cinematic) .topbar a,
+body:has(.slider[data-slider]) .topbar a,
+body:has(.slider.cinematic) .topbar span,
+body:has(.slider[data-slider]) .topbar span {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+body:has(.slider.cinematic) .sitehead,
+body:has(.slider[data-slider]) .sitehead {
+  background: transparent !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  position: relative;
+  z-index: 60;
+}
+
+body:has(.slider.cinematic) .sitehead .logo,
+body:has(.slider[data-slider]) .sitehead .logo,
+body:has(.slider.cinematic) .sitehead .navlinks a:not(.navcta),
+body:has(.slider[data-slider]) .sitehead .navlinks a:not(.navcta) {
+  color: #fff !important;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+}
+
+/* Remove hover background / “bubble” effect on transparent header */
+body:has(.slider.cinematic) .sitehead .navlinks a:not(.navcta):hover,
+body:has(.slider[data-slider]) .sitehead .navlinks a:not(.navcta):hover,
+body:has(.slider.cinematic) .sitehead .navlinks a[aria-current=page],
+body:has(.slider[data-slider]) .sitehead .navlinks a[aria-current=page] {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  color: #fff !important;
+  opacity: 0.85;
+}
+
+body:has(.slider.cinematic) .sitehead .navlinks .navcta,
+body:has(.slider[data-slider]) .sitehead .navlinks .navcta {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border: 1px solid rgba(255, 255, 255, 0.55) !important;
+  color: #fff !important;
+  box-shadow: none !important;
+  backdrop-filter: blur(8px);
+}
+
+body:has(.slider.cinematic) .sitehead .navlinks .navcta:hover,
+body:has(.slider[data-slider]) .sitehead .navlinks .navcta:hover {
+  background: var(--cine-gold, #e8b34f) !important;
+  color: #0b1c2e !important;
+  border-color: var(--cine-gold, #e8b34f) !important;
+}
+
+body:has(.slider.cinematic) .sitehead .menu,
+body:has(.slider[data-slider]) .sitehead .menu {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(255, 255, 255, 0.35) !important;
+  color: #fff !important;
+}
+
+/* When user scrolls past slider, restore solid header */
+body:has(.slider.cinematic) .sitehead.is-scrolled,
+body:has(.slider[data-slider]) .sitehead.is-scrolled {
+  background: rgba(7, 15, 24, 0.92) !important;
+  border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.25) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+}
+
+/* Slider sits flush under header – full-bleed cinematic */
+body:has(.slider.cinematic) .slider,
+body:has(.slider[data-slider]) .slider {
+  margin-top: calc(-1 * (var(--header-h, 72px) + 38px)) !important; /* header + topbar approx */
+  padding-top: calc(var(--header-h, 72px) + 38px) !important;
+}
+
+/* Kill light-theme gradient that global.css applies to .slider */
+body :where(main, .site-main, .page-main) > .slider,
+.slider.cinematic,
+.slider[data-slider] {
+  background: var(--cine-navy, #070f18) !important;
+  color: #fff !important;
+  border: none !important;
+}
+
+/* Better text placement – not stuck at the very bottom */
+.slider.cinematic .slide,
+.slider[data-slider] .slide {
+  align-items: center !important; /* vertical middle-left instead of bottom */
+}
+
+.slider.cinematic .slide .wrap,
+.slider[data-slider] .slide .wrap {
+  padding: clamp(80px, 12vh, 140px) 24px clamp(72px, 10vh, 120px) !important;
+}
+
+.slider.cinematic .slide-text,
+.slider[data-slider] .slide-text {
+  max-width: min(640px, 92%) !important;
+}
+
+@media (max-width: 640px) {
+  body:has(.slider.cinematic) .slider,
+  body:has(.slider[data-slider]) .slider {
+    margin-top: calc(-1 * (var(--header-h, 64px) + 36px)) !important;
+    padding-top: calc(var(--header-h, 64px) + 36px) !important;
+  }
+  .slider.cinematic .slide,
+  .slider[data-slider] .slide {
+    align-items: flex-end !important;
+  }
+  .slider.cinematic .slide .wrap,
+  .slider[data-slider] .slide .wrap {
+    padding: 24px 16px 72px !important;
+  }
+  /* On mobile keep topbar readable */
+  body:has(.slider.cinematic) .topbar,
+  body:has(.slider[data-slider]) .topbar {
+    background: rgba(7, 15, 24, 0.55) !important;
+  }
+}
