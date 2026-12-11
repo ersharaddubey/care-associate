@@ -1,0 +1,71 @@
+--- a/mobile-app/App.js
++++ b/mobile-app/App.js
+@@ -292,6 +292,15 @@
+   const [showPassword, setShowPassword] = useState(false);
+   const set = (k) => (v) => setF({ ...f, [k]: v });
+   const isAssoc = f.role === 'helper';
++  const openExternal = async (url, label) => {
++    try {
++      const can = await Linking.canOpenURL(url);
++      if (!can) return notify('Could not open ' + label + '. Visit ' + url, true);
++      await Linking.openURL(url);
++    } catch (e) {
++      notify('Could not open ' + label + '. Visit ' + url, true);
++    }
++  };
+ 
+   const choose = async () => { try { const p = await pickPhoto(); if (p) setPhoto(p); } catch (e) { notify('Could not open the gallery', true); } };
+ 
+@@ -401,7 +410,27 @@
+           <>
+             {mode!=='reset'&&<>
+               <Text style={s.authText12}>I AM USING CARE ASSOCIATE AS</Text>
+-              <View style={[s.chips,s.authView3]}><Chip label="Patient" on={f.role==='patient'} onPress={()=>setF({...f,role:'patient'})}/><Chip label="Care Associate" on={isAssoc} onPress={()=>setF({...f,role:'helper'})}/></View>
++              <View style={[s.chips,s.authView3]}>
++                <Chip label="Patient" on={f.role==='patient'} onPress={()=>setF({...f,role:'patient'})}/>
++                <Chip label="Care Associate" on={isAssoc} onPress={()=>setF({...f,role:'helper'})}/>
++              </View>
++              {mode==='register'&&(
++                <View style={{marginTop:10}}>
++                  <Text style={s.authText12}>OTHER OPTIONS</Text>
++                  <Text style={[s.muted,{marginBottom:8}]}>Sponsor and admin use separate web panels. After you sign in there, only that panel’s features appear.</Text>
++                  <View style={[s.chips,s.authView3]}>
++                    <Chip label="Become a sponsor" on={false} onPress={()=>openExternal('https://careassociate.in/company/','Become a sponsor')}/>
++                    <Chip label="Admin panel" on={false} onPress={()=>openExternal('https://careassociate.in/admin','Admin panel')}/>
++                  </View>
++                </View>
++              )}
++              {mode==='login'&&(
++                <Text style={[s.muted,{marginTop:6}]}>
++                  {isAssoc
++                    ? 'Care Associate login opens Jobs, My jobs, Profile and associate tools only.'
++                    : 'Patient login opens Book, My bookings and patient tools only.'}
++                </Text>
++              )}
+             </>}
+             {mode==='login'&&<>
+               <Text style={s.authText13}>EMAIL OR MOBILE NUMBER</Text>
+@@ -1775,9 +1804,13 @@
+     clearWebAuthRoute();
+     setUser(u);
+     setAuth(null);
+-    setTab(null);
++    setServicePage(null);
++    setSelectedService(null);
++    // Land on the home tab for this role only — never keep a previous role's tab.
++    setTab(u?.role === 'helper' ? 'jobs' : 'new');
+     if (pendingBook && u.role === 'patient') setResume((r) => r + 1);
+-    setPendingBook(false);
++    else setPendingBook(false);
++    if (u?.role === 'helper') setPendingBook(false);
+   };
+ 
+   const toastEl = toast && <View style={[s.toast, dyn.toastTop(insets.top + 70), toast.bad && s.rootBox]}><Text style={s.calendarOnText}>{toast.m}</Text></View>;
+@@ -1863,7 +1896,6 @@
+               {cur === 'emergency' && <EmergencyCentre notify={notify} />}
+               {cur === 'safety' && <IncidentCentre notify={notify} />}
+               {cur === 'help' && (user ? <SupportCentre notify={notify} /> : <Help />)}
+-              {cur === 'support' && role === 'helper' && <SupportCentre notify={notify} />}
+             </>
+           )}
+           {user && cur === 'notifications' && <NotificationCentre notify={notify} />}
