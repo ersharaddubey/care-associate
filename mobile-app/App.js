@@ -726,6 +726,15 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
        <Text style={s.newBookingText2}>Hospital assistance, made simple.</Text>
      </View>
 
+      <View style={s.emergencyHomeBanner}>
+        <Text style={s.h3}>Ambulance or urgent help?</Text>
+        <Text style={s.muted}>Skip the form. Request without an account — Admin calls you. For life emergencies call 112.</Text>
+        <View style={{ height: 8 }} />
+        <Btn kind="danger" title="Open Emergency ›" onPress={() => onOpenEmergency ? onOpenEmergency() : notify('Open the Emergency tab from the menu', true)} />
+        <View style={{ height: 6 }} />
+        <Btn kind="alt" title="Call 112" onPress={() => Linking.openURL('tel:112').catch(() => notify('Call 112 from your phone', true))} />
+      </View>
+
       <Text style={s.sec}>1. What do you need help with?</Text>
       <View style={s.svcGrid}>
         {SERVICES.map((sv) => (
@@ -839,7 +848,7 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
         </View>
         <Btn title={payBusy ? 'Opening secure payment...' : (user ? 'Pay & confirm booking' : 'Log in & Pay & confirm booking')} disabled={!f.hospital.trim() || payBusy} onPress={book} />
         {!f.hospital.trim() && <Text style={s.muted}>Please enter the hospital name.</Text>}
-        {!user && <Text style={s.muted}>You only need to log in at this last step.</Text>}
+        {!user && <Text style={s.muted}>Fill the form first. Log in only at this last step to pay. For ambulance without an account, use Emergency.</Text>}
       </>}
       <SupportCard />
     </View>
@@ -1202,36 +1211,217 @@ function PatientCentre({ notify }) {
  </View></View>;
 }
 
-function EmergencyCentre({ notify }) {
- const [form,setForm]=useState({requestType:'ambulance',patientName:'',contactPhone:'',pickupAddress:'',dropAddress:'',hospital:'',city:'',details:''});
- const [requests,setRequests]=useState([]);
- const [busy,setBusy]=useState(false);
- const [page,setPage]=useState('home');
- const load=()=>api('/emergency/mine').then(setRequests).catch(e=>notify(e.message,true));
- useEffect(()=>{load();},[]);
- const submit=async()=>{try{setBusy(true);const r=await api('/emergency/request','POST',form);notify(r.notice);setForm({requestType:'ambulance',patientName:'',contactPhone:'',pickupAddress:'',dropAddress:'',hospital:'',city:'',details:''});load();setPage('history');}catch(e){notify(e.message,true);}finally{setBusy(false);}};
- if(page==='home') return <View>
-  <View style={[s.card,s.emergencyCentreBox]}><Text style={s.h2}>Emergency assistance</Text><Text style={s.emergencyCentreText}>For immediate danger or medical emergency in India, call 112. Care Associate is not an ambulance or emergency dispatch service.</Text><Btn kind="danger" title="Call 112" onPress={()=>Linking.openURL('tel:112').catch(()=>notify('Call 112 from your phone',true))}/></View>
-  <View style={s.card}><Text style={s.h2}>Book Ambulance</Text><Text style={s.muted}>Your request goes directly to Admin. Admin will call you and confirm availability before the ambulance is booked.</Text><Btn kind="danger" title="Book Ambulance ›" onPress={()=>{setForm(old=>({...old,requestType:'ambulance'}));setPage('request');}}/></View>
-  <View style={s.card}><Text style={s.h2}>Request assistance</Text><Text style={s.muted}>Send a non-ambulance assistance request to our administrators.</Text><Btn title="Create request ›" onPress={()=>{setForm(old=>({...old,requestType:'assistance'}));setPage('request');}}/></View>
-  <View style={s.card}><Text style={s.h2}>Request history</Text><Text style={s.muted}>{requests.length} requests</Text><Btn kind="alt" title="View request history ›" onPress={()=>setPage('history')}/></View>
-  <SupportCard title="Need urgent help? Call our support team" />
- </View>;
- if(page==='history') return <View><Btn kind="alt" small title="‹ Emergency assistance" onPress={()=>setPage('home')}/><Text style={s.h3}>Your requests</Text>
-  {requests.length===0?<View style={s.card}><Text style={s.muted}>No requests yet.</Text></View>:requests.map(r=><View style={s.card} key={r._id}><Text style={s.supportCardText}>{r.requestType==='ambulance'?'Ambulance request':'Assistance request'} • {r.patientName}</Text><Text style={s.muted}>{r.city} • Status: {r.status==='pending'?'Waiting for Admin call':r.status==='called'?'Admin called':r.status==='confirmed'?'Ambulance confirmed':r.status}</Text>{!!r.pickupAddress&&<Text style={s.muted}>Pickup from: {r.pickupAddress}</Text>}{!!r.dropAddress&&<Text style={s.muted}>Drop to: {r.dropAddress}</Text>}<Text style={s.muted}>{r.hospital} • {r.details}</Text></View>)}
-  <SupportCard title="Need help with your request?" />
- </View>;
- return <View><Btn kind="alt" small title="‹ Emergency assistance" onPress={()=>setPage('home')}/><View style={[s.card,s.emergencyCentreBox]}>
-  <Text style={s.h2}>{form.requestType==='ambulance'?'Book Ambulance':'New assistance request'}</Text><Text style={s.emergencyCentreText}>{form.requestType==='ambulance'?'This request goes directly to Admin. Admin will call you to verify pickup, drop and availability. The ambulance is NOT booked until Admin confirms it. For an immediate medical emergency in India, call 112.':'This sends a request to Care Associate administrators. For immediate danger or medical emergency in India, call 112.'}</Text>
-  <Input placeholder="Patient name" value={form.patientName} onChangeText={v=>setForm({...form,patientName:v})}/>
-  <Input placeholder="Contact phone" keyboardType="phone-pad" value={form.contactPhone} onChangeText={v=>setForm({...form,contactPhone:v})}/>
-  {form.requestType==='ambulance'&&<><Input placeholder="Pickup from — full address, area & landmark" value={form.pickupAddress} onChangeText={v=>setForm({...form,pickupAddress:v})}/><Input placeholder="Drop to — full address, area & landmark" value={form.dropAddress} onChangeText={v=>setForm({...form,dropAddress:v})}/></>}
-  <Input placeholder={form.requestType==='ambulance'?'Hospital / destination name':'Hospital name'} value={form.hospital} onChangeText={v=>setForm({...form,hospital:v})}/>
-  <Input placeholder="City" value={form.city} onChangeText={v=>setForm({...form,city:v})}/>
-  <Input placeholder={form.requestType==='ambulance'?'Patient condition / special requirements':'What assistance is needed?'} multiline value={form.details} onChangeText={v=>setForm({...form,details:v})}/>
-  <Btn kind="danger" title={busy?'Sending…':form.requestType==='ambulance'?'Send ambulance request to Admin':'Send assistance request'} disabled={busy} onPress={submit}/>
- </View><SupportCard title="Need help before submitting? Call support" /></View>;
+function EmergencyCentre({ notify, user, openAuth }) {
+  const [form, setForm] = useState({ requestType: 'ambulance', patientName: '', contactPhone: '', pickupAddress: '', dropAddress: '', hospital: '', city: '', details: '' });
+  const [requests, setRequests] = useState([]);
+  const [busy, setBusy] = useState(false);
+  const [page, setPage] = useState('home');
+  const [lastGuest, setLastGuest] = useState(null); // { id, phone, notice }
+
+  const load = () => {
+    if (!TOKEN) return Promise.resolve();
+    return api('/emergency/mine').then(setRequests).catch(() => {});
+  };
+  useEffect(() => { load(); }, [user && user.id]);
+
+  const call112 = () => Linking.openURL('tel:112').catch(() => notify('Call 112 from your phone', true));
+  const callSupport = () => Linking.openURL('tel:' + SUPPORT_PHONES[0]).catch(() => notify('Call ' + SUPPORT_PHONES[0], true));
+
+  const submit = async () => {
+    try {
+      setBusy(true);
+      const payload = {
+        requestType: form.requestType,
+        patientName: form.patientName.trim(),
+        contactPhone: form.contactPhone.trim(),
+        pickupAddress: form.pickupAddress.trim(),
+        dropAddress: form.dropAddress.trim(),
+        hospital: form.hospital.trim() || (form.requestType === 'ambulance' ? 'Hospital / destination' : 'Hospital'),
+        city: form.city.trim(),
+        details: form.details.trim() || (form.requestType === 'ambulance' ? 'Ambulance needed — please call back' : 'Assistance needed — please call back'),
+      };
+      if (!payload.patientName || !payload.contactPhone || !payload.city) {
+        notify('Enter patient name, contact phone and city.', true);
+        return;
+      }
+      if (payload.requestType === 'ambulance' && (!payload.pickupAddress || !payload.dropAddress)) {
+        notify('Enter pickup and drop addresses for ambulance.', true);
+        return;
+      }
+      const path = TOKEN ? '/emergency/request' : '/emergency/request-guest';
+      const r = await api(path, 'POST', payload);
+      notify(r.notice || 'Request sent. Admin will call you.');
+      if (!TOKEN && r.request && r.request._id) {
+        setLastGuest({ id: r.request._id, phone: payload.contactPhone, notice: r.notice, status: r.request.status });
+        try { await AsyncStorage.setItem('ca_last_emergency', JSON.stringify({ id: r.request._id, phone: payload.contactPhone })); } catch (e) {}
+      }
+      setForm({ requestType: form.requestType, patientName: '', contactPhone: payload.contactPhone, pickupAddress: '', dropAddress: '', hospital: '', city: payload.city, details: '' });
+      await load();
+      setPage(TOKEN ? 'history' : 'done');
+    } catch (e) {
+      notify(e.message, true);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const refreshGuestStatus = async () => {
+    if (!lastGuest) return;
+    try {
+      const r = await api('/emergency/status?id=' + encodeURIComponent(lastGuest.id) + '&phone=' + encodeURIComponent(lastGuest.phone));
+      setLastGuest({ ...lastGuest, status: r.request.status, notice: lastGuest.notice });
+      notify('Status: ' + (r.request.status === 'pending' ? 'Waiting for Admin call' : r.request.status === 'called' ? 'Admin called' : r.request.status === 'confirmed' ? 'Confirmed' : r.request.status));
+    } catch (e) {
+      notify(e.message, true);
+    }
+  };
+
+  useEffect(() => {
+    if (TOKEN) return undefined;
+    let live = true;
+    AsyncStorage.getItem('ca_last_emergency').then((raw) => {
+      if (!live || !raw) return;
+      try {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.id && parsed.phone) setLastGuest(parsed);
+      } catch (e) {}
+    }).catch(() => {});
+    return () => { live = false; };
+  }, []);
+
+  const statusLabel = (st) => ({
+    pending: 'Waiting for Admin call',
+    called: 'Admin called you',
+    confirmed: 'Ambulance confirmed',
+    rejected: 'Could not confirm',
+    acknowledged: 'Acknowledged',
+    closed: 'Closed',
+  }[st] || st);
+
+  if (page === 'home') {
+    return (
+      <View>
+        <View style={[s.card, s.emergencyCentreBox]}>
+          <Text style={s.h2}>Need help right now?</Text>
+          <Text style={s.emergencyCentreText}>Medical emergency in India: call 112 first. Care Associate arranges hospital assistance and can request an ambulance via Admin — it is not an instant dispatch service.</Text>
+          <Btn kind="danger" title="Call 112 now" onPress={call112} />
+          <View style={{ height: 8 }} />
+          <Btn kind="alt" title={'Call support ' + SUPPORT_PHONES[0]} onPress={callSupport} />
+        </View>
+        <View style={[s.card, s.emergencyUrgentCard]}>
+          <Text style={s.h2}>Book ambulance</Text>
+          <Text style={s.muted}>No account needed. Send pickup & drop — Admin calls you to confirm. Not booked until Admin confirms.</Text>
+          <Btn kind="danger" title="Request ambulance ›" onPress={() => { setForm((old) => ({ ...old, requestType: 'ambulance' })); setPage('request'); }} />
+        </View>
+        <View style={s.card}>
+          <Text style={s.h2}>Other urgent assistance</Text>
+          <Text style={s.muted}>Non-ambulance help from our team. Still call 112 for life-threatening emergencies.</Text>
+          <Btn title="Request assistance ›" onPress={() => { setForm((old) => ({ ...old, requestType: 'assistance' })); setPage('request'); }} />
+        </View>
+        {!!lastGuest && !TOKEN && (
+          <View style={s.card}>
+            <Text style={s.h2}>Your last request</Text>
+            <Text style={s.muted}>Status: {statusLabel(lastGuest.status || 'pending')}</Text>
+            <Btn kind="alt" title="Refresh status" onPress={refreshGuestStatus} />
+          </View>
+        )}
+        {!!TOKEN && (
+          <View style={s.card}>
+            <Text style={s.h2}>Request history</Text>
+            <Text style={s.muted}>{requests.length} requests</Text>
+            <Btn kind="alt" title="View history ›" onPress={() => setPage('history')} />
+          </View>
+        )}
+        {!TOKEN && (
+          <View style={s.card}>
+            <Text style={s.muted}>After you send a request you can create an account with the same phone to keep full history. Account is optional for the first urgent request.</Text>
+            {!!openAuth && <Btn kind="alt" title="Create account later" onPress={() => openAuth('register')} />}
+          </View>
+        )}
+        <SupportCard title="Need to talk to someone now?" />
+      </View>
+    );
+  }
+
+  if (page === 'done') {
+    return (
+      <View>
+        <View style={[s.card, s.emergencyCentreBox]}>
+          <Text style={s.h2}>Request sent</Text>
+          <Text style={s.emergencyCentreText}>{lastGuest?.notice || 'Admin will call the number you gave. Keep your phone free.'}</Text>
+          <Text style={s.muted}>Status: {statusLabel(lastGuest?.status || 'pending')}</Text>
+          <Btn kind="alt" title="Refresh status" onPress={refreshGuestStatus} />
+          <View style={{ height: 8 }} />
+          <Btn kind="danger" title="Call 112" onPress={call112} />
+          <View style={{ height: 8 }} />
+          <Btn title={'Call support ' + SUPPORT_PHONES[0]} onPress={callSupport} />
+        </View>
+        {!TOKEN && !!openAuth && (
+          <View style={s.card}>
+            <Text style={s.h2}>Optional next step</Text>
+            <Text style={s.muted}>Create an account with the same mobile number to track this request and book hospital help later. You do not need an account for Admin to process this request.</Text>
+            <Btn title="Create account" onPress={() => openAuth('register')} />
+            <Btn kind="alt" title="Back to emergency home" onPress={() => setPage('home')} />
+          </View>
+        )}
+        {!!TOKEN && <Btn kind="alt" title="Back" onPress={() => setPage('home')} />}
+      </View>
+    );
+  }
+
+  if (page === 'history') {
+    return (
+      <View>
+        <Btn kind="alt" small title="‹ Emergency" onPress={() => setPage('home')} />
+        <Text style={s.h3}>Your requests</Text>
+        {requests.length === 0 ? (
+          <View style={s.card}><Text style={s.muted}>No requests yet.</Text></View>
+        ) : requests.map((r) => (
+          <View style={s.card} key={r._id}>
+            <Text style={s.supportCardText}>{(r.requestType === 'ambulance' ? 'Ambulance' : 'Assistance') + ' • ' + r.patientName}</Text>
+            <Text style={s.muted}>{r.city} • {statusLabel(r.status)}</Text>
+            {!!r.pickupAddress && <Text style={s.muted}>Pickup: {r.pickupAddress}</Text>}
+            {!!r.dropAddress && <Text style={s.muted}>Drop: {r.dropAddress}</Text>}
+            <Text style={s.muted}>{r.hospital}{r.details ? ' • ' + r.details : ''}</Text>
+          </View>
+        ))}
+        <SupportCard title="Need help with a request?" />
+      </View>
+    );
+  }
+
+  // Minimal request form
+  return (
+    <View>
+      <Btn kind="alt" small title="‹ Emergency" onPress={() => setPage('home')} />
+      <View style={[s.card, s.emergencyCentreBox]}>
+        <Text style={s.h2}>{form.requestType === 'ambulance' ? 'Ambulance request' : 'Assistance request'}</Text>
+        <Text style={s.emergencyCentreText}>
+          {form.requestType === 'ambulance'
+            ? 'Admin will call you. Not confirmed until Admin confirms. Life emergency: call 112.'
+            : 'Admin will call you. Life emergency: call 112.'}
+        </Text>
+        <Btn kind="danger" title="Call 112" onPress={call112} />
+        <View style={{ height: 8 }} />
+        <Input placeholder="Patient name *" value={form.patientName} onChangeText={(v) => setForm({ ...form, patientName: v })} />
+        <Input placeholder="Contact phone *" keyboardType="phone-pad" value={form.contactPhone} onChangeText={(v) => setForm({ ...form, contactPhone: v })} />
+        {form.requestType === 'ambulance' && (
+          <>
+            <Input placeholder="Pickup address * (area & landmark)" value={form.pickupAddress} onChangeText={(v) => setForm({ ...form, pickupAddress: v })} />
+            <Input placeholder="Drop address * (hospital / destination)" value={form.dropAddress} onChangeText={(v) => setForm({ ...form, dropAddress: v })} />
+          </>
+        )}
+        <Input placeholder="Hospital / place name" value={form.hospital} onChangeText={(v) => setForm({ ...form, hospital: v })} />
+        <Input placeholder="City *" value={form.city} onChangeText={(v) => setForm({ ...form, city: v })} />
+        <Input placeholder="Notes (optional)" multiline value={form.details} onChangeText={(v) => setForm({ ...form, details: v })} />
+        {!TOKEN && <Text style={s.muted}>No account required. Admin will call this phone number.</Text>}
+        <Btn kind="danger" title={busy ? 'Sending…' : (form.requestType === 'ambulance' ? 'Send ambulance request' : 'Send assistance request')} disabled={busy} onPress={submit} />
+      </View>
+      <SupportCard title="Prefer to talk now?" />
+    </View>
+  );
 }
+
 
 function IncidentCentre({notify}) {
  const [form,setForm]=useState({category:'safety',description:'',bookingId:''});
@@ -1607,7 +1797,7 @@ function MenuIcon({ id, active = false, size = 20, plain = false }) {
 }
 
 const TABS = {
-  guest: [['new', 'new', 'Book'], ['mine', 'mine', 'My bookings'], ['referrals', 'referrals', 'Refer & Earn'], ['profile', 'profile', 'Profile'], ['help', 'help', 'Help'], ['login', 'login', 'Log in'], ['register', 'register', 'Create account']],
+  guest: [['new', 'new', 'Book'], ['emergency', 'emergency', 'Emergency'], ['mine', 'mine', 'My bookings'], ['help', 'help', 'Help'], ['login', 'login', 'Log in'], ['register', 'register', 'Create account'], ['referrals', 'referrals', 'Refer & Earn'], ['profile', 'profile', 'Profile']],
   patient: [['new', 'new', 'Book'], ['mine', 'mine', 'My bookings'], ['referrals', 'referrals', 'Refer & Earn'], ['emergency', 'emergency', 'Emergency'], ['donate', 'donate', 'Donate'], ['profile', 'profile', 'Profile'], ['visit', 'visit', 'Visit'], ['notifications', 'notifications', 'Alerts'], ['family', 'family', 'Family'], ['safety', 'safety', 'Report'], ['documents', 'documents', 'Documents'], ['help', 'help', 'Help']],
   helper: [['jobs', 'jobs', 'Jobs'], ['mine', 'mine', 'My jobs'], ['referrals', 'referrals', 'Refer & Earn'], ['visit', 'visit', 'Visit'], ['donate', 'donate', 'Donate'], ['training', 'training', 'Training'], ['performance', 'performance', 'Performance'], ['notifications', 'notifications', 'Alerts'], ['cal', 'mine', 'Calendar'], ['profile', 'profile', 'Profile'], ['earnings', 'earnings', 'Earnings'], ['safety', 'safety', 'Report'], ['documents', 'documents', 'Documents'], ['support', 'support', 'Support']],
 };
@@ -1884,7 +2074,7 @@ function Root() {
             // NewBooking stays mounted (hidden) so a guest does not lose the form while logging in
             <>
               <View style={cur === 'new' ? null : s.rootView3}>
-                <NewBooking user={user} notify={notify} requireLogin={requireLogin} resume={resume} repeatBooking={repeatBooking} selectedService={selectedService} onOpenService={setServicePage} done={() => { setRepeatBooking(null); setTab('mine'); }} />
+                <NewBooking user={user} notify={notify} requireLogin={requireLogin} resume={resume} repeatBooking={repeatBooking} selectedService={selectedService} onOpenService={setServicePage} onOpenEmergency={() => setTab('emergency')} done={() => { setRepeatBooking(null); setTab('mine'); }} />
               </View>
               {cur === 'visit' && <BookingOperations notify={notify} isAssoc={false} />}
               {cur === 'mine' && (user
@@ -1892,7 +2082,7 @@ function Root() {
                 : <LoginPrompt onLogin={() => openAuth('login')} onRegister={() => openAuth('register')} />)}
               {cur === 'family' && <PatientCentre notify={notify} />}
               {cur === 'documents' && role === 'patient' && <DocumentVault notify={notify} />}
-              {cur === 'emergency' && <EmergencyCentre notify={notify} />}
+              {cur === 'emergency' && <EmergencyCentre notify={notify} user={user} openAuth={openAuth} />}
               {cur === 'safety' && <IncidentCentre notify={notify} />}
               {cur === 'help' && (user ? <SupportCentre notify={notify} /> : <Help />)}
             </>

@@ -170,6 +170,8 @@ app.use('/api/auth/email/request', rateLimit({scope:'email-otp-request',limit:5,
 app.use('/api/auth/email/verify', rateLimit({scope:'email-otp-verify',limit:10,windowMs:15*60*1000, keyFrom: r => r.body?.email || ''}));
 app.use('/api/auth/password/reset', rateLimit({scope:'password-reset',limit:5,windowMs:15*60*1000, keyFrom: r => r.body?.email || r.body?.phone || ''}));
 app.use('/api/bookings/create-payment', rateLimit({scope:'create-payment',limit:10,windowMs:10*60*1000}));
+app.use('/api/emergency/request-guest', rateLimit({scope:'emergency-guest',limit:8,windowMs:15*60*1000, keyFrom: r => (r.body && r.body.contactPhone) || ''}));
+app.use('/api/emergency/status', rateLimit({scope:'emergency-status',limit:30,windowMs:15*60*1000, keyFrom: r => (r.query && r.query.phone) || ''}));
 app.use('/api/bookings/:id/chat', rateLimit({scope:'booking-chat',limit:40,windowMs:60*1000}));
 app.use('/api/client-diagnostics', rateLimit({scope:'client-diagnostics',limit:10,windowMs:60*60*1000}));
 app.use('/api/callback-requests', rateLimit({scope:'callback-request-public',limit:3,windowMs:60*60*1000}));

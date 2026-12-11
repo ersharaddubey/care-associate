@@ -354,6 +354,8 @@ const s = StyleSheet.create({
   associateActivityIndicatorView: { marginVertical: 12 },
   emergencyCentreBox: { backgroundColor: C.orangeSoft, borderWidth: 1, borderColor: C.orangeLine },
   emergencyCentreText: { color: C.orange, lineHeight: 20 },
+  emergencyUrgentCard: { backgroundColor: C.orangeSoft, borderWidth: 2, borderColor: C.orange },
+  emergencyHomeBanner: { backgroundColor: C.orangeSoft, borderWidth: 1, borderColor: C.orangeLine, borderRadius: 14, padding: 14, marginBottom: 12 },
   adminEmergencyText: { fontWeight: '800' },
   adminReportsActivityIndicatorView: { margin: 18 },
   adminReportsView: { paddingVertical: 8, borderTopWidth: 1, borderTopColor: C.line },

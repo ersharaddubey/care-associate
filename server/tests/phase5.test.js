@@ -15,6 +15,8 @@ test('patient family, hospital, favourite and language routes are mounted',()=>{
 });
 test('emergency assistance routes are mounted with admin status controls',()=>{
  assert.equal(has('post','/api/emergency/request'),true);
+ assert.equal(has('post','/api/emergency/request-guest'),true);
+ assert.equal(has('get','/api/emergency/status'),true);
  assert.equal(has('get','/api/emergency/mine'),true);
  assert.equal(has('get','/api/admin/emergency'),true);
  assert.equal(has('post','/api/admin/emergency/:id/status'),true);
