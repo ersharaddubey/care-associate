@@ -2,6 +2,8 @@
 
 This roadmap separates implemented workflows from planned work. A UI screen is not considered complete until its API, authorization, error/loading states, and end-to-end tests are also in place.
 
+**Color / background / theme combination remains unchanged** — all UI work must preserve the existing soft-glass theme, palette and visual language.
+
 ## Current implemented foundation
 
 - Patient/helper/admin role-based app navigation
@@ -15,6 +17,85 @@ This roadmap separates implemented workflows from planned work. A UI screen is n
 - Production API health indicator and recoverable React error boundary
 - Dedicated patient service pages, family/emergency subpages, helper job details and booking details
 - Admin overview, searchable user list, user detail, searchable/filterable booking list and booking detail
+
+---
+
+## Priority UX Acceleration (build order)
+
+These items are ordered for maximum drop-off reduction and speed. Implement in sequence A → D.
+
+### Phase UX-A — Auth + Guest path (biggest drop-off)
+- Phone OTP login as primary (password optional later)
+- Register = name + phone OTP only; email later in Profile
+- Guest session cookie/token after emergency request so history works without full account
+- “Continue with this number” after guest ambulance — one tap to attach account
+- Forgot password path shorter; show mobile recovery clearly
+- Never block Help / 112 / support call behind login anywhere
+
+### Phase UX-B — Book flow + Active visit
+- 3 steps max — Service → Place & time → Pay
+- Service cards with 1-line “when to use” (e.g. Queue = token counter only)
+- Smart defaults — last hospital, last city, next morning 9:00
+- Time slots chips instead of free typing; Today / Tomorrow quick buttons
+- Availability check early (“Associates free in this city?”)
+- Price always visible while changing hours/time
+- Coupon field collapsed by default (“Have a code?”)
+- Pay failure → Retry same order without re-entering form
+- UPI / preferred method remember
+- Booking summary card before pay (hospital, time, amount, what’s included)
+- Post-pay success — one screen: status, associate ETA when assigned, Call support, Add to calendar
+- Single “Active visit” card on top of My bookings — status, associate name, call button
+- Timeline UI — Paid → Assigned → On the way → Ongoing → Done
+- Chat only when assigned — hide empty chat earlier
+- Reschedule in 2 taps with fee/rules one line
+- Cancel reason chips + instant refund status text
+
+### Phase UX-C — Emergency + Admin speed + SMS
+- One-tap from lock-screen widget / app shortcut (Android)
+- Pre-fill phone from device if permission given
+- Optional GPS pin for pickup (when location permission exists)
+- “Someone else is patient” — patient name ≠ contact phone, labeled clearly
+- Duplicate-request guard — “You already sent one 2 min ago — call support or wait”
+- ETA language — “Typical admin callback: 5–15 min” (honest range)
+- SMS template on status change (pending / called / confirmed)
+- Missed-call fallback — if user doesn’t answer admin, auto SMS with support number
+- Guest ambulance queue sorted by newest, with Click-to-call
+- Status in one tap — Called / Confirmed / Rejected
+- Auto-SMS when status changes (same as patient SMS)
+- Duplicate phone highlight if same number spam-requests
+- City filter default to high-volume cities
+- Same guest emergency on website header/home (not only app)
+- Same phone OTP story on web dashboard login
+
+### Phase UX-D — Onboarding + Trust + Consistency
+- 3-screen onboarding — What we do / What we don’t (no clinical care) / How to get help in under a minute
+- Home choice first — two big actions only: Book hospital help | Ambulance / urgent
+- Skip account messaging on first screen — “You can request urgent help without signing up”
+- City once — ask city early; reuse on every form
+- Saved “I need help for someone else” toggle from day one
+- Family share link — read-only status page for relative (no app install)
+- Local reminder 2h and 30m before (default ON)
+- Deep links — careassociate.in/emergency, /book, /booking/:id
+- PWA “Add to Home Screen” prompt for repeat patients
+- Every screen footer line — “Not a hospital. Not 112. Non-medical help.”
+- What’s included / not included on each service (1 expand)
+- Price disputes — “Final charge after visit” rules in plain English
+- Document vault only after first successful booking (less early clutter)
+- Fewer tabs for new patients — Book, Emergency, My bookings, Help, Account; rest under “More”
+- Skeleton loaders instead of empty flash on slow network
+- Queue API errors with “Retry” not only a toast
+- Idempotent pay already partly there — show “Payment already started” clearly
+- Server health soft banner if API down (“You can still call support / 112”)
+
+### Associate (helper) workflow polish
+- Job card = accept in one tap with hospital map link
+- Navigate + Call patient always on active job
+- Check-in / check-out big buttons only on visit day
+- Earnings today on home, not buried
+- Training lock explained with “complete X to unlock jobs”
+- Offline-friendly job list cache if network drops at hospital
+
+---
 
 ## Phase A — Core experience and operational reliability
 
