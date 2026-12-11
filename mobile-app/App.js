@@ -1665,7 +1665,7 @@ function AccountDeletion({ user, notify, onDeleted }) {
 
 function EditProfile({ user, setUser, notify }) {
   const [visible,setVisible]=useState(false),[busy,setBusy]=useState(false);
-  const [form,setForm]=useState({name:user?.name||'',city:user?.city||'',address:user?.address||'',upiId:user?.upiId||'',language:user?.language||'en'});
+  const [form,setForm]=useState({name:user?.name||'',city:user?.city||'',address:user?.address||'',upiId:user?.upiId||''});
   const [coverage,setCoverage]=useState((user?.hospitalCoverage||[]).map(h=>({hospital:h.name||'',city:h.city||'',address:h.address||''})));
   const change=key=>value=>setForm(old=>({...old,[key]:value}));
   const updateCoverage=(index,key,value)=>setCoverage(old=>old.map((item,i)=>i===index?{...item,[key]:value}:item));
@@ -1673,14 +1673,13 @@ function EditProfile({ user, setUser, notify }) {
   const save=async()=>{
     if(!form.name.trim()||!form.city.trim())return notify('Please enter your full name and city.',true);
     if(user?.role==='helper'&&(!UPI_RE.test(form.upiId.trim())||!coverage.length||coverage.some(h=>!h.hospital.trim()||!h.city.trim())))return notify('Enter a valid UPI ID and the name and city for every covered hospital.',true);
-    try{setBusy(true);const updated=await api('/me/profile','PUT',{name:form.name.trim(),city:form.city.trim(),address:form.address.trim(),language:form.language,...(user?.role==='helper'?{upiId:form.upiId.trim(),hospitalCoverage:coverage.map(h=>({name:h.hospital.trim(),city:h.city.trim(),address:h.address.trim()}))}:{})});setUser(updated);setVisible(false);notify('Profile updated successfully.');}
+    try{setBusy(true);const updated=await api('/me/profile','PUT',{name:form.name.trim(),city:form.city.trim(),address:form.address.trim(),...(user?.role==='helper'?{upiId:form.upiId.trim(),hospitalCoverage:coverage.map(h=>({name:h.hospital.trim(),city:h.city.trim(),address:h.address.trim()}))}:{})});setUser(updated);setVisible(false);notify('Profile updated successfully.');}
     catch(e){notify(e.message,true);}finally{setBusy(false);}
   };
   return <><Btn title="Edit profile" onPress={()=>setVisible(true)}/><Modal visible={visible} animationType="slide" onRequestClose={()=>setVisible(false)}><SafeAreaProvider><View style={s.editProfileBox}>
     <View style={s.editProfileRow}><Text style={s.editProfileText2}>Edit profile</Text><Btn small kind="alt" title="Close" onPress={()=>setVisible(false)}/></View>
     <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={s.editProfileScrollView}>
       {field('Full name',form.name,change('name'),'Your full name')}{field('City',form.city,change('city'),'Your city')}{field('Address',form.address,change('address'),'House, street, area and PIN code',true)}
-      <Text style={s.editProfileText3}>App language</Text><View style={s.editProfileRow2}>{[['en','English'],['hi','हिन्दी']].map(([v,label])=><TouchableOpacity key={v} onPress={()=>change('language')(v)} style={[s.editProfileTouchView, form.language === v ? s.editProfileTouchOnBox : s.newBookingTouchOffBox]}><Text style={s.adminText5}>{label}</Text></TouchableOpacity>)}</View>
       {user?.role==='helper'&&<>{field('UPI ID',form.upiId,change('upiId'),'name@bank')}<Text style={s.editProfileText4}>Hospital coverage</Text><Text style={s.editProfileText5}>Add every hospital and its city where you accept bookings.</Text>
         {coverage.map((h,index)=><View key={index} style={s.editProfileBox2}><Text style={s.newBookingText5}>Hospital {index+1}</Text>{field('Hospital name',h.hospital,v=>updateCoverage(index,'hospital',v),'e.g. BHU')}{field('City',h.city,v=>updateCoverage(index,'city',v),'e.g. Varanasi')}{field('Hospital address (optional)',h.address,v=>updateCoverage(index,'address',v),'Full hospital address')}{coverage.length>1&&<Btn kind="danger" small title="Remove hospital" onPress={()=>setCoverage(old=>old.filter((_,i)=>i!==index))}/>}</View>)}
         <Btn kind="alt" title="+ Add another hospital" onPress={()=>setCoverage(old=>[...old,{hospital:'',city:'',address:''}])}/><Text style={s.editProfileText6}>Changing UPI details may require admin re-verification. Identity verification and account status cannot be edited here.</Text></>}
