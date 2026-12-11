@@ -352,8 +352,20 @@
           const y = ((e.clientY - r.top) / Math.max(r.height, 1)) * 100;
           root.style.setProperty('--spot-x', x.toFixed(2) + '%');
           root.style.setProperty('--spot-y', y.toFixed(2) + '%');
+          // Mild parallax on active background (Shadow & Light style depth)
+          const px = ((x - 50) / 50) * 12; // px
+          const py = ((y - 50) / 50) * 8;
+          root.style.setProperty('--parallax-x', px.toFixed(1) + 'px');
+          root.style.setProperty('--parallax-y', py.toFixed(1) + 'px');
         };
         root.addEventListener('pointermove', move, { passive: true });
+        // Reset spotlight toward center when pointer leaves
+        root.addEventListener('pointerleave', () => {
+          root.style.setProperty('--spot-x', '70%');
+          root.style.setProperty('--spot-y', '40%');
+          root.style.setProperty('--parallax-x', '0px');
+          root.style.setProperty('--parallax-y', '0px');
+        }, { passive: true });
       }
       slides.forEach((_, k) => {
         const d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Go to slide ' + (k + 1));

@@ -1,18 +1,66 @@
 {
   "common": [
-    { "image": "/assets/slides/reports.svg", "title": "Reports and paperwork, handled", "caption": "Collect reports, submit forms and follow admission or discharge steps." },
-    { "image": "/assets/slides/medicine.svg", "title": "Medicine pickup, without the rush", "caption": "A verified associate collects prescribed medicines and brings them to you." }
+    {
+      "image": "/assets/slides/hospital-corridor.jpg",
+      "title": "Reports and paperwork, handled",
+      "caption": "Collect reports, submit forms and follow admission or discharge steps."
+    },
+    {
+      "image": "/assets/slides/medicine-pharmacy.jpg",
+      "title": "Medicine pickup, without the rush",
+      "caption": "A verified associate collects prescribed medicines and brings them to you."
+    }
   ],
   "first": {
-    "home": { "image": "/assets/slides/queue.svg", "title": "Hospital visits, made easier", "caption": "Trusted non-medical help for queues, reports, medicine pickup and companionship." },
-    "services": { "image": "/assets/slides/queue.svg", "title": "Seven ways we help at the hospital", "caption": "Queue and token, reports, companion, medicine, admission, insurance and more." },
-    "how-it-works": { "image": "/assets/slides/reports.svg", "title": "Book, pay, track", "caption": "Choose the task, pay securely and follow every update in your account." },
-    "for-associates": { "image": "/assets/slides/companion.svg", "title": "Earn by helping families", "caption": "Join as a Care Associate at the hospitals you already know." },
-    "foundation": { "image": "/assets/slides/companion.svg", "title": "Community support", "caption": "Reward donations that help patients and families in need." },
-    "safety": { "image": "/assets/slides/reports.svg", "title": "Safety and privacy first", "caption": "Verified associates, clear boundaries and private documents." },
-    "about": { "image": "/assets/slides/companion.svg", "title": "Care without the runaround", "caption": "We make hospital visits calmer for patients and their families." },
-    "contact": { "image": "/assets/slides/medicine.svg", "title": "We are here to help", "caption": "Call our team to request ambulance arrangements and confirm availability. For immediate emergencies, call 112." },
-    "faq": { "image": "/assets/slides/queue.svg", "title": "Answers to common questions", "caption": "Everything about booking, payment, safety and support." }
+    "home": {
+      "image": "/assets/slides/hospital-care.jpg",
+      "title": "Hospital visits, made easier",
+      "caption": "Trusted non-medical help for queues, reports, medicine pickup and companionship."
+    },
+    "services": {
+      "image": "/assets/slides/hospital-care.jpg",
+      "title": "Seven ways we help at the hospital",
+      "caption": "Queue and token, reports, companion, medicine, admission, insurance and more."
+    },
+    "how-it-works": {
+      "image": "/assets/slides/hospital-corridor.jpg",
+      "title": "Book, pay, track",
+      "caption": "Choose the task, pay securely and follow every update in your account."
+    },
+    "for-associates": {
+      "image": "/assets/slides/patient-companion.jpg",
+      "title": "Earn by helping families",
+      "caption": "Join as a Care Associate at the hospitals you already know."
+    },
+    "foundation": {
+      "image": "/assets/slides/patient-companion.jpg",
+      "title": "Community support",
+      "caption": "Reward donations that help patients and families in need."
+    },
+    "safety": {
+      "image": "/assets/slides/hospital-corridor.jpg",
+      "title": "Safety and privacy first",
+      "caption": "Verified associates, clear boundaries and private documents."
+    },
+    "about": {
+      "image": "/assets/slides/patient-companion.jpg",
+      "title": "Care without the runaround",
+      "caption": "We make hospital visits calmer for patients and their families."
+    },
+    "contact": {
+      "image": "/assets/slides/medicine-pharmacy.jpg",
+      "title": "We are here to help",
+      "caption": "Call our team to request ambulance arrangements and confirm availability. For immediate emergencies, call 112."
+    },
+    "faq": {
+      "image": "/assets/slides/hospital-care.jpg",
+      "title": "Answers to common questions",
+      "caption": "Everything about booking, payment, safety and support."
+    }
   },
-  "last": { "image": "/assets/slides/companion.svg", "title": "Someone by your side", "caption": "A patient companion stays with you or your family member during the visit." }
+  "last": {
+    "image": "/assets/slides/patient-companion.jpg",
+    "title": "Someone by your side",
+    "caption": "A patient companion stays with you or your family member during the visit."
+  }
 }
