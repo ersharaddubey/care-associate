@@ -1527,7 +1527,7 @@ function ReferralCentre({notify,mode='rewards'}) {
  </View>;
  return <View>
   <View style={[s.card,s.referralCentreBox]}>
-   <Text style={s.referralCentreText}>Rewards</Text>
+   <Text style={s.referralCentreText}>Refer & Earn</Text>
    <Text style={s.referralCentreText2}>Referral balance  ₹{Number(data?.referralRewardBalance||0).toFixed(2)}</Text>
    <Text style={s.referralCentreText5}>Commission  ₹{Number(data?.couponCommissionBalance||0).toFixed(2)}</Text>
   </View>
@@ -1607,9 +1607,9 @@ function MenuIcon({ id, active = false, size = 20, plain = false }) {
 }
 
 const TABS = {
-  guest: [['new', 'new', 'Book'], ['mine', 'mine', 'My bookings'], ['profile', 'profile', 'Profile'], ['help', 'help', 'Help'], ['login', 'login', 'Log in'], ['register', 'register', 'Create account']],
-  patient: [['new', 'new', 'Book'], ['emergency', 'emergency', 'Emergency'], ['mine', 'mine', 'My bookings'], ['referrals', 'referrals', 'Rewards'], ['donate', 'donate', 'Donate'], ['profile', 'profile', 'Profile'], ['visit', 'visit', 'Visit'], ['notifications', 'notifications', 'Alerts'], ['family', 'family', 'Family'], ['safety', 'safety', 'Report'], ['documents', 'documents', 'Documents'], ['help', 'help', 'Help']],
-  helper: [['jobs', 'jobs', 'Jobs'], ['mine', 'mine', 'My jobs'], ['visit', 'visit', 'Visit'], ['referrals', 'referrals', 'Rewards'], ['donate', 'donate', 'Donate'], ['training', 'training', 'Training'], ['performance', 'performance', 'Performance'], ['notifications', 'notifications', 'Alerts'], ['cal', 'mine', 'Calendar'], ['profile', 'profile', 'Profile'], ['earnings', 'earnings', 'Earnings'], ['safety', 'safety', 'Report'], ['documents', 'documents', 'Documents'], ['support', 'support', 'Support']],
+  guest: [['new', 'new', 'Book'], ['mine', 'mine', 'My bookings'], ['referrals', 'referrals', 'Refer & Earn'], ['profile', 'profile', 'Profile'], ['help', 'help', 'Help'], ['login', 'login', 'Log in'], ['register', 'register', 'Create account']],
+  patient: [['new', 'new', 'Book'], ['mine', 'mine', 'My bookings'], ['referrals', 'referrals', 'Refer & Earn'], ['emergency', 'emergency', 'Emergency'], ['donate', 'donate', 'Donate'], ['profile', 'profile', 'Profile'], ['visit', 'visit', 'Visit'], ['notifications', 'notifications', 'Alerts'], ['family', 'family', 'Family'], ['safety', 'safety', 'Report'], ['documents', 'documents', 'Documents'], ['help', 'help', 'Help']],
+  helper: [['jobs', 'jobs', 'Jobs'], ['mine', 'mine', 'My jobs'], ['referrals', 'referrals', 'Refer & Earn'], ['visit', 'visit', 'Visit'], ['donate', 'donate', 'Donate'], ['training', 'training', 'Training'], ['performance', 'performance', 'Performance'], ['notifications', 'notifications', 'Alerts'], ['cal', 'mine', 'Calendar'], ['profile', 'profile', 'Profile'], ['earnings', 'earnings', 'Earnings'], ['safety', 'safety', 'Report'], ['documents', 'documents', 'Documents'], ['support', 'support', 'Support']],
 };
 
 function AccountDeletion({ user, notify, onDeleted }) {
@@ -1900,7 +1900,9 @@ function Root() {
           )}
           {user && cur === 'notifications' && <NotificationCentre notify={notify} />}
           {role === 'helper' && cur === 'visit' && <BookingOperations notify={notify} isAssoc />}
-          {['patient','helper'].includes(role) && cur === 'referrals' && <ReferralCentre notify={notify} mode="rewards" />}
+          {cur === 'referrals' && (['patient','helper'].includes(role)
+            ? <ReferralCentre notify={notify} mode="rewards" />
+            : <LoginPrompt onLogin={() => openAuth('login')} onRegister={() => openAuth('register')} />)}
           {['patient','helper'].includes(role) && cur === 'donate' && <ReferralCentre notify={notify} mode="donate" />}
           {role === 'helper' && cur === 'support' && <SupportCentre notify={notify} />}
           {role === 'helper' && cur === 'documents' && <DocumentVault notify={notify} />}
