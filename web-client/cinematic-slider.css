@@ -13,8 +13,11 @@
 .slider .slides{
   position:relative;
   width:100%;
-  height:clamp(320px,58vh,640px)!important;
-  min-height:280px!important;
+  height:100vh!important;
+  height:100dvh!important;
+  min-height:100vh!important;
+  min-height:100dvh!important;
+  max-height:none!important;
   overflow:hidden;
 }
 .slider .slide{
@@ -157,9 +160,11 @@
 
 @media (max-width:640px){
   .slider .slides{
-    height:auto!important;
-    min-height:240px!important;
-    aspect-ratio:16 / 11!important;
+    height:100vh!important;
+    height:100dvh!important;
+    min-height:100vh!important;
+    min-height:100dvh!important;
+    aspect-ratio:auto!important;
     max-height:none!important;
   }
   .slider .slide{align-items:flex-end}
@@ -171,8 +176,8 @@
     transform:scale(1.02)!important;
   }
   .slider .slide.is-active .slide-bg{transform:scale(1.08)!important}
-  .slider .slide .wrap{padding:20px 16px 44px!important}
-  .slider .slide-title{font-size:clamp(1.4rem,6.5vw,2rem)!important}
+  .slider .slide .wrap{padding:20px 16px 52px!important}
+  .slider .slide-title{font-size:clamp(1.45rem,6.8vw,2.1rem)!important}
   .slider .slide-caption{font-size:.95rem!important;margin-top:10px!important}
   .slider .slider-btn{display:none!important}
   .slider .slide::after{opacity:.35}

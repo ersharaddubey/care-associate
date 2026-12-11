@@ -362,13 +362,39 @@
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const pause = root.querySelector('.slider-pause');
       let paused = false;
-      const restart = () => { clearInterval(root._timer); if (!reduce && !paused && slides.length > 1) root._timer = setInterval(() => { if (!root.matches(':hover') && !root.contains(document.activeElement)) show(i + 1); }, 7000); };
-      if (pause) pause.addEventListener('click', () => { paused = !paused; pause.setAttribute('aria-pressed', String(paused)); pause.textContent = paused ? 'Play' : 'Pause'; pause.setAttribute('aria-label', paused ? 'Resume automatic slides' : 'Pause automatic slides'); restart(); });
-      root.querySelector('.prev').onclick = () => { show(i - 1); restart(); };
-      root.querySelector('.next').onclick = () => { show(i + 1); restart(); };
+      // Autoplay always runs unless the user presses Pause (hover no longer stops it).
+      const restart = () => {
+        clearInterval(root._timer);
+        if (!reduce && !paused && slides.length > 1) {
+          root._timer = setInterval(() => show(i + 1), 5500);
+        }
+      };
+      if (pause) {
+        pause.onclick = () => {
+          paused = !paused;
+          pause.setAttribute('aria-pressed', String(paused));
+          pause.textContent = paused ? 'Play' : 'Pause';
+          pause.setAttribute('aria-label', paused ? 'Resume automatic slides' : 'Pause automatic slides');
+          restart();
+        };
+      }
+      const prev = root.querySelector('.prev');
+      const next = root.querySelector('.next');
+      if (prev) prev.onclick = () => { show(i - 1); restart(); };
+      if (next) next.onclick = () => { show(i + 1); restart(); };
       let x0 = null;
       root.ontouchstart = (e) => { x0 = e.touches[0].clientX; };
-      root.ontouchend = (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) { show(i + (dx < 0 ? 1 : -1)); restart(); } x0 = null; };
+      root.ontouchend = (e) => {
+        if (x0 === null) return;
+        const dx = e.changedTouches[0].clientX - x0;
+        if (Math.abs(dx) > 40) { show(i + (dx < 0 ? 1 : -1)); restart(); }
+        x0 = null;
+      };
+      // Keep autoplay running when tab is visible
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) clearInterval(root._timer);
+        else restart();
+      });
       show(0); restart();
     }
 

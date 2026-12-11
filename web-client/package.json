@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "build": "bash build.sh",
-    "render": "node tools/render-pages.mjs"
+    "render": "node tools/render-pages.mjs",
+    "check:slider": "node tools/check-slider.mjs",
+    "test": "npm run check:slider"
   },
   "dependencies": {
     "node-html-parser": "^6.1.13",
