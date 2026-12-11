@@ -331,8 +331,9 @@
 
     function initSlider(root) {
       if (root._timer) clearInterval(root._timer);
+      root.classList.add('cinematic');
       const slides = [...root.querySelectorAll('.slide')];
-      slides.forEach((slide) => { if (slide.dataset.image && !slide.querySelector('.slide-bg')) { const bg = document.createElement('img'); bg.className = 'slide-bg'; bg.alt = ''; bg.setAttribute('aria-hidden', 'true'); bg.src = assetUrl(slide.dataset.image); slide.prepend(bg); } });
+      slides.forEach((slide) => { if (slide.dataset.image && !slide.querySelector('.slide-bg')) { const bg = document.createElement('img'); bg.className = 'slide-bg'; bg.alt = ''; bg.setAttribute('aria-hidden', 'true'); bg.decoding = 'async'; bg.src = assetUrl(slide.dataset.image); slide.prepend(bg); } });
       const dots = root.querySelector('.slider-dots');
       dots.textContent = '';
       root.hidden = slides.length === 0;
@@ -343,6 +344,17 @@
         slides.forEach((s, k) => s.classList.toggle('is-active', k === i));
         [...dots.children].forEach((d, k) => d.setAttribute('aria-current', k === i ? 'true' : 'false'));
       };
+      if (!root._cineSpotBound) {
+        root._cineSpotBound = true;
+        const move = (e) => {
+          const r = root.getBoundingClientRect();
+          const x = ((e.clientX - r.left) / Math.max(r.width, 1)) * 100;
+          const y = ((e.clientY - r.top) / Math.max(r.height, 1)) * 100;
+          root.style.setProperty('--spot-x', x.toFixed(2) + '%');
+          root.style.setProperty('--spot-y', y.toFixed(2) + '%');
+        };
+        root.addEventListener('pointermove', move, { passive: true });
+      }
       slides.forEach((_, k) => {
         const d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Go to slide ' + (k + 1));
         d.addEventListener('click', () => { show(k); restart(); }); dots.append(d);
@@ -350,7 +362,7 @@
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const pause = root.querySelector('.slider-pause');
       let paused = false;
-      const restart = () => { clearInterval(root._timer); if (!reduce && !paused && slides.length > 1) root._timer = setInterval(() => { if (!root.matches(':hover') && !root.contains(document.activeElement)) show(i + 1); }, 6000); };
+      const restart = () => { clearInterval(root._timer); if (!reduce && !paused && slides.length > 1) root._timer = setInterval(() => { if (!root.matches(':hover') && !root.contains(document.activeElement)) show(i + 1); }, 7000); };
       if (pause) pause.addEventListener('click', () => { paused = !paused; pause.setAttribute('aria-pressed', String(paused)); pause.textContent = paused ? 'Play' : 'Pause'; pause.setAttribute('aria-label', paused ? 'Resume automatic slides' : 'Pause automatic slides'); restart(); });
       root.querySelector('.prev').onclick = () => { show(i - 1); restart(); };
       root.querySelector('.next').onclick = () => { show(i + 1); restart(); };
