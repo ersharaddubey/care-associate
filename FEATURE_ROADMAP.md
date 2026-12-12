@@ -4,7 +4,7 @@ This roadmap separates implemented workflows from planned work. A UI screen is n
 
 **Color / background / theme combination remains unchanged** — all UI work must preserve the existing soft-glass theme, palette and visual language.
 
-**Auth (Dec 2026):** **Firebase Phone Authentication (SMS OTP)** is available on Android native builds as a primary login/register path. **Email OTP** remains supported. Password remains optional. Server verifies Firebase ID tokens via Firebase Admin.
+**Auth (Dec 2026):** **Email OTP** is the single verification method (Firebase phone OTP was removed). Password login is supported after registration.
 
 ## Current implemented foundation
 
@@ -38,9 +38,9 @@ These items are ordered for maximum drop-off reduction and speed. Implement in s
 - [x] Stronger “Continue with this number” after guest emergency success (pre-fills phone on register)
 - [x] Forgot password path stays short and clear (Email OTP based)
 - [x] Never block Help / 112 / support call behind login (already visible on emergency + help)
-- [x] Firebase Phone OTP (Android) — client `@react-native-firebase/auth` + server `POST /api/auth/phone/firebase`
+- [x] Firebase Phone OTP — removed; Email OTP is the only login/verification method
 - [ ] WhatsApp OTP — not planned
-- [x] Email OTP still supported as alternate channel
+- [x] Email OTP is the primary channel
 
 ### Phase UX-B — Book flow + Active visit
 
