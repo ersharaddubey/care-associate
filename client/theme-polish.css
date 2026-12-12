@@ -249,62 +249,127 @@ html body :is(#guest-emergency-form, .callback-form, .hospital-finder, .booking)
 }
 
 /* ==========================================================================
-   50 / 50 layout — Price calculator  |  Find a covered hospital
+   Form panels — text + "use" on the left, form / calculator card on the right
+   (ambulance request, price calculator, hospital finder, hospital request, callback)
    ========================================================================== */
-.split-50 {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(20px, 3vw, 36px);
-  align-items: start;
-  margin-top: 34px;
+.form-panel {
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  gap: clamp(24px, 4vw, 52px);
+  align-items: center;
+  margin: 0 0 28px;
 }
-.split-col { min-width: 0; }
+.form-panel:last-child { margin-bottom: 0; }
+#guest-request { margin-top: 20px; }
+#price-calculator-panel { margin-top: 34px; }
 
-/* Both columns: same card look, full column width */
-.split-50 .price-calc,
-.split-50 .hospital-finder,
-.split-50 .hospital-request {
-  max-width: none;
+.form-panel-info { min-width: 0; }
+.form-panel-info .eyebrow { display: block; margin-bottom: 10px; }
+.form-panel-info h2 { margin: 0 0 12px; }
+.form-panel-info > p { margin: 0 0 18px; color: var(--muted); font-size: 1.05rem; line-height: 1.6; }
+.form-panel-info > p.callback-note { margin: 16px 0 0; font-size: .95rem; }
+
+/* tick list */
+.form-checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 11px; }
+.form-checks li {
+  position: relative;
+  padding-left: 32px;
+  color: var(--ink);
+  font-weight: 550;
+  line-height: 1.45;
+}
+.form-checks li::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 1px;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: var(--teal-soft)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231A66B8' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E")
+    center / 13px no-repeat;
+}
+
+/* right-hand card (same for every form / calculator) */
+.form-panel > :is(.callback-form, .price-calc, .hospital-finder, .hospital-request) {
+  min-width: 0;
   width: 100%;
+  max-width: none;
   margin: 0;
   box-sizing: border-box;
+  padding: clamp(20px, 2.6vw, 28px);
   background: #fff;
   border: 1px solid var(--line);
-  border-radius: 20px;
-  box-shadow: var(--shadow);
-  padding: clamp(20px, 2.6vw, 30px);
+  border-radius: 18px;
+  box-shadow: var(--shadow-sm);
 }
-.split-50 .hospital-request { margin-top: 20px; }
-
-.split-head { margin: 0 0 16px; }
-.split-head .eyebrow { display: block; margin-bottom: 6px; }
-.split-title { margin: 0 0 6px; font-size: 1.3rem; color: var(--navy); }
-.split-head p { margin: 0; color: var(--muted); }
-.split-50 .price-calc > h3 { margin-bottom: 16px; }
-.split-50 .price-note { margin-top: 14px; }
-
-/* Calculator fields: single column inside the half-width card */
-.split-50 .calc-form { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.split-50 .calc-field { min-width: 0; }
-.split-50 .calc-field select,
-.split-50 .calc-field input { max-width: 100%; box-sizing: border-box; }
-/* full-width rows; Hours + Start time share a row */
-.split-50 .calc-form > .calc-field { grid-column: 1 / -1; }
-.split-50 .calc-form > #calcHoursWrap,
-.split-50 .calc-form > #calcStartWrap { grid-column: auto; }
-
-/* Hospital finder: tidy chips + search row */
-.split-50 .city-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
-.split-50 .hospital-search-row { display: flex; flex-wrap: wrap; gap: 10px; }
-.split-50 .hospital-search-row input { flex: 1 1 180px; }
-.split-50 .hospital-request .callback-form { gap: 8px; padding: 0; border: 0; background: transparent; box-shadow: none; }
-.split-50 .hospital-request .callback-form .btn { justify-self: stretch; width: 100%; justify-content: center; min-height: 50px; }
-
-@media (max-width: 900px) {
-  .split-50 { grid-template-columns: minmax(0, 1fr); }
+.form-panel > .hospital-request > .callback-form {
+  padding: 0; border: 0; background: transparent; box-shadow: none; margin: 0;
 }
-@media (max-width: 480px) {
-  .split-50 .calc-form { grid-template-columns: minmax(0, 1fr); }
-  .split-50 .calc-form > #calcHoursWrap,
-  .split-50 .calc-form > #calcStartWrap { grid-column: 1 / -1; }
+
+/* tight label -> input spacing (was far too airy) */
+html body .form-panel .callback-form,
+html body .form-panel .hospital-request .callback-form {
+  display: grid;
+  gap: 6px;
 }
+html body .form-panel .callback-form > label,
+html body .form-panel .gf > label,
+html body .form-panel .calc-field > label,
+html body .form-panel .hospital-finder > label {
+  margin: 0;
+  color: var(--ink);
+  font-size: .92rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+html body .form-panel .callback-form > label:not(:first-child) { margin-top: 10px; }
+html body .form-panel .callback-form > .btn,
+html body .form-panel .callback-form > button[type=submit] {
+  width: 100%;
+  justify-self: stretch;
+  justify-content: center;
+  min-height: 50px;
+  margin-top: 12px;
+}
+.form-panel .callback-form > p:empty { display: none; }
+.form-panel .callback-form > p { margin: 4px 0 0; }
+
+/* ambulance form: two columns of labelled fields */
+html body .form-panel #guest-emergency-form {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 16px;
+}
+#guest-emergency-form .gf { display: grid; gap: 6px; min-width: 0; align-content: start; }
+html body .form-panel #guest-emergency-form > .gf { grid-column: auto; }
+html body .form-panel #guest-emergency-form > .gf.full,
+html body .form-panel #guest-emergency-form > .btn,
+html body .form-panel #guest-emergency-form > p { grid-column: 1 / -1; }
+#guest-emergency-form > .btn { margin-top: 4px; }
+
+/* calculator inside the card */
+.form-panel .price-calc > h3 { display: none; }
+.form-panel .calc-form { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.form-panel .calc-field { min-width: 0; display: grid; gap: 6px; }
+.form-panel .calc-field select,
+.form-panel .calc-field input { max-width: 100%; box-sizing: border-box; }
+.form-panel .calc-form > .calc-field { grid-column: 1 / -1; }
+.form-panel .calc-form > #calcHoursWrap,
+.form-panel .calc-form > #calcStartWrap { grid-column: auto; }
+
+/* finder */
+.form-panel .city-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 14px; }
+.form-panel .hospital-search-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.form-panel .hospital-search-row input { flex: 1 1 180px; }
+.form-panel #hospitalResults { margin: 14px 0 0; }
+
+@media (max-width: 700px) {
+  .form-panel { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  html body .form-panel #guest-emergency-form { grid-template-columns: minmax(0, 1fr); }
+  .form-panel .calc-form { grid-template-columns: minmax(0, 1fr); }
+  .form-panel .calc-form > #calcHoursWrap,
+  .form-panel .calc-form > #calcStartWrap { grid-column: 1 / -1; }
+}
+
+.form-panel .coupon-row { display: flex; flex-wrap: wrap; gap: 10px; min-width: 0; }
+.form-panel .coupon-row input { flex: 1 1 160px; min-width: 0; }
+.form-panel .coupon-row .btn { flex: 0 0 auto; }
+.form-panel .calc-coupon, .form-panel .coupon-help, .form-panel .coupon-status { min-width: 0; overflow-wrap: anywhere; }
