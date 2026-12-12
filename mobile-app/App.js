@@ -632,7 +632,7 @@ function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
             </>}
           </>
           <View style={s.authView4}>
-            <Btn title={busy?'Please wait...':mode==='login'?(loginViaOtp?(otpSent?'Verify & sign in':(Send email code)):'Sign in'):mode==='reset'?(resetVerified?'Update password':otpSent?'Verify email code':'Send password reset code'):(otpSent?'Verify & create account':(Send verification code))} disabled={busy} onPress={submit}/>
+            <Btn title={busy?'Please wait...':mode==='login'?(loginViaOtp?(otpSent?'Verify & sign in':('Send email code')):'Sign in'):mode==='reset'?(resetVerified?'Update password':otpSent?'Verify email code':'Send password reset code'):(otpSent?'Verify & create account':('Send verification code'))} disabled={busy} onPress={submit}/>
             {mode==='login'&&<Btn kind="alt" title="Forgot password?" onPress={()=>switchMode('reset')}/>}
             <Btn kind="alt" title={otpSent&&mode!=='login'?'Use a different email':mode==='login'?'New here? Create an account':mode==='reset'?'Back to sign in':'Already registered? Sign in'} onPress={otpSent&&mode!=='login'?()=>{setOtpSent(false);setOtp('');setResetVerified(false);setResetToken('');}:()=>switchMode(mode==='login'?'register':'login')}/>
           </View>
