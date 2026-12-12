@@ -180,7 +180,9 @@ function tagRegion(el, scope, pageId, counters) {
       const onlyIcons = kids.every((k) => k.tagName === 'SVG');
       if (TEXT_TAGS.has(tag) && textNodes.length === 1 && onlyIcons && !/^\d{1,3}$/.test(textNodes[0].text.trim())) {
         const n = (counters[scope] = (counters[scope] || 0) + 1);
-        const key = `${scope}.${n}`;
+        // data-cms-key pins a key so saved CMS edits survive an element being moved
+        const key = `${scope}.${child.getAttribute('data-cms-key') || n}`;
+        child.removeAttribute('data-cms-key');
         child.setAttribute('data-cms', key);
         const text = textNodes[0].text.trim();
         content.fields[key] = { page: pageId, tag: tag.toLowerCase(), text };
