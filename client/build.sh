@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Builds the whole website (public pages + /dashboard + /admin) into <repo>/dist
-# Vercel runs:  bash web-client/build.sh   with output directory "dist"  (settings live in the Vercel project)
+# Vercel runs:  bash client/build.sh   with output directory "dist"  (settings live in the Vercel project)
 set -euo pipefail
 cd "$(dirname "$0")"
 ROOT="$(cd .. && pwd)"

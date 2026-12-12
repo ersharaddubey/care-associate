@@ -83,5 +83,5 @@ for (const [label, ok] of seoChecks) {
   if (!ok) process.exitCode = 1;
 }
 const companyFilled = /class="footer-company"/.test(home);
-console.log(companyFilled ? 'INFO footer shows company details' : 'WARN footer company name/address/registration are empty: fill web-client/site.config.json');
+console.log(companyFilled ? 'INFO footer shows company details' : 'WARN footer company name/address/registration are empty: fill client/site.config.json');
 if (!process.exitCode) console.log('Build audit passed: shared pages, ambulance copy, navigation and homepage checks are consistent.');

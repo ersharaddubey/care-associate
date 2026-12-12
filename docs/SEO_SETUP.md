@@ -1,6 +1,6 @@
 # SEO and company details setup
 
-All settings live in `web-client/site.config.json`. After editing, run `bash web-client/build.sh` (Vercel does this on deploy).
+All settings live in `client/site.config.json`. After editing, run `bash client/build.sh` (Vercel does this on deploy).
 `robots.txt`, `sitemap.xml`, canonical tags, social tags and structured data are generated automatically.
 
 ## 1. Fill in company details (needed before launch)

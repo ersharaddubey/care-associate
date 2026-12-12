@@ -2,9 +2,9 @@
 
 ## Infra / security fixes (Dec 2026 audit)
 
-- Generated missing `web-client/og-image.png`.
-- Added `package-lock.json` for `web-client`, `server`, and `mobile-app` (CI `npm ci` now works).
-- Synced legal pages from `docs/` → `web-client/` (and templates).
+- Generated missing `client/og-image.png`.
+- Added `package-lock.json` for `client`, `server`, and `mobile-app` (CI `npm ci` now works).
+- Synced legal pages from `docs/` → `client/` (and templates).
 - Admin staff: unmapped `/api/admin/*` routes now **deny** by default (previously defaulted to `dashboard`).
 - Cashfree webhook: reject timestamps older than 10 minutes (replay protection).
 - Auth rate limits key on phone/email + IP when the body supplies them (less false blocking behind NAT).
@@ -104,7 +104,7 @@ Status of the 64 points from the review: **28 done, 8 partly done, 28 pending** 
 - "Safety" ka naam ab "Safety / Complaint". Website nav me bhi.
 - "Hospital visit checklist" sirf tab dikhta hai jab koi booking accepted / on_the_way / ongoing ho (`GET /api/bookings/mine` se).
 - Rewards aur Donate drawer me "Aur" ke neeche (band rehta hai, tap karke khulta hai).
-- Website (`web-client`): sirf naam badle (Safety / Complaint, Help, Hospital visit checklist). Bell, Emergency button aur groups website me abhi nahi daale.
+- Website (`client`): sirf naam badle (Safety / Complaint, Help, Hospital visit checklist). Bell, Emergency button aur groups website me abhi nahi daale.
 - Server me koi badlaav nahi.
 
 ## Is version me kya badla (sign-up, 5 points)
@@ -129,12 +129,12 @@ Web dashboard and API only (the mobile app still uses its own menu).
 | # | Change | Where |
 | --- | --- | --- |
 | 43 | Associate day one = Jobs, My jobs, Profile, Support; Documents/Training/Earnings unlock later | `server/tabs.js` |
-| 44 | Training hides when complete and moves into Performance | `server/tabs.js`, `web-client/src/main.jsx`, `associate-tools.jsx` |
+| 44 | Training hides when complete and moves into Performance | `server/tabs.js`, `client/src/main.jsx`, `associate-tools.jsx` |
 | 45 | Earnings shows commission % and ₹ per booking (from `PLATFORM_COMMISSION_BPS`) | `server/phase4.js`, `associate-tools.jsx` |
 | 46 | Accept checklist with reasons | `server/eligibility.js`, `GET /api/bookings/:id/eligibility` |
 | 47 | "Availability" with a simple toggle | `associate-tools.jsx` |
 | 48 | Payout explainer (manual UPI transfer) | `associate-tools.jsx`, `PAYOUT_SCHEDULE_NOTE` |
-| 49 | Admin menu groups | `web-client/src/main.jsx` |
+| 49 | Admin menu groups | `client/src/main.jsx` |
 | 50 | "Aaj kya karna hai" card | `server/adminTools.js`, `admin-tools.jsx` |
 | 51 | View as | `GET /api/admin/users/view-as`, `main.jsx` |
 | 52 | Role templates (Support / Finance staff) | `server/adminRoles.js` |

@@ -26,7 +26,7 @@ const layout = read('templates/layout.html');
 const slideDefaults = JSON.parse(read('tools/slides.defaults.json'));
 // API server that stores the editable content (same server the dashboard talks to)
 const API_URL = (process.env.VITE_API_URL || 'https://server-beryl-three-35.vercel.app').replace(/\/$/, '');
-// Site-wide SEO / company settings (edit web-client/site.config.json; SITE_URL env overrides the domain)
+// Site-wide SEO / company settings (edit client/site.config.json; SITE_URL env overrides the domain)
 const cfg = JSON.parse(read('site.config.json'));
 const SITE = (process.env.SITE_URL || cfg.siteUrl).replace(/\/$/, '');
 const LEGAL = new Set(['privacy-policy', 'terms', 'refund-cancellation']);
