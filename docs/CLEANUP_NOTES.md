@@ -27,7 +27,8 @@ One value: `apiUrl` in `client/site.config.json` (override with `VITE_API_URL`).
 Donate / rewards / referrals / foundation / community-support / features pages (`client/templates/_deferred/`), hero slider, company panel (`ENABLE_COMPANY_PANEL=1`), extra dashboard pages, Firebase phone OTP (removed).
 
 ## Known debt
-- `mobile-app/App.js` (~2400 lines) and `server/index.js` (~1300 lines) should be split.
+- `client/global.css` is still one large layered file (~2400 lines, ~380 `!important`); consolidate page by page.
+- `mobile-app/App.js` (~2700 lines) and `server/index.js` (~1300 lines) should be split.
 - `server/tabs.js`, `eligibility.js`, `adminRoles.js`, `adminTools.js` are loaded with `optionalRequire` in `server/index.js` but are not in the repo.
 - `docs/UPDATE_NOTES.md` still lists items that point to files that do not exist (`server/tabs.js`, `associate-tools.jsx`).
 - Workflows: `mobile-app-check.yml` was merged into `mobile-check.yml`; server tests run only in `server-check.yml`.
