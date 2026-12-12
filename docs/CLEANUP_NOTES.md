@@ -13,13 +13,21 @@
 - `mobile-app/Phase3.js` - imported by `App.js` (chat/ETA tools).
 - `mobile-app/google-services.json` - required for FCM; restrict the API key by package name + SHA-1.
 - `server/tests/*`.
-- Generated pages (`client/pages/**`, `home.html`, legal `*.html`) - rebuilt by `render-pages.mjs`; committed on purpose.
+
+## Generated files (not committed)
+`client/home.html`, `client/index.html`, `client/content.default.json`, `client/pages/**` and the legal `client/*.html` are produced by `client/tools/render-pages.mjs` on every build (`bash client/build.sh`) and are git-ignored. Run `npm run render` in `client/` to produce them locally.
 
 ## Legal pages
-Canonical copies: `docs/privacy-policy.html`, `docs/terms.html`, `docs/refund-cancellation.html`. Copies under `client/` are generated from `client/templates/pages/`.
+Single source: `client/templates/pages/{privacy-policy,terms,refund-cancellation}.html`. The old standalone copies in `docs/` were older (30 Nov vs 4 Dec) and were removed. `docs/delete-account.html` is kept as-is.
+
+## API URL
+One value: `apiUrl` in `client/site.config.json` (override with `VITE_API_URL`). Mobile: `expo.extra.apiUrl` in `mobile-app/app.json`. The only other copy is the `connect-src` entry of the Content-Security-Policy in `vercel.json` (JSON cannot read config), so change it there too when the API moves.
+
+## Deferred (Dec 2026)
+Donate / rewards / referrals / foundation / community-support / features pages (`client/templates/_deferred/`), hero slider, company panel (`ENABLE_COMPANY_PANEL=1`), extra dashboard pages, Firebase phone OTP (removed).
 
 ## Known debt
 - `mobile-app/App.js` (~2400 lines) and `server/index.js` (~1300 lines) should be split.
-- `server/tabs.js` is referenced by `server/index.js` and docs but is not in the repo (loaded via `optionalRequire`).
+- `server/tabs.js`, `eligibility.js`, `adminRoles.js`, `adminTools.js` are loaded with `optionalRequire` in `server/index.js` but are not in the repo.
 - `docs/UPDATE_NOTES.md` still lists items that point to files that do not exist (`server/tabs.js`, `associate-tools.jsx`).
-- `.github/workflows/mobile-app-check.yml` and `mobile-check.yml` overlap; consider merging.
+- Workflows: `mobile-app-check.yml` was merged into `mobile-check.yml`; server tests run only in `server-check.yml`.

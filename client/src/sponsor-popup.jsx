@@ -1,5 +1,5 @@
 import React,{useEffect,useState} from 'react';
-const API=import.meta.env.VITE_API_URL||'https://server-beryl-three-35.vercel.app';
+const API=import.meta.env.VITE_API_URL||'';
 export default function SponsorPopup({ids}){
  const [items,setItems]=useState([]),[closed,setClosed]=useState('');
  useEffect(()=>{if(ids.length)fetch(API.replace(/\/(api)?\/?$/,'')+'/api/sponsors').then(r=>r.json()).then(d=>setItems(d.items||[])).catch(()=>{})},[ids.length]);

@@ -3,6 +3,8 @@
 # Vercel runs:  bash client/build.sh   with output directory "dist"  (settings live in the Vercel project)
 set -euo pipefail
 cd "$(dirname "$0")"
+# One API URL for everything: client/site.config.json "apiUrl" (override with VITE_API_URL).
+export VITE_API_URL="${VITE_API_URL:-$(node -p "JSON.parse(require('fs').readFileSync('site.config.json','utf8')).apiUrl")}"
 ROOT="$(cd .. && pwd)"
 DIST="$ROOT/dist"
 
@@ -19,8 +21,7 @@ cp privacy-policy.html terms.html refund-cancellation.html "$DIST/"
 cp content.default.json "$DIST/content.json"
 cp -R assets "$DIST/assets"
 
-VITE_API_URL="${VITE_API_URL:-https://server-beryl-three-35.vercel.app}" \
-  npx vite build --base=/dashboard/ --outDir "$DIST/dashboard" --emptyOutDir
+npx vite build --base=/dashboard/ --outDir "$DIST/dashboard" --emptyOutDir
 
 # /admin is the same app, opened in admin-console mode (admin sign-in + website content editor)
 mkdir -p "$DIST/admin"

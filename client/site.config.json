@@ -1,5 +1,6 @@
 {
   "siteUrl": "https://careassociate.in",
+  "apiUrl": "https://server-beryl-three-35.vercel.app",
   "brandName": "Care Associate",
   "ogImage": "/og-image.png",
   "googleSiteVerification": "",
@@ -33,7 +34,10 @@
       }
     ],
     "registrations": [
-      { "label": "LLP", "value": "Somyalaya LLP" }
+      {
+        "label": "LLP",
+        "value": "Somyalaya LLP"
+      }
     ]
   },
   "social": []

@@ -19,8 +19,8 @@ import { CFEnvironment, CFSession } from 'cashfree-pg-api-contract';
 // Configure the deployed HTTPS backend with EXPO_PUBLIC_API_URL at build time,
 // or set expo.extra.apiUrl in app.json. Local Metro/emulator fallback is for development only.
 const API_OVERRIDE = String(process.env.EXPO_PUBLIC_API_URL || Constants.expoConfig?.extra?.apiUrl || '').trim().replace(/\/+$/, '');
-// Expo Go should use the deployed API by default; use EXPO_PUBLIC_API_URL to opt into a local server.
-const API_URL = API_OVERRIDE || 'https://server-beryl-three-35.vercel.app';
+// The deployed API URL lives in app.json (expo.extra.apiUrl); EXPO_PUBLIC_API_URL overrides it for local servers.
+const API_URL = API_OVERRIDE;
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({ shouldPlaySound: true, shouldSetBadge: false, shouldShowBanner: true, shouldShowList: true }),

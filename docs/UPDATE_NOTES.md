@@ -1,5 +1,7 @@
 # Update notes
 
+> Historical log. Some entries mention files that are not in the repo (`server/tabs.js`, `associate-tools.jsx`); see `docs/CLEANUP_NOTES.md` for the current state.
+
 ## Infra / security fixes (Dec 2026 audit)
 
 - Generated missing `client/og-image.png`.

@@ -17,7 +17,7 @@
       });
     });
     const cityInput=document.getElementById('hospitalCity'), hospitalButton=document.getElementById('findHospitals'), hospitalResults=document.getElementById('hospitalResults'), hospitalSearch=document.getElementById('hospitalSearch'), hospitalSuggestions=document.getElementById('coveredHospitalNames');
-    const apiBase=(window.CA_API||'https://server-beryl-three-35.vercel.app').replace(/\/$/,'');
+    const apiBase=(window.CA_API||'').replace(/\/$/,'');
     if(cityInput&&hospitalButton&&hospitalResults){
       let coveredHospitals=[];
       const requestBox=document.getElementById('hospital-request');
