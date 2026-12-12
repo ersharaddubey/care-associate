@@ -3036,3 +3036,9 @@ button,input,textarea,select{font:inherit}
 .parity-note{margin:12px 0;padding:10px 14px;border-left:4px solid var(--blue);border-radius:8px;background:var(--sky);color:#18384d}
 .parity-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
 .parity-upi input{width:100%;box-sizing:border-box;border:1.5px solid #b7cfe2;border-radius:10px;padding:12px 14px;font:inherit;margin:8px 0 14px}
+
+/* Guest ambulance form: keep every field inside its card */
+#guest-emergency-form.ambulance-card{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:none!important;width:100%;box-sizing:border-box}
+#guest-emergency-form>*{grid-column:auto;min-width:0;width:100%;box-sizing:border-box}
+#guest-emergency-form>h3,#guest-emergency-form>p,#guest-emergency-form>div,#guest-emergency-form>label,#guest-emergency-form>textarea,#guest-emergency-form>button{grid-column:1/-1}
+@media(max-width:640px){#guest-emergency-form.ambulance-card{grid-template-columns:minmax(0,1fr)!important}}
