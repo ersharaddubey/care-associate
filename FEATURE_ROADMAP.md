@@ -56,18 +56,18 @@ These items are ordered for maximum drop-off reduction and speed. Implement in s
 - [x] Reschedule quick chips + fee/rules one line
 - [x] Cancel reason chips + refund status text for unpaid cancels
 
-### Phase UX-C — Emergency + Admin speed + SMS
+### Phase UX-C — Emergency + Admin speed + Email notices
 - One-tap from lock-screen widget / app shortcut (Android)
 - Pre-fill phone from device if permission given
 - Optional GPS pin for pickup (when location permission exists)
 - “Someone else is patient” — patient name ≠ contact phone, labeled clearly
 - [x] Duplicate-request guard — “You already sent one 2 min ago — call support or wait”
 - [x] ETA language — “Typical admin callback: 5–15 min” (honest range)
-- SMS template on status change (pending / called / confirmed)
-- Missed-call fallback — if user doesn’t answer admin, auto SMS with support number
+- [x] Email status notices on change (pending / called / confirmed / rejected) — no SMS
+- [x] Missed-call style fallback — “called” email includes support number
 - Guest ambulance queue sorted by newest, with Click-to-call
 - Status in one tap — Called / Confirmed / Rejected
-- Auto-SMS when status changes (same as patient SMS)
+- [x] Auto-email when admin status changes (same templates as patient email)
 - Duplicate phone highlight if same number spam-requests
 - City filter default to high-volume cities
 - Same guest emergency on website header/home (not only app)
