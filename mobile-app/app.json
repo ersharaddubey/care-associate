@@ -79,7 +79,9 @@
           "color": "#6F4FD6",
           "enableRemoteNotifications": true
         }
-      ]
+      ],
+      "@react-native-firebase/app",
+      "@react-native-firebase/auth"
     ],
     "extra": {
       "apiUrl": "https://server-beryl-three-35.vercel.app",

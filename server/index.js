@@ -11,6 +11,7 @@ const crypto = require('crypto');
 const { User, Booking, PrivateDocument, Referral, DonationCoupon, Notification, RewardWithdrawal, CallbackRequest, Review } = require('./models');
 const { buildPublicStats, limits: publicStatsLimits } = require('./publicStats');
 const { mountEmailAuthRoutes } = require('./emailAuth');
+const { mountPhoneAuthRoutes } = require('./phoneAuth');
 // These modules (tabs, adminRoles, eligibility, adminTools) are not in the repository. A missing file used to crash
 // the whole API (500 FUNCTION_INVOCATION_FAILED). Each one is now loaded if present, otherwise a safe fallback is used:
 // features that depend on a missing module are disabled (never silently allowed). Add the real file and it takes over.
@@ -202,7 +203,7 @@ const cleanText = (value, max) => String(value || '').trim().slice(0, max);
 const adminTokenDays = () => Math.min(2, Math.max(1, Math.floor(Number(process.env.ADMIN_TOKEN_DAYS) || 1)));
 const sign = (u) => jwt.sign({ id: u._id }, process.env.JWT_SECRET, { expiresIn: u.role === 'admin' ? `${adminTokenDays()}d` : '30d' });
 const pub = (u) => ({
-  id: u._id, name: u.name, phone: u.phone, role: u.role, adminPermissions:u.adminPermissions, city: u.city, address:u.address||'', hospitalCoverage:u.hospitalCoverage||[], verified: u.verified, isSuspended: !!u.isSuspended, ratingAverage: u.ratingAverage || 0, ratingCount: u.ratingCount || 0,
+  id: u._id, name: u.name, phone: u.phone, phoneVerified: !!u.phoneVerified, role: u.role, adminPermissions:u.adminPermissions, city: u.city, address:u.address||'', hospitalCoverage:u.hospitalCoverage||[], verified: u.verified, isSuspended: !!u.isSuspended, ratingAverage: u.ratingAverage || 0, ratingCount: u.ratingCount || 0,
   available: u.available !== false, leaveDates: u.leaveDates || [], referralCode: u.referralCode || '', permanentCouponCode: u.permanentCouponCode || '', referralRewardBalance: Number(u.referralRewardBalance || 0), couponCommissionBalance: Number(u.couponCommissionBalance || 0),
   email: u.email || '', emailVerified: !!u.emailVerified, upiId: u.upiId || '', aadhaarUploaded: !!u.aadhaarUploaded, aadhaarAt: u.aadhaarAt, language: u.language || 'en',
   needs: u.needs || [], uiMode: u.uiMode || 'full', onboarded: !!u.onboarded, visibleFeatures: visibleFeatures(u),
@@ -302,6 +303,7 @@ async function freeAssociates(city, start, end, hospitalName) {
 
 // ---------- Auth ----------
 mountEmailAuthRoutes(app, { sign, pub });
+mountPhoneAuthRoutes(app, { sign, pub, rateLimit, wrap });
 app.post('/api/auth/register', wrap(async (req, res) => {
   throw new Error('Password registration is disabled. Use email verification instead.');
 }));

@@ -15,7 +15,9 @@
     "react-native-svg": "15.16.0",
     "react-native-cashfree-pg-sdk": "^2.5.2",
     "cashfree-pg-api-contract": "2.2.0",
-    "expo-notifications": "~58.1.10"
+    "expo-notifications": "~58.1.10",
+    "@react-native-firebase/app": "^21.6.1",
+    "@react-native-firebase/auth": "^21.6.1"
   },
   "scripts": {
     "start": "expo start",
@@ -28,6 +30,8 @@
     "doctor": {
       "reactNativeDirectoryCheck": {
         "exclude": [
+          "@react-native-firebase/app",
+          "@react-native-firebase/auth",
           "react-native-cashfree-pg-sdk"
         ]
       }

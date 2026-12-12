@@ -12,6 +12,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import Constants from 'expo-constants';
 import * as Notifications from 'expo-notifications';
 import { BookingTools } from './Phase3';
+import { startPhoneOtp, confirmPhoneOtp, toE164India, tenDigit, isNativePhoneAuthAvailable, getPreferredAuth, setPreferredAuth } from './phoneAuth';
 import { CFPaymentGatewayService } from 'react-native-cashfree-pg-sdk';
 import { CFEnvironment, CFSession } from 'cashfree-pg-api-contract';
 
@@ -343,7 +344,15 @@ function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
   const [photo, setPhoto] = useState(null);
   const [busy, setBusy] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
-  const [loginViaOtp, setLoginViaOtp] = useState(true); // Email OTP is primary; password remains available
+  const [loginViaOtp, setLoginViaOtp] = useState(true); // OTP primary; channel is authChannel
+  const [authChannel, setAuthChannel] = useState('phone'); // phone | email — Firebase Phone Auth primary on Android
+  const [phoneConfirmation, setPhoneConfirmation] = useState(null);
+  const phoneAuthReady = isNativePhoneAuthAvailable();
+  useEffect(() => {
+    getPreferredAuth().then((m) => {
+      if (m === 'email' || m === 'phone') setAuthChannel(m);
+    }).catch(() => {});
+  }, []);
   useEffect(() => {
     if (initialMode !== 'register') return;
     (async () => {
@@ -388,14 +397,38 @@ function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
     try {
       setBusy(true);
 
-      // --- Login: password OR Email OTP ---
+      // --- Login: password OR Phone/Email OTP ---
       if (mode === 'login') {
         if (loginViaOtp) {
+          // Firebase Phone OTP (Android native build)
+          if (authChannel === 'phone') {
+            if (!otpSent) {
+              const phone = tenDigit(f.phone || f.loginId);
+              if (phone.length !== 10) return notify('Enter a valid 10-digit mobile number.', true);
+              const started = await startPhoneOtp(phone);
+              setPhoneConfirmation(started.confirmation);
+              setOtpSent(true);
+              setPreferredAuth('phone');
+              notify('SMS code sent to +91 ' + phone);
+              return;
+            }
+            if (!/^\d{6}$/.test(otp)) return notify('Enter the 6-digit SMS code.', true);
+            const verified = await confirmPhoneOtp(phoneConfirmation, otp);
+            const data = await api('/auth/phone/firebase', 'POST', {
+              idToken: verified.idToken,
+              purpose: 'login',
+              role: f.role,
+            });
+            await finishLogin(data);
+            return;
+          }
+          // Email OTP fallback
           const email = (f.email || f.loginId || '').trim().toLowerCase();
           if (!email || !email.includes('@')) return notify('Enter the email address for your account.', true);
           if (!otpSent) {
             const d = await api('/auth/email/request', 'POST', { email, purpose: 'login' });
             setOtpSent(true);
+            setPreferredAuth('email');
             notify(d.message || 'Verification code sent. Check your email (and spam folder).');
             return;
           }
@@ -440,17 +473,49 @@ function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
         return;
       }
 
-      // --- Register: email OTP + password (same as web-client) ---
-      if (!f.email.trim()) return notify('Enter your email address.', true);
+      // --- Register: Firebase Phone OTP (primary) or Email OTP ---
       if (!f.name.trim() || !f.phone.trim() || !f.city.trim()) return notify('Please fill in your name, mobile number and city.', true);
-      if (f.password.length < 8 || f.password.length > 72) return notify('Password must be 8 to 72 characters.', true);
-      if (f.password !== f.confirmPassword) return notify('Passwords do not match.', true);
+      if (tenDigit(f.phone).length !== 10) return notify('Enter a valid 10-digit mobile number.', true);
       if (isAssoc && !UPI_RE.test(f.upiId.trim())) return notify('Enter a valid UPI ID, for example name@bank', true);
       if (isAssoc && (!hospitalCoverage.length || hospitalCoverage.some(h => !h.hospital.trim() || !h.city.trim()))) return notify('Add the hospital name and city for every area you cover.', true);
       if (isAssoc && !photo) return notify('Please upload your masked Aadhaar card', true);
+
+      if (authChannel === 'phone') {
+        if (!otpSent) {
+          const started = await startPhoneOtp(f.phone);
+          setPhoneConfirmation(started.confirmation);
+          setOtpSent(true);
+          setPreferredAuth('phone');
+          notify('SMS code sent to +91 ' + tenDigit(f.phone));
+          return;
+        }
+        if (!/^\d{6}$/.test(otp)) return notify('Enter the 6-digit SMS code.', true);
+        const verified = await confirmPhoneOtp(phoneConfirmation, otp);
+        const data = await api('/auth/phone/firebase', 'POST', {
+          idToken: verified.idToken,
+          purpose: 'register',
+          name: f.name.trim(),
+          phone: tenDigit(f.phone),
+          city: f.city.trim(),
+          role: f.role,
+          email: (f.email || '').trim().toLowerCase() || undefined,
+          password: f.password || undefined,
+          upiId: f.upiId.trim(),
+          referralCode: f.referralCode.trim(),
+          hospitalCoverage: isAssoc ? hospitalCoverage : [],
+        });
+        await finishLogin(data);
+        return;
+      }
+
+      // Email OTP register (optional channel)
+      if (!f.email.trim()) return notify('Enter your email address.', true);
+      if (f.password.length < 8 || f.password.length > 72) return notify('Password must be 8 to 72 characters.', true);
+      if (f.password !== f.confirmPassword) return notify('Passwords do not match.', true);
       if (!otpSent) {
         const result = await api('/auth/email/request', 'POST', { email: f.email.trim().toLowerCase(), purpose: 'register' });
         setOtpSent(true);
+        setPreferredAuth('email');
         notify(result.message || 'Verification code sent to your email.');
         return;
       }
@@ -466,7 +531,7 @@ function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
 
   const switchMode = (next) => {
     const m = next || (mode === 'login' ? 'register' : 'login');
-    setMode(m); setOtpSent(false); setOtp(''); setResetVerified(false); setResetToken(''); setLoginViaOtp(false);
+    setMode(m); setOtpSent(false); setOtp(''); setResetVerified(false); setPhoneConfirmation(null); setResetToken(''); setLoginViaOtp(false);
   };
   const webLayout = Platform.OS === 'web';
   return (
@@ -495,7 +560,13 @@ function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
               </View>
               {mode==='register'&&(
                 <View style={{marginTop:10}}>
-                  <Text style={s.authText12}>OTHER OPTIONS</Text>
+                  <Text style={s.authText12}>VERIFY WITH</Text>
+                  <View style={[s.chips,s.authView3]}>
+                    <Chip label="Phone SMS" on={authChannel==='phone'} onPress={()=>{setAuthChannel('phone');setOtpSent(false);setOtp('');setPhoneConfirmation(null);}}/>
+                    <Chip label="Email code" on={authChannel==='email'} onPress={()=>{setAuthChannel('email');setOtpSent(false);setOtp('');setPhoneConfirmation(null);}}/>
+                  </View>
+                  {!phoneAuthReady && authChannel==='phone' && <Text style={[s.muted,{marginBottom:8}]}>Phone SMS needs native Android APK (not Expo Go).</Text>}
+                  <Text style={[s.authText12,{marginTop:10}]}>OTHER OPTIONS</Text>
                   <Text style={[s.muted,{marginBottom:8}]}>Sponsor and admin use separate web panels. After you sign in there, only that panel's features appear.</Text>
                   <View style={[s.chips,s.authView3]}>
                     <Chip label="Become a sponsor" on={false} onPress={()=>openExternal('https://careassociate.in/company/','Become a sponsor')}/>
@@ -513,16 +584,29 @@ function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
             </>}
             {mode==='login'&&<>
               <View style={[s.chips,s.authView3,{marginBottom:8}]}>
-                <Chip label="Email code" on={loginViaOtp} onPress={()=>{setLoginViaOtp(true);setOtpSent(false);setOtp('');}}/>
-                <Chip label="Password" on={!loginViaOtp} onPress={()=>{setLoginViaOtp(false);setOtpSent(false);setOtp('');}}/>
+                <Chip label="Phone SMS" on={loginViaOtp && authChannel==='phone'} onPress={()=>{setLoginViaOtp(true);setAuthChannel('phone');setOtpSent(false);setOtp('');setPhoneConfirmation(null);}}/>
+                <Chip label="Email code" on={loginViaOtp && authChannel==='email'} onPress={()=>{setLoginViaOtp(true);setAuthChannel('email');setOtpSent(false);setOtp('');setPhoneConfirmation(null);}}/>
+                <Chip label="Password" on={!loginViaOtp} onPress={()=>{setLoginViaOtp(false);setOtpSent(false);setOtp('');setPhoneConfirmation(null);}}/>
               </View>
+              {!phoneAuthReady && loginViaOtp && authChannel==='phone' && (
+                <Text style={[s.muted,{marginBottom:8}]}>Phone SMS needs a native Android build (Expo Go not supported). Use Email code until you install the dev/production APK.</Text>
+              )}
               {loginViaOtp ? (
+                authChannel === 'phone' ? (
+                <>
+                  <Text style={s.authText13}>MOBILE NUMBER</Text>
+                  <Input placeholder="10-digit mobile number" keyboardType="phone-pad" maxLength={13} value={f.phone||f.loginId} onChangeText={(v)=>{set('phone')(v);set('loginId')(v);}} editable={!otpSent}/>
+                  {otpSent && <><Text style={s.authText14}>SMS VERIFICATION CODE</Text><Input placeholder="Enter 6-digit SMS code" keyboardType="number-pad" maxLength={6} value={otp} onChangeText={setOtp}/></>}
+                  <Text style={[s.muted,{marginTop:6}]}>Firebase sends an SMS one-time code. No password needed.</Text>
+                </>
+                ) : (
                 <>
                   <Text style={s.authText13}>EMAIL ADDRESS</Text>
                   <Input placeholder="you@example.com" keyboardType="email-address" autoCapitalize="none" autoCorrect={false} value={f.email||f.loginId} onChangeText={(v)=>{set('email')(v);set('loginId')(v);}} editable={!otpSent}/>
                   {otpSent && <><Text style={s.authText14}>EMAIL VERIFICATION CODE</Text><Input placeholder="Enter 6-digit code" keyboardType="number-pad" maxLength={6} value={otp} onChangeText={setOtp}/></>}
                   <Text style={[s.muted,{marginTop:6}]}>We will send a one-time code to your registered email. No password needed.</Text>
                 </>
+                )
               ) : (
                 <>
                   <Text style={s.authText13}>EMAIL OR MOBILE NUMBER</Text>
@@ -566,7 +650,7 @@ function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
             </>}
           </>
           <View style={s.authView4}>
-            <Btn title={busy?'Please wait...':mode==='login'?(loginViaOtp?(otpSent?'Verify & sign in':'Send email code'):'Sign in'):mode==='reset'?(resetVerified?'Update password':otpSent?'Verify email code':'Send password reset code'):(otpSent?'Verify & create account':'Send verification code')} disabled={busy} onPress={submit}/>
+            <Btn title={busy?'Please wait...':mode==='login'?(loginViaOtp?(otpSent?'Verify & sign in':(authChannel==='phone'?'Send SMS code':'Send email code')):'Sign in'):mode==='reset'?(resetVerified?'Update password':otpSent?'Verify email code':'Send password reset code'):(otpSent?'Verify & create account':(authChannel==='phone'?'Send SMS code':'Send verification code'))} disabled={busy} onPress={submit}/>
             {mode==='login'&&<Btn kind="alt" title="Forgot password?" onPress={()=>switchMode('reset')}/>}
             <Btn kind="alt" title={otpSent&&mode!=='login'?'Use a different email':mode==='login'?'New here? Create an account':mode==='reset'?'Back to sign in':'Already registered? Sign in'} onPress={otpSent&&mode!=='login'?()=>{setOtpSent(false);setOtp('');setResetVerified(false);setResetToken('');}:()=>switchMode(mode==='login'?'register':'login')}/>
           </View>
