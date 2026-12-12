@@ -1,12 +1,11 @@
 #!/usr/bin/env bash
-# Builds the whole website (public pages + /dashboard + /admin) into <repo>/dist
-# Vercel runs:  bash client/build.sh   with output directory "dist"  (settings live in the Vercel project)
+# Builds the whole website (public pages + /dashboard + /admin) into client/dist
+# Vercel project "website": Root Directory = client, build command = bash build.sh, output = dist (see client/vercel.json, docs/DEPLOY.md)
 set -euo pipefail
 cd "$(dirname "$0")"
 # One API URL for everything: client/site.config.json "apiUrl" (override with VITE_API_URL).
 export VITE_API_URL="${VITE_API_URL:-$(node -p "JSON.parse(require('fs').readFileSync('site.config.json','utf8')).apiUrl")}"
-ROOT="$(cd .. && pwd)"
-DIST="$ROOT/dist"
+DIST="$PWD/dist"
 
 npm install --no-audit --no-fund
 node tools/render-pages.mjs

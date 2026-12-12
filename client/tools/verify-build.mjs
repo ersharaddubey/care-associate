@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const root = path.resolve(process.cwd(), '..', 'dist');
+const root = path.resolve(process.cwd(), 'dist');
 const required = [
   'index.html',
   'services/index.html',
