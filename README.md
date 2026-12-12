@@ -8,7 +8,7 @@ Care Associate helps patients arrange practical assistance during hospital visit
   - `mobile-app/components/` — shared UI (CoachMark, BookingStepper, EmptyState, Phase3 tools)
   - Note: `App.js` is still a large monolith; gradual split into `patient/`, `helper/`, `admin/` is planned (see FEATURE_ROADMAP Phase G).
 - `server/` — Express API, MongoDB models and pricing logic
-- `web-client/` — public website, `/dashboard/` (patient / associate) and `/admin/` console
+- `client/` — public website, `/dashboard/` (patient / associate) and `/admin/` console
 - `docs/` — legal pages and release checklists
 
 ## Run locally
@@ -174,13 +174,13 @@ Test with two separate accounts/devices: Patient and verified Care Associate. Ve
 
 Phase 6 server endpoints and mobile/admin screens are merged into `main` (city/hospital matching; no device GPS). The patient booking flow matches associates by selected city and hospital coverage, booking-time availability and associate ratings. **Decision (closed):** device GPS and live location are not used (website Permissions-Policy `geolocation=()`, Android location permissions blocked in app.json, no location SDK). Matching is city + hospital coverage + availability only. Patient reviews, incident reports, admin incident handling, suspension, payout reconciliation and audit-log screens are wired into the app. Android build checks and real-device workflow testing are still required before production release.
 
-## Website, dashboard and admin console (`web-client/`)
+## Website, dashboard and admin console (`client/`)
 
-`bash web-client/build.sh` builds everything into `dist/` (this is what the website's Vercel project runs):
+`bash client/build.sh` builds everything into `dist/` (this is what the website's Vercel project runs):
 
 | URL | What it is |
 | --- | --- |
-| `/` and the public pages | Marketing website (rendered from `web-client/templates/`) |
+| `/` and the public pages | Marketing website (rendered from `client/templates/`) |
 | `/dashboard/` | Patient / Care Associate / Admin workspace (React). Old `/app/…` links redirect here |
 | `/admin/` | **Admin console.** Admin-only sign-in, all admin tools (bookings, approvals, finance, …) and **Website content** (edit text, contact numbers and slider images of every public page) |
 
@@ -194,8 +194,8 @@ Use the primary admin mobile number and password (`ADMIN_PHONE` / `ADMIN_PASSWOR
 - Public edits appear after the short edge cache (about 20 seconds).
 
 ### Editing page copy and design
-- Page templates: `web-client/templates/`. After changing them run `node web-client/tools/render-pages.mjs` (or the full build) and commit the regenerated `web-client/home.html`, `web-client/pages/**` and `web-client/content.default.json`.
-- Default slides: `web-client/tools/slides.defaults.json`, slide art: `web-client/assets/slides/`.
+- Page templates: `client/templates/`. After changing them run `node client/tools/render-pages.mjs` (or the full build) and commit the regenerated `client/home.html`, `client/pages/**` and `client/content.default.json`.
+- Default slides: `client/tools/slides.defaults.json`, slide art: `client/assets/slides/`.
 - If the API lives on another URL, set `VITE_API_URL` in the website's Vercel project.
 
 

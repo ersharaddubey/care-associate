@@ -1,5 +1,5 @@
 
-/* ===== Migrated from web-client/site.css ===== */
+/* ===== Migrated from client/site.css ===== */
 /* ==========================================================================
    Care Associate — public website theme
    One file, one design system. Used by home + every page in /pages.
@@ -1163,7 +1163,7 @@ body{font-size:16px;line-height:1.65}
 }
 
 
-/* ===== Migrated from web-client/glass-theme.css ===== */
+/* ===== Migrated from client/glass-theme.css ===== */
 /* Refined glass layer: preserve the original Care Associate colour system and layout. */
 :root{
   --ca-glass:rgba(255,255,255,.76);
@@ -1703,7 +1703,7 @@ footer.sitefoot,.sitefoot{
   .sitehead *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 }
 
-/* ===== Migrated from web-client/src/portal.css ===== */
+/* ===== Migrated from client/src/portal.css ===== */
 /* ==========================================================================
    Care Associate — web app (/dashboard) theme
    Same design tokens as the public website (site.css) so both feel like one product.
@@ -2497,7 +2497,7 @@ footer.sitefoot,.sitefoot{
 /* Workspace surfaces use their own neutral backgrounds; no marble texture. */
 
 
-/* ===== Migrated from web-client/src/web.css ===== */
+/* ===== Migrated from client/src/web.css ===== */
 /* Remote font import removed; use the local system font stack. */
 :root{font-family:'DM Sans',sans-serif;color:#152b43;background:#f4f7fb;font-synthesis:none;text-rendering:optimizeLegibility}
 *{box-sizing:border-box}
