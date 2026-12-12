@@ -345,14 +345,9 @@ function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
   const [busy, setBusy] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [loginViaOtp, setLoginViaOtp] = useState(true); // OTP primary; channel is authChannel
-  const [authChannel, setAuthChannel] = useState('phone'); // phone | email — Firebase Phone Auth primary on Android
+  const [authChannel] = useState('email'); // Email OTP only; WhatsApp can be added later
   const [phoneConfirmation, setPhoneConfirmation] = useState(null);
-  const phoneAuthReady = isNativePhoneAuthAvailable();
-  useEffect(() => {
-    getPreferredAuth().then((m) => {
-      if (m === 'email' || m === 'phone') setAuthChannel(m);
-    }).catch(() => {});
-  }, []);
+  const phoneAuthReady = false;
   useEffect(() => {
     if (initialMode !== 'register') return;
     (async () => {
@@ -560,18 +555,9 @@ function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
               </View>
               {mode==='register'&&(
                 <View style={{marginTop:10}}>
-                  <Text style={s.authText12}>VERIFY WITH</Text>
-                  <View style={[s.chips,s.authView3]}>
-                    <Chip label="Phone SMS" on={authChannel==='phone'} onPress={()=>{setAuthChannel('phone');setOtpSent(false);setOtp('');setPhoneConfirmation(null);}}/>
-                    <Chip label="Email code" on={authChannel==='email'} onPress={()=>{setAuthChannel('email');setOtpSent(false);setOtp('');setPhoneConfirmation(null);}}/>
-                  </View>
-                  {!phoneAuthReady && authChannel==='phone' && <Text style={[s.muted,{marginBottom:8}]}>Phone SMS needs native Android APK (not Expo Go).</Text>}
+                  <Text style={s.authText12}>EMAIL VERIFICATION</Text>
+                  <Text style={[s.muted,{marginBottom:8}]}>A verification code will be sent to your email address.</Text>
                   <Text style={[s.authText12,{marginTop:10}]}>OTHER OPTIONS</Text>
-                  <Text style={[s.muted,{marginBottom:8}]}>Sponsor and admin use separate web panels. After you sign in there, only that panel's features appear.</Text>
-                  <View style={[s.chips,s.authView3]}>
-                    <Chip label="Become a sponsor" on={false} onPress={()=>openExternal('https://careassociate.in/company/','Become a sponsor')}/>
-                    <Chip label="Admin panel" on={false} onPress={()=>openExternal('https://careassociate.in/admin','Admin panel')}/>
-                  </View>
                 </View>
               )}
               {mode==='login'&&(
@@ -584,13 +570,9 @@ function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
             </>}
             {mode==='login'&&<>
               <View style={[s.chips,s.authView3,{marginBottom:8}]}>
-                <Chip label="Phone SMS" on={loginViaOtp && authChannel==='phone'} onPress={()=>{setLoginViaOtp(true);setAuthChannel('phone');setOtpSent(false);setOtp('');setPhoneConfirmation(null);}}/>
-                <Chip label="Email code" on={loginViaOtp && authChannel==='email'} onPress={()=>{setLoginViaOtp(true);setAuthChannel('email');setOtpSent(false);setOtp('');setPhoneConfirmation(null);}}/>
-                <Chip label="Password" on={!loginViaOtp} onPress={()=>{setLoginViaOtp(false);setOtpSent(false);setOtp('');setPhoneConfirmation(null);}}/>
+                <Chip label="Email code" on={loginViaOtp} onPress={()=>{setLoginViaOtp(true);setOtpSent(false);setOtp('');}}/>
+                <Chip label="Password" on={!loginViaOtp} onPress={()=>{setLoginViaOtp(false);setOtpSent(false);setOtp('');}}/>
               </View>
-              {!phoneAuthReady && loginViaOtp && authChannel==='phone' && (
-                <Text style={[s.muted,{marginBottom:8}]}>Phone SMS needs a native Android build (Expo Go not supported). Use Email code until you install the dev/production APK.</Text>
-              )}
               {loginViaOtp ? (
                 authChannel === 'phone' ? (
                 <>
@@ -650,7 +632,7 @@ function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
             </>}
           </>
           <View style={s.authView4}>
-            <Btn title={busy?'Please wait...':mode==='login'?(loginViaOtp?(otpSent?'Verify & sign in':(authChannel==='phone'?'Send SMS code':'Send email code')):'Sign in'):mode==='reset'?(resetVerified?'Update password':otpSent?'Verify email code':'Send password reset code'):(otpSent?'Verify & create account':(authChannel==='phone'?'Send SMS code':'Send verification code'))} disabled={busy} onPress={submit}/>
+            <Btn title={busy?'Please wait...':mode==='login'?(loginViaOtp?(otpSent?'Verify & sign in':(Send email code)):'Sign in'):mode==='reset'?(resetVerified?'Update password':otpSent?'Verify email code':'Send password reset code'):(otpSent?'Verify & create account':(Send verification code))} disabled={busy} onPress={submit}/>
             {mode==='login'&&<Btn kind="alt" title="Forgot password?" onPress={()=>switchMode('reset')}/>}
             <Btn kind="alt" title={otpSent&&mode!=='login'?'Use a different email':mode==='login'?'New here? Create an account':mode==='reset'?'Back to sign in':'Already registered? Sign in'} onPress={otpSent&&mode!=='login'?()=>{setOtpSent(false);setOtp('');setResetVerified(false);setResetToken('');}:()=>switchMode(mode==='login'?'register':'login')}/>
           </View>
