@@ -835,16 +835,19 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
        <Text style={s.newBookingText2}>Hospital assistance, made simple.</Text>
      </View>
 
-      <View style={s.emergencyHomeBanner}>
-        <Text style={s.h3}>Ambulance or urgent help?</Text>
-        <Text style={s.muted}>Skip the form. Request without an account — Admin calls you. For life emergencies call 112.</Text>
+      <View style={[s.card, { borderColor: C.p, borderWidth: 1 }]}>
+        <Text style={s.h2}>What do you need?</Text>
+        <Text style={s.muted}>You can request urgent help without signing up.</Text>
+        <View style={{ height: 10 }} />
+        <Btn title="Book hospital help" onPress={() => {}} />
         <View style={{ height: 8 }} />
-        <Btn kind="danger" title="Open Emergency ›" onPress={() => onOpenEmergency ? onOpenEmergency() : notify('Open the Emergency tab from the menu', true)} />
+        <Btn kind="danger" title="Ambulance / urgent" onPress={() => onOpenEmergency ? onOpenEmergency() : notify('Open the Emergency tab from the menu', true)} />
         <View style={{ height: 6 }} />
-        <Btn kind="alt" title="Call 112" onPress={() => Linking.openURL('tel:112').catch(() => notify('Call 112 from your phone', true))} />
+        <Btn kind="alt" title="Call 112 now" onPress={() => Linking.openURL('tel:112').catch(() => notify('Call 112 from your phone', true))} />
+        <DisclaimerLine />
       </View>
 
-      <Text style={s.sec}>1. What do you need help with?</Text>
+      <Text style={s.sec}>1. Book hospital help — what do you need?</Text>
       <View style={s.svcGrid}>
         {SERVICES.map((sv) => (
           <TouchableOpacity key={sv.id} style={[s.svc, f.service === sv.id && s.svcOn]} onPress={() => onOpenService ? onOpenService(sv.id) : setF({ ...f, service: sv.id })}>
@@ -987,6 +990,7 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
         {!f.hospital.trim() && <Text style={s.muted}>Please enter the hospital name.</Text>}
         {!user && <Text style={s.muted}>Fill the form first. Log in only at this last step to pay. For ambulance without an account, use Emergency.</Text>}
       </>}
+      <DisclaimerLine />
       <SupportCard />
     </View>
   );
@@ -1500,6 +1504,7 @@ function EmergencyCentre({ notify, user, openAuth }) {
         <View style={[s.card, s.emergencyCentreBox]}>
           <Text style={s.h2}>Need help right now?</Text>
           <Text style={s.emergencyCentreText}>Medical emergency in India: call 112 first. Care Associate arranges hospital assistance and can request an ambulance via Admin — it is not an instant dispatch service.</Text>
+          <DisclaimerLine />
           <Btn kind="danger" title="Call 112 now" onPress={call112} />
           <View style={{ height: 8 }} />
           <Btn kind="alt" title={'Call support ' + SUPPORT_PHONES[0]} onPress={callSupport} />
@@ -2136,6 +2141,39 @@ function AccountProfile({ user, setUser, onDeleted, notify }) {
   );
 }
 
+function DisclaimerLine() {
+  return <Text style={[s.muted, { textAlign: 'center', marginTop: 12, marginBottom: 8 }]}>Not a hospital. Not 112. Non-medical help only.</Text>;
+}
+
+function Onboarding({ onDone }) {
+  const [step, setStep] = useState(0);
+  const slides = [
+    { title: 'What we do', body: 'Care Associate arranges non-medical hospital help: queues, reports, companion support, medicine pickup and paperwork. Verified associates assist at the hospital.' },
+    { title: 'What we don’t', body: 'We do not provide clinical care, diagnosis or treatment. We are not a hospital and not 112. For life-threatening emergencies in India, call 112 first.' },
+    { title: 'Get help in under a minute', body: 'Book hospital help in a few steps, or request ambulance coordination without signing up. Admin typically calls back in 5–15 minutes for urgent requests.' },
+  ];
+  const slide = slides[step];
+  return (
+    <View style={{ flex: 1, padding: 20, justifyContent: 'center' }}>
+      <Logo size={54} />
+      <Text style={[s.h2, { marginTop: 16 }]}>{slide.title}</Text>
+      <Text style={[s.muted, { marginTop: 10, lineHeight: 22 }]}>{slide.body}</Text>
+      <View style={[s.chips, { marginTop: 20 }]}>
+        {slides.map((_, i) => <View key={i} style={{ width: 8, height: 8, borderRadius: 4, marginRight: 6, backgroundColor: i === step ? C.p : C.mute }} />)}
+      </View>
+      <View style={{ marginTop: 24 }}>
+        {step < slides.length - 1 ? (
+          <Btn title="Next" onPress={() => setStep(step + 1)} />
+        ) : (
+          <Btn title="Continue" onPress={onDone} />
+        )}
+        {step < slides.length - 1 && <Btn kind="alt" title="Skip" onPress={onDone} />}
+      </View>
+      <DisclaimerLine />
+    </View>
+  );
+}
+
 function Root() {
   const insets = useSafeAreaInsets();
   const [user, setUser] = useState(null);
@@ -2153,6 +2191,7 @@ function Root() {
   const [servicePage, setServicePage] = useState(null);
   const [selectedService, setSelectedService] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [showOnboarding, setShowOnboarding] = useState(false);
   const notify = (m, bad) => { setToast({ m, bad }); setTimeout(() => setToast(null), 4000); };
 
   useEffect(() => {
@@ -2161,6 +2200,10 @@ function Root() {
         const t = await AsyncStorage.getItem('token');
         if (t) { TOKEN = t; const current = await api('/me'); if (current?.role === 'admin') { TOKEN = ''; await AsyncStorage.removeItem('token'); setUser(null); } else setUser(current); }
       } catch (e) { TOKEN = ''; await AsyncStorage.removeItem('token'); }
+      try {
+        const seen = await AsyncStorage.getItem('ca_onboarded');
+        if (!seen) setShowOnboarding(true);
+      } catch (e) {}
       setReady(true);
     })();
   }, []);
@@ -2211,6 +2254,20 @@ function Root() {
   const toastEl = toast && <View style={[s.toast, dyn.toastTop(insets.top + 70), toast.bad && s.rootBox]}><Text style={s.calendarOnText}>{toast.m}</Text></View>;
 
   if (!ready) return <View style={[s.screen, s.rootView]}><Backdrop /><Logo size={90} /><ActivityIndicator style={s.editProfileView} size="large" color={C.p} /></View>;
+
+  if (showOnboarding) {
+    return (
+      <SafeAreaProvider>
+        <View style={[s.screen, { paddingTop: 24 }]}>
+          <Backdrop />
+          <Onboarding onDone={async () => {
+            try { await AsyncStorage.setItem('ca_onboarded', '1'); } catch (e) {}
+            setShowOnboarding(false);
+          }} />
+        </View>
+      </SafeAreaProvider>
+    );
+  }
 
   const role = user ? user.role : 'guest';
   const tabs = TABS[role] || TABS.guest;
