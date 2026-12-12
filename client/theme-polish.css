@@ -373,3 +373,60 @@ html body .form-panel #guest-emergency-form > p { grid-column: 1 / -1; }
 .form-panel .coupon-row input { flex: 1 1 160px; min-width: 0; }
 .form-panel .coupon-row .btn { flex: 0 0 auto; }
 .form-panel .calc-coupon, .form-panel .coupon-help, .form-panel .coupon-status { min-width: 0; overflow-wrap: anywhere; }
+
+/* ==========================================================================
+   Simplified pages: compact home, service cards, one place per action
+   ========================================================================== */
+main .section.compact { padding-top: clamp(28px, 4vw, 52px); padding-bottom: clamp(28px, 4vw, 52px); }
+.compact .section-head { margin-bottom: 18px; }
+.compact .section-head h2, .page-h1 { font-size: clamp(1.5rem, 3vw, 2.2rem); }
+.hero-solo { max-width: 820px; text-align: center; }
+.hero-solo h1 { margin-inline: auto; }
+.hero.home .hero-solo .actions { justify-content: center; }
+.hero.home .hero-solo .hero-price { margin: 18px auto 0; font-weight: 750; color: var(--navy); }
+.svc-quick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.svc-btn { display: flex; align-items: center; gap: 10px; min-height: 58px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 14px; background: #fff; color: var(--navy); font-weight: 700; text-decoration: none; line-height: 1.25; }
+.svc-btn:hover { border-color: var(--blue); }
+.svc-btn .icon { flex: none; width: 22px; height: 22px; }
+.more-link { margin: 14px 0 0; font-size: .95rem; }
+.price-mini { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; max-width: 820px; margin: 0 auto; padding: 20px; background: #fff; border: 1px solid var(--line); border-radius: 18px; }
+.price-mini .calc-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: start; }
+.price-mini .calc-field { display: grid; gap: 6px; min-width: 0; }
+.price-mini .calc-field[hidden] { display: none; }
+.price-mini select { width: 100%; min-height: 46px; padding: 8px 12px; border: 1.5px solid #c9d8e6; border-radius: 12px; font: inherit; font-size: 16px; background: #fff; color: var(--ink); }
+.trust-mini { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.trust-mini li { display: flex; gap: 12px; align-items: flex-start; }
+.trust-mini div { display: grid; }
+.trust-mini span:not(.ico) { color: var(--muted); font-size: .92rem; }
+.join-row { display: grid; gap: 14px; }
+.join-row p { margin: 0; }
+.join-community { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 16px 18px; background: #fff; border: 1px solid var(--line); border-radius: 16px; }
+.svc-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+.svc-card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 14px; background: #fff; border: 1px solid var(--line); border-radius: 16px; }
+.svc-card h3 { margin: 0; font-size: 1rem; }
+.svc-card p { margin: 2px 0 0; font-size: .86rem; color: var(--muted); line-height: 1.45; }
+.svc-card .btn { min-height: 42px; padding: 8px 16px; width: auto; }
+.ge-more { grid-column: 1 / -1; }
+.ge-more summary { cursor: pointer; font-weight: 700; color: var(--navy); padding: 6px 0; }
+.ge-more-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 10px; }
+.ge-more-grid .full { grid-column: 1 / -1; }
+body.ca-auth-page .sitefoot { display: none !important; }
+@media (max-width: 760px) {
+  .svc-quick { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .price-mini, .svc-list { grid-template-columns: minmax(0, 1fr); }
+  .after-book .grid3 { gap: 10px; }
+  .after-book .tile { padding: 16px !important; min-height: 0; }
+}
+@media (max-width: 620px) {
+  .topbar, .ambulance-fab { display: none !important; }
+  .mobile-quickbar a.qb-ambulance { background: var(--danger, #b91c1c) !important; border-color: var(--danger, #b91c1c) !important; color: #fff !important; }
+  .mobile-quickbar a.qb-book { background: #1A66B8 !important; border-color: #1A66B8 !important; color: #fff !important; }
+  .mobile-quickbar a:nth-child(3):not(.qb-ambulance) { background: var(--sky); }
+  body { padding-bottom: 68px; }
+  .svc-btn { font-size: .9rem; padding: 8px 10px; }
+  .trust-mini { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .svc-card { grid-template-columns: minmax(0, 1fr) auto; }
+  .svc-card .ico { display: none; }
+  .ge-more-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero-solo .actions .btn { width: auto; flex: 1; justify-content: center; }
+}

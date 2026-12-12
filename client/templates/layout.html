@@ -8,11 +8,10 @@
 {{slider}}
 <main id="main">
 {{body}}
-{{after}}
 </main>
 {{> footer}}
 {{> emergency}}
-<div class="mobile-quickbar" aria-label="Quick actions"><a href="tel:+918922096699">Call</a><a href="https://wa.me/918922096699">WhatsApp</a><a href="/#hospital-finder">Hospitals</a><a href="/dashboard/?auth=login&amp;next=book">Book</a></div>
+<div class="mobile-quickbar" aria-label="Quick actions"><a href="tel:+918922096699">Call</a><a href="https://wa.me/918922096699">WhatsApp</a><a class="qb-ambulance" href="#emergency" data-open-emergency>Ambulance</a><a class="qb-book" href="/dashboard/?next=book">Book</a></div>
 <script>window.CA_API="{{api}}"</script>
 <script src="/site.js" defer></script>
 </body></html>

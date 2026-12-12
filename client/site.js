@@ -22,7 +22,7 @@
       let coveredHospitals=[];
       const requestBox=document.getElementById('hospital-request');
       const showHospitalRequest=(on,focus)=>{if(!requestBox)return;requestBox.hidden=!on;if(on){const hrCity=document.getElementById('hrCity');if(hrCity&&!hrCity.value.trim())hrCity.value=cityInput.value.trim();if(focus)document.getElementById('hrName')?.focus()}};
-      const renderHospitals=()=>{const q=(hospitalSearch?.value||'').trim().toLowerCase();const matches=coveredHospitals.filter(x=>String(x.name||'').toLowerCase().includes(q));hospitalResults.replaceChildren();if(!matches.length){hospitalResults.textContent=coveredHospitals.length?'No hospital matches that search.':'No verified Care Associate coverage is currently listed for this city. Tell us your hospital below and we will check.';showHospitalRequest(true);return}showHospitalRequest(false);const list=document.createElement('div');list.className='hospital-result-list';matches.forEach(x=>{const card=document.createElement('article');card.className='hospital-result';const name=document.createElement('b');name.textContent=x.name;const link=document.createElement('a');link.className='btn secondary';link.href='/dashboard/?auth=login&next=book&city='+encodeURIComponent(cityInput.value.trim())+'&hospital='+encodeURIComponent(x.name);link.textContent='Book here';card.append(name,link);list.append(card)});hospitalResults.append(list);const notListed=document.createElement('button');notListed.type='button';notListed.className='text-link link-btn';notListed.textContent='Hospital not listed? Request it';notListed.addEventListener('click',()=>showHospitalRequest(true,true));hospitalResults.append(notListed)};
+      const renderHospitals=()=>{const q=(hospitalSearch?.value||'').trim().toLowerCase();const matches=coveredHospitals.filter(x=>String(x.name||'').toLowerCase().includes(q));hospitalResults.replaceChildren();if(!matches.length){hospitalResults.textContent=coveredHospitals.length?'No hospital matches that search.':'No verified Care Associate coverage is currently listed for this city. Tell us your hospital below and we will check.';showHospitalRequest(true);return}showHospitalRequest(false);const list=document.createElement('div');list.className='hospital-result-list';matches.forEach(x=>{const card=document.createElement('article');card.className='hospital-result';const name=document.createElement('b');name.textContent=x.name;const link=document.createElement('a');link.className='btn secondary';link.href='/dashboard/?next=book&city='+encodeURIComponent(cityInput.value.trim())+'&hospital='+encodeURIComponent(x.name);link.textContent='Book here';card.append(name,link);list.append(card)});hospitalResults.append(list);const notListed=document.createElement('button');notListed.type='button';notListed.className='text-link link-btn';notListed.textContent='Hospital not listed? Request it';notListed.addEventListener('click',()=>showHospitalRequest(true,true));hospitalResults.append(notListed)};
       const findHospitals=async()=>{const city=cityInput.value.trim();if(!city){hospitalResults.textContent='Enter your city to check current coverage.';cityInput.focus();return}showHospitalRequest(false);hospitalResults.textContent='Checking verified hospital coverage…';try{const response=await fetch(apiBase+'/api/hospitals?city='+encodeURIComponent(city));if(!response.ok)throw new Error('Coverage could not be checked right now.');const data=await response.json();coveredHospitals=Array.isArray(data.items)?data.items:[];if(hospitalSuggestions){hospitalSuggestions.replaceChildren();coveredHospitals.forEach(x=>{const option=document.createElement('option');option.value=x.name;hospitalSuggestions.append(option)})}renderHospitals()}catch(error){hospitalResults.textContent=error.message||'Please call India Support to check availability.'}};
       hospitalButton.addEventListener('click',findHospitals);
       const chips=[...document.querySelectorAll('.city-chip')];
@@ -40,14 +40,13 @@
       more.addEventListener('click', (e) => { if (e.target.closest('a')) more.open = false; });
     }
 
-    // Price calculator: service -> hours -> pickup/drop -> coupon -> total.
+    // Price calculator: service -> hours -> pickup/drop -> total. Start time and coupon are asked while booking.
     const calc = document.getElementById('priceCalc');
     if (calc) {
       const $ = (id) => document.getElementById(id);
-      const service = $('calcService'), mode = $('calcMode'), hours = $('calcHours'), start = $('calcStart'), pickup = $('calcPickup');
-      const modeWrap = $('calcModeWrap'), hoursWrap = $('calcHoursWrap'), startWrap = $('calcStartWrap');
+      const service = $('calcService'), mode = $('calcMode'), hours = $('calcHours'), pickup = $('calcPickup');
+      const modeWrap = $('calcModeWrap'), hoursWrap = $('calcHoursWrap'), book = $('calcBook');
       const lines = $('calcLines'), totalEl = $('calcTotal');
-      const couponInput = $('calcCoupon'), couponApply = $('calcCouponApply'), couponStatus = $('calcCouponStatus'), couponAvail = $('calcCouponAvail');
       const PICKUP_MIN_HOURS = 2;
       const rupee = (n) => '₹' + Number(n || 0).toLocaleString('en-IN');
       // Hour options: 1-12, or 2-12 when pickup & drop is selected (2 hours are included with pickup & drop).
@@ -59,76 +58,39 @@
         hours.value = String(keep);
       };
       fillHours();
-      hours.value = '2';
-      const addLine = (label, amount, cls) => { const row = document.createElement('div'); if (cls) row.className = cls; const a = document.createElement('span'); a.textContent = label; const b = document.createElement('span'); b.textContent = amount; row.append(a, b); lines.append(row); };
+      const addLine = (label, amount) => { const row = document.createElement('div'); const a = document.createElement('span'); a.textContent = label; const b = document.createElement('span'); b.textContent = amount; row.append(a, b); lines.append(row); };
       // Calculated in the browser so the total never depends on the network. Same rules as server/pricing.js;
       // live rates replace these defaults when /api/pricing responds. Checkout is still priced by the server.
-      let rates = { dayRate: 150, nightRate: 200, tokenBase: 250, dayStartHour: 6, nightStartHour: 20, pickupDropFee: 500 };
-      let coupon = null; // { code, dayHourDiscount, nightHourDiscount, tokenDiscount } once the server confirms the code
-      const MIN_PAYABLE = 50;
+      let rates = { dayRate: 150, nightRate: 200, tokenBase: 250, pickupDropFee: 500 };
       const update = () => {
         const isQueue = service.value === 'queue';
-        // Pickup & drop is always an hourly booking (2 hours included), so token-only is switched off while it is ticked.
+        // Pickup & drop is always an hourly booking, so token-only is switched off while it is ticked.
         if (pickup.checked && mode.value === 'token') mode.value = 'hourly';
         const tokenOpt = mode.querySelector('option[value="token"]'); if (tokenOpt) tokenOpt.disabled = pickup.checked;
         modeWrap.hidden = !isQueue;
         const token = isQueue && mode.value === 'token';
-        hoursWrap.hidden = token; startWrap.hidden = token;
+        hoursWrap.hidden = token;
         lines.replaceChildren();
-        let total = 0, discount = 0;
-        if (token) {
-          total = rates.tokenBase;
-          addLine('Queue token (flat fee)', rupee(rates.tokenBase));
-          if (coupon) discount = coupon.tokenDiscount;
-        } else {
-          const startHour = Number((start.value || '10:00').split(':')[0]);
-          let day = 0, night = 0;
-          for (let i = 0; i < Number(hours.value); i++) {
-            const h = (startHour + i) % 24;
-            if (h >= rates.nightStartHour || h < rates.dayStartHour) night++; else day++;
-          }
-          if (pickup.checked) addLine('Pickup & drop · ' + PICKUP_MIN_HOURS + ' h included in the hours below', '');
-          if (day) addLine('Day rate · ' + day + ' h × ' + rupee(rates.dayRate), rupee(day * rates.dayRate));
-          if (night) addLine('Night rate · ' + night + ' h × ' + rupee(rates.nightRate), rupee(night * rates.nightRate));
-          total = day * rates.dayRate + night * rates.nightRate;
-          if (coupon) discount = day * coupon.dayHourDiscount + night * coupon.nightHourDiscount;
-        }
-        if (coupon) {
-          discount = Math.min(discount, Math.max(0, total - MIN_PAYABLE));
-          if (discount > 0) { addLine('Coupon ' + coupon.code, '− ' + rupee(discount), 'calc-discount'); total -= discount; }
-        }
+        let total;
+        if (token) { total = rates.tokenBase; addLine('Queue token (flat fee)', rupee(total)); }
+        else { total = Number(hours.value) * rates.dayRate; addLine('Day rate · ' + hours.value + ' h × ' + rupee(rates.dayRate), rupee(total)); }
         if (pickup.checked) { total += rates.pickupDropFee; addLine('Pickup & drop service charge', rupee(rates.pickupDropFee)); }
         totalEl.textContent = rupee(total);
+        if (book) {
+          const q = new URLSearchParams({ next: 'book', service: service.value });
+          if (!token) q.set('hours', hours.value);
+          if (pickup.checked) q.set('pickup', '1');
+          if (isQueue && !token) q.set('type', 'hourly');
+          book.href = '/dashboard/?' + q.toString();
+        }
       };
       pickup.addEventListener('change', () => { fillHours(); update(); });
-      [service, mode, hours, start].forEach((el) => { el.addEventListener('input', update); el.addEventListener('change', update); });
+      [service, mode, hours].forEach((el) => { el.addEventListener('input', update); el.addEventListener('change', update); });
       update();
       fetch(apiBase + '/api/pricing').then((r) => (r.ok ? r.json() : null)).then((d) => {
         if (!d || !Object.keys(rates).every((k) => Number.isFinite(d[k]))) return;
         rates = d; update();
       }).catch(() => {});
-
-      // Coupon code: checked against the server, never trusted from the browser alone.
-      const setStatus = (text, ok) => { couponStatus.textContent = text; couponStatus.className = 'coupon-status' + (ok === true ? ' is-ok' : ok === false ? ' is-bad' : ''); };
-      const applyCoupon = async () => {
-        const code = couponInput.value.trim().toUpperCase();
-        coupon = null;
-        if (!code) { setStatus('Enter a coupon code first.', false); update(); return; }
-        couponApply.disabled = true; setStatus('Checking coupon…');
-        try {
-          const r = await fetch(apiBase + '/api/coupons/check?code=' + encodeURIComponent(code));
-          const d = await r.json().catch(() => ({}));
-          if (!r.ok) throw new Error(r.status === 429 ? 'Too many attempts. Please try again in a few minutes.' : 'Could not check the coupon right now.');
-          if (d.valid && [d.dayHourDiscount, d.nightHourDiscount, d.tokenDiscount].every(Number.isFinite)) {
-            coupon = { code, dayHourDiscount: d.dayHourDiscount, nightHourDiscount: d.nightHourDiscount, tokenDiscount: d.tokenDiscount };
-            setStatus('Coupon applied. Sign in to use it at checkout.', true);
-          } else setStatus('This coupon code is not valid.', false);
-        } catch (err) { setStatus((err && err.message) || 'Could not check the coupon right now.', false); }
-        finally { couponApply.disabled = false; update(); }
-      };
-      couponApply.addEventListener('click', applyCoupon);
-      couponInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); applyCoupon(); } });
-      couponInput.addEventListener('input', () => { if (coupon && couponInput.value.trim().toUpperCase() !== coupon.code) { coupon = null; setStatus(''); update(); } });
     }
 
 
@@ -192,7 +154,7 @@
         const submit = guestForm.querySelector('button[type="submit"]');
         const fd = new FormData(guestForm);
         const v = (k) => String(fd.get(k) || '').trim();
-        const body = { requestType: 'ambulance', patientName: v('patientName'), contactPhone: v('contactPhone'), city: v('city'), pickupAddress: v('pickupAddress'), dropAddress: v('dropAddress'), hospital: v('hospital') || 'Hospital / destination', details: v('details') || 'Ambulance needed — please call back' };
+        const body = { requestType: 'ambulance', patientName: v('patientName') || 'Not given', contactPhone: v('contactPhone'), city: v('city') || 'Not given', pickupAddress: v('pickupAddress'), dropAddress: v('dropAddress') || 'Not given', hospital: v('hospital') || 'Hospital / destination', details: v('details') || 'Ambulance needed — please call back' };
         msg.textContent = 'Sending…';
         if (submit) submit.disabled = true;
         try {

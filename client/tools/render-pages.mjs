@@ -193,8 +193,11 @@ function tagRegion(el, scope, pageId, counters) {
 }
 
 const pagesDir = path.join(root, 'templates/pages');
+// Bump a page's key prefix when its layout is restructured, so text saved for the old layout is not applied to new elements.
+const KEY_SCOPE = { home: 'home2', about: 'about2', contact: 'contact2', services: 'services2' };
 const counters = {};
 let globalDone = false;
+let afterDone = false;
 for (const file of fs.readdirSync(pagesDir).filter((f) => f.endsWith('.html')).sort()) {
   const slug = file.replace(/\.html$/, '');
   let body = include(fs.readFileSync(path.join(pagesDir, file), 'utf8'));
@@ -205,12 +208,10 @@ for (const file of fs.readdirSync(pagesDir).filter((f) => f.endsWith('.html')).s
   body = body.replace(/<!--\s*(title|description):[\s\S]*?-->\s*/g, '').trim();
 
   const isDashboard = slug === 'dashboard';
-  const after = isDashboard || body.includes('id="after-book"') ? '' : partial('after-book');
   const isLegalPage = slug === 'privacy-policy' || slug === 'terms' || slug === 'refund-cancellation';
   let html = include(layout)
     .replace(/\{\{slider\}\}/g, () => '')
-    .replace(/\{\{body\}\}/g, () => body)
-    .replace(/\{\{after\}\}/g, () => after);
+    .replace(/\{\{body\}\}/g, () => body);
   html = html.replace(/\{\{api\}\}/g, () => API_URL.replace(/"/g, ''));
   html = html.replace(/\{\{title\}\}/g, esc(title)).replace(/\{\{description\}\}/g, esc(description));
   html = html.replace(/\{\{seo\}\}/g, () => seoTags(slug, title, description)).replace(/\{\{jsonld\}\}/g, () => jsonLd(slug, title, description));
@@ -227,14 +228,14 @@ for (const file of fs.readdirSync(pagesDir).filter((f) => f.endsWith('.html')).s
   const main = dom.querySelector('main');
   const after1 = main && main.querySelector('#after-book');
   if (main && !isDashboard) {
-    if (after1) tagRegion(after1.parentNode === main ? { childNodes: [after1] } : after1.parentNode, 'global.after', 'global', globalDone ? {} : counters);
+    if (after1) { tagRegion({ childNodes: [after1] }, 'global.after3', 'global', afterDone ? {} : counters); afterDone = true; }
     // page body = main minus the shared "after-book" block
     const pc = {};
     const visitMain = (node) => {
       for (const child of node.childNodes) {
         if (child.nodeType !== 1) continue;
         if (child.getAttribute('id') === 'after-book') continue;
-        tagRegion({ childNodes: [child] }, slug, slug, pc);
+        tagRegion({ childNodes: [child] }, KEY_SCOPE[slug] || slug, slug, pc);
       }
     };
     visitMain(main);
