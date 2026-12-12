@@ -5,13 +5,9 @@
   <a class="btn ambulance-call ed-call" href="tel:+918922096699"><svg class="icon"><use href="#i-phone"/></svg>Call +91 89220 96699</a>
   <p class="ed-or">or send a request</p>
   <form id="guest-emergency-form" class="callback-form guest-form">
-    <div class="gf"><label for="ge-patientName">Patient name</label><input id="ge-patientName" name="patientName" required autocomplete="name"></div>
-    <div class="gf"><label for="ge-contactPhone">Contact phone</label><input id="ge-contactPhone" name="contactPhone" required inputmode="tel" autocomplete="tel" placeholder="+91"></div>
-    <div class="gf"><label for="ge-city">City</label><input id="ge-city" name="city" required autocomplete="address-level2"></div>
-    <div class="gf"><label for="ge-pickupAddress">Pickup address</label><input id="ge-pickupAddress" name="pickupAddress" required></div>
-    <div class="gf"><label for="ge-dropAddress">Drop / hospital address</label><input id="ge-dropAddress" name="dropAddress" required></div>
-    <div class="gf"><label for="ge-hospital">Hospital name (optional)</label><input id="ge-hospital" name="hospital"></div>
-    <div class="gf full"><label for="ge-details">Notes (optional)</label><textarea id="ge-details" name="details" rows="2"></textarea></div>
+    <div class="gf"><label for="ge-contactPhone">Your phone number</label><input id="ge-contactPhone" name="contactPhone" required inputmode="tel" autocomplete="tel" placeholder="+91"></div>
+    <div class="gf"><label for="ge-pickupAddress">Pickup location</label><input id="ge-pickupAddress" name="pickupAddress" required></div>
+    <details class="gf full ge-more"><summary>Add more details (optional)</summary><div class="ge-more-grid"><div class="gf"><label for="ge-patientName">Patient name</label><input id="ge-patientName" name="patientName" autocomplete="name"></div><div class="gf"><label for="ge-city">City</label><input id="ge-city" name="city" autocomplete="address-level2"></div><div class="gf"><label for="ge-dropAddress">Drop / hospital address</label><input id="ge-dropAddress" name="dropAddress"></div><div class="gf"><label for="ge-hospital">Hospital name</label><input id="ge-hospital" name="hospital"></div><div class="gf full"><label for="ge-details">Notes</label><textarea id="ge-details" name="details" rows="2"></textarea></div></div></details>
     <button type="submit" class="btn ambulance-call">Send ambulance request</button>
     <p id="guest-emergency-msg" class="ambulance-112" role="status"></p>
   </form>

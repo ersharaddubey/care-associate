@@ -63,44 +63,15 @@ html.is-admin .sitefoot{margin-top:34px}
   isolation:isolate;
   overflow:hidden;
   width:100%;
-  max-width:1240px;
+  max-width:640px;
   margin:0 auto;
-  padding:42px clamp(28px,4vw,56px) 38px 44%;
+  padding:32px clamp(18px,4vw,40px);
   border:1px solid var(--line);
   border-radius:var(--radius-lg);
   background:var(--white);
   color:var(--ink);
   box-shadow:var(--shadow-lg);
   animation:ca-auth-enter .38s ease-out both;
-}
-.appshell.guest .app-main .auth::before {
-  content:"";
-  position:absolute;
-  z-index:0;
-  inset:0 auto 0 0;
-  width:40%;
-  border-right:1px solid rgba(255,255,255,.16);
-  background:
-    radial-gradient(circle at 18% 56%,transparent 0 100px,rgba(255,255,255,.22) 101px 102px,transparent 103px),
-    radial-gradient(circle at 82% 56%,transparent 0 100px,rgba(255,255,255,.18) 101px 102px,transparent 103px),
-    radial-gradient(circle at 50% 56%,transparent 0 100px,rgba(255,255,255,.14) 101px 102px,transparent 103px),
-    linear-gradient(155deg,var(--navy) 0%,#124b58 58%,var(--teal) 100%);
-}
-.appshell.guest .app-main .auth::after {
-  content:"CARE THAT\A GOES BEYOND\A THE HOSPITAL";
-  white-space:pre;
-  position:absolute;
-  z-index:2;
-  top:clamp(58px,7vw,92px);
-  left:5%;
-  width:31%;
-  color:var(--white);
-  font-family:var(--font-head);
-  font-size:clamp(32px,3.5vw,50px);
-  font-weight:500;
-  line-height:1.12;
-  letter-spacing:-.04em;
-  pointer-events:none;
 }
 .appshell.guest .app-main .auth > * { position:relative; z-index:1; }
 .appshell.guest .app-main .auth > small {
@@ -354,15 +325,6 @@ html.is-admin .sitefoot{margin-top:34px}
   from { opacity:0; transform:translateY(8px); }
   to { opacity:1; transform:translateY(0); }
 }
-@media(max-width:1000px) {
-  .appshell.guest .app-main .auth { padding-left:42%; padding-right:28px; }
-  .appshell.guest .app-main .auth::before { width:38%; }
-  .appshell.guest .app-main .auth::after {
-    left:4%;
-    width:30%;
-    font-size:clamp(25px,3.5vw,36px);
-  }
-}
 @media(max-width:760px) {
   .appshell.guest .app-main .auth-grid { margin:8px auto 30px; padding:10px; }
   .appshell.guest .app-main .auth {
@@ -370,23 +332,6 @@ html.is-admin .sitefoot{margin-top:34px}
     padding:26px 18px 24px;
     border-radius:var(--radius);
   }
-  .appshell.guest .app-main .auth::before {
-    inset:0 0 auto;
-    width:100%;
-    height:145px;
-    border-right:0;
-    border-bottom:1px solid rgba(255,255,255,.16);
-    background:linear-gradient(120deg,var(--navy),#124b58 65%,var(--teal));
-  }
-  .appshell.guest .app-main .auth::after {
-    content:"CARE THAT GOES BEYOND THE HOSPITAL";
-    top:29px;
-    left:20px;
-    width:82%;
-    font-size:25px;
-    line-height:1.08;
-  }
-  .appshell.guest .app-main .auth > small { margin-top:132px; }
 }
 @media(max-width:560px) {
   .appshell.guest .app-main .auth-field-pair { grid-template-columns:minmax(0,1fr); }
@@ -533,3 +478,8 @@ html.is-admin .sitefoot{margin-top:34px}
   width:100%!important;
   min-width:0!important;
 }
+
+.appshell.guest .app-main .booking{max-width:720px;margin:12px auto 40px}
+.auth-referral{margin:4px 0 12px}.auth-referral summary{cursor:pointer;font-weight:650;margin-bottom:8px}
+.appshell.guest .app-main .auth .password-field button{font-size:12px;font-weight:700}
+.appshell .app-main .booking .switch button{background:none;border:0;padding:0 4px;color:#1A66B8;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}

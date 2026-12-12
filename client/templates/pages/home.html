@@ -1,35 +1,21 @@
 <!--title: Care Associate | Trusted hospital assistance for patients and families-->
 <!--description: Book hospital assistance for queues, reports, prescribed medicine pickup, paperwork and ambulance arrangements from Care Associate.-->
 
-<section class="hero home"><div class="wrap hero-grid"><div><span class="eyebrow">Hospital assistance, made simpler</span><h1>Your hospital visit, with a helping hand.</h1><p>Book practical support for queues, reports, prescribed medicine pickup and hospital paperwork. Keep your family informed at every step.</p><div class="actions"><a class="btn" href="/dashboard/?auth=login&amp;next=book">Book assistance <svg class="icon"><use href="#i-arrow"/></svg></a><a class="btn secondary" href="tel:+918922096699"><svg class="icon"><use href="#i-phone"/></svg>Call</a><a class="btn ambulance-call" href="#emergency" data-open-emergency><svg class="icon"><use href="#i-alert"/></svg>Request ambulance</a></div><p class="hero-assurance">Non-medical hospital assistance. Ambulance arrangements are subject to confirmation. For a life-threatening emergency, call <a href="tel:112">112</a> first.</p></div><div class="ticket"><div class="ticket-label">How we can help</div><ul class="steps-list"><li><i>1</i>Queue and token assistance</li><li><i>2</i>Reports and paperwork</li><li><i>3</i>Prescription-based medicine pickup</li><li><i>4</i>Ambulance service requests</li></ul></div></div></section>
+<section class="hero home"><div class="wrap hero-solo"><span class="eyebrow">Non-medical hospital assistance</span><h1>Your hospital visit, with a helping hand.</h1><p class="hero-price">Queue token ₹250 · Day help from ₹150/hour</p><div class="actions"><a class="btn" href="/dashboard/?next=book">Book assistance <svg class="icon"><use href="#i-arrow"/></svg></a><a class="btn secondary" href="tel:+918922096699"><svg class="icon"><use href="#i-phone"/></svg>Call</a></div><p class="hero-assurance">For a life-threatening emergency, call <a href="tel:112">112</a> first.</p></div></section>
 
-<div class="truststrip"><div class="wrap">
-  <div class="trust-item"><span class="ico"><svg class="icon"><use href="#i-shield"/></svg></span><div><b>Verified identity checks</b><span>Associates are checked first.</span></div></div>
-  <div class="trust-item"><span class="ico blue"><svg class="icon"><use href="#i-clock"/></svg></span><div><b>Clear booking updates</b><span>Status and notes in one place.</span></div></div>
-  <div class="trust-item"><span class="ico"><svg class="icon"><use href="#i-card"/></svg></span><div><b>Secure online payment</b><span>Verified before confirmation.</span></div></div>
-  <div class="trust-item"><span class="ico blue"><svg class="icon"><use href="#i-heart"/></svg></span><div><b>Non-medical support</b><span>Errands only, never clinical care.</span></div></div>
-</div></div>
-
-<!--CA:proof-->
-
-<section class="section" id="services"><div class="wrap">
-  <div class="section-head"><span class="eyebrow">Services</span><h2>What we help with</h2><p>Non-medical help only.</p></div>
-  <div class="grid3">
-    <article class="tile"><span class="ico"><svg class="icon"><use href="#i-ticket"/></svg></span><h3>Queue &amp; token</h3><p>Queue support, token collection and updates when your turn is near.</p></article>
-    <article class="tile"><span class="ico blue"><svg class="icon"><use href="#i-file"/></svg></span><h3>Medical reports</h3><p>Help collecting diagnostic and lab reports and delivering them to you.</p></article>
-    <article class="tile"><span class="ico"><svg class="icon"><use href="#i-users"/></svg></span><h3>Patient companion</h3><p>A companion for non-clinical tasks and movement between departments.</p></article>
-    <article class="tile"><span class="ico blue"><svg class="icon"><use href="#i-pill"/></svg></span><h3>Medicine pickup</h3><p>Pickup only against a valid prescription. No medicine substitution, dosage guidance or medical advice; handover is recorded.</p></article>
-    <article class="tile"><span class="ico"><svg class="icon"><use href="#i-clipboard"/></svg></span><h3>Admission &amp; discharge</h3><p>Forms, billing counters and hospital file formalities.</p></article>
-    <article class="tile"><span class="ico blue"><svg class="icon"><use href="#i-umbrella"/></svg></span><h3>Insurance assistance</h3><p>Paperwork help only. We are not an insurer, TPA or government body and cannot approve or guarantee coverage.</p></article>
-  </div>
-  <div class="actions"><a class="btn secondary" href="/services/">See all services <svg class="icon"><use href="#i-arrow"/></svg></a></div>
+<section class="section white compact" id="services"><div class="wrap">
+  <div class="section-head"><h2>Choose a service</h2></div>
+  <div class="svc-quick"><a class="svc-btn" href="/dashboard/?next=book&amp;service=queue"><svg class="icon"><use href="#i-ticket"/></svg><span>Queue &amp; token</span></a><a class="svc-btn" href="/dashboard/?next=book&amp;service=report"><svg class="icon"><use href="#i-file"/></svg><span>Medical reports</span></a><a class="svc-btn" href="/dashboard/?next=book&amp;service=accompany"><svg class="icon"><use href="#i-users"/></svg><span>Patient companion</span></a><a class="svc-btn" href="/dashboard/?next=book&amp;service=medicine"><svg class="icon"><use href="#i-pill"/></svg><span>Medicine pickup</span></a><a class="svc-btn" href="/dashboard/?next=book&amp;service=admission"><svg class="icon"><use href="#i-clipboard"/></svg><span>Admission &amp; discharge</span></a><a class="svc-btn" href="/dashboard/?next=book&amp;service=insurance"><svg class="icon"><use href="#i-umbrella"/></svg><span>Insurance paperwork</span></a></div>
+  <p class="more-link"><a href="/services/">See all services →</a></p>
 </div></section>
+
+<section class="section compact" id="hospitals"><div class="wrap"><div class="section-head"><span class="eyebrow">Service availability</span><h2>Find a covered hospital</h2><p>Pick your city to see hospitals currently covered by verified Care Associates.</p></div><div class="hospital-finder" id="hospital-finder"><label for="hospitalCity">Your city</label><div class="city-chips" role="group" aria-label="Popular cities"><button type="button" class="city-chip" data-city="Delhi">Delhi</button><button type="button" class="city-chip" data-city="Gurugram">Gurugram</button><button type="button" class="city-chip" data-city="Noida">Noida</button><button type="button" class="city-chip" data-city="Faridabad">Faridabad</button><button type="button" class="city-chip" data-city="Ghaziabad">Ghaziabad</button><button type="button" class="city-chip" data-city="Varanasi">Varanasi</button></div><div class="hospital-search-row"><input id="hospitalCity" type="text" placeholder="Or type your city" autocomplete="address-level2"><button class="btn" id="findHospitals" type="button">Find hospitals</button></div><p id="hospitalResults" aria-live="polite">Pick a city to check current coverage.</p><div class="hospital-request" id="hospital-request" hidden><h3>Hospital not listed?</h3><p>Tell us which hospital you need and we will check if we can cover it.</p><form id="hospitalRequestForm" class="callback-form"><label for="hrName">Your name</label><input id="hrName" name="name" required maxlength="80" autocomplete="name"><label for="hrPhone">Mobile number</label><input id="hrPhone" name="phone" required inputmode="tel" pattern="[+0-9 ()-]{8,20}" autocomplete="tel" placeholder="+91"><label for="hrCity">City</label><input id="hrCity" name="city" required minlength="2" maxlength="80" autocomplete="address-level2"><label for="hrHospital">Hospital name</label><input id="hrHospital" name="hospital" required minlength="2" maxlength="160"><div class="callback-honey" aria-hidden="true"><label for="hrWebsite">Leave this field empty</label><input id="hrWebsite" name="website" tabindex="-1" autocomplete="off"></div><button class="btn" type="submit">Request this hospital</button><p id="hospitalRequestStatus" class="callback-note" role="status" aria-live="polite"></p></form></div></div></div></section>
 
 {{> after-book}}
 
-<section class="section tint" id="pricing"><div class="wrap"><div class="section-head"><span class="eyebrow">Clear starting rates</span><h2>Know the base price before you book</h2><p>Final payable amount is shown before payment.</p></div><div class="callback-panel form-panel" id="price-calculator-panel"><div class="form-panel-info"><span class="eyebrow">Price calculator</span><h2 id="calcTitle">Check your price before you book</h2><p>Pick a service, choose the hours and see the base amount instantly.</p><ul class="form-checks"><li>Day ₹150/hr · Night ₹200/hr · Queue token ₹250 flat</li><li>Pickup &amp; drop adds ₹500 when selected</li></ul></div><div class="price-calc" id="price-calculator">
+<section class="section tint compact" id="pricing"><div class="wrap"><div class="section-head"><h2 id="calcTitle">Check your price</h2></div><div class="price-mini" id="price-calculator">
   <form id="priceCalc" class="calc-form" aria-labelledby="calcTitle" novalidate>
-    <div class="calc-field"><label for="calcService">1. Service</label>
+    <div class="calc-field"><label for="calcService">Service</label>
       <select id="calcService" name="service">
         <option value="queue">Queue &amp; token</option>
         <option value="report">Medical reports</option>
@@ -41,51 +27,40 @@
       </select></div>
     <div class="calc-field" id="calcModeWrap"><label for="calcMode">Booking type</label>
       <select id="calcMode" name="mode"><option value="hourly">Hourly</option><option value="token">Token only (flat fee)</option></select></div>
-    <div class="calc-field" id="calcHoursWrap"><label for="calcHours">2. Hours</label>
+    <div class="calc-field" id="calcHoursWrap"><label for="calcHours">Hours</label>
       <select id="calcHours" name="hours"></select></div>
-    <div class="calc-field" id="calcStartWrap"><label for="calcStart">Start time</label>
-      <input id="calcStart" name="start" type="time" value="10:00"></div>
-    <div class="calc-field calc-check"><label class="consent-row" for="calcPickup"><input id="calcPickup" name="pickup" type="checkbox"><span>3. Add pickup &amp; drop (+₹500)<small class="calc-hint" id="calcPickupHint">Includes 2 hours of assistance. You can add more hours below.</small></span></label></div>
-    <div class="calc-field calc-coupon"><label for="calcCoupon">4. Coupon code (optional)</label>
-      <div class="coupon-row"><input id="calcCoupon" name="coupon" type="text" autocomplete="off" autocapitalize="characters" maxlength="32" placeholder="Enter coupon code"><button type="button" class="btn secondary" id="calcCouponApply">Apply</button></div>
-      <p class="coupon-status" id="calcCouponStatus" role="status" aria-live="polite"></p></div>
+    <div class="calc-field calc-check"><label class="consent-row" for="calcPickup"><input id="calcPickup" name="pickup" type="checkbox"><span>Add pickup &amp; drop (+₹500)<small class="calc-hint">Includes 2 hours of assistance.</small></span></label></div>
   </form>
   <div class="calc-result" role="status" aria-live="polite">
     <div class="calc-lines" id="calcLines"></div>
     <div class="calc-total"><span>Total</span><b id="calcTotal">—</b></div>
-    <p class="calc-note" id="calcNote">Coupons and rewards are not included. Your final amount is shown before you pay.</p>
-    <a class="btn" href="/dashboard/?auth=login&amp;next=book">Book assistance <svg class="icon"><use href="#i-arrow"/></svg></a>
+    <p class="calc-note">Night hours (8 pm–6 am) are ₹200/hour. You add the start time and any coupon while booking.</p>
+    <a class="btn" id="calcBook" href="/dashboard/?next=book">Book assistance <svg class="icon"><use href="#i-arrow"/></svg></a>
   </div>
-</div></div></div></section>
+</div></div></section>
 
-<section class="section" id="hospitals"><div class="wrap"><div class="section-head"><span class="eyebrow">Service availability</span><h2>Find a covered hospital</h2><p>Pick your city to see hospitals currently covered by verified Care Associates.</p></div><div class="hospital-finder" id="hospital-finder"><label for="hospitalCity">Your city</label><div class="city-chips" role="group" aria-label="Popular cities"><button type="button" class="city-chip" data-city="Delhi">Delhi</button><button type="button" class="city-chip" data-city="Gurugram">Gurugram</button><button type="button" class="city-chip" data-city="Noida">Noida</button><button type="button" class="city-chip" data-city="Faridabad">Faridabad</button><button type="button" class="city-chip" data-city="Ghaziabad">Ghaziabad</button><button type="button" class="city-chip" data-city="Varanasi">Varanasi</button></div><div class="hospital-search-row"><input id="hospitalCity" type="text" placeholder="Or type your city" autocomplete="address-level2"><button class="btn" id="findHospitals" type="button">Find hospitals</button></div><p id="hospitalResults" aria-live="polite">Pick a city to check current coverage.</p><div class="hospital-request" id="hospital-request" hidden><h3>Hospital not listed?</h3><p>Tell us which hospital you need and we will check if we can cover it.</p><form id="hospitalRequestForm" class="callback-form"><label for="hrName">Your name</label><input id="hrName" name="name" required maxlength="80" autocomplete="name"><label for="hrPhone">Mobile number</label><input id="hrPhone" name="phone" required inputmode="tel" pattern="[+0-9 ()-]{8,20}" autocomplete="tel" placeholder="+91"><label for="hrCity">City</label><input id="hrCity" name="city" required minlength="2" maxlength="80" autocomplete="address-level2"><label for="hrHospital">Hospital name</label><input id="hrHospital" name="hospital" required minlength="2" maxlength="160"><div class="callback-honey" aria-hidden="true"><label for="hrWebsite">Leave this field empty</label><input id="hrWebsite" name="website" tabindex="-1" autocomplete="off"></div><button class="btn" type="submit">Request this hospital</button><p id="hospitalRequestStatus" class="callback-note" role="status" aria-live="polite"></p></form></div></div></div></section>
-
-<section class="section audience" id="who"><div class="wrap">
-  <div class="section-head"><span class="eyebrow">Who it is for</span><h2>Who is it for?</h2></div>
-  <div class="grid3">
-    <article class="tile"><span class="ico"><svg class="icon"><use href="#i-heart"/></svg></span><h3>Patients &amp; families</h3><p>Book help, save family profiles and follow every visit.</p><a class="btn" href="/dashboard/?auth=register">Create an account</a></article>
-    <article class="tile"><span class="ico blue"><svg class="icon"><use href="#i-user"/></svg></span><h3>Care Associates</h3><p>Pick your hospitals, accept paid tasks and track earnings.</p><a class="btn secondary" href="/for-associates/">Become an associate</a></article>
-    <article class="tile"><span class="ico gold"><svg class="icon"><use href="#i-users"/></svg></span><h3>Community &amp; volunteers</h3><p>Volunteer or help a patient directly.</p><a class="btn secondary" href="/community-support/">Explore community support</a></article>
-  </div>
-</div></section>
-
-<section class="section white" id="safety"><div class="wrap safety">
-  <div class="section-head no-bottom-gap"><span class="eyebrow">Safety &amp; trust</span><h2>Safe and accountable</h2><div class="actions"><a class="btn secondary" href="/safety/">Read our safety approach</a></div></div>
-  <ul>
-    <li><span class="ico"><svg class="icon"><use href="#i-shield"/></svg></span><div><b>Associate verification</b><span>Identity documents are reviewed by the admin team before associates can accept work.</span></div></li>
-    <li><span class="ico blue"><svg class="icon"><use href="#i-lock"/></svg></span><div><b>Private documents</b><span>Identity and records are stored with access controls on the backend.</span></div></li>
-    <li><span class="ico"><svg class="icon"><use href="#i-check"/></svg></span><div><b>Visit check-ins</b><span>Associates can record duty start and completion, with support available.</span></div></li>
-    <li><span class="ico ico-danger"><svg class="icon"><use href="#i-alert"/></svg></span><div><b>Ambulance service</b><span>We provide ambulance support. Use the Ambulance button to request one and confirm availability. For immediate life-threatening emergencies, call 112.</span></div></li>
+<section class="section white compact" id="safety"><div class="wrap">
+  <div class="section-head"><h2>Safe and accountable</h2></div>
+  <ul class="trust-mini">
+    <li><span class="ico"><svg class="icon"><use href="#i-shield"/></svg></span><div><b>Verified associates</b><span>Identity documents are reviewed before they can accept work.</span></div></li>
+    <li><span class="ico blue"><svg class="icon"><use href="#i-card"/></svg></span><div><b>Secure online payment</b><span>Verified by our server before your booking is confirmed.</span></div></li>
+    <li><span class="ico"><svg class="icon"><use href="#i-heart"/></svg></span><div><b>Non-medical support</b><span>Errands only, never clinical care.</span></div></li>
+    <li><span class="ico blue"><svg class="icon"><use href="#i-lock"/></svg></span><div><b>Private records</b><span>Documents are stored with access controls.</span></div></li>
   </ul>
+  <p class="more-link">Ambulance service is arranged on request and subject to confirmation. <a href="/safety/">Read our safety approach →</a></p>
 </div></section>
+
+<!--CA:proof-->
 
 <section class="section white" id="home-faq"><div class="wrap faq"><div class="section-head"><span class="eyebrow">Quick answers</span><h2>Before you book</h2></div><details><summary>What help can I book?</summary><p>Queue and token assistance, report collection, prescribed medicine pickup, patient companionship and hospital paperwork, subject to hospital access and availability.</p></details><details><summary>How much does it cost?</summary><p>Day assistance starts at ₹150 per hour, night assistance at ₹200 per hour and token-only booking at ₹250 flat. Pickup or drop adds ₹500 when selected. Your final amount is shown before payment.</p></details><details><summary>How do I check hospital availability?</summary><p>Enter your city in the hospital finder to see hospitals currently covered by verified Care Associates.</p></details><details><summary>Can I request an ambulance?</summary><p>Yes. Tap the Ambulance button to call us or send a request, and we will confirm vehicle availability. It is not a real-time dispatch; call 112 for an immediate life-threatening emergency.</p></details><details><summary>Do Care Associates provide medical treatment?</summary><p>No. They provide non-medical assistance only and do not diagnose, prescribe or administer treatment.</p></details></div></section>
-<section class="section" id="contact"><div class="wrap"><div class="cta">
-  <div><h2>Need help at a hospital?</h2><p>Book online, call or message us on WhatsApp for a callback. India Support: +91 89220 96699 · USA/NRI Support: +1 917 909 4940.</p></div>
+<section class="section compact" id="who"><div class="wrap join-row">
+  <p>Want to work as a Care Associate? <a href="/for-associates/">Become an associate →</a></p>
+  <div class="join-community"><p><b>Community &amp; volunteers</b> Volunteer or help a patient directly.</p><a class="btn secondary" href="/contact/">Explore community support</a></div>
+</div></section>
+<section class="section compact" id="contact"><div class="wrap"><div class="cta">
+  <div><h2>Need help at a hospital?</h2><p>Call us or send a WhatsApp message.</p></div>
   <div class="cta-actions">
-    <a class="btn light" href="/dashboard/?auth=login&amp;next=book">Book an associate</a>
-    <a class="btn ghost" href="tel:+918922096699"><svg class="icon"><use href="#i-phone"/></svg>Call +91 89220 96699</a>
-    <a class="btn ghost" href="https://wa.me/918922096699?text=Hello%20Care%20Associate%2C%20I%20would%20like%20to%20request%20a%20call%20back."><svg class="icon"><use href="#i-whatsapp"/></svg>Request a callback on WhatsApp</a>
-    <a class="btn ghost" href="tel:+19179094940"><svg class="icon"><use href="#i-phone"/></svg>International / NRI line</a>
+    <a class="btn light" href="tel:+918922096699"><svg class="icon"><use href="#i-phone"/></svg>Call</a>
+    <a class="btn ghost" href="https://wa.me/918922096699?text=Hello%20Care%20Associate%2C%20I%20would%20like%20to%20request%20a%20call%20back."><svg class="icon"><use href="#i-whatsapp"/></svg>WhatsApp</a>
   </div>
 </div></div></section>
