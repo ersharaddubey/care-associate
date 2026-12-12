@@ -154,7 +154,7 @@ const siteContentSchema=new mongoose.Schema({
  settings:{type:mongoose.Schema.Types.Mixed,default:{}},
  updatedBy:{type:mongoose.Schema.Types.ObjectId,ref:'User'}
 },{timestamps:true,minimize:false});
-const callbackRequestSchema=new mongoose.Schema({name:{type:String,required:true,trim:true,maxlength:80},phone:{type:String,required:true,trim:true,maxlength:20,index:true},city:{type:String,required:true,trim:true,lowercase:true,maxlength:80},status:{type:String,enum:['pending','contacted','closed'],default:'pending',index:true},hospital:{type:String,trim:true,maxlength:160,default:''},source:{type:String,default:'homepage',maxlength:40},createdAt:{type:Date,default:Date.now,index:true}},{timestamps:true});
+const callbackRequestSchema=new mongoose.Schema({name:{type:String,required:true,trim:true,maxlength:80},phone:{type:String,required:true,trim:true,maxlength:20,index:true},city:{type:String,required:true,trim:true,lowercase:true,maxlength:80},status:{type:String,enum:['pending','contacted','closed'],default:'pending',index:true},hospital:{type:String,trim:true,maxlength:160,default:''},reason:{type:String,trim:true,maxlength:60,default:''},details:{type:String,trim:true,maxlength:300,default:''},source:{type:String,default:'homepage',maxlength:40},createdAt:{type:Date,default:Date.now,index:true}},{timestamps:true});
 const siteImageSchema=new mongoose.Schema({
  name:{type:String,required:true,unique:true},
  contentType:{type:String,required:true},

@@ -65,7 +65,7 @@ const SERVICE_SLUGS = new Set(['home', 'services']);
 function seoTags(slug, title, description) {
   const out = [];
   if (cfg.googleSiteVerification) out.push(`<meta name="google-site-verification" content="${esc(clean(cfg.googleSiteVerification))}">`);
-  if (slug === 'dashboard') { out.push('<meta name="robots" content="noindex,nofollow">'); return out.join('\n'); }
+  if (slug === 'dashboard' || slug === '404') { out.push('<meta name="robots" content="noindex,nofollow">'); return out.join('\n'); }
   const url = SITE + pagePath(slug);
   const img = SITE + cfg.ogImage;
   out.push(
@@ -154,7 +154,7 @@ const indexable = [];
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const include = (str) => str.replace(/\{\{>\s*([\w-]+)\s*\}\}/g, (_, n) => include(partial(n)));
 
-const PAGE_NAMES = { 'privacy-policy': 'Privacy Policy', terms: 'Terms of Use', home: 'Home', services: 'Services', 'how-it-works': 'How it works', 'for-associates': 'For associates', foundation: 'Community initiatives', 'community-support': 'Community benefits', donate: 'Donate', rewards: 'Rewards', referrals: 'Referrals', safety: 'Safety', about: 'About', contact: 'Contact', faq: 'FAQ', features: 'Features', 'refund-cancellation': 'Refund & Cancellation' };
+const PAGE_NAMES = { 'privacy-policy': 'Privacy Policy', terms: 'Terms of Use', home: 'Home', services: 'Services', 'how-it-works': 'How it works', 'for-associates': 'For associates', foundation: 'Community initiatives', 'community-support': 'Community benefits', donate: 'Donate', rewards: 'Rewards', referrals: 'Referrals', safety: 'Safety', about: 'About', contact: 'Contact', faq: 'FAQ', features: 'Features', 'refund-cancellation': 'Refund & Cancellation', grievance: 'Grievance & privacy', '404': 'Page not found' };
 const content = { version: 1, pages: [{ id: 'global', name: 'Header, footer & steps (all pages)' }], fields: {}, sliders: {} };
 
 /* ---- slider ---- */
@@ -215,7 +215,7 @@ for (const file of fs.readdirSync(pagesDir).filter((f) => f.endsWith('.html')).s
   html = html.replace(/\{\{api\}\}/g, () => API_URL.replace(/"/g, ''));
   html = html.replace(/\{\{title\}\}/g, esc(title)).replace(/\{\{description\}\}/g, esc(description));
   html = html.replace(/\{\{seo\}\}/g, () => seoTags(slug, title, description)).replace(/\{\{jsonld\}\}/g, () => jsonLd(slug, title, description));
-  if (!isDashboard) indexable.push(slug);
+  if (!isDashboard && slug !== '404') indexable.push(slug);
 
   // tag editable text (the dashboard shell only gets header/footer tags; its body is React)
   const dom = parse(html, { comment: true, blockTextElements: { script: true, style: true, pre: true } });
@@ -245,7 +245,7 @@ for (const file of fs.readdirSync(pagesDir).filter((f) => f.endsWith('.html')).s
   html = dom.toString();
   html = html.replace('<!--CA:company-->', () => companyBlock()).replace('<!--CA:proof-->', () => (slug === 'home' ? proofHtml : ''));
 
-  const out = slug === 'home' ? 'home.html' : isDashboard ? 'index.html' : ['privacy-policy', 'terms', 'refund-cancellation'].includes(slug) ? `${slug}.html` : `pages/${slug}/index.html`;
+  const out = slug === 'home' ? 'home.html' : slug === '404' ? '404.html' : isDashboard ? 'index.html' : ['privacy-policy', 'terms', 'refund-cancellation'].includes(slug) ? `${slug}.html` : `pages/${slug}/index.html`;
   fs.mkdirSync(path.dirname(path.join(root, out)), { recursive: true });
   fs.writeFileSync(path.join(root, out), html + '\n');
   console.log('rendered', out);

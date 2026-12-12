@@ -193,6 +193,36 @@
         }
       });
     }
+    const callbackForm = document.getElementById('callbackForm');
+    if (callbackForm) {
+      callbackForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const status = document.getElementById('callbackStatus');
+        const submit = callbackForm.querySelector('button[type="submit"]');
+        const val = (n) => (callbackForm.elements[n] ? callbackForm.elements[n].value.trim() : '');
+        const name = val('name'), phone = val('phone'), city = val('city'), reason = val('reason'), details = val('details');
+        // WhatsApp stays available as an optional follow-up, never as the only channel.
+        const waLink = () => {
+          const a = document.createElement('a');
+          a.href = 'https://wa.me/918922096699?text=' + encodeURIComponent('Hello Care Associate, I would like to request a call back.\nName: ' + name + '\nMobile: ' + phone + '\nCity: ' + city + '\nHelp needed: ' + reason);
+          a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = 'Message us on WhatsApp'; return a;
+        };
+        const show = (text, withWa) => { status.textContent = text + (withWa ? ' ' : ''); if (withWa) status.append(waLink()); };
+        if (submit) submit.disabled = true;
+        status.textContent = 'Sending your request…';
+        try {
+          const response = await fetch(apiBase + '/api/callback-requests', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, phone, city, reason, details, website: val('website') }) });
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok) throw new Error(response.status === 429 ? 'Too many requests from this device. Please try again later or use WhatsApp.' : (data.error || 'Could not send your request right now.'));
+          callbackForm.reset();
+          show(data.message || 'Your callback request has been received. Our team will contact you.', true);
+        } catch (error) {
+          show((error && error.message) || 'Could not send your request right now.', true);
+        } finally {
+          if (submit) submit.disabled = false;
+        }
+      });
+    }
     // Footer year
     document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
 

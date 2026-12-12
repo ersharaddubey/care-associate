@@ -644,7 +644,9 @@ app.post('/api/callback-requests', wrap(async (req,res)=>{
   if(name.length<2)throw new Error('Please enter your name.');
   if(digits.length<10||digits.length>15)throw new Error('Enter a valid mobile number.');
   if(city.length<2)throw new Error('Please enter your city.');
-  const request=await CallbackRequest.create({name,phone:digits,city,status:'pending',source:'homepage'});
+  const reason=cleanText(req.body.reason,60);
+  const details=cleanText(req.body.details,300);
+  const request=await CallbackRequest.create({name,phone:digits,city,reason,details,status:'pending',source:'homepage'});
   res.status(201).json({ok:true,id:request._id,message:'Your callback request has been received. Our team will contact you.'});
 }));
 

@@ -7,6 +7,14 @@ const money=v=>'₹'+Number(v||0).toLocaleString('en-IN',{maximumFractionDigits:
 const when=v=>v?new Date(v).toLocaleString('en-IN'):'—';
 const Empty=()=> <p className="empty">No records yet.</p>;
 
+function CancelRequest({b,api,msg}){
+ const [reason,R]=useState(''),[sent,S]=useState(false),[busy,B]=useState(false);
+ const ref=String(b._id).slice(-6).toUpperCase();
+ const send=async()=>{B(true);try{await api('/support/tickets','POST',{subject:'Cancellation and refund request - booking '+ref,category:'payment',message:'Please cancel my paid booking and review a refund.\nBooking ID: '+b._id+'\nHospital: '+b.hospital+'\nScheduled: '+when(b.startTime)+'\nStatus: '+b.status+(reason.trim()?'\nReason: '+reason.trim():'')});S(true);msg('Cancellation request sent. Our team will contact you.')}catch(e){msg(e.message)}finally{B(false)}};
+ if(sent)return <p className="appnotice">Cancellation and refund request sent. Track it under Support.</p>;
+ return <><h3>Cancel this paid booking</h3><label className="feature-field">Reason (optional)<textarea rows={2} maxLength={300} value={reason} onChange={e=>R(e.target.value)}/></label><button disabled={busy} onClick={send}>{busy?'Sending…':'Request cancellation & refund'}</button><p className="appnotice">Paid bookings are cancelled by our team. Refund is reviewed as per the Refund &amp; Cancellation Policy.</p></>;
+}
+
 function Profile({user,api,msg,onUserChange}){
  const [f,F]=useState({name:user?.name||'',city:user?.city||'',address:user?.address||'',language:user?.language||'en',upiId:user?.upiId||''});
  const [coverage,C]=useState((user?.hospitalCoverage||[]).map(x=>({name:x.name||'',city:x.city||'',address:x.address||''})));
@@ -62,6 +70,7 @@ function VisitTools({api,msg,user,bookingId,onBack}){
   {visit&&<p className="appnotice">Safety check-in: {when(visit.safetyCheckInAt)} · Check-out: {when(visit.safetyCheckOutAt)}</p>}
   {['accepted','on_the_way','ongoing'].includes(b.status)&&<><h3>Secure booking chat</h3><div className="chat-history">{chat.map((x,i)=><article key={x._id||i}><b>{x.sender?.name||x.sender?.role||'Message'}</b><p>{x.text||x.message||x.body}</p></article>)}</div><label className="feature-field">Message<textarea rows={2} value={message} onChange={e=>M(e.target.value)}/></label><button onClick={send} disabled={!message.trim()}>Send message</button></>}
   {user?.role==='patient'&&['awaiting_payment','pending','accepted'].includes(b.status)&&b.paymentStatus!=='paid'&&<button onClick={()=>act('/bookings/'+b._id+'/cancel',{},'Booking cancelled')}>Cancel unpaid booking</button>}
+  {user?.role==='patient'&&b.paymentStatus==='paid'&&['pending','accepted','on_the_way'].includes(b.status)&&<CancelRequest b={b} api={api} msg={msg}/>}
   {user?.role==='patient'&&b.paymentStatus==='paid'&&['pending','accepted'].includes(b.status)&&<><h3>Reschedule booking</h3><label className="feature-field">New start date and time<input type="datetime-local" value={rescheduleAt} onChange={e=>RS(e.target.value)}/></label><button disabled={!rescheduleAt} onClick={async()=>{try{const start=new Date(rescheduleAt);const duration=new Date(b.endTime)-new Date(b.startTime);await api('/bookings/'+b._id+'/reschedule','POST',{startTime:start.toISOString(),endTime:new Date(start.getTime()+duration).toISOString()});msg('Reschedule request completed');load();S(null)}catch(e){msg(e.message)}}}>Submit reschedule</button><p className="appnotice">Rescheduling follows the booking policy and may be restricted within 24 hours of the scheduled start.</p></>}
   {user?.role==='patient'&&b.status==='completed'&&!b.reviewSubmittedAt&&<><h3>Rate your Care Associate</h3><label className="feature-field">Rating<select value={rating} onChange={e=>G(e.target.value)}>{[5,4,3,2,1].map(x=><option value={x}>{x} stars</option>)}</select></label><label className="feature-field">Comment<textarea rows={2} value={comment} onChange={e=>Q(e.target.value)}/></label><button className="primary" onClick={review}>Submit review</button></>}
  </Panel>
@@ -130,7 +139,7 @@ function CallbackRequests({api,msg}){
  const update=async(id,status)=>{try{await api('/admin/callback-requests/'+id,'PATCH',{status});msg('Callback request updated');load()}catch(e){msg(e.message)}};
  return <Panel title="Callback requests" actions={<button onClick={load}>Refresh</button>}>
   <div className="chips">{['pending','contacted','closed','all'].map(x=><button key={x} className={filter===x?'active':''} onClick={()=>F(x)}>{x==='all'?'All':x[0].toUpperCase()+x.slice(1)}</button>)}</div>
-  {items.map(x=><article key={x._id}><div><b>{x.name} · {x.city}</b>{x.source==='hospital-request'&&<p>Hospital request: <b>{x.hospital||'—'}</b></p>}<p><a href={'tel:'+x.phone}>{x.phone}</a> · {when(x.createdAt)}</p><small>Status: {x.status}</small></div><div className="btn-row">{x.status!=='contacted'&&<button onClick={()=>update(x._id,'contacted')}>Mark contacted</button>}{x.status!=='closed'&&<button onClick={()=>update(x._id,'closed')}>Close</button>}{x.status!=='pending'&&<button onClick={()=>update(x._id,'pending')}>Reopen</button>}</div></article>)}
+  {items.map(x=><article key={x._id}><div><b>{x.name} · {x.city}</b>{x.source==='hospital-request'&&<p>Hospital request: <b>{x.hospital||'—'}</b></p>}{x.reason&&<p>Help needed: <b>{x.reason}</b>{x.details?' — '+x.details:''}</p>}<p><a href={'tel:'+x.phone}>{x.phone}</a> · {when(x.createdAt)}</p><small>Status: {x.status}</small></div><div className="btn-row">{x.status!=='contacted'&&<button onClick={()=>update(x._id,'contacted')}>Mark contacted</button>}{x.status!=='closed'&&<button onClick={()=>update(x._id,'closed')}>Close</button>}{x.status!=='pending'&&<button onClick={()=>update(x._id,'pending')}>Reopen</button>}</div></article>)}
   {!items.length&&<Empty/>}
  </Panel>
 }
