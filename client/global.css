@@ -3028,3 +3028,11 @@ button,input,textarea,select{font:inherit}
 .coupon-list{margin-top:12px}
 .coupon-list>b{color:var(--navy);font-size:.92rem}
 .coupon-none{margin:8px 0 0;padding:12px;border:1px dashed #d5e1e9;border-radius:10px;background:#fafcfd;color:#435e73;font-weight:700;text-align:center}
+
+/* ===== Book again, availability, favourites, UPI ===== */
+.parity-again,.parity-btn{border:1.5px solid var(--blue);border-radius:10px;background:#fff;color:var(--blue);font:700 14px var(--font-body);padding:10px 16px;cursor:pointer}
+.parity-again{display:block;width:100%;text-align:left;margin:0 0 16px}
+.parity-again:hover,.parity-btn:hover{background:var(--sky)}
+.parity-note{margin:12px 0;padding:10px 14px;border-left:4px solid var(--blue);border-radius:8px;background:var(--sky);color:#18384d}
+.parity-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.parity-upi input{width:100%;box-sizing:border-box;border:1.5px solid #b7cfe2;border-radius:10px;padding:12px 14px;font:inherit;margin:8px 0 14px}
