@@ -53,6 +53,21 @@ function mountPhase5Routes(app,auth){
   const patientName=clean(req.body.patientName,80),contactPhone=clean(req.body.contactPhone,20),requestType=req.body.requestType==='ambulance'?'ambulance':'assistance',pickupAddress=clean(req.body.pickupAddress,300),dropAddress=clean(req.body.dropAddress,300),hospital=clean(req.body.hospital,160),city=clean(req.body.city,80),details=clean(req.body.details,1000)||(requestType==='ambulance'?'No additional details':'');
   if(!patientName||!validPhone(contactPhone)||!hospital||!city||!details)return res.status(400).json({error:'Please complete patient name, contact phone, hospital, city and details'});
   if(requestType==='ambulance'&&(!pickupAddress||!dropAddress))return res.status(400).json({error:'Pickup and drop addresses are required for an ambulance request'});
+  // Duplicate guard: same phone + type within last 2 minutes
+  const recent = await EmergencyRequest.findOne({
+    contactPhone: contactPhone,
+    requestType,
+    createdAt: { $gt: new Date(Date.now() - 2 * 60 * 1000) },
+    status: { $in: ['pending', 'called', 'acknowledged'] },
+  }).sort({ createdAt: -1 }).lean();
+  if (recent) {
+    return res.status(409).json({
+      error: 'You already sent a request about 2 minutes ago. Please wait for Admin to call, or call support.',
+      duplicate: true,
+      request: { _id: recent._id, status: recent.status, createdAt: recent.createdAt },
+      notice: 'Typical admin callback: 5–15 min. Call support if urgent.',
+    });
+  }
   const request=await EmergencyRequest.create({patient:patientId||undefined,isGuest:!!isGuest,patientName,contactPhone,requestType,pickupAddress,dropAddress,hospital,city,details});
   const admins=await User.find({role:'admin'}).select('_id');
   const title=requestType==='ambulance'?(isGuest?'New guest ambulance request':'New ambulance booking request'):(isGuest?'Guest assistance request':'Emergency assistance request');

@@ -39,13 +39,13 @@ const SERVICES = [
 ];
 const svcOf = (id) => SERVICES.find((x) => x.id === id) || SERVICES[6];
 const SERVICE_DETAILS = {
-  queue: { title: 'Queue & Token Assistance', subtitle: 'Help with hospital queues and token counters.', points: ['Token counter assistance', 'Queue updates', 'Family updates'], steps: ['Choose hospital and visit time', 'Add counter or department', 'Confirm your booking'] },
-  report: { title: 'Medical Reports Collection', subtitle: 'Help with collecting and submitting medical reports.', points: ['Collect reports', 'Submit reports', 'Share progress updates'], steps: ['Choose the collection centre', 'Add report details', 'Confirm your booking'] },
-  accompany: { title: 'Patient Accompaniment', subtitle: 'A companion for non-clinical tasks during a hospital visit.', points: ['Find departments and counters', 'Registration assistance', 'Family coordination'], steps: ['Add patient details', 'Choose visit time', 'Meet your Care Associate'] },
-  medicine: { title: 'Medicine Assistance', subtitle: 'Help with pharmacy visits and medicine pickup.', points: ['Pharmacy pickup', 'Billing queue assistance', 'Medicine handover'], steps: ['Add pharmacy details', 'Keep the prescription ready', 'Confirm handover'] },
-  admission: { title: 'Admission & Discharge Support', subtitle: 'Help with admission and discharge counters.', points: ['Find the right desk', 'Document and queue assistance', 'Family updates'], steps: ['Choose the hospital', 'Select admission or discharge', 'Track your booking'] },
-  insurance: { title: 'Insurance & Ayushman Assistance', subtitle: 'Help with hospital insurance and scheme counters.', points: ['Find the help desk', 'Organise your documents', 'Submission updates'], steps: ['Choose the hospital desk', 'Add document details', 'Track your booking'] },
-  other: { title: 'Custom Hospital Task', subtitle: 'Request help with another non-medical hospital task.', points: ['Hospital errands', 'Document assistance', 'Counter coordination'], steps: ['Describe the task', 'Choose hospital and time', 'Review and confirm'] },
+  queue: { title: 'Queue & Token Assistance', subtitle: 'Help with hospital queues and token counters.', when: 'Use when you only need a token / counter queue, not full-day help.', points: ['Token counter assistance', 'Queue updates', 'Family updates'], steps: ['Choose hospital and visit time', 'Add counter or department', 'Confirm your booking'] },
+  report: { title: 'Medical Reports Collection', subtitle: 'Help with collecting and submitting medical reports.', when: 'Use when reports are ready to collect or need to be submitted.', points: ['Collect reports', 'Submit reports', 'Share progress updates'], steps: ['Choose the collection centre', 'Add report details', 'Confirm your booking'] },
+  accompany: { title: 'Patient Accompaniment', subtitle: 'A companion for non-clinical tasks during a hospital visit.', when: 'Use when a patient needs a non-clinical companion at the hospital.', points: ['Find departments and counters', 'Registration assistance', 'Family coordination'], steps: ['Add patient details', 'Choose visit time', 'Meet your Care Associate'] },
+  medicine: { title: 'Medicine Assistance', subtitle: 'Help with pharmacy visits and medicine pickup.', when: 'Use for pharmacy queues and medicine pickup only.', points: ['Pharmacy pickup', 'Billing queue assistance', 'Medicine handover'], steps: ['Add pharmacy details', 'Keep the prescription ready', 'Confirm handover'] },
+  admission: { title: 'Admission & Discharge Support', subtitle: 'Help with admission and discharge counters.', when: 'Use on admission or discharge day for desk and document help.', points: ['Find the right desk', 'Document and queue assistance', 'Family updates'], steps: ['Choose the hospital', 'Select admission or discharge', 'Track your booking'] },
+  insurance: { title: 'Insurance & Ayushman Assistance', subtitle: 'Help with hospital insurance and scheme counters.', when: 'Use for help-desk visits for insurance / Ayushman paperwork.', points: ['Find the help desk', 'Organise your documents', 'Submission updates'], steps: ['Choose the hospital desk', 'Add document details', 'Track your booking'] },
+  other: { title: 'Custom Hospital Task', subtitle: 'Request help with another non-medical hospital task.', when: 'Use for any other non-medical hospital errand.', points: ['Hospital errands', 'Document assistance', 'Counter coordination'], steps: ['Describe the task', 'Choose hospital and time', 'Review and confirm'] },
 };
 const STATUS = { awaiting_payment: 'Payment pending', pending: 'Waiting for associate', accepted: 'Confirmed', on_the_way: 'Associate on the way', ongoing: 'In progress', completed: 'Completed', cancelled: 'Cancelled' };
 const UPI_RE = /^[a-zA-Z0-9.\-_]{2,256}@[a-zA-Z]{2,64}$/;
@@ -250,6 +250,28 @@ function Calendar({ value, onChange, marked = [], leave = [], allowPast = false 
 }
 
 // ---------- Booking card ----------
+function BookingTimeline({ b }) {
+  const steps = [
+    { key: 'paid', label: 'Paid', done: b.paymentStatus === 'paid' || ['pending','accepted','on_the_way','ongoing','completed'].includes(b.status) },
+    { key: 'assigned', label: 'Assigned', done: ['accepted','on_the_way','ongoing','completed'].includes(b.status) },
+    { key: 'on_the_way', label: 'On the way', done: ['on_the_way','ongoing','completed'].includes(b.status) },
+    { key: 'ongoing', label: 'Ongoing', done: ['ongoing','completed'].includes(b.status) },
+    { key: 'done', label: 'Done', done: b.status === 'completed' },
+  ];
+  if (b.status === 'cancelled' || b.status === 'awaiting_payment') return null;
+  return (
+    <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginTop: 8, marginBottom: 4 }}>
+      {steps.map((st, i) => (
+        <View key={st.key} style={{ flexDirection: 'row', alignItems: 'center', marginRight: 6, marginBottom: 4 }}>
+          <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: st.done ? C.p : C.mute, marginRight: 4 }} />
+          <Text style={[s.muted, st.done && { color: C.pDark, fontWeight: '600' }]}>{st.label}</Text>
+          {i < steps.length - 1 && <Text style={s.muted}> → </Text>}
+        </View>
+      ))}
+    </View>
+  );
+}
+
 function BookingCard({ b, isAssoc, children }) {
   const sv = svcOf(b.service);
   return (
@@ -259,6 +281,7 @@ function BookingCard({ b, isAssoc, children }) {
         <Text style={[s.tag, dyn.statusBg(STATUS_BG[b.status])]}>{STATUS[b.status]}</Text>
       </View>
       <Text>{b.hospital}, {b.city}</Text>
+      <BookingTimeline b={b} />
       <Text style={s.muted}>Scheduled: {fmt(b.startTime)}{b.bookingType === 'token' ? ' • Token assistance (no duration)' : ` → ${fmt(b.endTime)} (${b.hours} hr)`}</Text>
       {!!b.actualStart && (
         <Text style={s.duty}>
@@ -829,6 +852,7 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
           </TouchableOpacity>
         ))}
       </View>
+      {!!SERVICE_DETAILS[f.service]?.when && <Text style={s.muted}>{SERVICE_DETAILS[f.service].when}</Text>}
 
       <Text style={s.sec}>2. Which hospital?</Text>
       <Input placeholder="Hospital name" value={f.hospital} onChangeText={set('hospital')} />
@@ -979,6 +1003,7 @@ function ServiceDetail({ serviceId, onBack, onContinue }) {
         <MenuIcon id={service.id} size={30} />
         <Text style={[s.h2, s.serviceDetailText]}>{detail.title}</Text>
         <Text style={s.serviceDetailText2}>{detail.subtitle}</Text>
+        {!!detail.when && <Text style={[s.muted, { marginTop: 6 }]}>{detail.when}</Text>}
         <View style={s.serviceDetailRow}>
           <Text style={s.tag}>Verified associates</Text>
           <Text style={s.tag}>Live booking status</Text>
@@ -1407,12 +1432,24 @@ function EmergencyCentre({ notify, user, openAuth }) {
         notify('Enter pickup and drop addresses for ambulance.', true);
         return;
       }
+      // Client-side duplicate hint (server also enforces ~2 min)
+      try {
+        const raw = await AsyncStorage.getItem('ca_last_emergency');
+        if (raw) {
+          const prev = JSON.parse(raw);
+          if (prev && prev.at && Date.now() - Number(prev.at) < 2 * 60 * 1000 && String(prev.phone) === payload.contactPhone) {
+            notify('You already sent one about 2 min ago — wait for Admin or call support.', true);
+            setBusy(false);
+            return;
+          }
+        }
+      } catch (e) {}
       const path = TOKEN ? '/emergency/request' : '/emergency/request-guest';
       const r = await api(path, 'POST', payload);
-      notify(r.notice || 'Request sent. Admin will call you.');
+      notify(r.notice || 'Request sent. Typical admin callback: 5–15 min.');
       if (!TOKEN && r.request && r.request._id) {
         setLastGuest({ id: r.request._id, phone: payload.contactPhone, notice: r.notice, status: r.request.status });
-        try { await AsyncStorage.setItem('ca_last_emergency', JSON.stringify({ id: r.request._id, phone: payload.contactPhone })); } catch (e) {}
+        try { await AsyncStorage.setItem('ca_last_emergency', JSON.stringify({ id: r.request._id, phone: payload.contactPhone, at: Date.now() })); } catch (e) {}
       }
       setForm({ requestType: form.requestType, patientName: '', contactPhone: payload.contactPhone, pickupAddress: '', dropAddress: '', hospital: '', city: payload.city, details: '' });
       await load();
@@ -1469,7 +1506,7 @@ function EmergencyCentre({ notify, user, openAuth }) {
         </View>
         <View style={[s.card, s.emergencyUrgentCard]}>
           <Text style={s.h2}>Book ambulance</Text>
-          <Text style={s.muted}>No account needed. Send pickup & drop — Admin calls you to confirm. Not booked until Admin confirms.</Text>
+          <Text style={s.muted}>No account needed. Admin calls you to confirm (typical callback 5–15 min). Not booked until Admin confirms.</Text>
           <Btn kind="danger" title="Request ambulance ›" onPress={() => { setForm((old) => ({ ...old, requestType: 'ambulance' })); setPage('request'); }} />
         </View>
         <View style={s.card}>
@@ -1557,8 +1594,8 @@ function EmergencyCentre({ notify, user, openAuth }) {
         <Text style={s.h2}>{form.requestType === 'ambulance' ? 'Ambulance request' : 'Assistance request'}</Text>
         <Text style={s.emergencyCentreText}>
           {form.requestType === 'ambulance'
-            ? 'Admin will call you. Not confirmed until Admin confirms. Life emergency: call 112.'
-            : 'Admin will call you. Life emergency: call 112.'}
+            ? 'Typical admin callback: 5–15 min. Not confirmed until Admin confirms. Life emergency: call 112.'
+            : 'Typical admin callback: 5–15 min. Life emergency: call 112.'}
         </Text>
         <Btn kind="danger" title="Call 112" onPress={call112} />
         <View style={{ height: 8 }} />
@@ -1814,7 +1851,17 @@ function BookingOperations({ notify, isAssoc }) {
   if(!selected)return <View><View style={s.card}><Text style={s.h2}>{isAssoc?'Visit & safety tools':'Manage your booking'}</Text><Text style={s.muted}>Choose an upcoming or active booking to view its visit workflow.</Text></View>{items.filter(b=>!['cancelled'].includes(b.status)).map(b=><TouchableOpacity key={b._id} style={s.card} onPress={()=>setSelected(b)}><Text style={s.supportCardText}>{b.hospital}</Text><Text style={s.muted}>{b.service} • {fmt(b.startTime)} • {STATUS[b.status]||b.status}</Text><Text style={s.bookingOperationsText}>Open visit tools ›</Text></TouchableOpacity>)}{!items.length&&<Text style={s.muted}>No bookings found.</Text>}</View>;
   const checked=new Set((visit?.checklist||[]).filter(x=>x.checked).map(x=>x.key));
   return <View><Btn kind="alt" title="‹ All bookings" onPress={()=>setSelected(null)}/><BookingCard b={selected} isAssoc={isAssoc}/>
-    {!isAssoc&&selected.paymentStatus==='paid'&&['pending','accepted'].includes(selected.status)&&<View style={s.card}><Text style={s.h3}>Reschedule booking</Text><Text style={s.muted}>Enter ISO date-time values. Requests within 24 hours must go through Support. Maximum two reschedules.</Text><Input placeholder="Start time (e.g. 2026-12-01T10:00:00+05:30)" value={start} onChangeText={setStart}/><Input placeholder="End time (e.g. 2026-12-01T14:00:00+05:30)" value={end} onChangeText={setEnd}/><Btn title={busy?'Saving…':'Confirm reschedule'} disabled={busy} onPress={reschedule}/></View>}
+    {!isAssoc&&selected.paymentStatus==='paid'&&['pending','accepted'].includes(selected.status)&&<View style={s.card}>
+          <Text style={s.h3}>Reschedule booking</Text>
+          <Text style={s.muted}>Fee/rules: free if 24h+ before start; within 24h contact Support. Max 2 changes.</Text>
+          <View style={s.chips}>
+            <Chip label="Tomorrow 9:00" on={false} onPress={()=>{const d=new Date();d.setDate(d.getDate()+1);d.setHours(9,0,0,0);const e=new Date(d.getTime()+((selected.hours||4)*3600000));setStart(d.toISOString());setEnd(e.toISOString());}}/>
+            <Chip label="Day after 9:00" on={false} onPress={()=>{const d=new Date();d.setDate(d.getDate()+2);d.setHours(9,0,0,0);const e=new Date(d.getTime()+((selected.hours||4)*3600000));setStart(d.toISOString());setEnd(e.toISOString());}}/>
+          </View>
+          <Input placeholder="Start time (ISO)" value={start} onChangeText={setStart}/>
+          <Input placeholder="End time (ISO)" value={end} onChangeText={setEnd}/>
+          <Btn title={busy?'Saving…':'Confirm reschedule'} disabled={busy} onPress={reschedule}/>
+        </View>}
     {isAssoc&&<View style={s.card}><Text style={s.h3}>Visit checklist</Text>{checklist.map(([key,label])=><View key={key} style={[s.rowBetween,s.bookingOperationsView]}><Text style={s.authScrollView}>{label}</Text><Switch value={checked.has(key)} onValueChange={v=>toggle(key,v)} trackColor={{true:C.p}}/></View>)}<Text style={s.h3}>Digital handover</Text><Input placeholder="Non-clinical task summary and items handed over" value={note} onChangeText={setNote} multiline/><Btn title="Save handover" onPress={saveNote}/><Text style={s.h3}>Personal safety</Text><Text style={s.muted}>Record check-in when duty begins and check-out when you leave. For immediate danger, contact local emergency services.</Text><Text style={s.muted}>Check-in: {visit?.safetyCheckInAt?fmt(visit.safetyCheckInAt):'Not recorded'} • Check-out: {visit?.safetyCheckOutAt?fmt(visit.safetyCheckOutAt):'Not recorded'}</Text><View style={s.adminDocumentsRow2}><View style={s.authScrollView}><Btn title="Check in" onPress={()=>safety('in')}/></View><View style={s.authScrollView}><Btn kind="alt" title="Check out" onPress={()=>safety('out')}/></View></View></View>}
     {!isAssoc&&<View style={s.card}><Text style={s.h3}>Visit handover</Text><Text style={s.muted}>{visit?.handoverNote||'Your Care Associate has not added a handover note yet.'}</Text></View>}
   </View>;
