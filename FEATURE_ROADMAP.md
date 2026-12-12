@@ -29,28 +29,28 @@ These items are ordered for maximum drop-off reduction and speed. Implement in s
 
 **Decision (Dec 2026):** Keep **Email OTP** as the primary verification method for now. Phone OTP / WhatsApp OTP deferred to a later phase (cost + setup).
 
-- [ ] Email OTP login as clear primary option (password remains available)
-- [ ] Register keeps name + email OTP + phone + city (phone still required for payments/Cashfree)
+- [x] Email OTP login as clear primary option (password remains available)
+- [x] Register keeps name + email OTP + phone + city (phone still required for payments/Cashfree)
 - [x] Guest emergency request without account (already live)
 - [x] Guest status lookup by phone + request id
 - [x] Guest emergency requests auto-link when user later logs in with matching phone
-- [ ] Stronger “Create account / Continue with this email” after guest emergency success
-- [ ] Forgot password path stays short and clear (already Email OTP based)
+- [x] Stronger “Continue with this number” after guest emergency success (pre-fills phone on register)
+- [x] Forgot password path stays short and clear (already Email OTP based)
 - [x] Never block Help / 112 / support call behind login (already visible on emergency + help)
 
 ### Phase UX-B — Book flow + Active visit
 - 3 steps max — Service → Place & time → Pay
 - Service cards with 1-line “when to use” (e.g. Queue = token counter only)
 - Smart defaults — last hospital, last city, next morning 9:00
-- Time slots chips instead of free typing; Today / Tomorrow quick buttons
+- [x] Time slots chips instead of free typing; Today / Tomorrow quick buttons
 - Availability check early (“Associates free in this city?”)
 - Price always visible while changing hours/time
-- Coupon field collapsed by default (“Have a code?”)
+- [x] Coupon field collapsed by default (“Have a code?”)
 - Pay failure → Retry same order without re-entering form
 - UPI / preferred method remember
 - Booking summary card before pay (hospital, time, amount, what’s included)
 - Post-pay success — one screen: status, associate ETA when assigned, Call support, Add to calendar
-- Single “Active visit” card on top of My bookings — status, associate name, call button
+- [x] Single “Active visit” card on top of My bookings — status, associate name, call button
 - Timeline UI — Paid → Assigned → On the way → Ongoing → Done
 - Chat only when assigned — hide empty chat earlier
 - Reschedule in 2 taps with fee/rules one line

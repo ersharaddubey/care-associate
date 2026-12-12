@@ -290,7 +290,18 @@ function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
   const [photo, setPhoto] = useState(null);
   const [busy, setBusy] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
-  const [loginViaOtp, setLoginViaOtp] = useState(false); // Email OTP login alternative
+  const [loginViaOtp, setLoginViaOtp] = useState(true); // Email OTP is primary; password remains available
+  useEffect(() => {
+    if (initialMode !== 'register') return;
+    (async () => {
+      try {
+        const raw = await AsyncStorage.getItem('ca_last_emergency');
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.phone) setF((old) => ({ ...old, phone: old.phone || String(parsed.phone) }));
+      } catch (e) {}
+    })();
+  }, [initialMode]);
   const set = (k) => (v) => setF({ ...f, [k]: v });
   const isAssoc = f.role === 'helper';
   const openExternal = async (url, label) => {
@@ -449,8 +460,8 @@ function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
             </>}
             {mode==='login'&&<>
               <View style={[s.chips,s.authView3,{marginBottom:8}]}>
-                <Chip label="Password" on={!loginViaOtp} onPress={()=>{setLoginViaOtp(false);setOtpSent(false);setOtp('');}}/>
                 <Chip label="Email code" on={loginViaOtp} onPress={()=>{setLoginViaOtp(true);setOtpSent(false);setOtp('');}}/>
+                <Chip label="Password" on={!loginViaOtp} onPress={()=>{setLoginViaOtp(false);setOtpSent(false);setOtp('');}}/>
               </View>
               {loginViaOtp ? (
                 <>
@@ -659,6 +670,7 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
   const [bookingType, setBookingType] = useState('hourly');
   const [pickupDrop, setPickupDrop] = useState(false);
   const [personalCouponCode,setPersonalCouponCode]=useState('');
+  const [showCoupon,setShowCoupon]=useState(false);
   const [donationCoupons,setDonationCoupons]=useState([]);
   const [selectedDonationIds,setSelectedDonationIds]=useState([]);
   const [useReferralReward,setUseReferralReward]=useState(false);
@@ -811,7 +823,14 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
       </View>
 
       <Text style={s.sec}>3. Which day? (you can book in advance)</Text>
-      <View style={s.card}><Calendar value={date} onChange={setDate} /></View>
+      <View style={s.card}>
+        <Text style={s.newBookingText5}>When</Text>
+        <View style={s.chips}>
+          <Chip label="Today" on={date === ymd(new Date())} onPress={() => setDate(ymd(new Date()))} />
+          <Chip label="Tomorrow" on={date === ymd(new Date(Date.now() + 86400000))} onPress={() => setDate(ymd(new Date(Date.now() + 86400000)))} />
+        </View>
+        <Calendar value={date} onChange={setDate} />
+      </View>
       {!!date && <Text style={s.newBookingText9}>{fmtDay(date)}</Text>}
 
       {f.service === 'queue' && <View style={s.card}><Text style={s.newBookingText5}>Booking type</Text><View style={s.chips}><Chip label="Hourly assistance" on={bookingType==='hourly'} onPress={()=>setBookingType('hourly')} /><Chip label="Token only • ₹250 fixed" on={bookingType==='token'} onPress={()=>{if(pickupDrop){notify('Pickup & drop needs an hourly booking (2 hours included). Turn it off to choose token only.',true);return;}setBookingType('token');}} /></View>{bookingType==='token' && <Text style={s.muted}>Choose your arrival time. No hourly duration is charged.</Text>}</View>}
@@ -851,7 +870,10 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
           </>}
         </View>
         <View style={s.card}>
-          <Text style={s.h3}>Apply coupon code</Text>
+          <TouchableOpacity onPress={() => setShowCoupon(v => !v)} style={{ marginBottom: 8 }}>
+            <Text style={s.h3}>{showCoupon ? 'Hide coupon code' : 'Have a code?'}</Text>
+          </TouchableOpacity>
+          {showCoupon && <>
           <Text style={s.muted}>Enter a valid coupon code to get a discount.</Text>
           <TouchableOpacity onPress={()=>Linking.openURL('https://careassociate.in/donate/').catch(()=>notify('Could not open the Donate page',true))}><Text style={s.newBookingText18}>Need a coupon? Click here for coupons</Text></TouchableOpacity>
           <Input placeholder="Enter personal coupon code (optional)" autoCapitalize="characters" value={personalCouponCode} onChangeText={setPersonalCouponCode}/>
@@ -869,6 +891,7 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
           {!!selectedDonationIds.length&&<Text style={s.muted}>{selectedDonationIds.length} donated coupon(s) selected.</Text>}
           </>}
           <Text style={s.muted}>No coupon code, no discount.</Text>
+          </>}
         </View>
         <View style={s.card}>
           {!price ? <Text style={s.muted}>Calculating price…</Text> : bookingType === 'token' ? <Text style={s.muted}>Token booking • No duration • ₹250 fixed</Text> : <Text style={s.muted}>{price.totalHours} hours • Day ₹150/hr • Night ₹200/hr</Text>}
@@ -983,6 +1006,21 @@ function MyBookings({ notify, isAssoc, tick, onRepeat }) {
           marked={list.filter((b) => b.status !== 'cancelled').map((b) => ymd(new Date(b.startTime)))} />
         <Text style={s.muted}>A dot marks a day with a booking. Tap a date to filter.</Text>
       </View>
+      {!isAssoc && (() => {
+        const active = list.find((b) => ['accepted', 'on_the_way', 'ongoing'].includes(b.status) && b.paymentStatus === 'paid');
+        if (!active) return null;
+        return (
+          <View style={[s.card, { borderColor: C.p, borderWidth: 1.5 }]}>
+            <Text style={s.h2}>Active visit</Text>
+            <Text style={s.supportCardText}>{svcOf(active.service).label} • {STATUS[active.status]}</Text>
+            <Text>{active.hospital}, {active.city}</Text>
+            <Text style={s.muted}>{fmt(active.startTime)}</Text>
+            {!!active.helper?.name && <Text style={s.muted}>{ROLE_NAME}: {active.helper.name}</Text>}
+            {!!active.helper?.phone && <Btn title={'Call ' + active.helper.name} onPress={() => Linking.openURL('tel:' + active.helper.phone)} />}
+            <Btn kind="alt" title="View booking details ›" onPress={() => setSelectedBooking(active)} />
+          </View>
+        );
+      })()}
       <Text style={s.h3}>{day ? fmtDay(day) : 'All bookings'}</Text>
       <Input placeholder="Search hospital, city or service" value={bookingSearch} onChangeText={setBookingSearch}/>
       {shown.length === 0 && <Text style={s.muted}>{list.length===0?'No bookings yet.':'No bookings match this search.'}</Text>}
@@ -1389,9 +1427,9 @@ function EmergencyCentre({ notify, user, openAuth }) {
         {!TOKEN && !!openAuth && (
           <View style={s.card}>
             <Text style={s.h2}>Track this request</Text>
-            <Text style={s.muted}>Create an account with the same mobile number so you can see status updates and history. Admin will still process this request without an account.</Text>
-            <Btn title="Create account with this number" onPress={() => openAuth('register')} />
-            <Btn kind="alt" title="Continue as guest" onPress={() => setPage('home')} />
+            <Text style={s.muted}>One-tap next step: create an account with the same mobile number to see status updates and history. Admin already has your request — account is optional.</Text>
+            <Btn title="Continue with this number" onPress={() => openAuth('register')} />
+            <Btn kind="alt" title="Stay as guest" onPress={() => setPage('home')} />
           </View>
         )}
         {!!TOKEN && <Btn kind="alt" title="Back" onPress={() => setPage('home')} />}
