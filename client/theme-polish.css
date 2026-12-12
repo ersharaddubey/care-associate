@@ -247,3 +247,64 @@ html body :is(#guest-emergency-form, .callback-form, .hospital-finder, .booking)
     font-size: 16px; /* stops iOS zoom on focus */
   }
 }
+
+/* ==========================================================================
+   50 / 50 layout — Price calculator  |  Find a covered hospital
+   ========================================================================== */
+.split-50 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 36px);
+  align-items: start;
+  margin-top: 34px;
+}
+.split-col { min-width: 0; }
+
+/* Both columns: same card look, full column width */
+.split-50 .price-calc,
+.split-50 .hospital-finder,
+.split-50 .hospital-request {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  box-sizing: border-box;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  padding: clamp(20px, 2.6vw, 30px);
+}
+.split-50 .hospital-request { margin-top: 20px; }
+
+.split-head { margin: 0 0 16px; }
+.split-head .eyebrow { display: block; margin-bottom: 6px; }
+.split-title { margin: 0 0 6px; font-size: 1.3rem; color: var(--navy); }
+.split-head p { margin: 0; color: var(--muted); }
+.split-50 .price-calc > h3 { margin-bottom: 16px; }
+.split-50 .price-note { margin-top: 14px; }
+
+/* Calculator fields: single column inside the half-width card */
+.split-50 .calc-form { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.split-50 .calc-field { min-width: 0; }
+.split-50 .calc-field select,
+.split-50 .calc-field input { max-width: 100%; box-sizing: border-box; }
+/* full-width rows; Hours + Start time share a row */
+.split-50 .calc-form > .calc-field { grid-column: 1 / -1; }
+.split-50 .calc-form > #calcHoursWrap,
+.split-50 .calc-form > #calcStartWrap { grid-column: auto; }
+
+/* Hospital finder: tidy chips + search row */
+.split-50 .city-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.split-50 .hospital-search-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.split-50 .hospital-search-row input { flex: 1 1 180px; }
+.split-50 .hospital-request .callback-form { gap: 8px; padding: 0; border: 0; background: transparent; box-shadow: none; }
+.split-50 .hospital-request .callback-form .btn { justify-self: stretch; width: 100%; justify-content: center; min-height: 50px; }
+
+@media (max-width: 900px) {
+  .split-50 { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .split-50 .calc-form { grid-template-columns: minmax(0, 1fr); }
+  .split-50 .calc-form > #calcHoursWrap,
+  .split-50 .calc-form > #calcStartWrap { grid-column: 1 / -1; }
+}
