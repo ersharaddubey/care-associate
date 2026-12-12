@@ -723,7 +723,7 @@ function LiveWatch() {
   );
 }
 
-function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, onOpenService, selectedService }) {
+function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, onOpenService, selectedService, onOpenEmergency }) {
   const [f, setF] = useState({ service: 'queue', hospital: '', city: (user && user.city) || '', details: '' });
   const [hospitalOptions, setHospitalOptions] = useState([]);
   const [hospitalListOpen, setHospitalListOpen] = useState(false);
@@ -776,7 +776,15 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
   const [payBusy, setPayBusy] = useState(false);
   const [lastPayError, setLastPayError] = useState('');
   const [paySuccess, setPaySuccess] = useState(null); // { hospital, city, startTime, amount, service }
+  const [payMethod, setPayMethod] = useState('UPI'); // remembered preferred checkout hint
   const set = (k) => (v) => setF({ ...f, [k]: v });
+  useEffect(() => {
+    AsyncStorage.getItem('ca_pref_pay_method').then((v) => { if (v) setPayMethod(v); }).catch(() => {});
+  }, []);
+  const choosePayMethod = (m) => {
+    setPayMethod(m);
+    AsyncStorage.setItem('ca_pref_pay_method', m).catch(() => {});
+  };
   useEffect(() => { if (selectedService) setF(old => ({ ...old, service: selectedService })); }, [selectedService]);
   useEffect(() => { if (user?.role === 'patient') { api('/patient/experience').then(setPatientExperience).catch(() => {}); api('/donations/coupons').then(r=>setDonationCoupons(r.items||[])).catch(()=>setDonationCoupons([])); api('/referrals/mine').then(r=>setReferralRewardBalance(Number(r.referralRewardBalance||0))).catch(()=>setReferralRewardBalance(0)); } else { setPatientExperience(null); setDonationCoupons([]); } }, [user?.id]);
   useEffect(() => { if (repeatBooking) { setF(old => ({ ...old, service: repeatBooking.service || 'queue', hospital: repeatBooking.hospital || '', city: repeatBooking.city || user?.city || '', details: repeatBooking.details || '' })); setDate(''); setPick('any'); } }, [repeatBooking?._id]);
@@ -1076,7 +1084,16 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
             <Btn title={payBusy ? 'Retrying…' : 'Retry same order'} disabled={payBusy || !f.hospital.trim()} onPress={book} />
           </View>
         )}
-        <Btn title={payBusy ? 'Opening secure payment...' : (user ? 'Pay & confirm booking' : 'Log in & Pay & confirm booking')} disabled={!f.hospital.trim() || payBusy} onPress={book} />
+        <View style={s.card}>
+          <Text style={s.muted}>Preferred payment method (remembered on this device)</Text>
+          <View style={s.chips}>
+            {['UPI', 'Card', 'NetBanking'].map((m) => (
+              <Chip key={m} label={m} on={payMethod === m} onPress={() => choosePayMethod(m)} />
+            ))}
+          </View>
+          <Text style={s.muted}>Cashfree will open with your usual options; we remember {payMethod} as your preference.</Text>
+        </View>
+        <Btn title={payBusy ? 'Opening secure payment...' : (user ? ('Pay with ' + payMethod) : 'Log in & Pay & confirm booking')} disabled={!f.hospital.trim() || payBusy} onPress={book} />
         {!f.hospital.trim() && <Text style={s.muted}>Please enter the hospital name.</Text>}
         {!user && <Text style={s.muted}>Fill the form first. Log in only at this last step to pay. For ambulance without an account, use Emergency.</Text>}
       </>}
@@ -1149,12 +1166,16 @@ function ServiceDetail({ serviceId, onBack, onContinue }) {
 // ---------- My bookings (patient and Care Associate) ----------
 function MyBookings({ notify, isAssoc, tick, onRepeat }) {
   const [list, setList] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
   const [day, setDay] = useState(null);
   const [reviewRatings,setReviewRatings]=useState({});
   const [reviewComments,setReviewComments]=useState({});
   const [bookingSearch,setBookingSearch]=useState('');
   const [selectedBooking,setSelectedBooking]=useState(null);
-  const load = () => api('/bookings/mine').then(rows => {
+  const load = () => {
+    setLoadError('');
+    return api('/bookings/mine').then(rows => {
     const visibleRows = isAssoc ? rows : (() => {
       const grouped = new Map();
       for (const booking of rows) {
@@ -1166,7 +1187,9 @@ function MyBookings({ notify, isAssoc, tick, onRepeat }) {
       return [...grouped.values()];
     })();
     setList(visibleRows); syncLocalBookingReminders(visibleRows);
-  }).catch((e) => notify(e.message, true));
+  }).catch((e) => { setLoadError(e.message || 'Could not load bookings'); notify(e.message, true); })
+    .finally(() => setLoading(false));
+  };
   useEffect(() => { load(); const timer = setInterval(load, 20000); return () => clearInterval(timer); }, [tick]);
   const [cancelFor, setCancelFor] = useState(null); // booking id
   const [cancelReason, setCancelReason] = useState('');
@@ -1239,7 +1262,9 @@ function MyBookings({ notify, isAssoc, tick, onRepeat }) {
       })()}
       <Text style={s.h3}>{day ? fmtDay(day) : 'All bookings'}</Text>
       <Input placeholder="Search hospital, city or service" value={bookingSearch} onChangeText={setBookingSearch}/>
-      {shown.length === 0 && <Text style={s.muted}>{list.length===0?'No bookings yet.':'No bookings match this search.'}</Text>}
+      {loading && <><SkeletonCard /><SkeletonCard /></>}
+      {!!loadError && !loading && <View style={s.card}><Text style={s.muted}>{loadError}</Text><Btn title="Retry" onPress={() => { setLoading(true); load(); }} /></View>}
+      {!loading && shown.length === 0 && <Text style={s.muted}>{list.length===0?'No bookings yet.':'No bookings match this search.'}</Text>}
       {shown.map((b) => (
         <BookingCard key={b._id} b={b} isAssoc={isAssoc}>
           <Btn kind="alt" title="View booking details ›" onPress={()=>setSelectedBooking(b)}/>
@@ -2323,6 +2348,28 @@ function AccountProfile({ user, setUser, onDeleted, notify }) {
   );
 }
 
+function HealthBanner({ ok }) {
+  if (ok !== false) return null;
+  return (
+    <View style={[s.card, { backgroundColor: '#fff4e5', marginBottom: 8 }]}>
+      <Text style={s.supportCardText}>Service may be slow or offline</Text>
+      <Text style={s.muted}>You can still call support or 112. Booking and emergency forms may not save until the API is back.</Text>
+      <Btn kind="alt" title={'Call support ' + SUPPORT_PHONES[0]} onPress={() => Linking.openURL('tel:' + SUPPORT_PHONES[0])} />
+      <Btn kind="danger" title="Call 112" onPress={() => Linking.openURL('tel:112')} />
+    </View>
+  );
+}
+
+function SkeletonCard() {
+  return (
+    <View style={[s.card, { opacity: 0.7 }]}>
+      <View style={{ height: 14, width: '40%', backgroundColor: C.mute, borderRadius: 4, marginBottom: 8 }} />
+      <View style={{ height: 12, width: '70%', backgroundColor: C.mute, borderRadius: 4, marginBottom: 6 }} />
+      <View style={{ height: 12, width: '55%', backgroundColor: C.mute, borderRadius: 4 }} />
+    </View>
+  );
+}
+
 function DisclaimerLine() {
   return <Text style={[s.muted, { textAlign: 'center', marginTop: 12, marginBottom: 8 }]}>Not a hospital. Not 112. Non-medical help only.</Text>;
 }
@@ -2528,6 +2575,7 @@ function Root() {
       {toastEl}
       <KeyboardAvoidingView style={s.authScrollView} behavior="padding">
         <ScrollView style={s.authScrollView} contentContainerStyle={s.rootScrollView} keyboardShouldPersistTaps="handled">
+          
           {user && ['patient','helper'].includes(role) && (cur === 'new' || cur === 'jobs') && <DonorThanksCard notify={notify} />}
           {servicePage && (role === 'guest' || role === 'patient') ? <ServiceDetail serviceId={servicePage} onBack={() => setServicePage(null)} onContinue={(id) => { setSelectedService(id); setServicePage(null); setTab('new'); }} /> : (role === 'guest' || role === 'patient') && (
             // NewBooking stays mounted (hidden) so a guest does not lose the form while logging in

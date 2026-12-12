@@ -51,10 +51,10 @@ These items are ordered for maximum drop-off reduction and speed. Implement in s
 - [x] Coupon field collapsed by default (“Have a code?”)
 - [x] Pay failure → Retry same order without re-entering form
 - [x] “Payment already started” clear message on idempotent pay
-- [x] UPI / preferred payment method remember across sessions
-- [x] Booking summary card before pay
+- [x] UPI / preferred payment method remember across sessions (UPI/Card/NetBanking device preference)
+- [x] Booking summary card before pay (hospital, time, amount, what’s included)
 - [x] Post-pay success — one screen: status, Call support (ETA when assigned)
-- [x] Single “Active visit” card on top of My bookings
+- [x] Single “Active visit” card on top of My bookings — status, associate name, call button
 - [x] Timeline UI — Paid → Assigned → On the way → Ongoing → Done
 - [x] Chat only when assigned
 - [x] Reschedule quick chips + fee/rules one line
@@ -92,10 +92,11 @@ These items are ordered for maximum drop-off reduction and speed. Implement in s
 - [x] Footer line on book + emergency — “Not a hospital. Not 112. Non-medical help.”
 - [x] What’s included / not included on each service
 - [x] Price disputes — “Final charge after visit” rules in plain English
-- [x] Document vault only after first successful booking (less early clutter)
+- [x] Document vault only after first successful booking
 - [ ] Fewer tabs for new patients — Book, Emergency, My bookings, Help, Account; rest under “More”
-- [ ] Skeleton loaders instead of empty flash on slow network
-- [ ] Queue API errors with “Retry” not only a toast (partial on some screens)
+- [x] Skeleton loaders instead of empty flash on slow network (My bookings)
+- [x] Queue API errors with “Retry” not only a toast (My bookings)
+- [x] Idempotent pay — “Payment already started” clearly
 - [x] Server health soft banner if API down (“You can still call support / 112”)
 
 ### Associate (helper) workflow polish
