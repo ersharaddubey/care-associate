@@ -1,8 +1,74 @@
 const mongoose=require('mongoose');
 const {User,EmergencyRequest}=require('./models');
 const {sendPushToUser}=require('./notifications');
+const {sendMail}=require('./mail');
 const clean=(v,max)=>String(v??'').trim().slice(0,max);
 const validPhone=v=>/^[+0-9 ()-]{7,20}$/.test(v);
+const SUPPORT_PHONE = process.env.SUPPORT_PHONE || '+918922096699';
+
+/** Status notices go by email only (no SMS). Resolves email from linked patient or phone match. */
+async function resolveContactEmail(request) {
+  if (request.patient) {
+    const u = await User.findById(request.patient).select('email emailVerified phone');
+    if (u?.email && u.emailVerified) return u.email;
+  }
+  const digits = String(request.contactPhone || '').replace(/\D/g, '');
+  if (digits.length >= 7) {
+    const u = await User.findOne({
+      phone: new RegExp(digits.slice(-10) + '$'),
+      emailVerified: true,
+      email: { $exists: true, $ne: '' },
+    }).select('email');
+    if (u?.email) return u.email;
+  }
+  return null;
+}
+
+async function sendEmergencyStatusEmail(request, status) {
+  const templates = {
+    pending: {
+      subject: 'Care Associate — emergency request received',
+      text: `We received your ${request.requestType} request for ${request.patientName}. Typical admin callback: 5–15 minutes. Keep phone ${request.contactPhone} free. Support: ${SUPPORT_PHONE}. For life emergencies in India call 112.`,
+    },
+    called: {
+      subject: 'Care Associate — admin is calling you',
+      text: `Our admin has marked your request as "called". Please keep ${request.contactPhone} free. If you missed the call, contact support ${SUPPORT_PHONE}. Typical callback window: 5–15 min. Life emergency: 112.`,
+    },
+    confirmed: {
+      subject: 'Care Associate — ambulance request confirmed',
+      text: `Your ambulance request for ${request.patientName} in ${request.city} is confirmed. Stay reachable on ${request.contactPhone}. Support: ${SUPPORT_PHONE}.`,
+    },
+    rejected: {
+      subject: 'Care Associate — request could not be confirmed',
+      text: `We could not confirm your request. Call support ${SUPPORT_PHONE} or 112 for a medical emergency.`,
+    },
+    acknowledged: {
+      subject: 'Care Associate — assistance request acknowledged',
+      text: `Your assistance request has been acknowledged. We may call ${request.contactPhone}. Support: ${SUPPORT_PHONE}.`,
+    },
+    closed: {
+      subject: 'Care Associate — request closed',
+      text: `Your emergency request is closed. Support: ${SUPPORT_PHONE}.`,
+    },
+  };
+  const t = templates[status];
+  if (!t) return { sent: false, reason: 'no_template' };
+  const to = await resolveContactEmail(request);
+  if (!to) return { sent: false, reason: 'no_email' };
+  try {
+    await sendMail({
+      to,
+      subject: t.subject,
+      text: t.text,
+      html: `<div style="font-family:Arial,sans-serif;max-width:480px;margin:auto;padding:24px;color:#14233A"><h2>Care Associate</h2><p>${t.text}</p><p style="color:#666;font-size:13px">Not a hospital. Not 112. Non-medical coordination only.</p></div>`,
+    });
+    return { sent: true, to };
+  } catch (e) {
+    console.error('Emergency status email failed:', e.message);
+    return { sent: false, reason: e.message };
+  }
+}
+
 function mountPhase5Routes(app,auth){
  app.get('/api/patient/experience',auth('patient'),async(req,res)=>{
   const favourites=await User.find({_id:{$in:req.user.favoriteHelpers||[]},role:'helper',verified:true}).select('name city available');
