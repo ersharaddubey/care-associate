@@ -5,7 +5,7 @@ import '../global.css';
 import './admin-sidebar-match.css';
 import FeaturePage from './feature-pages.jsx';
 import CmsPage from './cms-page.jsx';
-const API=(import.meta.env.VITE_API_URL||'https://server-beryl-three-35.vercel.app').replace(/\/$/,'');
+const API=(import.meta.env.VITE_API_URL||'').replace(/\/$/,'');
 const SERVICES=['Queue & token','Reports','Patient companion','Medicine pickup','Admission & discharge','Insurance help','Other task'];
 
 async function api(path,method='GET',body,token=''){const r=await fetch(API+'/api'+path,{method,headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},...(body?{body:JSON.stringify(body)}:{})});const d=await r.json().catch(()=>({}));if(!r.ok)throw Error((d.error||'Request failed')+(d.code?' ('+d.code+')':''));return d}

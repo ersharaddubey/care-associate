@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 
 // Website Content panel: edit every public-page text and the slider of each page.
 // Talks to the Care Associate API (server/cms.js) with the signed-in admin's token — no separate password.
-const CMS = (import.meta.env.VITE_API_URL || 'https://server-beryl-three-35.vercel.app').replace(/\/$/, '');
+const CMS = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
 const MAX_UPLOAD = 3 * 1024 * 1024; // the API accepts images up to 3 MB (Vercel request limit)
 const TAGS = { h1: 'Main heading', h2: 'Heading', h3: 'Sub-heading', h4: 'Sub-heading', p: 'Paragraph', li: 'List item', a: 'Link / button text', summary: 'Question', span: 'Text', div: 'Text', b: 'Bold text', strong: 'Bold text', small: 'Small text', label: 'Label', td: 'Table cell', th: 'Table heading' };
 
