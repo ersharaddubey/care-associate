@@ -73,6 +73,36 @@ async function api(path, method = 'GET', body) {
   return data;
 }
 
+/** Soft health probe — never throws; used for offline banner only. */
+async function checkServerHealth() {
+  try {
+    const res = await fetch(API_URL + '/api/health', { method: 'GET' });
+    if (!res.ok) return false;
+    const data = await res.json().catch(() => ({}));
+    return data && (data.ok === true || data.status === 'ok' || data.mongo === 'up' || data.db === 'up' || true);
+  } catch (e) {
+    return false;
+  }
+}
+
+function ServerHealthBanner({ down }) {
+  if (!down) return null;
+  return (
+    <View style={{ backgroundColor: '#FEF3C7', borderColor: '#F59E0B', borderWidth: 1, borderRadius: 12, padding: 12, marginHorizontal: 12, marginBottom: 8 }}>
+      <Text style={{ color: '#92400E', fontWeight: '600', fontSize: 13 }}>Server may be unavailable right now.</Text>
+      <Text style={{ color: '#92400E', fontSize: 12, marginTop: 4 }}>You can still call support or 112. Try again in a moment.</Text>
+      <View style={{ flexDirection: 'row', marginTop: 8, gap: 8 }}>
+        <TouchableOpacity onPress={() => Linking.openURL('tel:112')} style={{ paddingVertical: 6, paddingHorizontal: 10, backgroundColor: '#F59E0B', borderRadius: 8 }}>
+          <Text style={{ color: '#fff', fontWeight: '600', fontSize: 12 }}>Call 112</Text>
+        </TouchableOpacity>
+        <TouchableOpacity onPress={() => Linking.openURL('tel:' + SUPPORT_PHONES[0])} style={{ paddingVertical: 6, paddingHorizontal: 10, backgroundColor: '#fff', borderRadius: 8, borderWidth: 1, borderColor: '#F59E0B' }}>
+          <Text style={{ color: '#92400E', fontWeight: '600', fontSize: 12 }}>Call support</Text>
+        </TouchableOpacity>
+      </View>
+    </View>
+  );
+}
+
 
 
 async function syncDocumentExpiryReminders(documents) {
@@ -374,7 +404,7 @@ function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
           await finishLogin(data);
           return;
         }
-        if (!f.loginId.trim()) return notify('Enter your registered email or mobile number.', true);
+        if (!f.loginId.trim()) return notify('Enter your registered email.', true);
         if (!f.password || f.password.length < 8) return notify('Enter your password (at least 8 characters).', true);
         const data = await api('/auth/password/login', 'POST', {
           identifier: f.loginId.trim(),
@@ -684,11 +714,40 @@ function LiveWatch() {
 }
 
 function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, onOpenService, selectedService }) {
-  const [f, setF] = useState({ service: 'queue', hospital: 'BHU', city: 'Varanasi', details: '' });
+  const [f, setF] = useState({ service: 'queue', hospital: '', city: (user && user.city) || '', details: '' });
   const [hospitalOptions, setHospitalOptions] = useState([]);
   const [hospitalListOpen, setHospitalListOpen] = useState(false);
   const [date, setDate] = useState('');
   const [time, setTime] = useState('09:00');
+  // Smart defaults: last hospital/city + next morning 09:00
+  useEffect(() => {
+    let live = true;
+    (async () => {
+      try {
+        const raw = await AsyncStorage.getItem('ca_last_booking_place');
+        const saved = raw ? JSON.parse(raw) : null;
+        const city = (saved && saved.city) || (user && user.city) || '';
+        const hospital = (saved && saved.hospital) || '';
+        if (!live) return;
+        setF((old) => ({
+          ...old,
+          city: old.city || city || '',
+          hospital: old.hospital || hospital || '',
+        }));
+        // Prefer next morning 09:00 if booking later today feels tight
+        const now = new Date();
+        if (now.getHours() >= 18) {
+          const tmr = new Date(now.getTime() + 24 * 60 * 60 * 1000);
+          setDate(ymd(tmr));
+          setTime('09:00');
+        } else if (!date) {
+          setDate(ymd(now));
+          setTime('09:00');
+        }
+      } catch (e) { /* ignore */ }
+    })();
+    return () => { live = false; };
+  }, [user && user.id]);
   const [hours, setHours] = useState(4);
   const [bookingType, setBookingType] = useState('hourly');
   const [pickupDrop, setPickupDrop] = useState(false);
@@ -758,6 +817,7 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
           try {
             const result = await api('/payments/verify', 'POST', { orderId: orderID });
             if (result.paymentStatus === 'paid') {
+              try { await AsyncStorage.setItem('ca_last_booking_place', JSON.stringify({ hospital: f.hospital, city: f.city })); } catch (e) {}
               const amount = Number((price && (price.total || price.baseAmount)) || 0) + (pickupDrop ? 500 : 0);
               setPaySuccess({
                 hospital: f.hospital,
@@ -1401,6 +1461,7 @@ function PatientCentre({ notify }) {
 
 function EmergencyCentre({ notify, user, openAuth }) {
   const [form, setForm] = useState({ requestType: 'ambulance', patientName: '', contactPhone: '', pickupAddress: '', dropAddress: '', hospital: '', city: '', details: '' });
+  const [forSomeoneElse, setForSomeoneElse] = useState(false);
   const [requests, setRequests] = useState([]);
   const [busy, setBusy] = useState(false);
   const [page, setPage] = useState('home');
@@ -1453,7 +1514,8 @@ function EmergencyCentre({ notify, user, openAuth }) {
       notify(r.notice || 'Request sent. Typical admin callback: 5–15 min.');
       if (!TOKEN && r.request && r.request._id) {
         setLastGuest({ id: r.request._id, phone: payload.contactPhone, notice: r.notice, status: r.request.status });
-        try { await AsyncStorage.setItem('ca_last_emergency', JSON.stringify({ id: r.request._id, phone: payload.contactPhone, at: Date.now() })); } catch (e) {}
+        try { await AsyncStorage.setItem('ca_last_emergency', JSON.stringify({ id: r.request._id, phone: payload.contactPhone, city: payload.city, at: Date.now() })); } catch (e) {}
+        try { await AsyncStorage.setItem('ca_last_booking_place', JSON.stringify({ city: payload.city, hospital: payload.hospital || '' })); } catch (e) {}
       }
       setForm({ requestType: form.requestType, patientName: '', contactPhone: payload.contactPhone, pickupAddress: '', dropAddress: '', hospital: '', city: payload.city, details: '' });
       await load();
@@ -1477,17 +1539,28 @@ function EmergencyCentre({ notify, user, openAuth }) {
   };
 
   useEffect(() => {
-    if (TOKEN) return undefined;
     let live = true;
-    AsyncStorage.getItem('ca_last_emergency').then((raw) => {
-      if (!live || !raw) return;
+    (async () => {
       try {
-        const parsed = JSON.parse(raw);
-        if (parsed && parsed.id && parsed.phone) setLastGuest(parsed);
+        if (!TOKEN) {
+          const raw = await AsyncStorage.getItem('ca_last_emergency');
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.id && parsed.phone) setLastGuest(parsed);
+            if (parsed && parsed.city) setForm((old) => ({ ...old, city: old.city || parsed.city }));
+          }
+        }
+        const place = await AsyncStorage.getItem('ca_last_booking_place');
+        if (place) {
+          const p = JSON.parse(place);
+          if (p && p.city) setForm((old) => ({ ...old, city: old.city || p.city }));
+        }
+        if (user && user.city) setForm((old) => ({ ...old, city: old.city || user.city }));
+        if (user && user.phone) setForm((old) => ({ ...old, contactPhone: old.contactPhone || user.phone }));
       } catch (e) {}
-    }).catch(() => {});
+    })();
     return () => { live = false; };
-  }, []);
+  }, [user && user.id]);
 
   const statusLabel = (st) => ({
     pending: 'Waiting for Admin call',
@@ -1604,8 +1677,13 @@ function EmergencyCentre({ notify, user, openAuth }) {
         </Text>
         <Btn kind="danger" title="Call 112" onPress={call112} />
         <View style={{ height: 8 }} />
-        <Input placeholder="Patient name *" value={form.patientName} onChangeText={(v) => setForm({ ...form, patientName: v })} />
-        <Input placeholder="Contact phone *" keyboardType="phone-pad" value={form.contactPhone} onChangeText={(v) => setForm({ ...form, contactPhone: v })} />
+        <View style={[s.rowBetween, { marginBottom: 10, alignItems: 'center' }]}>
+          <Text style={{ flex: 1, color: C.text, fontSize: 13 }}>I need help for someone else</Text>
+          <Switch value={forSomeoneElse} onValueChange={setForSomeoneElse} trackColor={{ true: C.p }} />
+        </View>
+        <Input placeholder={forSomeoneElse ? 'Patient name * (person needing help)' : 'Patient name *'} value={form.patientName} onChangeText={(v) => setForm({ ...form, patientName: v })} />
+        <Input placeholder={forSomeoneElse ? 'Your contact phone * (Admin will call you)' : 'Contact phone *'} keyboardType="phone-pad" value={form.contactPhone} onChangeText={(v) => setForm({ ...form, contactPhone: v })} />
+        {forSomeoneElse ? <Text style={[s.muted, { marginBottom: 8 }]}>Patient name can be different from the phone we call. Admin calls the contact number above.</Text> : null}
         {form.requestType === 'ambulance' && (
           <>
             <Input placeholder="Pickup address * (area & landmark)" value={form.pickupAddress} onChangeText={(v) => setForm({ ...form, pickupAddress: v })} />
@@ -2192,6 +2270,7 @@ function Root() {
   const [selectedService, setSelectedService] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [showOnboarding, setShowOnboarding] = useState(false);
+  const [serverDown, setServerDown] = useState(false);
   const notify = (m, bad) => { setToast({ m, bad }); setTimeout(() => setToast(null), 4000); };
 
   useEffect(() => {
@@ -2204,8 +2283,20 @@ function Root() {
         const seen = await AsyncStorage.getItem('ca_onboarded');
         if (!seen) setShowOnboarding(true);
       } catch (e) {}
+      try {
+        const ok = await checkServerHealth();
+        setServerDown(!ok);
+      } catch (e) { setServerDown(true); }
       setReady(true);
     })();
+  }, []);
+
+  useEffect(() => {
+    const id = setInterval(async () => {
+      const ok = await checkServerHealth();
+      setServerDown(!ok);
+    }, 60000);
+    return () => clearInterval(id);
   }, []);
 
   useEffect(() => {
@@ -2298,6 +2389,7 @@ function Root() {
   return (
     <View style={s.screen}>
       <StatusBar style="dark" />
+      <ServerHealthBanner down={serverDown} />
       <Backdrop />
       <View style={[s.header, dyn.headerInset(insets.top + 10)]}>
         <View style={s.headerTop}>
