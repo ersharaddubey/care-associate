@@ -11,7 +11,6 @@ const crypto = require('crypto');
 const { User, Booking, PrivateDocument, Referral, DonationCoupon, Notification, RewardWithdrawal, CallbackRequest, Review } = require('./models');
 const { buildPublicStats, limits: publicStatsLimits } = require('./publicStats');
 const { mountEmailAuthRoutes } = require('./emailAuth');
-const { mountPhoneAuthRoutes } = require('./phoneAuth');
 // These modules (tabs, adminRoles, eligibility, adminTools) are not in the repository. A missing file used to crash
 // the whole API (500 FUNCTION_INVOCATION_FAILED). Each one is now loaded if present, otherwise a safe fallback is used:
 // features that depend on a missing module are disabled (never silently allowed). Add the real file and it takes over.
@@ -304,8 +303,7 @@ async function freeAssociates(city, start, end, hospitalName) {
 
 // ---------- Auth ----------
 mountEmailAuthRoutes(app, { sign, pub });
-// Email OTP is the single login method. Firebase phone OTP stays off unless ENABLE_PHONE_OTP=1.
-if (process.env.ENABLE_PHONE_OTP === '1') mountPhoneAuthRoutes(app, { sign, pub, rateLimit, wrap });
+// Email OTP is the single login method.
 app.post('/api/auth/register', wrap(async (req, res) => {
   throw new Error('Password registration is disabled. Use email verification instead.');
 }));
