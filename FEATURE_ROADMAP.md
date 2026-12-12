@@ -40,7 +40,7 @@ These items are ordered for maximum drop-off reduction and speed. Implement in s
 
 ### Phase UX-B — Book flow + Active visit
 - 3 steps max — Service → Place & time → Pay
-- Service cards with 1-line “when to use” (e.g. Queue = token counter only)
+- [x] Service cards with 1-line “when to use” (e.g. Queue = token counter only)
 - Smart defaults — last hospital, last city, next morning 9:00
 - [x] Time slots chips instead of free typing; Today / Tomorrow quick buttons
 - Availability check early (“Associates free in this city?”)
@@ -51,9 +51,9 @@ These items are ordered for maximum drop-off reduction and speed. Implement in s
 - [x] Booking summary card before pay (hospital, time, amount, what’s included)
 - [x] Post-pay success — one screen: status, Call support (ETA when assigned still follows assignment)
 - [x] Single “Active visit” card on top of My bookings — status, associate name, call button
-- Timeline UI — Paid → Assigned → On the way → Ongoing → Done
-- Chat only when assigned — hide empty chat earlier
-- Reschedule in 2 taps with fee/rules one line
+- [x] Timeline UI — Paid → Assigned → On the way → Ongoing → Done
+- [x] Chat only when assigned — hide empty chat earlier (already gated on accepted+)
+- [x] Reschedule quick chips + fee/rules one line
 - [x] Cancel reason chips + refund status text for unpaid cancels
 
 ### Phase UX-C — Emergency + Admin speed + SMS
@@ -61,8 +61,8 @@ These items are ordered for maximum drop-off reduction and speed. Implement in s
 - Pre-fill phone from device if permission given
 - Optional GPS pin for pickup (when location permission exists)
 - “Someone else is patient” — patient name ≠ contact phone, labeled clearly
-- Duplicate-request guard — “You already sent one 2 min ago — call support or wait”
-- ETA language — “Typical admin callback: 5–15 min” (honest range)
+- [x] Duplicate-request guard — “You already sent one 2 min ago — call support or wait”
+- [x] ETA language — “Typical admin callback: 5–15 min” (honest range)
 - SMS template on status change (pending / called / confirmed)
 - Missed-call fallback — if user doesn’t answer admin, auto SMS with support number
 - Guest ambulance queue sorted by newest, with Click-to-call
