@@ -47,7 +47,7 @@ These items are ordered for maximum drop-off reduction and speed. Implement in s
 - Price always visible while changing hours/time
 - [x] Coupon field collapsed by default (“Have a code?”)
 - [x] Pay failure → Retry same order without re-entering form
-- UPI / preferred method remember
+- [x] UPI / preferred method remember (device preference for UPI/Card/NetBanking)
 - [x] Booking summary card before pay (hospital, time, amount, what’s included)
 - [x] Post-pay success — one screen: status, Call support (ETA when assigned still follows assignment)
 - [x] Single “Active visit” card on top of My bookings — status, associate name, call button
@@ -88,10 +88,10 @@ These items are ordered for maximum drop-off reduction and speed. Implement in s
 - Price disputes — “Final charge after visit” rules in plain English
 - Document vault only after first successful booking (less early clutter)
 - Fewer tabs for new patients — Book, Emergency, My bookings, Help, Account; rest under “More”
-- Skeleton loaders instead of empty flash on slow network
-- Queue API errors with “Retry” not only a toast
+- [x] Skeleton loaders instead of empty flash on slow network (My bookings)
+- [x] Queue API errors with “Retry” not only a toast (My bookings)
 - Idempotent pay already partly there — show “Payment already started” clearly
-- Server health soft banner if API down (“You can still call support / 112”)
+- [x] Server health soft banner if API down (“You can still call support / 112”)
 
 ### Associate (helper) workflow polish
 - Job card = accept in one tap with hospital map link
