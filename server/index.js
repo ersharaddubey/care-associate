@@ -1085,11 +1085,12 @@ app.post('/api/bookings/:id/cancel', auth('patient'), wrap(async (req, res) => {
   if (existing?.paymentStatus === 'paid') {
     throw new Error('This booking has already been paid. Contact support to arrange cancellation and refund.');
   }
+  const reason = String(req.body?.reason || '').trim().slice(0, 200);
   const b = await Booking.findOneAndUpdate(
     { _id: req.params.id, patient: req.user._id, status: { $in: ['awaiting_payment', 'pending', 'accepted'] }, paymentStatus: { $ne: 'paid' } },
-    { status: 'cancelled' }, { new: true });
+    { status: 'cancelled', ...(reason ? { cancelReason: reason } : {}) }, { new: true });
   if (!b) throw new Error('This booking cannot be cancelled');
-  res.json(b);
+  res.json({ ...b.toObject?.() ? b.toObject() : b, refundStatus: 'not_applicable', message: reason ? 'Cancelled. Reason saved.' : 'Cancelled.' });
 }));
 
 // ---------- Admin ----------

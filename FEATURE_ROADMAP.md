@@ -46,15 +46,15 @@ These items are ordered for maximum drop-off reduction and speed. Implement in s
 - Availability check early (“Associates free in this city?”)
 - Price always visible while changing hours/time
 - [x] Coupon field collapsed by default (“Have a code?”)
-- Pay failure → Retry same order without re-entering form
+- [x] Pay failure → Retry same order without re-entering form
 - UPI / preferred method remember
-- Booking summary card before pay (hospital, time, amount, what’s included)
-- Post-pay success — one screen: status, associate ETA when assigned, Call support, Add to calendar
+- [x] Booking summary card before pay (hospital, time, amount, what’s included)
+- [x] Post-pay success — one screen: status, Call support (ETA when assigned still follows assignment)
 - [x] Single “Active visit” card on top of My bookings — status, associate name, call button
 - Timeline UI — Paid → Assigned → On the way → Ongoing → Done
 - Chat only when assigned — hide empty chat earlier
 - Reschedule in 2 taps with fee/rules one line
-- Cancel reason chips + instant refund status text
+- [x] Cancel reason chips + refund status text for unpaid cancels
 
 ### Phase UX-C — Emergency + Admin speed + SMS
 - One-tap from lock-screen widget / app shortcut (Android)

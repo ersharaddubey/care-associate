@@ -682,6 +682,8 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
   const [familyProfileId, setFamilyProfileId] = useState('');
   const [familyConsent,setFamilyConsent]=useState(false);
   const [payBusy, setPayBusy] = useState(false);
+  const [lastPayError, setLastPayError] = useState('');
+  const [paySuccess, setPaySuccess] = useState(null); // { hospital, city, startTime, amount, service }
   const set = (k) => (v) => setF({ ...f, [k]: v });
   useEffect(() => { if (selectedService) setF(old => ({ ...old, service: selectedService })); }, [selectedService]);
   useEffect(() => { if (user?.role === 'patient') { api('/patient/experience').then(setPatientExperience).catch(() => {}); api('/donations/coupons').then(r=>setDonationCoupons(r.items||[])).catch(()=>setDonationCoupons([])); api('/referrals/mine').then(r=>setReferralRewardBalance(Number(r.referralRewardBalance||0))).catch(()=>setReferralRewardBalance(0)); } else { setPatientExperience(null); setDonationCoupons([]); } }, [user?.id]);
@@ -716,6 +718,7 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
     if (payBusy) return;
     try {
       setPayBusy(true);
+      setLastPayError('');
       const bookingPayload = {
         ...f, bookingType, pickupDrop, personalCouponCode:personalCouponCode.trim().toUpperCase()||undefined, donationCouponIds:selectedDonationIds, useReferralReward, ...range(), helperId: pick === 'any' ? undefined : pick, familyProfileId: familyProfileId || undefined, familyConsent,
       };
@@ -724,18 +727,31 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
         bookingRequestRef.current = { fingerprint, key: 'bk_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 14) };
       }
       const order = await api('/bookings/create-payment', 'POST', { ...bookingPayload, idempotencyKey: bookingRequestRef.current.key });
+      if (order && order.alreadyStarted) {
+        notify(order.message || 'Payment already started for this booking. Complete or retry the same order.');
+      }
       CFPaymentGatewayService.setCallback({
         onVerify: async (orderID) => {
           try {
             const result = await api('/payments/verify', 'POST', { orderId: orderID });
             if (result.paymentStatus === 'paid') {
-              notify('Payment successful. Booking confirmed.');
+              const amount = Number((price && (price.total || price.baseAmount)) || 0) + (pickupDrop ? 500 : 0);
+              setPaySuccess({
+                hospital: f.hospital,
+                city: f.city,
+                startTime: range().startTime,
+                amount,
+                service: f.service,
+                orderId: orderID,
+              });
               bookingRequestRef.current = { fingerprint: '', key: '' };
-              done();
+              notify('Payment successful. Booking confirmed.');
             } else {
-              notify('Payment is not confirmed yet. Please check My bookings.');
+              setLastPayError('Payment is not confirmed yet. You can retry the same order.');
+              notify('Payment is not confirmed yet. Please check My bookings or retry.', true);
             }
           } catch (e) {
+            setLastPayError(e.message || 'Payment confirmation pending. Retry the same order.');
             notify(e.message || 'Payment confirmation is pending. Check My bookings.', true);
           } finally {
             setPayBusy(false);
@@ -743,6 +759,7 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
           }
         },
         onError: (error) => {
+          setLastPayError('Payment was not completed. Retry the same order without re-entering the form.');
           notify('Payment was not completed. Your booking is still unpaid. Please try again.', true);
           setPayBusy(false);
           CFPaymentGatewayService.removeCallback();
@@ -754,9 +771,36 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
     } catch (e) {
       setPayBusy(false);
       CFPaymentGatewayService.removeCallback();
-      notify(e.message || 'Could not start Cashfree checkout', true);
+      const msg = e.message || 'Could not start Cashfree checkout';
+      setLastPayError(msg);
+      notify(msg, true);
     }
   };
+
+  if (paySuccess) {
+    return (
+      <View>
+        <View style={[s.card, { borderColor: C.p, borderWidth: 1.5 }]}>
+          <Text style={s.h2}>Booking confirmed</Text>
+          <Text style={s.muted}>Payment successful. Your Care Associate will be assigned soon.</Text>
+          <Text style={s.supportCardText}>{svcOf(paySuccess.service).label}</Text>
+          <Text>{paySuccess.hospital}, {paySuccess.city}</Text>
+          <Text style={s.muted}>When: {fmt(paySuccess.startTime)}</Text>
+          {!!paySuccess.amount && <Text style={s.price}>Amount paid: ₹{paySuccess.amount}</Text>}
+          <Text style={s.muted}>Status: Waiting for associate</Text>
+        </View>
+        <View style={s.card}>
+          <Text style={s.h3}>Next steps</Text>
+          <Text style={s.muted}>• Watch My bookings for associate assignment and ETA</Text>
+          <Text style={s.muted}>• Keep your phone free for coordination calls</Text>
+          <SupportCard title="Need help right away?" />
+        </View>
+        <Btn title="Go to My bookings" onPress={() => { setPaySuccess(null); done(); }} />
+        <Btn kind="alt" title="Book another service" onPress={() => setPaySuccess(null)} />
+      </View>
+    );
+  }
+
 
   // after a guest logs in, finish the booking they started
   useEffect(() => { if (resume) book(); }, [resume]);
@@ -899,6 +943,22 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
           {pickupDrop&&<Text style={s.muted}>Pickup & Drop service charge: +₹500 (travel expenses are yours)</Text>}
           {!!price&&<Text style={s.price}>Estimated total before discounts: ₹{Number(price.total||0)+(pickupDrop?500:0)}</Text>}
         </View>
+        {!!date && !!f.hospital.trim() && (
+          <View style={[s.card, { borderColor: C.p, borderWidth: 1 }]}>
+            <Text style={s.h2}>Booking summary</Text>
+            <Text style={s.supportCardText}>{svcOf(f.service).label}{bookingType === 'token' ? ' • Token' : ` • ${hours} hr`}</Text>
+            <Text>{f.hospital}, {f.city}</Text>
+            <Text style={s.muted}>{fmtDay(date)} • {time}</Text>
+            {!!price && <Text style={s.price}>Amount: ₹{Number(price.total||0)+(pickupDrop?500:0)}</Text>}
+            <Text style={s.muted}>Non-medical hospital assistance only. Not clinical care.</Text>
+          </View>
+        )}
+        {!!lastPayError && (
+          <View style={s.card}>
+            <Text style={s.muted}>{lastPayError}</Text>
+            <Btn title={payBusy ? 'Retrying…' : 'Retry same order'} disabled={payBusy || !f.hospital.trim()} onPress={book} />
+          </View>
+        )}
         <Btn title={payBusy ? 'Opening secure payment...' : (user ? 'Pay & confirm booking' : 'Log in & Pay & confirm booking')} disabled={!f.hospital.trim() || payBusy} onPress={book} />
         {!f.hospital.trim() && <Text style={s.muted}>Please enter the hospital name.</Text>}
         {!user && <Text style={s.muted}>Fill the form first. Log in only at this last step to pay. For ambulance without an account, use Emergency.</Text>}
@@ -974,7 +1034,20 @@ function MyBookings({ notify, isAssoc, tick, onRepeat }) {
     setList(visibleRows); syncLocalBookingReminders(visibleRows);
   }).catch((e) => notify(e.message, true));
   useEffect(() => { load(); const timer = setInterval(load, 20000); return () => clearInterval(timer); }, [tick]);
-  const act = async (id, what) => { try { if (what === 'start') await api(`/bookings/${id}/start`, 'POST'); else if (what === 'cancel') await api(`/bookings/${id}/cancel`, 'POST'); else await api(`/bookings/${id}/end`, 'POST'); load(); } catch (e) { notify(e.message, true); load(); } };
+  const [cancelFor, setCancelFor] = useState(null); // booking id
+  const [cancelReason, setCancelReason] = useState('');
+  const CANCEL_REASONS = ['Plans changed', 'Wrong time', 'Found other help', 'Price issue', 'Other'];
+  const act = async (id, what, extra = {}) => {
+    try {
+      if (what === 'start') await api(`/bookings/${id}/start`, 'POST');
+      else if (what === 'cancel') {
+        await api(`/bookings/${id}/cancel`, 'POST', { reason: extra.reason || cancelReason || 'Cancelled by patient' });
+        setCancelFor(null); setCancelReason('');
+        notify('Booking cancelled. Unpaid orders stop immediately; paid refunds need support.');
+      } else await api(`/bookings/${id}/end`, 'POST');
+      load();
+    } catch (e) { notify(e.message, true); load(); }
+  };
   const markOnTheWay = id => api(`/bookings/${id}/on-the-way`,'POST').then(()=>{notify('Patient ko bataya: aap raste mein hain');load();}).catch(e=>notify(e.message,true));
   const submitReview = id => api(`/bookings/${id}/review`,'POST',{rating:Number(reviewRatings[id]||5),comment:reviewComments[id]||''}).then(()=>{notify('Review submitted');load();}).catch(e=>notify(e.message,true));
   const toggleDuty = (b, on) => {
@@ -991,7 +1064,16 @@ function MyBookings({ notify, isAssoc, tick, onRepeat }) {
       <View style={[s.card,s.documentVaultBox]}><Text style={s.h2}>Booking details</Text><Text style={s.muted}>Schedule, associate and booking status.</Text></View>
       <BookingCard b={selectedBooking} isAssoc={isAssoc}/>
       {!isAssoc && selectedBooking.paymentStatus==='paid' && <Btn kind="light" title="Book this service again" onPress={()=>{setSelectedBooking(null);onRepeat?.(selectedBooking);}}/>}
-      {!isAssoc && ['pending','accepted','on_the_way'].includes(selectedBooking.status) && <Btn kind="danger" title="Cancel booking" onPress={()=>act(selectedBooking._id,'cancel').then(()=>setSelectedBooking(null))}/>}
+      {!isAssoc && ['pending','accepted','on_the_way'].includes(selectedBooking.status) && (
+            cancelFor === selectedBooking._id ? (
+              <View>
+                <Text style={s.muted}>Why are you cancelling?</Text>
+                <View style={s.chips}>{CANCEL_REASONS.map(r => <Chip key={r} label={r} on={cancelReason===r} onPress={()=>setCancelReason(r)} />)}</View>
+                <Btn kind="danger" title="Confirm cancel" disabled={!cancelReason} onPress={()=>act(selectedBooking._id,'cancel',{reason:cancelReason}).then(()=>setSelectedBooking(null))} />
+                <Btn kind="alt" title="Keep booking" onPress={()=>{setCancelFor(null);setCancelReason('');}} />
+              </View>
+            ) : <Btn kind="danger" title="Cancel booking" onPress={()=>{setCancelFor(selectedBooking._id);setCancelReason('');}} />
+          )}
       {isAssoc && selectedBooking.status==='accepted' && <Btn kind="alt" title="I am on the way" onPress={()=>markOnTheWay(selectedBooking._id)}/>}
       {isAssoc && ['accepted','on_the_way','ongoing'].includes(selectedBooking.status) && <View style={[s.card,s.dutyBox]}><Text style={s.supportCardText}>{selectedBooking.status==='ongoing'?'On duty':selectedBooking.status==='on_the_way'?'On the way':'Off duty'}</Text><Text style={s.muted}>Use the duty switch on My Jobs.</Text></View>}
       {!isAssoc && selectedBooking.status==='completed' && !selectedBooking.reviewSubmittedAt && <View style={s.card}><Text style={s.supportCardText}>Rate your Care Associate</Text><Input placeholder="Rating 1–5 (default 5)" keyboardType="number-pad" value={String(reviewRatings[selectedBooking._id]||'')} onChangeText={v=>setReviewRatings(old=>({...old,[selectedBooking._id]:v}))}/><Input placeholder="Feedback (optional)" value={reviewComments[selectedBooking._id]||''} onChangeText={v=>setReviewComments(old=>({...old,[selectedBooking._id]:v}))}/><Btn title="Submit review" onPress={()=>submitReview(selectedBooking._id)}/></View>}
@@ -1030,7 +1112,16 @@ function MyBookings({ notify, isAssoc, tick, onRepeat }) {
           {!isAssoc && b.paymentStatus === 'paid' && <Btn kind="light" title="Book this service again" onPress={() => onRepeat?.(b)} />}
           {!isAssoc && b.status === 'completed' && !b.reviewSubmittedAt && <View style={s.card}><Text style={s.supportCardText}>Rate your Care Associate</Text><Input placeholder="Rating 1–5 (default 5)" keyboardType="number-pad" value={String(reviewRatings[b._id]||'')} onChangeText={v=>setReviewRatings(old=>({...old,[b._id]:v}))}/><Input placeholder="Feedback (optional)" value={reviewComments[b._id]||''} onChangeText={v=>setReviewComments(old=>({...old,[b._id]:v}))}/><Btn title="Submit review" onPress={()=>submitReview(b._id)}/></View>}
           {!isAssoc && b.helper?._id && <Btn kind="alt" title="Toggle favourite Care Associate" onPress={() => api('/patient/favourites/' + b.helper._id, 'POST').then(r => notify(r.favourite ? 'Added to favourites' : 'Removed from favourites')).catch(e => notify(e.message, true))} />}
-          {!isAssoc && ['pending', 'accepted', 'on_the_way'].includes(b.status) && <Btn kind="danger" title="Cancel booking" onPress={() => act(b._id, 'cancel')} />}
+          {!isAssoc && ['pending', 'accepted', 'on_the_way'].includes(b.status) && (
+            cancelFor === b._id ? (
+              <View>
+                <Text style={s.muted}>Why are you cancelling?</Text>
+                <View style={s.chips}>{CANCEL_REASONS.map(r => <Chip key={r} label={r} on={cancelReason===r} onPress={()=>setCancelReason(r)} />)}</View>
+                <Btn kind="danger" title="Confirm cancel" disabled={!cancelReason} onPress={() => act(b._id, 'cancel', { reason: cancelReason })} />
+                <Btn kind="alt" title="Keep booking" onPress={()=>{setCancelFor(null);setCancelReason('');}} />
+              </View>
+            ) : <Btn kind="danger" title="Cancel booking" onPress={() => { setCancelFor(b._id); setCancelReason(''); }} />
+          )}
           {isAssoc && b.status === 'accepted' && <Btn kind="alt" title="I am on the way" onPress={()=>markOnTheWay(b._id)}/>}
           {isAssoc && ['accepted', 'on_the_way', 'ongoing'].includes(b.status) && (
             <View style={[s.rowBetween, s.dutyBox]}>
