@@ -65,12 +65,12 @@ These items are ordered for maximum drop-off reduction and speed. Implement in s
 - [x] ETA language — “Typical admin callback: 5–15 min” (honest range)
 - [x] Email status notices on change (pending / called / confirmed / rejected) — no SMS
 - [x] Missed-call style fallback — “called” email includes support number
-- Guest ambulance queue sorted by newest, with Click-to-call
-- Status in one tap — Called / Confirmed / Rejected
+- [x] Guest ambulance queue sorted by newest, with Click-to-call
+- [x] Status in one tap — Called / Confirmed / Rejected (+ email notice feedback)
 - [x] Auto-email when admin status changes (same templates as patient email)
-- Duplicate phone highlight if same number spam-requests
+- [x] Duplicate phone highlight if same number spam-requests
 - City filter default to high-volume cities
-- Same guest emergency on website header/home (not only app)
+- [x] Same guest emergency on website header/home (not only app)
 - Same phone OTP story on web dashboard login (deferred with Phone OTP)
 
 ### Phase UX-D — Onboarding + Trust + Consistency
