@@ -53,8 +53,6 @@ app.use(express.json({ limit: '10mb', verify: (req, res, buf) => { req.rawBody =
 // Keep MongoDB connection initialization independent from admin bootstrap so
 // the health endpoint can verify the database on a fresh serverless instance.
 let mongoConnectionPromise;
-let phoneIndexPromise;
-const { ensureSparsePhoneIndex } = require('./phoneIndex');
 async function ensureMongoConnected() {
   if (mongoose.connection.readyState === 1) return;
   if (!process.env.MONGO_URI) throw new Error('MONGO_URI is required');
@@ -67,13 +65,6 @@ async function ensureMongoConnected() {
     });
   }
   await mongoConnectionPromise;
-  if (!phoneIndexPromise) {
-    phoneIndexPromise = ensureSparsePhoneIndex(mongoose.connection.collection('users')).catch((error) => {
-      phoneIndexPromise = null;
-      console.error('Phone index update failed:', error.message);
-    });
-  }
-  await phoneIndexPromise;
 }
 
 // Health checks now establish (or verify) a real MongoDB connection instead
@@ -751,7 +742,7 @@ app.post('/api/bookings/create-payment', auth('patient'), wrap(async (req, res) 
   const end=bookingType==='token'?new Date(validatedStart.getTime()+3600000):new Date(req.body.endTime);
   if(bookingType==='hourly')parseRange(validatedStart,end);
   const price=bookingType==='token'?calculateTokenPrice():calculatePrice(validatedStart,end);
-  // Accounts created with email only give their mobile number with the first booking.
+  // An account saved without a mobile number must add one with its next booking.
   if(!req.user.phone){
     const contactPhone=cleanText(req.body.contactPhone,20), digits=contactPhone.replace(/\D/g,'');
     if(digits.length<10||digits.length>15)throw new Error('Enter a 10-digit mobile number so your Care Associate can reach you');

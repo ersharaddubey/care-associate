@@ -130,7 +130,7 @@ function mountEmailAuthRoutes(app, { sign, pub }) {
 
       if (purpose === 'register') {
         const password = typeof req.body.password === 'string' ? req.body.password : '';
-        if ((password || req.body.role !== 'patient') && (password.length < 8 || password.length > 72)) return res.status(400).json({ error: 'Password must be 8 to 72 characters long.' });
+        if (password.length < 8 || password.length > 72) return res.status(400).json({ error: 'Password must be 8 to 72 characters long.' });
       }
       const otp = await EmailOtp.findOne({ email, purpose, consumedAt: null, expiresAt: { $gt: new Date() } }).sort({ createdAt: -1 });
       if (!otp) return res.status(400).json({ error: 'Code expired or not found. Request a new code.' });
@@ -176,14 +176,15 @@ function mountEmailAuthRoutes(app, { sign, pub }) {
       const hospitalCoverage = role === 'helper' && Array.isArray(req.body.hospitalCoverage) ? req.body.hospitalCoverage.slice(0,30).map(h=>({name:clean(h.hospital || h.name,160),nameKey:clean(h.hospital || h.name,160).toLowerCase(),city:clean(h.city,80).toLowerCase(),address:clean(h.address,300)})).filter(h=>h.name&&h.city) : [];
       const referralCode = clean(req.body.referralCode, 20).toUpperCase();
       const password = typeof req.body.password === 'string' ? req.body.password : '';
+      if (password.length < 8 || password.length > 72) return res.status(400).json({ error: 'Password must be 8 to 72 characters long.' });
       const UPI_RE = /^[a-zA-Z0-9.\-_]{2,256}@[a-zA-Z]{2,64}$/;
+      if (!name || !phone || !city) return res.status(400).json({ error: 'Please fill in your name, mobile number and city.' });
+      const phoneDigits = phone.replace(/\D/g, '').length;
+      if (phoneDigits < 10 || phoneDigits > 15) return res.status(400).json({ error: 'Enter a valid 10-digit mobile number.' });
       if (!['patient','helper'].includes(role)) return res.status(400).json({ error: 'Invalid account type.' });
-      // Patients can sign up with name + email; mobile number is collected with their first booking.
-      if (!name) return res.status(400).json({ error: 'Please enter your name.' });
-      if (role === 'helper' && (!phone || !city)) return res.status(400).json({ error: 'Please fill in your name, mobile number and city.' });
       if (role === 'helper' && !UPI_RE.test(upiId)) return res.status(400).json({ error: 'Please enter a valid UPI ID.' });
       if (role === 'helper' && (!hospitalCoverage.length || hospitalCoverage.length !== (Array.isArray(req.body.hospitalCoverage) ? req.body.hospitalCoverage.length : 0))) return res.status(400).json({ error: 'Add a hospital name and city for every hospital you cover.' });
-      if (phone && await User.findOne({ phone })) return res.status(409).json({ error: 'This mobile number is already registered.' });
+      if (await User.findOne({ phone })) return res.status(409).json({ error: 'This mobile number is already registered.' });
       if (await User.findOne({ email })) return res.status(409).json({ error: 'This email is already registered.' });
       let referrer = null;
       if (referralCode) {
@@ -193,7 +194,7 @@ function mountEmailAuthRoutes(app, { sign, pub }) {
       const ownReferralCode = 'CA' + crypto.randomBytes(5).toString('hex').toUpperCase();
       const ownCouponCode = 'SAVE' + crypto.randomBytes(4).toString('hex').toUpperCase();
       const user = await User.create({
-        name, phone: phone || undefined, email, emailVerified: true, city: city || undefined, role, password: password ? await bcrypt.hash(password, 12) : undefined,
+        name, phone, email, emailVerified: true, city, role, password: await bcrypt.hash(password, 12),
         upiId: role === 'helper' ? upiId : undefined,
         hospitalCoverage: role === 'helper' ? hospitalCoverage : [],
         referralCode: ownReferralCode, permanentCouponCode: ownCouponCode,
