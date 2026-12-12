@@ -74,16 +74,16 @@ These items are ordered for maximum drop-off reduction and speed. Implement in s
 - Same phone OTP story on web dashboard login (deferred with Phone OTP)
 
 ### Phase UX-D — Onboarding + Trust + Consistency
-- 3-screen onboarding — What we do / What we don’t (no clinical care) / How to get help in under a minute
-- Home choice first — two big actions only: Book hospital help | Ambulance / urgent
-- Skip account messaging on first screen — “You can request urgent help without signing up”
+- [x] 3-screen onboarding — What we do / What we don’t (no clinical care) / How to get help in under a minute
+- [x] Home choice first — two big actions only: Book hospital help | Ambulance / urgent
+- [x] Skip account messaging on first screen — “You can request urgent help without signing up”
 - City once — ask city early; reuse on every form
 - Saved “I need help for someone else” toggle from day one
 - Family share link — read-only status page for relative (no app install)
-- Local reminder 2h and 30m before (default ON)
+- Local reminder 2h and 30m before (default ON) — 24h/2h already scheduled on device
 - Deep links — careassociate.in/emergency, /book, /booking/:id
 - PWA “Add to Home Screen” prompt for repeat patients
-- Every screen footer line — “Not a hospital. Not 112. Non-medical help.”
+- [x] Footer line on book + emergency — “Not a hospital. Not 112. Non-medical help.”
 - What’s included / not included on each service (1 expand)
 - Price disputes — “Final charge after visit” rules in plain English
 - Document vault only after first successful booking (less early clutter)
