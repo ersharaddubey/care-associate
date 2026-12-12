@@ -1,59 +1,7 @@
 <!--title: Care Associate | Trusted hospital assistance for patients and families-->
 <!--description: Book hospital assistance for queues, reports, prescribed medicine pickup, paperwork and ambulance arrangements from Care Associate.-->
 
-<section class="hero home"><div class="wrap hero-grid"><div><span class="eyebrow">Hospital assistance, made simpler</span><h1>Your hospital visit, with a helping hand.</h1><p>Book practical support for queues, reports, prescribed medicine pickup and hospital paperwork. Keep your family informed at every step.</p><div class="actions"><a class="btn" href="/dashboard/?auth=login&amp;next=book">Book assistance <svg class="icon"><use href="#i-arrow"/></svg></a><a class="text-link" href="tel:+918922096699">Call +91 89220 96699</a></div><p class="hero-assurance">Non-medical hospital assistance. Ambulance arrangements are available by phone, subject to confirmation.</p></div><div class="ticket"><div class="ticket-label">How we can help</div><ul class="steps-list"><li><i>1</i>Queue and token assistance</li><li><i>2</i>Reports and paperwork</li><li><i>3</i>Prescription-based medicine pickup</li><li><i>4</i>Ambulance service requests</li></ul></div></div></section>
-
-
-<section class="ambulance-strip" id="emergency" aria-labelledby="ambulance-title"><div class="wrap">
-  <div class="ambulance-card">
-    <span class="ambulance-icon" aria-hidden="true"><svg class="icon"><use href="#i-alert"></use></svg></span>
-    <div class="ambulance-text">
-      <h2 id="ambulance-title" data-cms="home.8">Ambulance / urgent help</h2>
-      <p>No account needed. Typical admin callback: <strong>5–15 min</strong>. Status updates go by <strong>email</strong> when you have a registered email on the same phone.</p>
-      <p class="ambulance-112">Life-threatening emergency? Call <a href="tel:112">112</a> first. Or call support <a href="tel:+918922096699" data-cms="home.9">+91 89220 96699</a>.</p>
-    </div>
-    <a class="btn ambulance-call" href="tel:+918922096699" data-cms="home.10"><svg class="icon"><use href="#i-phone"></use></svg>Call +91 89220 96699</a>
-  </div>
-  <div class="callback-panel form-panel" id="guest-request"><div class="form-panel-info"><span class="eyebrow">No account needed</span><h2>Request an ambulance</h2><p>Fill in the patient and pickup details and our admin team will call you back to confirm the arrangement.</p><ul class="form-checks"><li>No sign-up or login required</li><li>Share patient name, phone and pickup / drop address</li><li>Typical admin callback: 5–15 min</li><li>Status updates go by email when your phone has a registered email</li></ul><p class="callback-note">Life-threatening emergency? Call <a href="tel:112">112</a> first.</p></div><form id="guest-emergency-form" class="callback-form guest-form"><div class="gf"><label for="ge-patientName">Patient name</label><input id="ge-patientName" name="patientName" required autocomplete="name"></div><div class="gf"><label for="ge-contactPhone">Contact phone</label><input id="ge-contactPhone" name="contactPhone" required inputmode="tel" autocomplete="tel" placeholder="+91"></div><div class="gf"><label for="ge-city">City</label><input id="ge-city" name="city" required autocomplete="address-level2"></div><div class="gf"><label for="ge-pickupAddress">Pickup address</label><input id="ge-pickupAddress" name="pickupAddress" required></div><div class="gf"><label for="ge-dropAddress">Drop / hospital address</label><input id="ge-dropAddress" name="dropAddress" required></div><div class="gf"><label for="ge-hospital">Hospital name (optional)</label><input id="ge-hospital" name="hospital"></div><div class="gf full"><label for="ge-details">Notes (optional)</label><textarea id="ge-details" name="details" rows="3"></textarea></div><button type="submit" class="btn ambulance-call">Send ambulance request</button><p id="guest-emergency-msg" class="ambulance-112" role="status"></p></form></div>
-</div></section>
-<script>
-(function(){
-  var form = document.getElementById('guest-emergency-form');
-  if (!form) return;
-  var API = 'https://server-beryl-three-35.vercel.app/api';
-  form.addEventListener('submit', async function(e) {
-    e.preventDefault();
-    var msg = document.getElementById('guest-emergency-msg');
-    var fd = new FormData(form);
-    var body = {
-      requestType: 'ambulance',
-      patientName: (fd.get('patientName')||'').trim(),
-      contactPhone: (fd.get('contactPhone')||'').trim(),
-      city: (fd.get('city')||'').trim(),
-      pickupAddress: (fd.get('pickupAddress')||'').trim(),
-      dropAddress: (fd.get('dropAddress')||'').trim(),
-      hospital: (fd.get('hospital')||'').trim() || 'Hospital / destination',
-      details: (fd.get('details')||'').trim() || 'Ambulance needed — please call back'
-    };
-    msg.textContent = 'Sending…';
-    try {
-      var res = await fetch(API + '/emergency/request-guest', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body)
-      });
-      var data = await res.json().catch(function(){ return {}; });
-      if (!res.ok) throw new Error(data.error || data.message || ('Request failed ('+res.status+')'));
-      msg.textContent = data.notice || 'Request sent. Typical admin callback: 5–15 min. Keep your phone free.';
-      form.reset();
-    } catch (err) {
-      msg.textContent = err.message || 'Could not send request';
-    }
-  });
-})();
-</script>
-
-
+<section class="hero home"><div class="wrap hero-grid"><div><span class="eyebrow">Hospital assistance, made simpler</span><h1>Your hospital visit, with a helping hand.</h1><p>Book practical support for queues, reports, prescribed medicine pickup and hospital paperwork. Keep your family informed at every step.</p><div class="actions"><a class="btn" href="/dashboard/?auth=login&amp;next=book">Book assistance <svg class="icon"><use href="#i-arrow"/></svg></a><a class="btn secondary" href="tel:+918922096699"><svg class="icon"><use href="#i-phone"/></svg>Call</a><a class="btn ambulance-call" href="#emergency" data-open-emergency><svg class="icon"><use href="#i-alert"/></svg>Request ambulance</a></div><p class="hero-assurance">Non-medical hospital assistance. Ambulance arrangements are subject to confirmation. For a life-threatening emergency, call <a href="tel:112">112</a> first.</p></div><div class="ticket"><div class="ticket-label">How we can help</div><ul class="steps-list"><li><i>1</i>Queue and token assistance</li><li><i>2</i>Reports and paperwork</li><li><i>3</i>Prescription-based medicine pickup</li><li><i>4</i>Ambulance service requests</li></ul></div></div></section>
 
 <div class="truststrip"><div class="wrap">
   <div class="trust-item"><span class="ico"><svg class="icon"><use href="#i-shield"/></svg></span><div><b>Verified identity checks</b><span>Associates are checked first.</span></div></div>
@@ -77,7 +25,9 @@
   <div class="actions"><a class="btn secondary" href="/services/">See all services <svg class="icon"><use href="#i-arrow"/></svg></a></div>
 </div></section>
 
-<section class="section tint" id="pricing"><div class="wrap"><div class="section-head"><span class="eyebrow">Clear starting rates</span><h2>Know the base price before you book</h2><p>Final payable amount is shown before payment. Pickup/drop adds ₹500 when selected. Any other applicable charges are shown separately.</p></div><div class="grid3"><article class="tile"><span class="number">Hourly · Day</span><h3>₹150 / hour</h3><p>Day-rate base pricing (06:00–19:59).</p></article><article class="tile"><span class="number">Hourly · Night</span><h3>₹200 / hour</h3><p>Night-rate base pricing (20:00–05:59).</p></article><article class="tile"><span class="number">Queue token</span><h3>₹250 flat</h3><p>Token-only booking base fee. Add-ons, if selected, are shown before payment.</p></article></div><div class="callback-panel form-panel" id="price-calculator-panel"><div class="form-panel-info"><span class="eyebrow">Price calculator</span><h2 id="calcTitle">Check your price before you book</h2><p>Pick a service, choose the hours and see the base amount instantly. Pickup &amp; drop adds ₹500 when selected.</p><ul class="form-checks"><li>Day rate ₹150 / hour (06:00–19:59)</li><li>Night rate ₹200 / hour (20:00–05:59)</li><li>Queue token ₹250 flat</li><li>Final payable amount is shown before payment</li></ul><p class="callback-note">No coupon discount is applied unless a valid coupon is entered. Check the final checkout summary before paying.</p></div><div class="price-calc" id="price-calculator">
+{{> after-book}}
+
+<section class="section tint" id="pricing"><div class="wrap"><div class="section-head"><span class="eyebrow">Clear starting rates</span><h2>Know the base price before you book</h2><p>Final payable amount is shown before payment.</p></div><div class="callback-panel form-panel" id="price-calculator-panel"><div class="form-panel-info"><span class="eyebrow">Price calculator</span><h2 id="calcTitle">Check your price before you book</h2><p>Pick a service, choose the hours and see the base amount instantly.</p><ul class="form-checks"><li>Day ₹150/hr · Night ₹200/hr · Queue token ₹250 flat</li><li>Pickup &amp; drop adds ₹500 when selected</li></ul></div><div class="price-calc" id="price-calculator">
   <form id="priceCalc" class="calc-form" aria-labelledby="calcTitle" novalidate>
     <div class="calc-field"><label for="calcService">1. Service</label>
       <select id="calcService" name="service">
@@ -107,10 +57,9 @@
     <p class="calc-note" id="calcNote">Coupons and rewards are not included. Your final amount is shown before you pay.</p>
     <a class="btn" href="/dashboard/?auth=login&amp;next=book">Book assistance <svg class="icon"><use href="#i-arrow"/></svg></a>
   </div>
-</div></div><div class="callback-panel form-panel" id="hospitals"><div class="form-panel-info"><span class="eyebrow">Service availability</span><h2>Find a covered hospital</h2><p>Pick your city to see hospitals currently covered by verified Care Associates.</p><ul class="form-checks"><li>Tap a popular city or type your own</li><li>See the hospitals we currently cover</li><li>Not listed? Send us a request below</li></ul></div><div class="hospital-finder" id="hospital-finder"><label for="hospitalCity">Your city</label><div class="city-chips" role="group" aria-label="Popular cities"><button type="button" class="city-chip" data-city="Delhi">Delhi</button><button type="button" class="city-chip" data-city="Gurugram">Gurugram</button><button type="button" class="city-chip" data-city="Noida">Noida</button><button type="button" class="city-chip" data-city="Faridabad">Faridabad</button><button type="button" class="city-chip" data-city="Ghaziabad">Ghaziabad</button><button type="button" class="city-chip" data-city="Varanasi">Varanasi</button></div><div class="hospital-search-row"><input id="hospitalCity" type="text" placeholder="Or type your city" autocomplete="address-level2"><button class="btn" id="findHospitals" type="button">Find hospitals</button></div><p id="hospitalResults" aria-live="polite">Pick a city to check current coverage.</p></div>
-</div><div class="callback-panel form-panel" id="hospital-request-panel"><div class="form-panel-info"><span class="eyebrow">Not on the list?</span><h2>Request your hospital</h2><p>Can’t find your hospital? Tell us and we will check if we can cover it.</p><ul class="form-checks"><li>Share your name, mobile number and city</li><li>Add the hospital you want covered</li><li>We check coverage and get back to you</li></ul></div><div class="hospital-request" id="hospital-request"><form id="hospitalRequestForm" class="callback-form"><label for="hrName">Your name</label><input id="hrName" name="name" required maxlength="80" autocomplete="name"><label for="hrPhone">Mobile number</label><input id="hrPhone" name="phone" required inputmode="tel" pattern="[+0-9 ()-]{8,20}" autocomplete="tel" placeholder="+91"><label for="hrCity">City</label><input id="hrCity" name="city" required minlength="2" maxlength="80" autocomplete="address-level2"><label for="hrHospital">Hospital name</label><input id="hrHospital" name="hospital" required minlength="2" maxlength="160"><div class="callback-honey" aria-hidden="true"><label for="hrWebsite">Leave this field empty</label><input id="hrWebsite" name="website" tabindex="-1" autocomplete="off"></div><button class="btn" type="submit">Request this hospital</button><p id="hospitalRequestStatus" class="callback-note" role="status" aria-live="polite"></p></form></div></div></div></section><section class="section" id="callback"><div class="wrap"><div class="callback-panel form-panel"><div class="form-panel-info"><span class="eyebrow">Prefer a phone call?</span><h2>Request a callback</h2><p>Share your name and mobile number. WhatsApp will open with your request so you can send it to our support team.</p><ul class="form-checks"><li>WhatsApp opens with your details filled in</li><li>Send it to our support team in one tap</li><li>Takes less than a minute</li></ul><p class="callback-note">Please do not include OTPs, payment PINs or medical reports.</p></div><form id="callbackForm" class="callback-form"><label for="callbackName">Your name</label><input id="callbackName" name="name" required maxlength="80" autocomplete="name"><label for="callbackPhone">Mobile number</label><input id="callbackPhone" name="phone" required inputmode="tel" pattern="[+0-9 ()-]{8,20}" autocomplete="tel" placeholder="+91"><label for="callbackCity">City</label><input id="callbackCity" name="city" required minlength="2" maxlength="80" value="Varanasi" autocomplete="address-level2" placeholder="Your city"><div class="callback-honey" aria-hidden="true"><label for="callbackWebsite">Leave this field empty</label><input id="callbackWebsite" name="website" tabindex="-1" autocomplete="off"></div><button class="btn" type="submit">Request a call</button><p id="callbackStatus" class="callback-note" role="status" aria-live="polite"></p></form></div></div></section></div>
+</div></div></div></section>
 
-{{> after-book}}
+<section class="section" id="hospitals"><div class="wrap"><div class="section-head"><span class="eyebrow">Service availability</span><h2>Find a covered hospital</h2><p>Pick your city to see hospitals currently covered by verified Care Associates.</p></div><div class="hospital-finder" id="hospital-finder"><label for="hospitalCity">Your city</label><div class="city-chips" role="group" aria-label="Popular cities"><button type="button" class="city-chip" data-city="Delhi">Delhi</button><button type="button" class="city-chip" data-city="Gurugram">Gurugram</button><button type="button" class="city-chip" data-city="Noida">Noida</button><button type="button" class="city-chip" data-city="Faridabad">Faridabad</button><button type="button" class="city-chip" data-city="Ghaziabad">Ghaziabad</button><button type="button" class="city-chip" data-city="Varanasi">Varanasi</button></div><div class="hospital-search-row"><input id="hospitalCity" type="text" placeholder="Or type your city" autocomplete="address-level2"><button class="btn" id="findHospitals" type="button">Find hospitals</button></div><p id="hospitalResults" aria-live="polite">Pick a city to check current coverage.</p><div class="hospital-request" id="hospital-request" hidden><h3>Hospital not listed?</h3><p>Tell us which hospital you need and we will check if we can cover it.</p><form id="hospitalRequestForm" class="callback-form"><label for="hrName">Your name</label><input id="hrName" name="name" required maxlength="80" autocomplete="name"><label for="hrPhone">Mobile number</label><input id="hrPhone" name="phone" required inputmode="tel" pattern="[+0-9 ()-]{8,20}" autocomplete="tel" placeholder="+91"><label for="hrCity">City</label><input id="hrCity" name="city" required minlength="2" maxlength="80" autocomplete="address-level2"><label for="hrHospital">Hospital name</label><input id="hrHospital" name="hospital" required minlength="2" maxlength="160"><div class="callback-honey" aria-hidden="true"><label for="hrWebsite">Leave this field empty</label><input id="hrWebsite" name="website" tabindex="-1" autocomplete="off"></div><button class="btn" type="submit">Request this hospital</button><p id="hospitalRequestStatus" class="callback-note" role="status" aria-live="polite"></p></form></div></div></div></section>
 
 <section class="section audience" id="who"><div class="wrap">
   <div class="section-head"><span class="eyebrow">Who it is for</span><h2>Who is it for?</h2></div>
@@ -127,51 +76,17 @@
     <li><span class="ico"><svg class="icon"><use href="#i-shield"/></svg></span><div><b>Associate verification</b><span>Identity documents are reviewed by the admin team before associates can accept work.</span></div></li>
     <li><span class="ico blue"><svg class="icon"><use href="#i-lock"/></svg></span><div><b>Private documents</b><span>Identity and records are stored with access controls on the backend.</span></div></li>
     <li><span class="ico"><svg class="icon"><use href="#i-check"/></svg></span><div><b>Visit check-ins</b><span>Associates can record duty start and completion, with support available.</span></div></li>
-    <li><span class="ico ico-danger"><svg class="icon"><use href="#i-alert"/></svg></span><div><b>Ambulance service</b><span>We provide ambulance support. Call +91 89220 96699 to confirm availability. For immediate life-threatening emergencies, call 112.</span></div></li>
+    <li><span class="ico ico-danger"><svg class="icon"><use href="#i-alert"/></svg></span><div><b>Ambulance service</b><span>We provide ambulance support. Use the Ambulance button to request one and confirm availability. For immediate life-threatening emergencies, call 112.</span></div></li>
   </ul>
 </div></section>
 
-
-
-<section class="home-community" aria-labelledby="home-community-title">
-  <div class="wrap">
-    <div class="home-community-heading">
-      <span class="eyebrow">Optional extras</span>
-      <h2 id="home-community-title">Rewards, referrals and giving</h2>
-      <p>For people who already use Care Associate.</p>
-    </div>
-    <div class="home-community-grid">
-      <a class="home-community-card donate-card" href="/donate/">
-        <span class="home-community-icon"><svg class="icon"><use href="#i-heart"/></svg></span>
-        <span class="home-community-kicker">GIVE</span>
-        <strong>Donate</strong>
-        <span class="home-community-copy">Turn your rewards into a coupon that helps someone book. We never hold public donations.</span>
-        <span class="home-community-link">Learn more <svg class="icon"><use href="#i-arrow"/></svg></span>
-      </a>
-      <a class="home-community-card rewards-card" href="/rewards/">
-        <span class="home-community-icon"><svg class="icon"><use href="#i-ticket"/></svg></span>
-        <span class="home-community-kicker">SAVE</span>
-        <strong>Rewards</strong>
-        <span class="home-community-copy">See what you have earned and use it on your next booking.</span>
-        <span class="home-community-link">Learn more <svg class="icon"><use href="#i-arrow"/></svg></span>
-      </a>
-      <a class="home-community-card referrals-card" href="/referrals/">
-        <span class="home-community-icon"><svg class="icon"><use href="#i-users"/></svg></span>
-        <span class="home-community-kicker">INVITE</span>
-        <strong>Referrals</strong>
-        <span class="home-community-copy">Invite a friend. You both save on your next booking.</span>
-        <span class="home-community-link">Learn more <svg class="icon"><use href="#i-arrow"/></svg></span>
-      </a>
-    </div>
-  </div>
-</section>
-<section class="section white" id="home-faq"><div class="wrap faq"><div class="section-head"><span class="eyebrow">Quick answers</span><h2>Before you book</h2></div><details><summary>What help can I book?</summary><p>Queue and token assistance, report collection, prescribed medicine pickup, patient companionship and hospital paperwork, subject to hospital access and availability.</p></details><details><summary>How much does it cost?</summary><p>Day assistance starts at ₹150 per hour, night assistance at ₹200 per hour and token-only booking at ₹250 flat. Pickup or drop adds ₹500 when selected. Your final amount is shown before payment.</p></details><details><summary>How do I check hospital availability?</summary><p>Enter your city in the hospital finder to see hospitals currently covered by verified Care Associates.</p></details><details><summary>Can I request an ambulance?</summary><p>Yes. Call +91 89220 96699 to request ambulance service and confirm vehicle availability. It is not a real-time dispatch; call 112 for an immediate life-threatening emergency.</p></details><details><summary>Do Care Associates provide medical treatment?</summary><p>No. They provide non-medical assistance only and do not diagnose, prescribe or administer treatment.</p></details></div></section>
+<section class="section white" id="home-faq"><div class="wrap faq"><div class="section-head"><span class="eyebrow">Quick answers</span><h2>Before you book</h2></div><details><summary>What help can I book?</summary><p>Queue and token assistance, report collection, prescribed medicine pickup, patient companionship and hospital paperwork, subject to hospital access and availability.</p></details><details><summary>How much does it cost?</summary><p>Day assistance starts at ₹150 per hour, night assistance at ₹200 per hour and token-only booking at ₹250 flat. Pickup or drop adds ₹500 when selected. Your final amount is shown before payment.</p></details><details><summary>How do I check hospital availability?</summary><p>Enter your city in the hospital finder to see hospitals currently covered by verified Care Associates.</p></details><details><summary>Can I request an ambulance?</summary><p>Yes. Tap the Ambulance button to call us or send a request, and we will confirm vehicle availability. It is not a real-time dispatch; call 112 for an immediate life-threatening emergency.</p></details><details><summary>Do Care Associates provide medical treatment?</summary><p>No. They provide non-medical assistance only and do not diagnose, prescribe or administer treatment.</p></details></div></section>
 <section class="section" id="contact"><div class="wrap"><div class="cta">
-  <div><h2>Need help at a hospital?</h2><p>Book online or call us. India Support: +91 89220 96699 · USA/NRI Support: +1 917 909 4940.</p></div>
+  <div><h2>Need help at a hospital?</h2><p>Book online, call or message us on WhatsApp for a callback. India Support: +91 89220 96699 · USA/NRI Support: +1 917 909 4940.</p></div>
   <div class="cta-actions">
     <a class="btn light" href="/dashboard/?auth=login&amp;next=book">Book an associate</a>
     <a class="btn ghost" href="tel:+918922096699"><svg class="icon"><use href="#i-phone"/></svg>Call +91 89220 96699</a>
-    <a class="btn ghost" href="https://wa.me/918922096699"><svg class="icon"><use href="#i-whatsapp"/></svg>WhatsApp us</a>
-    <a class="btn ghost" href="tel:+19179094940"><svg class="icon"><use href="#i-phone"/></svg>International / NRI line · +1 917 909 4940</a>
+    <a class="btn ghost" href="https://wa.me/918922096699?text=Hello%20Care%20Associate%2C%20I%20would%20like%20to%20request%20a%20call%20back."><svg class="icon"><use href="#i-whatsapp"/></svg>Request a callback on WhatsApp</a>
+    <a class="btn ghost" href="tel:+19179094940"><svg class="icon"><use href="#i-phone"/></svg>International / NRI line</a>
   </div>
 </div></div></section>

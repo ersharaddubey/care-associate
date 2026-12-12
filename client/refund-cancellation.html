@@ -77,7 +77,7 @@
     <a class="navcta" href="/dashboard/?next=book" data-cms="global.head.7">Book assistance</a>
   </nav>
 </div></header>
-
+<section class="slider" data-slider="refund-cancellation" aria-roledescription="carousel" aria-label="Highlights"><div class="slides"><div class="slide is-active" data-image="/assets/slides/hospital-care.jpg"><div class="wrap"><div class="slide-text"><p class="slide-title">Hospital visits, made easier</p><p class="slide-caption">Trusted non-medical help for queues, reports, medicine pickup and companionship.</p></div></div></div><div class="slide" data-image="/assets/slides/hospital-corridor.jpg"><div class="wrap"><div class="slide-text"><p class="slide-title">Reports and paperwork, handled</p><p class="slide-caption">Collect reports, submit forms and follow admission or discharge steps.</p></div></div></div><div class="slide" data-image="/assets/slides/medicine-pharmacy.jpg"><div class="wrap"><div class="slide-text"><p class="slide-title">Medicine pickup, without the rush</p><p class="slide-caption">A verified associate collects prescribed medicines and brings them to you.</p></div></div></div><div class="slide" data-image="/assets/slides/patient-companion.jpg"><div class="wrap"><div class="slide-text"><p class="slide-title">Someone by your side</p><p class="slide-caption">A patient companion stays with you or your family member during the visit.</p></div></div></div></div><button class="slider-btn prev" type="button" aria-label="Previous slide">&#8249;</button><button class="slider-btn next" type="button" aria-label="Next slide">&#8250;</button><button class="slider-pause" type="button" aria-pressed="false" aria-label="Pause automatic slides">Pause</button><div class="slider-dots"></div></section>
 <main id="main">
 <section class="hero legal-hero"><div class="wrap"><div class="eyebrow" data-cms="refund-cancellation.1">Clear booking and payment guidance</div><h1 data-cms="refund-cancellation.2">Refund &amp; Cancellation Policy</h1><p class="muted" data-cms="refund-cancellation.3">Understand how to request cancellation, rescheduling or a refund for a Care Associate booking.</p><p class="legal-meta" data-cms="refund-cancellation.4">Care Associate · Draft for legal review · Last updated: 4 December 2026</p></div></section>
 <section class="section legal-section"><div class="wrap legal-layout"><aside class="legal-aside"><strong data-cms="refund-cancellation.5">Need help with a booking?</strong><p data-cms="refund-cancellation.6">Contact our support team with your booking reference. Never share OTPs, passwords, card details or UPI PINs.</p><a href="tel:+918922096699" data-cms="refund-cancellation.7">Call India Support</a><a href="https://wa.me/918922096699" data-cms="refund-cancellation.8">WhatsApp Support</a></aside><article class="legal-content">
@@ -125,6 +125,24 @@
   </div>
   <div class="ft-wordmark" aria-hidden="true"><svg viewBox="0 0 1000 150" focusable="false"><text x="500" y="118" text-anchor="middle" textLength="990" lengthAdjust="spacingAndGlyphs">Care Associate</text></svg></div>
 </div></footer>
+<button class="ambulance-fab" type="button" data-open-emergency aria-haspopup="dialog"><svg class="icon"><use href="#i-alert"></use></svg>Ambulance</button>
+<dialog id="emergency" class="emergency-dialog" aria-labelledby="emergency-title">
+  <div class="ed-head"><h2 id="emergency-title">Ambulance / urgent help</h2><button type="button" class="ed-close" data-close-emergency aria-label="Close">&times;</button></div>
+  <p class="ed-lead">Life-threatening emergency? Call <a href="tel:112">112</a> first. No account needed; our team usually calls back in 5–15 min.</p>
+  <a class="btn ambulance-call ed-call" href="tel:+918922096699"><svg class="icon"><use href="#i-phone"></use></svg>Call +91 89220 96699</a>
+  <p class="ed-or">or send a request</p>
+  <form id="guest-emergency-form" class="callback-form guest-form">
+    <div class="gf"><label for="ge-patientName">Patient name</label><input id="ge-patientName" name="patientName" required autocomplete="name"></div>
+    <div class="gf"><label for="ge-contactPhone">Contact phone</label><input id="ge-contactPhone" name="contactPhone" required inputmode="tel" autocomplete="tel" placeholder="+91"></div>
+    <div class="gf"><label for="ge-city">City</label><input id="ge-city" name="city" required autocomplete="address-level2"></div>
+    <div class="gf"><label for="ge-pickupAddress">Pickup address</label><input id="ge-pickupAddress" name="pickupAddress" required></div>
+    <div class="gf"><label for="ge-dropAddress">Drop / hospital address</label><input id="ge-dropAddress" name="dropAddress" required></div>
+    <div class="gf"><label for="ge-hospital">Hospital name (optional)</label><input id="ge-hospital" name="hospital"></div>
+    <div class="gf full"><label for="ge-details">Notes (optional)</label><textarea id="ge-details" name="details" rows="2"></textarea></div>
+    <button type="submit" class="btn ambulance-call">Send ambulance request</button>
+    <p id="guest-emergency-msg" class="ambulance-112" role="status"></p>
+  </form>
+</dialog>
 <div class="mobile-quickbar" aria-label="Quick actions"><a href="tel:+918922096699">Call</a><a href="https://wa.me/918922096699">WhatsApp</a><a href="/#hospital-finder">Hospitals</a><a href="/dashboard/?auth=login&amp;next=book">Book</a></div>
 <script>window.CA_API="https://server-beryl-three-35.vercel.app"</script>
 <script src="/site.js" defer></script>
