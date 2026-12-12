@@ -20,8 +20,10 @@
     const apiBase=(window.CA_API||'https://server-beryl-three-35.vercel.app').replace(/\/$/,'');
     if(cityInput&&hospitalButton&&hospitalResults){
       let coveredHospitals=[];
-      const renderHospitals=()=>{const q=(hospitalSearch?.value||'').trim().toLowerCase();const matches=coveredHospitals.filter(x=>String(x.name||'').toLowerCase().includes(q));hospitalResults.replaceChildren();if(!matches.length){hospitalResults.textContent=coveredHospitals.length?'No hospital matches that search.':'No verified Care Associate coverage is currently listed for this city. ';if(!coveredHospitals.length){const ask=document.createElement('a');ask.href='#hospital-request';ask.textContent='Request your hospital';hospitalResults.append(ask)}return}const list=document.createElement('div');list.className='hospital-result-list';matches.forEach(x=>{const card=document.createElement('article');card.className='hospital-result';const name=document.createElement('b');name.textContent=x.name;const link=document.createElement('a');link.className='btn secondary';link.href='/dashboard/?auth=login&next=book&city='+encodeURIComponent(cityInput.value.trim())+'&hospital='+encodeURIComponent(x.name);link.textContent='Book here';card.append(name,link);list.append(card)});hospitalResults.append(list)};
-      const findHospitals=async()=>{const city=cityInput.value.trim();if(!city){hospitalResults.textContent='Enter your city to check current coverage.';cityInput.focus();return}hospitalResults.textContent='Checking verified hospital coverage…';try{const response=await fetch(apiBase+'/api/hospitals?city='+encodeURIComponent(city));if(!response.ok)throw new Error('Coverage could not be checked right now.');const data=await response.json();coveredHospitals=Array.isArray(data.items)?data.items:[];if(hospitalSuggestions){hospitalSuggestions.replaceChildren();coveredHospitals.forEach(x=>{const option=document.createElement('option');option.value=x.name;hospitalSuggestions.append(option)})}renderHospitals()}catch(error){hospitalResults.textContent=error.message||'Please call India Support to check availability.'}};
+      const requestBox=document.getElementById('hospital-request');
+      const showHospitalRequest=(on,focus)=>{if(!requestBox)return;requestBox.hidden=!on;if(on){const hrCity=document.getElementById('hrCity');if(hrCity&&!hrCity.value.trim())hrCity.value=cityInput.value.trim();if(focus)document.getElementById('hrName')?.focus()}};
+      const renderHospitals=()=>{const q=(hospitalSearch?.value||'').trim().toLowerCase();const matches=coveredHospitals.filter(x=>String(x.name||'').toLowerCase().includes(q));hospitalResults.replaceChildren();if(!matches.length){hospitalResults.textContent=coveredHospitals.length?'No hospital matches that search.':'No verified Care Associate coverage is currently listed for this city. Tell us your hospital below and we will check.';showHospitalRequest(true);return}showHospitalRequest(false);const list=document.createElement('div');list.className='hospital-result-list';matches.forEach(x=>{const card=document.createElement('article');card.className='hospital-result';const name=document.createElement('b');name.textContent=x.name;const link=document.createElement('a');link.className='btn secondary';link.href='/dashboard/?auth=login&next=book&city='+encodeURIComponent(cityInput.value.trim())+'&hospital='+encodeURIComponent(x.name);link.textContent='Book here';card.append(name,link);list.append(card)});hospitalResults.append(list);const notListed=document.createElement('button');notListed.type='button';notListed.className='text-link link-btn';notListed.textContent='Hospital not listed? Request it';notListed.addEventListener('click',()=>showHospitalRequest(true,true));hospitalResults.append(notListed)};
+      const findHospitals=async()=>{const city=cityInput.value.trim();if(!city){hospitalResults.textContent='Enter your city to check current coverage.';cityInput.focus();return}showHospitalRequest(false);hospitalResults.textContent='Checking verified hospital coverage…';try{const response=await fetch(apiBase+'/api/hospitals?city='+encodeURIComponent(city));if(!response.ok)throw new Error('Coverage could not be checked right now.');const data=await response.json();coveredHospitals=Array.isArray(data.items)?data.items:[];if(hospitalSuggestions){hospitalSuggestions.replaceChildren();coveredHospitals.forEach(x=>{const option=document.createElement('option');option.value=x.name;hospitalSuggestions.append(option)})}renderHospitals()}catch(error){hospitalResults.textContent=error.message||'Please call India Support to check availability.'}};
       hospitalButton.addEventListener('click',findHospitals);
       const chips=[...document.querySelectorAll('.city-chip')];
       const markChip=()=>{const v=cityInput.value.trim().toLowerCase();chips.forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.city.toLowerCase()===v)))};
@@ -175,6 +177,43 @@
         proof.hidden = false;
       }).catch(() => { /* no data: the section simply stays hidden */ });
     }
+    // Ambulance: one sticky button opens the request dialog on every page
+    const emergency = document.getElementById('emergency');
+    if (emergency && typeof emergency.showModal === 'function') {
+      const openEmergency = () => { if (!emergency.open) emergency.showModal(); };
+      document.querySelectorAll('[data-open-emergency]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); openEmergency(); }));
+      document.querySelectorAll('[data-close-emergency]').forEach((b) => b.addEventListener('click', () => emergency.close()));
+      emergency.addEventListener('click', (e) => { if (e.target === emergency) emergency.close(); });
+      if (location.hash === '#emergency') openEmergency();
+      window.addEventListener('hashchange', () => { if (location.hash === '#emergency') openEmergency(); });
+      emergency.addEventListener('close', () => { if (location.hash === '#emergency') history.replaceState(null, '', location.pathname + location.search); });
+    } else if (emergency) {
+      document.querySelectorAll('[data-open-emergency]').forEach((b) => b.setAttribute('href', 'tel:+918922096699'));
+    }
+    const guestForm = document.getElementById('guest-emergency-form');
+    if (guestForm) {
+      guestForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const msg = document.getElementById('guest-emergency-msg');
+        const submit = guestForm.querySelector('button[type="submit"]');
+        const fd = new FormData(guestForm);
+        const v = (k) => String(fd.get(k) || '').trim();
+        const body = { requestType: 'ambulance', patientName: v('patientName'), contactPhone: v('contactPhone'), city: v('city'), pickupAddress: v('pickupAddress'), dropAddress: v('dropAddress'), hospital: v('hospital') || 'Hospital / destination', details: v('details') || 'Ambulance needed — please call back' };
+        msg.textContent = 'Sending…';
+        if (submit) submit.disabled = true;
+        try {
+          const res = await fetch(apiBase + '/api/emergency/request-guest', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error(data.error || data.message || ('Request failed (' + res.status + ')'));
+          msg.textContent = data.notice || 'Request sent. Typical admin callback: 5–15 min. Keep your phone free.';
+          guestForm.reset();
+        } catch (err) {
+          msg.textContent = (err && err.message) || 'Could not send request. Please call us.';
+        } finally {
+          if (submit) submit.disabled = false;
+        }
+      });
+    }
     // "Request your hospital" form
     const hrForm = document.getElementById('hospitalRequestForm');
     if (hrForm) {
@@ -195,36 +234,6 @@
           status.textContent = (err && err.message) || 'Could not send your request right now.';
         } finally {
           if (submit) submit.disabled = false;
-        }
-      });
-    }
-    const callbackForm=document.getElementById('callbackForm');
-    if(callbackForm){
-      callbackForm.addEventListener('submit',async e=>{
-        e.preventDefault();
-        const status=document.getElementById('callbackStatus');
-        const submit=callbackForm.querySelector('button[type="submit"]');
-        const val=n=>callbackForm.elements[n]?callbackForm.elements[n].value.trim():'';
-        const name=val('name'), phone=val('phone'), city=val('city')||'Varanasi';
-        // WhatsApp stays available as an optional follow-up, never as the only channel.
-        const waLink=()=>{
-          const a=document.createElement('a');
-          a.href='https://wa.me/918922096699?text='+encodeURIComponent('Hello Care Associate, I would like to request a call back.\nName: '+name+'\nMobile: '+phone+'\nCity: '+city);
-          a.target='_blank';a.rel='noopener noreferrer';a.textContent='Message us on WhatsApp';return a;
-        };
-        const show=(text,withWa)=>{status.textContent=text+(withWa?' ':'');if(withWa)status.append(waLink())};
-        if(submit)submit.disabled=true;
-        status.textContent='Sending your request…';
-        try{
-          const response=await fetch(apiBase+'/api/callback-requests',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,phone,city,website:val('website')})});
-          const data=await response.json().catch(()=>({}));
-          if(!response.ok)throw new Error(response.status===429?'Too many requests from this device. Please try again later or use WhatsApp.':(data.error||'Could not send your request right now.'));
-          callbackForm.reset();
-          show(data.message||'Your callback request has been received. Our team will contact you.',true);
-        }catch(error){
-          show((error&&error.message)||'Could not send your request right now.',true);
-        }finally{
-          if(submit)submit.disabled=false;
         }
       });
     }

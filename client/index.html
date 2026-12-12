@@ -113,6 +113,24 @@
   </div>
   <div class="ft-wordmark" aria-hidden="true"><svg viewBox="0 0 1000 150" focusable="false"><text x="500" y="118" text-anchor="middle" textLength="990" lengthAdjust="spacingAndGlyphs">Care Associate</text></svg></div>
 </div></footer>
+<button class="ambulance-fab" type="button" data-open-emergency aria-haspopup="dialog"><svg class="icon"><use href="#i-alert"></use></svg>Ambulance</button>
+<dialog id="emergency" class="emergency-dialog" aria-labelledby="emergency-title">
+  <div class="ed-head"><h2 id="emergency-title">Ambulance / urgent help</h2><button type="button" class="ed-close" data-close-emergency aria-label="Close">&times;</button></div>
+  <p class="ed-lead">Life-threatening emergency? Call <a href="tel:112">112</a> first. No account needed; our team usually calls back in 5–15 min.</p>
+  <a class="btn ambulance-call ed-call" href="tel:+918922096699"><svg class="icon"><use href="#i-phone"></use></svg>Call +91 89220 96699</a>
+  <p class="ed-or">or send a request</p>
+  <form id="guest-emergency-form" class="callback-form guest-form">
+    <div class="gf"><label for="ge-patientName">Patient name</label><input id="ge-patientName" name="patientName" required autocomplete="name"></div>
+    <div class="gf"><label for="ge-contactPhone">Contact phone</label><input id="ge-contactPhone" name="contactPhone" required inputmode="tel" autocomplete="tel" placeholder="+91"></div>
+    <div class="gf"><label for="ge-city">City</label><input id="ge-city" name="city" required autocomplete="address-level2"></div>
+    <div class="gf"><label for="ge-pickupAddress">Pickup address</label><input id="ge-pickupAddress" name="pickupAddress" required></div>
+    <div class="gf"><label for="ge-dropAddress">Drop / hospital address</label><input id="ge-dropAddress" name="dropAddress" required></div>
+    <div class="gf"><label for="ge-hospital">Hospital name (optional)</label><input id="ge-hospital" name="hospital"></div>
+    <div class="gf full"><label for="ge-details">Notes (optional)</label><textarea id="ge-details" name="details" rows="2"></textarea></div>
+    <button type="submit" class="btn ambulance-call">Send ambulance request</button>
+    <p id="guest-emergency-msg" class="ambulance-112" role="status"></p>
+  </form>
+</dialog>
 <div class="mobile-quickbar" aria-label="Quick actions"><a href="tel:+918922096699">Call</a><a href="https://wa.me/918922096699">WhatsApp</a><a href="/#hospital-finder">Hospitals</a><a href="/dashboard/?auth=login&amp;next=book">Book</a></div>
 <script>window.CA_API="https://server-beryl-three-35.vercel.app"</script>
 <script src="/site.js" defer></script>
