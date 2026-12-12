@@ -5,7 +5,6 @@ import path from 'node:path';
 const root = path.resolve(process.cwd(), 'dist');
 const required = [
   'index.html',
-  'services/index.html',
   'safety/index.html',
   'faq/index.html',
   'contact/index.html',
@@ -29,7 +28,6 @@ if (process.exitCode) process.exit();
 
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 const home = read('index.html');
-const services = read('services/index.html');
 const safety = read('safety/index.html');
 const faq = read('faq/index.html');
 const contact = read('contact/index.html');
@@ -42,10 +40,10 @@ const checks = [
   ['shared header and footer on refund policy', read('refund-cancellation.html').includes('class="sitehead"') && read('refund-cancellation.html').includes('class="sitefoot"')],
   ['no public Hindi language toggle', !/languageToggle|language-toggle/.test(home)],
   ['homepage hero has only Book and Call', (() => { const at = home.indexOf('<section class="hero home">'); const hero = home.slice(at, home.indexOf('</section>', at)); return (hero.match(/class="btn[^"]*"/g) || []).length === 2 && hero.includes('href="/dashboard/?next=book"'); })()],
-  ['booking links do not force sign-in first', !/auth=login&(amp;)?next=book/.test(home + services)],
+  ['booking links do not force sign-in first', !/auth=login&(amp;)?next=book/.test(home)],
   ['homepage has quick FAQs', home.includes('id="home-faq"')],
   ['homepage describes ambulance service', /Ambulance service/.test(home) && home.includes('+91 89220 96699')],
-  ['services page explains ambulance availability', services.includes('confirm vehicle availability')],
+  ['homepage explains ambulance availability', home.includes('confirm vehicle availability')],
   ['safety page explains ambulance availability', safety.includes('confirm availability')],
   ['FAQ includes ambulance guidance', faq.includes('Can I request an ambulance')],
   ['contact page offers ambulance phone support', contact.includes('Phone &amp; ambulance service')],
@@ -64,13 +62,13 @@ for (const [label, ok] of checks) {
 const sitemap = read('sitemap.xml');
 const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 const ldOf = (html) => { const m = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/); try { return m ? JSON.parse(m[1]) : null; } catch { return null; } };
-const publicPages = ['index.html', 'services/index.html', 'safety/index.html', 'faq/index.html', 'contact/index.html', 'how-it-works/index.html', 'terms.html', 'privacy-policy.html', 'refund-cancellation.html'];
+const publicPages = ['index.html', 'safety/index.html', 'faq/index.html', 'contact/index.html', 'how-it-works/index.html', 'terms.html', 'privacy-policy.html', 'refund-cancellation.html'];
 const seoChecks = [
   ['robots.txt points to the sitemap and blocks dashboard/admin', /Sitemap: https?:\/\/\S+\/sitemap\.xml/.test(read('robots.txt')) && /Disallow: \/admin\//.test(read('robots.txt')) && /Disallow: \/dashboard\//.test(read('robots.txt'))],
   ['sitemap lists the homepage and no dashboard/admin URLs', sitemapUrls.some((u) => /^https?:\/\/[^/]+\/$/.test(u)) && !sitemapUrls.some((u) => /\/(dashboard|admin)\//.test(u))],
   ['every sitemap URL exists in the build', sitemapUrls.every((u) => { const p = new URL(u).pathname; const f = p.endsWith('/') ? p + 'index.html' : p; return fs.existsSync(path.join(root, f.replace(/^\//, ''))); })],
   ['public pages have canonical, og:image and valid LocalBusiness data', publicPages.every((f) => { const h = read(f); const ld = ldOf(h); return /<link rel="canonical" href="https?:\/\/[^"]+">/.test(h) && /<meta property="og:image" content="https?:\/\/[^"]+">/.test(h) && ld && ld['@graph'].some((n) => n['@type'] === 'LocalBusiness'); })],
-  ['homepage and services page carry Service data', ['index.html', 'services/index.html'].every((f) => ldOf(read(f))['@graph'].some((n) => n['@type'] === 'Service'))],
+  ['homepage carries Service data', ['index.html'].every((f) => ldOf(read(f))['@graph'].some((n) => n['@type'] === 'Service'))],
   ['no invented ratings in structured data', !publicPages.some((f) => /aggregateRating|"Review"/.test(read(f)))],
   ['dashboard is noindex and has no canonical', /name="robots" content="noindex/.test(read('dashboard/index.html')) && !/rel="canonical"/.test(read('dashboard/index.html'))],
   ['proof section ships hidden until real data loads', /id="proof"[^>]*hidden/.test(home)]

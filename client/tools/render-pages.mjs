@@ -60,7 +60,7 @@ const SERVICE_LIST = [
   ['Insurance paperwork assistance', 'Paperwork help only; we are not an insurer, TPA or government body.'],
   ['Ambulance service arrangements', 'Ambulance service requests arranged by phone at +91 89220 96699.'],
 ];
-const SERVICE_SLUGS = new Set(['home', 'services']);
+const SERVICE_SLUGS = new Set(['home']);
 
 function seoTags(slug, title, description) {
   const out = [];
@@ -154,7 +154,7 @@ const indexable = [];
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const include = (str) => str.replace(/\{\{>\s*([\w-]+)\s*\}\}/g, (_, n) => include(partial(n)));
 
-const PAGE_NAMES = { 'privacy-policy': 'Privacy Policy', terms: 'Terms of Use', home: 'Home', services: 'Services', 'how-it-works': 'How it works', 'for-associates': 'For associates', foundation: 'Community initiatives', 'community-support': 'Community benefits', donate: 'Donate', rewards: 'Rewards', referrals: 'Referrals', safety: 'Safety', about: 'About', contact: 'Contact', faq: 'FAQ', features: 'Features', 'refund-cancellation': 'Refund & Cancellation', grievance: 'Grievance & privacy', '404': 'Page not found' };
+const PAGE_NAMES = { 'privacy-policy': 'Privacy Policy', terms: 'Terms of Use', home: 'Home', 'how-it-works': 'How it works', 'for-associates': 'For associates', foundation: 'Community initiatives', 'community-support': 'Community benefits', donate: 'Donate', rewards: 'Rewards', referrals: 'Referrals', safety: 'Safety', about: 'About', contact: 'Contact', faq: 'FAQ', features: 'Features', 'refund-cancellation': 'Refund & Cancellation', grievance: 'Grievance & privacy', '404': 'Page not found' };
 const content = { version: 1, pages: [{ id: 'global', name: 'Header, footer & steps (all pages)' }], fields: {}, sliders: {} };
 
 /* ---- slider ---- */
@@ -194,7 +194,7 @@ function tagRegion(el, scope, pageId, counters) {
 
 const pagesDir = path.join(root, 'templates/pages');
 // Bump a page's key prefix when its layout is restructured, so text saved for the old layout is not applied to new elements.
-const KEY_SCOPE = { home: 'home2', about: 'about2', contact: 'contact2', services: 'services2' };
+const KEY_SCOPE = { home: 'home2', about: 'about2', contact: 'contact2' };
 const counters = {};
 let globalDone = false;
 let afterDone = false;
