@@ -290,6 +290,7 @@ function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
   const [photo, setPhoto] = useState(null);
   const [busy, setBusy] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  const [loginViaOtp, setLoginViaOtp] = useState(false); // Email OTP login alternative
   const set = (k) => (v) => setF({ ...f, [k]: v });
   const isAssoc = f.role === 'helper';
   const openExternal = async (url, label) => {
@@ -323,8 +324,22 @@ function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
     try {
       setBusy(true);
 
-      // --- Login: email/mobile + password (same as web-client) ---
+      // --- Login: password OR Email OTP ---
       if (mode === 'login') {
+        if (loginViaOtp) {
+          const email = (f.email || f.loginId || '').trim().toLowerCase();
+          if (!email || !email.includes('@')) return notify('Enter the email address for your account.', true);
+          if (!otpSent) {
+            const d = await api('/auth/email/request', 'POST', { email, purpose: 'login' });
+            setOtpSent(true);
+            notify(d.message || 'Verification code sent. Check your email (and spam folder).');
+            return;
+          }
+          if (!/^\d{6}$/.test(otp)) return notify('Enter the 6-digit code sent to your email.', true);
+          const data = await api('/auth/email/verify', 'POST', { email, otp, purpose: 'login', role: f.role });
+          await finishLogin(data);
+          return;
+        }
         if (!f.loginId.trim()) return notify('Enter your registered email or mobile number.', true);
         if (!f.password || f.password.length < 8) return notify('Enter your password (at least 8 characters).', true);
         const data = await api('/auth/password/login', 'POST', {
@@ -387,7 +402,7 @@ function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
 
   const switchMode = (next) => {
     const m = next || (mode === 'login' ? 'register' : 'login');
-    setMode(m); setOtpSent(false); setOtp(''); setResetVerified(false); setResetToken('');
+    setMode(m); setOtpSent(false); setOtp(''); setResetVerified(false); setResetToken(''); setLoginViaOtp(false);
   };
   const webLayout = Platform.OS === 'web';
   return (
@@ -406,7 +421,7 @@ function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
           {!!reason&&<View style={s.authBox4}><Text style={s.authText8}>{reason}</Text></View>}
           <Text style={s.authText9}>{mode==='login'?'WELCOME BACK':mode==='reset'?'RESET PASSWORD':'GET STARTED'}</Text>
           <Text style={s.authText10}>{mode==='login'?'Sign in to your account':mode==='reset'?'Create a new password':'Create your account'}</Text>
-          <Text style={s.authText11}>{mode==='login'?'Choose your account type, then enter your email or mobile number and password.':mode==='reset'?'We will email a verification code so you can set a new password.':'Choose how you will use Care Associate and enter your details below.'}</Text>
+          <Text style={s.authText11}>{mode==='login'?'Choose your account type. Sign in with password or with an email verification code.':mode==='reset'?'We will email a verification code so you can set a new password.':'Choose how you will use Care Associate and enter your details below.'}</Text>
           <>
             {mode!=='reset'&&<>
               <Text style={s.authText12}>I AM USING CARE ASSOCIATE AS</Text>
@@ -433,11 +448,26 @@ function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
               )}
             </>}
             {mode==='login'&&<>
-              <Text style={s.authText13}>EMAIL OR MOBILE NUMBER</Text>
-              <Input placeholder="you@example.com or mobile number" autoCapitalize="none" autoCorrect={false} value={f.loginId} onChangeText={set('loginId')}/>
-              <Text style={s.authText13}>PASSWORD</Text>
-              <Input placeholder="Your password" secureTextEntry={!showPassword} autoCapitalize="none" autoCorrect={false} value={f.password} onChangeText={set('password')}/>
-              <Btn kind="alt" small title={showPassword?'Hide password':'Show password'} onPress={()=>setShowPassword(v=>!v)}/>
+              <View style={[s.chips,s.authView3,{marginBottom:8}]}>
+                <Chip label="Password" on={!loginViaOtp} onPress={()=>{setLoginViaOtp(false);setOtpSent(false);setOtp('');}}/>
+                <Chip label="Email code" on={loginViaOtp} onPress={()=>{setLoginViaOtp(true);setOtpSent(false);setOtp('');}}/>
+              </View>
+              {loginViaOtp ? (
+                <>
+                  <Text style={s.authText13}>EMAIL ADDRESS</Text>
+                  <Input placeholder="you@example.com" keyboardType="email-address" autoCapitalize="none" autoCorrect={false} value={f.email||f.loginId} onChangeText={(v)=>{set('email')(v);set('loginId')(v);}} editable={!otpSent}/>
+                  {otpSent && <><Text style={s.authText14}>EMAIL VERIFICATION CODE</Text><Input placeholder="Enter 6-digit code" keyboardType="number-pad" maxLength={6} value={otp} onChangeText={setOtp}/></>}
+                  <Text style={[s.muted,{marginTop:6}]}>We will send a one-time code to your registered email. No password needed.</Text>
+                </>
+              ) : (
+                <>
+                  <Text style={s.authText13}>EMAIL OR MOBILE NUMBER</Text>
+                  <Input placeholder="you@example.com or mobile number" autoCapitalize="none" autoCorrect={false} value={f.loginId} onChangeText={set('loginId')}/>
+                  <Text style={s.authText13}>PASSWORD</Text>
+                  <Input placeholder="Your password" secureTextEntry={!showPassword} autoCapitalize="none" autoCorrect={false} value={f.password} onChangeText={set('password')}/>
+                  <Btn kind="alt" small title={showPassword?'Hide password':'Show password'} onPress={()=>setShowPassword(v=>!v)}/>
+                </>
+              )}
             </>}
             {mode==='register'&&<>
               <Input placeholder="Full name" value={f.name} onChangeText={set('name')}/>
@@ -472,7 +502,7 @@ function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
             </>}
           </>
           <View style={s.authView4}>
-            <Btn title={busy?'Please wait...':mode==='login'?'Sign in':mode==='reset'?(resetVerified?'Update password':otpSent?'Verify email code':'Send password reset code'):(otpSent?'Verify & create account':'Send verification code')} disabled={busy} onPress={submit}/>
+            <Btn title={busy?'Please wait...':mode==='login'?(loginViaOtp?(otpSent?'Verify & sign in':'Send email code'):'Sign in'):mode==='reset'?(resetVerified?'Update password':otpSent?'Verify email code':'Send password reset code'):(otpSent?'Verify & create account':'Send verification code')} disabled={busy} onPress={submit}/>
             {mode==='login'&&<Btn kind="alt" title="Forgot password?" onPress={()=>switchMode('reset')}/>}
             <Btn kind="alt" title={otpSent&&mode!=='login'?'Use a different email':mode==='login'?'New here? Create an account':mode==='reset'?'Back to sign in':'Already registered? Sign in'} onPress={otpSent&&mode!=='login'?()=>{setOtpSent(false);setOtp('');setResetVerified(false);setResetToken('');}:()=>switchMode(mode==='login'?'register':'login')}/>
           </View>
@@ -1358,10 +1388,10 @@ function EmergencyCentre({ notify, user, openAuth }) {
         </View>
         {!TOKEN && !!openAuth && (
           <View style={s.card}>
-            <Text style={s.h2}>Optional next step</Text>
-            <Text style={s.muted}>Create an account with the same mobile number to track this request and book hospital help later. You do not need an account for Admin to process this request.</Text>
-            <Btn title="Create account" onPress={() => openAuth('register')} />
-            <Btn kind="alt" title="Back to emergency home" onPress={() => setPage('home')} />
+            <Text style={s.h2}>Track this request</Text>
+            <Text style={s.muted}>Create an account with the same mobile number so you can see status updates and history. Admin will still process this request without an account.</Text>
+            <Btn title="Create account with this number" onPress={() => openAuth('register')} />
+            <Btn kind="alt" title="Continue as guest" onPress={() => setPage('home')} />
           </View>
         )}
         {!!TOKEN && <Btn kind="alt" title="Back" onPress={() => setPage('home')} />}
