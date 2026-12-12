@@ -39,13 +39,13 @@ const SERVICES = [
 ];
 const svcOf = (id) => SERVICES.find((x) => x.id === id) || SERVICES[6];
 const SERVICE_DETAILS = {
-  queue: { title: 'Queue & Token Assistance', subtitle: 'Help with hospital queues and token counters.', when: 'Use when you only need a token / counter queue, not full-day help.', points: ['Token counter assistance', 'Queue updates', 'Family updates'], steps: ['Choose hospital and visit time', 'Add counter or department', 'Confirm your booking'] },
-  report: { title: 'Medical Reports Collection', subtitle: 'Help with collecting and submitting medical reports.', when: 'Use when reports are ready to collect or need to be submitted.', points: ['Collect reports', 'Submit reports', 'Share progress updates'], steps: ['Choose the collection centre', 'Add report details', 'Confirm your booking'] },
-  accompany: { title: 'Patient Accompaniment', subtitle: 'A companion for non-clinical tasks during a hospital visit.', when: 'Use when a patient needs a non-clinical companion at the hospital.', points: ['Find departments and counters', 'Registration assistance', 'Family coordination'], steps: ['Add patient details', 'Choose visit time', 'Meet your Care Associate'] },
-  medicine: { title: 'Medicine Assistance', subtitle: 'Help with pharmacy visits and medicine pickup.', when: 'Use for pharmacy queues and medicine pickup only.', points: ['Pharmacy pickup', 'Billing queue assistance', 'Medicine handover'], steps: ['Add pharmacy details', 'Keep the prescription ready', 'Confirm handover'] },
-  admission: { title: 'Admission & Discharge Support', subtitle: 'Help with admission and discharge counters.', when: 'Use on admission or discharge day for desk and document help.', points: ['Find the right desk', 'Document and queue assistance', 'Family updates'], steps: ['Choose the hospital', 'Select admission or discharge', 'Track your booking'] },
-  insurance: { title: 'Insurance & Ayushman Assistance', subtitle: 'Help with hospital insurance and scheme counters.', when: 'Use for help-desk visits for insurance / Ayushman paperwork.', points: ['Find the help desk', 'Organise your documents', 'Submission updates'], steps: ['Choose the hospital desk', 'Add document details', 'Track your booking'] },
-  other: { title: 'Custom Hospital Task', subtitle: 'Request help with another non-medical hospital task.', when: 'Use for any other non-medical hospital errand.', points: ['Hospital errands', 'Document assistance', 'Counter coordination'], steps: ['Describe the task', 'Choose hospital and time', 'Review and confirm'] },
+  queue: { title: 'Queue & Token Assistance', subtitle: 'Help with hospital queues and token counters.', when: 'Use when you only need a token / counter queue, not full-day help.', points: ['Token counter assistance', 'Queue updates', 'Family updates'], notIncluded: ['Clinical care or diagnosis', 'Jumping medical queues illegally', 'Doctor consultation'], steps: ['Choose hospital and visit time', 'Add counter or department', 'Confirm your booking'] },
+  report: { title: 'Medical Reports Collection', subtitle: 'Help with collecting and submitting medical reports.', when: 'Use when reports are ready to collect or need to be submitted.', points: ['Collect reports', 'Submit reports', 'Share progress updates'], notIncluded: ['Interpreting medical results', 'Lab testing', 'Clinical advice'], steps: ['Choose the collection centre', 'Add report details', 'Confirm your booking'] },
+  accompany: { title: 'Patient Accompaniment', subtitle: 'A companion for non-clinical tasks during a hospital visit.', when: 'Use when a patient needs a non-clinical companion at the hospital.', points: ['Find departments and counters', 'Registration assistance', 'Family coordination'], notIncluded: ['Nursing or clinical procedures', 'Medication decisions', 'Acting as a doctor'], steps: ['Add patient details', 'Choose visit time', 'Meet your Care Associate'] },
+  medicine: { title: 'Medicine Assistance', subtitle: 'Help with pharmacy visits and medicine pickup.', when: 'Use for pharmacy queues and medicine pickup only.', points: ['Pharmacy pickup', 'Billing queue assistance', 'Medicine handover'], notIncluded: ['Prescribing medicine', 'Changing prescriptions', 'Clinical counselling'], steps: ['Add pharmacy details', 'Keep the prescription ready', 'Confirm handover'] },
+  admission: { title: 'Admission & Discharge Support', subtitle: 'Help with admission and discharge counters.', when: 'Use on admission or discharge day for desk and document help.', points: ['Find the right desk', 'Document and queue assistance', 'Family updates'], notIncluded: ['Medical admission decisions', 'Nursing care', 'Billing disputes with hospital'], steps: ['Choose the hospital', 'Select admission or discharge', 'Track your booking'] },
+  insurance: { title: 'Insurance & Ayushman Assistance', subtitle: 'Help with hospital insurance and scheme counters.', when: 'Use for help-desk visits for insurance / Ayushman paperwork.', points: ['Find the help desk', 'Organise your documents', 'Submission updates'], notIncluded: ['Guaranteed claim approval', 'Legal representation', 'Changing policy terms'], steps: ['Choose the hospital desk', 'Add document details', 'Track your booking'] },
+  other: { title: 'Custom Hospital Task', subtitle: 'Request help with another non-medical hospital task.', when: 'Use for any other non-medical hospital errand.', points: ['Hospital errands', 'Document assistance', 'Counter coordination'], notIncluded: ['Clinical care', 'Emergency medical response', 'Legal advice'], steps: ['Describe the task', 'Choose hospital and time', 'Review and confirm'] },
 };
 const STATUS = { awaiting_payment: 'Payment pending', pending: 'Waiting for associate', accepted: 'Confirmed', on_the_way: 'Associate on the way', ongoing: 'In progress', completed: 'Completed', cancelled: 'Cancelled' };
 const UPI_RE = /^[a-zA-Z0-9.\-_]{2,256}@[a-zA-Z]{2,64}$/;
@@ -144,7 +144,7 @@ async function syncLocalBookingReminders(bookings) {
       if(booking.paymentStatus!=='paid'||!['pending','accepted','on_the_way'].includes(booking.status)) continue;
       const start=new Date(booking.startTime);
       if(!Number.isFinite(start.getTime())) continue;
-      for(const hours of [24,2]) {
+      for(const hours of [24, 2, 0.5]) {
         const at=new Date(start.getTime()-hours*60*60*1000);
         if(at.getTime()<=Date.now()+60000) continue;
         const key=String(booking._id)+':'+start.toISOString()+':'+hours;
@@ -157,7 +157,7 @@ async function syncLocalBookingReminders(bookings) {
     }
     for(const [key,item] of desired) if(!existing.has(key)) {
       await Notifications.scheduleNotificationAsync({
-        content:{title:'Upcoming hospital visit',body:(item.booking.hospital||'Your hospital visit')+' starts in '+item.hours+' hours.',data:{careBookingReminder:true,reminderKey:key,bookingId:String(item.booking._id)}},
+        content:{title:'Upcoming hospital visit',body:(item.booking.hospital||'Your hospital visit')+' starts in '+(item.hours < 1 ? Math.round(item.hours*60)+' minutes' : item.hours+' hours')+'.',data:{careBookingReminder:true,reminderKey:key,bookingId:String(item.booking._id)}},
         trigger:item.at,
       });
     }
@@ -600,8 +600,15 @@ function DocumentVault({ notify }) {
   const [category,setCategory]=useState('medical_report');
   const [selected,setSelected]=useState(null);
   const [busy,setBusy]=useState(false);
+  const [hasPaidBooking,setHasPaidBooking]=useState(null);
   const load=()=>api('/documents').then(d=>{setItems(d.items||[]);syncDocumentExpiryReminders(d.items||[]);}).catch(e=>notify(e.message,true));
-  useEffect(()=>{load();},[]);
+  useEffect(()=>{
+    load();
+    api('/bookings/mine').then((list)=>{
+      const arr = Array.isArray(list) ? list : (list && list.items) || [];
+      setHasPaidBooking(arr.some((b)=>b.paymentStatus==='paid' || ['accepted','on_the_way','ongoing','completed'].includes(b.status)));
+    }).catch(()=>setHasPaidBooking(true));
+  },[]);
   const upload=async()=>{
     if(!title.trim())return notify('Enter a document title',true);
     try{
@@ -617,6 +624,9 @@ function DocumentVault({ notify }) {
       {text:'Delete',style:'destructive',onPress:async()=>{try{await api('/documents/'+id,'DELETE');setSelected(null);load();notify('Document deleted');}catch(e){notify(e.message,true);}}}
     ]);
   };
+  if (hasPaidBooking === false) {
+    return <View style={s.card}><Text style={s.h2}>Private document vault</Text><Text style={s.muted}>Available after your first successful booking. Book hospital help once to unlock document storage.</Text></View>;
+  }
   return <View>
     <View style={[s.card,s.documentVaultBox]}><Text style={s.h2}>Private document vault</Text><Text style={s.muted}>Upload JPG or PNG files up to 5 MB.</Text></View>
     <View style={s.card}><Text style={s.h3}>Add a document</Text><Input placeholder="Document title" value={title} onChangeText={setTitle}/><Input placeholder="Expiry date (YYYY-MM-DD, optional)" value={expiryDate} onChangeText={setExpiryDate}/>
@@ -778,7 +788,18 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
     return { startTime: start.toISOString(), endTime: new Date(start.getTime() + (bookingType === 'token' ? 1 : hours) * 3600000).toISOString() };
   };
 
-  useEffect(()=>{let live=true;if(!f.city.trim()){setHospitalOptions([]);return ()=>{live=false;};}api('/hospitals?city='+encodeURIComponent(f.city.trim())).then(r=>{if(live)setHospitalOptions(r.items||[]);}).catch(()=>{if(live)setHospitalOptions([]);});return()=>{live=false;};},[f.city]);
+  const [cityAvailNote, setCityAvailNote] = useState('');
+  useEffect(()=>{let live=true;if(!f.city.trim()){setHospitalOptions([]);setCityAvailNote('');return ()=>{live=false;};}api('/hospitals?city='+encodeURIComponent(f.city.trim())).then(r=>{if(live)setHospitalOptions(r.items||[]);}).catch(()=>{if(live)setHospitalOptions([]);});
+    // Early availability: associates free in this city (next 24h window)
+    const start = new Date(); start.setMinutes(0,0,0);
+    const end = new Date(start.getTime() + 24*3600000);
+    const q = 'startTime='+encodeURIComponent(start.toISOString())+'&endTime='+encodeURIComponent(end.toISOString())+'&city='+encodeURIComponent(f.city.trim());
+    api('/availability?'+q).then((a)=>{
+      if(!live) return;
+      const n = Array.isArray(a) ? a.length : (a && a.length) || 0;
+      setCityAvailNote(n > 0 ? (n + ' associate' + (n>1?'s':'') + ' available in ' + f.city.trim() + ' (next 24h)') : ('No associates free in ' + f.city.trim() + ' right now — you can still request and wait for acceptance'));
+    }).catch(()=>{ if(live) setCityAvailNote(''); });
+    return()=>{live=false;};},[f.city]);
 
   useEffect(() => {
     if (!date || !validTime(time) || !f.city.trim()) { setPrice(null); setFree([]); return undefined; }
@@ -818,6 +839,7 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
             const result = await api('/payments/verify', 'POST', { orderId: orderID });
             if (result.paymentStatus === 'paid') {
               try { await AsyncStorage.setItem('ca_last_booking_place', JSON.stringify({ hospital: f.hospital, city: f.city })); } catch (e) {}
+              try { await AsyncStorage.setItem('ca_preferred_pay', 'upi'); } catch (e) {}
               const amount = Number((price && (price.total || price.baseAmount)) || 0) + (pickupDrop ? 500 : 0);
               setPaySuccess({
                 hospital: f.hospital,
@@ -927,6 +949,13 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
       </View>}
       {!!patientExperience?.savedHospitals?.length && <View style={s.chips}>{patientExperience.savedHospitals.map(h => <Chip key={h._id} label={h.name} on={f.hospital === h.name && f.city === h.city} onPress={() => setF(old => ({ ...old, hospital: h.name, city: h.city }))} />)}</View>}
       <Input placeholder="Address / City" value={f.city} onChangeText={set('city')} />
+      {!!cityAvailNote && <Text style={[s.muted, { marginBottom: 8 }]}>{cityAvailNote}</Text>}
+      {!!price && (
+        <View style={{ backgroundColor: '#EDE9FE', borderRadius: 10, padding: 10, marginBottom: 8 }}>
+          <Text style={{ fontWeight: '700', color: C.p }}>Live estimate: ₹{Number(price.total || 0) + (pickupDrop ? 500 : 0)}</Text>
+          <Text style={s.muted}>Updates as you change hours / time. Final charge after visit if hours change with consent.</Text>
+        </View>
+      )}
       <Input placeholder="Anything we should know? (doctor, department, reports...)" multiline value={f.details} onChangeText={set('details')} />
       <View style={[s.card,s.newBookingView2]}><View style={s.rowBetween}><View style={s.newBookingView3}><Text style={s.newBookingText5}>Pickup & Drop service</Text><Text style={s.muted}>Travel expenses will be borne by you. We will provide a Care Associate to assist you with pickup and drop for your hospital visit. Fixed service charge: ₹500. Includes 2 hours of assistance; you can add more hours below.</Text></View><Switch value={pickupDrop} onValueChange={(on)=>{setPickupDrop(on);if(on){setBookingType('hourly');setHours((h)=>Math.max(2,h));}}} trackColor={{true:C.p}} /></View></View>
       <Text style={s.sec}>2. Booking for</Text>
@@ -1033,6 +1062,7 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
         {!!date && !!f.hospital.trim() && (
           <View style={[s.card, { borderColor: C.p, borderWidth: 1 }]}>
             <Text style={s.h2}>Booking summary</Text>
+            <Text style={s.muted}>Preferred checkout on this device: UPI (saved after first successful pay).</Text>
             <Text style={s.supportCardText}>{svcOf(f.service).label}{bookingType === 'token' ? ' • Token' : ` • ${hours} hr`}</Text>
             <Text>{f.hospital}, {f.city}</Text>
             <Text style={s.muted}>{fmtDay(date)} • {time}</Text>
@@ -1081,6 +1111,21 @@ function ServiceDetail({ serviceId, onBack, onContinue }) {
           <Text style={s.serviceDetailText3}>{point}</Text>
         </View>
       ))}
+      {!!(detail.notIncluded && detail.notIncluded.length) && (
+        <>
+          <Text style={s.h3}>Not included</Text>
+          {detail.notIncluded.map((point) => (
+            <View key={point} style={[s.card, s.authRow2]}>
+              <Text style={[s.newBookingText16, { color: '#B45309' }]}>×</Text>
+              <Text style={s.serviceDetailText3}>{point}</Text>
+            </View>
+          ))}
+        </>
+      )}
+      <View style={s.card}>
+        <Text style={s.h3}>About the final charge</Text>
+        <Text style={s.muted}>Estimated price is shown before pay. Final charge is confirmed after the visit if hours change with your consent. Refunds follow the cancellation rules on the booking screen.</Text>
+      </View>
       <Text style={s.h3}>How it works</Text>
       <View style={s.card}>
         {detail.steps.map((step, i) => (
@@ -1200,6 +1245,12 @@ function MyBookings({ notify, isAssoc, tick, onRepeat }) {
           <Btn kind="alt" title="View booking details ›" onPress={()=>setSelectedBooking(b)}/>
           {!isAssoc && b.paymentStatus === 'paid' && <Btn kind="light" title="Book this service again" onPress={() => onRepeat?.(b)} />}
           {!isAssoc && b.status === 'completed' && !b.reviewSubmittedAt && <View style={s.card}><Text style={s.supportCardText}>Rate your Care Associate</Text><Input placeholder="Rating 1–5 (default 5)" keyboardType="number-pad" value={String(reviewRatings[b._id]||'')} onChangeText={v=>setReviewRatings(old=>({...old,[b._id]:v}))}/><Input placeholder="Feedback (optional)" value={reviewComments[b._id]||''} onChangeText={v=>setReviewComments(old=>({...old,[b._id]:v}))}/><Btn title="Submit review" onPress={()=>submitReview(b._id)}/></View>}
+          {!isAssoc && ['pending','accepted','on_the_way','ongoing'].includes(b.status) && (
+            <Btn kind="alt" title="Share status with family" onPress={() => {
+              const msg = 'Care Associate booking update\nHospital: ' + (b.hospital||'') + '\nStatus: ' + (STATUS[b.status]||b.status) + '\nWhen: ' + fmt(b.startTime) + '\nTrack in app: https://careassociate.in/booking/' + b._id;
+              Share.share({ message: msg, title: 'Booking status' }).catch(() => {});
+            }} />
+          )}
           {!isAssoc && b.helper?._id && <Btn kind="alt" title="Toggle favourite Care Associate" onPress={() => api('/patient/favourites/' + b.helper._id, 'POST').then(r => notify(r.favourite ? 'Added to favourites' : 'Removed from favourites')).catch(e => notify(e.message, true))} />}
           {!isAssoc && ['pending', 'accepted', 'on_the_way'].includes(b.status) && (
             cancelFor === b._id ? (
@@ -1213,13 +1264,27 @@ function MyBookings({ notify, isAssoc, tick, onRepeat }) {
           )}
           {isAssoc && b.status === 'accepted' && <Btn kind="alt" title="I am on the way" onPress={()=>markOnTheWay(b._id)}/>}
           {isAssoc && ['accepted', 'on_the_way', 'ongoing'].includes(b.status) && (
-            <View style={[s.rowBetween, s.dutyBox]}>
-              <View style={s.myBookingsView}>
-                <Text style={s.supportCardText}>{b.status === 'ongoing' ? 'On duty' : b.status === 'on_the_way' ? 'On the way' : 'Off duty'}</Text>
-                <Text style={s.muted}>{b.status === 'ongoing' ? 'Switch off when the work is finished' : 'Switch on when you join the patient'}</Text>
+            <>
+              <View style={{ flexDirection: 'row', gap: 8, marginBottom: 8 }}>
+                <View style={{ flex: 1 }}>
+                  <Btn kind="alt" title="Navigate" onPress={() => Linking.openURL('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent([b.hospital, b.city].filter(Boolean).join(', '))).catch(() => notify('Could not open Maps', true))} />
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Btn title="Call patient" onPress={() => {
+                    const phone = b.patientPhone || b.patient?.phone || b.contactPhone;
+                    if (!phone) return notify('Patient phone not shared yet for this status.', true);
+                    Linking.openURL('tel:' + phone).catch(() => notify('Could not start call', true));
+                  }} />
+                </View>
               </View>
-              <Switch value={b.status === 'ongoing'} onValueChange={(v) => toggleDuty(b, v)} trackColor={{ true: C.p }} />
-            </View>
+              <View style={[s.rowBetween, s.dutyBox]}>
+                <View style={s.myBookingsView}>
+                  <Text style={s.supportCardText}>{b.status === 'ongoing' ? 'On duty' : b.status === 'on_the_way' ? 'On the way' : 'Off duty'}</Text>
+                  <Text style={s.muted}>{b.status === 'ongoing' ? 'Switch off when the work is finished' : 'Switch on when you join the patient'}</Text>
+                </View>
+                <Switch value={b.status === 'ongoing'} onValueChange={(v) => toggleDuty(b, v)} trackColor={{ true: C.p }} />
+              </View>
+            </>
           )}
           <BookingTools booking={b} isAssoc={isAssoc} api={api} apiUrl={API_URL} notify={notify} />
         </BookingCard>
@@ -1339,16 +1404,37 @@ function Associate({ user, setUser, notify, tab, onLogout }) {
   const [jobSearch, setJobSearch] = useState('');
   const [selectedJob, setSelectedJob] = useState(null);
   const [jobsLoading, setJobsLoading] = useState(false);
+  const [todayEarn, setTodayEarn] = useState(null);
   const load = () => {
     setJobsLoading(true);
     Promise.all([
-      api('/bookings/open').then(setOpen).catch((e) => notify(e.message, true)),
+      api('/bookings/open').then(async (items) => {
+        setOpen(items);
+        try { await AsyncStorage.setItem('ca_open_jobs_cache', JSON.stringify({ at: Date.now(), items })); } catch (e) {}
+      }).catch(async (e) => {
+        notify(e.message, true);
+        try {
+          const raw = await AsyncStorage.getItem('ca_open_jobs_cache');
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.items)) {
+              setOpen(parsed.items);
+              notify('Showing cached jobs (offline). Pull refresh when network returns.');
+            }
+          }
+        } catch (err) {}
+      }),
       api('/bookings/mine').then(setMine).catch(() => {}),
+      api('/helper/earnings').then((e) => {
+        const today = (e && (e.todayNet ?? e.today ?? e.earnedToday)) ;
+        setTodayEarn(today != null ? today : (e && e.net != null ? e.net : null));
+      }).catch(() => setTodayEarn(null)),
     ]).finally(() => setJobsLoading(false));
   };
   useEffect(() => { setSelectedJob(null); load(); }, [tab]);
   const toggleAvail = (v) => api('/me/available', 'POST', { available: v }).then(setUser).catch((e) => notify(e.message, true));
   const toggleLeave = (d) => api('/me/leave', 'POST', { date: d }).then(setUser).catch((e) => notify(e.message, true));
+  const mapsUrl = (b) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent([b.hospital, b.city].filter(Boolean).join(', '));
   const accept = (id) => api(`/bookings/${id}/accept`, 'POST').then(() => { setSelectedJob(null); notify('Job accepted.'); load(); }).catch((e) => notify(e.message, true));
 
   if (tab === 'training') return <TrainingCentre notify={notify} />;
@@ -1362,6 +1448,7 @@ function Associate({ user, setUser, notify, tab, onLogout }) {
         <Text style={s.muted}>Review the schedule, location and patient instructions before accepting.</Text>
       </View>
       <BookingCard b={selectedJob} isAssoc />
+      <Btn kind="alt" title="Open hospital in Maps" onPress={() => Linking.openURL(mapsUrl(selectedJob)).catch(() => notify('Could not open Maps', true))} />
       <View style={s.card}>
         <Text style={s.h3}>Before you accept</Text>
         <Text style={s.muted}>• Confirm that you can reach the hospital at the scheduled time.</Text>
@@ -1402,6 +1489,19 @@ function Associate({ user, setUser, notify, tab, onLogout }) {
         </View>
         <Switch value={user.available} onValueChange={toggleAvail} trackColor={{ true: C.p }} />
       </View>
+      {todayEarn != null && (
+        <View style={[s.card, { borderColor: C.p, borderWidth: 1 }]}>
+          <Text style={s.h3}>Earnings snapshot</Text>
+          <Text style={s.price}>₹{todayEarn}</Text>
+          <Text style={s.muted}>From helper earnings view. Open Earnings tab for full breakdown.</Text>
+        </View>
+      )}
+      {!user.trainingComplete && user.role === 'helper' && (
+        <View style={s.card}>
+          <Text style={s.h3}>Training lock</Text>
+          <Text style={s.muted}>Complete required training modules to unlock more jobs. Open Training from the menu and finish remaining quizzes.</Text>
+        </View>
+      )}
       <View style={s.rowBetween}>
         <Text style={s.h3}>Available jobs</Text>
         <Text style={s.muted}>{open.length} found</Text>
@@ -1412,6 +1512,7 @@ function Associate({ user, setUser, notify, tab, onLogout }) {
       {open.filter((b) => [b.hospital, b.city, b.service, b.details].filter(Boolean).join(' ').toLowerCase().includes(jobSearch.trim().toLowerCase())).map((b) => (
         <BookingCard key={b._id} b={b} isAssoc>
           <Btn kind="alt" title="View job details ›" onPress={() => setSelectedJob(b)} />
+          <Btn kind="alt" title="Hospital map" onPress={() => Linking.openURL(mapsUrl(b)).catch(() => notify('Could not open Maps', true))} />
           <Btn title="Quick accept" disabled={!user.verified || !user.available} onPress={() => accept(b._id)} />
         </BookingCard>
       ))}
@@ -1687,6 +1788,9 @@ function EmergencyCentre({ notify, user, openAuth }) {
         {form.requestType === 'ambulance' && (
           <>
             <Input placeholder="Pickup address * (area & landmark)" value={form.pickupAddress} onChangeText={(v) => setForm({ ...form, pickupAddress: v })} />
+            {!!form.pickupAddress.trim() && (
+              <Btn kind="alt" small title="Preview pickup on Maps" onPress={() => Linking.openURL('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(form.pickupAddress + ' ' + form.city)).catch(() => notify('Could not open Maps', true))} />
+            )}
             <Input placeholder="Drop address * (hospital / destination)" value={form.dropAddress} onChangeText={(v) => setForm({ ...form, dropAddress: v })} />
           </>
         )}

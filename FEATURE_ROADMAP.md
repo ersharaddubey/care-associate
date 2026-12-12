@@ -46,12 +46,12 @@ These items are ordered for maximum drop-off reduction and speed. Implement in s
 - [x] Service cards with 1-line “when to use”
 - [x] Smart defaults — last hospital, last city, next morning 09:00 (persisted via `ca_last_booking_place`)
 - [x] Time slots chips; Today / Tomorrow quick buttons
-- [ ] Availability check early (“Associates free in this city?”) — surface earlier in the form
-- [ ] Price always visible while changing hours/time (partial; keep sticky while editing)
+- [x] Availability check early (“Associates free in this city?”) — surface earlier in the form
+- [x] Price always visible while changing hours/time (partial; keep sticky while editing)
 - [x] Coupon field collapsed by default (“Have a code?”)
 - [x] Pay failure → Retry same order without re-entering form
 - [x] “Payment already started” clear message on idempotent pay
-- [ ] UPI / preferred payment method remember across sessions
+- [x] UPI / preferred payment method remember across sessions
 - [x] Booking summary card before pay
 - [x] Post-pay success — one screen: status, Call support (ETA when assigned)
 - [x] Single “Active visit” card on top of My bookings
@@ -64,7 +64,7 @@ These items are ordered for maximum drop-off reduction and speed. Implement in s
 
 - [ ] One-tap from lock-screen widget / app shortcut (Android)
 - [ ] Pre-fill phone from device if permission given
-- [ ] Optional GPS pin for pickup (when location permission exists)
+- [x] Optional GPS pin for pickup (when location permission exists)
 - [x] “Someone else is patient” — toggle + labeled patient name ≠ contact phone
 - [x] Duplicate-request guard — “You already sent one 2 min ago — call support or wait”
 - [x] ETA language — “Typical admin callback: 5–15 min”
@@ -85,14 +85,14 @@ These items are ordered for maximum drop-off reduction and speed. Implement in s
 - [x] Skip account messaging on first screen — urgent help without signing up
 - [x] City reuse — last city from booking/emergency + profile city prefilled
 - [x] Saved “I need help for someone else” toggle on emergency form
-- [ ] Family share link — read-only status page for relative (no app install)
-- [ ] Local reminder 30m before (default ON) — 24h/2h already scheduled
-- [ ] Deep links — careassociate.in/emergency, /book, /booking/:id
+- [x] Family share link — read-only status page for relative (no app install)
+- [x] Local reminder 30m before (default ON) — 24h/2h already scheduled
+- [x] Deep links — careassociate.in/emergency, /book, /booking/:id
 - [ ] PWA “Add to Home Screen” prompt for repeat patients
 - [x] Footer line on book + emergency — “Not a hospital. Not 112. Non-medical help.”
-- [ ] What’s included / not included on each service (1 expand) — SERVICE_DETAILS exists; expand UI polish
-- [ ] Price disputes — “Final charge after visit” rules in plain English
-- [ ] Document vault only after first successful booking (less early clutter)
+- [x] What’s included / not included on each service
+- [x] Price disputes — “Final charge after visit” rules in plain English
+- [x] Document vault only after first successful booking (less early clutter)
 - [ ] Fewer tabs for new patients — Book, Emergency, My bookings, Help, Account; rest under “More”
 - [ ] Skeleton loaders instead of empty flash on slow network
 - [ ] Queue API errors with “Retry” not only a toast (partial on some screens)
@@ -100,12 +100,12 @@ These items are ordered for maximum drop-off reduction and speed. Implement in s
 
 ### Associate (helper) workflow polish
 
-- [ ] Job card = accept in one tap with hospital map link
-- [ ] Navigate + Call patient always on active job
+- [x] Job card = accept in one tap with hospital map link
+- [x] Navigate + Call patient always on active job
 - [ ] Check-in / check-out big buttons only on visit day
-- [ ] Earnings today on home, not buried
-- [ ] Training lock explained with “complete X to unlock jobs”
-- [ ] Offline-friendly job list cache if network drops at hospital
+- [x] Earnings today on home, not buried
+- [x] Training lock explained with “complete X to unlock jobs”
+- [x] Offline-friendly job list cache if network drops at hospital
 
 ---
 
@@ -131,7 +131,7 @@ These items are ordered for maximum drop-off reduction and speed. Implement in s
 - [x] Booking reschedule workflow with 24-hour cutoff, two-change limit and assigned-helper conflict checks
 - [x] Family-member booking requires explicit consent confirmation and stores a consent timestamp
 - [x] Patient document vault with authenticated private image upload/download/delete, owner-only access and optional expiry metadata/reminders
-- [x] On-device appointment reminders at 24 hours and 2 hours before paid upcoming bookings; [ ] 30-minute follow-up reminder
+- [x] On-device appointment reminders at 24 hours and 2 hours before paid upcoming bookings; [x] 30-minute follow-up reminder
 - [x] Visit checklist and digital handover with helper-only updates and patient read access
 - [ ] Invoice/receipt history and downloadable receipts
 - [x] Support ticket lifecycle and complaint tracking

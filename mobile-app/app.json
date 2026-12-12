@@ -22,6 +22,36 @@
         "android.permission.ACCESS_BACKGROUND_LOCATION",
         "android.permission.ACCESS_COARSE_LOCATION",
         "android.permission.ACCESS_FINE_LOCATION"
+      ],
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "scheme": "https",
+              "host": "careassociate.in",
+              "pathPrefix": "/emergency"
+            },
+            {
+              "scheme": "https",
+              "host": "careassociate.in",
+              "pathPrefix": "/book"
+            },
+            {
+              "scheme": "https",
+              "host": "careassociate.in",
+              "pathPrefix": "/booking"
+            },
+            {
+              "scheme": "careassociate"
+            }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
+        }
       ]
     },
     "web": {
@@ -57,6 +87,7 @@
         "projectId": "f2d006a0-1321-427b-a1a1-69ed36588438"
       }
     },
-    "owner": "care-associate"
+    "owner": "care-associate",
+    "scheme": "careassociate"
   }
 }
