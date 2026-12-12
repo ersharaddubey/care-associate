@@ -74,9 +74,11 @@ function mountPhase5Routes(app,auth){
   const message=requestType==='ambulance'?`${patientName} requested an ambulance in ${city}. Please call ${contactPhone} to confirm.`:`${patientName} needs assistance at ${hospital}, ${city}`;
   await Promise.all(admins.map(a=>sendPushToUser(a._id,title,message,{emergencyRequestId:String(request._id),screen:'admin-emergency'}).catch(()=>{})));
   const notice=requestType==='ambulance'
-    ?'Request sent to Admin. We will call you to verify pickup, drop and availability. Not confirmed until Admin confirms. For a medical emergency in India, call 112.'
-    :'Request sent to Care Associate administrators. This is not an emergency dispatch service. For immediate danger in India, call 112.';
-  res.status(201).json({request:{_id:request._id,status:request.status,requestType:request.requestType,patientName:request.patientName,contactPhone:request.contactPhone,city:request.city,createdAt:request.createdAt,isGuest:!!isGuest},notice});
+    ?'Request sent to Admin. Typical callback: 5–15 min. Not confirmed until Admin confirms. Status emails go to your registered email when available. For a medical emergency in India, call 112.'
+    :'Request sent to administrators. Typical callback: 5–15 min. Status emails go to your registered email when available. For immediate danger in India, call 112.';
+  // Email status notice (no SMS) — only if we can resolve a verified email
+  const emailResult = await sendEmergencyStatusEmail(request, 'pending').catch(() => ({ sent: false }));
+  res.status(201).json({request:{_id:request._id,status:request.status,requestType:request.requestType,patientName:request.patientName,contactPhone:request.contactPhone,city:request.city,createdAt:request.createdAt,isGuest:!!isGuest},notice,emailNotice:emailResult});
  }
 
  // Authenticated patient emergency request
