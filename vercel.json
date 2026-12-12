@@ -1,6 +1,6 @@
 {
   "buildCommand": "bash client/build.sh",
-  "outputDirectory": "dist",
+  "outputDirectory": "client/dist",
   "redirects": [
     {
       "source": "/app",
