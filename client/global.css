@@ -2346,6 +2346,7 @@ button,input,textarea,select{font:inherit}
 .sitefoot .ft-col a:hover{text-decoration:underline}
 .sitefoot .footer-company{align-self:stretch;margin-top:6px}
 .sitefoot .footer-company p{max-width:none;margin:0;padding:14px 0 0;border-top:1px solid rgba(195,214,226,.22);font-size:.84rem;line-height:1.65}
+.sitefoot .footer-company p:first-child{padding-top:0;border-top:0}
 .sitefoot .footer-company p+p{margin-top:14px}
 .sitefoot .footer-company b{margin-bottom:8px}
 .sitefoot .ft-copy{display:block;margin-top:10px;padding-top:10px;border-top:1px solid rgba(195,214,226,.22);font-size:.8rem}
@@ -2359,7 +2360,7 @@ button,input,textarea,select{font:inherit}
 .sitefoot .ft-wordmark svg{display:block;width:100%;height:auto}
 .sitefoot .ft-wordmark text{font-family:inherit;font-size:140px;font-weight:800;fill:rgba(255,255,255,.07);stroke:rgba(255,255,255,.14);stroke-width:1}
 @media(max-width:900px){.sitefoot .ft-strip{grid-template-columns:1fr;gap:12px}.sitefoot .ft-strip a{justify-content:flex-start;min-height:74px}}
-@media(max-width:640px){.sitefoot .ft-top{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}.sitefoot .ft-col{padding:18px}.sitefoot .ft-col[aria-label="About"]{order:1;grid-column:1/-1}.sitefoot .ft-col a{padding:6px 0}}
+@media(max-width:640px){.sitefoot .ft-top{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}.sitefoot .ft-col{padding:18px}.sitefoot .ft-office{order:1;grid-column:1/-1}.sitefoot .ft-col a{padding:6px 0}}
 
 /* Logo: icon only (brand name text removed) */
 .logo.logo--icon{gap:0;line-height:0}
