@@ -13,13 +13,23 @@
       "permanent": true
     },
     {
+      "source": "/services",
+      "destination": "/#services",
+      "permanent": true
+    },
+    {
+      "source": "/services/:path*",
+      "destination": "/#services",
+      "permanent": true
+    },
+    {
       "source": "/features",
-      "destination": "/services/",
+      "destination": "/#services",
       "permanent": false
     },
     {
       "source": "/features/:path*",
-      "destination": "/services/",
+      "destination": "/#services",
       "permanent": false
     },
     {
