@@ -32,3 +32,5 @@ Donate / rewards / referrals / foundation / community-support / features pages (
 - `server/tabs.js`, `eligibility.js`, `adminRoles.js`, `adminTools.js` are loaded with `optionalRequire` in `server/index.js` but are not in the repo.
 - `docs/UPDATE_NOTES.md` still lists items that point to files that do not exist (`server/tabs.js`, `associate-tools.jsx`).
 - Workflows: `mobile-app-check.yml` was merged into `mobile-check.yml`; server tests run only in `server-check.yml`.
+
+> Dec 2026: the `_deferred` templates, `partials/features.html`, the sponsor popup and the dashboard Rewards/Referrals/Donate pages were deleted. Restore them from git history if those features return.

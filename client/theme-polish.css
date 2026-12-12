@@ -430,3 +430,10 @@ body.ca-auth-page .sitefoot { display: none !important; }
   .ge-more-grid { grid-template-columns: minmax(0, 1fr); }
   .hero-solo .actions .btn { width: auto; flex: 1; justify-content: center; }
 }
+
+/* Home photo strip */
+.photo-row{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.photo-row figure{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line,#e2e8f0);background:#fff}
+.photo-row img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.photo-row figcaption{padding:10px 14px;font-weight:600;font-size:.95rem}
+@media (max-width:720px){.photo-row{grid-template-columns:minmax(0,1fr)}}
