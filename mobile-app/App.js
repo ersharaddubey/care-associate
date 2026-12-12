@@ -984,6 +984,23 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
   // after a guest logs in, finish the booking they started
   useEffect(() => { if (resume) book(); }, [resume]);
 
+  const [lastBooking, setLastBooking] = useState(null);
+  useEffect(() => {
+    let live = true;
+    setLastBooking(null);
+    if (user?.role === 'patient') api('/bookings/mine').then(rows => {
+      const paid = rows.filter(b => b.paymentStatus === 'paid').sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+      if (live) setLastBooking(paid[0] || null);
+    }).catch(() => {});
+    return () => { live = false; };
+  }, [user?.phone, user?.email]);
+
+  const bookAgain = () => {
+    setF(old => ({ ...old, service: lastBooking.service || 'queue', hospital: lastBooking.hospital || '', city: lastBooking.city || old.city, details: lastBooking.details || '' }));
+    setDate(''); setPick('any');
+    notify('Details filled in. Choose a new date and time.');
+  };
+
   return (
     <View>
       <View style={[s.card,s.newBookingBox]}>
@@ -995,13 +1012,17 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
         <Text style={s.h2}>What do you need?</Text>
         <Text style={s.muted}>You can request urgent help without signing up.</Text>
         <View style={{ height: 10 }} />
-        <Btn title="Book hospital help" onPress={() => {}} />
-        <View style={{ height: 8 }} />
         <Btn kind="danger" title="Ambulance / urgent" onPress={() => onOpenEmergency ? onOpenEmergency() : notify('Open the Emergency tab from the menu', true)} />
         <View style={{ height: 6 }} />
         <Btn kind="alt" title="Call 112 now" onPress={() => Linking.openURL('tel:112').catch(() => notify('Call 112 from your phone', true))} />
         <DisclaimerLine />
       </View>
+
+      {!!lastBooking && <View style={s.card}>
+        <Text style={s.h2}>Book again</Text>
+        <Text style={s.muted}>{svcOf(lastBooking.service).label} at {lastBooking.hospital}, {lastBooking.city}</Text>
+        <Btn kind="light" title="Use these details" onPress={bookAgain} />
+      </View>}
 
       <Text style={s.sec}>1. Book hospital help — what do you need?</Text>
       <View style={s.svcGrid}>
@@ -1014,12 +1035,15 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
       {!!SERVICE_DETAILS[f.service]?.when && <Text style={s.muted}>{SERVICE_DETAILS[f.service].when}</Text>}
 
       <Text style={s.sec}>2. Which hospital?</Text>
-      <Input placeholder="Hospital name" value={f.hospital} onChangeText={set('hospital')} />
+      <Input placeholder="Type to search or enter hospital name" value={f.hospital} onChangeText={value => { set('hospital')(value); setHospitalListOpen(!!value.trim()); }} />
       {!!hospitalOptions.length && <View style={s.newBookingView}>
         <TouchableOpacity onPress={()=>setHospitalListOpen(open=>!open)} style={[s.card,s.newBookingTouchRow]}>
           <Text style={s.newBookingText3}>Choose a covered hospital ({hospitalOptions.length})</Text><Text style={s.newBookingText4}>{hospitalListOpen?'⌃':'⌄'}</Text>
         </TouchableOpacity>
-        {hospitalListOpen && <View style={s.chips}>{hospitalOptions.map(h => <Chip key={h.name} label={h.name} on={f.hospital.toLowerCase()===h.name.toLowerCase()} onPress={()=>{setF(old=>({...old,hospital:h.name,city:h.city}));setHospitalListOpen(false);}}/>)}</View>}
+        {hospitalListOpen && <View style={s.chips}>{hospitalOptions.filter(h => {
+          const q = f.hospital.trim().toLowerCase();
+          return !q || hospitalOptions.some(x => x.name.toLowerCase() === q) || h.name.toLowerCase().includes(q);
+        }).map(h => <Chip key={h.name} label={h.name} on={f.hospital.toLowerCase()===h.name.toLowerCase()} onPress={()=>{setF(old=>({...old,hospital:h.name,city:h.city}));setHospitalListOpen(false);}}/>)}</View>}
       </View>}
       {!!patientExperience?.savedHospitals?.length && <View style={s.chips}>{patientExperience.savedHospitals.map(h => <Chip key={h._id} label={h.name} on={f.hospital === h.name && f.city === h.city} onPress={() => setF(old => ({ ...old, hospital: h.name, city: h.city }))} />)}</View>}
       <Input placeholder="Address / City" value={f.city} onChangeText={set('city')} />
@@ -1128,7 +1152,8 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
           </>}
         </View>
         <View style={s.card}>
-          {!price ? <Text style={s.muted}>Calculating price…</Text> : bookingType === 'token' ? <Text style={s.muted}>Token booking • No duration • ₹250 fixed</Text> : <Text style={s.muted}>{price.totalHours} hours • Day ₹150/hr • Night ₹200/hr</Text>}
+          {!price ? <Text style={s.muted}>Calculating price…</Text> : bookingType === 'token' ? <Text style={s.muted}>Token booking • No duration • ₹250 fixed</Text> : <Text style={s.muted}>{price.totalHours} hours • Day ₹150/hr • Night (8 PM to 6 AM) ₹200/hr</Text>}
+          <Text style={s.muted}>Need only a queue token? Choose a token booking. Need someone to stay with you? Book by the hour. Refunds for cancelled paid bookings go through support.</Text>
           {!!price && <Text style={s.price}>Base price (before any valid coupon): ₹{price.baseAmount ?? price.total}</Text>}
           {pickupDrop&&<Text style={s.muted}>Pickup & Drop service charge: +₹500 (travel expenses are yours)</Text>}
           {!!price&&<Text style={s.price}>Estimated total before discounts: ₹{Number(price.total||0)+(pickupDrop?500:0)}</Text>}
@@ -1148,6 +1173,7 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
           <View style={s.card}>
             <Text style={s.muted}>{lastPayError}</Text>
             <Btn title={payBusy ? 'Retrying…' : 'Retry same order'} disabled={payBusy || !f.hospital.trim()} onPress={book} />
+            <Btn kind="alt" title="Call support" onPress={() => Linking.openURL('tel:' + SUPPORT_PHONES[0]).catch(() => notify('Call ' + SUPPORT_PHONES[0], true))} />
           </View>
         )}
         <View style={s.card}>
@@ -1271,7 +1297,7 @@ function MyBookings({ notify, isAssoc, tick, onRepeat }) {
       load();
     } catch (e) { notify(e.message, true); load(); }
   };
-  const markOnTheWay = id => api(`/bookings/${id}/on-the-way`,'POST').then(()=>{notify('Patient ko bataya: aap raste mein hain');load();}).catch(e=>notify(e.message,true));
+  const markOnTheWay = id => api(`/bookings/${id}/on-the-way`,'POST').then(()=>{notify('The patient has been told you are on the way');load();}).catch(e=>notify(e.message,true));
   const submitReview = id => api(`/bookings/${id}/review`,'POST',{rating:Number(reviewRatings[id]||5),comment:reviewComments[id]||''}).then(()=>{notify('Review submitted');load();}).catch(e=>notify(e.message,true));
   const toggleDuty = (b, on) => {
     if (on) return act(b._id, 'start');
