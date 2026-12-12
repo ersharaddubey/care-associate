@@ -239,7 +239,8 @@
       const signedIn = !!localStorage.getItem('ca_web_token') && !!user;
       document.querySelectorAll('[data-guest-only]').forEach((el) => { el.hidden = signedIn; });
       document.querySelectorAll('[data-user-only]').forEach((el) => {
-        el.hidden = !signedIn;
+        // The public header never shows an admin entry; admins open /admin/ directly.
+        el.hidden = !signedIn || user.role === 'admin';
         if (signedIn) el.textContent = user.name ? user.name : 'My dashboard';
         else if (el.dataset.defaultLabel) el.textContent = el.dataset.defaultLabel;
       });
