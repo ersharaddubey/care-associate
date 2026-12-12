@@ -11,6 +11,76 @@
       "source": "/app/:path*",
       "destination": "/dashboard/:path*",
       "permanent": true
+    },
+    {
+      "source": "/features",
+      "destination": "/services/",
+      "permanent": false
+    },
+    {
+      "source": "/features/:path*",
+      "destination": "/services/",
+      "permanent": false
+    },
+    {
+      "source": "/donate",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/foundation",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/rewards",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/referrals",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/community-support",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/company",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/donate/:path*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/foundation/:path*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/rewards/:path*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/referrals/:path*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/community-support/:path*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/company/:path*",
+      "destination": "/",
+      "permanent": false
     }
   ],
   "rewrites": [

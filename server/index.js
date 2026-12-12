@@ -257,7 +257,8 @@ require('./training').mountTrainingRoutes(app, auth);
 require('./support').mountSupportRoutes(app, auth);
 require('./operations').mountOperationsRoutes(app, auth);
 { const adminTools = optionalRequire('./adminTools', null); if (adminTools) adminTools.mountAdminTools(app, auth); }
-require('./company').mountCompanyRoutes(app);
+// Company panel is deferred until website booking is stable. Set ENABLE_COMPANY_PANEL=1 to turn it back on.
+if (process.env.ENABLE_COMPANY_PANEL === '1') require('./company').mountCompanyRoutes(app);
 require('./cms').mountCmsRoutes(app, auth); // website content editor (/admin)
 
 // ---------- Date helpers ----------
@@ -303,7 +304,8 @@ async function freeAssociates(city, start, end, hospitalName) {
 
 // ---------- Auth ----------
 mountEmailAuthRoutes(app, { sign, pub });
-mountPhoneAuthRoutes(app, { sign, pub, rateLimit, wrap });
+// Email OTP is the single login method. Firebase phone OTP stays off unless ENABLE_PHONE_OTP=1.
+if (process.env.ENABLE_PHONE_OTP === '1') mountPhoneAuthRoutes(app, { sign, pub, rateLimit, wrap });
 app.post('/api/auth/register', wrap(async (req, res) => {
   throw new Error('Password registration is disabled. Use email verification instead.');
 }));

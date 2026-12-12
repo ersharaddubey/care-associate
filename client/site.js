@@ -129,12 +129,6 @@
       couponApply.addEventListener('click', applyCoupon);
       couponInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); applyCoupon(); } });
       couponInput.addEventListener('input', () => { if (coupon && couponInput.value.trim().toUpperCase() !== coupon.code) { coupon = null; setStatus(''); update(); } });
-      // Donated coupons available right now (only the totals are public; codes are shown after sign-in).
-      fetch(apiBase + '/api/coupons/summary').then((r) => (r.ok ? r.json() : null)).then((d) => {
-        couponAvail.textContent = d && d.count > 0
-          ? d.count + (d.count === 1 ? ' donated coupon' : ' donated coupons') + ' available (' + rupee(d.totalAmount) + ') · sign in to use'
-          : 'No coupon available';
-      }).catch(() => { couponAvail.textContent = 'No coupon available'; });
     }
 
 

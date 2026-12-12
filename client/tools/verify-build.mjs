@@ -9,14 +9,10 @@ const required = [
   'safety/index.html',
   'faq/index.html',
   'contact/index.html',
-  'donate/index.html',
-  'rewards/index.html',
-  'referrals/index.html',
   'how-it-works/index.html',
   'terms.html',
   'privacy-policy.html',
   'refund-cancellation.html',
-  'features/index.html',
   'dashboard/index.html',
   'admin/index.html',
   'robots.txt',
@@ -36,8 +32,10 @@ const safety = read('safety/index.html');
 const faq = read('faq/index.html');
 const contact = read('contact/index.html');
 const terms = read('terms.html');
-const features = read('features/index.html');
 const checks = [
+  ['deferred pages are not published', ['donate','rewards','referrals','foundation','community-support','features','company'].every((d) => !fs.existsSync(path.join(root, d, 'index.html')))],
+  ['homepage has the sticky ambulance button and request dialog', home.includes('ambulance-fab') && home.includes('id="emergency"')],
+  ['homepage has no hero slider', !home.includes('data-slider')],
   ['shared header and footer on homepage', home.includes('class="sitehead"') && home.includes('class="sitefoot"')],
   ['shared header and footer on refund policy', read('refund-cancellation.html').includes('class="sitehead"') && read('refund-cancellation.html').includes('class="sitefoot"')],
   ['no public Hindi language toggle', !/languageToggle|language-toggle/.test(home)],
@@ -48,12 +46,8 @@ const checks = [
   ['safety page explains ambulance availability', safety.includes('confirm availability')],
   ['FAQ includes ambulance guidance', faq.includes('Can I request an ambulance?')],
   ['contact page offers ambulance phone support', contact.includes('Phone &amp; ambulance service')],
-  ['separate Donate, Rewards and Referrals pages exist', ['donate/index.html','rewards/index.html','referrals/index.html'].every((p)=>fs.existsSync(path.join(root,p)))],
   ['terms explain ambulance arrangement', terms.includes('helps arrange ambulance service')],
-  ['public feature directory hides internal Admin wording', !/\bAdmin\b/.test(features)],
   ['business structured data present', home.includes('"@type":"LocalBusiness"')],
-  ['homepage promotional slider is present', home.includes('data-slider="home"') && home.includes('slider-dots')],
-  ['public sliders use data-image without inline CSS', (() => { const pages = required.filter((p) => !p.startsWith('dashboard/') && !p.startsWith('admin/') && !p.endsWith('.html') || ['index.html','services/index.html','safety/index.html','faq/index.html','contact/index.html','donate/index.html','rewards/index.html','referrals/index.html','how-it-works/index.html','features/index.html'].includes(p)); const html = pages.filter((p) => fs.existsSync(path.join(root, p))).map(read).join('\\n'); return /class="slide[^\"]*" data-image="/.test(html) && !/class="slide[^\"]*" style=/.test(html); })()],
   ['homepage keeps the booking steps section', home.includes('id="after-book"') && home.includes('What happens after you book')],
   ['dashboard does not receive the public booking steps section', !read('dashboard/index.html').includes('id="after-book"') && !read('dashboard/index.html').includes('What happens after you book')],
   ['dashboard bundle has no repeated public feature showcase', (() => { const dir = path.join(root, 'dashboard/assets'); const js = fs.readdirSync(dir).filter(x => x.endsWith('.js')).map(x => fs.readFileSync(path.join(dir, x), 'utf8')).join('\\n'); return !js.includes('Explore every Care Associate feature') && !js.includes('Hospital visits are hard. Getting help should be simple.'); })()]
@@ -67,7 +61,7 @@ for (const [label, ok] of checks) {
 const sitemap = read('sitemap.xml');
 const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 const ldOf = (html) => { const m = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/); try { return m ? JSON.parse(m[1]) : null; } catch { return null; } };
-const publicPages = ['index.html', 'services/index.html', 'safety/index.html', 'faq/index.html', 'contact/index.html', 'donate/index.html', 'rewards/index.html', 'referrals/index.html', 'how-it-works/index.html', 'features/index.html', 'terms.html', 'privacy-policy.html', 'refund-cancellation.html'];
+const publicPages = ['index.html', 'services/index.html', 'safety/index.html', 'faq/index.html', 'contact/index.html', 'how-it-works/index.html', 'terms.html', 'privacy-policy.html', 'refund-cancellation.html'];
 const seoChecks = [
   ['robots.txt points to the sitemap and blocks dashboard/admin', /Sitemap: https?:\/\/\S+\/sitemap\.xml/.test(read('robots.txt')) && /Disallow: \/admin\//.test(read('robots.txt')) && /Disallow: \/dashboard\//.test(read('robots.txt'))],
   ['sitemap lists the homepage and no dashboard/admin URLs', sitemapUrls.some((u) => /^https?:\/\/[^/]+\/$/.test(u)) && !sitemapUrls.some((u) => /\/(dashboard|admin)\//.test(u))],
