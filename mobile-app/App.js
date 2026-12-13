@@ -342,6 +342,8 @@ function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
   const [resetVerified, setResetVerified] = useState(false);
   const [resetToken, setResetToken] = useState('');
   const [photo, setPhoto] = useState(null);
+  const [pan, setPan] = useState(null);
+  const [selfie, setSelfie] = useState(null);
   const [busy, setBusy] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [loginViaOtp, setLoginViaOtp] = useState(true); // Email OTP is primary
@@ -368,7 +370,7 @@ function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
     }
   };
 
-  const choose = async () => { try { const p = await pickPhoto(); if (p) setPhoto(p); } catch (e) { notify('Could not open the gallery', true); } };
+  const choose = async (set = setPhoto) => { try { const p = await pickPhoto(); if (p) set(p); } catch (e) { notify('Could not open the gallery', true); } };
 
   const finishLogin = async (data) => {
     if (data?.user?.role === 'admin') {
@@ -378,9 +380,12 @@ function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
     TOKEN = data.token;
     await AsyncStorage.setItem('token', data.token);
     let user = data.user;
-    if (mode === 'register' && isAssoc && photo) {
-      try { user = await api('/me/aadhaar', 'POST', { image: photo.base64 }); }
-      catch (e) { notify('Account created, but the Aadhaar upload failed. Upload it from the Profile tab.', true); }
+    if (mode === 'register' && isAssoc) {
+      for (const [type, file] of [['aadhaar', photo], ['pan', pan], ['photo', selfie]]) {
+        if (!file) continue;
+        try { user = await api('/me/kyc/' + type, 'POST', { image: file.base64 }); }
+        catch (e) { notify('Account created, but an upload failed. Upload it again from the Profile tab.', true); }
+      }
     }
     onLogin(user);
   };
@@ -447,7 +452,7 @@ function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
       if (tenDigit(f.phone).length !== 10) return notify('Enter a valid 10-digit mobile number.', true);
       if (isAssoc && !UPI_RE.test(f.upiId.trim())) return notify('Enter a valid UPI ID, for example name@bank', true);
       if (isAssoc && (!hospitalCoverage.length || hospitalCoverage.some(h => !h.hospital.trim() || !h.city.trim()))) return notify('Add the hospital name and city for every area you cover.', true);
-      if (isAssoc && !photo) return notify('Please upload your masked Aadhaar card', true);
+      if (isAssoc && !photo && !pan) return notify('Upload your Aadhaar or PAN card', true);
 
       // Email OTP register
       if (!f.email.trim()) return notify('Enter your email address.', true);
@@ -551,7 +556,7 @@ function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
                 {hospitalCoverage.map((item,index)=><View key={index} style={s.authBox5}><Text style={s.authText15}>Hospital {index+1}</Text><Input placeholder="Hospital name" value={item.hospital} onChangeText={value=>setHospitalCoverage(old=>old.map((h,i)=>i===index?{...h,hospital:value}:h))}/><Input placeholder="City" value={item.city} onChangeText={value=>setHospitalCoverage(old=>old.map((h,i)=>i===index?{...h,city:value}:h))}/>{hospitalCoverage.length>1&&<Btn kind="alt" title="Remove hospital" onPress={()=>setHospitalCoverage(old=>old.filter((_,i)=>i!==index))}/>}</View>)}
                 <Btn kind="alt" title="+ Add another hospital" onPress={()=>setHospitalCoverage(old=>[...old,{hospital:'',city:''}])}/>
                 <Text style={s.sec}>Payment details</Text><Input placeholder="UPI ID (for example name@bank)" autoCapitalize="none" autoCorrect={false} value={f.upiId} onChangeText={set('upiId')}/>
-                <Text style={s.sec}>Identity verification</Text><Text style={s.muted}>Upload your masked Aadhaar card. Only the last 4 digits of the number should be visible.</Text>{photo&&<Image source={{uri:photo.uri}} style={s.preview} resizeMode="contain"/>}<Btn kind={photo?'alt':'primary'} title={photo?'Change photo':'Upload masked Aadhaar'} onPress={choose}/>
+                <Text style={s.sec}>Identity verification</Text><Text style={s.muted}>Upload at least one: masked Aadhaar (only the last 4 digits visible) or PAN card. Your photo is optional.</Text>{photo&&<Image source={{uri:photo.uri}} style={s.preview} resizeMode="contain"/>}<Btn kind={photo?'alt':'primary'} title={photo?'Change Aadhaar':'Upload masked Aadhaar'} onPress={()=>choose(setPhoto)}/><Btn kind={pan?'alt':'primary'} title={pan?'Change PAN card':'Upload PAN card'} onPress={()=>choose(setPan)}/><Btn kind="alt" title={selfie?'Change your photo':'Upload your photo'} onPress={()=>choose(setSelfie)}/>
               </>}
             </>}
             {mode==='reset'&&<>
@@ -1329,6 +1334,14 @@ function Profile({ user, setUser, notify, onDeleted }) {
     if (!UPI_RE.test(upi.trim())) return notify('Enter a valid UPI ID, for example name@bank', true);
     return api('/me/upi', 'POST', { upiId: upi.trim() }).then((u) => { setUser(u); notify('UPI ID saved. The admin will re-verify your account.'); }).catch((e) => notify(e.message, true));
   };
+  const uploadDoc = async (type) => {
+    try {
+      const p = await pickPhoto();
+      if (!p) return;
+      setUser(await api('/me/kyc/' + type, 'POST', { image: p.base64 }));
+      notify('Uploaded.');
+    } catch (e) { notify(e.message, true); }
+  };
   const upload = async () => {
     try {
       const p = await pickPhoto();
@@ -1356,7 +1369,9 @@ function Profile({ user, setUser, notify, onDeleted }) {
         <Text style={s.supportCardText}>Masked Aadhaar card</Text>
         <Text style={s.muted}>{user.aadhaarUploaded ? `Uploaded on ${fmt(user.aadhaarAt)}` : 'Not uploaded yet'}</Text>
         <Text style={s.muted}>Only the last 4 digits of the number should be visible. Uploading a new photo needs re-verification.</Text>
-        <Btn title={user.aadhaarUploaded ? 'Replace photo' : 'Upload masked Aadhaar'} onPress={upload} />
+        <Btn title={user.aadhaarUploaded ? 'Replace Aadhaar' : 'Upload masked Aadhaar'} onPress={upload} />
+        <Btn kind="alt" title={user.panUploaded ? 'Replace PAN card' : 'Upload PAN card'} onPress={()=>uploadDoc('pan')} />
+        <Btn kind="alt" title={user.photoUploaded ? 'Replace your photo' : 'Upload your photo'} onPress={()=>uploadDoc('photo')} />
       </View>
       <AccountDeletion user={user} notify={notify} onDeleted={onDeleted} />
     </View>
@@ -1508,7 +1523,7 @@ function Associate({ user, setUser, notify, tab, onLogout }) {
       {!user.verified && (
         <View style={s.card}>
           <Text style={s.earningsText}>Your account is not verified yet. The admin will verify it before you can accept jobs.</Text>
-          {(!user.aadhaarUploaded || !user.upiId) && <Text style={s.muted}>Please complete your Profile first (UPI ID and masked Aadhaar).</Text>}
+          {(!(user.aadhaarUploaded || user.panUploaded) || !user.upiId) && <Text style={s.muted}>Please complete your Profile first (UPI ID, and Aadhaar or PAN).</Text>}
         </View>
       )}
       <View style={[s.card, s.rowBetween]}>

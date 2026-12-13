@@ -1,5 +1,6 @@
 import React,{useEffect,useState} from 'react';
 import {FavouritePicker,UpiEditor} from './parity.jsx';
+import {KycProfile} from './kyc.jsx';
 
 const Panel=({title,children,actions})=><section className="card listing feature-panel"><div className="section-title"><h2>{title}</h2>{actions}</div>{children}</section>;
 const Field=({label,...props})=><label className="feature-field">{label}<input {...props}/></label>;
@@ -208,7 +209,7 @@ function AdminPage({page,api,msg,openFile}){
  </Panel>
 }
 export default function FeaturePage({page,user,api,msg,onUserChange,openFile,bookingId,onBack}){
- if(page==='profile')return <><Profile user={user} api={api} msg={msg} onUserChange={onUserChange}/>{user.role==='helper'&&<UpiEditor user={user} api={api} msg={msg} onUserChange={onUserChange}/>}</>;
+ if(page==='profile')return <><Profile user={user} api={api} msg={msg} onUserChange={onUserChange}/>{user.role==='helper'&&<UpiEditor user={user} api={api} msg={msg} onUserChange={onUserChange}/>}{user.role==='helper'&&<KycProfile user={user} api={api} msg={msg} onUserChange={onUserChange}/>}</>;
  if(page==='family'&&user?.role==='patient')return <PatientTools api={api} msg={msg}/>;
  if(page==='emergency'&&user?.role==='admin')return <AdminPage page="emergency" api={api} msg={msg} openFile={openFile}/>;
  if(page==='incidents'&&user?.role==='admin')return <AdminPage page="incidents" api={api} msg={msg} openFile={openFile}/>;

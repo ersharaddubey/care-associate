@@ -204,7 +204,7 @@ const sign = (u) => jwt.sign({ id: u._id }, process.env.JWT_SECRET, { expiresIn:
 const pub = (u) => ({
   id: u._id, name: u.name, phone: u.phone, phoneVerified: !!u.phoneVerified, role: u.role, adminPermissions:u.adminPermissions, city: u.city, address:u.address||'', hospitalCoverage:u.hospitalCoverage||[], verified: u.verified, isSuspended: !!u.isSuspended, ratingAverage: u.ratingAverage || 0, ratingCount: u.ratingCount || 0,
   available: u.available !== false, leaveDates: u.leaveDates || [], referralCode: u.referralCode || '', referralRewardBalance: Number(u.referralRewardBalance || 0), couponCommissionBalance: Number(u.couponCommissionBalance || 0),
-  email: u.email || '', emailVerified: !!u.emailVerified, upiId: u.upiId || '', aadhaarUploaded: !!u.aadhaarUploaded, aadhaarAt: u.aadhaarAt, language: u.language || 'en',
+  email: u.email || '', emailVerified: !!u.emailVerified, upiId: u.upiId || '', aadhaarUploaded: !!u.aadhaarUploaded, aadhaarAt: u.aadhaarAt, panUploaded: !!u.panUploaded, photoUploaded: !!u.photoUploaded, language: u.language || 'en',
   needs: u.needs || [], uiMode: u.uiMode || 'full', onboarded: !!u.onboarded, visibleFeatures: visibleFeatures(u),
   // Associates: why some tabs are still locked, and whether training is finished (it then moves into Performance).
   featureLocks: u.role === 'helper' && u.uiMode === 'simple' ? featureLocks(u) : {}, trainingComplete: u.role === 'helper' ? helperState(u).trainingComplete : false,
@@ -381,11 +381,11 @@ app.delete('/api/me/account', auth('patient','helper'), wrap(async (req,res) => 
   const pendingRefund = await Booking.findOne({ patient: userId, 'refunds.status': 'PENDING' }).select('_id');
   if (pendingRefund) return res.status(409).json({ error: 'A refund is still being processed. Please wait for it to finish before deleting this account.' });
 
-  const account = await User.findById(userId).select('+aadhaarPublicId +aadhaarFormat');
+  const account = await User.findById(userId).select('+aadhaarPublicId +panPublicId +photoPublicId');
   const documents = await PrivateDocument.find({ owner: userId }).select('+publicId').lean();
   // Delete remote private assets first. If storage deletion fails, keep the account
   // intact so the user can retry instead of silently orphaning sensitive uploads.
-  if (account?.aadhaarPublicId) await deleteAadhaar(account.aadhaarPublicId);
+  for (const id of [account?.aadhaarPublicId, account?.panPublicId, account?.photoPublicId]) if (id) await deleteAadhaar(id);
   for (const document of documents) if (document.publicId) await deletePrivateDocument(document.publicId);
 
   await PrivateDocument.deleteMany({ owner: userId });
@@ -563,20 +563,22 @@ app.post('/api/me/upi', auth('helper'), wrap(async (req, res) => {
   res.json(pub(req.user));
 }));
 
-app.post('/api/me/aadhaar', auth('helper'), wrap(async (req, res) => {
+// Care Associate KYC: Aadhaar, PAN and photo share one private upload flow.
+const KYC_TYPES = new Set(['aadhaar', 'pan', 'photo']);
+const uploadKyc = async (req, res, type) => {
   const { image } = req.body;
   if (typeof image !== 'string' || image.length < 1000) throw new Error('Please choose a valid photo');
   const buf = Buffer.from(image.replace(/^data:image\/\w+;base64,/, ''), 'base64');
   if (buf.length > 7 * 1024 * 1024) throw new Error('Photo is too large (max 7 MB)');
   if (!imgType(buf)) throw new Error('Only JPG or PNG photos are allowed');
-  const uploaded = await uploadAadhaar(buf, imgType(buf), req.user._id);
-  const existingAadhaar = await User.findById(req.user._id).select('+aadhaarPublicId');
-  const previousPublicId = existingAadhaar?.aadhaarPublicId;
-  req.user.aadhaarPublicId = uploaded.public_id;
-  req.user.aadhaarFormat = uploaded.format || (imgType(buf) === 'image/png' ? 'png' : 'jpg');
-  req.user.aadhaarUploaded = true;
-  req.user.aadhaarAt = new Date();
-  req.user.verified = false; // new document, admin re-checks
+  const uploaded = await uploadAadhaar(buf, imgType(buf), req.user._id, type);
+  const existing = await User.findById(req.user._id).select(`+${type}PublicId`);
+  const previousPublicId = existing?.[`${type}PublicId`];
+  req.user[`${type}PublicId`] = uploaded.public_id;
+  req.user[`${type}Format`] = uploaded.format || (imgType(buf) === 'image/png' ? 'png' : 'jpg');
+  req.user[`${type}Uploaded`] = true;
+  req.user[`${type}At`] = new Date();
+  if (type !== 'photo') req.user.verified = false; // new ID document, admin re-checks
   try {
     await req.user.save();
   } catch (error) {
@@ -584,9 +586,14 @@ app.post('/api/me/aadhaar', auth('helper'), wrap(async (req, res) => {
     throw error;
   }
   if (previousPublicId && previousPublicId !== uploaded.public_id) {
-    await deleteAadhaar(previousPublicId).catch((error) => console.error('Old Aadhaar cleanup failed:', error.message));
+    await deleteAadhaar(previousPublicId).catch((error) => console.error('Old document cleanup failed:', error.message));
   }
   res.json(pub(req.user));
+};
+app.post('/api/me/aadhaar', auth('helper'), wrap((req, res) => uploadKyc(req, res, 'aadhaar')));
+app.post('/api/me/kyc/:type', auth('helper'), wrap((req, res) => {
+  if (!KYC_TYPES.has(req.params.type)) throw new Error('Unknown document type');
+  return uploadKyc(req, res, req.params.type);
 }));
 
 app.post('/api/me/available', auth('helper'), wrap(async (req, res) => {
@@ -1051,6 +1058,19 @@ app.get('/api/admin/users/:id/aadhaar', auth('admin'), wrap(async (req, res) => 
   res.send(document.buffer);
 }));
 
+app.get('/api/admin/users/:id/kyc/:type', auth('admin'), wrap(async (req, res) => {
+  const { id, type } = req.params;
+  if (!/^[a-f0-9]{24}$/.test(id) || !['pan', 'photo'].includes(type)) throw new Error('Invalid document');
+  const user = await User.findById(id).select(`+${type}PublicId +${type}Format`);
+  if (!user?.[`${type}PublicId`]) throw new Error('Document not uploaded');
+  const document = await downloadAadhaar(user[`${type}PublicId`], user[`${type}Format`]);
+  res.set('Content-Type', document.contentType);
+  res.set('Content-Disposition', 'inline');
+  res.set('Cache-Control', 'private, no-store, max-age=0');
+  res.set('X-Content-Type-Options', 'nosniff');
+  res.send(document.buffer);
+}));
+
 app.delete('/api/admin/users/:id/aadhaar', auth('admin'), wrap(async (req, res) => {
   if (!/^[a-f0-9]{24}$/.test(req.params.id)) throw new Error('Invalid user');
   const user = await User.findById(req.params.id).select('+aadhaarPublicId +aadhaarFormat');
@@ -1070,8 +1090,8 @@ app.post('/api/admin/users/:id/verify', auth('admin'), wrap(async (req, res) => 
   const u = await User.findById(req.params.id);
   if (!u) throw new Error('User not found');
   if (u.role !== 'helper') throw new Error('Only Care Associate accounts can be verified');
-  if (!u.verified && (!u.aadhaarUploaded || !u.upiId)) {
-    throw new Error('Aadhaar and UPI ID are required before verification');
+  if (!u.verified && (!(u.aadhaarUploaded || u.panUploaded) || !u.upiId)) {
+    throw new Error('Aadhaar or PAN, and a UPI ID, are required before verification');
   }
   u.verified = !u.verified;
   await u.save();

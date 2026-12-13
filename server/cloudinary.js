@@ -20,12 +20,12 @@ function assertConfigured() {
   });
 }
 
-async function uploadAadhaar(buffer, mimeType, userId) {
+async function uploadAadhaar(buffer, mimeType, userId, kind = 'aadhaar') {
   assertConfigured();
   const format = mimeType === 'image/png' ? 'png' : 'jpg';
   const dataUri = `data:${mimeType};base64,${buffer.toString('base64')}`;
   return cloudinary.uploader.upload(dataUri, {
-    folder: 'care-associate/aadhaar',
+    folder: `care-associate/${kind}`,
     public_id: `helper_${String(userId)}_${Date.now()}`,
     resource_type: 'image',
     type: 'authenticated',
