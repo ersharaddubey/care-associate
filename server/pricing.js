@@ -1,4 +1,4 @@
-// Base pricing: discounts are applied only after a valid coupon is submitted.
+// Base pricing. The only discount is a referral reward balance, applied at booking.
 const CONFIG = {
   dayRate: 150,
   nightRate: 200,
@@ -7,7 +7,7 @@ const CONFIG = {
   nightStartHour: 20,
 };
 
-// Minimum amount a patient must pay for the service after all coupons / rewards (INR).
+// Minimum amount a patient must pay for the service after referral rewards (INR).
 // Override with MIN_PAYABLE_AMOUNT in the server environment (default 50).
 function minPayable(serviceTotal) {
   const v = Number(process.env.MIN_PAYABLE_AMOUNT);

@@ -8,7 +8,7 @@ const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const crypto = require('crypto');
-const { User, Booking, PrivateDocument, Referral, DonationCoupon, Notification, RewardWithdrawal, CallbackRequest, Review } = require('./models');
+const { User, Booking, PrivateDocument, Referral, Notification, CallbackRequest, Review } = require('./models');
 const { buildPublicStats, limits: publicStatsLimits } = require('./publicStats');
 const { mountEmailAuthRoutes } = require('./emailAuth');
 // These modules (tabs, adminRoles, eligibility, adminTools) are not in the repository. A missing file used to crash
@@ -176,7 +176,6 @@ app.use('/api/bookings/:id/chat', rateLimit({scope:'booking-chat',limit:40,windo
 app.use('/api/client-diagnostics', rateLimit({scope:'client-diagnostics',limit:10,windowMs:60*60*1000}));
 app.use('/api/callback-requests', rateLimit({scope:'callback-request-public',limit:3,windowMs:60*60*1000}));
 app.use('/api/hospital-requests', rateLimit({scope:'hospital-request-public',limit:5,windowMs:60*60*1000}));
-app.use('/api/coupons/check', rateLimit({scope:'coupon-check-public',limit:20,windowMs:10*60*1000}));
 app.use('/api/admin/cms/upload', rateLimit({scope:'cms-upload',limit:30,windowMs:10*60*1000}));
 
 // Friendly message when the request body exceeds the platform limit (Vercel ~4.5 MB).
@@ -203,7 +202,7 @@ const adminTokenDays = () => Math.min(2, Math.max(1, Math.floor(Number(process.e
 const sign = (u) => jwt.sign({ id: u._id }, process.env.JWT_SECRET, { expiresIn: u.role === 'admin' ? `${adminTokenDays()}d` : '30d' });
 const pub = (u) => ({
   id: u._id, name: u.name, phone: u.phone, phoneVerified: !!u.phoneVerified, role: u.role, adminPermissions:u.adminPermissions, city: u.city, address:u.address||'', hospitalCoverage:u.hospitalCoverage||[], verified: u.verified, isSuspended: !!u.isSuspended, ratingAverage: u.ratingAverage || 0, ratingCount: u.ratingCount || 0,
-  available: u.available !== false, leaveDates: u.leaveDates || [], referralCode: u.referralCode || '', permanentCouponCode: u.permanentCouponCode || '', referralRewardBalance: Number(u.referralRewardBalance || 0), couponCommissionBalance: Number(u.couponCommissionBalance || 0),
+  available: u.available !== false, leaveDates: u.leaveDates || [], referralCode: u.referralCode || '', referralRewardBalance: Number(u.referralRewardBalance || 0), couponCommissionBalance: Number(u.couponCommissionBalance || 0),
   email: u.email || '', emailVerified: !!u.emailVerified, upiId: u.upiId || '', aadhaarUploaded: !!u.aadhaarUploaded, aadhaarAt: u.aadhaarAt, language: u.language || 'en',
   needs: u.needs || [], uiMode: u.uiMode || 'full', onboarded: !!u.onboarded, visibleFeatures: visibleFeatures(u),
   // Associates: why some tabs are still locked, and whether training is finished (it then moves into Performance).
@@ -229,8 +228,6 @@ const auth = (...roles) => async (req, res, next) => {
       else if (path.startsWith('/api/admin/support')) permission = 'support';
       else if (path.startsWith('/api/admin/incidents') || path.startsWith('/api/admin/emergency')) permission = 'safety';
       else if (path.startsWith('/api/admin/documents')) permission = 'documents';
-      else if (path.startsWith('/api/admin/services')) permission = 'services';
-      else if (path.startsWith('/api/admin/referrals')) permission = 'referrals';
       else if (path.startsWith('/api/admin/notification')) permission = 'notifications';
       else if (path.startsWith('/api/admin/client-diagnostics')) permission = 'diagnostics';
       else if (path.startsWith('/api/admin/staff')) permission = 'staff';
@@ -256,8 +253,6 @@ require('./training').mountTrainingRoutes(app, auth);
 require('./support').mountSupportRoutes(app, auth);
 require('./operations').mountOperationsRoutes(app, auth);
 { const adminTools = optionalRequire('./adminTools', null); if (adminTools) adminTools.mountAdminTools(app, auth); }
-// Company panel is deferred until website booking is stable. Set ENABLE_COMPANY_PANEL=1 to turn it back on.
-if (process.env.ENABLE_COMPANY_PANEL === '1') require('./company').mountCompanyRoutes(app);
 require('./cms').mountCmsRoutes(app, auth); // website content editor (/admin)
 
 // ---------- Date helpers ----------
@@ -683,19 +678,6 @@ app.patch('/api/admin/callback-requests/:id', auth('admin'), wrap(async(req,res)
 // Public rate card so every screen shows the same numbers the checkout will charge.
 app.get('/api/pricing', (req, res) => res.json({ dayRate: PRICING.dayRate, nightRate: PRICING.nightRate, tokenBase: PRICING.tokenBase, dayStartHour: PRICING.dayStartHour, nightStartHour: PRICING.nightStartHour, pickupDropFee: 500 }));
 
-// Public coupon helpers for the website calculator. Donated coupon CODES are never exposed here, only the totals.
-app.get('/api/coupons/summary', wrap(async (req, res) => {
-  const rows = await DonationCoupon.find({ active: true, remainingAmount: { $gt: 0 } }).select('remainingAmount').lean();
-  res.json({ count: rows.length, totalAmount: rows.reduce((sum, x) => sum + Number(x.remainingAmount || 0), 0) });
-}));
-app.get('/api/coupons/check', wrap(async (req, res) => {
-  const code = cleanText(req.query.code, 32).toUpperCase();
-  if (!code) return res.json({ valid: false });
-  const owner = await User.findOne({ permanentCouponCode: code, isSuspended: { $ne: true } }).select('_id').lean();
-  // Same per-hour amounts as /api/bookings/create-payment: day 50, night 75, token 100.
-  res.json({ valid: !!owner, dayHourDiscount: 50, nightHourDiscount: 75, tokenDiscount: 100 });
-}));
-
 app.post('/api/price', wrap(async (req, res) => {
   const base=req.body.bookingType === 'token' ? calculateTokenPrice() : calculatePrice(req.body.startTime, req.body.endTime);
   const pickupDropFee=req.body.pickupDrop===true?500:0;
@@ -761,22 +743,7 @@ app.post('/api/bookings/create-payment', auth('patient'), wrap(async (req, res) 
   if(pickupDrop&&bookingType==='token')throw new Error('Pickup & drop needs an hourly booking (minimum 2 hours)');
   if(pickupDrop&&price.totalHours<2)throw new Error('Pickup & drop includes a minimum of 2 hours of assistance');
   const payableFloor=minPayable(price.total);
-  let payable=price.total, personalOwner=null, personalCouponCode='', personalDiscount=0, personalCommission=0, referralRewardUsed=0;
-  let personalCouponHours=0;
-  if(req.body.personalCouponCode){
-    personalCouponCode=cleanText(req.body.personalCouponCode,32).toUpperCase();
-    personalOwner=await User.findOne({permanentCouponCode:personalCouponCode,isSuspended:{$ne:true}}).select('_id role');
-    if(!personalOwner)throw new Error('Personal coupon code is invalid');
-    if(String(personalOwner._id)===String(req.user._id))throw new Error('You cannot use your own personal coupon code');
-    personalCouponHours=price.totalHours;
-    const couponRateDiscount = bookingType==='token' ? 100 : (price.dayHours*50 + price.nightHours*75);
-    personalDiscount=Math.min(Math.max(0,payable-payableFloor),couponRateDiscount);
-    personalCommission=bookingType==='token' ? 0 : personalCouponHours*25;
-    payable=payable-personalDiscount;
-  }
-
-  const selectedIds=bookingType==='hourly'&&Array.isArray(req.body.donationCouponIds)?[...new Set(req.body.donationCouponIds.map(String))]:[];
-  if(selectedIds.length>10)throw new Error('You can select up to 10 donated coupons per booking');
+  let payable=price.total, referralRewardUsed=0;
   if(bookingType==='hourly'&&req.body.useReferralReward===true){
     const freshPatient=await User.findById(req.user._id).select('referralRewardBalance');
     referralRewardUsed=Math.min(Math.max(0,payable-payableFloor),Number(freshPatient?.referralRewardBalance||0));
@@ -787,31 +754,16 @@ app.post('/api/bookings/create-payment', auth('patient'), wrap(async (req, res) 
     }
   }
 
-  let donationDiscount=0, donationReservations=[];
   try{
-    if(selectedIds.length){
-      const coupons=await DonationCoupon.find({_id:{$in:selectedIds},active:true,remainingAmount:{$gt:0}});
-      if(coupons.length!==selectedIds.length)throw new Error('One or more selected donation coupons are no longer available');
-      for(const coupon of coupons){
-        const useAmount=Math.min(Number(coupon.remainingAmount),Math.max(0,payable-payableFloor-donationDiscount));
-        if(useAmount<=0)break;
-        const reserved=await DonationCoupon.updateOne({_id:coupon._id,active:true,remainingAmount:{$gte:useAmount}},{$inc:{remainingAmount:-useAmount},$push:{redemptions:{patient:req.user._id,amount:useAmount,hours:useAmount/50,status:'reserved'}}});
-        if(!reserved.modifiedCount)throw new Error('A selected donation coupon was just used. Refresh and select again.');
-        donationReservations.push({coupon:coupon._id,amount:useAmount,hours:useAmount/50,status:'reserved'});
-        donationDiscount+=useAmount;
-      }
-      payable=payable-donationDiscount;
-    }
-    // The pickup/drop add-on is a fixed service fee and is not discounted by coupons or rewards.
+    // The pickup/drop add-on is a fixed service fee and is not discounted by rewards.
     payable+=pickupDropFee;
     const booking=await Booking.create({
       patient:req.user._id,idempotencyKey,service,bookingType,pickupDrop,pickupDropFee,hospital,city,details,
       patientProfile:familyProfile?{name:familyProfile.name,relation:familyProfile.relation,phone:familyProfile.phone,age:familyProfile.age,notes:familyProfile.notes}:undefined,
       familyConsentAt:familyProfile?new Date():undefined,startTime:validatedStart,endTime:end,
       hours:bookingType==='token'?0:price.totalHours,amount:payable,
-      discountAmount:Math.max(0,price.total-(payable-pickupDropFee)),donationCouponUses:donationReservations,
-      personalCouponOwner:personalOwner?personalOwner._id:undefined,personalCouponCode,
-      personalCouponHours,personalCouponDiscount:personalDiscount,personalCouponCommission:personalCommission,referralRewardUsed,referralRewardReserved:referralRewardUsed>0,
+      discountAmount:Math.max(0,price.total-(payable-pickupDropFee)),
+      referralRewardUsed,referralRewardReserved:referralRewardUsed>0,
       helper:chosen?chosen._id:undefined,status:'awaiting_payment',paymentStatus:'pending',
       amount:payable,paymentAmount:payable,paymentCurrency:'INR',baseAmount:price.total+pickupDropFee,
     });
@@ -819,13 +771,10 @@ app.post('/api/bookings/create-payment', auth('patient'), wrap(async (req, res) 
       const orderId=`ca_${booking._id}`;
       const order=await createCashfreeOrder({orderId,amount:payable,customerId:req.user._id,customerPhone:req.user.phone});
       booking.cashfreeOrderId=order.order_id||orderId;booking.paymentSessionId=order.payment_session_id;await booking.save();
-      res.json({bookingId:booking._id,orderId:booking.cashfreeOrderId,paymentSessionId:order.payment_session_id,environment:order.environment,amount:payable,currency:'INR',baseAmount:price.total,pickupDropFee,totalWithAddons:price.total+pickupDropFee,personalCouponDiscount:personalDiscount,referralRewardUsed,donationDiscount});
+      res.json({bookingId:booking._id,orderId:booking.cashfreeOrderId,paymentSessionId:order.payment_session_id,environment:order.environment,amount:payable,currency:'INR',baseAmount:price.total,pickupDropFee,totalWithAddons:price.total+pickupDropFee,referralRewardUsed});
     }catch(error){await Booking.deleteOne({_id:booking._id,paymentStatus:'pending'});throw error;}
   }catch(error){
     if(referralRewardUsed>0)await User.updateOne({_id:req.user._id},{$inc:{referralRewardBalance:referralRewardUsed}});
-    for(const item of donationReservations){
-      await DonationCoupon.updateOne({_id:item.coupon},{$inc:{remainingAmount:item.amount},$pull:{redemptions:{patient:req.user._id,status:'reserved',amount:item.amount}}});
-    }
     throw error;
   }
 }));
@@ -862,21 +811,6 @@ async function syncCashfreePayment(orderId) {
       }
       if (booking.status !== 'cancelled') booking.status = nextStatus;
       await booking.save();
-      if (!booking.rewardsProcessedAt) {
-        const claimed=await Booking.findOneAndUpdate({_id:booking._id,rewardsProcessedAt:{$exists:false}},{$set:{rewardsProcessedAt:new Date()}},{new:true});
-        if(claimed){
-          for(const use of booking.donationCouponUses||[]){
-            await DonationCoupon.updateOne({_id:use.coupon,redemptions:{$elemMatch:{patient:booking.patient,status:'reserved'}}},{$set:{'redemptions.$.status':'used','redemptions.$.booking':booking._id,'redemptions.$.usedAt':new Date()}});
-            const coupon=await DonationCoupon.findById(use.coupon).select('donor');
-            if(coupon?.donor){
-              await Notification.create({recipient:coupon.donor,title:'Your donation helped someone ❤️',body:'A patient used ₹'+Number(use.amount).toFixed(0)+' from your donated coupon. Thank you for helping someone.',data:{type:'donation_coupon_used',bookingId:String(booking._id),couponId:String(use.coupon),amount:use.amount}});
-            }
-          }
-          if(booking.personalCouponOwner&&Number(booking.personalCouponCommission)>0){
-            await User.updateOne({_id:booking.personalCouponOwner},{$push:{pendingCouponCommissions:{booking:booking._id,amount:booking.personalCouponCommission,availableAt:new Date(Date.now()+48*60*60*1000)}}});
-          }
-        }
-      }
       await notifyBooking(booking, booking.patient, 'Payment confirmed', 'Your Care Associate booking is now confirmed.');
       if (booking.helper) {
         await notifyBooking(booking, booking.helper, 'New paid booking', 'A patient booking has been confirmed for you.');
@@ -888,9 +822,6 @@ async function syncCashfreePayment(orderId) {
   } else if (['EXPIRED', 'TERMINATED'].includes(order.order_status) && booking.paymentStatus !== 'paid') {
     booking.paymentStatus = 'failed';
     await booking.save();
-    for(const use of booking.donationCouponUses||[]){
-      await DonationCoupon.updateOne({_id:use.coupon,redemptions:{$elemMatch:{patient:booking.patient,status:'reserved'}}},{$inc:{remainingAmount:use.amount},$set:{'redemptions.$.status':'released','redemptions.$.booking':booking._id}});
-    }
     if(booking.referralRewardReserved&&booking.referralRewardUsed>0){
       await User.updateOne({_id:booking.patient},{$inc:{referralRewardBalance:booking.referralRewardUsed}});
       booking.referralRewardReserved=false;await booking.save();
@@ -1198,82 +1129,11 @@ app.get('/api/admin/bookings', auth('admin'), wrap(async (req, res) => {
 
 app.get('/api/referrals/mine',auth('patient','helper'),wrap(async(req,res)=>{
  const fresh=await User.findById(req.user._id);
- if(!fresh.referralCode||!fresh.permanentCouponCode){
-  if(!fresh.referralCode)fresh.referralCode='CA'+crypto.randomBytes(5).toString('hex').toUpperCase();
-  if(!fresh.permanentCouponCode)fresh.permanentCouponCode='SAVE'+crypto.randomBytes(4).toString('hex').toUpperCase();
-  await fresh.save();
- }
- const now=new Date(), matured=(fresh.pendingCouponCommissions||[]).filter(x=>x.availableAt&&x.availableAt<=now);
- if(matured.length){
-  const ids=matured.map(x=>x._id), amount=matured.reduce((sum,x)=>sum+Number(x.amount||0),0);
-  await User.updateOne({_id:fresh._id},{$inc:{couponCommissionBalance:amount},$pull:{pendingCouponCommissions:{_id:{$in:ids}}}});
- }
- const user=await User.findById(req.user._id).select('referralCode permanentCouponCode referralRewardBalance couponCommissionBalance pendingCouponCommissions');
+ if(!fresh.referralCode){fresh.referralCode='CA'+crypto.randomBytes(5).toString('hex').toUpperCase();await fresh.save();}
  const items=await Referral.find({referrer:req.user._id}).populate('referredUser','name role city createdAt').sort('-createdAt').lean();
- const withdrawals=await RewardWithdrawal.find({user:req.user._id}).sort('-createdAt').limit(30).lean();
- res.json({code:user.referralCode||'',permanentCouponCode:user.permanentCouponCode||'',referralRewardBalance:Number(user.referralRewardBalance||0),couponCommissionBalance:Number(user.couponCommissionBalance||0),pendingCommission:Number((user.pendingCouponCommissions||[]).reduce((s,x)=>s+Number(x.amount||0),0)),items,withdrawals,summary:{total:items.length,qualified:items.filter(x=>x.status==='qualified').length,pending:items.filter(x=>x.status==='pending').length,rewardTotal:items.reduce((sum,x)=>sum+Number(x.rewardAmount||0),0)}});
-}));
-app.get('/api/donations/coupons',auth('patient','helper'),wrap(async(req,res)=>{
- const items=await DonationCoupon.find({active:true,remainingAmount:{$gt:0}}).populate('donor','name').populate('company','name').sort('-createdAt').limit(100).lean();
- res.json({items:items.map(x=>({_id:x._id,code:x.code,donorName:x.company?.name||x.donor?.name||'Care Associate community',originalAmount:x.originalAmount,remainingAmount:x.remainingAmount,createdAt:x.createdAt}))});
-}));
-app.post('/api/donations/create',auth('patient','helper'),wrap(async(req,res)=>{
- const source=req.body.source;
- const amount=Number(req.body.amount);
- if(!['referral_reward','coupon_commission'].includes(source))throw new Error('Choose a valid balance to donate');
- if(!Number.isFinite(amount)||!Number.isInteger(amount)||amount<1||amount>100000)throw new Error('Donation must be a whole amount between ₹1 and ₹100000');
- const field=source==='referral_reward'?'referralRewardBalance':'couponCommissionBalance';
- const debit=await User.updateOne({_id:req.user._id,[field]:{$gte:amount}},{$inc:{[field]:-amount}});
- if(!debit.modifiedCount)throw new Error('Insufficient available balance');
- try{
-  const code='GIVE'+crypto.randomBytes(5).toString('hex').toUpperCase();
-  const coupon=await DonationCoupon.create({donor:req.user._id,source,originalAmount:amount,remainingAmount:amount,code});
-  res.status(201).json({coupon:{id:coupon._id,code:coupon.code,originalAmount:coupon.originalAmount,remainingAmount:coupon.remainingAmount}});
- }catch(error){await User.updateOne({_id:req.user._id},{$inc:{[field]:amount}});throw error;}
+ res.json({code:fresh.referralCode||'',referralRewardBalance:Number(fresh.referralRewardBalance||0),items});
 }));
 
-app.post('/api/wallet/withdraw',auth('patient','helper'),wrap(async(req,res)=>{
- const amount=Number(req.body.amount);
- if(!Number.isInteger(amount)||amount<1)throw new Error('Enter a whole-number withdrawal amount');
- const debit=await User.updateOne({_id:req.user._id,couponCommissionBalance:{$gte:amount}},{$inc:{couponCommissionBalance:-amount}});
- if(!debit.modifiedCount)throw new Error('Insufficient available commission balance. Commission unlocks 48 hours after coupon use.');
- try{
-  const request=await RewardWithdrawal.create({user:req.user._id,amount});
-  res.status(201).json({request:{id:request._id,amount,status:request.status}});
- }catch(error){await User.updateOne({_id:req.user._id},{$inc:{couponCommissionBalance:amount}});throw error;}
-}));
-app.get('/api/donations/thanks',auth('patient','helper'),wrap(async(req,res)=>{
- const items=await Notification.find({recipient:req.user._id,'data.type':'donation_coupon_used'}).sort('-createdAt').limit(10).lean();
- res.json({items:items.map(x=>({id:x._id,title:x.title,body:x.body,createdAt:x.createdAt,readAt:x.readAt}))});
-}));
-app.get('/api/admin/wallet/withdrawals',auth('admin'),wrap(async(req,res)=>{
- const items=await RewardWithdrawal.find().populate('user','name phone role upiId').sort('-createdAt').limit(500).lean();
- res.json({items});
-}));
-app.patch('/api/admin/wallet/withdrawals/:id',auth('admin'),wrap(async(req,res)=>{
- const status=req.body.status, reference=cleanText(req.body.reference,120);
- if(!['paid','rejected'].includes(status))throw new Error('Choose paid or rejected');
- const item=await RewardWithdrawal.findOne({_id:req.params.id,status:'pending'});
- if(!item)throw new Error('Pending withdrawal request not found');
- if(status==='paid'&&!reference)throw new Error('Transfer reference is required before marking paid');
- item.status=status;item.reference=reference;item.reviewedBy=req.user._id;item.reviewedAt=new Date();if(status==='paid')item.paidAt=new Date();await item.save();
- if(status==='rejected')await User.updateOne({_id:item.user},{$inc:{couponCommissionBalance:item.amount}});
- res.json({item});
-}));
-
-app.get('/api/admin/referrals',auth('admin'),wrap(async(req,res)=>{
- const items=await Referral.find().populate('referrer','name phone city').populate('referredUser','name phone city role').sort('-createdAt').limit(500).lean();
- res.json({items});
-}));
-app.patch('/api/admin/referrals/:id',auth('admin'),wrap(async(req,res)=>{
- if(!mongoose.isValidObjectId(req.params.id))throw new Error('Invalid referral record');
- const item=await Referral.findById(req.params.id);if(!item)throw new Error('Referral record not found');
- if(req.body.status!==undefined){if(!['pending','qualified','rejected'].includes(req.body.status))throw new Error('Invalid referral status');item.status=req.body.status;}
- if(req.body.rewardAmount!==undefined){const amount=Number(req.body.rewardAmount);if(!Number.isFinite(amount)||amount<0||amount>100000)throw new Error('Reward must be between ₹0 and ₹100000');item.rewardAmount=amount;}
- if(req.body.payoutStatus!==undefined){if(!['not_eligible','pending','paid'].includes(req.body.payoutStatus))throw new Error('Invalid payout status');if(req.body.payoutStatus!=='not_eligible'&&item.status!=='qualified')throw new Error('Qualify the referral before creating a reward');item.payoutStatus=req.body.payoutStatus;if(item.payoutStatus==='paid')item.paidAt=new Date();}
- if(req.body.note!==undefined)item.note=cleanText(req.body.note,500);
- item.reviewedBy=req.user._id;item.reviewedAt=new Date();await item.save();res.json({item});
-}));
 
 function requireSuperAdmin(req,res){if(Array.isArray(req.user.adminPermissions)) {res.status(403).json({error:'Only the primary administrator can manage admin staff'});return false;}return true;}
 app.get('/api/admin/staff',auth('admin'),wrap(async(req,res)=>{

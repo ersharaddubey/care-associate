@@ -192,12 +192,11 @@ function mountEmailAuthRoutes(app, { sign, pub }) {
         if (!referrer) return res.status(400).json({ error: 'Referral code is invalid or the referring account is not eligible.' });
       }
       const ownReferralCode = 'CA' + crypto.randomBytes(5).toString('hex').toUpperCase();
-      const ownCouponCode = 'SAVE' + crypto.randomBytes(4).toString('hex').toUpperCase();
       const user = await User.create({
         name, phone, email, emailVerified: true, city, role, password: await bcrypt.hash(password, 12),
         upiId: role === 'helper' ? upiId : undefined,
         hospitalCoverage: role === 'helper' ? hospitalCoverage : [],
-        referralCode: ownReferralCode, permanentCouponCode: ownCouponCode,
+        referralCode: ownReferralCode,
       });
       if (referrer) {
         await Referral.create({ referrer: referrer._id, referredUser: user._id, code: referralCode, status: 'pending', rewardAmount: 25, payoutStatus: 'not_eligible', note: '₹25 referral reward will be credited after the first completed booking' });

@@ -1,18 +1,9 @@
 const mongoose = require('mongoose');
-const { User, Booking, ServiceCatalog, NotificationPreference, NotificationDelivery, ClientDiagnostic } = require('./models');
+const { User, Booking, NotificationPreference, NotificationDelivery, ClientDiagnostic } = require('./models');
 const { sendError } = require('./errors');
 const { notifyBooking } = require('./notifications');
 
 const safe = fn => (req,res) => Promise.resolve(fn(req,res)).catch(error => sendError(res,error));
-const catalogDefaults = [
-  ['queue','Queue & Token Assistance','Non-clinical help with hospital queues and token collection.'],
-  ['report','Medical Reports Collection','Collect and deliver reports with patient authorization.'],
-  ['accompany','Patient Accompaniment','Accompany a patient through approved hospital visits.'],
-  ['medicine','Medicine Assistance','Help collect prescribed medicines from the hospital pharmacy.'],
-  ['admission','Admission & Discharge Support','Non-clinical assistance with admission and discharge tasks.'],
-  ['insurance','Insurance & Ayushman Assistance','Help organize documents and navigate administrative counters.'],
-  ['other','Custom Hospital Task','A custom non-clinical hospital task agreed before booking.'],
-];
 const checklistKeys = new Set(['arrival_confirmed','identity_confirmed','task_completed','belongings_returned','handover_completed']);
 const clean = (v,n) => String(v ?? '').trim().slice(0,n);
 const validId = id => mongoose.isValidObjectId(id);
@@ -30,26 +21,6 @@ function mountOperationsRoutes(app,auth) {
     const items=await ClientDiagnostic.find().populate('user','name role').sort('-createdAt').limit(100).lean();
     res.json({items});
   }));
-  app.get('/api/services',safe(async(req,res)=>{
-    const saved=await ServiceCatalog.find().sort('sortOrder key').lean();
-    const byKey=new Map(saved.map(item=>[item.key,item]));
-    const merged=catalogDefaults.map(([key,title,description],sortOrder)=>({...{key,title,description,active:true,sortOrder},...(byKey.get(key)||{})})).filter(item=>item.active);
-    res.json({items:merged});
-  }));
-  app.get('/api/admin/services',auth('admin'),safe(async(req,res)=>{
-    const saved=await ServiceCatalog.find().sort('sortOrder key').lean();
-    const byKey=new Map(saved.map(item=>[item.key,item]));
-    res.json({items:catalogDefaults.map(([key,title,description],sortOrder)=>({...{key,title,description,active:true,sortOrder},...(byKey.get(key)||{})}))});
-  }));
-  app.put('/api/admin/services/:key',auth('admin'),safe(async(req,res)=>{
-    const key=clean(req.params.key,30);
-    if(!catalogDefaults.some(row=>row[0]===key)) throw new Error('Unknown service key');
-    const title=clean(req.body.title,100),description=clean(req.body.description,1000);
-    if(!title) throw new Error('Service title is required');
-    const item=await ServiceCatalog.findOneAndUpdate({key},{$set:{title,description,active:req.body.active!==false,sortOrder:Math.max(0,Math.min(1000,Number(req.body.sortOrder)||0))}},{upsert:true,new:true,runValidators:true});
-    res.json({item});
-  }));
-
   app.get('/api/notification-preferences',auth('patient','helper','admin'),safe(async(req,res)=>{
     const prefs=await NotificationPreference.findOne({user:req.user._id}).lean();
     res.json(prefs||{pushEnabled:true,bookingUpdates:true,chatMessages:true,marketing:false});

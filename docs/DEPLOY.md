@@ -11,7 +11,7 @@ Leave "Include source files outside of the Root Directory" at its default (on).
 
 ## Environment
 - Website: nothing required. The API URL is `apiUrl` in `client/site.config.json` (override with `VITE_API_URL`).
-- API: see `server/.env.example` / README. Optional flags: `ENABLE_COMPANY_PANEL=1`.
+- API: see `server/.env.example` / README.
 
 ## Changing the API domain
 Update `apiUrl` in `client/site.config.json`, `expo.extra.apiUrl` in `mobile-app/app.json`, and the `connect-src` entry of the CSP in `client/vercel.json`.
