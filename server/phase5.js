@@ -188,7 +188,7 @@ function mountPhase5Routes(app,auth){
   if(!request)return res.status(404).json({error:'Emergency request not found'});
   const messages={called:'Our administrator has marked your ambulance request as called. Please keep your phone available.',confirmed:'Your ambulance request has been confirmed by the administrator.',rejected:'The administrator could not confirm your ambulance request. Please contact support or call 112 for an immediate emergency.',acknowledged:'Your assistance request has been acknowledged.',closed:'Your request has been closed.'};
   if(messages[req.body.status] && request.patient) {
-    await notifyUser(request.patient,req.body.status==='confirmed'?'Ambulance request confirmed':'Update on your request',messages[req.body.status],{emergencyRequestId:String(request._id),screen:'emergency-history'}).catch(()=>{});
+    await notifyUser(request.patient,req.body.status==='confirmed'?'Ambulance request confirmed':'Update on your request',messages[req.body.status],{type:'emergency',emergencyRequestId:String(request._id),screen:'emergency-history'}).catch(()=>{});
   }
   // Status notices by email only (no SMS). "called" email includes support number as missed-call fallback.
   const emailNotice = await sendEmergencyStatusEmail(request, req.body.status).catch((e) => ({ sent: false, reason: e.message }));

@@ -1,5 +1,5 @@
 const { alertAdmin } = require('./alerts');
-const { sendPushToUser } = require('./notifications');
+const { notifyUser } = require('./notifications');
 const mongoose = require('mongoose');
 const { SupportTicket, User, Notification } = require('./models');
 const { sendError } = require('./errors');
@@ -71,7 +71,7 @@ function mountSupportRoutes(app, auth) {
       ticket.messages.push({ sender: req.user._id, senderRole: 'admin', body });
       if (!['resolved', 'closed'].includes(ticket.status)) ticket.status = 'in_progress';
       await Notification.create({ recipient: ticket.owner, title: 'Support team replied', body: ticket.subject, data: { ticketId: String(ticket._id), screen: 'support-ticket' } });
-      await sendPushToUser(ticket.owner, 'Support team replied', ticket.subject, { ticketId: String(ticket._id), screen: 'support-ticket' });
+      await notifyUser(ticket.owner, 'Support team replied', ticket.subject, { type: 'support', ticketId: String(ticket._id), screen: 'support-ticket' });
     }
     await ticket.save();
     res.json({ ticket });

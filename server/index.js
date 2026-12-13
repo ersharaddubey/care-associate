@@ -44,7 +44,7 @@ const { acceptChecks } = optionalRequire('./eligibility', { acceptChecks: unavai
 const { adminPasswordIsStrong, adminOtpEmail, startAdminOtp, verifyAdminOtp } = require('./adminAuth');
 const { calculatePrice, calculateTokenPrice, minPayable, CONFIG: PRICING } = require('./pricing');
 const { createCashfreeOrder, fetchCashfreeOrder, verifyWebhookSignature } = require('./cashfree');
-const { sendPushToUser, notifyBooking, notifyUser } = require('./notifications');
+const { notifyBooking, notifyUser, sendPushToUser, registerPushToken, removePushToken, firebaseConfigured, isFcmToken, isExpoToken } = require('./notifications');
 const { uploadAadhaar, uploadPrivateDocument, deleteAadhaar, deletePrivateDocument, downloadAadhaar } = require('./cloudinary');
 
 const app = express();
@@ -414,17 +414,29 @@ app.delete('/api/me/account', auth('patient','helper'), wrap(async (req,res) => 
 
 // ---------- Push notification registration ----------
 app.post('/api/push-token', auth('patient', 'helper', 'admin'), wrap(async (req, res) => {
-  const token = cleanText(req.body.expoPushToken, 200);
-  if (!/^Expo(nent)?PushToken\[.+\]$/.test(token)) throw new Error('Invalid Expo push token');
-  await User.updateOne({ _id: req.user._id }, { $addToSet: { expoPushTokens: token } });
+  const fcmToken = cleanText(req.body.fcmToken, 4096);
+  const expoToken = cleanText(req.body.expoPushToken, 200);
+  if (!fcmToken && !expoToken) throw new Error('A push token is required');
+  if (fcmToken && !isFcmToken(fcmToken)) throw new Error('Invalid Firebase push token');
+  if (expoToken && !isExpoToken(expoToken)) throw new Error('Invalid Expo push token');
+  if (fcmToken) await registerPushToken(req.user._id, 'fcm', fcmToken);
+  if (expoToken) await registerPushToken(req.user._id, 'expo', expoToken);
   res.json({ registered: true });
 }));
 
 app.delete('/api/push-token', auth('patient', 'helper', 'admin'), wrap(async (req, res) => {
-  const token = cleanText(req.body.expoPushToken, 200);
-  if (!token) throw new Error('Expo push token is required');
-  await User.updateOne({ _id: req.user._id }, { $pull: { expoPushTokens: token } });
+  const fcmToken = cleanText(req.body.fcmToken, 4096);
+  const expoToken = cleanText(req.body.expoPushToken, 200);
+  if (!fcmToken && !expoToken) throw new Error('A push token is required');
+  if (fcmToken) await removePushToken(req.user._id, 'fcm', fcmToken);
+  if (expoToken) await removePushToken(req.user._id, 'expo', expoToken);
   res.json({ removed: true });
+}));
+
+// Lets a signed-in user (and the admin during setup) confirm that push reaches their own phone.
+app.post('/api/push-test', rateLimit({ scope: 'push-test', limit: 6, windowMs: 10 * 60 * 1000 }), auth('patient', 'helper', 'admin'), wrap(async (req, res) => {
+  const result = await sendPushToUser(req.user._id, 'Test notification', 'Push notifications are working on this phone.', { type: 'test', screen: 'notifications' }, { kind: 'account', force: true });
+  res.json({ firebaseConfigured: firebaseConfigured(), delivered: result.delivered, skipped: result.skipped, results: result.results });
 }));
 
 
@@ -515,7 +527,7 @@ app.patch('/api/admin/documents/:id/review', auth('admin'), wrap(async (req,res)
  doc.reviewedBy=req.user._id;
  doc.reviewedAt=new Date();
  await doc.save();
- await notifyUser(doc.owner,doc.reviewStatus==='approved'?'Document approved':'Document rejected',doc.title,{type:'document'});
+ await notifyUser(doc.owner,doc.reviewStatus==='approved'?'Document approved':'Document rejected',doc.title,{type:'document',screen:'documents'});
  res.json({document:publicDocument(doc)});
 }));
 
@@ -834,7 +846,7 @@ async function syncCashfreePayment(orderId) {
         await notifyBooking(booking, booking.helper, 'New paid booking', 'A patient booking has been confirmed for you.');
       } else {
         const available = await freeAssociates(booking.city, booking.startTime, booking.endTime, booking.hospital);
-        await Promise.all(available.map((associate) => notifyBooking(booking, associate._id, 'New patient request', `A paid booking is available at ${booking.hospital}, ${booking.city}. Open Jobs to review it.`)));
+        await Promise.all(available.map((associate) => notifyBooking(booking, associate._id, 'New patient request', `A paid booking is available at ${booking.hospital}, ${booking.city}. Open Jobs to review it.`, { screen: 'jobs' })));
       }
     }
   } else if (['EXPIRED', 'TERMINATED'].includes(order.order_status) && booking.paymentStatus !== 'paid') {
@@ -989,7 +1001,7 @@ app.post('/api/bookings/:id/chat', auth('patient', 'helper', 'admin'), wrap(asyn
   if (booking.chatMessages.length > 200) booking.chatMessages = booking.chatMessages.slice(-200);
   await booking.save();
   const recipient = String(booking.patient) === String(req.user._id) ? booking.helper : booking.patient;
-  await sendPushToUser(recipient, 'New booking message', message.slice(0, 100), { bookingId: String(booking._id), screen: 'chat' });
+  await notifyUser(recipient, 'New booking message', message.slice(0, 100), { type: 'chat', bookingId: String(booking._id), screen: 'chat' });
   const saved = booking.chatMessages[booking.chatMessages.length - 1];
   res.json({ ...saved.toObject(), sender: { _id: req.user._id, name: req.user.name, role: req.user.role } });
 }));
@@ -1108,7 +1120,7 @@ app.post('/api/admin/users/:id/verify', auth('admin'), wrap(async (req, res) => 
   }
   u.verified = !u.verified;
   await u.save();
-  await notifyUser(u._id, u.verified ? 'Account verified' : 'Verification removed', u.verified ? 'You can now accept Care Associate jobs.' : 'Your account needs review again. Contact support.', { type: 'verification' });
+  await notifyUser(u._id, u.verified ? 'Account verified' : 'Verification removed', u.verified ? 'You can now accept Care Associate jobs.' : 'Your account needs review again. Contact support.', { type: 'verification', screen: 'profile' });
   res.json(pub(u));
 }));
 

@@ -77,7 +77,8 @@
         {
           "defaultChannel": "booking-updates",
           "color": "#6F4FD6",
-          "enableRemoteNotifications": true
+          "enableRemoteNotifications": true,
+          "icon": "./assets/android-icon-monochrome.png"
         }
       ]
     ],
