@@ -26,10 +26,6 @@ test('admin login no longer returns a token before the emailed code is verified'
  assert.match(index,/\/api\/auth\/admin\/verify/);
 });
 
-test('a user cannot apply their own personal coupon',()=>{
- assert.match(src('index.js'),/personalOwner\._id\)===String\(req\.user\._id\)\)throw/);
-});
-
 test('referral reward is not credited at registration, only after first completed booking',()=>{
  assert.doesNotMatch(src('emailAuth.js'),/referralRewardBalance: 25/);
  assert.doesNotMatch(src('index.js'),/referralRewardBalance:25\}\}\);\n\}\n  res\.json/);

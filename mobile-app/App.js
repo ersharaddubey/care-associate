@@ -335,7 +335,7 @@ function BookingCard({ b, isAssoc, children }) {
 // ---------- Login / Register (opens only when needed) ----------
 function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
   const [mode, setMode] = useState(initialMode); // login | register | reset
-  const [f, setF] = useState({ name: '', email: '', phone: '', password: '', confirmPassword: '', loginId: '', city: '', role: 'patient', upiId: '' });
+  const [f, setF] = useState({ name: '', email: '', phone: '', password: '', confirmPassword: '', loginId: '', city: '', role: 'patient', upiId: '', referralCode: '' });
   const [hospitalCoverage, setHospitalCoverage] = useState([{ hospital: '', city: '' }]);
   const [otp, setOtp] = useState('');
   const [otpSent, setOtpSent] = useState(false);
@@ -463,7 +463,7 @@ function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
       const data = await api('/auth/email/verify', 'POST', {
         email: f.email.trim().toLowerCase(), otp, purpose: 'register', password: f.password,
         name: f.name, phone: f.phone, city: f.city, role: f.role,
-        upiId: f.upiId.trim(), hospitalCoverage: isAssoc ? hospitalCoverage : [],
+        upiId: f.upiId.trim(), referralCode: f.referralCode.trim(), hospitalCoverage: isAssoc ? hospitalCoverage : [],
       });
       await finishLogin(data);
     } catch (e) { notify(e.message, true); } finally { setBusy(false); }
@@ -538,6 +538,7 @@ function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
               <Input placeholder="Full name" value={f.name} onChangeText={set('name')}/>
               <Input placeholder="Mobile number" keyboardType="phone-pad" value={f.phone} onChangeText={set('phone')}/>
               <Input placeholder="City" value={f.city} onChangeText={set('city')}/>
+              <Input placeholder="Referral code (optional)" autoCapitalize="characters" value={f.referralCode} onChangeText={set('referralCode')}/>
               <Text style={s.authText13}>EMAIL ADDRESS</Text>
               <Input placeholder="you@example.com" keyboardType="email-address" autoCapitalize="none" autoCorrect={false} value={f.email} onChangeText={set('email')} editable={!otpSent}/>
               <Text style={s.authText13}>PASSWORD</Text>
@@ -761,6 +762,8 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
   const [hours, setHours] = useState(4);
   const [bookingType, setBookingType] = useState('hourly');
   const [pickupDrop, setPickupDrop] = useState(false);
+  const [useReferralReward,setUseReferralReward]=useState(false);
+  const [referralRewardBalance,setReferralRewardBalance]=useState(0);
   const [price, setPrice] = useState(null);
   const [free, setFree] = useState([]);
   const [pick, setPick] = useState('any');
@@ -780,7 +783,7 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
     AsyncStorage.setItem('ca_pref_pay_method', m).catch(() => {});
   };
   useEffect(() => { if (selectedService) setF(old => ({ ...old, service: selectedService })); }, [selectedService]);
-  useEffect(() => { if (user?.role === 'patient') { api('/patient/experience').then(setPatientExperience).catch(() => {}); } else { setPatientExperience(null); } }, [user?.id]);
+  useEffect(() => { if (user?.role === 'patient') { api('/patient/experience').then(setPatientExperience).catch(() => {}); api('/referrals/mine').then(r=>setReferralRewardBalance(Number(r.referralRewardBalance||0))).catch(()=>setReferralRewardBalance(0)); } else { setPatientExperience(null); } }, [user?.id]);
   useEffect(() => { if (repeatBooking) { setF(old => ({ ...old, service: repeatBooking.service || 'queue', hospital: repeatBooking.hospital || '', city: repeatBooking.city || user?.city || '', details: repeatBooking.details || '' })); setDate(''); setPick('any'); } }, [repeatBooking?._id]);
 
   const range = () => {
@@ -825,7 +828,7 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
       setPayBusy(true);
       setLastPayError('');
       const bookingPayload = {
-        ...f, bookingType, pickupDrop, ...range(), helperId: pick === 'any' ? undefined : pick, familyProfileId: familyProfileId || undefined, familyConsent,
+        ...f, bookingType, pickupDrop, useReferralReward: bookingType==='hourly' && useReferralReward, ...range(), helperId: pick === 'any' ? undefined : pick, familyProfileId: familyProfileId || undefined, familyConsent,
       };
       const fingerprint = JSON.stringify(bookingPayload);
       if (bookingRequestRef.current.fingerprint !== fingerprint || !bookingRequestRef.current.key) {
@@ -1055,6 +1058,11 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
             {free.map((a) => <TouchableOpacity key={a.id} style={s.opt} onPress={() => setPick(a.id)}><View style={s.supportCardRow}><MenuIcon id="profile" active={pick===a.id} size={18}/><Text style={s.authScrollView}>{a.name} • {a.ratingAverage ? a.ratingAverage.toFixed(1)+' rating' : 'New'}</Text></View></TouchableOpacity>)}
           </>}
         </View>
+        {bookingType==='hourly' && referralRewardBalance>0 && <View style={s.card}>
+          <TouchableOpacity style={s.opt} onPress={()=>setUseReferralReward(v=>!v)}>
+            <View style={s.supportCardRow}><MenuIcon id="referrals" active={useReferralReward} size={18}/><Text>Use reward balance • ₹{referralRewardBalance} available</Text></View>
+          </TouchableOpacity>
+        </View>}
         <View style={s.card}>
           {!price ? <Text style={s.muted}>Calculating price…</Text> : bookingType === 'token' ? <Text style={s.muted}>Token booking • No duration • ₹250 fixed</Text> : <Text style={s.muted}>{price.totalHours} hours • Day ₹150/hr • Night (8 PM to 6 AM) ₹200/hr</Text>}
           <Text style={s.muted}>Need only a queue token? Choose a token booking. Need someone to stay with you? Book by the hour. Refunds for cancelled paid bookings go through support.</Text>
@@ -2075,6 +2083,29 @@ function BookingOperations({ notify, isAssoc }) {
   </View>;
 }
 
+function ReferralCentre({notify}) {
+ const [data,setData]=useState(null);
+ useEffect(()=>{api('/referrals/mine').then(setData).catch(e=>notify(e.message,true));},[]);
+ const share=()=>Share.share({message:'Join Care Associate with my referral code '+(data?.code||'')+'. Enter it during registration.'});
+ return <View>
+  <View style={s.card}>
+   <Text style={s.h2}>Refer & Earn</Text>
+   <Text style={s.muted}>Share your code. You earn a reward when someone you refer completes their first paid booking.</Text>
+   <Text style={s.price}>{data?.code||'Loading…'}</Text>
+   <Btn title="Share my code" onPress={share} disabled={!data?.code}/>
+  </View>
+  <View style={s.card}>
+   <Text style={s.h3}>Reward balance</Text>
+   <Text style={s.price}>₹{Number(data?.referralRewardBalance||0).toFixed(2)}</Text>
+  </View>
+  <View style={s.card}>
+   <Text style={s.h3}>Your referrals</Text>
+   {(data?.items||[]).map(item=><View key={item._id} style={s.opt}><Text>{item.referredUser?.name||'New referral'}</Text><Text style={s.muted}>{String(item.status||'pending').toUpperCase()}</Text></View>)}
+   {!!data&&!(data.items||[]).length&&<Text style={s.muted}>No referrals yet.</Text>}
+  </View>
+ </View>;
+}
+
 function MenuIcon({ id, active = false, size = 20, plain = false }) {
   const paths = {
     menu: 'M3 6h18 M3 12h18 M3 18h18',
@@ -2111,6 +2142,7 @@ function MenuIcon({ id, active = false, size = 20, plain = false }) {
     delivery: 'M3 6h18v12H3z M3 7l9 7 9-7',
     staff: 'M12 3 20 6v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z M9 12h6',
     diagnostics: 'M4 12h4l2-5 4 10 2-5h4',
+    referrals: 'M16 8a3 3 0 1 0-6 0 3 3 0 0 0 6 0 M4 20c.5-4 2.5-6 6-6 M17 14v6 M14 17h6',
     users: 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6 M3 20c.5-4 2.5-6 6-6s5.5 2 6 6 M17 8h4 M19 6v4',
     finance: 'M3 6h18v13H3z M3 10h18 M7 15h4',
     payouts: 'M12 3v18 M17 7c0-2-2-3-5-3S7 5 7 7s2 3 5 4 5 2 5 4-2 4-5 4-5-1-5-3',
@@ -2126,9 +2158,9 @@ function MenuIcon({ id, active = false, size = 20, plain = false }) {
 }
 
 const TABS = {
-  guest: [['new', 'new', 'Book'], ['emergency', 'emergency', 'Emergency'], ['mine', 'mine', 'My bookings'], ['help', 'help', 'Help'], ['login', 'login', 'Log in'], ['register', 'register', 'Create account'], ['profile', 'profile', 'Profile']],
-  patient: [['new', 'new', 'Book'], ['mine', 'mine', 'My bookings'], ['emergency', 'emergency', 'Emergency'], ['profile', 'profile', 'Profile'], ['visit', 'visit', 'Visit'], ['notifications', 'notifications', 'Alerts'], ['family', 'family', 'Family'], ['safety', 'safety', 'Report'], ['documents', 'documents', 'Documents'], ['help', 'help', 'Help']],
-  helper: [['jobs', 'jobs', 'Jobs'], ['mine', 'mine', 'My jobs'], ['visit', 'visit', 'Visit'], ['training', 'training', 'Training'], ['performance', 'performance', 'Performance'], ['notifications', 'notifications', 'Alerts'], ['cal', 'mine', 'Calendar'], ['profile', 'profile', 'Profile'], ['earnings', 'earnings', 'Earnings'], ['safety', 'safety', 'Report'], ['documents', 'documents', 'Documents'], ['support', 'support', 'Support']],
+  guest: [['new', 'new', 'Book'], ['emergency', 'emergency', 'Emergency'], ['mine', 'mine', 'My bookings'], ['help', 'help', 'Help'], ['login', 'login', 'Log in'], ['register', 'register', 'Create account'], ['referrals', 'referrals', 'Refer & Earn'], ['profile', 'profile', 'Profile']],
+  patient: [['new', 'new', 'Book'], ['mine', 'mine', 'My bookings'], ['referrals', 'referrals', 'Refer & Earn'], ['emergency', 'emergency', 'Emergency'], ['profile', 'profile', 'Profile'], ['visit', 'visit', 'Visit'], ['notifications', 'notifications', 'Alerts'], ['family', 'family', 'Family'], ['safety', 'safety', 'Report'], ['documents', 'documents', 'Documents'], ['help', 'help', 'Help']],
+  helper: [['jobs', 'jobs', 'Jobs'], ['mine', 'mine', 'My jobs'], ['referrals', 'referrals', 'Refer & Earn'], ['visit', 'visit', 'Visit'], ['training', 'training', 'Training'], ['performance', 'performance', 'Performance'], ['notifications', 'notifications', 'Alerts'], ['cal', 'mine', 'Calendar'], ['profile', 'profile', 'Profile'], ['earnings', 'earnings', 'Earnings'], ['safety', 'safety', 'Report'], ['documents', 'documents', 'Documents'], ['support', 'support', 'Support']],
 };
 
 function AccountDeletion({ user, notify, onDeleted }) {
@@ -2506,9 +2538,12 @@ function Root() {
           )}
           {user && cur === 'notifications' && <NotificationCentre notify={notify} />}
           {role === 'helper' && cur === 'visit' && <BookingOperations notify={notify} isAssoc />}
+          {cur === 'referrals' && (['patient','helper'].includes(role)
+            ? <ReferralCentre notify={notify} />
+            : <LoginPrompt onLogin={() => openAuth('login')} onRegister={() => openAuth('register')} />)}
           {role === 'helper' && cur === 'support' && <SupportCentre notify={notify} />}
           {role === 'helper' && cur === 'documents' && <DocumentVault notify={notify} />}
-          {role === 'helper' && !['notifications','support','documents','visit'].includes(cur) && <Associate user={user} setUser={setUser} notify={notify} tab={cur} onLogout={logout} />}
+          {role === 'helper' && !['notifications','support','documents','visit','referrals'].includes(cur) && <Associate user={user} setUser={setUser} notify={notify} tab={cur} onLogout={logout} />}
           {role === 'patient' && cur === 'profile' && <AccountProfile user={user} setUser={setUser} onDeleted={logout} notify={notify} />}
         </ScrollView>
       </KeyboardAvoidingView>
