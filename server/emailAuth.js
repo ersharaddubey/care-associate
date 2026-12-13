@@ -1,3 +1,4 @@
+const { alertAdmin } = require('./alerts');
 const crypto = require('crypto');
 const bcrypt = require('bcryptjs');
 const { mailer } = require('./mail');
@@ -201,6 +202,7 @@ function mountEmailAuthRoutes(app, { sign, pub }) {
       if (referrer) {
         await Referral.create({ referrer: referrer._id, referredUser: user._id, code: referralCode, status: 'pending', rewardAmount: 25, payoutStatus: 'not_eligible', note: '₹25 referral reward will be credited after each completed booking' });
       }
+      await alertAdmin(role === 'helper' ? 'New Care Associate registration' : 'New patient registration', { Name: name, Phone: phone, Email: email, City: city, Hospitals: hospitalCoverage.map(h => h.name).join(', '), 'Referral code used': referralCode });
       res.json({ token: sign(user), user: pub(user) });
     } catch (error) {
       if (error.code === 11000) return res.status(409).json({ error: 'This email or mobile number is already registered.' });

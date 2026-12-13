@@ -1173,7 +1173,7 @@ function ServiceDetail({ serviceId, onBack, onContinue }) {
 }
 
 // ---------- My bookings (patient and Care Associate) ----------
-function MyBookings({ notify, isAssoc, tick, onRepeat }) {
+function MyBookings({ notify, isAssoc, tick, onRepeat, openBookingId, onOpened }) {
   const [list, setList] = useState([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
@@ -1182,6 +1182,13 @@ function MyBookings({ notify, isAssoc, tick, onRepeat }) {
   const [reviewComments,setReviewComments]=useState({});
   const [bookingSearch,setBookingSearch]=useState('');
   const [selectedBooking,setSelectedBooking]=useState(null);
+  // A tapped push notification asks for one booking: open its details once the list has loaded.
+  useEffect(() => {
+    if (!openBookingId || loading) return;
+    const match = list.find((b) => String(b._id) === String(openBookingId));
+    if (match) setSelectedBooking(match);
+    onOpened?.();
+  }, [openBookingId, loading, list]);
   const load = () => {
     setLoadError('');
     return api('/bookings/mine').then(rows => {
@@ -1442,7 +1449,7 @@ function Earnings({ notify }) {
   );
 }
 
-function Associate({ user, setUser, notify, tab, onLogout }) {
+function Associate({ user, setUser, notify, tab, onLogout, openBookingId, onBookingOpened }) {
   const [open, setOpen] = useState([]);
   const [mine, setMine] = useState([]);
   const [jobSearch, setJobSearch] = useState('');
@@ -1507,7 +1514,7 @@ function Associate({ user, setUser, notify, tab, onLogout }) {
   );
   if (tab === 'profile') return <Profile user={user} setUser={setUser} notify={notify} onDeleted={onLogout} />;
   if (tab === 'earnings') return <Earnings notify={notify} />;
-  if (tab === 'mine') return <MyBookings notify={notify} isAssoc tick={tab} />;
+  if (tab === 'mine') return <MyBookings notify={notify} isAssoc tick={tab} openBookingId={openBookingId} onOpened={onBookingOpened} />;
   if (tab === 'cal') return (
     <View style={s.card}>
       <Text style={s.supportCardText}>My availability calendar</Text>
@@ -1977,7 +1984,7 @@ function TrainingCentre({ notify }) {
   );
 }
 
-function NotificationCentre({ notify }) {
+function NotificationCentre({ notify, onOpen }) {
   const [items, setItems] = useState([]);
   const [prefs, setPrefs] = useState({ pushEnabled: true, bookingUpdates: true, chatMessages: true, marketing: false });
   const [isPrefsSaving, setPrefsBusy] = useState(false);
@@ -2024,6 +2031,18 @@ function NotificationCentre({ notify }) {
       notify('All notifications marked as read');
     } catch (e) { notify(e.message, true); }
   };
+  const [testing, setTesting] = useState(false);
+  const sendTest = async () => {
+    try {
+      setTesting(true);
+      const r = await api('/push-test', 'POST');
+      if (r.delivered > 0) notify('Test notification sent. It should arrive on this phone in a few seconds.');
+      else if (r.skipped === 'no_device') notify('This phone is not registered for push yet. Allow notifications in phone settings, then reopen the app.', true);
+      else if (!r.firebaseConfigured && (r.results || []).some(x => x.provider === 'fcm')) notify('Push is not set up on the server yet (Firebase keys are missing).', true);
+      else notify('Push could not be delivered' + (r.results?.[0]?.errorCode ? ' (' + r.results[0].errorCode + ')' : '') + '.', true);
+    } catch (e) { notify(e.message || 'Could not send the test notification', true); }
+    finally { setTesting(false); }
+  };
   const remove = async (id) => {
     try {
       await api('/notifications/' + id, 'DELETE');
@@ -2044,6 +2063,7 @@ function NotificationCentre({ notify }) {
         </View>
         <Text style={s.h3}>Push preferences</Text>
         { [["pushEnabled","Push notifications"],["bookingUpdates","Booking updates"],["chatMessages","Chat messages"],["marketing","Product announcements"]].map(([key,label])=><View key={key} style={[s.rowBetween,s.notificationCentreView]}><Text style={s.authScrollView}>{label}</Text><Switch disabled={isPrefsSaving} value={!!prefs[key]} onValueChange={v=>changePref(key,v)} trackColor={{true:C.p}}/></View>)}
+        <Btn kind="alt" title={testing ? 'Sending…' : 'Send test notification'} disabled={testing} onPress={sendTest} />
         {!!unreadCount && <Btn title="Mark all as read" onPress={markAllRead} />}
       </View>
       {loading && <ActivityIndicator color={C.p} style={s.notificationCentreActivityIndicatorView} />}
@@ -2060,6 +2080,7 @@ function NotificationCentre({ notify }) {
           </View>
           <Text style={s.notificationCentreText}>{item.body}</Text>
           <Text style={s.muted}>{fmt(item.createdAt)}</Text>
+          {(item.data?.bookingId || (item.data?.screen && item.data.screen !== 'notifications')) && onOpen && <Btn kind="alt" small title="Open" onPress={() => { if (!item.readAt) markRead(item._id); onOpen(item.data); }} />}
           {!item.readAt && <Btn kind="alt" small title="Mark as read" onPress={() => markRead(item._id)} />}
         </View>
       ))}
@@ -2392,6 +2413,8 @@ function Root() {
   const [servicePage, setServicePage] = useState(null);
   const [selectedService, setSelectedService] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [pendingOpen, setPendingOpen] = useState(null);
+  const [openBookingId, setOpenBookingId] = useState(null);
   const [showOnboarding, setShowOnboarding] = useState(false);
   const [serverDown, setServerDown] = useState(false);
   const notify = (m, bad) => { setToast({ m, bad }); setTimeout(() => setToast(null), 4000); };
@@ -2422,22 +2445,70 @@ function Root() {
     return () => clearInterval(id);
   }, []);
 
+  // Push registration. Android registers its native Firebase (FCM) token; iOS keeps using an Expo push token.
   useEffect(() => {
     if (!user || !['patient', 'helper'].includes(user.role)) return undefined;
     let active = true;
+    const registerFcm = async (deviceToken) => {
+      const previous = await AsyncStorage.getItem('fcmPushToken');
+      await api('/push-token', 'POST', { fcmToken: deviceToken });
+      await AsyncStorage.setItem('fcmPushToken', deviceToken);
+      if (previous && previous !== deviceToken) await api('/push-token', 'DELETE', { fcmToken: previous }).catch(() => {});
+      // Older builds registered an Expo token for this phone; remove it so each alert arrives only once.
+      const legacy = await AsyncStorage.getItem('expoPushToken');
+      if (legacy) { await api('/push-token', 'DELETE', { expoPushToken: legacy }).catch(() => {}); await AsyncStorage.removeItem('expoPushToken'); }
+    };
     (async () => {
-      const projectId = Constants.expoConfig?.extra?.eas?.projectId || Constants.easConfig?.projectId;
-      if (!projectId) { console.warn('Set extra.eas.projectId after running eas init to enable push notifications.'); return; }
       if (Platform.OS === 'android') await Notifications.setNotificationChannelAsync('booking-updates', { name: 'Booking updates', importance: Notifications.AndroidImportance.HIGH, vibrationPattern: [0, 250, 250, 250] });
       const permission = await Notifications.getPermissionsAsync();
       let status = permission.status;
       if (status !== 'granted') status = (await Notifications.requestPermissionsAsync()).status;
       if (status !== 'granted') return;
+      if (Platform.OS === 'android') {
+        const device = await Notifications.getDevicePushTokenAsync();
+        if (active && device?.data) await registerFcm(String(device.data));
+        return;
+      }
+      const projectId = Constants.expoConfig?.extra?.eas?.projectId || Constants.easConfig?.projectId;
+      if (!projectId) { console.warn('Set extra.eas.projectId to enable iOS push notifications.'); return; }
       const token = (await Notifications.getExpoPushTokenAsync({ projectId })).data;
       if (active && token) { await AsyncStorage.setItem('expoPushToken', token); await api('/push-token', 'POST', { expoPushToken: token }); }
     })().catch((e) => console.warn('Push registration:', e.message));
-    return () => { active = false; };
+    // Firebase rotates device tokens now and then; keep the server up to date.
+    const refresh = Platform.OS === 'android' ? Notifications.addPushTokenListener((t) => { if (t?.data) registerFcm(String(t.data)).catch(() => {}); }) : null;
+    return () => { active = false; refresh?.remove(); };
   }, [user?.id]);
+
+  // Tapping a notification (app closed, in background, or open) opens the matching screen.
+  const lastResponse = Notifications.useLastNotificationResponse();
+  const handledResponse = useRef('');
+  useEffect(() => {
+    if (!lastResponse) return;
+    const key = lastResponse.notification.request.identifier + ':' + lastResponse.actionIdentifier;
+    if (handledResponse.current === key) return;
+    handledResponse.current = key;
+    const content = lastResponse.notification.request.content?.data || {};
+    const remote = lastResponse.notification.request.trigger?.remoteMessage?.data || {};
+    setPendingOpen({ ...remote, ...content });
+  }, [lastResponse]);
+  useEffect(() => {
+    if (!pendingOpen || !user) return;
+    const { screen, bookingId } = pendingOpen;
+    setPendingOpen(null);
+    const helper = user.role === 'helper';
+    let target = 'notifications';
+    if (screen === 'bookings' || screen === 'chat' || (!screen && bookingId)) target = 'mine';
+    else if (screen === 'jobs') target = helper ? 'jobs' : 'mine';
+    else if (screen === 'documents') target = 'documents';
+    else if (screen === 'profile') target = 'profile';
+    else if (screen === 'referrals') target = 'referrals';
+    else if (screen === 'support-ticket') target = helper ? 'support' : 'help';
+    else if (screen === 'emergency-history') target = helper ? 'notifications' : 'emergency';
+    setServicePage(null);
+    setMenuOpen(false);
+    setOpenBookingId(target === 'mine' && bookingId ? String(bookingId) : null);
+    setTab(target);
+  }, [pendingOpen, user]);
 
   const openAuth = (mode = 'login', reason = '') => setAuth({ mode, reason });
   const requireLogin = (reason) => { setPendingBook(true); openAuth('login', reason); };
@@ -2486,7 +2557,18 @@ function Root() {
   const role = user ? user.role : 'guest';
   const tabs = TABS[role] || TABS.guest;
   const cur = tab && tabs.some((t) => t[0] === tab && t[0] !== 'login') ? tab : tabs[0][0];
-  const logout = async () => { setMenuOpen(false); try { const pushToken = await AsyncStorage.getItem('expoPushToken'); if (pushToken) await api('/push-token', 'DELETE', { expoPushToken: pushToken }).catch(() => {}); } finally { TOKEN = ''; await AsyncStorage.multiRemove(['token', 'expoPushToken']).catch(() => {}); setUser(null); setTab(null); setAuth(null); setPendingBook(false); } };
+  const logout = async () => {
+    setMenuOpen(false);
+    try {
+      const [fcmToken, expoToken] = await Promise.all([AsyncStorage.getItem('fcmPushToken'), AsyncStorage.getItem('expoPushToken')]);
+      if (fcmToken) await api('/push-token', 'DELETE', { fcmToken }).catch(() => {});
+      if (expoToken) await api('/push-token', 'DELETE', { expoPushToken: expoToken }).catch(() => {});
+    } finally {
+      TOKEN = '';
+      await AsyncStorage.multiRemove(['token', 'expoPushToken', 'fcmPushToken']).catch(() => {});
+      setUser(null); setTab(null); setAuth(null); setPendingBook(false); setPendingOpen(null); setOpenBookingId(null);
+    }
+  };
   const onTab = (id) => {
     setMenuOpen(false);
     setServicePage(null);
@@ -2556,7 +2638,7 @@ function Root() {
               </View>
               {cur === 'visit' && <BookingOperations notify={notify} isAssoc={false} />}
               {cur === 'mine' && (user
-                ? <MyBookings notify={notify} tick={cur} onRepeat={(b) => { setRepeatBooking(b); setTab('new'); }} />
+                ? <MyBookings notify={notify} tick={cur} onRepeat={(b) => { setRepeatBooking(b); setTab('new'); }} openBookingId={openBookingId} onOpened={() => setOpenBookingId(null)} />
                 : <LoginPrompt onLogin={() => openAuth('login')} onRegister={() => openAuth('register')} />)}
               {cur === 'family' && <PatientCentre notify={notify} />}
               {cur === 'documents' && role === 'patient' && <DocumentVault notify={notify} />}
@@ -2565,14 +2647,14 @@ function Root() {
               {cur === 'help' && (user ? <SupportCentre notify={notify} /> : <Help />)}
             </>
           )}
-          {user && cur === 'notifications' && <NotificationCentre notify={notify} />}
+          {user && cur === 'notifications' && <NotificationCentre notify={notify} onOpen={setPendingOpen} />}
           {role === 'helper' && cur === 'visit' && <BookingOperations notify={notify} isAssoc />}
           {cur === 'referrals' && (['patient','helper'].includes(role)
             ? <ReferralCentre notify={notify} />
             : <LoginPrompt onLogin={() => openAuth('login')} onRegister={() => openAuth('register')} />)}
           {role === 'helper' && cur === 'support' && <SupportCentre notify={notify} />}
           {role === 'helper' && cur === 'documents' && <DocumentVault notify={notify} />}
-          {role === 'helper' && !['notifications','support','documents','visit','referrals'].includes(cur) && <Associate user={user} setUser={setUser} notify={notify} tab={cur} onLogout={logout} />}
+          {role === 'helper' && !['notifications','support','documents','visit','referrals'].includes(cur) && <Associate user={user} setUser={setUser} notify={notify} tab={cur} onLogout={logout} openBookingId={openBookingId} onBookingOpened={() => setOpenBookingId(null)} />}
           {role === 'patient' && cur === 'profile' && <AccountProfile user={user} setUser={setUser} onDeleted={logout} notify={notify} />}
         </ScrollView>
       </KeyboardAvoidingView>
