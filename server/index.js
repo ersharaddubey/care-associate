@@ -8,7 +8,8 @@ const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const crypto = require('crypto');
-const { User, Booking, PrivateDocument, Referral, Notification, CallbackRequest, Review } = require('./models');
+const { User, Booking, PrivateDocument, Referral, Notification, CallbackRequest, Review, ReferralWithdrawal } = require('./models');
+const { creditReferralReward, mountReferralRoutes } = require('./referrals');
 const { buildPublicStats, limits: publicStatsLimits } = require('./publicStats');
 const { mountEmailAuthRoutes } = require('./emailAuth');
 // These modules (tabs, adminRoles, eligibility, adminTools) are not in the repository. A missing file used to crash
@@ -223,7 +224,7 @@ const auth = (...roles) => async (req, res, next) => {
       let permission = null;
       if (path.startsWith('/api/admin/users')) permission = 'users';
       else if (path.startsWith('/api/admin/bookings')) permission = 'bookings';
-      else if (path.startsWith('/api/admin/finance') || path.startsWith('/api/admin/payouts') || path.startsWith('/api/admin/wallet')) permission = 'finance';
+      else if (path.startsWith('/api/admin/finance') || path.startsWith('/api/admin/payouts') || path.startsWith('/api/admin/wallet') || path.startsWith('/api/admin/referral-withdrawals')) permission = 'finance';
       else if (path.startsWith('/api/admin/reports')) permission = 'reports';
       else if (path.startsWith('/api/admin/support')) permission = 'support';
       else if (path.startsWith('/api/admin/incidents') || path.startsWith('/api/admin/emergency')) permission = 'safety';
@@ -376,6 +377,7 @@ app.delete('/api/me/account', auth('patient','helper'), wrap(async (req,res) => 
     const pendingPayout = await db.collection('payouts').findOne({ helper: userId, status: 'pending' });
     if (pendingPayout) return res.status(409).json({ error: 'A payout is still pending. Contact support to settle it before deleting this account.' });
   }
+  if (await ReferralWithdrawal.exists({ user: userId, status: 'pending' })) return res.status(409).json({ error: 'A referral withdrawal is still pending. Please wait for it to be processed before deleting this account.' });
   const pendingRefund = await Booking.findOne({ patient: userId, 'refunds.status': 'PENDING' }).select('_id');
   if (pendingRefund) return res.status(409).json({ error: 'A refund is still being processed. Please wait for it to finish before deleting this account.' });
 
@@ -402,6 +404,7 @@ app.delete('/api/me/account', auth('patient','helper'), wrap(async (req,res) => 
   await db.collection('notificationpreferences').deleteMany({ user: userId });
   await db.collection('notificationdeliveries').deleteMany({ user: userId });
   await db.collection('clientdiagnostics').deleteMany({ user: userId });
+  await ReferralWithdrawal.updateMany({ user: userId }, { $set: { user: null, upiId: '' } });
   await Referral.deleteMany({ $or: [{ referrer: userId }, { referredUser: userId }] });
   await User.deleteOne({ _id: userId });
   res.json({ deleted: true, message: 'Your account and selected family data have been permanently deleted.' });
@@ -1005,24 +1008,10 @@ app.post('/api/bookings/:id/end', auth('helper'), wrap(async (req, res) => {
   if (!b) throw new Error('This job has already been completed or changed');
   await notifyBooking(b, b.patient, 'Duty completed', 'Your Care Associate has completed the duty.');
   await notifyBooking(b, req.user._id, 'Duty completed', 'Your duty has been marked complete.');
-  // Referral reward is released only now: the referred user's first paid booking is complete.
+  // Referral reward: the referrer earns on every completed paid booking.
   try { await creditReferralReward(b); } catch (error) { console.error('Referral reward credit failed:', error.message); }
   res.json(b);
 }));
-
-async function creditReferralReward(booking) {
-  if (!booking || booking.paymentStatus !== 'paid' || booking.status !== 'completed') return;
-  // Atomic claim: pending -> qualified happens exactly once per referred user.
-  const referral = await Referral.findOneAndUpdate(
-    { referredUser: booking.patient, status: 'pending' },
-    { $set: { status: 'qualified', qualifiedAt: new Date(), qualifyingBooking: booking._id, note: '₹25 referral reward credited after first completed booking' } },
-    { new: true });
-  if (!referral) return;
-  const referrer = await User.findOne({ _id: referral.referrer, isSuspended: { $ne: true } }).select('_id');
-  if (!referrer) { await Referral.updateOne({ _id: referral._id }, { $set: { status: 'rejected', note: 'Referrer is no longer eligible' } }); return; }
-  await User.updateOne({ _id: referrer._id }, { $inc: { referralRewardBalance: Number(referral.rewardAmount || 25) } });
-  await Notification.create({ recipient: referrer._id, title: 'Referral reward credited', body: '₹' + Number(referral.rewardAmount || 25) + ' was added to your wallet because someone you referred completed their first booking.', data: { type: 'referral_reward', referralId: String(referral._id) } });
-}
 
 app.post('/api/bookings/:id/cancel', auth('patient'), wrap(async (req, res) => {
   const existing = await Booking.findOne({ _id: req.params.id, patient: req.user._id });
@@ -1127,13 +1116,7 @@ app.get('/api/admin/bookings', auth('admin'), wrap(async (req, res) => {
   res.json({ revenue, bookings: list });
 }));
 
-app.get('/api/referrals/mine',auth('patient','helper'),wrap(async(req,res)=>{
- const fresh=await User.findById(req.user._id);
- if(!fresh.referralCode){fresh.referralCode='CA'+crypto.randomBytes(5).toString('hex').toUpperCase();await fresh.save();}
- const items=await Referral.find({referrer:req.user._id}).populate('referredUser','name role city createdAt').sort('-createdAt').lean();
- res.json({code:fresh.referralCode||'',referralRewardBalance:Number(fresh.referralRewardBalance||0),items});
-}));
-
+mountReferralRoutes(app,{auth,wrap,newCode:()=>'CA'+crypto.randomBytes(5).toString('hex').toUpperCase()});
 
 function requireSuperAdmin(req,res){if(Array.isArray(req.user.adminPermissions)) {res.status(403).json({error:'Only the primary administrator can manage admin staff'});return false;}return true;}
 app.get('/api/admin/staff',auth('admin'),wrap(async(req,res)=>{

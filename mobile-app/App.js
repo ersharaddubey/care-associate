@@ -2085,22 +2085,36 @@ function BookingOperations({ notify, isAssoc }) {
 
 function ReferralCentre({notify}) {
  const [data,setData]=useState(null);
- useEffect(()=>{api('/referrals/mine').then(setData).catch(e=>notify(e.message,true));},[]);
+ const [upi,setUpi]=useState('');
+ const [busy,setBusy]=useState(false);
+ const load=()=>api('/referrals/mine').then(d=>{setData(d);setUpi(v=>v||d.upiId||'');}).catch(e=>notify(e.message,true));
+ useEffect(()=>{load();},[]);
  const share=()=>Share.share({message:'Join Care Associate with my referral code '+(data?.code||'')+'. Enter it during registration.'});
+ const withdraw=async()=>{setBusy(true);try{await api('/referrals/withdraw','POST',{upiId:upi.trim()});notify('Withdrawal requested.');await load();}catch(e){notify(e.message,true);}finally{setBusy(false);}};
+ const w=data?.withdraw;
+ const pending=(data?.withdrawals||[]).some(x=>x.status==='pending');
  return <View>
   <View style={s.card}>
    <Text style={s.h2}>Refer & Earn</Text>
-   <Text style={s.muted}>Share your code. You earn a reward when someone you refer completes their first paid booking.</Text>
+   <Text style={s.muted}>You earn ₹25 every time someone you referred completes a paid booking.</Text>
    <Text style={s.price}>{data?.code||'Loading…'}</Text>
    <Btn title="Share my code" onPress={share} disabled={!data?.code}/>
   </View>
   <View style={s.card}>
    <Text style={s.h3}>Reward balance</Text>
    <Text style={s.price}>₹{Number(data?.referralRewardBalance||0).toFixed(2)}</Text>
+   <Text style={s.muted}>Use it on an hourly booking, or withdraw it at ₹1000 or after 30 days.</Text>
+   {!!w&&!w.eligible&&!!w.unlockAt&&Number(data.referralRewardBalance)>0&&<Text style={s.muted}>Withdrawal opens on {new Date(w.unlockAt).toLocaleDateString('en-IN')}.</Text>}
+   {pending&&<Text style={s.muted}>Your withdrawal is being processed.</Text>}
+   {!!w?.eligible&&!pending&&<>
+    <Input placeholder="UPI ID (name@bank)" autoCapitalize="none" value={upi} onChangeText={setUpi}/>
+    <Btn title={busy?'Requesting…':'Withdraw to UPI'} onPress={withdraw} disabled={busy||!upi.trim()}/>
+   </>}
+   {(data?.withdrawals||[]).map(x=><View key={x._id} style={s.opt}><Text>₹{x.amount}</Text><Text style={s.muted}>{String(x.status).toUpperCase()}</Text></View>)}
   </View>
   <View style={s.card}>
    <Text style={s.h3}>Your referrals</Text>
-   {(data?.items||[]).map(item=><View key={item._id} style={s.opt}><Text>{item.referredUser?.name||'New referral'}</Text><Text style={s.muted}>{String(item.status||'pending').toUpperCase()}</Text></View>)}
+   {(data?.items||[]).map(item=><View key={item._id} style={s.opt}><Text>{item.referredUser?.name||'New referral'}</Text><Text style={s.muted}>{item.uses||0} bookings, ₹{item.totalEarned||0} earned</Text></View>)}
    {!!data&&!(data.items||[]).length&&<Text style={s.muted}>No referrals yet.</Text>}
   </View>
  </View>;
