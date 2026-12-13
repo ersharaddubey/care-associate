@@ -1,4 +1,5 @@
 process.env.TZ = 'Asia/Kolkata'; // for day/night rates and calendar dates
+const { alertAdmin } = require('./alerts');
 require('dotenv').config();
 process.env.TZ = 'Asia/Kolkata';
 const express = require('express');
@@ -43,7 +44,7 @@ const { acceptChecks } = optionalRequire('./eligibility', { acceptChecks: unavai
 const { adminPasswordIsStrong, adminOtpEmail, startAdminOtp, verifyAdminOtp } = require('./adminAuth');
 const { calculatePrice, calculateTokenPrice, minPayable, CONFIG: PRICING } = require('./pricing');
 const { createCashfreeOrder, fetchCashfreeOrder, verifyWebhookSignature } = require('./cashfree');
-const { sendPushToUser, notifyBooking } = require('./notifications');
+const { sendPushToUser, notifyBooking, notifyUser } = require('./notifications');
 const { uploadAadhaar, uploadPrivateDocument, deleteAadhaar, deletePrivateDocument, downloadAadhaar } = require('./cloudinary');
 
 const app = express();
@@ -414,7 +415,7 @@ app.delete('/api/me/account', auth('patient','helper'), wrap(async (req,res) => 
 // ---------- Push notification registration ----------
 app.post('/api/push-token', auth('patient', 'helper', 'admin'), wrap(async (req, res) => {
   const token = cleanText(req.body.expoPushToken, 200);
-  if (!/^Expo(nent)?PushToken\\[.+\\]$/.test(token)) throw new Error('Invalid Expo push token');
+  if (!/^Expo(nent)?PushToken\[.+\]$/.test(token)) throw new Error('Invalid Expo push token');
   await User.updateOne({ _id: req.user._id }, { $addToSet: { expoPushTokens: token } });
   res.json({ registered: true });
 }));
@@ -460,6 +461,7 @@ app.post('/api/documents', auth('patient','helper'), wrap(async (req,res) => {
   await deleteAadhaar(uploaded.public_id).catch(()=>{});
   throw error;
  }
+ await alertAdmin('New private document uploaded',{Name:req.user.name,Phone:req.user.phone,Role:req.user.role,Title:title,Category:category});
  res.status(201).json({document:publicDocument(doc)});
 }));
 
@@ -513,6 +515,7 @@ app.patch('/api/admin/documents/:id/review', auth('admin'), wrap(async (req,res)
  doc.reviewedBy=req.user._id;
  doc.reviewedAt=new Date();
  await doc.save();
+ await notifyUser(doc.owner,doc.reviewStatus==='approved'?'Document approved':'Document rejected',doc.title,{type:'document'});
  res.json({document:publicDocument(doc)});
 }));
 
@@ -588,6 +591,7 @@ const uploadKyc = async (req, res, type) => {
   if (previousPublicId && previousPublicId !== uploaded.public_id) {
     await deleteAadhaar(previousPublicId).catch((error) => console.error('Old document cleanup failed:', error.message));
   }
+  await alertAdmin('Care Associate document uploaded', { Name: req.user.name, Phone: req.user.phone, City: req.user.city, Document: type });
   res.json(pub(req.user));
 };
 app.post('/api/me/aadhaar', auth('helper'), wrap((req, res) => uploadKyc(req, res, 'aadhaar')));
@@ -652,6 +656,7 @@ app.post('/api/callback-requests', wrap(async (req,res)=>{
   const reason=cleanText(req.body.reason,60);
   const details=cleanText(req.body.details,300);
   const request=await CallbackRequest.create({name,phone:digits,city,reason,details,status:'pending',source:'homepage'});
+  await alertAdmin('New callback request',{Name:name,Phone:digits,City:city,Reason:reason,Details:details});
   res.status(201).json({ok:true,id:request._id,message:'Your callback request has been received. Our team will contact you.'});
 }));
 
@@ -667,6 +672,7 @@ app.post('/api/hospital-requests', wrap(async (req,res)=>{
   if(city.length<2)throw new Error('Please enter your city.');
   if(hospital.length<2)throw new Error('Please enter the hospital name.');
   const request=await CallbackRequest.create({name,phone:digits,city,hospital,status:'pending',source:'hospital-request'});
+  await alertAdmin('New hospital request',{Name:name,Phone:digits,City:city,Hospital:hospital});
   res.status(201).json({ok:true,id:request._id,message:'Thanks. We have your hospital request and will contact you.'});
 }));
 
@@ -822,6 +828,8 @@ async function syncCashfreePayment(orderId) {
       if (booking.status !== 'cancelled') booking.status = nextStatus;
       await booking.save();
       await notifyBooking(booking, booking.patient, 'Payment confirmed', 'Your Care Associate booking is now confirmed.');
+      const customer = await User.findById(booking.patient).select('name phone email');
+      await alertAdmin('New paid booking', { Name: customer?.name, Phone: customer?.phone, Email: customer?.email, Service: booking.service, Hospital: booking.hospital, City: booking.city, Start: booking.startTime, End: booking.endTime, Amount: '₹' + booking.amount, 'Pickup and drop': booking.pickupDrop ? 'Yes' : 'No', Details: booking.details, 'Booking ID': String(booking._id) });
       if (booking.helper) {
         await notifyBooking(booking, booking.helper, 'New paid booking', 'A patient booking has been confirmed for you.');
       } else {
@@ -830,8 +838,10 @@ async function syncCashfreePayment(orderId) {
       }
     }
   } else if (['EXPIRED', 'TERMINATED'].includes(order.order_status) && booking.paymentStatus !== 'paid') {
+    const firstFailure = booking.paymentStatus !== 'failed';
     booking.paymentStatus = 'failed';
     await booking.save();
+    if (firstFailure) await notifyBooking(booking, booking.patient, 'Payment not completed', 'Your payment did not go through, so the booking is not confirmed.');
     if(booking.referralRewardReserved&&booking.referralRewardUsed>0){
       await User.updateOne({_id:booking.patient},{$inc:{referralRewardBalance:booking.referralRewardUsed}});
       booking.referralRewardReserved=false;await booking.save();
@@ -1030,6 +1040,9 @@ app.post('/api/bookings/:id/cancel', auth('patient'), wrap(async (req, res) => {
     { _id: req.params.id, patient: req.user._id, status: { $in: ['awaiting_payment', 'pending', 'accepted'] }, paymentStatus: { $ne: 'paid' } },
     { status: 'cancelled', ...(reason ? { cancelReason: reason } : {}) }, { new: true });
   if (!b) throw new Error('This booking cannot be cancelled');
+  await notifyBooking(b, b.patient, 'Booking cancelled', 'Your booking has been cancelled.');
+  if (b.helper) await notifyBooking(b, b.helper, 'Booking cancelled', 'The patient cancelled this booking.');
+  await alertAdmin('Booking cancelled', { Name: req.user.name, Phone: req.user.phone, Hospital: b.hospital, City: b.city, Reason: reason, 'Booking ID': String(b._id) });
   res.json({ ...b.toObject?.() ? b.toObject() : b, refundStatus: 'not_applicable', message: reason ? 'Cancelled. Reason saved.' : 'Cancelled.' });
 }));
 
@@ -1095,6 +1108,7 @@ app.post('/api/admin/users/:id/verify', auth('admin'), wrap(async (req, res) => 
   }
   u.verified = !u.verified;
   await u.save();
+  await notifyUser(u._id, u.verified ? 'Account verified' : 'Verification removed', u.verified ? 'You can now accept Care Associate jobs.' : 'Your account needs review again. Contact support.', { type: 'verification' });
   res.json(pub(u));
 }));
 

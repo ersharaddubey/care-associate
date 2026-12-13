@@ -1,6 +1,8 @@
 // Refer & Earn: ₹25 for every completed paid booking by a referred user.
 // The balance can be used on bookings, or withdrawn to UPI once it reaches ₹1000
 // or 30 days after it started building up.
+const { alertAdmin } = require('./alerts');
+const { sendPushToUser } = require('./notifications');
 const { User, Booking, Referral, ReferralWithdrawal, Notification } = require('./models');
 
 const REWARD = 25;
@@ -45,6 +47,7 @@ async function creditReferralReward(booking) {
     },
   });
   await Notification.create({ recipient: referrer._id, title: 'Referral reward credited', body: '₹' + REWARD + ' was added to your wallet because someone you referred completed a booking.', data: { type: 'referral_reward', referralId: String(referral._id) } });
+  await sendPushToUser(referrer._id, 'Referral reward credited', '₹' + REWARD + ' was added to your wallet.');
 }
 
 function mountReferralRoutes(app, { auth, wrap, newCode }) {
@@ -82,6 +85,7 @@ function mountReferralRoutes(app, { auth, wrap, newCode }) {
     if (!debit.modifiedCount) return res.status(409).json({ error: 'Your balance changed. Refresh and try again.' });
     try {
       const withdrawal = await ReferralWithdrawal.create({ user: user._id, amount, upiId, cycleStartedAt: user.referralCycleStartedAt });
+      await alertAdmin('Referral withdrawal request', { Name: user.name, Phone: user.phone, Amount: '₹' + amount, 'UPI ID': upiId });
       res.status(201).json({ withdrawal });
     } catch (error) {
       await User.updateOne({ _id: user._id }, { $inc: { referralRewardBalance: amount }, $set: { referralCycleStartedAt: user.referralCycleStartedAt } });
@@ -104,6 +108,7 @@ function mountReferralRoutes(app, { auth, wrap, newCode }) {
     if (!w) return res.status(409).json({ error: 'This withdrawal was already processed.' });
     if (status === 'rejected') await User.updateOne({ _id: w.user }, { $inc: { referralRewardBalance: w.amount }, $set: { referralCycleStartedAt: w.cycleStartedAt || new Date() } });
     await Notification.create({ recipient: w.user, title: status === 'paid' ? 'Withdrawal paid' : 'Withdrawal rejected', body: status === 'paid' ? `₹${w.amount} was sent to your UPI ID.` : `₹${w.amount} was returned to your wallet.`, data: { type: 'referral_withdrawal', withdrawalId: String(w._id) } });
+    await sendPushToUser(w.user, status === 'paid' ? 'Withdrawal paid' : 'Withdrawal rejected', `Referral withdrawal of ₹${w.amount} updated.`);
     res.json({ withdrawal: w });
   }));
 }

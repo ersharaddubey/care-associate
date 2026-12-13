@@ -3,7 +3,7 @@ const { User, Notification } = require('./models');
 async function sendPushToUser(userId, title, body, data = {}) {
   try {
     const user = await User.findById(userId).select('expoPushTokens');
-    const tokens = (user?.expoPushTokens || []).filter((token) => /^Expo(nent)?PushToken\\[.+\\]$/.test(token));
+    const tokens = (user?.expoPushTokens || []).filter((token) => /^Expo(nent)?PushToken\[.+\]$/.test(token));
     if (!tokens.length) return;
     const messages = tokens.map((to) => ({
       to, sound: 'default', title, body, data,
@@ -39,4 +39,15 @@ async function notifyBooking(booking, recipientId, title, body) {
   await sendPushToUser(recipientId, title, body, data);
 }
 
-module.exports = { sendPushToUser, notifyBooking };
+// In-app history plus phone push, for updates that are not tied to a booking.
+async function notifyUser(recipientId, title, body, data = {}) {
+  if (!recipientId) return;
+  try {
+    await Notification.create({ recipient: recipientId, title, body, data });
+  } catch (error) {
+    console.warn('Notification history save failed:', error.message);
+  }
+  await sendPushToUser(recipientId, title, body, data);
+}
+
+module.exports = { sendPushToUser, notifyBooking, notifyUser };

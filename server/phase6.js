@@ -1,3 +1,5 @@
+const { alertAdmin } = require('./alerts');
+const { notifyBooking } = require('./notifications');
 const mongoose = require('mongoose');
 const { User, Booking, Review, IncidentReport, Payout, AuditLog } = require('./models');
 const { sendError } = require('./errors');
@@ -81,6 +83,7 @@ function mountPhase6Routes(app, auth) {
   app.post('/api/bookings/:id/on-the-way', auth('helper'), safe(async (req,res) => {
     const b=await Booking.findOneAndUpdate({_id:req.params.id,helper:req.user._id,status:'accepted',paymentStatus:'paid'},{$set:{status:'on_the_way',onTheWayAt:new Date()}},{new:true});
     if(!b)return res.status(409).json({error:'Only your confirmed paid booking can be marked on the way'});
+    await notifyBooking(b,b.patient,'Care Associate is on the way','Your Care Associate has started travelling to you.');
     res.json(b);
   }));
 
@@ -94,6 +97,7 @@ function mountPhase6Routes(app, auth) {
       const stats=await Review.aggregate([{$match:{helper:booking.helper}},{$group:{_id:null,avg:{$avg:'$rating'},count:{$sum:1}}}]);
       await User.updateOne({_id:booking.helper},{$set:{ratingAverage:Math.round((stats[0]?.avg||0)*100)/100,ratingCount:stats[0]?.count||0}});
       booking.reviewSubmittedAt=new Date(); await booking.save();
+      await alertAdmin('New review',{Name:req.user.name,Rating:rating+' / 5',Comment:comment,'Booking ID':String(booking._id)});
       res.status(201).json(review);
     } catch(e) {
       if(e.code===11000)return res.status(409).json({error:'A review has already been submitted for this booking'});
@@ -111,6 +115,7 @@ function mountPhase6Routes(app, auth) {
       if(!booking||![String(booking.patient),String(booking.helper)].includes(String(req.user._id)))return res.status(404).json({error:'Booking not found'});
     }
     const incident=await IncidentReport.create({reporter:req.user._id,booking:booking?._id,category,description});
+    await alertAdmin('SAFETY: incident report',{Name:req.user.name,Phone:req.user.phone,Role:req.user.role,Category:category,Description:description,'Booking ID':booking&&String(booking._id)});
     res.status(201).json({id:incident._id,status:incident.status,createdAt:incident.createdAt});
   }));
   app.get('/api/incidents/mine', auth('patient','helper'), safe(async(req,res)=>{

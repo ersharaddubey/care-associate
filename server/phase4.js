@@ -1,3 +1,4 @@
+const { notifyBooking } = require('./notifications');
 const PDFDocument=require('pdfkit');
 const crypto=require('crypto');
 const { sendError } = require('./errors');
@@ -69,7 +70,7 @@ function mountPhase4Routes(app,auth){
    const reason=String(req.body.reason||'').trim().slice(0,200),refundId='car_'+crypto.randomBytes(10).toString('hex');
    const remote=await createCashfreeRefund({orderId:b.cashfreeOrderId,refundId,amount,reason});
    b.refunds.push({refundId,amount,reason,status:'PENDING',cashfreeStatus:remote.refund_status||'PENDING'});
-   await b.save();res.status(202).json({refundId,amount,status:'PENDING',cashfree:remote});
+   await b.save();await notifyBooking(b,b.patient,'Refund started','A refund of ₹'+amount+' has been requested for your booking.');res.status(202).json({refundId,amount,status:'PENDING',cashfree:remote});
   }catch(e){sendError(res,e);}
  });
  app.post('/api/admin/bookings/:id/refunds/:refundId/sync',auth('admin'),async(req,res)=>{
@@ -79,10 +80,13 @@ function mountPhase4Routes(app,auth){
    const data=await fetchCashfreeRefunds(b.cashfreeOrderId),rows=Array.isArray(data)?data:(data.refunds||[]);
    const remote=rows.find(r=>r.refund_id===refund.refundId);
    if(!remote)return res.status(404).json({error:'Refund status not available yet'});
+   const before=refund.status;
    const status=String(remote.refund_status||'').toUpperCase();refund.cashfreeStatus=status;
    refund.status=status==='SUCCESS'?'SUCCESS':status==='FAILED'?'FAILED':'PENDING';refund.updatedAt=new Date();
    const total=refundedTotal(b);if(total>=Number(b.amount))b.paymentStatus='refunded';
-   await b.save();res.json({refundId:refund.refundId,status:refund.status,paymentStatus:b.paymentStatus,refunded:total});
+   await b.save();
+   if(refund.status!==before&&refund.status!=='PENDING')await notifyBooking(b,b.patient,refund.status==='SUCCESS'?'Refund completed':'Refund failed',refund.status==='SUCCESS'?'Your refund of ₹'+refund.amount+' is complete.':'Your refund could not be processed. Contact support.');
+   res.json({refundId:refund.refundId,status:refund.status,paymentStatus:b.paymentStatus,refunded:total});
   }catch(e){sendError(res,e);}
  });
 }
