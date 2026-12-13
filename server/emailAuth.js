@@ -199,7 +199,7 @@ function mountEmailAuthRoutes(app, { sign, pub }) {
         referralCode: ownReferralCode,
       });
       if (referrer) {
-        await Referral.create({ referrer: referrer._id, referredUser: user._id, code: referralCode, status: 'pending', rewardAmount: 25, payoutStatus: 'not_eligible', note: '₹25 referral reward will be credited after the first completed booking' });
+        await Referral.create({ referrer: referrer._id, referredUser: user._id, code: referralCode, status: 'pending', rewardAmount: 25, payoutStatus: 'not_eligible', note: '₹25 referral reward will be credited after each completed booking' });
       }
       res.json({ token: sign(user), user: pub(user) });
     } catch (error) {
