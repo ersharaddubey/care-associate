@@ -335,7 +335,7 @@ function BookingCard({ b, isAssoc, children }) {
 // ---------- Login / Register (opens only when needed) ----------
 function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
   const [mode, setMode] = useState(initialMode); // login | register | reset
-  const [f, setF] = useState({ name: '', email: '', phone: '', password: '', confirmPassword: '', loginId: '', city: '', role: 'patient', upiId: '', referralCode: '' });
+  const [f, setF] = useState({ name: '', email: '', phone: '', password: '', confirmPassword: '', loginId: '', city: '', role: 'patient', upiId: '' });
   const [hospitalCoverage, setHospitalCoverage] = useState([{ hospital: '', city: '' }]);
   const [otp, setOtp] = useState('');
   const [otpSent, setOtpSent] = useState(false);
@@ -463,7 +463,7 @@ function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
       const data = await api('/auth/email/verify', 'POST', {
         email: f.email.trim().toLowerCase(), otp, purpose: 'register', password: f.password,
         name: f.name, phone: f.phone, city: f.city, role: f.role,
-        upiId: f.upiId.trim(), referralCode: f.referralCode.trim(), hospitalCoverage: isAssoc ? hospitalCoverage : [],
+        upiId: f.upiId.trim(), hospitalCoverage: isAssoc ? hospitalCoverage : [],
       });
       await finishLogin(data);
     } catch (e) { notify(e.message, true); } finally { setBusy(false); }
@@ -538,7 +538,6 @@ function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
               <Input placeholder="Full name" value={f.name} onChangeText={set('name')}/>
               <Input placeholder="Mobile number" keyboardType="phone-pad" value={f.phone} onChangeText={set('phone')}/>
               <Input placeholder="City" value={f.city} onChangeText={set('city')}/>
-              <Input placeholder="Referral code (optional)" autoCapitalize="characters" value={f.referralCode} onChangeText={set('referralCode')}/>
               <Text style={s.authText13}>EMAIL ADDRESS</Text>
               <Input placeholder="you@example.com" keyboardType="email-address" autoCapitalize="none" autoCorrect={false} value={f.email} onChangeText={set('email')} editable={!otpSent}/>
               <Text style={s.authText13}>PASSWORD</Text>
@@ -762,12 +761,6 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
   const [hours, setHours] = useState(4);
   const [bookingType, setBookingType] = useState('hourly');
   const [pickupDrop, setPickupDrop] = useState(false);
-  const [personalCouponCode,setPersonalCouponCode]=useState('');
-  const [showCoupon,setShowCoupon]=useState(false);
-  const [donationCoupons,setDonationCoupons]=useState([]);
-  const [selectedDonationIds,setSelectedDonationIds]=useState([]);
-  const [useReferralReward,setUseReferralReward]=useState(false);
-  const [referralRewardBalance,setReferralRewardBalance]=useState(0);
   const [price, setPrice] = useState(null);
   const [free, setFree] = useState([]);
   const [pick, setPick] = useState('any');
@@ -787,7 +780,7 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
     AsyncStorage.setItem('ca_pref_pay_method', m).catch(() => {});
   };
   useEffect(() => { if (selectedService) setF(old => ({ ...old, service: selectedService })); }, [selectedService]);
-  useEffect(() => { if (user?.role === 'patient') { api('/patient/experience').then(setPatientExperience).catch(() => {}); api('/donations/coupons').then(r=>setDonationCoupons(r.items||[])).catch(()=>setDonationCoupons([])); api('/referrals/mine').then(r=>setReferralRewardBalance(Number(r.referralRewardBalance||0))).catch(()=>setReferralRewardBalance(0)); } else { setPatientExperience(null); setDonationCoupons([]); } }, [user?.id]);
+  useEffect(() => { if (user?.role === 'patient') { api('/patient/experience').then(setPatientExperience).catch(() => {}); } else { setPatientExperience(null); } }, [user?.id]);
   useEffect(() => { if (repeatBooking) { setF(old => ({ ...old, service: repeatBooking.service || 'queue', hospital: repeatBooking.hospital || '', city: repeatBooking.city || user?.city || '', details: repeatBooking.details || '' })); setDate(''); setPick('any'); } }, [repeatBooking?._id]);
 
   const range = () => {
@@ -832,7 +825,7 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
       setPayBusy(true);
       setLastPayError('');
       const bookingPayload = {
-        ...f, bookingType, pickupDrop, personalCouponCode:personalCouponCode.trim().toUpperCase()||undefined, donationCouponIds:selectedDonationIds, useReferralReward, ...range(), helperId: pick === 'any' ? undefined : pick, familyProfileId: familyProfileId || undefined, familyConsent,
+        ...f, bookingType, pickupDrop, ...range(), helperId: pick === 'any' ? undefined : pick, familyProfileId: familyProfileId || undefined, familyConsent,
       };
       const fingerprint = JSON.stringify(bookingPayload);
       if (bookingRequestRef.current.fingerprint !== fingerprint || !bookingRequestRef.current.key) {
@@ -1063,35 +1056,11 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
           </>}
         </View>
         <View style={s.card}>
-          <TouchableOpacity onPress={() => setShowCoupon(v => !v)} style={{ marginBottom: 8 }}>
-            <Text style={s.h3}>{showCoupon ? 'Hide coupon code' : 'Have a code?'}</Text>
-          </TouchableOpacity>
-          {showCoupon && <>
-          <Text style={s.muted}>Enter a valid coupon code to get a discount.</Text>
-          <TouchableOpacity onPress={()=>Linking.openURL('https://careassociate.in/donate/').catch(()=>notify('Could not open the Donate page',true))}><Text style={s.newBookingText18}>Need a coupon? Click here for coupons</Text></TouchableOpacity>
-          <Input placeholder="Enter personal coupon code (optional)" autoCapitalize="characters" value={personalCouponCode} onChangeText={setPersonalCouponCode}/>
-          {bookingType==='hourly' && <>
-          <Text style={s.muted}>Use your available reward or donated coupon.</Text>
-          <TouchableOpacity style={s.opt} onPress={()=>setUseReferralReward(v=>!v)}>
-            <View style={s.supportCardRow}><MenuIcon id="referrals" active={useReferralReward} size={18}/><Text>Use reward balance • ₹{referralRewardBalance} available</Text></View>
-          </TouchableOpacity>
-          <Text style={[s.muted,s.newBookingText19]}>Donated coupons</Text>
-          {donationCoupons.map(item=><TouchableOpacity key={item._id} style={s.opt} onPress={()=>setSelectedDonationIds(old=>old.includes(item._id)?old.filter(x=>x!==item._id):[...old,item._id])}>
-            <View style={s.supportCardRow}><MenuIcon id="donate" active={selectedDonationIds.includes(item._id)} size={18}/><Text>{item.code} • ₹{item.remainingAmount} available</Text></View>
-            <Text style={s.muted}>₹50/hour discount</Text>
-          </TouchableOpacity>)}
-          {!donationCoupons.length&&<Text style={s.muted}>No coupon available</Text>}
-          {!!selectedDonationIds.length&&<Text style={s.muted}>{selectedDonationIds.length} donated coupon(s) selected.</Text>}
-          </>}
-          <Text style={s.muted}>No coupon code, no discount.</Text>
-          </>}
-        </View>
-        <View style={s.card}>
           {!price ? <Text style={s.muted}>Calculating price…</Text> : bookingType === 'token' ? <Text style={s.muted}>Token booking • No duration • ₹250 fixed</Text> : <Text style={s.muted}>{price.totalHours} hours • Day ₹150/hr • Night (8 PM to 6 AM) ₹200/hr</Text>}
           <Text style={s.muted}>Need only a queue token? Choose a token booking. Need someone to stay with you? Book by the hour. Refunds for cancelled paid bookings go through support.</Text>
-          {!!price && <Text style={s.price}>Base price (before any valid coupon): ₹{price.baseAmount ?? price.total}</Text>}
+          {!!price && <Text style={s.price}>Base price: ₹{price.baseAmount ?? price.total}</Text>}
           {pickupDrop&&<Text style={s.muted}>Pickup & Drop service charge: +₹500 (travel expenses are yours)</Text>}
-          {!!price&&<Text style={s.price}>Estimated total before discounts: ₹{Number(price.total||0)+(pickupDrop?500:0)}</Text>}
+          {!!price&&<Text style={s.price}>Estimated total: ₹{Number(price.total||0)+(pickupDrop?500:0)}</Text>}
         </View>
         {!!date && !!f.hospital.trim() && (
           <View style={[s.card, { borderColor: C.p, borderWidth: 1 }]}>
@@ -2106,95 +2075,11 @@ function BookingOperations({ notify, isAssoc }) {
   </View>;
 }
 
-function DonorThanksCard({notify}) {
- const [items,setItems]=useState([]);
- useEffect(()=>{api('/donations/thanks').then(r=>setItems(r.items||[])).catch(e=>{});},[]);
- if(!items.length)return null;
- return <View style={[s.card,s.donorThanksCardBox]}>
-  <Text style={[s.h3,s.donorThanksCardText]}>Thank you for making a difference</Text>
-  {items.slice(0,3).map(item=><View key={item.id} style={s.opt}><Text style={s.serviceDetailText6}>{item.title}</Text><Text style={s.muted}>{item.body}</Text><Text style={s.muted}>{fmt(item.createdAt)}</Text></View>)}
- </View>;
-}
-
-function ReferralCentre({notify,mode='rewards'}) {
- const [data,setData]=useState(null),[donationSource,setDonationSource]=useState('referral_reward'),[donationAmount,setDonationAmount]=useState(''),[coupons,setCoupons]=useState([]),[withdrawAmount,setWithdrawAmount]=useState(''),[thanks,setThanks]=useState([]);
- const load=async()=>{
-  try{
-   const r=await api('/referrals/mine');
-   setData(r);
-   if(mode==='donate'){
-    const results=await Promise.allSettled([api('/donations/coupons'),api('/donations/thanks')]);
-    if(results[0].status==='fulfilled')setCoupons(results[0].value.items||[]);
-    else notify('Donation coupons could not load: '+results[0].reason.message,true);
-    if(results[1].status==='fulfilled')setThanks(results[1].value.items||[]);
-    else notify('Thank-you cards could not load: '+results[1].reason.message,true);
-   }
-  }catch(e){notify(e.message,true);}
- };
- useEffect(()=>{load();},[]);
- const share=()=>Share.share({message:'Join Care Associate with my referral code '+(data?.code||'')+'. Enter it during registration.'});
- const donate=async()=>{try{const result=await api('/donations/create','POST',{source:donationSource,amount:Number(donationAmount)});notify('Donation coupon created: '+result.coupon.code);setDonationAmount('');load();}catch(e){notify(e.message,true);}};
- const withdraw=async()=>{try{const result=await api('/wallet/withdraw','POST',{amount:Number(withdrawAmount)});notify('Withdrawal request submitted for ₹'+result.request.amount);setWithdrawAmount('');load();}catch(e){notify(e.message,true);}};
- if(mode==='donate') return <View>
-  <View style={[s.card,s.referralCentreBox]}>
-   <Text style={s.referralCentreText}>Donate</Text>
-   <Text style={s.referralCentreText2}>₹{Number(data?.referralRewardBalance||0).toFixed(2)} reward balance  ·  ₹{Number(data?.couponCommissionBalance||0).toFixed(2)} commission</Text>
-  </View>
-  <View style={s.card}>
-   <Text style={s.h2}>Create a donation</Text>
-   <View style={s.chips}>
-    <Chip label="Referral reward" on={donationSource==='referral_reward'} onPress={()=>setDonationSource('referral_reward')}/>
-    <Chip label="Coupon commission" on={donationSource==='coupon_commission'} onPress={()=>setDonationSource('coupon_commission')}/>
-   </View>
-   <Input placeholder="Amount (₹)" keyboardType="number-pad" value={donationAmount} onChangeText={setDonationAmount}/>
-   <Btn title="Donate" disabled={!donationAmount||Number(donationAmount)<=0} onPress={donate}/>
-  </View>
-  <View style={s.card}>
-   <Text style={s.h2}>Available donation coupons</Text>
-   {coupons.map(item=><View key={item._id} style={s.opt}><Text style={s.newBookingText5}>{item.code}</Text><Text style={s.referralCentreText3}>₹{item.remainingAmount} available</Text></View>)}
-   {!coupons.length&&<Text style={s.muted}>No coupons available</Text>}
-  </View>
-  <View style={s.card}>
-   <Text style={s.h2}>Thank you</Text>
-   {thanks.map(item=><View key={item.id} style={s.opt}><Text style={s.referralCentreText4}>{item.title}</Text><Text style={s.calendarText4}>{item.body}</Text><Text style={s.muted}>{fmt(item.createdAt)}</Text></View>)}
-   {!thanks.length&&<Text style={s.muted}>No thank-you cards yet</Text>}
-  </View>
- </View>;
- return <View>
-  <View style={[s.card,s.referralCentreBox]}>
-   <Text style={s.referralCentreText}>Refer & Earn</Text>
-   <Text style={s.referralCentreText2}>Referral balance  ₹{Number(data?.referralRewardBalance||0).toFixed(2)}</Text>
-   <Text style={s.referralCentreText5}>Commission  ₹{Number(data?.couponCommissionBalance||0).toFixed(2)}</Text>
-  </View>
-  <View style={s.card}>
-   <Text style={s.h2}>Your referral code</Text>
-   <Text style={s.price}>{data?.code||'Loading…'}</Text>
-   <Btn title="Share code" onPress={share}/>
-   <Text style={s.sec}>Your permanent coupon</Text>
-   <Text style={s.price}>{data?.permanentCouponCode||'Loading…'}</Text>
-   <Text style={s.muted}>Pending commission  ₹{Number(data?.pendingCommission||0).toFixed(2)}</Text>
-  </View>
-  {data&&<View style={s.card}>
-   <Text style={s.h2}>Referral rewards</Text>
-   <Text style={s.price}>₹{Number(data.referralRewardBalance||0).toFixed(2)}</Text>
-   <Text style={s.muted}>Total {data.summary?.total||0}  ·  Qualified {data.summary?.qualified||0}</Text>
-   {(data.items||[]).map(item=><View key={item._id} style={s.opt}><Text style={s.adminText5}>{item.referredUser?.name||'New referral'}</Text><Text style={s.muted}>{fmt(item.createdAt)}  ·  ₹{Number(item.rewardAmount||0).toFixed(2)}  ·  {item.status}</Text></View>)}
-  </View>}
-  <View style={s.card}>
-   <Text style={s.h2}>Withdraw commission</Text>
-   <Input placeholder="Amount (₹)" keyboardType="number-pad" value={withdrawAmount} onChangeText={setWithdrawAmount}/>
-   <Btn title="Request withdrawal" disabled={!withdrawAmount||Number(withdrawAmount)<=0} onPress={withdraw}/>
-   {(data?.withdrawals||[]).map(x=><Text key={x._id} style={s.muted}>₹{x.amount}  ·  {x.status.toUpperCase()} {x.reference?'· '+x.reference:''}</Text>)}
-  </View>
- </View>;
-}
 function MenuIcon({ id, active = false, size = 20, plain = false }) {
   const paths = {
     menu: 'M3 6h18 M3 12h18 M3 18h18',
     logout: 'M10 17l5-5-5-5 M15 12H3 M21 4v16',
-    donate: 'M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8',
     approvals: 'M9 12l2 2 4-4 M12 3l8 3v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z',
-    wallet: 'M3 6h18v14H3z M3 9h18 M16 14h2',
     booking: 'M5 4h14v16H5z M8 8h8 M8 12h8 M8 16h5',
     queue: 'M5 4h14v16H5z M8 8h8 M8 12h5 M8 16h8',
     report: 'M6 3h8l4 4v14H6z M14 3v5h5 M9 13h6 M9 17h6',
@@ -2214,7 +2099,6 @@ function MenuIcon({ id, active = false, size = 20, plain = false }) {
     safety: 'M12 3 20 6v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z M8 12l3 3 5-6',
     documents: 'M6 3h8l4 4v14H6z M14 3v5h5 M9 12h6 M9 16h6',
     jobs: 'M3 8h18v12H3z M8 8V5h8v3 M3 12h18 M10 12v2h4v-2',
-    referrals: 'M16 8a3 3 0 1 0-6 0 3 3 0 0 0 6 0 M4 20c.5-4 2.5-6 6-6 M17 14v6 M14 17h6',
     training: 'M3 6l9-3 9 3-9 3z M6 8v7c4 3 8 3 12 0V8 M21 7v8',
     performance: 'M4 19V5 M4 19h17 M7 15l4-4 3 2 6-7',
     cal: 'M4 5h16v16H4z M8 3v4 M16 3v4 M4 10h16',
@@ -2242,9 +2126,9 @@ function MenuIcon({ id, active = false, size = 20, plain = false }) {
 }
 
 const TABS = {
-  guest: [['new', 'new', 'Book'], ['emergency', 'emergency', 'Emergency'], ['mine', 'mine', 'My bookings'], ['help', 'help', 'Help'], ['login', 'login', 'Log in'], ['register', 'register', 'Create account'], ['referrals', 'referrals', 'Refer & Earn'], ['profile', 'profile', 'Profile']],
-  patient: [['new', 'new', 'Book'], ['mine', 'mine', 'My bookings'], ['referrals', 'referrals', 'Refer & Earn'], ['emergency', 'emergency', 'Emergency'], ['donate', 'donate', 'Donate'], ['profile', 'profile', 'Profile'], ['visit', 'visit', 'Visit'], ['notifications', 'notifications', 'Alerts'], ['family', 'family', 'Family'], ['safety', 'safety', 'Report'], ['documents', 'documents', 'Documents'], ['help', 'help', 'Help']],
-  helper: [['jobs', 'jobs', 'Jobs'], ['mine', 'mine', 'My jobs'], ['referrals', 'referrals', 'Refer & Earn'], ['visit', 'visit', 'Visit'], ['donate', 'donate', 'Donate'], ['training', 'training', 'Training'], ['performance', 'performance', 'Performance'], ['notifications', 'notifications', 'Alerts'], ['cal', 'mine', 'Calendar'], ['profile', 'profile', 'Profile'], ['earnings', 'earnings', 'Earnings'], ['safety', 'safety', 'Report'], ['documents', 'documents', 'Documents'], ['support', 'support', 'Support']],
+  guest: [['new', 'new', 'Book'], ['emergency', 'emergency', 'Emergency'], ['mine', 'mine', 'My bookings'], ['help', 'help', 'Help'], ['login', 'login', 'Log in'], ['register', 'register', 'Create account'], ['profile', 'profile', 'Profile']],
+  patient: [['new', 'new', 'Book'], ['mine', 'mine', 'My bookings'], ['emergency', 'emergency', 'Emergency'], ['profile', 'profile', 'Profile'], ['visit', 'visit', 'Visit'], ['notifications', 'notifications', 'Alerts'], ['family', 'family', 'Family'], ['safety', 'safety', 'Report'], ['documents', 'documents', 'Documents'], ['help', 'help', 'Help']],
+  helper: [['jobs', 'jobs', 'Jobs'], ['mine', 'mine', 'My jobs'], ['visit', 'visit', 'Visit'], ['training', 'training', 'Training'], ['performance', 'performance', 'Performance'], ['notifications', 'notifications', 'Alerts'], ['cal', 'mine', 'Calendar'], ['profile', 'profile', 'Profile'], ['earnings', 'earnings', 'Earnings'], ['safety', 'safety', 'Report'], ['documents', 'documents', 'Documents'], ['support', 'support', 'Support']],
 };
 
 function AccountDeletion({ user, notify, onDeleted }) {
@@ -2603,7 +2487,6 @@ function Root() {
       <KeyboardAvoidingView style={s.authScrollView} behavior="padding">
         <ScrollView style={s.authScrollView} contentContainerStyle={s.rootScrollView} keyboardShouldPersistTaps="handled">
           
-          {user && ['patient','helper'].includes(role) && (cur === 'new' || cur === 'jobs') && <DonorThanksCard notify={notify} />}
           {servicePage && (role === 'guest' || role === 'patient') ? <ServiceDetail serviceId={servicePage} onBack={() => setServicePage(null)} onContinue={(id) => { setSelectedService(id); setServicePage(null); setTab('new'); }} /> : (role === 'guest' || role === 'patient') && (
             // NewBooking stays mounted (hidden) so a guest does not lose the form while logging in
             <>
@@ -2623,13 +2506,9 @@ function Root() {
           )}
           {user && cur === 'notifications' && <NotificationCentre notify={notify} />}
           {role === 'helper' && cur === 'visit' && <BookingOperations notify={notify} isAssoc />}
-          {cur === 'referrals' && (['patient','helper'].includes(role)
-            ? <ReferralCentre notify={notify} mode="rewards" />
-            : <LoginPrompt onLogin={() => openAuth('login')} onRegister={() => openAuth('register')} />)}
-          {['patient','helper'].includes(role) && cur === 'donate' && <ReferralCentre notify={notify} mode="donate" />}
           {role === 'helper' && cur === 'support' && <SupportCentre notify={notify} />}
           {role === 'helper' && cur === 'documents' && <DocumentVault notify={notify} />}
-          {role === 'helper' && !['notifications','support','documents','visit','referrals','donate'].includes(cur) && <Associate user={user} setUser={setUser} notify={notify} tab={cur} onLogout={logout} />}
+          {role === 'helper' && !['notifications','support','documents','visit'].includes(cur) && <Associate user={user} setUser={setUser} notify={notify} tab={cur} onLogout={logout} />}
           {role === 'patient' && cur === 'profile' && <AccountProfile user={user} setUser={setUser} onDeleted={logout} notify={notify} />}
         </ScrollView>
       </KeyboardAvoidingView>
