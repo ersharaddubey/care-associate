@@ -13,6 +13,8 @@ node tools/render-pages.mjs
 
 rm -rf "$DIST"
 mkdir -p "$DIST"
+mkdir -p "$DIST/.well-known"
+cp .well-known/assetlinks.json "$DIST/.well-known/assetlinks.json"
 cp home.html "$DIST/index.html"
 cp 404.html "$DIST/404.html"
 cp icon.svg favicon.svg logo-icon.png og-image.png robots.txt sitemap.xml global.css site.js  theme-polish.css "$DIST/"
