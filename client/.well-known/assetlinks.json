@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.careassociate.app",
+      "sha256_cert_fingerprints": [
+        "5D:C7:3D:E3:30:8B:C5:3F:E2:14:7A:D3:EA:C4:4D:BD:E3:CB:9A:B3:55:96:B1:72:DE:95:F7:80:0A:A9:CF:13"
+      ]
+    }
+  }
+]
