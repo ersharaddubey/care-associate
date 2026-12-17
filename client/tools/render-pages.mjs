@@ -34,6 +34,7 @@ const pagePath = (slug) => (slug === 'home' ? '/' : LEGAL.has(slug) ? `/${slug}.
 const clean = (v) => String(v == null ? '' : v).trim();
 const company = {
   legalName: clean(cfg.company?.legalName),
+  merchantLegalName: clean(cfg.company?.merchantLegalName),
   address: Object.fromEntries(['line1', 'line2', 'city', 'state', 'pincode'].map((k) => [k, clean(cfg.company?.address?.[k])])),
   addresses: (cfg.company?.addresses || []).map((a) => ({
     label: clean(a.label),
@@ -101,7 +102,7 @@ function jsonLd(slug, title, description) {
       { '@type': 'ContactPoint', telephone: '+1-917-909-4940', contactType: 'customer support', areaServed: 'US' },
     ],
   };
-  if (company.legalName) business.legalName = company.legalName;
+  if (company.merchantLegalName || company.legalName) business.legalName = company.merchantLegalName || company.legalName;
   if (hasAddress) {
     const primary = company.addresses.find((a) => /india/i.test(a.country || '')) || company.addresses[0] || {
       line1: company.address.line1, line2: company.address.line2, city: company.address.city,
@@ -142,6 +143,7 @@ function companyBlock() {
   } else if (addressLine) {
     block('Office', addressLine);
   }
+  if (company.merchantLegalName) block("Legal name", company.merchantLegalName);
   // Skip registrations that only repeat the legal name.
   const regs = company.registrations.filter((r) => r.value !== company.legalName);
   const operator = [company.legalName, ...regs.map((r) => `${r.label}: ${r.value}`)].filter(Boolean).join(' · ');
