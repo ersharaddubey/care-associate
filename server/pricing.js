@@ -43,6 +43,7 @@ function calculatePrice(startTime, endTime) {
 function calculateBookingPrice(service, bookingType, startTime, endTime, pickupDrop = false) {
   const start = new Date(startTime);
   if (Number.isNaN(start.getTime())) throw new Error('Invalid start or end time');
+  if (service === 'token' && bookingType !== 'token') throw new Error('Token booking is a flat-fee service, not an hourly service');
   if (bookingType === 'token') {
     if (service !== 'token') throw new Error('Token booking is a separate flat-fee service');
     if (pickupDrop) throw new Error('Pickup & drop is a separate fixed-price service; choose hourly assistance');
