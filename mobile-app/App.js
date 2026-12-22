@@ -817,7 +817,7 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
     const t = setTimeout(() => {
       const r = range();
       const q = `startTime=${encodeURIComponent(r.startTime)}&endTime=${encodeURIComponent(r.endTime)}&city=${encodeURIComponent(f.city.trim())}&hospital=${encodeURIComponent(f.hospital.trim())}`;
-      Promise.all([api('/price', 'POST', { ...r, bookingType }), api('/availability?' + q)])
+      Promise.all([api('/price', 'POST', { ...r, service: f.service, bookingType, pickupDrop }), api('/availability?' + q)])
         .then(([p, a]) => { if (live) { setPrice(p); setFree(a); setPick('any'); } })
         .catch((e) => { if (live) { setPrice(null); setFree([]); notify(e.message, true); } });
     }, 400);
@@ -850,7 +850,7 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
             if (result.paymentStatus === 'paid') {
               try { await AsyncStorage.setItem('ca_last_booking_place', JSON.stringify({ hospital: f.hospital, city: f.city })); } catch (e) {}
               try { await AsyncStorage.setItem('ca_preferred_pay', 'upi'); } catch (e) {}
-              const amount = Number((price && (price.total || price.baseAmount)) || 0) + (pickupDrop ? 500 : 0);
+              const amount = Number(order.amount || (price && price.totalWithAddons) || 0);
               setPaySuccess({
                 hospital: f.hospital,
                 city: f.city,
@@ -986,12 +986,12 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
       {!!cityAvailNote && <Text style={[s.muted, { marginBottom: 8 }]}>{cityAvailNote}</Text>}
       {!!price && (
         <View style={{ backgroundColor: '#EDE9FE', borderRadius: 10, padding: 10, marginBottom: 8 }}>
-          <Text style={{ fontWeight: '700', color: C.p }}>Live estimate: ₹{Number(price.total || 0) + (pickupDrop ? 500 : 0)}</Text>
+          <Text style={{ fontWeight: '700', color: C.p }}>Live estimate: ₹{Number(price.totalWithAddons ?? price.total ?? 0)}</Text>
           <Text style={s.muted}>Updates as you change hours / time. Final charge after visit if hours change with consent.</Text>
         </View>
       )}
       <Input placeholder="Anything we should know? (doctor, department, reports...)" multiline value={f.details} onChangeText={set('details')} />
-      <View style={[s.card,s.newBookingView2]}><View style={s.rowBetween}><View style={s.newBookingView3}><Text style={s.newBookingText5}>Pickup & Drop service</Text><Text style={s.muted}>Travel expenses will be borne by you. We will provide a Care Associate to assist you with pickup and drop for your hospital visit. Fixed service charge: ₹500. Includes 2 hours of assistance; you can add more hours below.</Text></View><Switch value={pickupDrop} onValueChange={(on)=>{setPickupDrop(on);if(on){setBookingType('hourly');setHours((h)=>Math.max(2,h));}}} trackColor={{true:C.p}} /></View></View>
+      <View style={[s.card,s.newBookingView2]}><View style={s.rowBetween}><View style={s.newBookingView3}><Text style={s.newBookingText5}>Pickup & Drop service</Text><Text style={s.muted}>Travel expenses will be borne by you. We will provide a Care Associate to assist you with pickup and drop for your hospital visit. Fixed charge: ₹2,500 (10 AM–7 PM) or ₹3,500 (8 PM–10 AM), regardless of assistance duration. Travel expenses are yours.</Text></View><Switch value={pickupDrop} onValueChange={(on)=>{setPickupDrop(on);if(on){setBookingType('hourly');setHours((h)=>Math.max(1,h));}}} trackColor={{true:C.p}} /></View></View>
       <Text style={s.sec}>2. Booking for</Text>
       <View style={[s.card, s.newBookingView2]}>
         <View style={s.newBookingRow}>
@@ -1027,7 +1027,7 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
       </View>
       {!!date && <Text style={s.newBookingText9}>{fmtDay(date)}</Text>}
 
-      {f.service === 'queue' && <View style={s.card}><Text style={s.newBookingText5}>Booking type</Text><View style={s.chips}><Chip label="Hourly assistance" on={bookingType==='hourly'} onPress={()=>setBookingType('hourly')} /><Chip label="Token only • ₹250 fixed" on={bookingType==='token'} onPress={()=>{if(pickupDrop){notify('Pickup & drop needs an hourly booking (2 hours included). Turn it off to choose token only.',true);return;}setBookingType('token');}} /></View>{bookingType==='token' && <Text style={s.muted}>Choose your arrival time. No hourly duration is charged.</Text>}</View>}
+      {f.service === 'queue' && <View style={s.card}><Text style={s.newBookingText5}>Booking type</Text><View style={s.chips}><Chip label="Hourly assistance" on={bookingType==='hourly'} onPress={()=>setBookingType('hourly')} /><Chip label="Token only • ₹500 fixed" on={bookingType==='token'} onPress={()=>{if(pickupDrop){notify('Pickup & drop is a fixed-price hourly service. Turn it off to choose token only.',true);return;}setBookingType('token');}} /></View>{bookingType==='token' && <Text style={s.muted}>Choose your arrival time. No hourly duration is charged.</Text>}</View>}
       <Text style={s.sec}>4. Schedule your care</Text>
       <View style={[s.card, s.newBookingView2]}>
         <View style={s.authRow3}>
@@ -1069,10 +1069,10 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
           </TouchableOpacity>
         </View>}
         <View style={s.card}>
-          {!price ? <Text style={s.muted}>Calculating price…</Text> : bookingType === 'token' ? <Text style={s.muted}>Token booking • No duration • ₹250 fixed</Text> : <Text style={s.muted}>{price.totalHours} hours • Day ₹150/hr • Night (8 PM to 6 AM) ₹200/hr</Text>}
+          {!price ? <Text style={s.muted}>Calculating price…</Text> : bookingType === 'token' ? <Text style={s.muted}>Token booking • No duration • ₹500 fixed</Text> : <Text style={s.muted}>{price.totalHours} hours • First hour ₹500 for other services / ₹1,500 for Queue complete assistance; each extra hour ₹250</Text>}
           <Text style={s.muted}>Need only a queue token? Choose a token booking. Need someone to stay with you? Book by the hour. Refunds for cancelled paid bookings go through support.</Text>
           {!!price && <Text style={s.price}>Base price: ₹{price.baseAmount ?? price.total}</Text>}
-          {pickupDrop&&<Text style={s.muted}>Pickup & Drop service charge: +₹500 (travel expenses are yours)</Text>}
+          {pickupDrop&&<Text style={s.muted}>Pickup & Drop fixed charge: ₹2,500 day / ₹3,500 night (travel expenses are yours)</Text>}
           {!!price&&<Text style={s.price}>Estimated total: ₹{Number(price.total||0)+(pickupDrop?500:0)}</Text>}
         </View>
         {!!date && !!f.hospital.trim() && (
