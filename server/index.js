@@ -731,7 +731,7 @@ app.post('/api/bookings/create-payment', auth('patient'), wrap(async (req, res) 
   if(!SERVICES.has(service)||!hospital||!city)throw new Error('Choose a valid service, hospital and city');
   if(bookingType==='token'&&service!=='token')throw new Error('Token booking must be selected as a separate service');
   if(service==='token'&&bookingType!=='token')throw new Error('Token booking is a flat ₹500 booking, not an hourly service');
-  if(service==='queue'&&bookingType!=='hourly')throw new Error('Queue assistance is booked by the hour; choose Token booking for a flat-fee token request');
+  if(service==='queue'&&bookingType!=='hourly')throw new Error('Queue assistance requires one fixed 8-hour shift. Choose Token booking for a flat-fee token request');
   const start=new Date(req.body.startTime);
   if(Number.isNaN(start.getTime()))throw new Error('Invalid date or time');
   const [validatedStart]=parseRange(start.toISOString(),new Date(start.getTime()+3600000).toISOString());
