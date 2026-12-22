@@ -1,6 +1,6 @@
 import React,{useEffect,useState} from 'react';
 
-const LABELS={queue:'Queue & token',report:'Reports',accompany:'Patient companion',medicine:'Medicine pickup',admission:'Admission & discharge',insurance:'Insurance help',other:'Other task'};
+const LABELS={queue:'Queue assistance',token:'Token booking',report:'Reports collection',accompany:'Patient companion',appointment:'Doctor appointment assistance',registration:'OPD registration',diagnostics:'Lab & diagnostic coordination',medicine:'Medicine pickup',pharmacy:'Pharmacy & prescription collection',admission:'Admission support',insurance:'Insurance / Ayushman paperwork',billing:'Billing & payment desk assistance',records:'Medical records & file collection',attendant:'Attendant & family coordination',food:'Meal & essentials coordination',transport:'Hospital transport coordination',wheelchair:'Wheelchair / porter coordination',discharge:'Discharge & follow-up coordination',other:'Other hospital task'};
 
 /* Book again, covered hospital suggestions and associate availability */
 export function BookingExtras({b,SB,user,api}){
