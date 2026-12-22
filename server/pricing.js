@@ -50,13 +50,13 @@ function calculateBookingPrice(service, bookingType, startTime, endTime, pickupD
     return calculateTokenPrice();
   }
   const base = calculatePrice(startTime, endTime);
+  if (service === 'queue' && pickupDrop) throw new Error('Pickup & drop cannot be combined with a Queue Assistance shift');
   if (pickupDrop) {
     const fee = isNight(start) ? CONFIG.pickupDropNightFee : CONFIG.pickupDropDayFee;
     return { ...base, pricingType: 'pickup-drop-fixed', baseAmount: fee, total: fee, payable: fee,
       pickupDropFee: fee, extraHourRate: 0, includedHours: null };
   }
   if (service === 'queue') {
-    if (pickupDrop) throw new Error('Pickup & drop cannot be combined with a Queue Assistance shift');
     if (![2, 10, 18].includes(start.getHours()) || start.getMinutes() !== 0 || base.totalHours !== 8) throw new Error('Queue Assistance must use one fixed 8-hour shift: 10:00–18:00, 18:00–02:00 or 02:00–10:00.');
     const total = CONFIG.queueAssistanceBase;
     return { ...base, pricingType: 'queue-fixed-shift', shiftHours: 8, baseAmount: total, total, payable: total, firstHourAmount: total, extraHourRate: 0, includedHours: 8 };
