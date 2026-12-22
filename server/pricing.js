@@ -1,4 +1,5 @@
 // Central pricing rules used by estimates and server-authoritative checkout.
+// Queue assistance is sold only as one of three fixed 8-hour shifts.
 const CONFIG = {
   dayRate: 250,
   nightRate: 250,
