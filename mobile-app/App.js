@@ -822,7 +822,7 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
         .catch((e) => { if (live) { setPrice(null); setFree([]); notify(e.message, true); } });
     }, 400);
     return () => { live = false; clearTimeout(t); };
-  }, [date, time, hours, bookingType, f.city, f.hospital]);
+  }, [date, time, hours, bookingType, pickupDrop, f.service, f.city, f.hospital]);
 
   const bookingRequestRef = useRef({ fingerprint: '', key: '' });
   const book = async () => {
@@ -1073,7 +1073,7 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
           <Text style={s.muted}>Need only a queue token? Choose a token booking. Need someone to stay with you? Book by the hour. Refunds for cancelled paid bookings go through support.</Text>
           {!!price && <Text style={s.price}>Base price: ₹{price.baseAmount ?? price.total}</Text>}
           {pickupDrop&&<Text style={s.muted}>Pickup & Drop fixed charge: ₹2,500 day / ₹3,500 night (travel expenses are yours)</Text>}
-          {!!price&&<Text style={s.price}>Estimated total: ₹{Number(price.total||0)+(pickupDrop?500:0)}</Text>}
+          {!!price&&<Text style={s.price}>Estimated total: ₹{Number(price.totalWithAddons ?? price.total ?? 0)}</Text>}
         </View>
         {!!date && !!f.hospital.trim() && (
           <View style={[s.card, { borderColor: C.p, borderWidth: 1 }]}>
