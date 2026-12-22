@@ -38,11 +38,21 @@ test('charges ₹500 for the first standard-service hour and ₹250 for each ext
   assert.equal(four.totalHours, 4);
 });
 
-test('charges Queue complete assistance ₹1,500 for the first hour plus ₹250 per extra hour', () => {
-  const one = calculateBookingPrice('queue', 'hourly', '2026-11-23T10:00:00', '2026-11-23T11:00:00');
-  assert.equal(one.total, 1500);
-  const three = calculateBookingPrice('queue', 'hourly', '2026-11-23T10:00:00', '2026-11-23T13:00:00');
-  assert.equal(three.total, 2000);
+test('charges a fixed ₹1,500 for each valid 8-hour Queue Assistance shift', () => {
+  for (const [start, end, slot] of [
+    ['2026-11-23T10:00:00', '2026-11-23T18:00:00', 'morning'],
+    ['2026-11-23T18:00:00', '2026-11-24T02:00:00', 'evening'],
+    ['2026-11-24T02:00:00', '2026-11-24T10:00:00', 'night'],
+  ]) {
+    const price = calculateBookingPrice('queue', 'hourly', start, end);
+    assert.equal(price.total, 1500, slot);
+    assert.equal(price.extraHourRate, 0, slot);
+    assert.equal(price.includedHours, 8, slot);
+  }
+  assert.throws(() => calculateBookingPrice('queue', 'hourly', '2026-11-23T10:00:00', '2026-11-23T11:00:00'), /fixed 8-hour shift/);
+  assert.throws(() => calculateBookingPrice('queue', 'hourly', '2026-11-23T11:00:00', '2026-11-23T19:00:00'), /fixed 8-hour shift/);
+  assert.throws(() => calculateBookingPrice('queue', 'hourly', '2026-11-23T10:00:00', '2026-11-23T19:00:00'), /fixed 8-hour shift/);
+  assert.throws(() => calculateBookingPrice('queue', 'hourly', '2026-11-23T10:00:00', '2026-11-23T18:00:00', true), /cannot be combined/);
 });
 
 test('pickup and drop is a fixed fee based only on the start time', () => {
