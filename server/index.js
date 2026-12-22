@@ -41,7 +41,7 @@ const { ADMIN_PERMISSIONS, templateList, resolvePermissions } = optionalRequire(
 });
 const { acceptChecks } = optionalRequire('./eligibility', { acceptChecks: unavailable('The eligibility checklist') });
 const { adminPasswordIsStrong, adminOtpEmail, startAdminOtp, verifyAdminOtp } = require('./adminAuth');
-const { calculatePrice, calculateTokenPrice, minPayable, CONFIG: PRICING } = require('./pricing');
+const { calculatePrice, calculateTokenPrice, calculateBookingPrice, minPayable, CONFIG: PRICING } = require('./pricing');
 const { createCashfreeOrder, fetchCashfreeOrder, verifyWebhookSignature } = require('./cashfree');
 const { sendPushToUser, notifyBooking } = require('./notifications');
 const { uploadAadhaar, uploadPrivateDocument, deleteAadhaar, deletePrivateDocument, downloadAadhaar } = require('./cloudinary');
@@ -686,12 +686,12 @@ app.patch('/api/admin/callback-requests/:id', auth('admin'), wrap(async(req,res)
 
 // ---------- Price + availability ----------
 // Public rate card so every screen shows the same numbers the checkout will charge.
-app.get('/api/pricing', (req, res) => res.json({ dayRate: PRICING.dayRate, nightRate: PRICING.nightRate, tokenBase: PRICING.tokenBase, dayStartHour: PRICING.dayStartHour, nightStartHour: PRICING.nightStartHour, pickupDropFee: 500 }));
+app.get('/api/pricing', (req, res) => res.json({ ...PRICING }));
 
 app.post('/api/price', wrap(async (req, res) => {
-  const base=req.body.bookingType === 'token' ? calculateTokenPrice() : calculatePrice(req.body.startTime, req.body.endTime);
-  const pickupDropFee=req.body.pickupDrop===true?500:0;
-  res.json({...base,pickupDropFee,totalWithAddons:Number(base.total||0)+pickupDropFee});
+  const bookingType=req.body.bookingType==='token'?'token':'hourly';
+  const price=calculateBookingPrice(req.body.service||'other',bookingType,req.body.startTime,req.body.endTime,req.body.pickupDrop===true);
+  res.json({...price,pickupDropFee:Number(price.pickupDropFee||0),totalWithAddons:Number(price.total||0)});
 }));
 
 app.get('/api/availability', wrap(async (req, res) => {
@@ -735,7 +735,8 @@ app.post('/api/bookings/create-payment', auth('patient'), wrap(async (req, res) 
   const [validatedStart]=parseRange(start.toISOString(),new Date(start.getTime()+3600000).toISOString());
   const end=bookingType==='token'?new Date(validatedStart.getTime()+3600000):new Date(req.body.endTime);
   if(bookingType==='hourly')parseRange(validatedStart,end);
-  const price=bookingType==='token'?calculateTokenPrice():calculatePrice(validatedStart,end);
+  const pickupDrop=req.body.pickupDrop===true;
+  const price=calculateBookingPrice(service,bookingType,validatedStart,end,pickupDrop);
   // An account saved without a mobile number must add one with its next booking.
   if(!req.user.phone){
     const contactPhone=cleanText(req.body.contactPhone,20), digits=contactPhone.replace(/\D/g,'');
@@ -749,12 +750,10 @@ app.post('/api/bookings/create-payment', auth('patient'), wrap(async (req, res) 
   const chosen=helperId?free.find(u=>String(u._id)===String(helperId)):free[0];
   if(helperId&&!chosen)throw new Error('This Care Associate is not free at that time');
 
-  const pickupDrop=req.body.pickupDrop===true, pickupDropFee=pickupDrop?500:0;
-  if(pickupDrop&&bookingType==='token')throw new Error('Pickup & drop needs an hourly booking (minimum 2 hours)');
-  if(pickupDrop&&price.totalHours<2)throw new Error('Pickup & drop includes a minimum of 2 hours of assistance');
+  const pickupDropFee=Number(price.pickupDropFee||0);
   const payableFloor=minPayable(price.total);
   let payable=price.total, referralRewardUsed=0;
-  if(bookingType==='hourly'&&req.body.useReferralReward===true){
+  if(bookingType==='hourly'&&!pickupDrop&&req.body.useReferralReward===true){
     const freshPatient=await User.findById(req.user._id).select('referralRewardBalance');
     referralRewardUsed=Math.min(Math.max(0,payable-payableFloor),Number(freshPatient?.referralRewardBalance||0));
     if(referralRewardUsed>0){
@@ -765,8 +764,7 @@ app.post('/api/bookings/create-payment', auth('patient'), wrap(async (req, res) 
   }
 
   try{
-    // The pickup/drop add-on is a fixed service fee and is not discounted by rewards.
-    payable+=pickupDropFee;
+    // Pickup/drop is a single fixed total; other services use the calculated hourly total.
     const booking=await Booking.create({
       patient:req.user._id,idempotencyKey,service,bookingType,pickupDrop,pickupDropFee,hospital,city,details,
       patientProfile:familyProfile?{name:familyProfile.name,relation:familyProfile.relation,phone:familyProfile.phone,age:familyProfile.age,notes:familyProfile.notes}:undefined,
