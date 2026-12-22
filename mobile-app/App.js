@@ -30,25 +30,25 @@ const ROLE_NAME = 'Care Associate';
 // Official support contacts shown wherever the app offers help.
 const SUPPORT_PHONES = ['+918922096699', '+19179094940'];
 const SERVICES = [
-  { id: 'queue', icon: 'queue', label: 'Queue assistance', price: '₹1,500 / 8-hour shift' },
-  { id: 'token', icon: 'token', label: 'Token booking', price: '₹500 flat / booking' },
-  { id: 'report', icon: 'report', label: 'Reports collection', price: '₹500 first hour + ₹250 / extra hour' },
-  { id: 'accompany', icon: 'accompany', label: 'Patient companion', price: '₹500 first hour + ₹250 / extra hour' },
-  { id: 'appointment', icon: 'appointment', label: 'Doctor appointment assistance', price: '₹500 first hour + ₹250 / extra hour' },
-  { id: 'registration', icon: 'registration', label: 'OPD registration', price: '₹500 first hour + ₹250 / extra hour' },
-  { id: 'diagnostics', icon: 'diagnostics', label: 'Lab & diagnostic coordination', price: '₹500 first hour + ₹250 / extra hour' },
-  { id: 'medicine', icon: 'medicine', label: 'Medicine pickup', price: '₹500 first hour + ₹250 / extra hour' },
-  { id: 'pharmacy', icon: 'pharmacy', label: 'Pharmacy & prescription collection', price: '₹500 first hour + ₹250 / extra hour' },
-  { id: 'admission', icon: 'admission', label: 'Admission support', price: '₹500 first hour + ₹250 / extra hour' },
-  { id: 'insurance', icon: 'insurance', label: 'Insurance / Ayushman paperwork', price: '₹500 first hour + ₹250 / extra hour' },
-  { id: 'billing', icon: 'billing', label: 'Billing & payment desk assistance', price: '₹500 first hour + ₹250 / extra hour' },
-  { id: 'records', icon: 'records', label: 'Medical records & file collection', price: '₹500 first hour + ₹250 / extra hour' },
-  { id: 'attendant', icon: 'attendant', label: 'Attendant & family coordination', price: '₹500 first hour + ₹250 / extra hour' },
-  { id: 'food', icon: 'food', label: 'Meal & essentials coordination', price: '₹500 first hour + ₹250 / extra hour' },
-  { id: 'transport', icon: 'transport', label: 'Hospital transport coordination', price: '₹2,500 day / ₹3,500 night' },
-  { id: 'wheelchair', icon: 'wheelchair', label: 'Wheelchair / porter coordination', price: '₹500 first hour + ₹250 / extra hour' },
-  { id: 'discharge', icon: 'discharge', label: 'Discharge & follow-up coordination', price: '₹500 first hour + ₹250 / extra hour' },
-  { id: 'other', icon: 'other', label: 'Other hospital task', price: '₹500 first hour + ₹250 / extra hour' },
+  { id: 'queue', icon: 'queue', label: 'Queue assistance' },
+  { id: 'token', icon: 'token', label: 'Token booking' },
+  { id: 'report', icon: 'report', label: 'Reports collection' },
+  { id: 'accompany', icon: 'accompany', label: 'Patient companion' },
+  { id: 'appointment', icon: 'appointment', label: 'Doctor appointment assistance' },
+  { id: 'registration', icon: 'registration', label: 'OPD registration' },
+  { id: 'diagnostics', icon: 'diagnostics', label: 'Lab & diagnostic coordination' },
+  { id: 'medicine', icon: 'medicine', label: 'Medicine pickup' },
+  { id: 'pharmacy', icon: 'pharmacy', label: 'Pharmacy & prescription collection' },
+  { id: 'admission', icon: 'admission', label: 'Admission support' },
+  { id: 'insurance', icon: 'insurance', label: 'Insurance / Ayushman paperwork' },
+  { id: 'billing', icon: 'billing', label: 'Billing & payment desk assistance' },
+  { id: 'records', icon: 'records', label: 'Medical records & file collection' },
+  { id: 'attendant', icon: 'attendant', label: 'Attendant & family coordination' },
+  { id: 'food', icon: 'food', label: 'Meal & essentials coordination' },
+  { id: 'transport', icon: 'transport', label: 'Hospital transport coordination' },
+  { id: 'wheelchair', icon: 'wheelchair', label: 'Wheelchair / porter coordination' },
+  { id: 'discharge', icon: 'discharge', label: 'Discharge & follow-up coordination' },
+  { id: 'other', icon: 'other', label: 'Other hospital task' },
 ];
 const svcOf = (id) => SERVICES.find((x) => x.id === id) || SERVICES[SERVICES.length - 1];
 const SERVICE_DETAILS = {
@@ -989,7 +989,7 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
       <View style={s.svcGrid}>
         {SERVICES.map((sv) => (
           <TouchableOpacity key={sv.id} style={[s.svc, f.service === sv.id && s.svcOn]} onPress={() => { setF({ ...f, service: sv.id }); setBookingType(sv.id === 'token' ? 'token' : 'hourly'); if (sv.id === 'token') setPickupDrop(false); if (onOpenService) onOpenService(sv.id); }}>
-            <MenuIcon id={sv.id} size={22} /><View style={{ flex: 1 }}><Text style={s.serviceLabel}>{sv.label}</Text><Text style={s.muted}>{sv.price}</Text></View>
+            <MenuIcon id={sv.id} size={22} /><Text style={s.serviceLabel}>{sv.label}</Text>
           </TouchableOpacity>
         ))}
       </View>
