@@ -60,3 +60,18 @@ test('calculates token booking at the full fixed base amount without a coupon', 
     baseAmount: 500, discountAmount: 0, total: 500, payable: 500,
   });
 });
+
+test('token is a separate flat-fee service and is never hourly', () => {
+  const token = calculateBookingPrice('token', 'token', '2026-11-23T10:00:00', '2026-11-23T11:00:00');
+  assert.equal(token.total, 500);
+  assert.equal(token.totalHours, 0);
+  assert.throws(() => calculateBookingPrice('queue', 'token', '2026-11-23T10:00:00', '2026-11-23T11:00:00'), /separate flat-fee service/);
+  assert.throws(() => calculateBookingPrice('token', 'hourly', '2026-11-23T10:00:00', '2026-11-23T11:00:00'), /not an hourly service/);
+});
+
+test('new hospital non-clinical service categories use standard hourly pricing', () => {
+  for (const service of ['appointment','registration','diagnostics','pharmacy','billing','records','attendant','food','transport','wheelchair','discharge']) {
+    const price = calculateBookingPrice(service, 'hourly', '2026-11-23T10:00:00', '2026-11-23T12:00:00');
+    assert.equal(price.total, 750, service);
+  }
+});
