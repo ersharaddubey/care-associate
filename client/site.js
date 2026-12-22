@@ -61,7 +61,7 @@
       const addLine = (label, amount) => { const row = document.createElement('div'); const a = document.createElement('span'); a.textContent = label; const b = document.createElement('span'); b.textContent = amount; row.append(a, b); lines.append(row); };
       // Calculated in the browser so the total never depends on the network. Same rules as server/pricing.js;
       // live rates replace these defaults when /api/pricing responds. Checkout is still priced by the server.
-      let rates = { dayRate: 150, nightRate: 200, tokenBase: 250, pickupDropFee: 500 };
+      let rates = { tokenBase: 500, standardBase: 500, queueAssistanceBase: 1500, extraHourRate: 250, pickupDropDayFee: 2500, pickupDropNightFee: 3500 };
       const update = () => {
         const isQueue = service.value === 'queue';
         // Pickup & drop is always an hourly booking, so token-only is switched off while it is ticked.
@@ -88,7 +88,7 @@
       [service, mode, hours].forEach((el) => { el.addEventListener('input', update); el.addEventListener('change', update); });
       update();
       fetch(apiBase + '/api/pricing').then((r) => (r.ok ? r.json() : null)).then((d) => {
-        if (!d || !Object.keys(rates).every((k) => Number.isFinite(d[k]))) return;
+        if (!d || !['tokenBase','standardBase','queueAssistanceBase','extraHourRate','pickupDropDayFee','pickupDropNightFee'].every((k) => Number.isFinite(d[k]))) return;
         rates = d; update();
       }).catch(() => {});
     }
