@@ -73,8 +73,8 @@
         lines.replaceChildren();
         let total;
         if (token) { total = rates.tokenBase; addLine('Queue token (flat fee)', rupee(total)); }
-        else { total = Number(hours.value) * rates.dayRate; addLine('Day rate · ' + hours.value + ' h × ' + rupee(rates.dayRate), rupee(total)); }
-        if (pickup.checked) { total += rates.pickupDropFee; addLine('Pickup & drop service charge', rupee(rates.pickupDropFee)); }
+        else if (pickup.checked) { total = rates.pickupDropDayFee; addLine('Fixed daytime pickup & drop (night rate ₹' + rates.pickupDropNightFee + ')', rupee(total)); }
+        else { total = (isQueue ? rates.queueAssistanceBase : rates.standardBase) + Math.max(0, Number(hours.value) - 1) * rates.extraHourRate; addLine((isQueue ? 'Queue complete assistance' : 'Service starting charge') + ' · first hour + ' + Math.max(0, Number(hours.value) - 1) + ' extra hour(s)', rupee(total)); }
         totalEl.textContent = rupee(total);
         if (book) {
           const q = new URLSearchParams({ next: 'book', service: service.value });
