@@ -811,9 +811,9 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
     setPayMethod(m);
     AsyncStorage.setItem('ca_pref_pay_method', m).catch(() => {});
   };
-  useEffect(() => { if (selectedService) { setF(old => ({ ...old, service: selectedService })); setBookingType(selectedService === 'token' ? 'token' : 'hourly'); if (selectedService === 'token') setPickupDrop(false); } }, [selectedService]);
+  useEffect(() => { if (selectedService) { setF(old => ({ ...old, service: selectedService })); setBookingType(selectedService === 'token' ? 'token' : 'hourly'); if (selectedService === 'token' || selectedService === 'queue') setPickupDrop(false); if (selectedService === 'queue') { setTime('10:00'); setHours(8); } } }, [selectedService]);
   useEffect(() => { if (user?.role === 'patient') { api('/patient/experience').then(setPatientExperience).catch(() => {}); api('/referrals/mine').then(r=>setReferralRewardBalance(Number(r.referralRewardBalance||0))).catch(()=>setReferralRewardBalance(0)); } else { setPatientExperience(null); } }, [user?.id]);
-  useEffect(() => { if (repeatBooking) { const service=repeatBooking.service || 'queue'; setF(old => ({ ...old, service, hospital: repeatBooking.hospital || '', city: repeatBooking.city || user?.city || '', details: repeatBooking.details || '' })); setBookingType(service==='token'?'token':'hourly'); setPickupDrop(!!repeatBooking.pickupDrop && service!=='token'); setDate(''); setPick('any'); } }, [repeatBooking?._id]);
+  useEffect(() => { if (repeatBooking) { const service=repeatBooking.service || 'queue'; setF(old => ({ ...old, service, hospital: repeatBooking.hospital || '', city: repeatBooking.city || user?.city || '', details: repeatBooking.details || '' })); setBookingType(service==='token'?'token':'hourly'); setPickupDrop(!!repeatBooking.pickupDrop && service!=='token' && service!=='queue'); if(service==='queue'){setTime('10:00');setHours(8);} setDate(''); setPick('any'); } }, [repeatBooking?._id]);
 
   const range = () => {
     const [y, mo, d] = date.split('-').map(Number);
@@ -1059,8 +1059,8 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
         <View style={s.authRow3}>
           <View style={s.authScrollView}>
             <Text style={s.newBookingText10}>Preferred start time</Text>
-            <Text style={s.muted}>Select one fixed 8-hour shift</Text>
-            <Text style={s.newBookingText11}>Morning 10:00–18:00 · Evening 18:00–02:00 · Night 02:00–10:00</Text>
+            {f.service === 'queue' ? <Text style={s.muted}>Select one fixed 8-hour shift</Text> : <Input placeholder="HH:MM" value={time} onChangeText={setTime} keyboardType="numbers-and-punctuation" />}
+            <Text style={s.newBookingText11}>{f.service === 'queue' ? 'Morning 10:00–18:00 · Evening 18:00–02:00 · Night 02:00–10:00' : '24-hour format'}</Text>
           </View>
           <LiveWatch />
         </View>
