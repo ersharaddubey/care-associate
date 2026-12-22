@@ -64,15 +64,15 @@
       let rates = { tokenBase: 500, standardBase: 500, queueAssistanceBase: 1500, extraHourRate: 250, pickupDropDayFee: 2500, pickupDropNightFee: 3500 };
       const update = () => {
         const isQueue = service.value === 'queue';
+        const token = service.value === 'token';
         // Pickup & drop is always an hourly booking, so token-only is switched off while it is ticked.
-        if (pickup.checked && mode.value === 'token') mode.value = 'hourly';
-        const tokenOpt = mode.querySelector('option[value="token"]'); if (tokenOpt) tokenOpt.disabled = pickup.checked;
-        modeWrap.hidden = !isQueue;
-        const token = isQueue && mode.value === 'token';
+        if (token) pickup.checked = false;
+        pickup.disabled = token;
+        modeWrap.hidden = true;
         hoursWrap.hidden = token;
         lines.replaceChildren();
         let total;
-        if (token) { total = rates.tokenBase; addLine('Queue token (flat fee)', rupee(total)); }
+        if (token) { total = rates.tokenBase; addLine('Token booking (one flat fee; no hourly charge)', rupee(total)); }
         else if (pickup.checked) { total = rates.pickupDropDayFee; addLine('Fixed daytime pickup & drop (night rate ₹' + rates.pickupDropNightFee + ')', rupee(total)); }
         else { total = (isQueue ? rates.queueAssistanceBase : rates.standardBase) + Math.max(0, Number(hours.value) - 1) * rates.extraHourRate; addLine((isQueue ? 'Queue complete assistance' : 'Service starting charge') + ' · first hour + ' + Math.max(0, Number(hours.value) - 1) + ' extra hour(s)', rupee(total)); }
         totalEl.textContent = rupee(total);
@@ -80,7 +80,7 @@
           const q = new URLSearchParams({ next: 'book', service: service.value });
           if (!token) q.set('hours', hours.value);
           if (pickup.checked) q.set('pickup', '1');
-          if (isQueue && !token) q.set('type', 'hourly');
+          if (isQueue) q.set('type', 'hourly');
           book.href = '/dashboard/?' + q.toString();
         }
       };
