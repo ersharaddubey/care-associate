@@ -47,12 +47,12 @@
       const service = $('calcService'), mode = $('calcMode'), hours = $('calcHours'), pickup = $('calcPickup');
       const modeWrap = $('calcModeWrap'), hoursWrap = $('calcHoursWrap'), book = $('calcBook');
       const lines = $('calcLines'), totalEl = $('calcTotal');
-      const PICKUP_MIN_HOURS = 2;
+      const PICKUP_MIN_HOURS = 1;
       const rupee = (n) => '₹' + Number(n || 0).toLocaleString('en-IN');
-      // Hour options: 1-12, or 2-12 when pickup & drop is selected (2 hours are included with pickup & drop).
+      // Hour options: 1-12; pickup & drop pricing is fixed regardless of duration.
       const fillHours = () => {
         const min = pickup.checked ? PICKUP_MIN_HOURS : 1;
-        const keep = Math.max(Number(hours.value) || 2, min);
+        const keep = Math.max(Number(hours.value) || 1, min);
         hours.replaceChildren();
         for (let h = min; h <= 12; h++) { const o = document.createElement('option'); o.value = String(h); o.textContent = h + (h === 1 ? ' hour' : ' hours'); hours.append(o); }
         hours.value = String(keep);
