@@ -1,79 +1,65 @@
-// Base pricing. The only discount is a referral reward balance, applied at booking.
+// Central pricing rules used by estimates and server-authoritative checkout.
 const CONFIG = {
-  dayRate: 150,
-  nightRate: 200,
-  tokenBase: 250,
-  dayStartHour: 6,
+  dayRate: 250,
+  nightRate: 250,
+  tokenBase: 500,
+  standardBase: 500,
+  queueAssistanceBase: 1500,
+  extraHourRate: 250,
+  pickupDropDayFee: 2500,
+  pickupDropNightFee: 3500,
+  dayStartHour: 10,
+  dayEndHour: 19,
   nightStartHour: 20,
 };
 
-// Minimum amount a patient must pay for the service after referral rewards (INR).
-// Override with MIN_PAYABLE_AMOUNT in the server environment (default 50).
 function minPayable(serviceTotal) {
   const v = Number(process.env.MIN_PAYABLE_AMOUNT);
   const floor = Number.isFinite(v) && v >= 1 ? v : 50;
   return Math.min(floor, Number(serviceTotal) || floor);
 }
-
 const HOUR_MS = 60 * 60 * 1000;
-
-function isNight(date, cfg = CONFIG) {
+function isNight(date) {
   const hour = date.getHours();
-  return hour >= cfg.nightStartHour || hour < cfg.dayStartHour;
+  return hour >= CONFIG.nightStartHour || hour < CONFIG.dayStartHour;
 }
-
 function calculateTokenPrice() {
-  return {
-    bookingType: 'token',
-    totalHours: 0,
-    dayHours: 0,
-    nightHours: 0,
-    baseAmount: CONFIG.tokenBase,
-    discountAmount: 0,
-    total: CONFIG.tokenBase,
-    payable: CONFIG.tokenBase,
-  };
+  return { bookingType: 'token', totalHours: 0, dayHours: 0, nightHours: 0,
+    baseAmount: CONFIG.tokenBase, discountAmount: 0, total: CONFIG.tokenBase, payable: CONFIG.tokenBase };
 }
-
-function calculatePrice(startTime, endTime, cfg = CONFIG) {
-  const start = new Date(startTime);
-  const end = new Date(endTime);
-  if (Number.isNaN(start.getTime()) || Number.isNaN(end.getTime())) {
-    throw new Error('Invalid start or end time');
-  }
+function calculatePrice(startTime, endTime) {
+  const start = new Date(startTime), end = new Date(endTime);
+  if (Number.isNaN(start.getTime()) || Number.isNaN(end.getTime())) throw new Error('Invalid start or end time');
   if (end <= start) throw new Error('End time must be after start time');
-
   const totalHours = Math.ceil((end - start) / HOUR_MS);
-  let baseAmount = 0;
-  let dayHours = 0;
-  let nightHours = 0;
-
-  for (let i = 0; i < totalHours; i += 1) {
-    const slot = new Date(start.getTime() + i * HOUR_MS);
-    if (isNight(slot, cfg)) {
-      nightHours += 1;
-      baseAmount += cfg.nightRate;
-    } else {
-      dayHours += 1;
-      baseAmount += cfg.dayRate;
-    }
-  }
-
-  const total = baseAmount;
-  const discountAmount = 0;
-  return {
-    bookingType: 'hourly',
-    totalHours,
-    dayHours,
-    nightHours,
-    baseAmount,
-    discountAmount,
-    total,
-    payable: total,
-    dayRate: cfg.dayRate,
-    nightRate: cfg.nightRate,
-    avgPerHour: Math.round((total / totalHours) * 100) / 100,
-  };
+  const extraHours = Math.max(0, totalHours - 1);
+  return { bookingType: 'hourly', totalHours, dayHours: totalHours, nightHours: 0,
+    baseAmount: CONFIG.standardBase + extraHours * CONFIG.extraHourRate,
+    discountAmount: 0, total: CONFIG.standardBase + extraHours * CONFIG.extraHourRate,
+    payable: CONFIG.standardBase + extraHours * CONFIG.extraHourRate,
+    dayRate: CONFIG.standardBase, nightRate: CONFIG.standardBase, extraHourRate: CONFIG.extraHourRate,
+    avgPerHour: Math.round(((CONFIG.standardBase + extraHours * CONFIG.extraHourRate) / totalHours) * 100) / 100 };
 }
-
-module.exports = { calculatePrice, calculateTokenPrice, isNight, minPayable, CONFIG };
+function calculateBookingPrice(service, bookingType, startTime, endTime, pickupDrop = false) {
+  const start = new Date(startTime);
+  if (Number.isNaN(start.getTime())) throw new Error('Invalid start or end time');
+  if (bookingType === 'token') {
+    if (service !== 'queue') throw new Error('Token-only booking is available for Queue / token assistance');
+    if (pickupDrop) throw new Error('Pickup & drop is a separate fixed-price service; choose hourly assistance');
+    return calculateTokenPrice();
+  }
+  const base = calculatePrice(startTime, endTime);
+  if (pickupDrop) {
+    const fee = isNight(start) ? CONFIG.pickupDropNightFee : CONFIG.pickupDropDayFee;
+    return { ...base, pricingType: 'pickup-drop-fixed', baseAmount: fee, total: fee, payable: fee,
+      pickupDropFee: fee, extraHourRate: 0, includedHours: null };
+  }
+  if (service === 'queue') {
+    const total = CONFIG.queueAssistanceBase + Math.max(0, base.totalHours - 1) * CONFIG.extraHourRate;
+    return { ...base, pricingType: 'queue-complete-assistance', baseAmount: total, total, payable: total,
+      firstHourAmount: CONFIG.queueAssistanceBase, extraHourRate: CONFIG.extraHourRate };
+  }
+  return { ...base, pricingType: 'standard-hourly', firstHourAmount: CONFIG.standardBase,
+    extraHourRate: CONFIG.extraHourRate };
+}
+module.exports = { calculatePrice, calculateTokenPrice, calculateBookingPrice, isNight, minPayable, CONFIG };
