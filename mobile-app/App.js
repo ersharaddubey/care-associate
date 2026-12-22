@@ -1049,7 +1049,7 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
           </View>
           <Text style={s.newBookingText16}>{hours} <Text style={s.newBookingText17}>hrs</Text></Text>
         </View>
-        <View style={s.chips}>{[2, 4, 8, 12, 24, 48].map((h) => <Chip key={h} label={h >= 24 ? `${h / 24} day${h > 24 ? 's' : ''}` : `${h} hours`} on={hours === h} onPress={() => setHours(h)} />)}</View></>}
+        <View style={s.chips}>{[1, 2, 4, 8, 12, 24, 48].map((h) => <Chip key={h} label={h >= 24 ? `${h / 24} day${h > 24 ? 's' : ''}` : `${h} hours`} on={hours === h} onPress={() => setHours(h)} />)}</View></>}
       </View>
 
       {!!date && <>
@@ -1082,7 +1082,7 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
             <Text style={s.supportCardText}>{svcOf(f.service).label}{bookingType === 'token' ? ' • Token' : ` • ${hours} hr`}</Text>
             <Text>{f.hospital}, {f.city}</Text>
             <Text style={s.muted}>{fmtDay(date)} • {time}</Text>
-            {!!price && <Text style={s.price}>Amount: ₹{Number(price.total||0)+(pickupDrop?500:0)}</Text>}
+            {!!price && <Text style={s.price}>Amount: ₹{Number(price.totalWithAddons ?? price.total ?? 0)}</Text>}
             <Text style={s.muted}>Non-medical hospital assistance only. Not clinical care.</Text>
           </View>
         )}
