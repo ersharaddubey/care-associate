@@ -38,7 +38,7 @@ test('charges ₹500 for the first standard-service hour and ₹250 for each ext
   assert.equal(four.totalHours, 4);
 });
 
-test('charges a fixed ₹1,500 for each valid 8-hour Queue Assistance shift', () => {
+test('charges a fixed ₹1,500 for each valid 8-hour Queue Assistance shift and rejects add-ons', () => {
   for (const [start, end, slot] of [
     ['2026-11-23T10:00:00', '2026-11-23T18:00:00', 'morning'],
     ['2026-11-23T18:00:00', '2026-11-24T02:00:00', 'evening'],
