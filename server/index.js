@@ -770,16 +770,16 @@ app.post('/api/bookings/create-payment', auth('patient'), wrap(async (req, res) 
       patientProfile:familyProfile?{name:familyProfile.name,relation:familyProfile.relation,phone:familyProfile.phone,age:familyProfile.age,notes:familyProfile.notes}:undefined,
       familyConsentAt:familyProfile?new Date():undefined,startTime:validatedStart,endTime:end,
       hours:bookingType==='token'?0:price.totalHours,amount:payable,
-      discountAmount:Math.max(0,price.total-(payable-pickupDropFee)),
+      discountAmount:referralRewardUsed,
       referralRewardUsed,referralRewardReserved:referralRewardUsed>0,
       helper:chosen?chosen._id:undefined,status:'awaiting_payment',paymentStatus:'pending',
-      amount:payable,paymentAmount:payable,paymentCurrency:'INR',baseAmount:price.total+pickupDropFee,
+      amount:payable,paymentAmount:payable,paymentCurrency:'INR',baseAmount:price.total,
     });
     try{
       const orderId=`ca_${booking._id}`;
       const order=await createCashfreeOrder({orderId,amount:payable,customerId:req.user._id,customerPhone:req.user.phone});
       booking.cashfreeOrderId=order.order_id||orderId;booking.paymentSessionId=order.payment_session_id;await booking.save();
-      res.json({bookingId:booking._id,orderId:booking.cashfreeOrderId,paymentSessionId:order.payment_session_id,environment:order.environment,amount:payable,currency:'INR',baseAmount:price.total,pickupDropFee,totalWithAddons:price.total+pickupDropFee,referralRewardUsed});
+      res.json({bookingId:booking._id,orderId:booking.cashfreeOrderId,paymentSessionId:order.payment_session_id,environment:order.environment,amount:payable,currency:'INR',baseAmount:price.total,pickupDropFee,totalWithAddons:price.total,referralRewardUsed});
     }catch(error){await Booking.deleteOne({_id:booking._id,paymentStatus:'pending'});throw error;}
   }catch(error){
     if(referralRewardUsed>0)await User.updateOne({_id:req.user._id},{$inc:{referralRewardBalance:referralRewardUsed}});
