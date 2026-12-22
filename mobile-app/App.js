@@ -30,23 +30,47 @@ const ROLE_NAME = 'Care Associate';
 // Official support contacts shown wherever the app offers help.
 const SUPPORT_PHONES = ['+918922096699', '+19179094940'];
 const SERVICES = [
-  { id: 'queue', icon: 'Queue', label: 'Queue & token' },
-  { id: 'report', icon: 'Reports', label: 'Reports' },
-  { id: 'accompany', icon: 'Accompany', label: 'Patient companion' },
-  { id: 'medicine', icon: 'Medicine', label: 'Medicine pickup' },
-  { id: 'admission', icon: 'Admission', label: 'Admission & discharge' },
-  { id: 'insurance', icon: 'Insurance', label: 'Insurance help' },
-  { id: 'other', icon: 'Other', label: 'Other task' },
+  { id: 'queue', icon: 'queue', label: 'Queue assistance' },
+  { id: 'token', icon: 'token', label: 'Token booking' },
+  { id: 'report', icon: 'report', label: 'Reports collection' },
+  { id: 'accompany', icon: 'accompany', label: 'Patient companion' },
+  { id: 'appointment', icon: 'appointment', label: 'Doctor appointment assistance' },
+  { id: 'registration', icon: 'registration', label: 'OPD registration' },
+  { id: 'diagnostics', icon: 'diagnostics', label: 'Lab & diagnostic coordination' },
+  { id: 'medicine', icon: 'medicine', label: 'Medicine pickup' },
+  { id: 'pharmacy', icon: 'pharmacy', label: 'Pharmacy & prescription collection' },
+  { id: 'admission', icon: 'admission', label: 'Admission support' },
+  { id: 'insurance', icon: 'insurance', label: 'Insurance / Ayushman paperwork' },
+  { id: 'billing', icon: 'billing', label: 'Billing & payment desk assistance' },
+  { id: 'records', icon: 'records', label: 'Medical records & file collection' },
+  { id: 'attendant', icon: 'attendant', label: 'Attendant & family coordination' },
+  { id: 'food', icon: 'food', label: 'Meal & essentials coordination' },
+  { id: 'transport', icon: 'transport', label: 'Hospital transport coordination' },
+  { id: 'wheelchair', icon: 'wheelchair', label: 'Wheelchair / porter coordination' },
+  { id: 'discharge', icon: 'discharge', label: 'Discharge & follow-up coordination' },
+  { id: 'other', icon: 'other', label: 'Other hospital task' },
 ];
-const svcOf = (id) => SERVICES.find((x) => x.id === id) || SERVICES[6];
+const svcOf = (id) => SERVICES.find((x) => x.id === id) || SERVICES[SERVICES.length - 1];
 const SERVICE_DETAILS = {
-  queue: { title: 'Queue & Token Assistance', subtitle: 'Help with hospital queues and token counters.', when: 'Use when you only need a token / counter queue, not full-day help.', points: ['Token counter assistance', 'Queue updates', 'Family updates'], notIncluded: ['Clinical care or diagnosis', 'Jumping medical queues illegally', 'Doctor consultation'], steps: ['Choose hospital and visit time', 'Add counter or department', 'Confirm your booking'] },
-  report: { title: 'Medical Reports Collection', subtitle: 'Help with collecting and submitting medical reports.', when: 'Use when reports are ready to collect or need to be submitted.', points: ['Collect reports', 'Submit reports', 'Share progress updates'], notIncluded: ['Interpreting medical results', 'Lab testing', 'Clinical advice'], steps: ['Choose the collection centre', 'Add report details', 'Confirm your booking'] },
-  accompany: { title: 'Patient Accompaniment', subtitle: 'A companion for non-clinical tasks during a hospital visit.', when: 'Use when a patient needs a non-clinical companion at the hospital.', points: ['Find departments and counters', 'Registration assistance', 'Family coordination'], notIncluded: ['Nursing or clinical procedures', 'Medication decisions', 'Acting as a doctor'], steps: ['Add patient details', 'Choose visit time', 'Meet your Care Associate'] },
-  medicine: { title: 'Medicine Assistance', subtitle: 'Help with pharmacy visits and medicine pickup.', when: 'Use for pharmacy queues and medicine pickup only.', points: ['Pharmacy pickup', 'Billing queue assistance', 'Medicine handover'], notIncluded: ['Prescribing medicine', 'Changing prescriptions', 'Clinical counselling'], steps: ['Add pharmacy details', 'Keep the prescription ready', 'Confirm handover'] },
-  admission: { title: 'Admission & Discharge Support', subtitle: 'Help with admission and discharge counters.', when: 'Use on admission or discharge day for desk and document help.', points: ['Find the right desk', 'Document and queue assistance', 'Family updates'], notIncluded: ['Medical admission decisions', 'Nursing care', 'Billing disputes with hospital'], steps: ['Choose the hospital', 'Select admission or discharge', 'Track your booking'] },
-  insurance: { title: 'Insurance & Ayushman Assistance', subtitle: 'Help with hospital insurance and scheme counters.', when: 'Use for help-desk visits for insurance / Ayushman paperwork.', points: ['Find the help desk', 'Organise your documents', 'Submission updates'], notIncluded: ['Guaranteed claim approval', 'Legal representation', 'Changing policy terms'], steps: ['Choose the hospital desk', 'Add document details', 'Track your booking'] },
-  other: { title: 'Custom Hospital Task', subtitle: 'Request help with another non-medical hospital task.', when: 'Use for any other non-medical hospital errand.', points: ['Hospital errands', 'Document assistance', 'Counter coordination'], notIncluded: ['Clinical care', 'Emergency medical response', 'Legal advice'], steps: ['Describe the task', 'Choose hospital and time', 'Review and confirm'] },
+  queue: { title: 'Queue assistance', subtitle: 'Non-clinical help with hospital queues and counters.', when: '₹1,500 for the first hour, then ₹250 per additional hour.', points: ['Queue and counter navigation', 'Progress and wait updates', 'Family updates with permission'], notIncluded: ['Jumping queues illegally', 'Clinical care or diagnosis', 'Doctor consultation'], steps: ['Choose hospital and time', 'Add counter or department', 'Confirm booking'] },
+  token: { title: 'Token booking', subtitle: 'A separate flat-fee request for token collection only.', when: '₹500 per booking. No hourly charge or duration selection.', points: ['Token counter assistance', 'Counter / department details', 'Token handover and confirmation'], notIncluded: ['Queue accompaniment for extended periods', 'Clinical care', 'Guaranteed token availability'], steps: ['Choose hospital and arrival time', 'Add department / counter', 'Confirm flat-fee booking'] },
+  report: { title: 'Reports collection', subtitle: 'Collect or submit ready lab reports, scans and medical files.', points: ['Collect ready reports', 'Submit documents to designated desk', 'Handover to authorized recipient'], notIncluded: ['Interpreting results', 'Lab testing', 'Clinical advice'], steps: ['Choose collection centre', 'Add report details', 'Confirm booking'] },
+  accompany: { title: 'Patient companion', subtitle: 'Non-clinical accompaniment between hospital departments and counters.', points: ['Department navigation', 'Registration and counter guidance', 'Family coordination'], notIncluded: ['Nursing or clinical procedures', 'Medication decisions', 'Acting as a doctor'], steps: ['Add patient details', 'Choose visit time', 'Meet your Care Associate'] },
+  appointment: { title: 'Doctor appointment assistance', subtitle: 'Appointment desk, slot and consultation queue coordination.', points: ['Appointment desk navigation', 'Doctor timing confirmation with hospital', 'Queue and registration guidance'], notIncluded: ['Medical consultation', 'Guaranteed appointment slot', 'Clinical advice'], steps: ['Select department', 'Add preferred doctor / slot', 'Confirm booking'] },
+  registration: { title: 'OPD registration', subtitle: 'Help with OPD registration and paperwork.', points: ['OPD registration counter guidance', 'Form and document organization', 'Token slip collection'], notIncluded: ['Entering false patient information', 'Clinical triage', 'Medical decisions'], steps: ['Add department', 'Keep ID and prior records ready', 'Confirm booking'] },
+  diagnostics: { title: 'Lab & diagnostic coordination', subtitle: 'Help navigate diagnostic desks and collect ready reports.', points: ['Find lab / scan counters', 'Submit authorized requisitions', 'Collect ready reports'], notIncluded: ['Taking samples', 'Performing tests', 'Interpreting results'], steps: ['Add test centre', 'Keep doctor requisition ready', 'Confirm booking'] },
+  medicine: { title: 'Medicine pickup', subtitle: 'Prescription-based pharmacy pickup and handover.', points: ['Pharmacy pickup', 'Billing queue assistance', 'Medicine handover'], notIncluded: ['Prescribing or substituting medicines', 'Changing dosage', 'Clinical counselling'], steps: ['Add pharmacy details', 'Keep prescription ready', 'Confirm handover'] },
+  pharmacy: { title: 'Pharmacy & prescription collection', subtitle: 'Pharmacy counter queues, bill collection and prescribed medicine handover.', points: ['Pharmacy queue coordination', 'Collect bill / receipt', 'Prescription-based medicine handover'], notIncluded: ['Prescribing medicines', 'Substitution decisions', 'Dosage advice'], steps: ['Add pharmacy details', 'Share prescription details', 'Confirm handover'] },
+  admission: { title: 'Admission support', subtitle: 'Admission desk, forms, deposit desk navigation and document coordination.', points: ['Admission desk and form coordination', 'Document and deposit counter navigation', 'Family updates'], notIncluded: ['Admission decisions', 'Nursing care', 'Handling patient consent on their behalf'], steps: ['Choose hospital', 'Select admission desk', 'Track booking'] },
+  insurance: { title: 'Insurance / Ayushman paperwork', subtitle: 'TPA, cashless, Ayushman and insurance desk paperwork support.', points: ['Find insurance / TPA desk', 'Organize provided documents', 'Submission status updates'], notIncluded: ['Guaranteed claim approval', 'Legal representation', 'Changing policy terms'], steps: ['Choose help desk', 'Add policy / scheme details', 'Track booking'] },
+  billing: { title: 'Billing & payment desk assistance', subtitle: 'Non-clinical help navigating hospital billing counters.', points: ['Billing counter navigation', 'Collect estimates and receipts', 'Coordinate payment desk visits'], notIncluded: ['Handling UPI PINs, passwords or OTPs', 'Making financial decisions', 'Disputing bills as legal representative'], steps: ['Add billing desk details', 'Specify required documents', 'Confirm booking'] },
+  records: { title: 'Medical records & file collection', subtitle: 'Collect authorized copies of reports and patient files.', points: ['Request authorized copies', 'Collect reports / summaries', 'Handover to patient or authorized relative'], notIncluded: ['Access without patient authorization', 'Interpreting records', 'Changing medical records'], steps: ['List required records', 'Keep ID / authorization ready', 'Confirm booking'] },
+  attendant: { title: 'Attendant & family coordination', subtitle: 'Coordinate visitor passes and updates with the nominated family contact.', points: ['Visitor / attendant desk guidance', 'Family communication', 'Approved non-clinical errands'], notIncluded: ['Continuous bedside nursing', 'Personal medical care', 'Unapproved access'], steps: ['Add family contact', 'Explain coordination needs', 'Confirm booking'] },
+  food: { title: 'Meal & essentials coordination', subtitle: 'Coordinate permitted meals, water and personal essentials.', points: ['Coordinate permitted meal orders', 'Water and essentials pickup', 'Follow hospital food rules'], notIncluded: ['Medical diet planning', 'Feeding or nursing assistance', 'Bringing prohibited outside food'], steps: ['Check hospital rules', 'List permitted essentials', 'Confirm booking'] },
+  transport: { title: 'Hospital transport coordination', subtitle: 'Coordinate an approved vehicle or pickup / drop arrangement.', points: ['Pre-booked pickup / drop coordination', 'Confirm vehicle and pickup point', 'Coordinate with family'], notIncluded: ['Emergency ambulance dispatch', 'Medical transport without suitable vehicle', 'Guaranteed vehicle availability'], steps: ['Add pickup and drop addresses', 'Confirm vehicle availability', 'Confirm booking'] },
+  wheelchair: { title: 'Wheelchair / porter coordination', subtitle: 'Request and coordinate hospital wheelchair or porter availability.', points: ['Ask hospital for wheelchair / porter availability', 'Coordinate pickup and return', 'Help navigate permitted routes'], notIncluded: ['Lifting or clinical transfers', 'Operating medical equipment', 'Nursing care'], steps: ['Ask hospital about availability', 'Add pickup location', 'Confirm booking'] },
+  discharge: { title: 'Discharge & follow-up coordination', subtitle: 'Coordinate discharge desk, final bill, pharmacy and follow-up tasks.', points: ['Discharge paperwork and billing desk', 'Collect final reports and prescribed medicines', 'Follow-up appointment and transport coordination'], notIncluded: ['Doctor discharge decisions', 'Explaining clinical instructions', 'Removing IV / cannula or wound care'], steps: ['Choose discharge date', 'List documents and counters', 'Confirm booking'] },
+  other: { title: 'Other hospital task', subtitle: 'Request another permitted non-medical hospital errand.', points: ['Hospital errands', 'Document assistance', 'Counter coordination'], notIncluded: ['Clinical care', 'Emergency response', 'Legal advice'], steps: ['Describe the task', 'Choose hospital and time', 'Review and confirm'] },
 };
 const STATUS = { awaiting_payment: 'Payment pending', pending: 'Waiting for associate', accepted: 'Confirmed', on_the_way: 'Associate on the way', ongoing: 'In progress', completed: 'Completed', cancelled: 'Cancelled' };
 const UPI_RE = /^[a-zA-Z0-9.\-_]{2,256}@[a-zA-Z]{2,64}$/;
@@ -787,9 +811,9 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
     setPayMethod(m);
     AsyncStorage.setItem('ca_pref_pay_method', m).catch(() => {});
   };
-  useEffect(() => { if (selectedService) setF(old => ({ ...old, service: selectedService })); }, [selectedService]);
+  useEffect(() => { if (selectedService) { setF(old => ({ ...old, service: selectedService })); setBookingType(selectedService === 'token' ? 'token' : 'hourly'); if (selectedService === 'token') setPickupDrop(false); } }, [selectedService]);
   useEffect(() => { if (user?.role === 'patient') { api('/patient/experience').then(setPatientExperience).catch(() => {}); api('/referrals/mine').then(r=>setReferralRewardBalance(Number(r.referralRewardBalance||0))).catch(()=>setReferralRewardBalance(0)); } else { setPatientExperience(null); } }, [user?.id]);
-  useEffect(() => { if (repeatBooking) { setF(old => ({ ...old, service: repeatBooking.service || 'queue', hospital: repeatBooking.hospital || '', city: repeatBooking.city || user?.city || '', details: repeatBooking.details || '' })); setDate(''); setPick('any'); } }, [repeatBooking?._id]);
+  useEffect(() => { if (repeatBooking) { const service=repeatBooking.service || 'queue'; setF(old => ({ ...old, service, hospital: repeatBooking.hospital || '', city: repeatBooking.city || user?.city || '', details: repeatBooking.details || '' })); setBookingType(service==='token'?'token':'hourly'); setPickupDrop(!!repeatBooking.pickupDrop && service!=='token'); setDate(''); setPick('any'); } }, [repeatBooking?._id]);
 
   const range = () => {
     const [y, mo, d] = date.split('-').map(Number);
@@ -963,7 +987,7 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
       <Text style={s.sec}>1. Book hospital help — what do you need?</Text>
       <View style={s.svcGrid}>
         {SERVICES.map((sv) => (
-          <TouchableOpacity key={sv.id} style={[s.svc, f.service === sv.id && s.svcOn]} onPress={() => onOpenService ? onOpenService(sv.id) : setF({ ...f, service: sv.id })}>
+          <TouchableOpacity key={sv.id} style={[s.svc, f.service === sv.id && s.svcOn]} onPress={() => { setF({ ...f, service: sv.id }); setBookingType(sv.id === 'token' ? 'token' : 'hourly'); if (sv.id === 'token') setPickupDrop(false); if (onOpenService) onOpenService(sv.id); }}>
             <MenuIcon id={sv.id} size={22} /><Text style={s.serviceLabel}>{sv.label}</Text>
           </TouchableOpacity>
         ))}
@@ -1027,7 +1051,8 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
       </View>
       {!!date && <Text style={s.newBookingText9}>{fmtDay(date)}</Text>}
 
-      {f.service === 'queue' && <View style={s.card}><Text style={s.newBookingText5}>Booking type</Text><View style={s.chips}><Chip label="Hourly assistance" on={bookingType==='hourly'} onPress={()=>setBookingType('hourly')} /><Chip label="Token only • ₹500 fixed" on={bookingType==='token'} onPress={()=>{if(pickupDrop){notify('Pickup & drop is a fixed-price hourly service. Turn it off to choose token only.',true);return;}setBookingType('token');}} /></View>{bookingType==='token' && <Text style={s.muted}>Choose your arrival time. No hourly duration is charged.</Text>}</View>}
+      {f.service === 'queue' && <View style={s.card}><Text style={s.newBookingText5}>Queue assistance</Text><Text style={s.muted}>₹1,500 for the first hour, then ₹250 per additional hour. For a flat ₹500 token-only request, select Token booking above.</Text></View>}
+       {f.service === 'token' && <View style={s.card}><Text style={s.newBookingText5}>Token booking • ₹500 fixed</Text><Text style={s.muted}>One booking for token collection. No hourly charge and no duration selection.</Text></View>}
       <Text style={s.sec}>4. Schedule your care</Text>
       <View style={[s.card, s.newBookingView2]}>
         <View style={s.authRow3}>
@@ -1079,7 +1104,7 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
           <View style={[s.card, { borderColor: C.p, borderWidth: 1 }]}>
             <Text style={s.h2}>Booking summary</Text>
             <Text style={s.muted}>Preferred checkout on this device: UPI (saved after first successful pay).</Text>
-            <Text style={s.supportCardText}>{svcOf(f.service).label}{bookingType === 'token' ? ' • Token' : ` • ${hours} hr`}</Text>
+            <Text style={s.supportCardText}>{svcOf(f.service).label}{bookingType === 'token' ? ' • Flat ₹500 token booking' : ` • ${hours} hr`}</Text>
             <Text>{f.hospital}, {f.city}</Text>
             <Text style={s.muted}>{fmtDay(date)} • {time}</Text>
             {!!price && <Text style={s.price}>Amount: ₹{Number(price.totalWithAddons ?? price.total ?? 0)}</Text>}
