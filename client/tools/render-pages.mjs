@@ -53,13 +53,25 @@ const addressLine = company.addresses.length
   : [company.address.line1, company.address.line2, company.address.city, company.address.state, company.address.pincode].filter(Boolean).join(', ');
 const hasAddress = company.addresses.length > 0 || !!(company.address.line1 && company.address.city && company.address.state && company.address.pincode);
 const SERVICE_LIST = [
-  ['Queue & token assistance', 'Queue support, token collection and updates when your turn is near.'],
-  ['Medical report collection', 'Help collecting diagnostic and lab reports and delivering them to you.'],
-  ['Patient companion', 'A companion for non-clinical tasks and movement between hospital departments.'],
-  ['Prescription-based medicine pickup', 'Medicine pickup only against a valid prescription; no medical advice.'],
-  ['Admission & discharge paperwork', 'Forms, billing counters and hospital file formalities.'],
-  ['Insurance paperwork assistance', 'Paperwork help only; we are not an insurer, TPA or government body.'],
-  ['Ambulance service arrangements', 'Ambulance service requests arranged by phone at +91 89220 96699.'],
+  ['Token booking', 'Flat ₹500 per booking for token collection only; no hourly duration.'],
+  ['Queue assistance', 'Non-clinical queue and counter coordination, ₹1,500 first hour then ₹250 per extra hour.'],
+  ['OPD registration', 'Registration forms, identity documents, counter navigation and token slips.'],
+  ['Doctor appointment assistance', 'Appointment desk, doctor timing and consultation queue coordination.'],
+  ['Reports collection', 'Collect ready lab reports, scans and authorized medical documents.'],
+  ['Lab and diagnostic coordination', 'Find diagnostic counters, submit authorized requisitions and collect ready reports.'],
+  ['Patient companion', 'Non-clinical accompaniment between hospital departments and counters.'],
+  ['Medicine pickup', 'Prescription-based pharmacy pickup and handover only.'],
+  ['Pharmacy and prescription collection', 'Pharmacy queues, bills and prescribed medicine handover.'],
+  ['Admission support', 'Admission desk, forms, deposit counter and document coordination.'],
+  ['Insurance and Ayushman paperwork', 'TPA, cashless and government-scheme desk paperwork coordination.'],
+  ['Billing and payment desk assistance', 'Hospital estimate, billing counter, receipts and payment desk navigation.'],
+  ['Medical records and file collection', 'Collect records and reports only with patient or authorized-relative permission.'],
+  ['Attendant and family coordination', 'Visitor passes, approved errands and family updates.'],
+  ['Meal and essentials coordination', 'Coordinate permitted meals, water and personal essentials.'],
+  ['Hospital transport coordination', 'Coordinate pre-arranged pickup and drop; not emergency dispatch.'],
+  ['Wheelchair and porter coordination', 'Coordinate hospital wheelchair or porter availability.'],
+  ['Discharge and follow-up coordination', 'Discharge documents, final bill, pharmacy, reports and follow-up tasks.'],
+  ['Other hospital task', 'Other permitted non-medical hospital errands and coordination.'],
 ];
 const SERVICE_SLUGS = new Set(['home']);
 
@@ -125,7 +137,7 @@ function jsonLd(slug, title, description) {
   // Deliberately no aggregateRating / review markup: only add it from real, consented review data.
   const graph = [business, { '@type': 'WebPage', '@id': url + '#webpage', url, name: title, description, isPartOf: { '@type': 'WebSite', name: cfg.brandName, url: SITE + '/' }, about: { '@id': SITE + '/#business' } }];
   if (slug !== 'home') graph.push({ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: PAGE_NAMES[slug] || slug, item: url }] });
-  if (SERVICE_SLUGS.has(slug)) graph.push({ '@type': 'Service', '@id': SITE + '/#service', name: 'Hospital assistance', serviceType: 'Non-medical hospital assistance', provider: { '@id': SITE + '/#business' }, areaServed: { '@type': 'Country', name: 'India' }, description: 'Non-medical help for hospital visits: queues, reports, prescribed medicine pickup, paperwork and ambulance service arrangements.', hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Care Associate services', itemListElement: SERVICE_LIST.map(([name, d]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name, description: d } })) } });
+  if (SERVICE_SLUGS.has(slug)) graph.push({ '@type': 'Service', '@id': SITE + '/#service', name: 'Hospital assistance', serviceType: 'Non-medical hospital assistance', provider: { '@id': SITE + '/#business' }, areaServed: { '@type': 'Country', name: 'India' }, description: 'Non-medical help for token booking, queues, OPD, appointments, reports, pharmacy, admission, insurance paperwork, billing, records, patient accompaniment, discharge and transport coordination.', hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Care Associate services', itemListElement: SERVICE_LIST.map(([name, d]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name, description: d } })) } });
   const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
   return `<script type="application/ld+json">${json}</script>`;
 }
