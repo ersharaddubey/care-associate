@@ -1071,8 +1071,8 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
         <View style={s.card}>
           {!price ? <Text style={s.muted}>Calculating price…</Text> : bookingType === 'token' ? <Text style={s.muted}>Token booking • No duration • ₹500 fixed</Text> : <Text style={s.muted}>{price.totalHours} hours • First hour ₹500 for other services / ₹1,500 for Queue complete assistance; each extra hour ₹250</Text>}
           <Text style={s.muted}>Need only a queue token? Choose a token booking. Need someone to stay with you? Book by the hour. Refunds for cancelled paid bookings go through support.</Text>
-          {!!price && <Text style={s.price}>Base price: ₹{price.baseAmount ?? price.total}</Text>}
-          {pickupDrop&&<Text style={s.muted}>Pickup & Drop fixed charge: ₹2,500 day / ₹3,500 night (travel expenses are yours)</Text>}
+          {!!price && <Text style={s.price}>{pickupDrop ? 'Fixed pickup & drop price' : 'Base price'}: ₹{price.baseAmount ?? price.total}</Text>}
+          {pickupDrop&&<Text style={s.muted}>Travel expenses are yours. The fixed charge depends on the selected start time.</Text>}
           {!!price&&<Text style={s.price}>Estimated total: ₹{Number(price.totalWithAddons ?? price.total ?? 0)}</Text>}
         </View>
         {!!date && !!f.hospital.trim() && (
