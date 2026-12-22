@@ -54,7 +54,7 @@ const addressLine = company.addresses.length
 const hasAddress = company.addresses.length > 0 || !!(company.address.line1 && company.address.city && company.address.state && company.address.pincode);
 const SERVICE_LIST = [
   ['Token booking', 'Flat ₹500 per booking for token collection only; no hourly duration.'],
-  ['Queue assistance', 'Non-clinical queue and counter coordination, ₹1,500 first hour then ₹250 per extra hour.'],
+  ['Queue assistance', 'Non-clinical queue and counter coordination, ₹1,500 for the first 8-hour shift, then ₹250 per additional hour.'],
   ['OPD registration', 'Registration forms, identity documents, counter navigation and token slips.'],
   ['Doctor appointment assistance', 'Appointment desk, doctor timing and consultation queue coordination.'],
   ['Reports collection', 'Collect ready lab reports, scans and authorized medical documents.'],
