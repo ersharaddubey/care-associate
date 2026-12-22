@@ -194,7 +194,7 @@ app.use((err, req, res, next) => {
 // Aadhaar files are stored as authenticated Cloudinary assets; never expose public delivery URLs.
 const imgType = (b) => (b[0] === 0xff && b[1] === 0xd8 ? 'image/jpeg' : b[0] === 0x89 && b[1] === 0x50 ? 'image/png' : null);
 const UPI_RE = /^[a-zA-Z0-9.\-_]{2,256}@[a-zA-Z]{2,64}$/;
-const SERVICES = new Set(['queue', 'report', 'accompany', 'medicine', 'admission', 'insurance', 'other']);
+const SERVICES = new Set(["queue","token","report","accompany","appointment","registration","diagnostics","medicine","pharmacy","admission","insurance","billing","records","attendant","food","transport","wheelchair","discharge","other"]);
 const MAX_BOOKING_HOURS = 240;
 const cleanText = (value, max) => String(value || '').trim().slice(0, max);
 
@@ -729,7 +729,9 @@ app.post('/api/bookings/create-payment', auth('patient'), wrap(async (req, res) 
   if(req.body.familyProfileId&&!familyProfile)throw new Error('Selected family profile was not found');
   if(req.body.familyProfileId&&req.body.familyConsent!==true)throw new Error('Confirm permission to book for this family member');
   if(!SERVICES.has(service)||!hospital||!city)throw new Error('Choose a valid service, hospital and city');
-  if(bookingType==='token'&&service!=='queue')throw new Error('Token-only booking is available for Queue / token assistance');
+  if(bookingType==='token'&&service!=='token')throw new Error('Token booking must be selected as a separate service');
+  if(service==='token'&&bookingType!=='token')throw new Error('Token booking is a flat ₹500 booking, not an hourly service');
+  if(service==='queue'&&bookingType!=='hourly')throw new Error('Queue assistance is booked by the hour; choose Token booking for a flat-fee token request');
   const start=new Date(req.body.startTime);
   if(Number.isNaN(start.getTime()))throw new Error('Invalid date or time');
   const [validatedStart]=parseRange(start.toISOString(),new Date(start.getTime()+3600000).toISOString());
