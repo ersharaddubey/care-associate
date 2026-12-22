@@ -758,7 +758,7 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
   const [hospitalOptions, setHospitalOptions] = useState([]);
   const [hospitalListOpen, setHospitalListOpen] = useState(false);
   const [date, setDate] = useState('');
-  const [time, setTime] = useState('09:00');
+  const [time, setTime] = useState('10:00');
   // Smart defaults: last hospital/city + next morning 09:00
   useEffect(() => {
     let live = true;
@@ -779,7 +779,7 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
         if (now.getHours() >= 18) {
           const tmr = new Date(now.getTime() + 24 * 60 * 60 * 1000);
           setDate(ymd(tmr));
-          setTime('09:00');
+          setTime('10:00');
         } else if (!date) {
           setDate(ymd(now));
           setTime('09:00');
@@ -788,7 +788,7 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
     })();
     return () => { live = false; };
   }, [user && user.id]);
-  const [hours, setHours] = useState(4);
+  const [hours, setHours] = useState(8);
   const [bookingType, setBookingType] = useState('hourly');
   const [pickupDrop, setPickupDrop] = useState(false);
   const [useReferralReward,setUseReferralReward]=useState(false);
@@ -819,7 +819,8 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
     const [y, mo, d] = date.split('-').map(Number);
     const [hh, mm] = time.split(':').map(Number);
     const start = new Date(y, mo - 1, d, hh, mm);
-    return { startTime: start.toISOString(), endTime: new Date(start.getTime() + (bookingType === 'token' ? 1 : hours) * 3600000).toISOString() };
+    const duration = bookingType === 'token' ? 1 : f.service === 'queue' ? 8 : hours;
+    return { startTime: start.toISOString(), endTime: new Date(start.getTime() + duration * 3600000).toISOString() };
   };
 
   const [cityAvailNote, setCityAvailNote] = useState('');
@@ -1051,22 +1052,22 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
       </View>
       {!!date && <Text style={s.newBookingText9}>{fmtDay(date)}</Text>}
 
-      {f.service === 'queue' && <View style={s.card}><Text style={s.newBookingText5}>Queue assistance</Text><Text style={s.muted}>₹1,500 for the first hour, then ₹250 per additional hour. For a flat ₹500 token-only request, select Token booking above.</Text></View>}
+      {f.service === 'queue' && <View style={s.card}><Text style={s.newBookingText5}>Queue assistance · ₹1,500 fixed</Text><Text style={s.muted}>Choose one 8-hour shift: Morning 10 AM–6 PM, Evening 6 PM–2 AM or Night 2 AM–10 AM. No extra hourly charge within the selected shift.</Text></View>}
        {f.service === 'token' && <View style={s.card}><Text style={s.newBookingText5}>Token booking • ₹500 fixed</Text><Text style={s.muted}>One booking for token collection. No hourly charge and no duration selection.</Text></View>}
       <Text style={s.sec}>4. Schedule your care</Text>
       <View style={[s.card, s.newBookingView2]}>
         <View style={s.authRow3}>
           <View style={s.authScrollView}>
             <Text style={s.newBookingText10}>Preferred start time</Text>
-            <Input placeholder="HH:MM" value={time} onChangeText={setTime} keyboardType="numbers-and-punctuation" />
-            <Text style={s.newBookingText11}>24-hour format</Text>
+            <Text style={s.muted}>Select one fixed 8-hour shift</Text>
+            <Text style={s.newBookingText11}>Morning 10:00–18:00 · Evening 18:00–02:00 · Night 02:00–10:00</Text>
           </View>
           <LiveWatch />
         </View>
-        {!validTime(time) && <Text style={s.newBookingText12}>Enter time in HH:MM format, for example 09:30.</Text>}
+        {f.service !== 'queue' && !validTime(time) && <Text style={s.newBookingText12}>Enter time in HH:MM format, for example 09:30.</Text>}
         <Text style={s.newBookingText13}>Quick select</Text>
-        <View style={s.chips}>{['06:00', '09:00', '12:00', '15:00', '18:00', '21:00'].map((t) => <Chip key={t} label={t} on={time === t} onPress={() => setTime(t)} />)}</View>
-        {bookingType === 'hourly' && <><View style={s.newBookingBox2} />
+        <View style={s.chips}>{(f.service === 'queue' ? ['10:00', '18:00', '02:00'] : ['06:00', '09:00', '12:00', '15:00', '18:00', '21:00']).map((t) => <Chip key={t} label={f.service === 'queue' ? ({'10:00':'Morning · 10 AM–6 PM','18:00':'Evening · 6 PM–2 AM','02:00':'Night · 2 AM–10 AM'}[t]) : t} on={time === t} onPress={() => setTime(t)} />)}</View>
+        {bookingType === 'hourly' && f.service !== 'queue' && <><View style={s.newBookingBox2} />
         <View style={s.newBookingRow2}>
           <View>
             <Text style={s.newBookingText14}>Care duration</Text>
@@ -1094,7 +1095,7 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
           </TouchableOpacity>
         </View>}
         <View style={s.card}>
-          {!price ? <Text style={s.muted}>Calculating price…</Text> : bookingType === 'token' ? <Text style={s.muted}>Token booking • No duration • ₹500 fixed</Text> : <Text style={s.muted}>{price.totalHours} hours • First hour ₹500 for other services / ₹1,500 for Queue assistance; each extra hour ₹250</Text>}
+          {!price ? <Text style={s.muted}>Calculating price…</Text> : bookingType === 'token' ? <Text style={s.muted}>Token booking • No duration • ₹500 fixed</Text> : <Text style={s.muted}>{f.service === 'queue' ? 'Fixed 8-hour shift · ₹1,500 · no extra hourly charge' : `${price.totalHours} hours · first hour ₹500 + ₹250 per extra hour`}</Text>}
           <Text style={s.muted}>Need only a queue token? Choose a token booking. Need someone to stay with you? Book by the hour. Refunds for cancelled paid bookings go through support.</Text>
           {!!price && <Text style={s.price}>{pickupDrop ? 'Fixed pickup & drop price' : 'Base price'}: ₹{price.baseAmount ?? price.total}</Text>}
           {pickupDrop&&<Text style={s.muted}>Travel expenses are yours. The fixed charge depends on the selected start time.</Text>}
@@ -1104,7 +1105,7 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
           <View style={[s.card, { borderColor: C.p, borderWidth: 1 }]}>
             <Text style={s.h2}>Booking summary</Text>
             <Text style={s.muted}>Preferred checkout on this device: UPI (saved after first successful pay).</Text>
-            <Text style={s.supportCardText}>{svcOf(f.service).label}{bookingType === 'token' ? ' • Flat ₹500 token booking' : ` • ${hours} hr`}</Text>
+            <Text style={s.supportCardText}>{svcOf(f.service).label}{bookingType === 'token' ? ' • Flat ₹500 token booking' : ` • ${f.service === 'queue' ? 8 : hours} hr`}</Text>
             <Text>{f.hospital}, {f.city}</Text>
             <Text style={s.muted}>{fmtDay(date)} • {time}</Text>
             {!!price && <Text style={s.price}>Amount: ₹{Number(price.totalWithAddons ?? price.total ?? 0)}</Text>}
