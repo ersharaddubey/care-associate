@@ -51,7 +51,7 @@
       const rupee = (n) => '₹' + Number(n || 0).toLocaleString('en-IN');
       // Hour options: 1-12; pickup & drop pricing is fixed regardless of duration.
       const fillHours = () => {
-        const min = pickup.checked ? PICKUP_MIN_HOURS : 1;
+        const min = pickup.checked ? PICKUP_MIN_HOURS : (service.value === 'queue' ? 8 : 1);
         const keep = Math.max(Number(hours.value) || 1, min);
         hours.replaceChildren();
         for (let h = min; h <= 12; h++) { const o = document.createElement('option'); o.value = String(h); o.textContent = h + (h === 1 ? ' hour' : ' hours'); hours.append(o); }
@@ -69,24 +69,25 @@
         if (token) pickup.checked = false;
         pickup.disabled = token;
         modeWrap.hidden = true;
-        hoursWrap.hidden = token || isQueue;
+        hoursWrap.hidden = token;
         lines.replaceChildren();
         let total;
         if (token) { total = rates.tokenBase; addLine('Token booking (one flat fee; no hourly charge)', rupee(total)); }
         else if (pickup.checked) { total = rates.pickupDropDayFee; addLine('Fixed daytime pickup & drop (night rate ₹' + rates.pickupDropNightFee + ')', rupee(total)); }
-        else if (isQueue) { total = rates.queueAssistanceBase; addLine('Queue assistance · one fixed 8-hour shift', rupee(total)); }
+        else if (isQueue) { const extra = Math.max(0, Number(hours.value) - 8); total = rates.queueAssistanceBase + extra * rates.extraHourRate; addLine('Queue assistance · first 8 hours + ' + extra + ' extra hour(s) at ₹' + rates.extraHourRate, rupee(total)); }
         else { total = rates.standardBase + Math.max(0, Number(hours.value) - 1) * rates.extraHourRate; addLine('Service starting charge · first hour + ' + Math.max(0, Number(hours.value) - 1) + ' extra hour(s)', rupee(total)); }
         totalEl.textContent = rupee(total);
         if (book) {
           const q = new URLSearchParams({ next: 'book', service: service.value });
-          if (!token) q.set('hours', isQueue ? '8' : hours.value);
+          if (!token) q.set('hours', hours.value);
           if (pickup.checked) q.set('pickup', '1');
           if (isQueue) q.set('type', 'hourly');
           book.href = '/dashboard/?' + q.toString();
         }
       };
       pickup.addEventListener('change', () => { fillHours(); update(); });
-      [service, mode, hours].forEach((el) => { el.addEventListener('input', update); el.addEventListener('change', update); });
+      service.addEventListener('change', () => { fillHours(); update(); });
+      [mode, hours].forEach((el) => { el.addEventListener('input', update); el.addEventListener('change', update); });
       update();
       fetch(apiBase + '/api/pricing').then((r) => (r.ok ? r.json() : null)).then((d) => {
         if (!d || !['tokenBase','standardBase','queueAssistanceBase','extraHourRate','pickupDropDayFee','pickupDropNightFee'].every((k) => Number.isFinite(d[k]))) return;
