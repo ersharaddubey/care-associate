@@ -58,9 +58,13 @@ function calculateBookingPrice(service, bookingType, startTime, endTime, pickupD
       pickupDropFee: fee, extraHourRate: 0, includedHours: null };
   }
   if (service === 'queue') {
-    if (![2, 10, 18].includes(start.getHours()) || start.getMinutes() !== 0 || base.totalHours !== 8) throw new Error('Queue Assistance must use one fixed 8-hour shift: 10:00–18:00, 18:00–02:00 or 02:00–10:00.');
-    const total = CONFIG.queueAssistanceBase;
-    return { ...base, pricingType: 'queue-fixed-shift', shiftHours: 8, baseAmount: total, total, payable: total, firstHourAmount: total, extraHourRate: 0, includedHours: 8 };
+    if (![2, 10, 18].includes(start.getHours()) || start.getMinutes() !== 0 || base.totalHours < 8) throw new Error('Queue Assistance must start at 10:00, 18:00 or 02:00 and include at least one 8-hour shift.');
+    const includedHours = 8;
+    const extraHours = Math.max(0, base.totalHours - includedHours);
+    const total = CONFIG.queueAssistanceBase + extraHours * CONFIG.extraHourRate;
+    return { ...base, pricingType: 'queue-shift-with-extensions', shiftHours: includedHours, extraHours,
+      baseAmount: CONFIG.queueAssistanceBase, total, payable: total, firstHourAmount: CONFIG.queueAssistanceBase,
+      extraHourRate: CONFIG.extraHourRate, includedHours };
   }
   return { ...base, pricingType: 'standard-hourly', firstHourAmount: CONFIG.standardBase,
     extraHourRate: CONFIG.extraHourRate };
