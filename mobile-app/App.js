@@ -1015,7 +1015,7 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
         </View>
       )}
       <Input placeholder="Anything we should know? (doctor, department, reports...)" multiline value={f.details} onChangeText={set('details')} />
-      <View style={[s.card,s.newBookingView2]}><View style={s.rowBetween}><View style={s.newBookingView3}><Text style={s.newBookingText5}>Pickup & Drop service</Text><Text style={s.muted}>Travel expenses will be borne by you. We will provide a Care Associate to assist you with pickup and drop for your hospital visit. Fixed charge: ₹2,500 (10 AM–7 PM) or ₹3,500 (8 PM–10 AM), regardless of assistance duration. Travel expenses are yours.</Text></View><Switch value={pickupDrop} onValueChange={(on)=>{setPickupDrop(on);if(on){setBookingType('hourly');setHours((h)=>Math.max(1,h));}}} trackColor={{true:C.p}} /></View></View>
+      <View style={[s.card,s.newBookingView2]}><View style={s.rowBetween}><View style={s.newBookingView3}><Text style={s.newBookingText5}>Pickup & Drop service</Text><Text style={s.muted}>Travel expenses will be borne by you. We will provide a Care Associate to assist you with pickup and drop for your hospital visit. Fixed charge: ₹2,500 (10 AM–7 PM) or ₹3,500 (8 PM–10 AM), regardless of assistance duration. Travel expenses are yours.</Text></View><Switch disabled={f.service === 'queue'} value={pickupDrop} onValueChange={(on)=>{setPickupDrop(on);if(on){setBookingType('hourly');setHours((h)=>Math.max(1,h));}}} trackColor={{true:C.p}} /></View></View>
       <Text style={s.sec}>2. Booking for</Text>
       <View style={[s.card, s.newBookingView2]}>
         <View style={s.newBookingRow}>
