@@ -685,6 +685,7 @@ app.patch('/api/admin/callback-requests/:id', auth('admin'), wrap(async(req,res)
 }));
 
 // ---------- Price + availability ----------
+// Queue Assistance shift lengths and prices are enforced in pricing.js at estimate and checkout.
 // Public rate card so every screen shows the same numbers the checkout will charge.
 app.get('/api/pricing', (req, res) => res.json({ ...PRICING }));
 
