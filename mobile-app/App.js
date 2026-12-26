@@ -216,12 +216,12 @@ async function pickPhoto() {
 }
 
 // ---------- Official Care Associate logo ----------
-const LOGO_URI = 'https://careassociate.in/logo-icon.png';
+const LOGO_IMAGE = require('./assets/icon.png');
 function Logo({ size = 64 }) {
   return (
     <Image
-      source={{ uri: LOGO_URI }}
-      style={{ width: size, height: size * 0.68, resizeMode: 'contain' }}
+      source={LOGO_IMAGE}
+      style={{ width: size * 0.8, height: size * 0.8, borderRadius: size * 0.16, resizeMode: 'contain' }}
       accessibilityLabel="Care Associate"
     />
   );

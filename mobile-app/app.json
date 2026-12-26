@@ -11,7 +11,7 @@
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#6F4FD6",
+        "backgroundColor": "#000000",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -77,7 +77,8 @@
         {
           "defaultChannel": "booking-updates",
           "color": "#6F4FD6",
-          "enableRemoteNotifications": true
+          "enableRemoteNotifications": true,
+          "icon": "./assets/android-icon-monochrome.png"
         }
       ]
     ],
