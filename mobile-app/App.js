@@ -51,9 +51,17 @@ const SERVICES = [
   { id: 'other', icon: 'other', label: 'Other hospital task' },
 ];
 const svcOf = (id) => SERVICES.find((x) => x.id === id) || SERVICES[SERVICES.length - 1];
+// Same rate card as the website and server/pricing.js. Checkout is always priced by the server.
+const priceTag = (id) => id === 'token' ? '₹500 flat' : id === 'queue' ? '₹1,500 / 8 hrs' : 'From ₹500';
+const priceLine = (id) => {
+  if (id === 'token') return '₹500 flat per booking. No hourly duration.';
+  if (id === 'queue') return '₹1,500 for the first 8-hour shift, then ₹250 per additional hour.';
+  if (id === 'transport') return '₹500 first hour + ₹250 per additional hour. Pickup & drop is separate: ₹2,500 day / ₹3,500 night.';
+  return '₹500 first hour + ₹250 per additional hour.';
+};
 const SERVICE_DETAILS = {
-  queue: { title: 'Queue assistance', subtitle: 'Non-clinical help with hospital queues and counters.', when: '₹1,500 fixed for one 8-hour shift: Morning 10 AM–6 PM, Evening 6 PM–2 AM or Night 2 AM–10 AM. No extra hourly charge.', points: ['Queue and counter navigation', 'Progress and wait updates', 'Family updates with permission'], notIncluded: ['Jumping queues illegally', 'Clinical care or diagnosis', 'Doctor consultation'], steps: ['Choose hospital and time', 'Add counter or department', 'Confirm booking'] },
-  token: { title: 'Token booking', subtitle: 'A separate flat-fee request for token collection only.', when: '₹500 per booking. No hourly charge or duration selection.', points: ['Token counter assistance', 'Counter / department details', 'Token handover and confirmation'], notIncluded: ['Queue accompaniment for extended periods', 'Clinical care', 'Guaranteed token availability'], steps: ['Choose hospital and arrival time', 'Add department / counter', 'Confirm flat-fee booking'] },
+  queue: { title: 'Queue assistance', subtitle: 'Non-clinical help with hospital queues and counters.', when: 'Shift starts: Morning 10 AM, Evening 6 PM or Night 2 AM.', points: ['Queue and counter navigation', 'Progress and wait updates', 'Family updates with permission'], notIncluded: ['Jumping queues illegally', 'Clinical care or diagnosis', 'Doctor consultation'], steps: ['Choose hospital and time', 'Add counter or department', 'Confirm booking'] },
+  token: { title: 'Token booking', subtitle: 'A separate flat-fee request for token collection only.', points: ['Token counter assistance', 'Counter / department details', 'Token handover and confirmation'], notIncluded: ['Queue accompaniment for extended periods', 'Clinical care', 'Guaranteed token availability'], steps: ['Choose hospital and arrival time', 'Add department / counter', 'Confirm flat-fee booking'] },
   report: { title: 'Reports collection', subtitle: 'Collect or submit ready lab reports, scans and medical files.', points: ['Collect ready reports', 'Submit documents to designated desk', 'Handover to authorized recipient'], notIncluded: ['Interpreting results', 'Lab testing', 'Clinical advice'], steps: ['Choose collection centre', 'Add report details', 'Confirm booking'] },
   accompany: { title: 'Patient companion', subtitle: 'Non-clinical accompaniment between hospital departments and counters.', points: ['Department navigation', 'Registration and counter guidance', 'Family coordination'], notIncluded: ['Nursing or clinical procedures', 'Medication decisions', 'Acting as a doctor'], steps: ['Add patient details', 'Choose visit time', 'Meet your Care Associate'] },
   appointment: { title: 'Doctor appointment assistance', subtitle: 'Appointment desk, slot and consultation queue coordination.', points: ['Appointment desk navigation', 'Doctor timing confirmation with hospital', 'Queue and registration guidance'], notIncluded: ['Medical consultation', 'Guaranteed appointment slot', 'Clinical advice'], steps: ['Select department', 'Add preferred doctor / slot', 'Confirm booking'] },
@@ -790,6 +798,8 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
   }, [user && user.id]);
   const [hours, setHours] = useState(8);
   const [bookingType, setBookingType] = useState('hourly');
+  // Queue shifts are 8 hours minimum and can be extended up to 12 (same as the website calculator).
+  const queueHours = Math.min(12, Math.max(8, hours));
   const [pickupDrop, setPickupDrop] = useState(false);
   const [useReferralReward,setUseReferralReward]=useState(false);
   const [referralRewardBalance,setReferralRewardBalance]=useState(0);
@@ -819,7 +829,7 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
     const [y, mo, d] = date.split('-').map(Number);
     const [hh, mm] = time.split(':').map(Number);
     const start = new Date(y, mo - 1, d, hh, mm);
-    const duration = bookingType === 'token' ? 1 : f.service === 'queue' ? 8 : hours;
+    const duration = bookingType === 'token' ? 1 : f.service === 'queue' ? queueHours : hours;
     return { startTime: start.toISOString(), endTime: new Date(start.getTime() + duration * 3600000).toISOString() };
   };
 
@@ -989,11 +999,18 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
       <View style={s.svcGrid}>
         {SERVICES.map((sv) => (
           <TouchableOpacity key={sv.id} style={[s.svc, f.service === sv.id && s.svcOn]} onPress={() => { setF({ ...f, service: sv.id }); setBookingType(sv.id === 'token' ? 'token' : 'hourly'); if (sv.id === 'token') setPickupDrop(false); if (onOpenService) onOpenService(sv.id); }}>
-            <MenuIcon id={sv.id} size={22} /><Text style={s.serviceLabel}>{sv.label}</Text>
+            <MenuIcon id={sv.id} size={22} /><Text style={s.serviceLabel}>{sv.label}</Text><Text style={s.muted}>{priceTag(sv.id)}</Text>
           </TouchableOpacity>
         ))}
       </View>
+      <Text style={s.muted}>{priceLine(f.service)}</Text>
       {!!SERVICE_DETAILS[f.service]?.when && <Text style={s.muted}>{SERVICE_DETAILS[f.service].when}</Text>}
+      <View style={s.card}>
+        <Text style={s.h2}>Price list</Text>
+        {[['Token booking', '₹500 flat'], ['Queue assistance (8-hour shift)', '₹1,500'], ['Queue extra hour', '₹250'], ['Other services, first hour', '₹500'], ['Other services, extra hour', '₹250'], ['Pickup & drop, 10 AM–7 PM', '₹2,500'], ['Pickup & drop, 8 PM–10 AM', '₹3,500']].map(([name, amount]) => (
+          <View key={name} style={s.rowBetween}><Text style={[s.muted, { flex: 1 }]}>{name}</Text><Text style={s.muted}>{amount}</Text></View>
+        ))}
+      </View>
 
       <Text style={s.sec}>2. Which hospital?</Text>
       <Input placeholder="Type to search or enter hospital name" value={f.hospital} onChangeText={value => { set('hospital')(value); setHospitalListOpen(!!value.trim()); }} />
@@ -1052,21 +1069,21 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
       </View>
       {!!date && <Text style={s.newBookingText9}>{fmtDay(date)}</Text>}
 
-      {f.service === 'queue' && <View style={s.card}><Text style={s.newBookingText5}>Queue assistance · ₹1,500 fixed</Text><Text style={s.muted}>Choose one 8-hour shift: Morning 10 AM–6 PM, Evening 6 PM–2 AM or Night 2 AM–10 AM. No extra hourly charge within the selected shift.</Text></View>}
+      {f.service === 'queue' && <View style={s.card}><Text style={s.newBookingText5}>Queue assistance · ₹1,500 / 8 hours</Text><Text style={s.muted}>Choose a shift start: Morning 10 AM, Evening 6 PM or Night 2 AM. Every hour after the first 8 costs ₹250.</Text></View>}
        {f.service === 'token' && <View style={s.card}><Text style={s.newBookingText5}>Token booking • ₹500 fixed</Text><Text style={s.muted}>One booking for token collection. No hourly charge and no duration selection.</Text></View>}
       <Text style={s.sec}>4. Schedule your care</Text>
       <View style={[s.card, s.newBookingView2]}>
         <View style={s.authRow3}>
           <View style={s.authScrollView}>
             <Text style={s.newBookingText10}>Preferred start time</Text>
-            {f.service === 'queue' ? <Text style={s.muted}>Select one fixed 8-hour shift</Text> : <Input placeholder="HH:MM" value={time} onChangeText={setTime} keyboardType="numbers-and-punctuation" />}
-            <Text style={s.newBookingText11}>{f.service === 'queue' ? 'Morning 10:00–18:00 · Evening 18:00–02:00 · Night 02:00–10:00' : '24-hour format'}</Text>
+            {f.service === 'queue' ? <Text style={s.muted}>Select a shift start</Text> : <Input placeholder="HH:MM" value={time} onChangeText={setTime} keyboardType="numbers-and-punctuation" />}
+            <Text style={s.newBookingText11}>{f.service === 'queue' ? 'Morning 10:00 · Evening 18:00 · Night 02:00' : '24-hour format'}</Text>
           </View>
           <LiveWatch />
         </View>
         {f.service !== 'queue' && !validTime(time) && <Text style={s.newBookingText12}>Enter time in HH:MM format, for example 09:30.</Text>}
         <Text style={s.newBookingText13}>Quick select</Text>
-        <View style={s.chips}>{(f.service === 'queue' ? ['10:00', '18:00', '02:00'] : ['06:00', '09:00', '12:00', '15:00', '18:00', '21:00']).map((t) => <Chip key={t} label={f.service === 'queue' ? ({'10:00':'Morning · 10 AM–6 PM','18:00':'Evening · 6 PM–2 AM','02:00':'Night · 2 AM–10 AM'}[t]) : t} on={time === t} onPress={() => setTime(t)} />)}</View>
+        <View style={s.chips}>{(f.service === 'queue' ? ['10:00', '18:00', '02:00'] : ['06:00', '09:00', '12:00', '15:00', '18:00', '21:00']).map((t) => <Chip key={t} label={f.service === 'queue' ? ({'10:00':'Morning · 10 AM','18:00':'Evening · 6 PM','02:00':'Night · 2 AM'}[t]) : t} on={time === t} onPress={() => setTime(t)} />)}</View>
         {bookingType === 'hourly' && f.service !== 'queue' && <><View style={s.newBookingBox2} />
         <View style={s.newBookingRow2}>
           <View>
@@ -1076,6 +1093,10 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
           <Text style={s.newBookingText16}>{hours} <Text style={s.newBookingText17}>hrs</Text></Text>
         </View>
         <View style={s.chips}>{[1, 2, 4, 8, 12, 24, 48].map((h) => <Chip key={h} label={h >= 24 ? `${h / 24} day${h > 24 ? 's' : ''}` : `${h} hours`} on={hours === h} onPress={() => setHours(h)} />)}</View></>}
+        {f.service === 'queue' && <>
+          <Text style={s.newBookingText14}>Shift duration</Text>
+          <Text style={s.newBookingText15}>8 hours included, extra hours ₹250 each</Text>
+          <View style={s.chips}>{[8, 9, 10, 11, 12].map((h) => <Chip key={h} label={`${h} hours`} on={queueHours === h} onPress={() => setHours(h)} />)}</View></>}
       </View>
 
       {!!date && <>
@@ -1095,7 +1116,7 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
           </TouchableOpacity>
         </View>}
         <View style={s.card}>
-          {!price ? <Text style={s.muted}>Calculating price…</Text> : bookingType === 'token' ? <Text style={s.muted}>Token booking • No duration • ₹500 fixed</Text> : <Text style={s.muted}>{f.service === 'queue' ? 'Fixed 8-hour shift · ₹1,500 · no extra hourly charge' : `${price.totalHours} hours · first hour ₹500 + ₹250 per extra hour`}</Text>}
+          {!price ? <Text style={s.muted}>Calculating price…</Text> : bookingType === 'token' ? <Text style={s.muted}>Token booking • No duration • ₹500 fixed</Text> : <Text style={s.muted}>{f.service === 'queue' ? `${queueHours} hours · ₹1,500 for first 8 + ₹250 per extra hour` : `${price.totalHours} hours · first hour ₹500 + ₹250 per extra hour`}</Text>}
           <Text style={s.muted}>Need only a queue token? Choose a token booking. Need someone to stay with you? Book by the hour. Refunds for cancelled paid bookings go through support.</Text>
           {!!price && <Text style={s.price}>{pickupDrop ? 'Fixed pickup & drop price' : 'Base price'}: ₹{price.baseAmount ?? price.total}</Text>}
           {pickupDrop&&<Text style={s.muted}>Travel expenses are yours. The fixed charge depends on the selected start time.</Text>}
@@ -1105,7 +1126,7 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
           <View style={[s.card, { borderColor: C.p, borderWidth: 1 }]}>
             <Text style={s.h2}>Booking summary</Text>
             <Text style={s.muted}>Preferred checkout on this device: UPI (saved after first successful pay).</Text>
-            <Text style={s.supportCardText}>{svcOf(f.service).label}{bookingType === 'token' ? ' • Flat ₹500 token booking' : ` • ${f.service === 'queue' ? 8 : hours} hr`}</Text>
+            <Text style={s.supportCardText}>{svcOf(f.service).label}{bookingType === 'token' ? ' • Flat ₹500 token booking' : ` • ${f.service === 'queue' ? queueHours : hours} hr`}</Text>
             <Text>{f.hospital}, {f.city}</Text>
             <Text style={s.muted}>{fmtDay(date)} • {time}</Text>
             {!!price && <Text style={s.price}>Amount: ₹{Number(price.totalWithAddons ?? price.total ?? 0)}</Text>}
@@ -1149,6 +1170,7 @@ function ServiceDetail({ serviceId, onBack, onContinue }) {
         <MenuIcon id={service.id} size={30} />
         <Text style={[s.h2, s.serviceDetailText]}>{detail.title}</Text>
         <Text style={s.serviceDetailText2}>{detail.subtitle}</Text>
+        <Text style={[s.muted, { marginTop: 6 }]}>{priceLine(service.id)}</Text>
         {!!detail.when && <Text style={[s.muted, { marginTop: 6 }]}>{detail.when}</Text>}
         <View style={s.serviceDetailRow}>
           <Text style={s.tag}>Verified associates</Text>
