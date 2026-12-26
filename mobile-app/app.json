@@ -2,7 +2,7 @@
   "expo": {
     "name": "Care Associate",
     "slug": "care-associate",
-    "version": "1.2.0",
+    "version": "1.2.1",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -52,7 +52,8 @@
             "DEFAULT"
           ]
         }
-      ]
+      ],
+      "versionCode": 6
     },
     "web": {
       "favicon": "./assets/favicon.png"
