@@ -235,8 +235,8 @@
       document.querySelectorAll('[data-user-only]').forEach((el) => {
         // The public header never shows an admin entry; admins open /admin/ directly.
         el.hidden = !signedIn || user.role === 'admin';
-        if (signedIn) el.textContent = user.name ? user.name : 'My dashboard';
-        else if (el.dataset.defaultLabel) el.textContent = el.dataset.defaultLabel;
+        const label = el.querySelector('[data-user-name]') || el;
+        label.textContent = (signedIn && user.name) || label.dataset.defaultLabel || 'My dashboard';
       });
     }
     try { syncHeaderAuth(JSON.parse(localStorage.getItem('ca_web_user') || 'null')); }
@@ -249,20 +249,22 @@
       }
     });
 
-    // Mobile menu
+    // Side menu (all screen sizes)
     const btn = document.querySelector('.menu');
     const nav = document.getElementById('primary-nav');
     const setMenu = (open) => {
       if (!btn || !nav) return;
       nav.classList.toggle('open', open);
+      if (open) nav.querySelector('.sm-close').focus();
+      else if (nav.contains(document.activeElement)) btn.focus();
       btn.setAttribute('aria-expanded', String(open));
       btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     };
     if (btn && nav) {
       btn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
-      nav.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+      nav.addEventListener('click', (e) => { if (e.target.closest('a, .sm-close')) setMenu(false); });
+      document.addEventListener('click', (e) => { if (!nav.contains(e.target) && !btn.contains(e.target)) setMenu(false); });
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
-      window.addEventListener('resize', () => { if (window.innerWidth > 1320) setMenu(false); });
     }
 
     // Active nav link
