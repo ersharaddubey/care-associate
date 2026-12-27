@@ -1,5 +1,5 @@
 /* Cream side menu */
-.sitehead{backdrop-filter:none;-webkit-backdrop-filter:none}
+html body .sitehead{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .sitehead:has(.sidemenu.open){z-index:1100}
 .sitehead .navrow{justify-content:flex-start;gap:14px}
 .sitehead .navrow .menu{display:inline-flex}
@@ -30,3 +30,15 @@
 .sidemenu .sm-cta{display:flex;justify-content:center;align-items:center;min-height:52px;margin-top:14px;border-radius:999px;background:#2b2724;color:#fff;font-weight:700;box-shadow:0 6px 12px rgba(40,30,22,.3)}
 @media(max-width:620px){.sitehead .head-cta{display:none}}
 @media(prefers-reduced-motion:reduce){.sidemenu{transition:none}}
+
+/* Cream "shelf" service grid */
+#services.section{background:#efe4d9}
+#services .svc-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;padding:16px;background:#f8f0e7;border:1px solid #fffaf4;border-radius:26px;box-shadow:0 18px 34px rgba(80,55,35,.2)}
+#services .svc-card{display:flex;flex-direction:column;align-items:stretch;gap:12px;margin:0;padding:12px!important;background:#fbf5ee!important;border:0!important;border-radius:18px!important;box-shadow:0 3px 8px rgba(80,55,35,.18),inset 0 1px 0 #fff!important}
+#services .svc-card .ico{display:grid;place-items:center;width:100%;height:110px;flex:none;border-radius:0;clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 16px,100% calc(100% - 16px),calc(100% - 16px) 100%,16px 100%,0 calc(100% - 16px),0 16px);background:radial-gradient(circle at 50% 75%,#f6d9ae,#d8c5b0 75%);color:#3b2e22}
+#services .svc-card .ico .icon{width:52px;height:52px}
+#services .svc-card>div{flex:1}
+#services .svc-card h3{color:#211e1b}
+#services .svc-card p{color:#5f574f}
+#services .svc-card .btn{justify-content:center;width:100%;border-radius:999px!important;background:#2b2724!important;border-color:#2b2724!important;color:#fff!important}
+html body .sitehead .sm-select summary{background:transparent!important;color:#211e1b!important;border:2px solid #2b2724!important;box-shadow:none!important;font-weight:600}
