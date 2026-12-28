@@ -49,3 +49,9 @@ html body .sitehead .sm-select summary{background:transparent!important;color:#2
   html body .sitehead .sidemenu{top:0;bottom:0;left:0;width:320px;border-radius:0 26px 26px 0;transform:none;visibility:visible;box-shadow:8px 0 24px rgba(80,55,35,.16)}
   html body .sitehead .navrow .menu,.sidemenu .sm-close{display:none}
 }
+
+/* Cards and side menu use the "Pick a task" section colour */
+html body #services.section{background:#eef8fa!important}
+html body .sitehead .sidemenu,html body #services .svc-list,html body #services .svc-card,html body .sidemenu .sm-card{background:#eef8fa!important;border-color:#d5e6ea!important}
+html body #services .svc-card .ico{background:radial-gradient(circle at 50% 75%,#fff,#d3e9ed 75%)}
+html body #services .svc-card,html body .sidemenu .sm-card{border:1px solid #d5e6ea!important;box-shadow:0 3px 9px rgba(30,60,80,.14)!important}
