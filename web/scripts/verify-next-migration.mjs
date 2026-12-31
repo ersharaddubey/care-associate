@@ -53,6 +53,26 @@ for (const file of pages) {
   assert.match(source, /data-v=\{"description:\s*[^"]+"\}/, file + ' is missing its description metadata');
 }
 
+// Guard static internal links in public JSX pages and shared navigation against route drift.
+const publicSlugs = new Set(pages.map((file) => file.slice(0, -4)).filter((slug) => slug !== '404'));
+const linkSources = [
+  ...pages.map((file) => path.join(pageDir, file)),
+  path.join(root, 'src/site/partials/header.jsx'),
+  path.join(root, 'src/site/partials/footer.jsx'),
+];
+const ignoredRoutePrefixes = ['/dashboard', '/admin', '/api'];
+const assetPath = /\.(?:avif|css|gif|ico|jpe?g|js|json|pdf|png|svg|webp|woff2?)$/i;
+for (const sourcePath of linkSources) {
+  const source = fs.readFileSync(sourcePath, 'utf8');
+  const hrefPattern = /\bhref\s*=\s*(?:["'](\/[^"'?#]*)["']|\{["'](\/[^"'?#]*)["']\})/g;
+  for (const match of source.matchAll(hrefPattern)) {
+    const href = match[1] || match[2];
+    if (href === '/' || assetPath.test(href) || ignoredRoutePrefixes.some((prefix) => href === prefix || href.startsWith(prefix + '/'))) continue;
+    const slug = href.replace(/^\//, '').replace(/\/$/, '').replace(/\.html$/, '');
+    assert.ok(publicSlugs.has(slug), 'Broken internal public link in ' + path.relative(root, sourcePath) + ': ' + href);
+  }
+}
+
 const route = fs.readFileSync(path.join(root, 'app/(site)/[[...slug]]/page.jsx'), 'utf8');
 assert.match(route, /main=\{await nativeMain\(slug\)\}/, 'Public routes must render native JSX');
 assert.doesNotMatch(route, /page\.native/, 'Legacy generated-page bridge must not be required');
