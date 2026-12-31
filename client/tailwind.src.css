@@ -1,0 +1,3 @@
+/* Tailwind without preflight, so existing CSS keeps working while pages move over. */
+@import "tailwindcss/theme.css";
+@import "tailwindcss/utilities.css" source("./src/site");

@@ -4,8 +4,8 @@
  * live in ONE place, and builds the editable-content map used by the Website Content panel.
  *
  *   templates/layout.html          page shell
- *   templates/partials/*.html      head, header, footer, icons, features, after-book
- *   templates/pages/<slug>.html    page body; first lines carry <!--title:--> / <!--description:-->
+ *   src/site/partials/*.jsx        (templates/partials/head.html) header, footer, icons, features, after-book
+ *   src/site/pages/<slug>.jsx      page body (React); first lines carry <!--title:--> / <!--description:-->
  *   tools/slides.defaults.json     default slider slides
  *
  * Output:  home.html, pages/<slug>/index.html   (copied to dist by build.sh)
@@ -17,10 +17,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'node-html-parser';
+import { loadTemplates } from './jsx-templates.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
-const partial = (name) => read(`templates/partials/${name}.html`).trim();
+const jsx = await loadTemplates(root);
+const partial = (name) => (jsx.partials[name] ?? read(`templates/partials/${name}.html`)).trim();
 
 const layout = read('templates/layout.html');
 const slideDefaults = JSON.parse(read('tools/slides.defaults.json'));
@@ -221,15 +223,14 @@ function tagRegion(el, scope, pageId, counters) {
   visit(el);
 }
 
-const pagesDir = path.join(root, 'templates/pages');
 // Bump a page's key prefix when its layout is restructured, so text saved for the old layout is not applied to new elements.
 const KEY_SCOPE = { home: 'home2', about: 'about2', contact: 'contact2' };
 const counters = {};
 let globalDone = false;
 let afterDone = false;
-for (const file of fs.readdirSync(pagesDir).filter((f) => f.endsWith('.html')).sort()) {
+for (const file of Object.keys(jsx.pages).map((s) => `${s}.html`)) {
   const slug = file.replace(/\.html$/, '');
-  let body = include(fs.readFileSync(path.join(pagesDir, file), 'utf8'));
+  let body = include(jsx.pages[file.slice(0, -5)]);
   const meta = (k) => (body.match(new RegExp(`<!--\\s*${k}:\\s*([\\s\\S]*?)\\s*-->`)) || [, ''])[1].trim();
   const title = meta('title');
   const description = meta('description');
