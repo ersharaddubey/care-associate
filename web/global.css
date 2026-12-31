@@ -3578,3 +3578,113 @@ html body[data-public-shell="true"] :is(main, .section, .wrap, .hero, .panel, .c
     padding: 10px 14px;
   }
 }
+
+/* --------------------------------------------------------------------------
+   Unified visual refresh: healthcare photography, balanced hero and motion.
+   -------------------------------------------------------------------------- */
+main .hero.home .hero-solo {
+  grid-template-columns: minmax(0, 1fr) minmax(340px, .92fr);
+  gap: clamp(28px, 5vw, 72px);
+}
+main .hero.home .hero-copy {
+  max-width: 720px;
+  min-width: 0;
+}
+.home-visual-card {
+  overflow: hidden;
+  padding: 0;
+  animation: ca-visual-float 7s ease-in-out infinite;
+}
+.home-hero-photo {
+  display: block;
+  width: 100%;
+  height: clamp(230px, 29vw, 360px);
+  object-fit: cover;
+}
+.home-visual-card .visit-meta,
+.home-visual-card .visit-fee,
+.home-visual-card ol {
+  margin-left: clamp(18px, 2.4vw, 28px);
+  margin-right: clamp(18px, 2.4vw, 28px);
+}
+.home-visual-card .visit-meta { margin-top: 20px; }
+.home-visual-card ol { margin-bottom: 18px; }
+.ca-auto-hero-visual {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #dce7f1;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 20px 54px rgba(16, 48, 78, .13);
+  animation: ca-visual-float 8s ease-in-out infinite;
+}
+.ca-auto-hero-visual img {
+  display: block;
+  width: 100%;
+  height: clamp(230px, 30vw, 390px);
+  object-fit: cover;
+}
+main .hero.ca-has-health-visual > .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, .82fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 64px);
+}
+.ca-auto-card-image {
+  display: block;
+  width: 100%;
+  height: 148px;
+  margin: 0 0 16px;
+  border-radius: 14px;
+  object-fit: cover;
+  background: #edf4f8;
+}
+.ca-has-auto-image {
+  overflow: hidden;
+  transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+}
+.ca-has-auto-image:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px rgba(17, 57, 89, .11);
+  border-color: #b9d1e5;
+}
+.ca-has-auto-image > :not(.ca-auto-card-image) {
+  position: relative;
+}
+.ca-auto-hero-visual:hover,
+.home-visual-card:hover {
+  box-shadow: 0 24px 60px rgba(16, 48, 78, .17);
+}
+@keyframes ca-visual-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+@keyframes ca-visual-glow {
+  0%, 100% { box-shadow: 0 10px 28px rgba(26, 102, 184, .07); }
+  50% { box-shadow: 0 18px 42px rgba(26, 102, 184, .15); }
+}
+.ca-has-auto-image:nth-child(3n) { animation: ca-visual-glow 8s ease-in-out infinite; }
+@media (max-width: 900px) {
+  main .hero.home .hero-solo,
+  main .hero.ca-has-health-visual > .wrap {
+    grid-template-columns: minmax(0, 1fr) minmax(260px, .8fr);
+    gap: 24px;
+  }
+}
+@media (max-width: 700px) {
+  main .hero.home .hero-solo,
+  main .hero.ca-has-health-visual > .wrap {
+    grid-template-columns: 1fr;
+  }
+  .home-hero-photo, .ca-auto-hero-visual img { height: 220px; }
+  .ca-auto-card-image { height: 170px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-visual-card, .ca-auto-hero-visual, .ca-has-auto-image:nth-child(3n) {
+    animation: none !important;
+  }
+  .ca-has-auto-image, .ca-auto-hero-visual, .home-visual-card {
+    transition: none !important;
+    transform: none !important;
+  }
+}
