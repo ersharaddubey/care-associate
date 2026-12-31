@@ -17,7 +17,8 @@ This checklist separates repository/CI work from owner-controlled production set
 - [ ] Set production environment variables privately: `MONGO_URI`, a strong `JWT_SECRET`, `ADMIN_PHONE`, `ADMIN_PASSWORD` (12+ chars), `ADMIN_EMAIL` (admin OTP), `WEB_APP_URL` (your real domain) and `PORT`. Never commit secrets.
 - [ ] Confirm admin bootstrap access, password rotation and account recovery procedure.
 - [ ] Configure EAS project using `npx eas-cli@latest init`; add the generated project ID to `care-associate/app.json`.
-- [ ] Configure Android FCM v1 credentials in the EAS project and verify push delivery.
+- [ ] Set the Firebase service account on the server (`FIREBASE_SERVICE_ACCOUNT_JSON`, or the split `FIREBASE_*` variables) and redeploy.
+- [ ] On a release build, sign in and use Alerts > **Send test notification**; confirm the banner arrives with the app closed, and that tapping it opens the right screen.
 - [ ] Configure the real support phone number in `care-associate/app.json` only if the business will provide phone support.
 - [ ] Approve the platform commission rate privately before enabling earnings/payout reconciliation; do not guess a rate.
 
