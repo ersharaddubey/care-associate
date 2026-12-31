@@ -44,6 +44,10 @@ export default function PHeader() {
               {"Services"}
             </a>
             {" "}
+            <a href="/hospital-network/">
+              {"Patient Network"}
+            </a>
+            {" "}
             <a href="/jobs/">
               {"Jobs"}
             </a>
