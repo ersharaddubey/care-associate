@@ -1,0 +1,28 @@
+/* Care Associate dashboard refinement: restrained, accessible and responsive. */
+:root { --ca-brand:#1766b5; --ca-ink:#172b43; --ca-muted:#607187; --ca-line:#dce6f0; }
+html body:has(.appshell) { background:#f4f7fb !important; }
+html body .appshell { --a:var(--ca-brand); --t:var(--ca-ink); --t2:#40566e; --m:var(--ca-muted); --l:var(--ca-line); background:#f4f7fb !important; color:var(--ca-ink); }
+html body .appshell > .sidebar, html body .appshell .sidebar { background:#12345a !important; color:#edf5fc !important; border-right:1px solid rgba(255,255,255,.1) !important; }
+html body .appshell .sidebar :is(.nav,.side-user span,.side-foot button) { color:#e5eff9 !important; -webkit-text-fill-color:#e5eff9 !important; }
+html body .appshell .sidebar :is(.side-label,.side-user small,.health) { color:#b9cce0 !important; -webkit-text-fill-color:#b9cce0 !important; }
+html body .appshell .sidebar .nav { min-height:40px; margin:3px 0; padding:9px 12px; border-radius:9px !important; background:transparent !important; box-shadow:none !important; }
+html body .appshell .sidebar .nav:is(:hover,.active,[aria-current="page"]) { background:rgba(255,255,255,.13) !important; color:#fff !important; -webkit-text-fill-color:#fff !important; }
+html body .appshell :is(.card,.stat,.listing,.profile,.booking,.feature-panel,.price-calc,.admin-table-wrap) { border:1px solid var(--ca-line) !important; border-radius:14px !important; background:#fff !important; box-shadow:0 4px 16px rgba(18,52,90,.045) !important; }
+html body .appshell :is(h1,h2,h3,.cms-title) { color:var(--ca-ink) !important; letter-spacing:-.02em !important; }
+html body .appshell .apphero { align-items:flex-start; padding:4px 0 14px !important; }
+html body .appshell .apphero h2 { font-size:clamp(24px,3vw,30px); font-weight:650 !important; }
+html body .appshell :is(button,.btn,.primary) { min-height:40px; border-radius:9px !important; font-weight:650 !important; }
+html body .appshell :is(.primary,button.primary) { background:#1766b5 !important; border-color:#1766b5 !important; color:#fff !important; }
+html body .appshell input, html body .appshell select, html body .appshell textarea { border-color:#cbd8e6; border-radius:9px; }
+html body .appshell :focus-visible { outline:3px solid #78b8f0 !important; outline-offset:2px; }
+html body .appshell .stats { gap:14px; }
+html body .appshell .stats .stat { padding:18px 20px !important; }
+html body .appshell .stat b { font-size:clamp(24px,2.5vw,30px) !important; }
+html body .appshell .listing { padding:18px 22px !important; }
+html body .appshell .admin-table-wrap { max-width:100%; overflow-x:auto; }
+@media(max-width:760px) {
+  html body .appshell .app-main { min-width:0; }
+  html body .appshell .stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  html body .appshell .listing { padding:14px !important; }
+  html body .appshell .apphero h2 { font-size:24px; }
+}
