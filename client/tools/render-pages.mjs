@@ -223,6 +223,54 @@ function tagRegion(el, scope, pageId, counters) {
   visit(el);
 }
 
+const SERVICE_PAGE_SLUGS = new Set([
+  'queue-assistance','token-booking','opd-registration','doctor-appointment-assistance','patient-companion',
+  'diagnostic-coordination','reports-collection','admission-support','insurance-paperwork','billing-assistance',
+  'pharmacy-collection','medicine-pickup','medical-records-collection','attendant-family-coordination',
+  'meal-essentials-coordination','wheelchair-porter-coordination','hospital-transport-coordination',
+  'discharge-follow-up','other-hospital-task','bedside-attendant','hospital-to-home-transfer',
+  'post-hospital-home-preparation','family-attendant-relief','patient-meal-tiffin','laundry-essentials-pickup',
+  'medical-equipment-rental','home-diagnostic-booking','elderly-companion-errands','medical-document-digitisation',
+  'follow-up-reminder-coordination','prescription-refill-coordination','home-physiotherapy-booking',
+  'outstation-patient-travel','blood-bank-availability'
+]);
+const compactText = (value) => String(value || '')
+  .replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ')
+  .replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ')
+  .replace(/&quot;/g, '"').replace(/&#39;|&#x27;|&apos;/g, "'").replace(/&ndash;/g, '–')
+  .replace(/&mdash;/g, '—').replace(/\s+/g, ' ').trim();
+const firstParagraph = (html) => compactText((html.match(/<p\b[^>]*>([\s\S]*?)<\/p>/i) || [,''])[1]);
+function compactServiceBody(source, title, slug) {
+  const sections = source.match(/<section\b[\s\S]*?<\/section>/gi) || [];
+  const hero = sections.find((x) => /class=["'][^"']*\bhero\b/i.test(x)) || '';
+  const heading = compactText((hero.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i) || [, ''])[1]) || title;
+  const image = (hero.match(/<img\b[^>]*>/i) || [''])[0];
+  const intro = firstParagraph(hero) || title;
+  const audienceSection = sections.find((x) => /<h[23][^>]*>[^<]*(who|right for|need this|suitable|audience)/i.test(x)) || '';
+  const audience = firstParagraph(audienceSection) || intro;
+  const scopeSection = sections.find((x) => /service-detail-list/i.test(x)) || '';
+  let tasks = [...scopeSection.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/gi)].map((m) => compactText(m[1])).filter(Boolean).slice(0, 5);
+  if (!tasks.length) tasks = [intro];
+  const stepMatches = [...source.matchAll(/<span class=["']detail-number["']>(\d+)<\/span>\s*<h[23][^>]*>([\s\S]*?)<\/h[23]>\s*<p[^>]*>([\s\S]*?)<\/p>/gi)].slice(0, 3);
+  const steps = stepMatches.length ? stepMatches.map((m, i) => ({number:String(i+1).padStart(2,'0'),title:compactText(m[2]),body:compactText(m[3])})) : [
+    {number:'01',title:'Share your requirement',body:'Tell us the service, location and preferred date.'},
+    {number:'02',title:'Confirm details',body:'We check coverage, availability and charges before you proceed.'},
+    {number:'03',title:'Get coordinated support',body:'We arrange the agreed task and share a status update.'}
+  ];
+  const safetySection = sections.find((x) => /<h[23][^>]*>[^<]*(does not|not include|safety|boundaries)/i.test(x)) || '';
+  const safety = firstParagraph(safetySection) || 'This is a coordination and non-clinical support service. Medical decisions and clinical procedures remain with qualified professionals.';
+  const category = /^(bedside|hospital-to-home|post-hospital|family-attendant|patient-meal|laundry|medical-equipment|home-diagnostic|elderly|medical-document|follow-up-reminder|prescription-refill|home-physiotherapy|outstation|blood-bank)/.test(slug) ? 'Home & recovery support' : 'Hospital assistance';
+  const escHtml = (v) => String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const taskHtml = tasks.map((t) => '<li>' + escHtml(t) + '</li>').join('');
+  const stepHtml = steps.map((step) => '<article class="service-compact-step"><span class="detail-number">' + step.number + '</span><h3>' + escHtml(step.title) + '</h3><p>' + escHtml(step.body) + '</p></article>').join('');
+  // keep the page's own booking link: service ids differ from page slugs (e.g. bedside-attendant -> bedside)
+  const bookUrl = (hero.match(/href="(\/dashboard\/\?next=book[^"]*)"/) || [, '/dashboard/?next=book'])[1];
+  return '<section class="hero home service-compact-hero"><div class="wrap ' + (image ? 'grid grid-cols-1 min-[761px]:grid-cols-[1.1fr_1fr] gap-10 items-center' : 'hero-solo') + '"><div><span class="eyebrow">' + category + '</span><h1>' + escHtml(heading) + '</h1><p>' + escHtml(intro) + '</p><div class="actions"><a class="btn" href="' + bookUrl + '">Book this service</a><a class="btn secondary" href="/services/">All services</a></div><p class="hero-assurance">Availability, service scope and charges are confirmed before booking.</p></div>' + image + '</div></section>' +
+    '<section class="section white service-compact"><div class="wrap"><div class="service-compact-grid"><article class="service-compact-card"><span class="eyebrow">Who it is for</span><h2>Is this for you?</h2><p>' + escHtml(audience) + '</p></article><article class="service-compact-card"><span class="eyebrow">Included support</span><h2>What we help with</h2><ul>' + taskHtml + '</ul></article></div></div></section>' +
+    '<section class="section service-compact-process"><div class="wrap"><div class="section-head"><span class="eyebrow">Simple process</span><h2>How it works</h2></div><div class="service-compact-steps">' + stepHtml + '</div></div></section>' +
+    '<section class="section white service-compact-safety"><div class="wrap"><div class="service-compact-bottom"><div><span class="eyebrow">Please note</span><h2>Service boundaries</h2><p>' + escHtml(safety) + '</p></div><div class="actions"><a class="btn" href="' + bookUrl + '">Request this service</a><a class="btn secondary" href="/services/">Explore all services</a></div></div></div></section>';
+}
+
 // Bump a page's key prefix when its layout is restructured, so text saved for the old layout is not applied to new elements.
 const KEY_SCOPE = { home: 'home2', about: 'about2', contact: 'contact2' };
 const counters = {};
@@ -236,6 +284,7 @@ for (const file of Object.keys(jsx.pages).map((s) => `${s}.html`)) {
   const description = meta('description');
   if (!title || !description) throw new Error(`${file}: missing <!--title:--> or <!--description:-->`);
   body = body.replace(/<!--\s*(title|description):[\s\S]*?-->\s*/g, '').trim();
+  if (SERVICE_PAGE_SLUGS.has(slug)) body = compactServiceBody(body, title, slug);
 
   const isDashboard = slug === 'dashboard';
   const isLegalPage = slug === 'privacy-policy' || slug === 'terms' || slug === 'refund-cancellation';
@@ -265,7 +314,7 @@ for (const file of Object.keys(jsx.pages).map((s) => `${s}.html`)) {
       for (const child of node.childNodes) {
         if (child.nodeType !== 1) continue;
         if (child.getAttribute('id') === 'after-book') continue;
-        tagRegion({ childNodes: [child] }, KEY_SCOPE[slug] || slug, slug, pc);
+        tagRegion({ childNodes: [child] }, KEY_SCOPE[slug] || (SERVICE_PAGE_SLUGS.has(slug) ? slug + '-compact' : slug), slug, pc);
       }
     };
     visitMain(main);
