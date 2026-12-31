@@ -27,4 +27,10 @@ for (const label of ['Record', 'Status', 'Details', 'Location / Role', 'Actions'
 assert.match(css, /\.sitehead--redesigned \.topnav\.open/);
 assert.match(css, /@media\s*\(max-width:\s*1023px\)/);
 assert.match(css, /\.navtoggle\s*\{[^}]*display:none/s);
+assert.match(css, /html:has\(body\[data-public-shell="true"\]\)\s*\{[^}]*overflow-x:\s*clip/s,
+  'Public document must clip horizontal overflow without using hidden');
+assert.match(css, /body\[data-public-shell="true"\]\s*\{[^}]*overflow-x:\s*clip/s,
+  'Public shell body must clip horizontal overflow without using hidden');
+assert.doesNotMatch(css, /(?:html|body)\s*\{[^}]*overflow-x:\s*hidden/s,
+  'Do not use overflow-x:hidden on the document because it can break sticky positioning');
 console.log('Responsive layout source checks passed (desktop nav, mobile drawer, workspace, cards and admin table labels).');
