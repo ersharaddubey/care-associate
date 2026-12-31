@@ -3,9 +3,11 @@ import fs from 'node:fs';
 
 const css = fs.readFileSync('global.css', 'utf8');
 const header = fs.readFileSync('src/site/partials/header.jsx', 'utf8');
+const footer = fs.readFileSync('src/site/partials/footer.jsx', 'utf8');
 const workspace = fs.readFileSync('components/Workspace.jsx', 'utf8');
 const featurePages = fs.readFileSync('components/FeaturePages.jsx', 'utf8');
 
+/* 1. Workspace + admin surfaces that must stay fluid. */
 for (const selector of ['.ca-workspace', '.ca-sidebar', '.ca-main', '.ca-grid', '.ca-card', '.admin-table-wrap', '.admin-data-table']) {
   assert.ok(css.includes(selector), 'Missing responsive selector: ' + selector);
 }
@@ -13,13 +15,62 @@ assert.match(css, /@media\s*\(max-width:\s*960px\)[\s\S]*?\.ca-workspace\s*\{\s*
 assert.match(css, /\.ca-sidebar nav\s*\{[^}]*flex-wrap:\s*wrap/s);
 assert.match(css, /grid-template-columns:\s*repeat\(auto-fit,\s*minmax\(min\(100%,\s*220px\),\s*1fr\)\)/);
 assert.match(css, /\.admin-data-table td::before\s*\{[^}]*content:\s*attr\(data-label\)/s);
+
+/* 2. Public navigation stays inline (no dropdown / drawer) on every width. */
 assert.match(header, /<nav className="topnav" aria-label="Main navigation">/);
 for (const href of ['/', '/services/', '/hospital-network/', '/how-it-works/', '/safety/', '/jobs/', '/refer-and-earn/', '/faq/', '/contact/', '/dashboard/?auth=login']) {
   assert.ok(header.includes('href="' + href + '"'), 'Missing visible navigation link: ' + href);
 }
 assert.doesNotMatch(header, /<details|mobile-menu|data-nav-toggle/, 'Public navigation must remain inline with no dropdown toggle');
+
+/* 3. The multi-row public header must not stay pinned on tablet/phone widths,
+      otherwise it permanently covers the top of every page. */
+assert.match(css, /\.sitehead\s*\{[^}]*position:\s*sticky/s, 'Desktop header should stay sticky');
+assert.match(
+  css,
+  /@media\s*\(max-width:1180px\)\s*\{[\s\S]{0,700}?\.sitehead--redesigned\s*\{\s*position:\s*static/,
+  'Public header must stop being sticky once the inline navigation wraps'
+);
+assert.match(
+  css,
+  /@media\s*\(max-width:1180px\)\s*\{[\s\S]{0,900}?html\s*\{\s*scroll-padding-top:\s*16px/,
+  'Scroll offset must match a non-sticky header'
+);
+
+assert.match(
+  css,
+  /@media\s*\(max-width:620px\)\s*\{[\s\S]{0,1600}?\.topnav\s*\{[^}]*grid-template-columns:\s*repeat\(5,/,
+  'Phone navigation must keep five links per row so ten links stay in two rows instead of a tall stack'
+);
+
+/* 4. Decorative layers must never extend the document scroll area.
+      The footer glows are offset outside their box, so the footer clips them. */
+assert.match(
+  css,
+  /html body\[data-public-shell="true"\]\s*>\s*\.sitefoot\s*\{[^}]*overflow:\s*clip/,
+  'Public footer must clip its decorative glow pseudo-elements'
+);
+assert.doesNotMatch(
+  css,
+  /html body\[data-public-shell="true"\]\s*>\s*\.sitefoot\s*\{[^}]*overflow:\s*visible/,
+  'Public footer must not let decorative glows escape the page box'
+);
+assert.match(footer, /className="sitefoot"/, 'Footer markup changed unexpectedly');
+/* Do not hide layout bugs behind document level clipping. */
+assert.doesNotMatch(css, /(html|body)[^{}]*\{[^}]*overflow-x:\s*hidden/, 'Fix overflow at the source instead of hiding it on html/body');
+
+/* 5. Fixed mobile controls stay usable and never stack into a tall column. */
+assert.match(css, /\.mobile-quickbar\s*\{[^}]*grid-template-columns:\s*repeat\(4,/, 'Mobile quick actions must stay a single row of four buttons');
+assert.match(
+  css,
+  /html body\[data-public-shell="true"\]\s*>\s*\.sitefoot\s*\{\s*padding:[^}]*96px/,
+  'Footer needs bottom padding so the quick action bar cannot cover content'
+);
+
+/* 6. Admin tables keep their column labels when they collapse to cards. */
 assert.match(workspace, /className="ca-workspace"/);
 for (const label of ['Record', 'Status', 'Details', 'Location / Role', 'Actions']) {
   assert.ok(featurePages.includes('data-label="' + label + '"'), 'Admin table cell missing label: ' + label);
 }
-console.log('Responsive layout source checks passed (public navigation, workspace breakpoints, cards and admin table labels).');
+
+console.log('Responsive layout source checks passed (inline public navigation, non-sticky mobile header, clipped footer decoration, fluid workspace, admin table labels and quick action bar).');
