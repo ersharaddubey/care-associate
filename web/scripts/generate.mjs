@@ -1,0 +1,40 @@
+/** Prebuild: page data for the App Router + static files into public/. */
+import fs from 'node:fs';
+import { execSync } from 'node:child_process';
+import { parse } from 'node-html-parser';
+
+execSync('npx tailwindcss -i tailwind.src.css -o tailwind.css --minify', { stdio: 'inherit' });
+await import('../tools/render-pages.mjs');
+
+const files = { '': 'home.html', 404: '404.html', dashboard: 'index.html' };
+for (const d of fs.readdirSync('pages')) files[d] = `pages/${d}/index.html`;
+for (const s of ['privacy-policy', 'terms', 'refund-cancellation']) files[`${s}.html`] = `${s}.html`;
+
+const decode = (s) => s?.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&amp;/g, '&');
+const pages = {};
+for (const [slug, file] of Object.entries(files)) {
+  const dom = parse(fs.readFileSync(file, 'utf8'), { blockTextElements: { script: true, style: true } });
+  const attr = (s, a = 'content') => decode(dom.querySelector(s)?.getAttribute(a)) ?? null;
+  const body = dom.querySelector('body');
+  const jsonLd = dom.querySelector('script[type="application/ld+json"]')?.text ?? null;
+  body.querySelectorAll('script').forEach((s) => s.remove());
+  pages[slug] = {
+    title: decode(dom.querySelector('title').text),
+    description: attr('meta[name="description"]'),
+    canonical: attr('link[rel="canonical"]', 'href'),
+    noindex: attr('meta[name="robots"]') !== null,
+    verification: attr('meta[name="google-site-verification"]'),
+    jsonLd,
+    html: body.innerHTML,
+  };
+}
+fs.mkdirSync('generated', { recursive: true });
+fs.writeFileSync('generated/pages.json', JSON.stringify(pages));
+
+fs.rmSync('public', { recursive: true, force: true });
+fs.mkdirSync('public/.well-known', { recursive: true });
+for (const f of ['icon.svg', 'favicon.svg', 'logo-icon.png', 'og-image.png', 'robots.txt', 'sitemap.xml', 'global.css', 'site.js', 'theme-polish.css', 'menu.css', 'service.css', 'polish.css', 'footer-design.css', 'site-design.css', 'tailwind.css']) fs.copyFileSync(f, `public/${f}`);
+fs.cpSync('assets', 'public/assets', { recursive: true });
+fs.copyFileSync('.well-known/assetlinks.json', 'public/.well-known/assetlinks.json');
+fs.copyFileSync('content.default.json', 'public/content.json');
+for (const f of ['pages', 'home.html', '404.html', 'index.html', 'privacy-policy.html', 'terms.html', 'refund-cancellation.html']) fs.rmSync(f, { recursive: true, force: true });

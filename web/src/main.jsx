@@ -11,7 +11,7 @@ import FeaturePage from './feature-pages.jsx';
 import {KycPicker,uploadKyc} from './kyc.jsx';
 import {ReferralCentre,ReferralPayouts} from './referrals.jsx';
 import CmsPage from './cms-page.jsx';
-const API=(import.meta.env.VITE_API_URL||'').replace(/\/$/,'');
+const API=(process.env.NEXT_PUBLIC_API_URL||'').replace(/\/$/,'');
 import {LABELS as SERVICE_LABELS,SERVICES,HOME_SERVICES,SHIFT_SERVICES,serviceId,CALLBACK_ONLY} from './services.js';
 const serviceLabel=(id)=>SERVICE_LABELS[id]||id||'Hospital assistance';
 
