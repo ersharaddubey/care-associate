@@ -22,8 +22,23 @@ const required = [
 ];
 for (const file of required) assert.ok(fs.existsSync(path.join(root, file)), 'Missing Next.js migration file: ' + file);
 
-for (const file of ['tools/render-pages.mjs', 'tools/jsx-templates.mjs', 'templates/layout.html', 'src/main.jsx', 'src/services.js', 'src/polish.css']) {
+for (const file of [
+  'tools/render-pages.mjs',
+  'tools/jsx-templates.mjs',
+  'templates/layout.html',
+  'src/main.jsx',
+  'src/services.js',
+  'src/polish.css',
+  'theme-polish.css',
+  'menu.css',
+  'service.css',
+]) {
   assert.equal(fs.existsSync(path.join(root, file)), false, 'Legacy or unused file remains: ' + file);
+}
+
+const generator = fs.readFileSync(path.join(root, 'scripts/generate.mjs'), 'utf8');
+for (const file of ['theme-polish.css', 'menu.css', 'service.css']) {
+  assert.doesNotMatch(generator, new RegExp(file.replace('.', '\\.')), 'Unused stylesheet must not be copied: ' + file);
 }
 
 const pageDir = path.join(root, 'src/site/pages');
