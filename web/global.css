@@ -4782,7 +4782,7 @@ html body[data-public-shell="true"] .sitefoot {
 
 
 /* Accessible responsive navigation drawer: inline on desktop, slide-in on smaller screens. */
-html body[data-public-shell="true"] .sitehead--redesigned .navtoggle,
+html body[data-public-shell="true"] .sitehead--redesigned .navtoggle { display:none; }
 html body[data-public-shell="true"] .sitehead--redesigned .sm-close { display:none; }
 @media (max-width:1023px) {
   html body[data-public-shell="true"] .sitehead--redesigned { z-index:120; }
