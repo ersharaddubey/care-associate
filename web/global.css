@@ -3466,3 +3466,10 @@ html body[data-public-shell="true"] :is(main, .section, .wrap, .hero, .panel, .c
   min-width: 0;
   max-width: 100%;
 }
+
+
+/* Homepage healthcare imagery: responsive, content-led photography */
+.home-context-image{display:block;width:100%;max-width:680px;max-height:340px;object-fit:cover;aspect-ratio:16/8;border-radius:18px;margin:22px 0 18px;box-shadow:0 14px 36px rgba(11,42,69,.12)}
+.section-context-image{display:block;width:100%;max-width:100%;max-height:340px;object-fit:cover;aspect-ratio:16/7;border-radius:16px;margin:22px 0 28px}
+.app-context-image{max-width:520px;max-height:250px;aspect-ratio:16/7}
+@media(max-width:620px){.home-context-image{aspect-ratio:5/4;max-height:280px;margin:18px 0}.section-context-image{aspect-ratio:4/3;max-height:250px;margin:18px 0 22px}}
