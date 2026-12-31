@@ -19,6 +19,7 @@ const required = [
   'components/CmsPage.jsx',
   'scripts/generate.mjs',
   'tools/generate-cms-content.mjs',
+  'src/workspace.css',
 ];
 for (const file of required) assert.ok(fs.existsSync(path.join(root, file)), 'Missing Next.js migration file: ' + file);
 
@@ -29,6 +30,8 @@ for (const file of [
   'src/main.jsx',
   'src/services.js',
   'src/polish.css',
+  'src/dashboard.css',
+  'src/design-system.css',
   'theme-polish.css',
   'menu.css',
   'service.css',
