@@ -43,3 +43,12 @@
   .ed-call,.ambulance-call,.ambulance-112{@apply flex justify-center items-center gap-2 rounded-lg bg-red-700 p-3 text-white font-bold no-underline my-2} .ed-or{@apply text-center text-sm}
   .job p{@apply text-sm} .job .btn{@apply w-full} #jobq{@apply max-w-md block mb-5} .app-qr{@apply w-56}
 }
+/* Compact service detail pages */
+@layer components {
+  .service-compact-grid{@apply grid gap-6 md:grid-cols-2}
+  .service-compact-card,.service-compact-step{@apply rounded-2xl border border-line bg-white p-6 md:p-8}
+  .service-compact-card ul{@apply list-disc pl-5 grid gap-2 mt-3}
+  .service-compact-steps{@apply grid gap-5 md:grid-cols-3}
+  .service-compact-step .detail-number{@apply inline-block mb-3 font-bold text-brand}
+  .service-compact-bottom{@apply grid gap-6 md:grid-cols-[1fr_auto] md:items-center}
+}
