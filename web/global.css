@@ -5713,3 +5713,51 @@ html body[data-public-shell="true"] main :is(.grid2,.grid3,.svc-grid,.cards,.fea
  html body[data-public-shell="true"] .sitehead--redesigned *,
  html body[data-public-shell="true"] .sitefoot * { transition:none !important; }
 }
+
+/* Public document frame: full viewport width and footer anchored after page content. */
+html,
+body[data-public-shell="true"] {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin-inline: 0;
+}
+body[data-public-shell="true"] {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+body[data-public-shell="true"] > .topbar,
+body[data-public-shell="true"] > .sitehead--redesigned,
+body[data-public-shell="true"] > .sitefoot {
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+}
+body[data-public-shell="true"] > main {
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  box-sizing: border-box;
+}
+body[data-public-shell="true"] > .sitefoot {
+  margin-top: auto;
+}
+body[data-public-shell="true"] > .sitefoot > .wrap {
+  box-sizing: border-box;
+  width: min(1200px, calc(100% - 48px));
+  max-width: 1200px;
+}
+@media (max-width: 620px) {
+  body[data-public-shell="true"] > .sitefoot > .wrap {
+    width: calc(100% - 32px);
+  }
+}
+@media (max-width: 360px) {
+  body[data-public-shell="true"] > .sitefoot > .wrap {
+    width: calc(100% - 24px);
+  }
+}
