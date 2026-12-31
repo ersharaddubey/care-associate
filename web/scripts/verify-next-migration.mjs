@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const root = process.cwd();
+const required = [
+  'app/(site)/layout.jsx',
+  'app/(site)/[[...slug]]/page.jsx',
+  'app/(app)/layout.jsx',
+  'app/(app)/dashboard/[[...path]]/page.jsx',
+  'app/(app)/admin/[[...path]]/page.jsx',
+  'components/Workspace.jsx',
+  'components/CmsPage.jsx',
+  'scripts/generate.mjs',
+  'tools/generate-cms-content.mjs',
+];
+for (const file of required) assert.ok(fs.existsSync(path.join(root, file)), 'Missing Next.js migration file: ' + file);
+
+for (const file of ['tools/render-pages.mjs', 'tools/jsx-templates.mjs', 'templates/layout.html', 'src/main.jsx', 'src/services.js', 'src/polish.css']) {
+  assert.equal(fs.existsSync(path.join(root, file)), false, 'Legacy or unused file remains: ' + file);
+}
+
+const pageDir = path.join(root, 'src/site/pages');
+const pages = fs.readdirSync(pageDir).filter((file) => file.endsWith('.jsx'));
+assert.ok(pages.length >= 30, 'Expected all public JSX page components to remain available');
+for (const file of pages) {
+  const source = fs.readFileSync(path.join(pageDir, file), 'utf8');
+  assert.match(source, /data-v=\{"title:\s*[^"]+"\}/, file + ' is missing its title metadata');
+  assert.match(source, /data-v=\{"description:\s*[^"]+"\}/, file + ' is missing its description metadata');
+}
+
+const readme = fs.readFileSync(path.join(root, '..', 'README.md'), 'utf8');
+assert.match(readme, /Native Next\.js App Router pages/);
+assert.doesNotMatch(readme, /web\/tools\/render-pages\.mjs/);
+console.log('Next.js migration structure and public page metadata checks passed (' + pages.length + ' JSX page files).');
