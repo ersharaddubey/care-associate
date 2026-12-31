@@ -56,6 +56,12 @@ assert.doesNotMatch(route, /page\.native/, 'Legacy generated-page bridge must no
 const pageRegistry = fs.readFileSync(path.join(root, 'lib/pages.js'), 'utf8');
 assert.ok(pageRegistry.includes("slug + '.html'"), 'Legal .html URLs must remain statically generated');
 
+const shell = fs.readFileSync(path.join(root, 'components/Shell.jsx'), 'utf8');
+assert.match(shell, /\['tailwind', 'polish'\]/, 'Public shell should only link stylesheets not already bundled into Tailwind');
+assert.doesNotMatch(shell, /footer-design|site-design/, 'Footer and site design CSS are already bundled by Tailwind');
+const tailwind = fs.readFileSync(path.join(root, 'tailwind.src.css'), 'utf8');
+assert.doesNotMatch(tailwind, /@import "\.\/glass\.css"/, 'Glass CSS is imported by App Router layouts and must not be bundled twice');
+
 const readme = fs.readFileSync(path.join(root, '..', 'README.md'), 'utf8');
 assert.match(readme, /native Next\.js App Router pages/i);
 assert.doesNotMatch(readme, /web\/tools\/render-pages\.mjs/);
