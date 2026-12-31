@@ -187,11 +187,11 @@ Phase 6 server endpoints and mobile/admin screens are merged into `main` (city/h
 
 ## Website, dashboard and admin console (`web/`)
 
-`cd web && npm run build` builds the Next.js app (this is what the website's Vercel project runs):
+`cd web && npm run build` builds the Next.js App Router website (this is what the website's Vercel project runs):
 
 | URL | What it is |
 | --- | --- |
-| `/` and the public pages | Marketing website (rendered from `web/templates/`) |
+| `/` and the public pages | Marketing website (native Next.js App Router pages from `web/src/site/pages/*.jsx`) |
 | `/dashboard/` | Patient / Care Associate / Admin workspace (React). Old `/app/…` links redirect here |
 | `/admin/` | **Admin console.** Admin-only sign-in, all admin tools (bookings, approvals, finance, …) and **Website content** (edit text, contact numbers and slider images of every public page) |
 
@@ -199,7 +199,7 @@ Phase 6 server endpoints and mobile/admin screens are merged into `main` (city/h
 Use the primary admin mobile number and password (`ADMIN_PHONE` / `ADMIN_PASSWORD` on the API project), then enter the 6-digit code emailed to `ADMIN_EMAIL`. There is no separate content password. Staff accounts need the **website** permission (or **all**) to edit website content.
 
 ### How website edits are stored
-- The public pages ship with built-in text/slides and fetch `GET /api/content` from the API server (`window.CA_API`, set at build time from `VITE_API_URL`) to apply edits.
+- The public pages are rendered by the Next.js App Router from JSX components. They fetch `GET /api/content` from the API server (`window.CA_API`, set from `NEXT_PUBLIC_API_URL` or `VITE_API_URL`) to apply edits.
 - Edits are saved in MongoDB (`SiteContent`), uploaded images in MongoDB (`SiteImage`, served from `/api/uploads/<name>`). Nothing is written to disk, so it works on Vercel. Images are limited to 3 MB (large photos are shrunk in the browser first).
 - Content API: `GET /api/content` (public), `PUT /api/admin/cms/content` and `POST /api/admin/cms/upload` (admin). Code: `server/cms.js`.
 - Public edits appear after the short edge cache (about 20 seconds).
