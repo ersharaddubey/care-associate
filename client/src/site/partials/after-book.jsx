@@ -14,7 +14,7 @@ export default function PAfterBook() {
           <div className="grid3">
             <article className="tile step">
               <b>
-                {"STEP 01"}
+                {"Step 1"}
               </b>
               <h3>
                 {"Tell us the task"}
@@ -25,7 +25,7 @@ export default function PAfterBook() {
             </article>
             <article className="tile step">
               <b>
-                {"STEP 02"}
+                {"Step 2"}
               </b>
               <h3>
                 {"Verify and pay"}
@@ -36,7 +36,7 @@ export default function PAfterBook() {
             </article>
             <article className="tile step">
               <b>
-                {"STEP 03"}
+                {"Step 3"}
               </b>
               <h3>
                 {"Track to handover"}

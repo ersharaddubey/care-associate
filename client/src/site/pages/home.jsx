@@ -7,6 +7,7 @@ export default function PHome() {
       {" "}
       <section className="hero home">
         <div className="wrap hero-solo">
+          <div className="hero-copy">
           <span className="eyebrow">
             {"Non-medical hospital assistance"}
           </span>
@@ -37,6 +38,16 @@ export default function PHome() {
             </a>
             {" first."}
           </p>
+        </div>
+          <aside className="visit-card" aria-label="Example of a booked visit">
+            <p className="visit-meta"><span>{"Queue assistance"}</span><span>{"Example"}</span></p>
+            <p className="visit-fee">{"₹1,500"}<small>{" for 8 hours"}</small></p>
+            <ol>
+              <li><b>{"01"}</b>{"Tell us the task"}</li>
+              <li><b>{"02"}</b>{"Verify and pay"}</li>
+              <li><b>{"03"}</b>{"Track to handover"}</li>
+            </ol>
+          </aside>
         </div>
       </section>
       {" "}
