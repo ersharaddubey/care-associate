@@ -1507,7 +1507,7 @@ footer.sitefoot,.sitefoot{
 /* Keep all subject motion subtle and fully optional for reduced-motion users. */
 @media(prefers-reduced-motion:reduce){
  .rewards-balance-grid .reward-balance b,.referral-code-motion::after,.status-pending{animation:none!important}
- .app-main .booking .primary,.donate-progress span,.donate-submit,.admin-data-table tbody tr{transition:none!important}
+ .admin-data-table tbody tr{transition:none!important}
 }
 .cms-field{margin:0 0 10px!important;transition:border-color .2s,box-shadow .2s,transform .2s}
 .cms-field:focus-within{border-color:#a4d2cf;box-shadow:0 8px 22px rgba(15,118,110,.07);transform:translateY(-1px)}
