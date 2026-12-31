@@ -3688,3 +3688,5 @@ main .hero.ca-has-health-visual > .wrap {
     transform: none !important;
   }
 }
+
+.ca-auto-hero-copy { min-width: 0; }
