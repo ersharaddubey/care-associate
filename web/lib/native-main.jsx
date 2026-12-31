@@ -16,7 +16,16 @@ function flatten(children, out = []) {
       else out.push(value);
     } else if (isValidElement(child)) {
       if (child.type === Fragment) flatten(child.props.children, out);
-      else if (typeof child.type === 'function') flatten(child.type(child.props), out);
+      else if (typeof child.type === 'function') {
+        // Server components are inlined so their text can be CMS-tagged. A
+        // client component throws when called on the server; keep it as an
+        // opaque leaf instead (its content renders on the client).
+        try {
+          flatten(child.type(child.props), out);
+        } catch {
+          out.push(child);
+        }
+      }
       else if (child.type !== 'ca-comment') out.push(child);
     }
   }

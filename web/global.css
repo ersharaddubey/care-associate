@@ -3578,3 +3578,382 @@ html body[data-public-shell="true"] :is(main, .section, .wrap, .hero, .panel, .c
     padding: 10px 14px;
   }
 }
+
+
+/* ==========================================================================
+   CARE ASSOCIATE — AUTHORITATIVE BUTTON & MOTION SYSTEM (Unslop)
+   Single source of truth for every button and the public motion. Defined
+   last and unlayered, so it wins over the legacy layered rules above, which
+   fought each other with hue→hue gradients, pill-vs-square radii and a
+   dual teal/blue accent. Direction: calm, capable, reassuring clinical
+   coordination; one brand-blue accent, quiet chrome, a restrained
+   wayfinding cue. Adapted from Unslop by Damir Sokolovsky (CC BY 4.0):
+   https://github.com/heydamir/unslop
+   ========================================================================== */
+:root {
+  --ca-accent: #1A66B8;          /* the one accent — real brand blue */
+  --ca-accent-hover: #0F4C8A;
+  --ca-accent-ink: #14233A;      /* primary text on light surfaces */
+  --ca-accent-soft: #E6F0FB;     /* raised surface on light */
+  --ca-accent-line: #B9CCE2;     /* hairline for secondary */
+  --ca-on-accent: #ffffff;       /* text on the accent */
+  --ca-btn-radius: 10px;         /* button / input radius */
+  --ca-ease: cubic-bezier(.22, 1, .36, 1); /* one easing for everything */
+}
+
+/* ---------- Buttons: one primary gesture, quiet chrome ---------- */
+html body :is(.btn, .navcta, .head-cta, .primary) {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  min-height: 44px !important;
+  padding: 0 19px !important;
+  border: 1px solid transparent !important;
+  border-radius: var(--ca-btn-radius) !important;
+  background: var(--ca-accent) !important;
+  color: var(--ca-on-accent) !important;
+  font: 700 14px/1.3 var(--ca-font-family, Inter, system-ui, sans-serif) !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+  /* a soft top highlight gives depth without a glow */
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12) !important;
+  transition: background-color 150ms var(--ca-ease), border-color 150ms var(--ca-ease),
+              transform 120ms var(--ca-ease), box-shadow 150ms var(--ca-ease) !important;
+}
+html body :is(.btn, .navcta, .head-cta, .primary):hover {
+  background: var(--ca-accent-hover) !important;
+  border-color: var(--ca-accent-hover) !important;
+}
+html body :is(.btn, .navcta, .head-cta, .primary):active {
+  transform: scale(.97) !important;
+}
+html body :is(.btn, .navcta, .head-cta, .primary):focus-visible {
+  outline: 3px solid rgba(26, 102, 184, .45) !important;
+  outline-offset: 3px !important;
+}
+html body :is(.btn, .navcta, .head-cta, .primary):disabled,
+html body :is(.btn, .navcta, .head-cta, .primary)[disabled] {
+  opacity: .5 !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+}
+
+/* Secondary: raised surface, hairline, primary text */
+html body :is(.btn.secondary, .btn.o, .secondary) {
+  background: #ffffff !important;
+  color: var(--ca-accent-ink) !important;
+  border: 1px solid var(--ca-accent-line) !important;
+  box-shadow: 0 1px 2px rgba(20, 47, 70, .05) !important;
+}
+html body :is(.btn.secondary, .btn.o, .secondary):hover {
+  background: var(--ca-accent-soft) !important;
+  border-color: var(--ca-accent) !important;
+  color: var(--ca-accent-hover) !important;
+}
+
+/* Ghost: transparent, meant for dark surfaces */
+html body :is(.btn.ghost) {
+  background: transparent !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, .45) !important;
+  box-shadow: none !important;
+}
+html body :is(.btn.ghost):hover {
+  background: rgba(255, 255, 255, .12) !important;
+  border-color: #ffffff !important;
+}
+
+/* Light: solid white on dark surfaces */
+html body :is(.btn.light) {
+  background: #ffffff !important;
+  color: var(--ca-accent-ink) !important;
+  border: 1px solid #ffffff !important;
+  box-shadow: none !important;
+}
+html body :is(.btn.light):hover {
+  background: var(--ca-accent-soft) !important;
+  border-color: var(--ca-accent-soft) !important;
+}
+
+/* Icons inside buttons follow the label colour — never their own */
+html body :is(.btn, .navcta, .head-cta, .primary, .secondary) :is(.icon, svg) {
+  color: inherit !important;
+}
+
+/* Hero / primary action: a touch taller */
+html body :is(.hero .btn, .cta .btn, .band .btn) {
+  min-height: 48px !important;
+  padding: 0 22px !important;
+}
+
+/* Buttons on dark surfaces (hero, band, cta, footer) flip to light */
+html body :is(.hero, .band, .blue, .cta, .sitefoot)
+  :is(.btn, .navcta, .primary):not(.secondary):not(.ghost):not(.light) {
+  background: #ffffff !important;
+  color: var(--ca-accent-ink) !important;
+  border-color: #ffffff !important;
+}
+html body :is(.hero, .band, .blue, .cta, .sitefoot)
+  :is(.btn, .navcta, .primary):not(.secondary):not(.ghost):not(.light):hover {
+  background: var(--ca-accent-soft) !important;
+  border-color: var(--ca-accent-soft) !important;
+  color: var(--ca-accent-hover) !important;
+}
+html body :is(.hero, .band, .blue, .cta, .sitefoot)
+  :is(.btn.secondary, .secondary) {
+  background: rgba(255, 255, 255, .12) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, .45) !important;
+}
+html body :is(.hero, .band, .blue, .cta, .sitefoot)
+  :is(.btn.secondary, .secondary):hover {
+  background: rgba(255, 255, 255, .2) !important;
+  border-color: rgba(255, 255, 255, .7) !important;
+}
+
+/* Navigation CTA: denser, fits the header row */
+html body :is(.navcta, .head-cta) {
+  min-height: 44px !important;
+  padding: 0 16px !important;
+  font-size: 13px !important;
+}
+
+/* Dashboard .secondary alias (used outside .btn) shares the same system */
+html body .secondary:not(.btn) {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  min-height: 44px !important;
+  padding: 0 19px !important;
+  border: 1px solid var(--ca-accent-line) !important;
+  border-radius: var(--ca-btn-radius) !important;
+  background: #ffffff !important;
+  color: var(--ca-accent-ink) !important;
+  font: 700 14px/1.3 var(--ca-font-family, Inter, system-ui, sans-serif) !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+  transition: background-color 150ms var(--ca-ease), border-color 150ms var(--ca-ease),
+              transform 120ms var(--ca-ease) !important;
+}
+html body .secondary:not(.btn):hover {
+  background: var(--ca-accent-soft) !important;
+  border-color: var(--ca-accent) !important;
+  color: var(--ca-accent-hover) !important;
+}
+
+/* Emergency / ambulance call: semantic red, one gesture, no glow */
+html body :is(.ambulance-call, .ed-call) {
+  background: #b91c1c !important;
+  border-color: #b91c1c !important;
+  color: #ffffff !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12) !important;
+  white-space: nowrap !important;
+}
+html body :is(.ambulance-call, .ed-call):hover {
+  background: #991b1b !important;
+  border-color: #991b1b !important;
+}
+@media (max-width: 760px) {
+  html body :is(.ambulance-call, .ed-call) { justify-content: center !important; width: 100% !important; }
+}
+
+/* City chips */
+html body .city-chip {
+  min-height: 40px !important;
+  padding: 8px 13px !important;
+  border: 1px solid var(--ca-accent-line) !important;
+  border-radius: 999px !important;
+  background: #ffffff !important;
+  color: #344b65 !important;
+  font: 600 13px var(--ca-font-family, Inter, system-ui, sans-serif) !important;
+  cursor: pointer !important;
+  transition: background-color 140ms var(--ca-ease), border-color 140ms var(--ca-ease),
+              color 140ms var(--ca-ease) !important;
+}
+html body .city-chip:hover { background: var(--ca-accent-soft) !important; }
+html body .city-chip:focus-visible { outline: 3px solid rgba(26, 102, 184, .45) !important; outline-offset: 2px !important; }
+html body :is(.city-chip.is-active, .city-chip[aria-pressed="true"]) {
+  border-color: var(--ca-accent) !important;
+  background: var(--ca-accent-soft) !important;
+  color: var(--ca-accent-hover) !important;
+}
+
+/* Floating ambulance button */
+html body .ambulance-fab {
+  min-height: 48px !important;
+  padding: 0 20px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: #b91c1c !important;
+  color: #ffffff !important;
+  font: 800 14px var(--ca-font-family, Inter, system-ui, sans-serif) !important;
+  cursor: pointer !important;
+  box-shadow: 0 10px 26px rgba(185, 28, 28, .3) !important;
+  transition: background-color 150ms var(--ca-ease), transform 120ms var(--ca-ease) !important;
+}
+html body .ambulance-fab:hover { background: #991b1b !important; }
+html body .ambulance-fab:active { transform: scale(.97) !important; }
+
+/* Parity buttons */
+html body :is(.parity-btn, .parity-again) {
+  min-height: 44px !important;
+  padding: 10px 16px !important;
+  border: 1px solid var(--ca-accent) !important;
+  border-radius: var(--ca-btn-radius) !important;
+  background: #ffffff !important;
+  color: var(--ca-accent) !important;
+  font: 700 14px var(--ca-font-family, Inter, system-ui, sans-serif) !important;
+  cursor: pointer !important;
+  transition: background-color 150ms var(--ca-ease), border-color 150ms var(--ca-ease),
+              color 150ms var(--ca-ease) !important;
+}
+html body :is(.parity-btn, .parity-again):hover {
+  background: var(--ca-accent-soft) !important;
+  color: var(--ca-accent-hover) !important;
+}
+
+/* Mobile quick bar */
+html body .mobile-quickbar a {
+  min-height: 48px !important;
+  border-radius: var(--ca-btn-radius) !important;
+  font: 700 13px var(--ca-font-family, Inter, system-ui, sans-serif) !important;
+  color: var(--ca-accent-ink) !important;
+  background: var(--ca-accent-soft) !important;
+  border: 1px solid var(--ca-accent-line) !important;
+  transition: background-color 140ms var(--ca-ease), transform 120ms var(--ca-ease) !important;
+}
+html body .mobile-quickbar a:last-child {
+  background: var(--ca-accent) !important;
+  border-color: var(--ca-accent) !important;
+  color: var(--ca-on-accent) !important;
+}
+html body .mobile-quickbar a:nth-child(3) {
+  background: var(--ca-accent-soft) !important;
+  border-color: var(--ca-accent-line) !important;
+  color: var(--ca-accent-ink) !important;
+}
+html body .mobile-quickbar a:active { transform: scale(.97) !important; }
+
+/* Full-width helpers keep their layout intent */
+@media (max-width: 620px) {
+  html body :is(.actions .btn, .hero .btn, .cta .btn, .job .btn,
+                .hospital-search-row .btn, .hospital-result .btn) {
+    width: 100% !important;
+  }
+}
+
+/* ---------- Motion: one easing, entrance reveals, tactile press ---------- */
+@keyframes ca-btn-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Scroll-reveal: restore the motion-item entrance a legacy rule had disabled. */
+html body.motion-ready .motion-item {
+  opacity: 0 !important;
+  transform: translateY(10px) !important;
+  transition: opacity 420ms var(--ca-ease), transform 420ms var(--ca-ease) !important;
+}
+html body.motion-ready .motion-item.is-visible {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+/* Stagger related items as they enter */
+html body.motion-ready .grid3 > .motion-item.is-visible:nth-child(2),
+html body.motion-ready .grid2 > .motion-item.is-visible:nth-child(2) { transition-delay: 60ms !important; }
+html body.motion-ready .grid3 > .motion-item.is-visible:nth-child(3) { transition-delay: 120ms !important; }
+
+/* Tagline word reveal */
+html body [data-word-reveal] [data-reveal-word] {
+  transition: color 480ms var(--ca-ease) !important;
+}
+html body [data-word-reveal] [data-reveal-word].is-visible {
+  color: var(--ca-accent-ink) !important;
+}
+
+/* Primary actions rise into view on load */
+html body :is(.hero .btn, .hero .navcta, .hero .head-cta) {
+  animation: ca-btn-in 480ms var(--ca-ease) both !important;
+}
+
+/* Reduced motion: quiet everything */
+@media (prefers-reduced-motion: reduce) {
+  html body :is(.btn, .navcta, .head-cta, .primary, .secondary,
+                .city-chip, .ambulance-fab, .parity-btn, .parity-again, .mobile-quickbar a) {
+    transition: none !important;
+    transform: none !important;
+  }
+  html body.motion-ready .motion-item { opacity: 1 !important; transform: none !important; }
+  html body :is(.hero .btn, .hero .navcta, .hero .head-cta) { animation: none !important; }
+  html body [data-word-reveal] [data-reveal-word] { color: var(--ca-accent-ink) !important; transition: none !important; }
+  html { scroll-behavior: auto !important; }
+}
+
+
+/* ==========================================================================
+   CARE ASSOCIATE — LOTTIE ACCENTS + HOVER-ON-TOUCH FIX
+   LottieFiles free UI animations are placed as quiet, on-brand accents in a
+   few meaningful moments (service tabs, the app call-to-action, the coverage
+   cue, the care-journey phases). Motion is pointer-gated: on touch, a tap
+   never leaves a card stuck in its hover state (Animate UI audit finding).
+   ========================================================================== */
+.lottie-anim {
+  display: block;
+  max-width: 100%;
+}
+.lottie-anim--tab {
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+  margin: 0 auto 28px;
+}
+.lottie-anim--pagination {
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  margin: 0 auto 28px;
+}
+.lottie-anim--fab {
+  height: 150px;
+  width: auto;
+  max-width: 100%;
+  margin: 0 auto 18px;
+}
+.lottie-anim--fav {
+  width: 56px;
+  height: 56px;
+  flex: none;
+}
+.lottie-stack {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+}
+
+/* Hover motion belongs to pointers that can actually hover. On touch, a tap
+   must not leave a card or button stuck in its hover state. */
+@media (hover: none), (pointer: coarse) {
+  html body :is(.tile, .step-card, .feature-card, .contact-card, .action-tile,
+                .hospital-result, .svc-card, .faq-item, .card, .panel,
+                .detail-panel, .price-card, .trust-item, .finder-panel):hover {
+    transform: none !important;
+    box-shadow: none !important;
+    border-color: var(--ca-border, #dce5ef) !important;
+  }
+  html body :is(.btn, .navcta, .head-cta, .primary, .secondary):hover {
+    transform: none !important;
+  }
+  html body :is(.tile:hover .ico, .svc-card:hover, .hospital-result:hover) {
+    transform: none !important;
+    box-shadow: none !important;
+  }
+}
+
+/* Center the small coverage/care pulse above the hospital finder */
+.hospitals-pulse {
+  display: flex;
+  justify-content: center;
+  margin: 0 0 20px;
+}
