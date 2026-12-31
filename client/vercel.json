@@ -28,16 +28,6 @@
       "permanent": true
     },
     {
-      "source": "/services",
-      "destination": "/#services",
-      "permanent": true
-    },
-    {
-      "source": "/services/:path*",
-      "destination": "/#services",
-      "permanent": true
-    },
-    {
       "source": "/features",
       "destination": "/#services",
       "permanent": false
