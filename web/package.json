@@ -6,7 +6,7 @@
   "scripts": {
     "generate": "node scripts/generate.mjs",
     "dev": "npm run generate && next dev",
-    "build": "npm run verify:migration && npm run generate && next build",
+    "build": "npm run verify:migration && npm run verify:responsive && npm run generate && next build",
     "start": "next start",
     "verify:migration": "node scripts/verify-next-migration.mjs",
     "verify:responsive": "node scripts/verify-responsive-layout.mjs"
