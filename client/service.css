@@ -17,3 +17,7 @@ main .hero .actions{justify-content:flex-start}
 .sitefoot .ft-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px;text-align:left}
 .sitefoot .ft-col a:hover{text-decoration:underline}
 @media(max-width:760px){.svc-split{grid-template-columns:1fr}main .btn{width:100%}}
+.app-qr{justify-self:center;border:1px solid #d9e5f1;border-radius:12px;max-width:100%;height:auto}
+.job[hidden]{display:none}
+#jobq{height:48px;padding:0 14px;margin-bottom:20px;max-width:100%;border:1px solid #9db3c9;border-radius:8px}
+.svc-grid+.actions{margin-top:20px}
