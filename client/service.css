@@ -21,3 +21,9 @@ main .hero .actions{justify-content:flex-start}
 .job[hidden]{display:none}
 #jobq{height:48px;padding:0 14px;margin-bottom:20px;max-width:100%;border:1px solid #9db3c9;border-radius:8px}
 .svc-grid+.actions{margin-top:20px}
+.sitefoot .ft-top{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.sitefoot .ft-office-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 32px;align-items:start;margin-top:0;text-align:left}
+.sitefoot .ft-office-row>b{grid-column:1/-1}
+@media(max-width:760px){.sitefoot .ft-top{grid-template-columns:repeat(2,minmax(0,1fr))}.sitefoot .ft-top>:last-child{grid-column:1/-1}}
+.sitefoot .ft-office-row{display:block}
+.sitefoot .ft-office-row .footer-company{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 32px;align-items:start}
