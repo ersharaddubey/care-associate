@@ -123,7 +123,14 @@ The mobile checkout uses Cashfree's native React Native SDK. Expo Go cannot load
 
 ## Phase 3: messaging, notifications and booking updates
 
-- Booking push alerts use Expo Push Service. From `mobile-app/`, run `npx eas-cli@latest init`, copy the generated project ID into `expo.extra.eas.projectId` in `app.json`, and configure Android FCM v1 credentials in the EAS project before testing remote push notifications.
+- Push notifications use **Firebase Cloud Messaging (FCM)**. The Android app registers its native FCM token (`POST /api/push-token` with `fcmToken`) and the server sends through `firebase-admin`. Setup:
+  1. Firebase console > Project settings > Service accounts > **Generate new private key**.
+  2. Put the JSON in the server environment as `FIREBASE_SERVICE_ACCOUNT_JSON` (single line) or use the split `FIREBASE_PROJECT_ID` / `FIREBASE_CLIENT_EMAIL` / `FIREBASE_PRIVATE_KEY` variables. Redeploy the server.
+  3. Make a fresh Android build (`google-services.json` for `com.careassociate.app` is already in `mobile-app/`).
+  4. Install it, sign in, open **Alerts** and tap **Send test notification**. The response shows whether Firebase is configured and how many devices received it.
+- Users who still have an older app build keep working through the Expo push service (`expoPushTokens`); iOS builds also use Expo until an Apple APNs key is added to Firebase.
+- The push preferences in the Alerts screen (push, booking updates, chat, announcements) are enforced by the server. Every push attempt is recorded in `notificationdeliveries` (kept 90 days) and visible to admins at `/api/admin/notification-deliveries`.
+- Tapping a notification opens the matching screen (booking details, jobs, documents, support, referrals, ...).
 - Chat is private to the Patient and assigned Care Associate for confirmed bookings. Messages are retained with the booking (latest 200) and the app refreshes the open chat periodically.
 - Call actions use the device dialer and the phone number already shared with the assigned booking participant.
 - The Care Associate can share an arrival ETA (1–600 minutes) before duty starts. This is a manually supplied estimate, not a route-calculated prediction.

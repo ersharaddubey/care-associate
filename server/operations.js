@@ -1,3 +1,4 @@
+const { alertAdmin } = require('./alerts');
 const mongoose = require('mongoose');
 const { User, Booking, NotificationPreference, NotificationDelivery, ClientDiagnostic } = require('./models');
 const { sendError } = require('./errors');
@@ -70,6 +71,7 @@ function mountOperationsRoutes(app,auth) {
     await booking.save();
     if(booking.helper) await notifyBooking(booking,booking.helper,'Booking rescheduled','A patient rescheduled the booking. Please review the updated schedule.');
     await notifyBooking(booking,booking.patient,'Booking rescheduled','Your booking schedule has been updated.');
+    await alertAdmin('Booking rescheduled',{Name:req.user.name,Phone:req.user.phone,Hospital:booking.hospital,City:booking.city,'New start':booking.startTime,'Booking ID':String(booking._id)});
     res.json({booking,previousStartTime:oldStart,rescheduleCount:booking.rescheduleCount});
   }));
 

@@ -4,8 +4,8 @@
  * live in ONE place, and builds the editable-content map used by the Website Content panel.
  *
  *   templates/layout.html          page shell
- *   templates/partials/*.html      head, header, footer, icons, features, after-book
- *   templates/pages/<slug>.html    page body; first lines carry <!--title:--> / <!--description:-->
+ *   src/site/partials/*.jsx        (templates/partials/head.html) header, footer, icons, features, after-book
+ *   src/site/pages/<slug>.jsx      page body (React); first lines carry <!--title:--> / <!--description:-->
  *   tools/slides.defaults.json     default slider slides
  *
  * Output:  home.html, pages/<slug>/index.html   (copied to dist by build.sh)
@@ -17,10 +17,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'node-html-parser';
+import { loadTemplates } from './jsx-templates.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
-const partial = (name) => read(`templates/partials/${name}.html`).trim();
+const jsx = await loadTemplates(root);
+const partial = (name) => (jsx.partials[name] ?? read(`templates/partials/${name}.html`)).trim();
 
 const layout = read('templates/layout.html');
 const slideDefaults = JSON.parse(read('tools/slides.defaults.json'));
@@ -183,7 +185,7 @@ const indexable = [];
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const include = (str) => str.replace(/\{\{>\s*([\w-]+)\s*\}\}/g, (_, n) => include(partial(n)));
 
-const PAGE_NAMES = { 'queue-assistance': 'Hospital Queue Assistance', 'token-booking': 'Hospital Token Booking', 'opd-registration': 'OPD Registration Assistance', 'doctor-appointment-assistance': 'Doctor Appointment Assistance', 'patient-companion': 'Hospital Patient Companion', 'diagnostic-coordination': 'Hospital Lab & Diagnostic Coordination', 'reports-collection': 'Medical Reports Collection', 'admission-support': 'Hospital Admission Assistance', 'insurance-paperwork': 'Health Insurance & Ayushman Paperwork Assistance', 'billing-assistance': 'Hospital Billing & Payment Desk Assistance', 'pharmacy-collection': 'Pharmacy Queue & Prescription Collection', 'medicine-pickup': 'Prescription Medicine Pickup', 'medical-records-collection': 'Medical Records & Patient File Collection', 'attendant-family-coordination': 'Attendant & Family Coordination', 'meal-essentials-coordination': 'Hospital Meal & Essentials Coordination', 'wheelchair-porter-coordination': 'Wheelchair & Porter Coordination', 'hospital-transport-coordination': 'Hospital Transport Coordination', 'discharge-follow-up': 'Hospital Discharge & Follow-up Coordination', 'other-hospital-task': 'Other Hospital Administrative Task', 'bedside-attendant': 'Bedside Non-Medical Attendant', 'hospital-to-home-transfer': 'Hospital-to-Home Transfer Assistance', 'post-hospital-home-preparation': 'Post-Hospital Home Preparation', 'family-attendant-relief': 'Family Attendant Relief Shift', 'patient-meal-tiffin': 'Patient Meal & Tiffin Subscription', 'laundry-essentials-pickup': 'Laundry & Essentials Pickup', 'medical-equipment-rental': 'Medical Equipment Rental Coordination', 'home-diagnostic-booking': 'Home Diagnostic Booking', 'elderly-companion-errands': 'Elderly Daily Companion & Errands', 'medical-document-digitisation': 'Medical Document Digitisation', 'follow-up-reminder-coordination': 'Follow-up Reminder & Coordination', 'prescription-refill-coordination': 'Prescription Refill Coordination', 'home-physiotherapy-booking': 'Home Physiotherapy Booking', 'outstation-patient-travel': 'Outstation Patient Travel Assistance', 'blood-bank-availability': 'Blood Bank Availability Coordination', services: 'All Services', 'privacy-policy': 'Privacy Policy', terms: 'Terms of Use', home: 'Home', 'how-it-works': 'How it works', 'for-associates': 'For associates', foundation: 'Community initiatives', 'community-support': 'Community benefits', donate: 'Donate', rewards: 'Rewards', referrals: 'Referrals', safety: 'Safety', about: 'About', contact: 'Contact', faq: 'FAQ', features: 'Features', 'refund-cancellation': 'Refund & Cancellation', grievance: 'Grievance & privacy', '404': 'Page not found' };
+const PAGE_NAMES = { 'queue-assistance': 'Hospital Queue Assistance', 'token-booking': 'Hospital Token Booking', 'opd-registration': 'OPD Registration Assistance', 'doctor-appointment-assistance': 'Doctor Appointment Assistance', 'patient-companion': 'Hospital Patient Companion', 'diagnostic-coordination': 'Hospital Lab & Diagnostic Coordination', 'reports-collection': 'Medical Reports Collection', 'admission-support': 'Hospital Admission Assistance', 'insurance-paperwork': 'Health Insurance & Ayushman Paperwork Assistance', 'billing-assistance': 'Hospital Billing & Payment Desk Assistance', 'pharmacy-collection': 'Pharmacy Queue & Prescription Collection', 'medicine-pickup': 'Prescription Medicine Pickup', 'medical-records-collection': 'Medical Records & Patient File Collection', 'attendant-family-coordination': 'Attendant & Family Coordination', 'meal-essentials-coordination': 'Hospital Meal & Essentials Coordination', 'wheelchair-porter-coordination': 'Wheelchair & Porter Coordination', 'hospital-transport-coordination': 'Hospital Transport Coordination', 'discharge-follow-up': 'Hospital Discharge & Follow-up Coordination', 'other-hospital-task': 'Other Hospital Administrative Task', 'bedside-attendant': 'Bedside Non-Medical Attendant', 'hospital-to-home-transfer': 'Hospital-to-Home Transfer Assistance', 'post-hospital-home-preparation': 'Post-Hospital Home Preparation', 'family-attendant-relief': 'Family Attendant Relief Shift', 'patient-meal-tiffin': 'Patient Meal & Tiffin Subscription', 'laundry-essentials-pickup': 'Laundry & Essentials Pickup', 'medical-equipment-rental': 'Medical Equipment Rental Coordination', 'home-diagnostic-booking': 'Home Diagnostic Booking', 'elderly-companion-errands': 'Elderly Daily Companion & Errands', 'medical-document-digitisation': 'Medical Document Digitisation', 'follow-up-reminder-coordination': 'Follow-up Reminder & Coordination', 'prescription-refill-coordination': 'Prescription Refill Coordination', 'home-physiotherapy-booking': 'Home Physiotherapy Booking', 'outstation-patient-travel': 'Outstation Patient Travel Assistance', 'blood-bank-availability': 'Blood Bank Availability Coordination', services: 'All Services', 'privacy-policy': 'Privacy Policy', terms: 'Terms of Use', home: 'Home', 'how-it-works': 'How it works', 'for-associates': 'For associates', foundation: 'Community initiatives', 'community-support': 'Community benefits', donate: 'Donate', rewards: 'Rewards', referrals: 'Referrals', safety: 'Safety', about: 'About', contact: 'Contact', faq: 'FAQ', features: 'Features', 'refund-cancellation': 'Refund & Cancellation', grievance: 'Grievance & privacy', jobs: 'Jobs', 'refer-and-earn': 'Refer and earn', '404': 'Page not found' };
 const content = { version: 1, pages: [{ id: 'global', name: 'Header, footer & steps (all pages)' }], fields: {}, sliders: {} };
 
 /* ---- slider ---- */
@@ -235,12 +237,14 @@ const SERVICE_PAGE_SLUGS = new Set([
 const compactText = (value) => String(value || '')
   .replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ')
   .replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ')
-  .replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&ndash;/g, '–')
+  .replace(/&quot;/g, '"').replace(/&#39;|&#x27;|&apos;/g, "'").replace(/&ndash;/g, '–')
   .replace(/&mdash;/g, '—').replace(/\s+/g, ' ').trim();
 const firstParagraph = (html) => compactText((html.match(/<p\b[^>]*>([\s\S]*?)<\/p>/i) || [,''])[1]);
 function compactServiceBody(source, title, slug) {
   const sections = source.match(/<section\b[\s\S]*?<\/section>/gi) || [];
   const hero = sections.find((x) => /class=["'][^"']*\bhero\b/i.test(x)) || '';
+  const heading = compactText((hero.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i) || [, ''])[1]) || title;
+  const image = (hero.match(/<img\b[^>]*>/i) || [''])[0];
   const intro = firstParagraph(hero) || title;
   const audienceSection = sections.find((x) => /<h[23][^>]*>[^<]*(who|right for|need this|suitable|audience)/i.test(x)) || '';
   const audience = firstParagraph(audienceSection) || intro;
@@ -259,22 +263,22 @@ function compactServiceBody(source, title, slug) {
   const escHtml = (v) => String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   const taskHtml = tasks.map((t) => '<li>' + escHtml(t) + '</li>').join('');
   const stepHtml = steps.map((step) => '<article class="service-compact-step"><span class="detail-number">' + step.number + '</span><h3>' + escHtml(step.title) + '</h3><p>' + escHtml(step.body) + '</p></article>').join('');
-  const bookUrl = '/dashboard/?next=book&amp;service=' + encodeURIComponent(slug);
-  return '<section class="hero home service-compact-hero"><div class="wrap hero-solo"><span class="eyebrow">' + category + '</span><h1>' + escHtml(title) + '</h1><p>' + escHtml(intro) + '</p><div class="actions"><a class="btn" href="' + bookUrl + '">Book this service</a><a class="btn secondary" href="/services/">All services</a></div><p class="hero-assurance">Availability, service scope and charges are confirmed before booking.</p></div></section>' +
+  // keep the page's own booking link: service ids differ from page slugs (e.g. bedside-attendant -> bedside)
+  const bookUrl = (hero.match(/href="(\/dashboard\/\?next=book[^"]*)"/) || [, '/dashboard/?next=book'])[1];
+  return '<section class="hero home service-compact-hero"><div class="wrap ' + (image ? 'grid grid-cols-1 min-[761px]:grid-cols-[1.1fr_1fr] gap-10 items-center' : 'hero-solo') + '"><div><span class="eyebrow">' + category + '</span><h1>' + escHtml(heading) + '</h1><p>' + escHtml(intro) + '</p><div class="actions"><a class="btn" href="' + bookUrl + '">Book this service</a><a class="btn secondary" href="/services/">All services</a></div><p class="hero-assurance">Availability, service scope and charges are confirmed before booking.</p></div>' + image + '</div></section>' +
     '<section class="section white service-compact"><div class="wrap"><div class="service-compact-grid"><article class="service-compact-card"><span class="eyebrow">Who it is for</span><h2>Is this for you?</h2><p>' + escHtml(audience) + '</p></article><article class="service-compact-card"><span class="eyebrow">Included support</span><h2>What we help with</h2><ul>' + taskHtml + '</ul></article></div></div></section>' +
     '<section class="section service-compact-process"><div class="wrap"><div class="section-head"><span class="eyebrow">Simple process</span><h2>How it works</h2></div><div class="service-compact-steps">' + stepHtml + '</div></div></section>' +
     '<section class="section white service-compact-safety"><div class="wrap"><div class="service-compact-bottom"><div><span class="eyebrow">Please note</span><h2>Service boundaries</h2><p>' + escHtml(safety) + '</p></div><div class="actions"><a class="btn" href="' + bookUrl + '">Request this service</a><a class="btn secondary" href="/services/">Explore all services</a></div></div></div></section>';
 }
 
-const pagesDir = path.join(root, 'templates/pages');
 // Bump a page's key prefix when its layout is restructured, so text saved for the old layout is not applied to new elements.
 const KEY_SCOPE = { home: 'home2', about: 'about2', contact: 'contact2' };
 const counters = {};
 let globalDone = false;
 let afterDone = false;
-for (const file of fs.readdirSync(pagesDir).filter((f) => f.endsWith('.html')).sort()) {
+for (const file of Object.keys(jsx.pages).map((s) => `${s}.html`)) {
   const slug = file.replace(/\.html$/, '');
-  let body = include(fs.readFileSync(path.join(pagesDir, file), 'utf8'));
+  let body = include(jsx.pages[file.slice(0, -5)]);
   const meta = (k) => (body.match(new RegExp(`<!--\\s*${k}:\\s*([\\s\\S]*?)\\s*-->`)) || [, ''])[1].trim();
   const title = meta('title');
   const description = meta('description');
@@ -310,7 +314,7 @@ for (const file of fs.readdirSync(pagesDir).filter((f) => f.endsWith('.html')).s
       for (const child of node.childNodes) {
         if (child.nodeType !== 1) continue;
         if (child.getAttribute('id') === 'after-book') continue;
-        tagRegion({ childNodes: [child] }, KEY_SCOPE[slug] || slug, slug, pc);
+        tagRegion({ childNodes: [child] }, KEY_SCOPE[slug] || (SERVICE_PAGE_SLUGS.has(slug) ? slug + '-compact' : slug), slug, pc);
       }
     };
     visitMain(main);
