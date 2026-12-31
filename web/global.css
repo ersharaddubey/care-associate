@@ -6009,3 +6009,153 @@ html body[data-public-shell="true"] .sitehead--redesigned .topnav {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+
+/* Responsive public navigation: full links on wide screens, accessible menu on compact screens. */
+html body[data-public-shell="true"] .topbar,
+html body[data-public-shell="true"] .sitehead--redesigned,
+html body[data-public-shell="true"] .sitefoot {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+html body[data-public-shell="true"] .sitehead--redesigned {
+  position: sticky !important;
+  top: 0;
+  z-index: 120 !important;
+  overflow: visible !important;
+}
+.sitehead--redesigned .navrow {
+  display: grid !important;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+}
+.sitehead--redesigned .topnav {
+  display: flex !important;
+  flex-wrap: nowrap;
+  justify-content: center;
+  gap: clamp(3px, .55vw, 9px);
+  min-width: 0;
+}
+.sitehead--redesigned .topnav > a {
+  min-width: 0;
+  padding-inline: clamp(5px, .65vw, 10px);
+  font-size: clamp(11px, .88vw, 13px);
+}
+.sitehead--redesigned .mobile-menu { display: none !important; }
+
+@media (max-width: 1180px) {
+  .sitehead--redesigned .navrow {
+    grid-template-columns: auto auto minmax(0, 1fr);
+    gap: 12px;
+    min-height: 72px;
+    padding-block: 10px;
+  }
+  .sitehead--redesigned .topnav { display: none !important; }
+  .sitehead--redesigned .mobile-menu {
+    display: block !important;
+    position: relative;
+    justify-self: start;
+    min-width: 0;
+  }
+  .sitehead--redesigned .mobile-menu > summary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 88px;
+    min-height: 44px;
+    padding: 9px 13px;
+    border: 1px solid #dce5ef;
+    border-radius: 9px;
+    background: #fff;
+    color: #243b53;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    list-style: none;
+  }
+  .sitehead--redesigned .mobile-menu > summary::-webkit-details-marker { display: none; }
+  .sitehead--redesigned .mobile-menu > summary::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    margin: -4px 0 0 2px;
+    border-right: 1.7px solid currentColor;
+    border-bottom: 1.7px solid currentColor;
+    transform: rotate(45deg);
+  }
+  .sitehead--redesigned .mobile-menu[open] > summary::after {
+    margin-top: 4px;
+    transform: rotate(225deg);
+  }
+  .sitehead--redesigned .mobile-menu > nav {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    z-index: 130;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    width: min(360px, calc(100vw - 32px));
+    max-height: min(70vh, 520px);
+    overflow-y: auto;
+    padding: 10px;
+    border: 1px solid #dce5ef;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 18px 44px rgba(18, 42, 68, .18);
+  }
+  .sitehead--redesigned .mobile-menu > nav > a {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    min-height: 44px;
+    padding: 9px 10px;
+    border-radius: 8px;
+    color: #263f59;
+    font-size: 13px;
+    font-weight: 650;
+    line-height: 1.3;
+    text-decoration: none;
+  }
+  .sitehead--redesigned .mobile-menu > nav > a:hover,
+  .sitehead--redesigned .mobile-menu > nav > a:focus-visible {
+    background: #eef5fc;
+    color: #155fa8;
+  }
+  .sitehead--redesigned .head-cta { justify-self: end; }
+}
+@media (max-width: 520px) {
+  .sitehead--redesigned .navrow {
+    grid-template-columns: auto auto minmax(0, 1fr);
+    gap: 8px;
+    width: calc(100% - 28px);
+  }
+  .sitehead--redesigned .logo-img { width: 44px; height: 38px; }
+  .sitehead--redesigned .mobile-menu > summary {
+    min-width: 76px;
+    min-height: 42px;
+    padding-inline: 9px;
+    font-size: 13px;
+  }
+  .sitehead--redesigned .head-cta {
+    min-height: 42px;
+    padding: 9px 10px;
+    font-size: 12px;
+  }
+  .sitehead--redesigned .mobile-menu > nav {
+    left: -52px;
+    width: min(340px, calc(100vw - 28px));
+  }
+}
+@media (max-width: 360px) {
+  .sitehead--redesigned .navrow { gap: 6px; }
+  .sitehead--redesigned .head-cta { padding-inline: 7px; font-size: 11px; }
+  .sitehead--redesigned .mobile-menu > nav { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sitehead--redesigned .mobile-menu > summary,
+  .sitehead--redesigned .mobile-menu > nav > a { transition: none !important; }
+}
