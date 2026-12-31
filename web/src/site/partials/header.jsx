@@ -13,7 +13,9 @@ export default function PHeader() {
           <a className="logo logo--icon" href="/" aria-label="Care Associate home">
             <img className="logo-img" src="/logo-icon.png" alt="Care Associate" width="64" height="44" />
           </a>
-          <nav className="topnav" aria-label="Main navigation">
+          <button className="navtoggle" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu"><svg className="icon" aria-hidden="true"><use href="#i-menu" /></svg></button>
+          <nav className="topnav" id="primary-nav" aria-label="Main navigation">
+            <button className="sm-close" type="button" aria-label="Close menu"><svg className="icon" aria-hidden="true"><use href="#i-close" /></svg></button>
             <a href="/">{"Home"}</a>
             <a href="/services/">{"Services"}</a>
             <a href="/hospital-network/">{"Patient Network"}</a>
