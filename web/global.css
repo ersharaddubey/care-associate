@@ -4746,6 +4746,13 @@ html body[data-public-shell="true"] .sitefoot {
     border-radius: 10px;
     background: #fff;
   }
+  .admin-data-table td,
+  .admin-data-table td:first-child,
+  .admin-data-table td:nth-child(2),
+  .admin-data-table td:nth-child(3),
+  .admin-data-table td:last-child {
+    min-width: 0;
+  }
   .admin-data-table td {
     display: flex;
     align-items: flex-start;
