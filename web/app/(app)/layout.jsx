@@ -4,6 +4,7 @@ import '../../polish.css';
 import '../../glass.css';
 import '../../src/admin-sidebar-match.css';
 import '../../src/workspace.css';
+import '../../components/workspace.css';
 import SiteBehaviour from '../../components/SiteBehaviour';
 
 export default function WorkspaceLayout({ children }) {

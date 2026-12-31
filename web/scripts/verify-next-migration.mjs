@@ -73,6 +73,13 @@ for (const sourcePath of linkSources) {
   }
 }
 
+const workspaceStyles = fs.readFileSync(path.join(root, 'components/workspace.css'), 'utf8');
+assert.match(fs.readFileSync(path.join(root, 'components/Shell.jsx'), 'utf8'), /import ['"]\.\/workspace\.css['"]/, 'Public shell must load the active workspace component styles');
+assert.match(fs.readFileSync(path.join(root, 'app/(app)/layout.jsx'), 'utf8'), /import ['"]\.\.\/\.\.\/components\/workspace\.css['"]/, 'App Router workspace layout must load the active workspace component styles');
+for (const selector of ['.ca-workspace', '.ca-sidebar', '.ca-main', '.ca-grid', '.ca-form', '.ca-auth-card']) {
+  assert.ok(workspaceStyles.includes(selector), 'Missing active workspace CSS selector: ' + selector);
+}
+
 const route = fs.readFileSync(path.join(root, 'app/(site)/[[...slug]]/page.jsx'), 'utf8');
 assert.match(route, /main=\{await nativeMain\(slug\)\}/, 'Public routes must render native JSX');
 assert.doesNotMatch(route, /page\.native/, 'Legacy generated-page bridge must not be required');
