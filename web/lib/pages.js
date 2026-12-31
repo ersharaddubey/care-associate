@@ -15,9 +15,9 @@ const records = files.map((file) => {
 const bySlug = new Map(records.map((page) => [page.slug, page]));
 const legal = new Set(['privacy-policy', 'terms', 'refund-cancellation']);
 
-export const siteSlugs = () => records.map(({ slug }) => slug).filter((slug) => slug !== '404' && slug !== 'dashboard');
+export const siteSlugs = () => records.map(({ slug }) => slug === 'home' ? '' : slug).filter((slug) => slug && slug !== '404' && slug !== 'dashboard').concat('');
 export const getPage = (slug) => {
-  const normalized = slug.replace(/\.html$/, '');
+  const normalized = (slug || 'home').replace(/\.html$/, '');
   const record = bySlug.get(normalized);
   if (!record || normalized === '404' || normalized === 'dashboard') return null;
   const canonicalPath = legal.has(normalized) ? `/${normalized}.html` : normalized === 'home' ? '/' : `/${normalized}/`;
