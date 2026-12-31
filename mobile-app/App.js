@@ -188,7 +188,7 @@ async function checkServerHealth() {
     const res = await fetch(API_URL + '/api/health', { method: 'GET' });
     if (!res.ok) return false;
     const data = await res.json().catch(() => ({}));
-    return data && (data.ok === true || data.status === 'ok' || data.mongo === 'up' || data.db === 'up' || true);
+    return !!data && (data.ok === true || data.status === 'ok' || data.mongo === 'up' || data.db === 'up');
   } catch (e) {
     return false;
   }
