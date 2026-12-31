@@ -1,3 +1,5 @@
+import config from '../../../site.config.json';
+
 export default function PFooter() {
   return (
     <footer className="sitefoot" role="contentinfo">
@@ -78,7 +80,18 @@ export default function PFooter() {
 
         <div className="ft-col ft-office ft-office-row">
           <b data-cms-key="office">Office address</b>
-          <ca-comment data-v={"CA:company"} />
+          <div className="footer-company" aria-label="Company details">
+            {(config.company?.addresses || []).map((address) => {
+              const line = [address.line1, address.line2, address.city, address.state, address.pincode, address.country].filter(Boolean).join(', ');
+              return line ? <p key={address.label || line}><b>{address.label || 'Office'}</b>{line}</p> : null;
+            })}
+            {config.company?.merchantLegalName && <p><b>Legal name</b>{config.company.merchantLegalName}</p>}
+            <p>
+              <b>Operated by</b>
+              {[config.company?.legalName, ...(config.company?.registrations || []).filter((r) => r.value !== config.company?.legalName).map((r) => `${r.label}: ${r.value}`)].filter(Boolean).join(' · ') || config.brandName}
+              <span className="ft-copy">© <span data-year /> {config.brandName}. All rights reserved.</span>
+            </p>
+          </div>
         </div>
 
         <p className="ft-emergency">
