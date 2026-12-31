@@ -1,6 +1,6 @@
 # Deploying (Vercel)
 
-One repo, two Vercel projects. Each project has its own **Root Directory** and its own `vercel.json`.
+The repository contains two independently deployed services. Each Vercel project must use its own **Root Directory** and configuration.
 
 | Project | Root Directory | Config | Build | Output |
 |---|---|---|---|---|
@@ -10,14 +10,20 @@ One repo, two Vercel projects. Each project has its own **Root Directory** and i
 Leave "Include source files outside of the Root Directory" at its default (on).
 
 ## Environment
-- Website: nothing required. The API URL is `apiUrl` in `web/site.config.json` (override with `NEXT_PUBLIC_API_URL`).
-- API: see `server/.env.example` / README.
+
+- Website: set `NEXT_PUBLIC_API_URL` only when the API URL differs from `apiUrl` in `web/site.config.json`.
+- API: see `server/.env.example` and the root README.
 
 ## Changing the API domain
-Update `apiUrl` in `web/site.config.json`, `expo.extra.apiUrl` in `mobile-app/app.json`, and the `connect-src` entry of the CSP in `web/vercel.json`.
 
-## Cut-over from the old layout (root `vercel.json`)
-1. Website project -> Settings -> General -> Root Directory = `client` (leave Build/Output overrides empty so `web/vercel.json` is used).
-2. API project -> Root Directory = `server`.
-3. Redeploy both and check `/`, `/dashboard/`, `/admin/` and `/api/health`.
-4. Then delete the root `vercel.json` (it is kept only so the old layout keeps working until step 1 is done).
+Update `apiUrl` in `web/site.config.json`, `expo.extra.apiUrl` in `mobile-app/app.json`, and the `connect-src` entry in `web/vercel.json`.
+
+## Deployment checks
+
+After deploying, verify:
+
+- Website: `/`, a public service page, `/dashboard/` and `/admin/`.
+- API: `/api/health`.
+- Website-to-API requests use the expected `NEXT_PUBLIC_API_URL` or the configured `site.config.json` default.
+
+The website is a native Next.js App Router application. Do not configure the old `client/` directory or the former HTML-renderer build commands.
