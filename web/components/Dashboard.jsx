@@ -1,11 +1,17 @@
 'use client';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
+import dynamic from 'next/dynamic';
 
-// src/main.jsx mounts itself into #root; load it only in the browser.
+// The app reads window/localStorage while loading, so it renders only in the browser.
+const App = dynamic(() => import('../src/main.jsx'), { ssr: false });
+
 export default function Dashboard() {
+  const [root, setRoot] = useState(null);
   useEffect(() => {
     if (location.pathname.startsWith('/admin')) document.documentElement.classList.add('is-admin');
-    import('../src/main.jsx');
+    setRoot(document.getElementById('root'));
   }, []);
-  return null;
+  // #root sits inside the shared header/footer markup, so the app is portalled into it.
+  return root ? createPortal(<App />, root) : null;
 }

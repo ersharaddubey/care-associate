@@ -1,6 +1,5 @@
 import {BookingExtras} from './parity.jsx';
 import React,{useEffect,useState} from 'react';
-import{createRoot}from'react-dom/client';
 import '../global.css';
 import './admin-sidebar-match.css';
 import '../glass.css';
@@ -81,4 +80,4 @@ return <div className={'appshell'+(user?'':' guest')+(adminRoute?' admin-workspa
 :page==='how'?<section className="card listing"><h2>How it works</h2>{['Choose the hospital task','Select hospital and preferred time','Review availability and price','Follow updates through your account'].map((x,i)=><article><b>0{i+1}</b><span>{x}</span></article>)}</section>
 :<FeaturePage page={page} user={user} api={(path,method='GET',body)=>api(path,method,body,token)} msg={msg} openFile={openPrivateFile} onUserChange={u=>{U(u);localStorage.setItem('ca_web_user',JSON.stringify(u))}}/>}
 </div>{toast&&<div className="toast" role="status">{toast}</div>}</div>}
-createRoot(document.getElementById('root')).render(<App/>);
+export default App;
