@@ -22,6 +22,10 @@ This is an audit plan and evidence register, not a claim that every item below i
 - [x] A previous web build generated 52/52 static pages; a previous backend regression run passed 91/91 tests. These are historical results, not verification of the latest commit.
 - [x] The product roadmap explicitly states that authenticated browser/device E2E checks require configured test accounts, MongoDB and external service credentials.
 
+## Confirmed website findings
+- [x] **Associate registration link selects the wrong role:** the public header links to `/dashboard/?auth=register&role=helper`, but the workspace registration initializer forced `role: 'patient'`. Fix and regression assertion are in PR #187; do not mark resolved until the updated CI run passes.
+- [x] **Public internal-link regression guard:** static root-relative links in all public page JSX files and shared header/footer are checked against the registered public page slugs by the migration verifier. Added and merged in PR #186; GitHub Actions web build and backend regression tests passed.
+
 ## P0 — Release blockers / safety / money / access
 - [ ] Verify Email OTP request, resend, expiry, attempt limits, verification and password reset end-to-end.
 - [ ] Verify registration/login/logout, token expiry, refresh/session restoration and role switching.
@@ -133,7 +137,9 @@ This is an audit plan and evidence register, not a claim that every item below i
 ## Audit execution log
 | Date | Area | Result | Evidence / follow-up |
 |---|---|---|---|
-| 2026-12-31 | Repository architecture and roadmap | Baseline captured; end-to-end audit not yet run | `docs/FULL_WEBSITE_AUDIT.md` |
+| 2026-12-31 | Repository architecture and roadmap | Baseline captured; end-to-end audit in progress | `docs/FULL_WEBSITE_AUDIT.md` |
+| 2026-12-31 | Public registration | Confirmed Associate CTA role override; fix and verifier assertion in PR #187 | `web/src/site/partials/header.jsx`, `web/components/Workspace.jsx` |
+| 2026-12-31 | Public link verification | Added static internal route link guard; PR #186 merged, web build and server regression checks passed | `web/scripts/verify-next-migration.mjs` |
 | 2026-12-31 | Public header/footer | All statically declared internal header/footer destinations match registered public routes; keyboard and real-browser interaction still pending | `web/src/site/partials/header.jsx`, `web/src/site/partials/footer.jsx`, `web/lib/pages.js` |
 | 2026-12-31 | Public route registry | 50 JSX page components present; navigation/footer routes cross-checked against registry. Full route response/smoke test pending | `web/src/site/pages/`, `web/lib/pages.js` |
 | 2026-12-31 | CI/build | Prior build/test green, latest-main verification pending | Previous PR #182 workflow; rerun on current main |
