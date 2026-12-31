@@ -33,7 +33,7 @@ fs.writeFileSync('generated/pages.json', JSON.stringify(pages));
 
 fs.rmSync('public', { recursive: true, force: true });
 fs.mkdirSync('public/.well-known', { recursive: true });
-for (const f of ['icon.svg', 'favicon.svg', 'logo-icon.png', 'og-image.png', 'robots.txt', 'sitemap.xml', 'global.css', 'site.js', 'theme-polish.css', 'menu.css', 'service.css', 'polish.css', 'footer-design.css', 'site-design.css', 'tailwind.css']) fs.copyFileSync(f, `public/${f}`);
+for (const f of ['icon.svg', 'favicon.svg', 'logo-icon.png', 'og-image.png', 'robots.txt', 'sitemap.xml', 'global.css', 'theme-polish.css', 'menu.css', 'service.css', 'polish.css', 'footer-design.css', 'site-design.css', 'tailwind.css']) fs.copyFileSync(f, `public/${f}`);
 fs.cpSync('assets', 'public/assets', { recursive: true });
 fs.copyFileSync('.well-known/assetlinks.json', 'public/.well-known/assetlinks.json');
 fs.copyFileSync('content.default.json', 'public/content.json');
