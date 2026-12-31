@@ -1,0 +1,53 @@
+/* Homepage polish: same blue theme, flat surfaces. Scoped to the homepage only. */
+body:has(.hero.home){--h-ink:#14233A;--h-blue:#1A66B8;--h-navy:#0F4C8A;--h-line:#DCE5F0;--h-mut:#5B6B80;background:#F3F7FC!important}
+body:has(.hero.home) .sitehead{background:#fff!important;box-shadow:none!important;border-bottom:1px solid var(--h-line)!important;backdrop-filter:none!important}
+body:has(.hero.home) .hero.home{background:var(--h-navy)!important;padding:56px 0!important}
+body:has(.hero.home) .hero.home::before,body:has(.hero.home) .hero.home::after{display:none}
+.hero.home .hero-solo{display:grid!important;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:center}
+.hero.home .hero-price{background:none!important;border:0!important;padding:0!important;box-shadow:none!important;backdrop-filter:none!important}
+.hero.home .hero-assurance a{display:inline!important;padding:0!important;margin:0!important;min-height:0!important;min-width:0!important;text-decoration:underline}
+.visit-card{background:#fff;color:var(--h-ink);border-radius:16px;padding:24px;font-variant-numeric:tabular-nums}
+.visit-card p,.visit-card ol{margin:0!important;color:var(--h-ink)!important}
+.visit-card .visit-meta{display:flex;justify-content:space-between;font-size:14px;color:var(--h-mut)!important}
+.visit-card .visit-fee{font-size:36px;font-weight:600;margin:8px 0 16px!important}
+.visit-fee small{font-size:14px;font-weight:400;color:var(--h-mut)}
+.visit-card ol{list-style:none;padding:0}
+.visit-card li{display:flex;gap:16px;padding:12px 0;border-top:1px dashed var(--h-line)}
+.visit-card li b{font-weight:600;color:var(--h-blue)}
+
+body:has(.hero.home) main .section{background:transparent!important;border:0!important;padding:48px 0!important}
+body:has(.hero.home) main .section.white{background:#fff!important}
+body:has(.hero.home) main :is(h1,h2,h3){font-weight:600!important;color:var(--h-ink)}
+body:has(.hero.home) .hero h1{color:#fff!important}
+body:has(.hero.home) main .eyebrow{text-transform:none!important;letter-spacing:0!important;font-weight:500!important}
+body:has(.hero.home) main :is(.detail-panel,article,details,.price-card,.calc){box-shadow:none!important;backdrop-filter:none!important;background:#fff!important;border:1px solid var(--h-line)!important;border-radius:12px!important}
+body:has(.hero.home) :is(.btn,.navcta){border-radius:8px!important;box-shadow:none!important;background:var(--h-blue)!important;color:#fff!important;font-weight:500!important;transform:none!important}
+body:has(.hero.home) :is(.btn,.navcta):hover{background:var(--h-navy)!important}
+body:has(.hero.home) .hero .btn{background:#fff!important;color:var(--h-navy)!important}
+body:has(.hero.home) :is(.hero .btn.secondary,.cta .btn.secondary){background:transparent!important;color:#fff!important;border:1px solid #ffffff80!important}
+body:has(.hero.home) .cta{background:var(--h-navy)!important;box-shadow:none!important;padding:32px!important;border-radius:16px!important}
+body:has(.hero.home) .cta :is(h2,p){color:#fff!important}
+body:has(.hero.home) footer{background:#082f66!important}
+
+@media(min-width:1101px){
+ body:has(.hero.home) .sitehead .navrow{width:min(1248px,calc(100% - 32px))!important;max-width:none!important;gap:12px!important}
+ body:has(.hero.home) .topnav{gap:4px!important}
+ body:has(.hero.home) .topnav a{padding-left:6px!important;padding-right:6px!important;font-size:13px!important;font-weight:500!important}
+ body:has(.hero.home) .head-cta{padding:10px 16px!important;min-width:0!important;white-space:nowrap}
+}
+@media(max-width:800px){.hero.home .hero-solo{grid-template-columns:1fr;gap:24px}body:has(.hero.home) .hero.home{padding:32px 0!important}}
+body:has(.hero.home) .hero.home .visit-card :is(p,li,span,small){color:var(--h-ink)!important;font-size:16px}
+body:has(.hero.home) .hero.home .visit-card :is(.visit-meta span,small){color:var(--h-mut)!important;font-size:14px}
+body:has(.hero.home) .hero.home .visit-card .visit-fee{font-size:36px}
+body:has(.hero.home) .hero.home .visit-card li b{color:var(--h-blue)!important}
+.hero.home .hero-assurance{margin-top:16px!important;font-size:14px!important}
+.hero.home .hero-assurance a{font-size:14px!important}
+/* Services: compact rows instead of a wall of tall cards */
+#home-care .svc-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))!important;gap:12px!important}
+#home-care .svc-card{display:grid!important;grid-template-columns:88px minmax(0,1fr);align-items:start;gap:12px;padding:12px!important;background:#fff!important;border:1px solid var(--h-line)!important;border-radius:12px!important;box-shadow:none!important;transform:none!important}
+#home-care .svc-card img{width:88px!important;height:88px!important;min-height:0!important;aspect-ratio:1;object-fit:cover;border-radius:8px;margin:0!important}
+#home-care .svc-card div{padding:0!important}
+#home-care .svc-card h3{font-size:16px!important;margin:0 0 4px!important}
+#home-care .svc-card p{font-size:14px!important;margin:0!important}
+body:has(.hero.home) .cta .btn{background:#fff!important;color:var(--h-navy)!important}
+body:has(.hero.home) .cta .btn.secondary{background:transparent!important;color:#fff!important}
