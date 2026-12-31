@@ -4697,3 +4697,12 @@ html body[data-public-shell="true"] main {
 html body[data-public-shell="true"] .sitefoot {
   align-self: stretch;
 }
+
+/* Preserve explicitly centered section introductions after global left-alignment rules. */
+html body[data-public-shell="true"] main :is(.section-head.center, .intro.center) {
+  margin-inline: auto;
+  text-align: center;
+}
+html body[data-public-shell="true"] main :is(.section-head.center, .intro.center) p {
+  text-align: center;
+}
