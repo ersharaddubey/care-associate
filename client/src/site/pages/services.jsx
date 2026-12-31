@@ -542,42 +542,42 @@ export default function PServices() {
           <div className="section-head">
             <span className="eyebrow">Qualified healthcare partners</span>
             <h2>Professional home healthcare</h2>
-            <p>Book nursing, doctor visits, diagnostics, vaccination and rehabilitation through appropriately qualified and authorised healthcare partners. Availability and provider credentials are confirmed before a service is accepted.</p>
+            <p>Request a callback for nursing, doctor visits, diagnostics, vaccination and rehabilitation through appropriately qualified and authorised healthcare partners. Availability and provider credentials are confirmed before a service is accepted.</p>
           </div>
           <div className="section-head" style={{marginTop:'24px'}}><h3>Home nursing & clinical care</h3></div>
           <div className="svc-list">
-            <article className="svc-card"><div><h3>Home Nursing Visit</h3><p>Qualified nurse visits for clinician-directed care plans.</p></div><a className="btn" href="/dashboard/?next=book&service=home-nursing">Book service</a></article>
-            <article className="svc-card"><div><h3>Post-Surgery Nursing Care</h3><p>Qualified nursing support after surgery, based on the treating clinician’s instructions.</p></div><a className="btn" href="/dashboard/?next=book&service=post-surgery-nursing">Book service</a></article>
-            <article className="svc-card"><div><h3>Wound Dressing at Home</h3><p>Wound assessment and dressing by an appropriately qualified professional.</p></div><a className="btn" href="/dashboard/?next=book&service=wound-dressing">Book service</a></article>
-            <article className="svc-card"><div><h3>Injection at Home</h3><p>Prescribed injections administered by an appropriately qualified professional.</p></div><a className="btn" href="/dashboard/?next=book&service=injection-at-home">Book service</a></article>
-            <article className="svc-card"><div><h3>Catheter Care at Home</h3><p>Catheter-related care by a qualified professional, as clinically directed.</p></div><a className="btn" href="/dashboard/?next=book&service=catheter-care">Book service</a></article>
-            <article className="svc-card"><div><h3>Vital Signs Monitoring</h3><p>Blood pressure, pulse, temperature and other observations by trained staff.</p></div><a className="btn" href="/dashboard/?next=book&service=vitals-monitoring">Book service</a></article>
+            <article className="svc-card"><div><h3>Home Nursing Visit</h3><p>Qualified nurse visits for clinician-directed care plans.</p></div><a className="btn" href="/contact/">Request callback</a></article>
+            <article className="svc-card"><div><h3>Post-Surgery Nursing Care</h3><p>Qualified nursing support after surgery, based on the treating clinician’s instructions.</p></div><a className="btn" href="/contact/">Request callback</a></article>
+            <article className="svc-card"><div><h3>Wound Dressing at Home</h3><p>Wound assessment and dressing by an appropriately qualified professional.</p></div><a className="btn" href="/contact/">Request callback</a></article>
+            <article className="svc-card"><div><h3>Injection at Home</h3><p>Prescribed injections administered by an appropriately qualified professional.</p></div><a className="btn" href="/contact/">Request callback</a></article>
+            <article className="svc-card"><div><h3>Catheter Care at Home</h3><p>Catheter-related care by a qualified professional, as clinically directed.</p></div><a className="btn" href="/contact/">Request callback</a></article>
+            <article className="svc-card"><div><h3>Vital Signs Monitoring</h3><p>Blood pressure, pulse, temperature and other observations by trained staff.</p></div><a className="btn" href="/contact/">Request callback</a></article>
           </div>
           <div className="section-head" style={{marginTop:'24px'}}><h3>Doctor & consultation services</h3></div>
           <div className="svc-list">
-            <article className="svc-card"><div><h3>Doctor Home Visit</h3><p>Request a home consultation from a verified registered medical practitioner.</p></div><a className="btn" href="/dashboard/?next=book&service=doctor-home-visit">Book service</a></article>
-            <article className="svc-card"><div><h3>Specialist Home Visit</h3><p>Coordinate a home visit with an appropriate medical specialist.</p></div><a className="btn" href="/dashboard/?next=book&service=specialist-home-visit">Book service</a></article>
-            <article className="svc-card"><div><h3>Video Consultation Coordination</h3><p>Help arrange a teleconsultation with a verified healthcare professional.</p></div><a className="btn" href="/dashboard/?next=book&service=video-consult">Book service</a></article>
-            <article className="svc-card"><div><h3>Follow-up Consultation Booking</h3><p>Arrange a follow-up consultation with the treating clinic or doctor.</p></div><a className="btn" href="/dashboard/?next=book&service=followup-consult">Book service</a></article>
+            <article className="svc-card"><div><h3>Doctor Home Visit</h3><p>Request a home consultation from a verified registered medical practitioner.</p></div><a className="btn" href="/contact/">Request callback</a></article>
+            <article className="svc-card"><div><h3>Specialist Home Visit</h3><p>Coordinate a home visit with an appropriate medical specialist.</p></div><a className="btn" href="/contact/">Request callback</a></article>
+            <article className="svc-card"><div><h3>Video Consultation Coordination</h3><p>Help arrange a teleconsultation with a verified healthcare professional.</p></div><a className="btn" href="/contact/">Request callback</a></article>
+            <article className="svc-card"><div><h3>Follow-up Consultation Booking</h3><p>Arrange a follow-up consultation with the treating clinic or doctor.</p></div><a className="btn" href="/contact/">Request callback</a></article>
           </div>
           <div className="section-head" style={{marginTop:'24px'}}><h3>Home diagnostics</h3></div>
           <div className="svc-list">
-            <article className="svc-card"><div><h3>ECG at Home</h3><p>Home ECG appointment with a qualified technician and authorised diagnostic partner.</p></div><a className="btn" href="/dashboard/?next=book&service=ecg-home">Book service</a></article>
-            <article className="svc-card"><div><h3>Home Health Checkup</h3><p>Book a home health checkup through an authorised diagnostic provider.</p></div><a className="btn" href="/dashboard/?next=book&service=home-health-checkup">Book service</a></article>
-            <article className="svc-card"><div><h3>Diagnostic Test Packages</h3><p>Coordinate clinician-recommended diagnostic packages through partner labs.</p></div><a className="btn" href="/dashboard/?next=book&service=diagnostic-packages">Book service</a></article>
+            <article className="svc-card"><div><h3>ECG at Home</h3><p>Home ECG appointment with a qualified technician and authorised diagnostic partner.</p></div><a className="btn" href="/contact/">Request callback</a></article>
+            <article className="svc-card"><div><h3>Home Health Checkup</h3><p>Book a home health checkup through an authorised diagnostic provider.</p></div><a className="btn" href="/contact/">Request callback</a></article>
+            <article className="svc-card"><div><h3>Diagnostic Test Packages</h3><p>Coordinate clinician-recommended diagnostic packages through partner labs.</p></div><a className="btn" href="/contact/">Request callback</a></article>
           </div>
           <div className="section-head" style={{marginTop:'24px'}}><h3>Vaccination services</h3></div>
           <div className="svc-list">
-            <article className="svc-card"><div><h3>Home Vaccination</h3><p>Arrange vaccination at home through an authorised provider, subject to eligibility and availability.</p></div><a className="btn" href="/dashboard/?next=book&service=home-vaccination">Book service</a></article>
-            <article className="svc-card"><div><h3>Senior Citizen Vaccination</h3><p>Coordinate age-appropriate vaccination through an authorised provider.</p></div><a className="btn" href="/dashboard/?next=book&service=senior-vaccination">Book service</a></article>
-            <article className="svc-card"><div><h3>Child Vaccination Coordination</h3><p>Coordinate child vaccination appointments with an authorised provider and documented schedule.</p></div><a className="btn" href="/dashboard/?next=book&service=child-vaccination">Book service</a></article>
+            <article className="svc-card"><div><h3>Home Vaccination</h3><p>Arrange vaccination at home through an authorised provider, subject to eligibility and availability.</p></div><a className="btn" href="/contact/">Request callback</a></article>
+            <article className="svc-card"><div><h3>Senior Citizen Vaccination</h3><p>Coordinate age-appropriate vaccination through an authorised provider.</p></div><a className="btn" href="/contact/">Request callback</a></article>
+            <article className="svc-card"><div><h3>Child Vaccination Coordination</h3><p>Coordinate child vaccination appointments with an authorised provider and documented schedule.</p></div><a className="btn" href="/contact/">Request callback</a></article>
           </div>
           <div className="section-head" style={{marginTop:'24px'}}><h3>Rehabilitation & therapy</h3></div>
           <div className="svc-list">
-            <article className="svc-card"><div><h3>Occupational Therapy at Home</h3><p>Home occupational therapy sessions with a qualified therapist.</p></div><a className="btn" href="/dashboard/?next=book&service=occupational-therapy">Book service</a></article>
-            <article className="svc-card"><div><h3>Speech Therapy at Home</h3><p>Home speech and language therapy sessions with a qualified therapist.</p></div><a className="btn" href="/dashboard/?next=book&service=speech-therapy">Book service</a></article>
-            <article className="svc-card"><div><h3>Post-Stroke Rehabilitation</h3><p>Coordinate rehabilitation sessions with appropriately qualified professionals.</p></div><a className="btn" href="/dashboard/?next=book&service=stroke-rehab">Book service</a></article>
-            <article className="svc-card"><div><h3>Mobility Rehabilitation</h3><p>Home mobility and functional rehabilitation with a qualified professional.</p></div><a className="btn" href="/dashboard/?next=book&service=mobility-rehab">Book service</a></article>
+            <article className="svc-card"><div><h3>Occupational Therapy at Home</h3><p>Home occupational therapy sessions with a qualified therapist.</p></div><a className="btn" href="/contact/">Request callback</a></article>
+            <article className="svc-card"><div><h3>Speech Therapy at Home</h3><p>Home speech and language therapy sessions with a qualified therapist.</p></div><a className="btn" href="/contact/">Request callback</a></article>
+            <article className="svc-card"><div><h3>Post-Stroke Rehabilitation</h3><p>Coordinate rehabilitation sessions with appropriately qualified professionals.</p></div><a className="btn" href="/contact/">Request callback</a></article>
+            <article className="svc-card"><div><h3>Mobility Rehabilitation</h3><p>Home mobility and functional rehabilitation with a qualified professional.</p></div><a className="btn" href="/contact/">Request callback</a></article>
           </div>
           <p className="appnotice">Clinical services are delivered only by verified, appropriately qualified professionals and authorised partners. CareAssociate does not diagnose, prescribe or replace emergency care. Provider availability and any additional clinical charges must be confirmed before service delivery.</p>
         </div>

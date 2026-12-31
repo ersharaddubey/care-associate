@@ -87,7 +87,8 @@ const SERVICES = [
 ];
 const svcOf = (id) => SERVICES.find((x) => x.id === id) || SERVICES[SERVICES.length - 1];
 // Same rate card as the website and server/pricing.js. Checkout is always priced by the server.
-const priceTag = (id) => id === 'token' ? '₹500 flat' : id === 'queue' ? '₹1,500 / 8 hrs' : 'From ₹500';
+const CALLBACK_ONLY = new Set(['home-nursing','post-surgery-nursing','wound-dressing','injection-at-home','catheter-care','vitals-monitoring','doctor-home-visit','specialist-home-visit','video-consult','followup-consult','ecg-home','home-health-checkup','diagnostic-packages','home-vaccination','senior-vaccination','child-vaccination','occupational-therapy','speech-therapy','stroke-rehab','mobility-rehab']);
+const priceTag = (id) => CALLBACK_ONLY.has(id) ? 'On callback' : id === 'token' ? '₹500 flat' : id === 'queue' ? '₹1,500 / 8 hrs' : 'From ₹500';
 const priceLine = (id) => {
   if (id === 'token') return '₹500 flat per booking. No hourly duration.';
   if (id === 'queue') return '₹1,500 for the first 8-hour shift, then ₹250 per additional hour.';

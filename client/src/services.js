@@ -55,7 +55,9 @@ export const LABELS = {
   'stroke-rehab': 'Post-Stroke Rehabilitation',
   'mobility-rehab': 'Mobility Rehabilitation',
 };
-export const SERVICES = Object.values(LABELS);
+// Clinical / partner services: callback only, never bookable or payable online
+export const CALLBACK_ONLY = new Set(['home-nursing','post-surgery-nursing','wound-dressing','injection-at-home','catheter-care','vitals-monitoring','doctor-home-visit','specialist-home-visit','video-consult','followup-consult','ecg-home','home-health-checkup','diagnostic-packages','home-vaccination','senior-vaccination','child-vaccination','occupational-therapy','speech-therapy','stroke-rehab','mobility-rehab']);
+export const SERVICES = Object.keys(LABELS).filter((id) => !CALLBACK_ONLY.has(id)).map((id) => LABELS[id]);
 export const serviceId = (label) => Object.keys(LABELS).find((id) => LABELS[id] === label) || 'other';
 // Services delivered at the patient's home: the booking asks for an address instead of a hospital
 export const HOME_SERVICES = new Set(['bedside','home-setup','relief','tiffin','laundry','equipment','home-diagnostics','elder-companion','digitization','followup','refill','physio','home-nursing','post-surgery-nursing','wound-dressing','injection-at-home','catheter-care','vitals-monitoring','doctor-home-visit','specialist-home-visit','video-consult','followup-consult','ecg-home','home-health-checkup','diagnostic-packages','home-vaccination','senior-vaccination','child-vaccination','occupational-therapy','speech-therapy','stroke-rehab','mobility-rehab'].map((id) => LABELS[id]));

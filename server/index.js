@@ -196,6 +196,8 @@ app.use((err, req, res, next) => {
 const imgType = (b) => (b[0] === 0xff && b[1] === 0xd8 ? 'image/jpeg' : b[0] === 0x89 && b[1] === 0x50 ? 'image/png' : null);
 const UPI_RE = /^[a-zA-Z0-9.\-_]{2,256}@[a-zA-Z]{2,64}$/;
 const SERVICES = new Set(["queue","token","report","accompany","appointment","registration","diagnostics","medicine","pharmacy","admission","insurance","billing","records","attendant","food","transport","wheelchair","discharge","other","bedside","home-shift","home-setup","relief","tiffin","laundry","equipment","home-diagnostics","elder-companion","digitization","followup","refill","physio","travel","donor","home-nursing","post-surgery-nursing","wound-dressing","injection-at-home","catheter-care","vitals-monitoring","doctor-home-visit","specialist-home-visit","video-consult","followup-consult","ecg-home","home-health-checkup","diagnostic-packages","home-vaccination","senior-vaccination","child-vaccination","occupational-therapy","speech-therapy","stroke-rehab","mobility-rehab"]);
+// Need a verified qualified partner: no online booking or payment until partner matching exists
+const CALLBACK_ONLY = new Set(['home-nursing','post-surgery-nursing','wound-dressing','injection-at-home','catheter-care','vitals-monitoring','doctor-home-visit','specialist-home-visit','video-consult','followup-consult','ecg-home','home-health-checkup','diagnostic-packages','home-vaccination','senior-vaccination','child-vaccination','occupational-therapy','speech-therapy','stroke-rehab','mobility-rehab']);
 const MAX_BOOKING_HOURS = 240;
 const cleanText = (value, max) => String(value || '').trim().slice(0, max);
 
@@ -748,6 +750,7 @@ app.post('/api/bookings/create-payment', auth('patient'), wrap(async (req, res) 
   if(req.body.familyProfileId&&!familyProfile)throw new Error('Selected family profile was not found');
   if(req.body.familyProfileId&&req.body.familyConsent!==true)throw new Error('Confirm permission to book for this family member');
   if(!SERVICES.has(service)||!hospital||!city)throw new Error('Choose a valid service, hospital and city');
+  if(CALLBACK_ONLY.has(service))throw new Error('This service needs a qualified partner. Please call +91 89220 96699 to request a callback. No payment has been taken.');
   if(bookingType==='token'&&service!=='token')throw new Error('Token booking must be selected as a separate service');
   if(service==='token'&&bookingType!=='token')throw new Error('Token booking is a flat ₹500 booking, not an hourly service');
   if(service==='queue'&&bookingType!=='hourly')throw new Error('Queue assistance must use a scheduled shift. Choose Token booking for a flat-fee token request');
