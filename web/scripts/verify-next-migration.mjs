@@ -61,14 +61,14 @@ const linkSources = [
   path.join(root, 'src/site/partials/footer.jsx'),
 ];
 const ignoredRoutePrefixes = ['/dashboard', '/admin', '/api'];
-const assetPath = /\\.(?:avif|css|gif|ico|jpe?g|js|json|pdf|png|svg|webp|woff2?)$/i;
+const assetPath = /\.(?:avif|css|gif|ico|jpe?g|js|json|pdf|png|svg|webp|woff2?)$/i;
 for (const sourcePath of linkSources) {
   const source = fs.readFileSync(sourcePath, 'utf8');
-  const hrefPattern = /\\bhref\\s*=\\s*(?:["'](\\/[^"'?#]*)["']|\\{["'](\\/[^"'?#]*)["']\\})/g;
+  const hrefPattern = /\bhref\s*=\s*(?:["'](\/[^"'?#]*)["']|\{["'](\/[^"'?#]*)["']\})/g;
   for (const match of source.matchAll(hrefPattern)) {
     const href = match[1] || match[2];
     if (href === '/' || assetPath.test(href) || ignoredRoutePrefixes.some((prefix) => href === prefix || href.startsWith(prefix + '/'))) continue;
-    const slug = href.replace(/^\\//, '').replace(/\\/$/, '').replace(/\\.html$/, '');
+    const slug = href.replace(/^\//, '').replace(/\/$/, '').replace(/\.html$/, '');
     assert.ok(publicSlugs.has(slug), 'Broken internal public link in ' + path.relative(root, sourcePath) + ': ' + href);
   }
 }
