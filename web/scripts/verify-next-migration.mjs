@@ -60,8 +60,13 @@ const pageRegistry = fs.readFileSync(path.join(root, 'lib/pages.js'), 'utf8');
 assert.ok(pageRegistry.includes("slug + '.html'"), 'Legal .html URLs must remain statically generated');
 
 const shell = fs.readFileSync(path.join(root, 'components/Shell.jsx'), 'utf8');
-assert.match(shell, /\['tailwind', 'polish'\]/, 'Public shell should only link stylesheets not already bundled into Tailwind');
+assert.match(shell, /import ['"]\.\.\/tailwind\.src\.css['"]/, 'Public shell must load the generated Tailwind source stylesheet through Next.js');
+assert.match(shell, /import ['"]\.\.\/polish\.css['"]/, 'Public shell must load the site polish stylesheet through Next.js');
+assert.doesNotMatch(shell, /href=\{`\/\$\{n\}\.css`\}/, 'Public shell must not reference missing static CSS files');
 assert.doesNotMatch(shell, /footer-design|site-design/, 'Footer and site design CSS are already bundled by Tailwind');
+const workspaceLayout = fs.readFileSync(path.join(root, 'app/(app)/layout.jsx'), 'utf8');
+assert.match(workspaceLayout, /import ['"]\.\.\/\.\.\/tailwind\.src\.css['"]/, 'Workspace layout must load Tailwind CSS through Next.js');
+assert.match(workspaceLayout, /import ['"]\.\.\/\.\.\/polish\.css['"]/, 'Workspace layout must load polish CSS through Next.js');
 const tailwind = fs.readFileSync(path.join(root, 'tailwind.src.css'), 'utf8');
 assert.doesNotMatch(tailwind, /@import "\.\/glass\.css"/, 'Glass CSS is imported by App Router layouts and must not be bundled twice');
 
