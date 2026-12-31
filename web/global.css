@@ -3466,3 +3466,78 @@ html body[data-public-shell="true"] :is(main, .section, .wrap, .hero, .panel, .c
   min-width: 0;
   max-width: 100%;
 }
+
+/* --------------------------------------------------------------------------
+   CARE ASSOCIATE — shared website action system
+   One geometry and interaction language for public, auth and workspace UI.
+   -------------------------------------------------------------------------- */
+:where(body) :is(.btn,.navcta,.primary,.secondary,button[type="submit"],button.action,.button-link) {
+  box-sizing: border-box;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 10px 18px;
+  border: 1px solid #155b9c;
+  border-radius: 10px;
+  background: #1768b2;
+  color: #fff;
+  font: 650 14px/1.25 var(--font-body, Inter, system-ui, sans-serif);
+  text-decoration: none;
+  box-shadow: 0 2px 5px rgba(15, 76, 138, .10);
+  cursor: pointer;
+  transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease, color .18s ease;
+}
+:where(body) :is(.btn,.navcta,.primary,button[type="submit"],button.action,.button-link):hover:not(:disabled) {
+  background: #0f4c8a;
+  border-color: #0f4c8a;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(15, 76, 138, .16);
+  transform: none;
+}
+:where(body) :is(.btn,.navcta,.primary,button[type="submit"],button.action,.button-link):focus-visible {
+  outline: 3px solid rgba(43, 125, 224, .32);
+  outline-offset: 2px;
+}
+:where(body) :is(.btn,.navcta,.primary,button[type="submit"],button.action,.button-link):disabled,
+:where(body) :is(.btn,.navcta,.primary,button[type="submit"],button.action,.button-link)[aria-disabled="true"] {
+  opacity: .55;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+:where(body) :is(.btn.secondary,.btn.light,.btn.ghost,.secondary,button.secondary,.button-link.secondary) {
+  background: #fff;
+  color: #155b9c;
+  border-color: #c8d9e9;
+  box-shadow: none;
+}
+:where(body) :is(.btn.secondary,.btn.light,.btn.ghost,.secondary,button.secondary,.button-link.secondary):hover:not(:disabled) {
+  background: #edf5fc;
+  color: #0f4c8a;
+  border-color: #8fb5d8;
+  box-shadow: none;
+}
+:where(body) :is(.btn.danger,.btn.dangerous,.danger,button.danger,.button-link.danger) {
+  background: #b42318;
+  border-color: #b42318;
+  color: #fff;
+}
+:where(body) :is(.btn.danger,.btn.dangerous,.danger,button.danger,.button-link.danger):hover:not(:disabled) {
+  background: #912018;
+  border-color: #912018;
+}
+:where(body) :is(.btn,.navcta,.primary,.secondary,button[type="submit"],button.action,.button-link) > .icon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+}
+:where(body) button:not(.unstyled):not(.slider-btn):not(.slider-pause):not(.icon-button):not(.nav):not(.tab):not(.chip):not(.cms-tab):not(.cms-page-tab) {
+  border-radius: 10px;
+}
+@media (max-width: 640px) {
+  :where(body) :is(.btn,.navcta,.primary,.secondary,button[type="submit"],button.action,.button-link) {
+    min-height: 44px;
+    padding: 10px 14px;
+  }
+}
