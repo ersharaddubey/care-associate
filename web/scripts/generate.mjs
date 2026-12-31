@@ -17,6 +17,8 @@ for (const [slug, file] of Object.entries(files)) {
   const attr = (s, a = 'content') => decode(dom.querySelector(s)?.getAttribute(a)) ?? null;
   const body = dom.querySelector('body');
   const jsonLd = dom.querySelector('script[type="application/ld+json"]')?.text ?? null;
+  // The ambulance button and dialog are rendered by components/Emergency.jsx.
+  body.querySelectorAll('.ambulance-fab, #emergency').forEach((n) => n.remove());
   body.querySelectorAll('script').forEach((s) => s.remove());
   pages[slug] = {
     title: decode(dom.querySelector('title').text),

@@ -135,43 +135,6 @@
         proof.hidden = false;
       }).catch(() => { /* no data: the section simply stays hidden */ });
     }
-    // Ambulance: one sticky button opens the request dialog on every page
-    const emergency = document.getElementById('emergency');
-    if (emergency && typeof emergency.showModal === 'function') {
-      const openEmergency = () => { if (!emergency.open) emergency.showModal(); };
-      document.querySelectorAll('[data-open-emergency]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); openEmergency(); }));
-      document.querySelectorAll('[data-close-emergency]').forEach((b) => b.addEventListener('click', () => emergency.close()));
-      emergency.addEventListener('click', (e) => { if (e.target === emergency) emergency.close(); });
-      if (location.hash === '#emergency') openEmergency();
-      window.addEventListener('hashchange', () => { if (location.hash === '#emergency') openEmergency(); });
-      emergency.addEventListener('close', () => { if (location.hash === '#emergency') history.replaceState(null, '', location.pathname + location.search); });
-    } else if (emergency) {
-      document.querySelectorAll('[data-open-emergency]').forEach((b) => b.setAttribute('href', 'tel:+918922096699'));
-    }
-    const guestForm = document.getElementById('guest-emergency-form');
-    if (guestForm) {
-      guestForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const msg = document.getElementById('guest-emergency-msg');
-        const submit = guestForm.querySelector('button[type="submit"]');
-        const fd = new FormData(guestForm);
-        const v = (k) => String(fd.get(k) || '').trim();
-        const body = { requestType: 'ambulance', patientName: v('patientName') || 'Not given', contactPhone: v('contactPhone'), city: v('city') || 'Not given', pickupAddress: v('pickupAddress'), dropAddress: v('dropAddress') || 'Not given', hospital: v('hospital') || 'Hospital / destination', details: v('details') || 'Ambulance needed — please call back' };
-        msg.textContent = 'Sending…';
-        if (submit) submit.disabled = true;
-        try {
-          const res = await fetch(apiBase + '/api/emergency/request-guest', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-          const data = await res.json().catch(() => ({}));
-          if (!res.ok) throw new Error(data.error || data.message || ('Request failed (' + res.status + ')'));
-          msg.textContent = data.notice || 'Request sent. Typical admin callback: 5–15 min. Keep your phone free.';
-          guestForm.reset();
-        } catch (err) {
-          msg.textContent = (err && err.message) || 'Could not send request. Please call us.';
-        } finally {
-          if (submit) submit.disabled = false;
-        }
-      });
-    }
     // "Request your hospital" form
     const hrForm = document.getElementById('hospitalRequestForm');
     if (hrForm) {
