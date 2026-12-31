@@ -5,6 +5,7 @@ import '../global.css';
 import './admin-sidebar-match.css';
 import '../glass.css';
 import './dashboard.css';
+import './polish.css';
 import FeaturePage from './feature-pages.jsx';
 import {KycPicker,uploadKyc} from './kyc.jsx';
 import {ReferralCentre,ReferralPayouts} from './referrals.jsx';
