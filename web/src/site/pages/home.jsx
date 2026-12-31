@@ -16,6 +16,7 @@ export default function PHome() {
           <h1>
             {"Your hospital visit, with a helping hand."}
           </h1>
+          <img className="home-context-image" src="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&q=80&w=1100" alt="Healthcare professional assisting a patient in a hospital" width="1100" height="560" fetchPriority="high" />
           <p className="hero-price">
             {"Token booking ₹500 flat · Queue assistance ₹1,500 / 8 hours + ₹250 per extra hour · Other services from ₹500"}
           </p>
@@ -68,6 +69,7 @@ export default function PHome() {
             <span data-reveal-word aria-hidden="true">hospital</span>
             <span data-reveal-word aria-hidden="true">tasks.</span>
           </h2>
+          <img className="section-context-image" src="https://images.unsplash.com/photo-1631815590058-860e4f83c1e8?auto=format&fit=crop&q=75&w=1100" alt="Healthcare professional preparing diagnostic samples" width="1100" height="520" loading="lazy" />
         </div>
       </section>
       {" "}
@@ -273,6 +275,7 @@ export default function PHome() {
           <div>
             <h2>{"Get the Care Associate app"}</h2>
             <p>{"Book help, follow your booking and apply to work as a Care Associate from your Android phone. Scan the QR code or use the button."}</p>
+            <img className="section-context-image app-context-image" src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&q=75&w=900" alt="Healthcare professional discussing care with a patient" width="900" height="480" loading="lazy" />
             <a className="btn" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">{"Download the app"}</a>
           </div>
           <div className="lottie-stack">
@@ -288,6 +291,7 @@ export default function PHome() {
             <span className="eyebrow">{"Service availability"}</span>
             <h2>{"Find a covered hospital"}</h2>
             <p>{"Pick your city to see hospitals currently covered by verified Care Associates."}</p>
+            <img className="section-context-image" src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=75&w=1100" alt="Modern hospital reception and patient services area" width="1100" height="520" loading="lazy" />
           </div>
           <div className="hospitals-pulse">
             <LottieAnim name="fav" className="lottie-anim--fav" aria-hidden="true" />
@@ -319,6 +323,7 @@ export default function PHome() {
           <div className="section-head">
             <h2>{"Safe and accountable"}</h2>
             <p>{"Non-clinical hospital assistance with clear limits. Clinical care stays with hospital staff and licensed providers."}</p>
+            <img className="section-context-image" src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&q=75&w=1100" alt="Healthcare team working together in a clinical setting" width="1100" height="520" loading="lazy" />
           </div>
           <div className="actions">
             <a className="btn" href="/dashboard/?next=book">{"Book assistance"}</a>
