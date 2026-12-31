@@ -34,3 +34,13 @@ Donate / rewards / referrals / foundation / community-support / features pages (
 - Workflows: `mobile-app-check.yml` was merged into `mobile-check.yml`; server tests run only in `server-check.yml`.
 
 > Dec 2026: the `_deferred` templates, `partials/features.html`, the sponsor popup and the dashboard Rewards/Referrals/Donate pages were deleted. Restore them from git history if those features return.
+
+## Current web architecture (31 Dec 2026)
+
+The website in `web/` is a Next.js App Router application. Public page content is authored in `web/src/site/pages/*.jsx`; the shared Header and Footer are native JSX components in `web/src/site/partials/`. Page metadata is read from each page component's `ca-comment` metadata declarations by `web/lib/pages.js`.
+
+The old HTML page renderer (`web/tools/render-pages.mjs`), static JSX-to-template bridge (`web/tools/jsx-templates.mjs`), and `web/templates/` shell were removed. `web/scripts/generate.mjs` now generates Tailwind CSS, CMS defaults and public static assets only. CMS defaults are generated from JSX by `web/tools/generate-cms-content.mjs`; the dashboard CMS editor continues to fetch and save content through the existing API.
+
+The duplicate `web/src/services.js` and unused `web/src/polish.css` were removed after the web imports were audited. Keep `web/lib/services.js`, which is the active shared service catalogue, and keep the remaining CSS files while they are imported by the public/workspace layouts.
+
+SEO/sitemap expansion is not part of this migration task. The build includes a structural migration check; it does not replace authenticated end-to-end tests of payment, OTP, KYC, admin or payout workflows.
