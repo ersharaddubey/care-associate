@@ -65,13 +65,13 @@ Use a physical Android device or emulator. The deployed API URL is set via `expo
 
 ## Dashboard navigation (current)
 
-The website dashboard shows only the core pages while booking is being stabilised:
+The website dashboard and admin console are rendered by the Next.js App Router using the shared workspace and role-specific feature modules:
 
 - **Patients:** Overview, Book assistance, My bookings, Profile.
 - **Care Associates:** Overview, Available jobs, My jobs, Earnings, Profile.
 - **Admins:** the admin tools (website content, bookings, approvals, users, finance, emergency, support, ...).
 
-Any other dashboard route redirects to Overview. Navigation is defined in `navFor()` in `web/src/main.jsx`.
+Any other dashboard route redirects to Overview. Navigation is implemented by the native Next.js workspace components in `web/components/Workspace.jsx` and the role-specific feature modules in `web/components/`.
 Login is Email OTP (register / reset) plus password sign-in. Firebase phone OTP has been removed.
 
 `server/eligibility.js` and `server/adminRoles.js` are implemented and loaded by the API. `server/tabs.js` and `server/adminTools.js` remain optional modules; the API uses conservative fallbacks when they are absent.
@@ -192,7 +192,7 @@ Phase 6 server endpoints and mobile/admin screens are merged into `main` (city/h
 | URL | What it is |
 | --- | --- |
 | `/` and the public pages | Marketing website (native Next.js App Router pages from `web/src/site/pages/*.jsx`) |
-| `/dashboard/` | Patient / Care Associate / Admin workspace (React). Old `/app/…` links redirect here |
+| `/dashboard/` | Patient / Care Associate / Admin workspace (Next.js App Router). Old `/app/…` links redirect here |
 | `/admin/` | **Admin console.** Admin-only sign-in, all admin tools (bookings, approvals, finance, …) and **Website content** (edit text, contact numbers and slider images of every public page) |
 
 ### Signing in to `/admin/`
