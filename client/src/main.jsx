@@ -8,7 +8,7 @@ import {KycPicker,uploadKyc} from './kyc.jsx';
 import {ReferralCentre,ReferralPayouts} from './referrals.jsx';
 import CmsPage from './cms-page.jsx';
 const API=(import.meta.env.VITE_API_URL||'').replace(/\/$/,'');
-import {LABELS as SERVICE_LABELS,SERVICES,HOME_SERVICES,SHIFT_SERVICES,serviceId} from './services.js';
+import {LABELS as SERVICE_LABELS,SERVICES,HOME_SERVICES,SHIFT_SERVICES,serviceId,CALLBACK_ONLY} from './services.js';
 const serviceLabel=(id)=>SERVICE_LABELS[id]||id||'Hospital assistance';
 
 async function api(path,method='GET',body,token=''){const r=await fetch(API+'/api'+path,{method,headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},...(body?{body:JSON.stringify(body)}:{})});const d=await r.json().catch(()=>({}));if(!r.ok)throw Error((d.error||'Request failed')+(d.code?' ('+d.code+')':''));return d}
@@ -22,7 +22,7 @@ function resolveNext(next,user){if(!next||!user)return '';const id=NEXT_ALIAS[ne
 function readUser(){try{const u=JSON.parse(localStorage.getItem('ca_web_user')||'null');return u&&window.location.pathname.startsWith('/admin')&&u.role!=='admin'?null:u}catch{return null}}
 const DRAFT='ca_booking_draft';
 const localToday=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
-const PARAM_SERVICE=SERVICE_LABELS;
+const PARAM_SERVICE=Object.fromEntries(Object.entries(SERVICE_LABELS).filter(([id])=>!CALLBACK_ONLY.has(id)));
 function initialBooking(params){const picked=PARAM_SERVICE[params.get('service')];const pickup=params.get('pickup')==='1';const service=picked||SERVICES[0];const base={service,hospital:params.get('hospital')||'',city:params.get('city')||'',date:'',time:'',hours:service==='Queue assistance'?8:Math.max(1,Number(params.get('hours'))||1),bookingType:service==='Token booking'?'token':'hourly',details:'',pickupDrop:pickup&&service!=='Token booking',contactPhone:''};if(picked||params.get('hospital'))return base;try{const d=JSON.parse(sessionStorage.getItem(DRAFT)||'null');return d?{...base,...d}:base}catch{return base}}
 function hasDraft(){try{return !!sessionStorage.getItem(DRAFT)}catch{return false}}
 function PasswordInput({visible,toggle,...props}){return <div className="password-field"><input type={visible?'text':'password'} maxLength="72" {...props}/><button type="button" onClick={toggle} aria-label={visible?'Hide password':'Show password'}>{visible?'Hide':'Show'}</button></div>}
