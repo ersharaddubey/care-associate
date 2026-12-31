@@ -2,179 +2,136 @@ export default function PDoctorAppointmentAssistance() {
   return (
     <>
       <ca-comment data-v={"title: Doctor Appointment Assistance | Care Associate"} />
-      {" "}
-      <ca-comment data-v={"description: For patients arranging a planned consultation or follow-up. Learn who this service is for, what's included, benefits and how to request it."} />
-      {" "}
-      <section className="hero home">
-        <div className="wrap hero-solo">
-          <span className="eyebrow">
-            {"Hospital assistance"}
-          </span>
-          <h1>
-            {"Doctor Appointment Assistance"}
-          </h1>
-          <p>
-            {"Administrative help to find appointment information, coordinate a booking request and understand the hospital's check-in steps."}
-          </p>
-          <p className="detail-kicker">
-            {"For patients arranging a planned consultation or follow-up"}
-          </p>
-          <div className="actions">
-            <a className="btn" href={"/dashboard/?next=book&service=appointment"}>
-              {"Request this service"}
-            </a>
-            <a className="btn secondary" href="/contact/">
-              {"Ask our team"}
-            </a>
+      <ca-comment data-v={"description: For patients who need practical help navigating OPD registration, tokens and clinic counters for an existing appointment. Learn what's included and how to request help."} />
+
+      <section className="hero home svc-hero">
+        <div className="wrap grid grid-cols-1 min-[761px]:grid-cols-[1.1fr_1fr] gap-10 items-center">
+          <div>
+            <span className="eyebrow">Hospital assistance</span>
+            <h1>Doctor Appointment Assistance</h1>
+            <p>
+              Practical help navigating OPD registration, tokens and clinic counters for an appointment the patient or family already holds.
+            </p>
+            <div className="actions">
+              <a className="btn" href="/dashboard/?next=book&service=doctor-appt">
+                Request this service
+              </a>
+              <a className="btn secondary" href="/contact/">
+                Ask our team
+              </a>
+            </div>
+            <p className="hero-assurance">
+              We confirm hospital rules, appointment details, availability and charges before booking.
+            </p>
           </div>
-          <p className="hero-assurance">
-            {"We confirm the service scope, location coverage, provider availability and applicable charges before a booking is accepted."}
-          </p>
+          <img
+            className="w-full h-auto aspect-4/3 object-cover rounded-2xl shadow-sm"
+            src="https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&q=80&w=900"
+            alt="Patient and companion at a hospital outpatient clinic waiting area for a scheduled appointment"
+            width="900"
+            height="675"
+            loading="eager"
+          />
         </div>
       </section>
-      {" "}
+
       <section className="section white">
         <div className="wrap">
           <div className="section-head">
-            <span className="eyebrow">
-              {"Is this right for me?"}
-            </span>
-            <h2>
-              {"Who this service is for"}
-            </h2>
+            <span className="eyebrow">Who needs this?</span>
+            <h2>Is this service right for your situation?</h2>
             <p>
-              {"First-time hospital visitors, patients coordinating follow-up visits, senior citizens and relatives booking appointments for a family member."}
+              Patients with an existing appointment who need help with registration, tokens, finding the right clinic, or collecting papers afterwards.
             </p>
           </div>
           <div className="detail-grid">
             <article className="detail-panel">
-              <h3>
-                {"What you can expect"}
-              </h3>
+              <h3>What you can expect</h3>
               <p>
-                {"Administrative help to find appointment information, coordinate a booking request and understand the hospital's check-in steps."}
+                Non-clinical navigation and administrative support around an appointment the clinician or hospital has already scheduled.
               </p>
             </article>
             <article className="detail-panel">
-              <h3>
-                {"Why families use it"}
-              </h3>
+              <h3>Why families use it</h3>
               <p>
-                {"Fewer calls and less uncertainty about where to go, what to carry and how to check in."}
+                Makes large hospital campuses easier to navigate and reduces missed counters or lost documents.
               </p>
             </article>
           </div>
         </div>
       </section>
-      {" "}
+
       <section className="section">
         <div className="wrap">
           <div className="section-head">
-            <span className="eyebrow">
-              {"Service scope"}
-            </span>
-            <h2>
-              {"What is included"}
-            </h2>
+            <span className="eyebrow">Included support</span>
+            <h2>What we arrange</h2>
             <p>
-              {"These are the tasks we can coordinate or assist with when permitted by the hospital, provider and patient's authorisation."}
+              Exact steps depend on the hospital&apos;s OPD process and what a companion is allowed to do.
             </p>
           </div>
           <ul className="service-detail-list">
-            <li>
-              {"Help locate the hospital's official appointment channel and relevant department."}
-            </li>
-            <li>
-              {"Coordinate preferred date/time requests and share available options provided by the hospital."}
-            </li>
-            <li>
-              {"Remind the family about documents and previous reports the hospital asks them to bring."}
-            </li>
-            <li>
-              {"Help with check-in, token and locating the consultation area on the visit day."}
-            </li>
+            <li>Help locate registration, token and clinic counters from hospital directions.</li>
+            <li>Assist with permitted queue or form steps for an existing appointment.</li>
+            <li>Keep appointment slips, reports and prescriptions organised for the family.</li>
+            <li>Relay desk instructions and next steps to the authorised contact.</li>
           </ul>
         </div>
       </section>
-      {" "}
+
       <section className="section white">
         <div className="wrap">
           <div className="section-head">
-            <span className="eyebrow">
-              {"Simple booking process"}
-            </span>
-            <h2>
-              {"How it works"}
-            </h2>
+            <span className="eyebrow">Simple booking process</span>
+            <h2>How it works</h2>
           </div>
           <div className="detail-grid">
             <article className="detail-panel">
-              <span className="detail-number">
-                {"01"}
-              </span>
-              <h3>
-                {"Tell us what you need"}
-              </h3>
+              <span className="detail-number">01</span>
+              <h3>Tell us what you need</h3>
               <p>
-                {"Share the patient requirement, hospital/home location, preferred date and any relevant authorisation."}
+                Share the hospital, department, appointment time and any existing booking reference.
               </p>
             </article>
             <article className="detail-panel">
-              <span className="detail-number">
-                {"02"}
-              </span>
-              <h3>
-                {"Confirm scope & charges"}
-              </h3>
+              <span className="detail-number">02</span>
+              <h3>Confirm scope &amp; charges</h3>
               <p>
-                {"We check coverage, provider/hospital rules, availability and charges. You decide whether to proceed."}
+                We check hospital rules, availability and charges. You decide whether to proceed.
               </p>
             </article>
             <article className="detail-panel">
-              <span className="detail-number">
-                {"03"}
-              </span>
-              <h3>
-                {"Receive the agreed support"}
-              </h3>
+              <span className="detail-number">03</span>
+              <h3>Receive the agreed support</h3>
               <p>
-                {"We coordinate the confirmed task and share the agreed handover or status update with the authorised contact."}
+                We coordinate the confirmed task and share status with the authorised contact.
               </p>
             </article>
           </div>
-          <p className="detail-process">
-            {"Provide doctor/department and preferred timing; we coordinate through official channels; you receive confirmed appointment details and visit guidance."}
-          </p>
         </div>
       </section>
-      {" "}
+
       <section className="section">
         <div className="wrap">
           <div className="section-head">
-            <span className="eyebrow">
-              {"Important to know"}
-            </span>
-            <h2>
-              {"What this service does not include"}
-            </h2>
+            <span className="eyebrow">Important to know</span>
+            <h2>What this service does not include</h2>
             <p>
-              {"The hospital and doctor determine appointment availability, consultation fees and clinical urgency. Care Associate does not recommend a doctor or diagnose symptoms."}
+              Associates do not book new clinical appointments on clinical judgement, choose specialists, or provide medical advice.
             </p>
           </div>
           <article className="detail-panel">
-            <h3>
-              {"Common question"}
-            </h3>
+            <h3>Common question</h3>
             <p>
-              {"Can you guarantee a specific doctor or slot? No. Only the hospital can confirm the appointment."}
+              Can you get me an earlier slot with the doctor? No. Appointment priority and scheduling remain with the hospital and clinician.
             </p>
           </article>
           <div className="actions">
-            <a className="btn" href={"/dashboard/?next=book&service=appointment"}>
-              {"Request Doctor Appointment Assistance"}
+            <a className="btn" href="/dashboard/?next=book&service=doctor-appt">
+              Request Doctor Appointment Assistance
             </a>
             <a className="btn secondary" href="/services/">
-              {"Compare all services"}
+              Compare all services
             </a>
           </div>
         </div>
