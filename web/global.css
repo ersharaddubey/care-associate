@@ -5713,3 +5713,30 @@ html body[data-public-shell="true"] main :is(.grid2,.grid3,.svc-grid,.cards,.fea
  html body[data-public-shell="true"] .sitehead--redesigned *,
  html body[data-public-shell="true"] .sitefoot * { transition:none !important; }
 }
+
+
+/* Public document flow: keep the footer in normal page flow and at the viewport
+   bottom on short pages. Floating emergency and quick actions remain overlays. */
+html body[data-public-shell="true"] {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+}
+html body[data-public-shell="true"] > .topbar,
+html body[data-public-shell="true"] > .sitehead--redesigned,
+html body[data-public-shell="true"] > .sitefoot {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+html body[data-public-shell="true"] main {
+  flex: 1 0 auto;
+  width: 100%;
+  min-width: 0;
+}
+html body[data-public-shell="true"] .sitefoot {
+  align-self: stretch;
+}
