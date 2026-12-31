@@ -87,7 +87,7 @@ assert.match(globalStyles, /\.sitefoot > \.wrap/, 'Public footer must use a cons
 assert.match(globalStyles, /@media \(max-width:620px\)/, 'Footer must use a single-column phone layout');
 assert.match(globalStyles, /grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/, 'Footer must use minmax-safe desktop columns');
 assert.match(globalStyles, /@media \(max-width:1180px\)/, 'Responsive navigation must switch to a menu at tablet widths');
-assert.doesNotMatch(globalStyles, /navlinks|topnav-services|nav-more|\\.menu\\b/, 'Obsolete dropdown and legacy navigation selectors must be removed');
+assert.doesNotMatch(globalStyles, /navlinks|topnav-services|nav-more|\.menu\b/, 'Obsolete dropdown and legacy navigation selectors must be removed');
 assert.match(globalStyles, /mobile-menu > nav/, 'Responsive menu panel styles must be present');
 assert.match(fs.readFileSync(path.join(root, 'app/(app)/layout.jsx'), 'utf8'), /import ['"]\.\.\/\.\.\/global\.css['"]/, 'Workspace layout must load the single global stylesheet');
 assert.doesNotMatch(fs.readFileSync(path.join(root, 'components/Workspace.jsx'), 'utf8'), /\.css['"]/, 'Workspace components must not import separate stylesheets');
