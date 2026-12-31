@@ -29,7 +29,7 @@ Donate / rewards / referrals / foundation / community-support / features pages (
 ## Known debt
 - `client/global.css` is still one large layered file (~2400 lines, ~380 `!important`); consolidate page by page.
 - `mobile-app/App.js` (~2700 lines) and `server/index.js` (~1300 lines) should be split.
-- `server/tabs.js`, `eligibility.js`, `adminRoles.js`, `adminTools.js` are loaded with `optionalRequire` in `server/index.js` but are not in the repo.
+- `server/eligibility.js` and `server/adminRoles.js` are implemented and loaded by `server/index.js`. `server/tabs.js` and `server/adminTools.js` remain optional modules with conservative fallbacks; implement only alongside matching dashboard/API contracts and tests.
 - `docs/UPDATE_NOTES.md` still lists items that point to files that do not exist (`server/tabs.js`, `associate-tools.jsx`).
 - Workflows: `mobile-app-check.yml` was merged into `mobile-check.yml`; server tests run only in `server-check.yml`.
 
