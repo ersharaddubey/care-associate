@@ -1,6 +1,6 @@
-# Update notes
+# Historical update notes
 
-> Historical log. Some entries mention files that are not in the repo (`server/tabs.js`, `associate-tools.jsx`); see `docs/CLEANUP_NOTES.md` for the current state.
+> This is an archived implementation log, not a current feature/status checklist. It contains references to the former `client/` app and files that no longer exist. For the current repository structure and verified cleanup status, see `docs/CLEANUP_NOTES.md`; for current product scope, see `README.md` and `FEATURE_ROADMAP.md`.
 
 ## Infra / security fixes (Dec 2026 audit)
 
