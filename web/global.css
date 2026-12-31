@@ -5,7 +5,6 @@
 
 /* Public website foundation */
 
-
 /* ==========================================================================
    Care Associate — public website theme
    One file, one design system. Used by home + every page in /pages.
@@ -53,15 +52,12 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 main { display: block; min-height: 55vh; }
 .section { padding: var(--section-y) 0; }
 
-
 .eyebrow { display: inline-block; margin-bottom: 14px; font-weight: 800; text-transform: uppercase; }
 .section-head, .intro { max-width: 720px; margin-bottom: 44px; }
 .section-head p, .intro p { font-size: 1.06rem; margin: 14px 0 0; }
 .section-head.center, .intro.center { margin-inline: auto; text-align: center; }
 
 .grid2, .grid3 { display: grid; gap: 22px; }
-
-
 
 .split { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 72px; align-items: start; }
 .split > div:first-child { position: sticky; top: calc(var(--header-h) + 32px); }
@@ -425,21 +421,13 @@ button:not(.filter-btn):not(.slider-btn):not(.slider-pause){min-height:44px}
 /* Homepage community feature cards: animated, lightweight and accessible */
 @keyframes community-rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
 @keyframes community-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-@keyframes community-orbit{to{transform:rotate(360deg)}}
-
-/* Site-wide motion system — public pages only; footer is intentionally excluded */
-:where(.site-main,.page-main,main) :is(.hero-grid>*,.section-head,.grid3>*,.grid2>*,.tile,.step-card,.feature-card,.feature-group,.bandrow,.contact-card,.faq-item,.community-feature-grid>*){transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
-:where(.site-main,.page-main,main) :is(.tile,.step-card,.feature-card,.contact-card,.faq-item){will-change:transform}
-:where(.site-main,.page-main,main) :is(.tile,.step-card,.feature-card,.contact-card){transform:translateY(0);transition:transform .28s cubic-bezier(.2,.7,.2,1),box-shadow .28s,border-color .28s}
-:where(.site-main,.page-main,main) :is(.tile,.step-card,.feature-card,.contact-card):hover{transform:translateY(-5px);box-shadow:0 16px 36px rgba(11,42,69,.11);border-color:#b8d0df}
-:where(.site-main,.page-main,main) .btn{transition:transform .22s ease,box-shadow .22s ease,background-color .22s ease}
-:where(.site-main,.page-main,main) .btn:hover{transform:translateY(-2px);box-shadow:0 9px 20px rgba(11,42,69,.13)}
-:where(.site-main,.page-main,main) a:not(.btn){transition:color .2s ease}
+@keyframes community-orbit{to{transform:rotate(360deg)}}/* Site-wide motion system — public pages only; footer is intentionally excluded */
+:where(.site-main, .page-main, main) :is(.hero-grid>*, .section-head, .grid3>*, .grid2>*, .tile, .step-card, .feature-card, .feature-group, .bandrow, .contact-card, .faq-item, .community-feature-grid>*){transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}:where(.site-main, .page-main, main) :is(.tile, .step-card, .feature-card, .contact-card, .faq-item){will-change:transform}:where(.site-main, .page-main, main) :is(.tile, .step-card, .feature-card, .contact-card){transform:translateY(0);transition:transform .28s cubic-bezier(.2,.7,.2,1),box-shadow .28s,border-color .28s}:where(.site-main, .page-main, main) :is(.tile, .step-card, .feature-card, .contact-card):hover{transform:translateY(-5px);box-shadow:0 16px 36px rgba(11,42,69,.11);border-color:#b8d0df}:where(.site-main, .page-main, main) .btn{transition:transform .22s ease,box-shadow .22s ease,background-color .22s ease}:where(.site-main, .page-main, main) .btn:hover{transform:translateY(-2px);box-shadow:0 9px 20px rgba(11,42,69,.13)}:where(.site-main, .page-main, main) a:not(.btn){transition:color .2s ease}
 .motion-ready .motion-item{opacity:0;transform:translateY(22px);transition:opacity .65s cubic-bezier(.2,.7,.2,1),transform .65s cubic-bezier(.2,.7,.2,1)}
 .motion-ready .motion-item.is-visible{opacity:1;transform:translateY(0)}
 .motion-ready .motion-item:nth-child(3n){transition-delay:90ms}
 .motion-ready .motion-item:nth-child(3n+2){transition-delay:45ms}
-@media(prefers-reduced-motion:reduce){:where(.site-main,.page-main,main) *, .motion-ready .motion-item{animation:none!important;transition:none!important;transform:none!important;opacity:1!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){:where(.site-main, .page-main, main) *, .motion-ready .motion-item{animation:none!important;transition:none!important;transform:none!important;opacity:1!important;scroll-behavior:auto!important}}
 
 /* ---------- Site-wide live motion (keeps layout and footer untouched) ---------- */
 @keyframes ca-live-pulse {
@@ -510,29 +498,22 @@ button:not(.filter-btn):not(.slider-btn):not(.slider-pause){min-height:44px}
    Footer is intentionally excluded and remains unchanged. */
 @keyframes ca-home-hero-arrive{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
 @keyframes ca-tile-shimmer{0%{transform:translateX(-130%) skewX(-18deg);opacity:0}18%{opacity:.5}55%,100%{transform:translateX(230%) skewX(-18deg);opacity:0}}
-@keyframes ca-orbit-breathe{0%,100%{transform:scale(1);opacity:.45}50%{transform:scale(1.07);opacity:.8}}
-:where(.site-main,.page-main,main) :is(.tile,.step-card,.feature-card,.contact-card,.faq-item,.action-tile){
+@keyframes ca-orbit-breathe{0%,100%{transform:scale(1);opacity:.45}50%{transform:scale(1.07);opacity:.8}}:where(.site-main, .page-main, main) :is(.tile, .step-card, .feature-card, .contact-card, .faq-item, .action-tile){
   position:relative;isolation:isolate;overflow:hidden;
   border:1px solid color-mix(in srgb,var(--teal) 13%,var(--line));
   box-shadow:0 8px 24px rgba(11,42,69,.045);
   transition:transform .32s cubic-bezier(.2,.75,.25,1),box-shadow .32s,border-color .32s,background-color .32s;
-}
-:where(.site-main,.page-main,main) :is(.tile,.step-card,.feature-card,.contact-card,.faq-item,.action-tile)::after{
+}:where(.site-main, .page-main, main) :is(.tile, .step-card, .feature-card, .contact-card, .faq-item, .action-tile)::after{
   content:"";position:absolute;z-index:0;top:0;bottom:0;left:0;width:38%;pointer-events:none;
   background:linear-gradient(100deg,transparent,rgba(255,255,255,.52),transparent);
   transform:translateX(-130%) skewX(-18deg);opacity:0;
-}
-:where(.site-main,.page-main,main) :is(.tile,.step-card,.feature-card,.contact-card,.action-tile):hover{
+}:where(.site-main, .page-main, main) :is(.tile, .step-card, .feature-card, .contact-card, .action-tile):hover{
   transform:translateY(-7px);border-color:color-mix(in srgb,var(--teal) 42%,var(--line));
   box-shadow:0 22px 44px rgba(11,42,69,.12),0 0 0 4px rgba(15,118,110,.045);
-}
-:where(.site-main,.page-main,main) :is(.tile,.step-card,.feature-card,.contact-card,.action-tile):hover::after{animation:ca-tile-shimmer .9s ease-out}
-:where(.site-main,.page-main,main) .tile .ico{filter:drop-shadow(0 5px 8px rgba(15,118,110,.12))}
+}:where(.site-main, .page-main, main) :is(.tile, .step-card, .feature-card, .contact-card, .action-tile):hover::after{animation:ca-tile-shimmer .9s ease-out}:where(.site-main, .page-main, main) .tile .ico{filter:drop-shadow(0 5px 8px rgba(15,118,110,.12))}
 .hero::before{animation:ca-orbit-breathe 8s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){
- .hero::before{animation:none!important}
- :where(.site-main,.page-main,main) :is(.tile,.step-card,.feature-card,.contact-card,.faq-item,.action-tile){transition:none!important;transform:none!important}
- :where(.site-main,.page-main,main) :is(.tile,.step-card,.feature-card,.contact-card,.action-tile)::after{display:none!important}
+ .hero::before{animation:none!important}:where(.site-main, .page-main, main) :is(.tile, .step-card, .feature-card, .contact-card, .faq-item, .action-tile){transition:none!important;transform:none!important}:where(.site-main, .page-main, main) :is(.tile, .step-card, .feature-card, .contact-card, .action-tile)::after{display:none!important}
 }
 
 /* ==========================================================================
@@ -574,11 +555,9 @@ p{color:inherit}
 .ico.blue{background:#edf3f8;color:#315e7a}
 .ico.gold{background:#f8f1e5;color:#916b2d}
 .trust-item{padding:10px 14px}
-input,select,textarea{accent-color:#176b70}
-:where(main,.site-main,.page-main) input:not([type=checkbox]),:where(main,.site-main,.page-main) select,:where(main,.site-main,.page-main) textarea{
+input,select,textarea{accent-color:#176b70}:where(main, .site-main, .page-main) input:not([type=checkbox]), :where(main, .site-main, .page-main) select, :where(main, .site-main, .page-main) textarea{
  border:1px solid #d2dee5;border-radius:11px;background:#fff;color:#183149;min-height:46px
-}
-:where(main,.site-main,.page-main) input:focus,:where(main,.site-main,.page-main) select:focus,:where(main,.site-main,.page-main) textarea:focus{
+}:where(main, .site-main, .page-main) input:focus, :where(main, .site-main, .page-main) select:focus, :where(main, .site-main, .page-main) textarea:focus{
  outline:0;border-color:#318d88;box-shadow:0 0 0 3px rgba(49,141,136,.15)
 }
 a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #237d82;outline-offset:3px}
@@ -587,23 +566,18 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 @keyframes ca-brand-arrive{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 @keyframes ca-brand-sheen{0%{transform:translateX(-140%) skewX(-18deg)}100%{transform:translateX(260%) skewX(-18deg)}}
 .hero .hero-grid>*{animation:ca-brand-arrive .7s cubic-bezier(.2,.7,.2,1) both}
-.hero .hero-grid>*:nth-child(2){animation-delay:.12s}
-:where(main,.site-main,.page-main) .tile{isolation:isolate}
-:where(main,.site-main,.page-main) .tile:after{
+.hero .hero-grid>*:nth-child(2){animation-delay:.12s}:where(main, .site-main, .page-main) .tile{isolation:isolate}:where(main, .site-main, .page-main) .tile:after{
  content:"";position:absolute;inset:0 auto 0 -55%;width:36%;pointer-events:none;
  background:linear-gradient(100deg,transparent,rgba(255,255,255,.62),transparent);transform:skewX(-18deg);opacity:0
-}
-:where(main,.site-main,.page-main) .tile:hover:after{opacity:1;animation:ca-brand-sheen .8s ease-out}
+}:where(main, .site-main, .page-main) .tile:hover:after{opacity:1;animation:ca-brand-sheen .8s ease-out}
 @media(max-width:900px){.hero-grid{gap:34px}}
 @media(max-width:640px){.hero.home{padding-block:54px}.ticket{padding:23px}}
-@media(prefers-reduced-motion:reduce){.hero .hero-grid>*,:where(main,.site-main,.page-main) .tile:after{animation:none!important}.btn,.tile,.contact-option{transition:none!important;transform:none!important}}
-
-/* ==========================================================================
+@media(prefers-reduced-motion:reduce){.hero .hero-grid>*, :where(main, .site-main, .page-main) .tile:after{animation:none!important}.btn,.tile,.contact-option{transition:none!important;transform:none!important}}/* ==========================================================================
    CARE ASSOCIATE — SITE-WIDE GLASS DESIGN SYSTEM
    Applied through site.css so every public page and dashboard shares one theme.
    Footer is deliberately excluded and retains its existing dark appearance.
    ========================================================================== */
-body :where(main,.site-main,.page-main){background:transparent!important;color:#19384f}
+body :where(main, .site-main, .page-main){background:transparent!important;color:#19384f}
 .topbar{
   color:#36586c!important;
   background:rgba(235,245,249,.72)!important;
@@ -616,94 +590,65 @@ body :where(main,.site-main,.page-main){background:transparent!important;color:#
   box-shadow:0 8px 28px rgba(20,57,79,.055)!important;
   backdrop-filter:blur(22px) saturate(155%)!important;
   -webkit-backdrop-filter:blur(22px) saturate(155%)!important;
-}
-body :where(main,.site-main,.page-main) > :is(.hero,.section,.band,.cta,.truststrip,.slider){
+}body :where(main, .site-main, .page-main) > :is(.hero, .section, .band, .cta, .truststrip, .slider){
   position:relative;
   background:linear-gradient(135deg,rgba(245,251,253,.76),rgba(231,243,247,.66))!important;
   color:#19384f!important;
   border-color:rgba(255,255,255,.72)!important;
-}
-body :where(main,.site-main,.page-main) > .section:nth-of-type(even){
+}body :where(main, .site-main, .page-main) > .section:nth-of-type(even){
   background:linear-gradient(135deg,rgba(255,255,255,.72),rgba(235,247,245,.68))!important;
-}
-body :where(main,.site-main,.page-main) > :is(.hero,.section,.band,.cta,.truststrip) :is(h1,h2,h3,h4,p,li,b,strong,label,.eyebrow,.muted,.section-head p){
+}body :where(main, .site-main, .page-main) > :is(.hero, .section, .band, .cta, .truststrip) :is(h1, h2, h3, h4, p, li, b, strong, label, .eyebrow, .muted, .section-head p){
   color:#19384f!important;
-}
-body :where(main,.site-main,.page-main) :is(.tile,.ticket,.step-card,.feature-card,.feature-group,.feature-tools,.contact-card,.contact-option,.callback-card,.callback-panel,.faq-item,.faq details,.action-tile,.how li,.safety ul,.hospital-result,.trust-item,.notice:not(.danger),.finder-panel,.card,.panel,.content-card,.feature-panel,.price-card,.ambulance-card,.community-feature-card,.home-community-card,.dashboard-card,.stat-card,.admin-card,.admin-panel,.auth-card,.login-card,.profile-card,.booking-card,.booking-panel,.modal-content,.dialog,.popover-panel,.dropdown-menu,.table-wrap){
+}body :where(main, .site-main, .page-main) :is(.tile, .ticket, .step-card, .feature-card, .feature-group, .feature-tools, .contact-card, .contact-option, .callback-card, .callback-panel, .faq-item, .faq details, .action-tile, .how li, .safety ul, .hospital-result, .trust-item, .notice:not(.danger), .finder-panel, .card, .panel, .content-card, .feature-panel, .price-card, .ambulance-card, .community-feature-card, .home-community-card, .dashboard-card, .stat-card, .admin-card, .admin-panel, .auth-card, .login-card, .profile-card, .booking-card, .booking-panel, .modal-content, .dialog, .popover-panel, .dropdown-menu, .table-wrap){
   background:var(--ca-glass-bg)!important;
   border:1px solid var(--ca-glass-border)!important;
   box-shadow:var(--ca-glass-shadow)!important;
   color:#19384f!important;
   backdrop-filter:var(--ca-glass-blur);
   -webkit-backdrop-filter:var(--ca-glass-blur);
-}
-body :where(main,.site-main,.page-main) :is(.tile,.ticket,.step-card,.feature-card,.contact-card,.contact-option,.callback-card,.faq-item,.action-tile,.card,.panel,.content-card,.feature-panel,.dashboard-card,.stat-card,.admin-card,.admin-panel,.auth-card,.login-card,.profile-card,.booking-card){
+}body :where(main, .site-main, .page-main) :is(.tile, .ticket, .step-card, .feature-card, .contact-card, .contact-option, .callback-card, .faq-item, .action-tile, .card, .panel, .content-card, .feature-panel, .dashboard-card, .stat-card, .admin-card, .admin-panel, .auth-card, .login-card, .profile-card, .booking-card){
   border-radius:20px!important;
-}
-body :where(main,.site-main,.page-main) :is(.tile,.step-card,.feature-card,.contact-card,.contact-option,.action-tile,.card,.panel,.dashboard-card,.stat-card,.admin-card,.admin-panel,.auth-card,.login-card,.profile-card,.booking-card){
+}body :where(main, .site-main, .page-main) :is(.tile, .step-card, .feature-card, .contact-card, .contact-option, .action-tile, .card, .panel, .dashboard-card, .stat-card, .admin-card, .admin-panel, .auth-card, .login-card, .profile-card, .booking-card){
   transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease,background .28s ease;
-}
-body :where(main,.site-main,.page-main) :is(.tile,.step-card,.feature-card,.contact-card,.contact-option,.action-tile,.card,.panel,.dashboard-card,.stat-card,.admin-card,.admin-panel,.auth-card,.login-card,.profile-card,.booking-card):hover{
+}body :where(main, .site-main, .page-main) :is(.tile, .step-card, .feature-card, .contact-card, .contact-option, .action-tile, .card, .panel, .dashboard-card, .stat-card, .admin-card, .admin-panel, .auth-card, .login-card, .profile-card, .booking-card):hover{
   border-color:rgba(95,165,183,.52)!important;
   box-shadow:var(--ca-glass-shadow-hover)!important;
-}
-body :where(main,.site-main,.page-main) :is(h1,h2,h3,h4,h5,p,li,b,strong,label,small,.eyebrow,.muted,.section-head p,.form-hint,.help-text){
+}body :where(main, .site-main, .page-main) :is(h1, h2, h3, h4, h5, p, li, b, strong, label, small, .eyebrow, .muted, .section-head p, .form-hint, .help-text){
   color:#19384f;
-}
-body :where(main,.site-main,.page-main) :is(.muted,.form-hint,.help-text,.section-head p){color:#597284!important}
-body :where(main,.site-main,.page-main) :is(a:not(.btn):not(.navcta)){color:#176c7a}
-body :where(main,.site-main,.page-main) :is(input:not([type=checkbox]):not([type=radio]),select,textarea){
+}body :where(main, .site-main, .page-main) :is(.muted, .form-hint, .help-text, .section-head p){color:#597284!important}body :where(main, .site-main, .page-main) :is(a:not(.btn):not(.navcta)){color:#176c7a}body :where(main, .site-main, .page-main) :is(input:not([type=checkbox]):not([type=radio]), select, textarea){
   color:#19384f!important;background:rgba(255,255,255,.82)!important;
   border:1px solid rgba(130,165,184,.48)!important;border-radius:12px!important;
   box-shadow:inset 0 1px 2px rgba(20,57,79,.035)!important;
-}
-body :where(main,.site-main,.page-main) :is(input,select,textarea)::placeholder{color:#7b909d!important}
-body :where(main,.site-main,.page-main) :is(input,select,textarea):focus{
+}body :where(main, .site-main, .page-main) :is(input, select, textarea)::placeholder{color:#7b909d!important}body :where(main, .site-main, .page-main) :is(input, select, textarea):focus{
   outline:0!important;border-color:#4c9da0!important;
   box-shadow:0 0 0 4px rgba(58,150,151,.13)!important;
-}
-body :where(main,.site-main,.page-main) :is(.btn,button:not(.slider-btn):not(.slider-pause),.navcta){
+}body :where(main, .site-main, .page-main) :is(.btn, button:not(.slider-btn):not(.slider-pause), .navcta){
   border-radius:12px;
-}
-body :where(main,.site-main,.page-main) .btn:not(.light):not(.ghost),
-body :where(main,.site-main,.page-main) button[type=submit]{
+}body :where(main, .site-main, .page-main) .btn:not(.light):not(.ghost), body :where(main, .site-main, .page-main) button[type=submit]{
   color:#fff!important;
   background:linear-gradient(135deg,#168b8a,#247d9b)!important;
   border:1px solid rgba(255,255,255,.76)!important;
   box-shadow:0 9px 22px rgba(23,117,133,.16),inset 0 1px 0 rgba(255,255,255,.22)!important;
-}
-body :where(main,.site-main,.page-main) :is(.btn.secondary,.btn.o,.btn.ghost,.btn.light){
+}body :where(main, .site-main, .page-main) :is(.btn.secondary, .btn.o, .btn.ghost, .btn.light){
   color:#15566a!important;background:rgba(255,255,255,.76)!important;
   border:1px solid rgba(255,255,255,.94)!important;
   box-shadow:0 8px 20px rgba(20,57,79,.06),inset 0 1px 0 #fff!important;
-}
-body :where(main,.site-main,.page-main) :is(table,th,td){border-color:rgba(133,169,185,.25)}
-body :where(main,.site-main,.page-main) th{background:rgba(225,240,245,.74)!important;color:#19465d!important}
-body :where(main,.site-main,.page-main) td{background:rgba(255,255,255,.46);color:#29495d}
-body :where(main,.site-main,.page-main) :is(details,summary){color:#19384f}
-body :where(main,.site-main,.page-main) :is(.notice,.alert,.status-pill,.badge,.tag,.pill){border-radius:14px}
-body :where(main,.site-main,.page-main) :is(.modal,.modal-backdrop,.dialog-backdrop){backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-body :where(main,.site-main,.page-main) :is(.modal-content,.dialog,.popover-panel,.dropdown-menu){background:rgba(250,253,255,.9)!important}
-body :where(main,.site-main,.page-main) :is(.sidebar,.dashboard-sidebar,.admin-sidebar){
+}body :where(main, .site-main, .page-main) :is(table, th, td){border-color:rgba(133,169,185,.25)}body :where(main, .site-main, .page-main) th{background:rgba(225,240,245,.74)!important;color:#19465d!important}body :where(main, .site-main, .page-main) td{background:rgba(255,255,255,.46);color:#29495d}body :where(main, .site-main, .page-main) :is(details, summary){color:#19384f}body :where(main, .site-main, .page-main) :is(.notice, .alert, .status-pill, .badge, .tag, .pill){border-radius:14px}body :where(main, .site-main, .page-main) :is(.modal, .modal-backdrop, .dialog-backdrop){backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}body :where(main, .site-main, .page-main) :is(.modal-content, .dialog, .popover-panel, .dropdown-menu){background:rgba(250,253,255,.9)!important}body :where(main, .site-main, .page-main) :is(.sidebar, .dashboard-sidebar, .admin-sidebar){
   background:rgba(239,247,250,.78)!important;border:1px solid rgba(255,255,255,.86)!important;
   box-shadow:0 12px 32px rgba(20,57,79,.06)!important;
   backdrop-filter:var(--ca-glass-blur);-webkit-backdrop-filter:var(--ca-glass-blur);
-}
-body :where(main,.site-main,.page-main) :is(.mobile-actionbar,.mobile-quickbar){
+}body :where(main, .site-main, .page-main) :is(.mobile-actionbar, .mobile-quickbar){
   background:rgba(248,252,254,.88)!important;border:1px solid rgba(255,255,255,.92)!important;
   box-shadow:0 -8px 28px rgba(20,57,79,.09)!important;
   backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%);
 }
 /* Do not recolour, blur, or restyle .sitefoot: its dark footer design is intentional. */
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  body :where(main,.site-main,.page-main) :is(.tile,.ticket,.step-card,.feature-card,.contact-card,.faq-item,.card,.panel,.dashboard-card,.admin-card,.auth-card){background:#fff!important}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){body :where(main, .site-main, .page-main) :is(.tile, .ticket, .step-card, .feature-card, .contact-card, .faq-item, .card, .panel, .dashboard-card, .admin-card, .auth-card){background:#fff!important}
 }
-@media(max-width:700px){
-  body :where(main,.site-main,.page-main) :is(.tile,.ticket,.step-card,.feature-card,.contact-card,.faq-item,.card,.panel){border-radius:17px!important}
+@media(max-width:700px){body :where(main, .site-main, .page-main) :is(.tile, .ticket, .step-card, .feature-card, .contact-card, .faq-item, .card, .panel){border-radius:17px!important}
   .topbar{background:rgba(239,247,250,.92)!important}
 }
-@media(prefers-reduced-motion:reduce){
-  body :where(main,.site-main,.page-main) *,body :where(main,.site-main,.page-main) *::before,body :where(main,.site-main,.page-main) *::after{transition:none!important;animation:none!important}
+@media(prefers-reduced-motion:reduce){body :where(main, .site-main, .page-main) *, body :where(main, .site-main, .page-main) *::before, body :where(main, .site-main, .page-main) *::after{transition:none!important;animation:none!important}
 }
 
 /* ==========================================================================
@@ -716,30 +661,17 @@ html body{
     radial-gradient(ellipse at 92% 28%,rgba(176,218,232,.28),transparent 36%),
     linear-gradient(145deg,#f4fafc 0%,#e9f3f7 48%,#f7fbfc 100%)!important;
   color:#18384d!important;
-}
-html body :where(main,.site-main,.page-main){
+}html body :where(main, .site-main, .page-main){
   background:transparent!important;
   color:#18384d!important;
-}
-html body :where(main,.site-main,.page-main) > :is(section,.hero,.band,.cta,.truststrip,.slider){
+}html body :where(main, .site-main, .page-main) > :is(section, .hero, .band, .cta, .truststrip, .slider){
   background:linear-gradient(135deg,rgba(245,251,253,.52),rgba(226,241,246,.40))!important;
   border-top:1px solid rgba(255,255,255,.66)!important;
   border-bottom:1px solid rgba(255,255,255,.66)!important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.58)!important;
-}
-html body :where(main,.site-main,.page-main) > :is(section,.hero,.band,.cta,.truststrip):nth-of-type(even){
+}html body :where(main, .site-main, .page-main) > :is(section, .hero, .band, .cta, .truststrip):nth-of-type(even){
   background:linear-gradient(135deg,rgba(255,255,255,.62),rgba(226,243,239,.46))!important;
-}
-html body :where(main,.site-main,.page-main) :is(
-  article,.tile,.ticket,.step-card,.feature-card,.feature-group,.feature-tools,
-  .contact-card,.contact-option,.callback-card,.callback-panel,.faq-item,
-  .action-tile,.how li,.safety ul,.hospital-result,.trust-item,.finder-panel,
-  .card,.panel,.content-card,.feature-panel,.price-card,.ambulance-card,
-  .community-feature-card,.home-community-card,.dashboard-card,.stat-card,
-  .admin-card,.admin-panel,.auth-card,.login-card,.profile-card,.booking-card,
-  .booking-panel,.modal-content,.dialog,.popover-panel,.table-wrap,
-  [class*="glass-card"],[class*="glass-panel"]
-){
+}html body :where(main, .site-main, .page-main) :is(article, .tile, .ticket, .step-card, .feature-card, .feature-group, .feature-tools, .contact-card, .contact-option, .callback-card, .callback-panel, .faq-item, .action-tile, .how li, .safety ul, .hospital-result, .trust-item, .finder-panel, .card, .panel, .content-card, .feature-panel, .price-card, .ambulance-card, .community-feature-card, .home-community-card, .dashboard-card, .stat-card, .admin-card, .admin-panel, .auth-card, .login-card, .profile-card, .booking-card, .booking-panel, .modal-content, .dialog, .popover-panel, .table-wrap, [class*="glass-card"], [class*="glass-panel"]){
   background:rgba(255,255,255,.52)!important;
   border:1px solid rgba(255,255,255,.92)!important;
   border-radius:22px!important;
@@ -747,69 +679,48 @@ html body :where(main,.site-main,.page-main) :is(
   backdrop-filter:var(--ca-glass-blur)!important;
   -webkit-backdrop-filter:var(--ca-glass-blur)!important;
   color:#18384d!important;
-}
-html body :where(main,.site-main,.page-main) :is(
-  .tile,.ticket,.step-card,.feature-card,.contact-card,.contact-option,
-  .faq-item,.action-tile,.card,.panel,.dashboard-card,.stat-card,
-  .admin-card,.admin-panel,.auth-card,.login-card,.profile-card,.booking-card,
-  [class*="glass-card"],[class*="glass-panel"]
-){
+}html body :where(main, .site-main, .page-main) :is(.tile, .ticket, .step-card, .feature-card, .contact-card, .contact-option, .faq-item, .action-tile, .card, .panel, .dashboard-card, .stat-card, .admin-card, .admin-panel, .auth-card, .login-card, .profile-card, .booking-card, [class*="glass-card"], [class*="glass-panel"]){
   transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease,background .28s ease!important;
-}
-html body :where(main,.site-main,.page-main) :is(
-  .tile,.step-card,.feature-card,.contact-card,.contact-option,.action-tile,
-  .card,.panel,.dashboard-card,.stat-card,.admin-card,.auth-card,
-  .profile-card,.booking-card,[class*="glass-card"]
-):hover{
+}html body :where(main, .site-main, .page-main) :is(.tile, .step-card, .feature-card, .contact-card, .contact-option, .action-tile, .card, .panel, .dashboard-card, .stat-card, .admin-card, .auth-card, .profile-card, .booking-card, [class*="glass-card"]):hover{
   transform:translateY(-3px);
   border-color:rgba(91,166,183,.58)!important;
   box-shadow:var(--ca-glass-shadow-hover)!important;
-}
-html body :where(main,.site-main,.page-main) :is(h1,h2,h3,h4,h5){
+}html body :where(main, .site-main, .page-main) :is(h1, h2, h3, h4, h5){
   color:#153b52!important;
-}
-html body :where(main,.site-main,.page-main) :is(p,li,label,small,.muted,.eyebrow,.section-head p,.form-hint,.help-text){
+}html body :where(main, .site-main, .page-main) :is(p, li, label, small, .muted, .eyebrow, .section-head p, .form-hint, .help-text){
   color:#496779!important;
-}
-html body :where(main,.site-main,.page-main) :is(input:not([type=checkbox]):not([type=radio]),select,textarea){
+}html body :where(main, .site-main, .page-main) :is(input:not([type=checkbox]):not([type=radio]), select, textarea){
   background:rgba(255,255,255,.78)!important;
   border:1px solid rgba(125,169,187,.48)!important;
   border-radius:13px!important;
   color:#18384d!important;
   box-shadow:inset 0 1px 3px rgba(30,74,94,.04)!important;
-}
-html body :where(main,.site-main,.page-main) :is(input,select,textarea):focus{
+}html body :where(main, .site-main, .page-main) :is(input, select, textarea):focus{
   border-color:#4a9ba0!important;
   box-shadow:0 0 0 4px rgba(55,145,151,.14)!important;
   outline:0!important;
-}
-html body :where(main,.site-main,.page-main) :is(.btn:not(.light):not(.ghost),button[type=submit],.navcta){
+}html body :where(main, .site-main, .page-main) :is(.btn:not(.light):not(.ghost), button[type=submit], .navcta){
   background:linear-gradient(135deg,#168b8a,#287c9a)!important;
   border:1px solid rgba(255,255,255,.82)!important;
   border-radius:13px!important;
   color:#fff!important;
   box-shadow:0 10px 24px rgba(23,117,133,.19),inset 0 1px 0 rgba(255,255,255,.25)!important;
-}
-html body :where(main,.site-main,.page-main) :is(.btn.secondary,.btn.o,.btn.ghost,.btn.light){
+}html body :where(main, .site-main, .page-main) :is(.btn.secondary, .btn.o, .btn.ghost, .btn.light){
   background:rgba(255,255,255,.76)!important;
   border:1px solid rgba(255,255,255,.96)!important;
   border-radius:13px!important;
   color:#15566a!important;
   box-shadow:0 8px 22px rgba(28,72,92,.07),inset 0 1px 0 #fff!important;
-}
-html body :where(main,.site-main,.page-main) :is(th){
+}html body :where(main, .site-main, .page-main) :is(th){
   background:rgba(220,239,244,.78)!important;color:#19465d!important;
-}
-html body :where(main,.site-main,.page-main) :is(td){
+}html body :where(main, .site-main, .page-main) :is(td){
   background:rgba(255,255,255,.40)!important;color:#29495d!important;
-}
-html body :where(main,.site-main,.page-main) :is(.sitehead,.topbar){
+}html body :where(main, .site-main, .page-main) :is(.sitehead, .topbar){
   background:rgba(246,251,253,.78)!important;
   border-color:rgba(255,255,255,.82)!important;
   backdrop-filter:blur(20px) saturate(155%)!important;
   -webkit-backdrop-filter:blur(20px) saturate(155%)!important;
-}
-html body :where(main,.site-main,.page-main) :is(.sidebar,.dashboard-sidebar,.admin-sidebar){
+}html body :where(main, .site-main, .page-main) :is(.sidebar, .dashboard-sidebar, .admin-sidebar){
   background:rgba(236,247,250,.68)!important;
   border:1px solid rgba(255,255,255,.92)!important;
   box-shadow:var(--ca-glass-shadow)!important;
@@ -817,8 +728,7 @@ html body :where(main,.site-main,.page-main) :is(.sidebar,.dashboard-sidebar,.ad
   -webkit-backdrop-filter:var(--ca-glass-blur)!important;
 }
 /* Footer remains exactly as designed: dark, solid and unblurred. */
-@media(prefers-reduced-motion:reduce){
-  html body :where(main,.site-main,.page-main) *{transition:none!important}
+@media(prefers-reduced-motion:reduce){html body :where(main, .site-main, .page-main) *{transition:none!important}
 }
 :root{
   --ca-ink:#18384d;--ca-muted:#587184;--ca-teal:#147f83;
@@ -827,37 +737,27 @@ html body :where(main,.site-main,.page-main) :is(.sidebar,.dashboard-sidebar,.ad
 html{background:#eef5f8}
 body{
   color:var(--ca-ink)!important;
-}
-:where(main,.site-main,.page-main){background:transparent!important;color:var(--ca-ink)!important}
-:where(main,.site-main,.page-main)>section:not(.slider){
+}:where(main, .site-main, .page-main){background:transparent!important;color:var(--ca-ink)!important}:where(main, .site-main, .page-main)>section:not(.slider){
   position:relative;isolation:isolate;
   margin-block:0!important;padding-block:clamp(48px,6vw,76px)!important;
   border-block:1px solid rgba(255,255,255,.76)!important;
   background:linear-gradient(135deg,rgba(255,255,255,.74),rgba(228,241,246,.66))!important;
   color:var(--ca-ink)!important;
-}
-:where(main,.site-main,.page-main)>section:not(.slider):nth-of-type(even){
+}:where(main, .site-main, .page-main)>section:not(.slider):nth-of-type(even){
   background:linear-gradient(135deg,rgba(225,242,241,.82),rgba(246,250,251,.88))!important;
-}
-:where(main,.site-main,.page-main)>section :is(h1,h2,h3,h4,h5,p,li,b,strong,label,small,summary,.muted,.eyebrow){
+}:where(main, .site-main, .page-main)>section :is(h1, h2, h3, h4, h5, p, li, b, strong, label, small, summary, .muted, .eyebrow){
   color:var(--ca-ink)!important;
-}
-:where(main,.site-main,.page-main)>section .eyebrow{color:var(--ca-teal)!important}
-:where(main,.site-main,.page-main) :is(.tile,.card,.panel,.content-card,.feature-card,.feature-group,.feature-tools,.faq-item,.finder-panel,.callback-panel,.hospital-result,.trust-item,.community-steps,.community-faq,.safety ul,.price-card,.ambulance-card,.ticket,.help-card,.cta){
+}:where(main, .site-main, .page-main)>section .eyebrow{color:var(--ca-teal)!important}:where(main, .site-main, .page-main) :is(.tile, .card, .panel, .content-card, .feature-card, .feature-group, .feature-tools, .faq-item, .finder-panel, .callback-panel, .hospital-result, .trust-item, .community-steps, .community-faq, .safety ul, .price-card, .ambulance-card, .ticket, .help-card, .cta){
   background:var(--ca-surface)!important;color:var(--ca-ink)!important;
   border:1px solid rgba(255,255,255,.96)!important;border-radius:20px!important;
   box-shadow:0 14px 34px rgba(24,63,83,.075),inset 0 1px 0 #fff!important;
   backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);
-}
-:where(main,.site-main,.page-main) :is(input,select,textarea){
+}:where(main, .site-main, .page-main) :is(input, select, textarea){
   background:#fff!important;color:var(--ca-ink)!important;border:1px solid #c5d7df!important;
-}
-:where(main,.site-main,.page-main) :is(input,select,textarea)::placeholder{color:#718898!important}
-:where(main,.site-main,.page-main) .btn:not(.ghost):not(.light){
+}:where(main, .site-main, .page-main) :is(input, select, textarea)::placeholder{color:#718898!important}:where(main, .site-main, .page-main) .btn:not(.ghost):not(.light){
   background:linear-gradient(135deg,#147f83,#267b9a)!important;color:#fff!important;
   border:1px solid rgba(255,255,255,.8)!important;
-}
-:where(main,.site-main,.page-main) :is(.btn.ghost,.btn.light,.btn.secondary){
+}:where(main, .site-main, .page-main) :is(.btn.ghost, .btn.light, .btn.secondary){
   background:#fff!important;color:#15566a!important;border:1px solid #c8dce3!important;
 }
 /* One coherent footer treatment: deep clinical blue with a restrained teal glow. */
@@ -865,13 +765,11 @@ html body footer.sitefoot,html body .sitefoot{
   background:radial-gradient(ellipse at 85% 0%,rgba(24,126,135,.32),transparent 38%),linear-gradient(120deg,#102c46 0%,#123c53 58%,#104b55 100%)!important;
   color:#dceaf0!important;border-top:1px solid rgba(143,207,210,.28)!important;
   backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
-}
-html body .sitefoot :is(.logo,b,strong){color:#f5fbfd!important}
+}html body .sitefoot :is(.logo, b, strong){color:#f5fbfd!important}
 html body .sitefoot p{color:#c0d4df!important}
 html body .sitefoot a:not(.logo){color:#d0e3eb!important}
 html body .sitefoot a:not(.logo):hover{color:#fff!important}
-@media(max-width:640px){
-  :where(main,.site-main,.page-main)>section:not(.slider){padding-block:42px!important}
+@media(max-width:640px){:where(main, .site-main, .page-main)>section:not(.slider){padding-block:42px!important}
 }
 :root{
   --ink:#18384d!important;
@@ -883,23 +781,17 @@ html body .sitefoot a:not(.logo):hover{color:#fff!important}
   --line:#d4e2e8!important;
 }
 html{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important}
-body{font-size:16px;line-height:1.65}
-:where(h1,h2,h3,h4,h5,h6,.logo,button,input,select,textarea){
+body{font-size:16px;line-height:1.65}:where(h1, h2, h3, h4, h5, h6, .logo, button, input, select, textarea){
   font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
-}
-:where(main,.site-main,.page-main) :is(h1,h2,h3,h4,h5,h6){
+}:where(main, .site-main, .page-main) :is(h1, h2, h3, h4, h5, h6){
   color:#17394f!important;letter-spacing:-.025em;
-}
-:where(main,.site-main,.page-main) :is(p,li,label,small,summary,span){
+}:where(main, .site-main, .page-main) :is(p, li, label, small, summary, span){
   color:#405e70;
-}
-:where(main,.site-main,.page-main) :is(.muted,.section-head p,.feature-note,.pricing-note,.callback-note){
+}:where(main, .site-main, .page-main) :is(.muted, .section-head p, .feature-note, .pricing-note, .callback-note){
   color:#587184!important;
-}
-:where(main,.site-main,.page-main) :is(.tile,.faq-item,.price-card,.hospital-result,.finder-panel,.callback-panel,.feature-group,.feature-tools,.community-steps,.community-faq,.trust-item,.help-card,.ticket,.safety ul){
+}:where(main, .site-main, .page-main) :is(.tile, .faq-item, .price-card, .hospital-result, .finder-panel, .callback-panel, .feature-group, .feature-tools, .community-steps, .community-faq, .trust-item, .help-card, .ticket, .safety ul){
   color:#18384d!important;
-}
-:where(main,.site-main,.page-main) :is(.tile,.faq-item,.price-card,.hospital-result,.finder-panel,.callback-panel,.feature-group,.feature-tools,.community-steps,.community-faq,.trust-item,.help-card,.ticket,.safety ul) :is(h2,h3,h4,p,li,b,strong,label,small,summary,span){
+}:where(main, .site-main, .page-main) :is(.tile, .faq-item, .price-card, .hospital-result, .finder-panel, .callback-panel, .feature-group, .feature-tools, .community-steps, .community-faq, .trust-item, .help-card, .ticket, .safety ul) :is(h2, h3, h4, p, li, b, strong, label, small, summary, span){
   color:#294b60!important;
 }
 /* Refined glass layer: preserve the original Care Associate colour system and layout. */
@@ -988,57 +880,40 @@ html{scroll-behavior:smooth}
   border:1px solid rgba(255,255,255,.94);
   box-shadow:0 26px 64px rgba(11,42,69,.12),inset 0 1px 0 #fff;
   backdrop-filter:var(--ca-glass-blur);-webkit-backdrop-filter:var(--ca-glass-blur);
-}
-:where(main,.site-main,.page-main) :is(.tile,.step-card,.feature-card,.feature-group,.contact-card,.contact-option,.callback-card,.faq-item,.faq details,.action-tile,.how li,.safety ul,.hospital-result,.trust-item,.notice:not(.danger),.finder-panel,.cta,.card,.panel,.content-card,.feature-panel){
+}:where(main, .site-main, .page-main) :is(.tile, .step-card, .feature-card, .feature-group, .contact-card, .contact-option, .callback-card, .faq-item, .faq details, .action-tile, .how li, .safety ul, .hospital-result, .trust-item, .notice:not(.danger), .finder-panel, .cta, .card, .panel, .content-card, .feature-panel){
   background:var(--ca-glass-bg);
   border:1px solid var(--ca-glass-border);
   box-shadow:var(--ca-glass-shadow);
   backdrop-filter:var(--ca-glass-blur);
   -webkit-backdrop-filter:var(--ca-glass-blur);
-}
-:where(main,.site-main,.page-main) :is(.tile,.step-card,.feature-card,.feature-group,.contact-card,.contact-option,.callback-card,.faq-item,.faq details,.action-tile,.hospital-result,.finder-panel,.cta,.card,.panel,.content-card,.feature-panel){
+}:where(main, .site-main, .page-main) :is(.tile, .step-card, .feature-card, .feature-group, .contact-card, .contact-option, .callback-card, .faq-item, .faq details, .action-tile, .hospital-result, .finder-panel, .cta, .card, .panel, .content-card, .feature-panel){
   border-radius:22px;
-}
-:where(main,.site-main,.page-main) :is(.tile,.step-card,.feature-card,.contact-card,.contact-option,.callback-card,.faq-item,.faq details,.action-tile,.hospital-result){
+}:where(main, .site-main, .page-main) :is(.tile, .step-card, .feature-card, .contact-card, .contact-option, .callback-card, .faq-item, .faq details, .action-tile, .hospital-result){
   transition:transform .26s cubic-bezier(.2,.7,.2,1),box-shadow .26s,border-color .26s,background .26s;
-}
-:where(main,.site-main,.page-main) :is(.tile,.step-card,.feature-card,.contact-card,.contact-option,.callback-card,.faq-item,.faq details,.action-tile,.hospital-result):hover{
+}:where(main, .site-main, .page-main) :is(.tile, .step-card, .feature-card, .contact-card, .contact-option, .callback-card, .faq-item, .faq details, .action-tile, .hospital-result):hover{
   transform:translateY(-4px);
   background:rgba(255,255,255,.82);
   border-color:rgba(112,174,194,.55);
   box-shadow:var(--ca-glass-shadow-hover);
-}
-:where(main,.site-main,.page-main) :is(.tile,.feature-card,.feature-group,.contact-card,.contact-option,.callback-card,.faq-item,.faq details,.action-tile) :is(h2,h3,h4){color:var(--navy,#0b2a45)}
-:where(main,.site-main,.page-main) :is(.ico,.iconbox,.step-num){
+}:where(main, .site-main, .page-main) :is(.tile, .feature-card, .feature-group, .contact-card, .contact-option, .callback-card, .faq-item, .faq details, .action-tile) :is(h2, h3, h4){color:var(--navy,#0b2a45)}:where(main, .site-main, .page-main) :is(.ico, .iconbox, .step-num){
   box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 8px 20px rgba(11,42,69,.055);
-}
-:where(main,.site-main,.page-main) :is(input:not([type=checkbox]):not([type=radio]),select,textarea){
+}:where(main, .site-main, .page-main) :is(input:not([type=checkbox]):not([type=radio]), select, textarea){
   box-shadow:inset 0 1px 2px rgba(11,42,69,.025);
   transition:border-color .2s,box-shadow .2s,background .2s;
-}
-:where(main,.site-main,.page-main) :is(input:not([type=checkbox]):not([type=radio]),select,textarea):focus{
+}:where(main, .site-main, .page-main) :is(input:not([type=checkbox]):not([type=radio]), select, textarea):focus{
   background:rgba(255,255,255,.98);
   border-color:#62a6b4;
   box-shadow:0 0 0 4px rgba(75,151,166,.13),0 6px 18px rgba(11,42,69,.045);
-}
-:where(main,.site-main,.page-main) :is(.btn,.navcta){
+}:where(main, .site-main, .page-main) :is(.btn, .navcta){
   border-radius:999px;
   transition:transform .22s,box-shadow .22s,filter .22s;
-}
-:where(main,.site-main,.page-main) :is(.btn,.navcta):hover{transform:translateY(-2px);box-shadow:0 15px 30px rgba(11,72,88,.2)}
-:where(main,.site-main,.page-main) .btn.secondary,:where(main,.site-main,.page-main) .btn.o{
+}:where(main, .site-main, .page-main) :is(.btn, .navcta):hover{transform:translateY(-2px);box-shadow:0 15px 30px rgba(11,72,88,.2)}:where(main, .site-main, .page-main) .btn.secondary, :where(main, .site-main, .page-main) .btn.o{
   background:rgba(255,255,255,.76);border:1px solid rgba(255,255,255,.95);
   box-shadow:0 8px 20px rgba(11,42,69,.06),inset 0 1px 0 #fff;
+}:where(main, .site-main, .page-main) :is(.crumbs, .badge, .tag, .pill){backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}:where(main, .site-main, .page-main) .notice{background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.92);box-shadow:0 10px 26px rgba(11,42,69,.055)}:where(main, .site-main, .page-main) .hospital-finder{background:linear-gradient(145deg,#eaf4fa,#f5fafc 58%,#eaf6f5)}:where(main, .site-main, .page-main) .truststrip{background:rgba(255,255,255,.58);backdrop-filter:var(--ca-glass-blur);-webkit-backdrop-filter:var(--ca-glass-blur)}
+@media(max-width:700px){:where(main, .site-main, .page-main) :is(.tile, .step-card, .feature-card, .contact-card, .contact-option, .callback-card, .faq-item, .faq details, .action-tile, .card, .panel, .content-card, .feature-panel){border-radius:18px}
 }
-:where(main,.site-main,.page-main) :is(.crumbs,.badge,.tag,.pill){backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-:where(main,.site-main,.page-main) .notice{background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.92);box-shadow:0 10px 26px rgba(11,42,69,.055)}
-:where(main,.site-main,.page-main) .hospital-finder{background:linear-gradient(145deg,#eaf4fa,#f5fafc 58%,#eaf6f5)}
-:where(main,.site-main,.page-main) .truststrip{background:rgba(255,255,255,.58);backdrop-filter:var(--ca-glass-blur);-webkit-backdrop-filter:var(--ca-glass-blur)}
-@media(max-width:700px){
-  :where(main,.site-main,.page-main) :is(.tile,.step-card,.feature-card,.contact-card,.contact-option,.callback-card,.faq-item,.faq details,.action-tile,.card,.panel,.content-card,.feature-panel){border-radius:18px}
-}
-@media(prefers-reduced-motion:reduce){
-  :where(main,.site-main,.page-main) :is(.tile,.step-card,.feature-card,.contact-card,.contact-option,.callback-card,.faq-item,.faq details,.action-tile,.btn,.navcta){transition:none!important;transform:none!important}
+@media(prefers-reduced-motion:reduce){:where(main, .site-main, .page-main) :is(.tile, .step-card, .feature-card, .contact-card, .contact-option, .callback-card, .faq-item, .faq details, .action-tile, .btn, .navcta){transition:none!important;transform:none!important}
 }
 
 /* ==========================================================================
@@ -1074,8 +949,7 @@ body{
   background:#edf5f8;
   color:#35566b;
   border-bottom:1px solid var(--public-line);
-}
-.topbar :is(a,b,strong,span){color:inherit}
+}.topbar :is(a, b, strong, span){color:inherit}
 .sitehead{
   position:sticky;
   top:0;
@@ -1223,29 +1097,17 @@ body > .slider .slider-pause{
 }
 
 /* Readable public-page canvas, sections and cards. */
-main,.site-main,.page-main{color:var(--public-ink);background:transparent}
-:where(main,.site-main,.page-main) :is(h1,h2,h3,h4,h5,h6){color:#17384f}
-:where(main,.site-main,.page-main) :is(p,li,label,small,summary){color:#435f72}
-:where(main,.site-main,.page-main) :is(.muted,.section-head p,.intro p,.form-hint,.help-text,.feature-note,.pricing-note,.callback-note){color:#536f80}
-:where(main,.site-main,.page-main) > .hero{
+main,.site-main,.page-main{color:var(--public-ink);background:transparent}:where(main, .site-main, .page-main) :is(h1, h2, h3, h4, h5, h6){color:#17384f}:where(main, .site-main, .page-main) :is(p, li, label, small, summary){color:#435f72}:where(main, .site-main, .page-main) :is(.muted, .section-head p, .intro p, .form-hint, .help-text, .feature-note, .pricing-note, .callback-note){color:#536f80}:where(main, .site-main, .page-main) > .hero{
   color:var(--public-ink);
   background:linear-gradient(125deg,#e7f3f8 0%,#f7fbfd 58%,#e9f5f1 100%);
-}
-:where(main,.site-main,.page-main) > .section.white{background:linear-gradient(135deg,#fff,#f5fafc)}
-:where(main,.site-main,.page-main) > .section.tint{background:linear-gradient(135deg,#e8f4f2,#f5faf9)}
-:where(main,.site-main,.page-main) > .section:not(.white):not(.tint){background:linear-gradient(135deg,#edf5f9,#f8fbfc)}
-:where(main,.site-main,.page-main) > .band,
-:where(main,.site-main,.page-main) > .cta{
+}:where(main, .site-main, .page-main) > .section.white{background:linear-gradient(135deg,#fff,#f5fafc)}:where(main, .site-main, .page-main) > .section.tint{background:linear-gradient(135deg,#e8f4f2,#f5faf9)}:where(main, .site-main, .page-main) > .section:not(.white):not(.tint){background:linear-gradient(135deg,#edf5f9,#f8fbfc)}:where(main, .site-main, .page-main) > .band, :where(main, .site-main, .page-main) > .cta{
   color:var(--public-ink);
   background:linear-gradient(125deg,#e5f1f5,#eff7f6 58%,#f7fafc);
   border:1px solid #d8e8ec;
   box-shadow:0 14px 34px rgba(25,64,87,.07);
-}
-:where(main,.site-main,.page-main) > :is(.hero,.section,.band,.cta) :is(h1,h2,h3,h4,p,li,b,strong,label,small,.eyebrow,.muted){
+}:where(main, .site-main, .page-main) > :is(.hero, .section, .band, .cta) :is(h1, h2, h3, h4, p, li, b, strong, label, small, .eyebrow, .muted){
   color:var(--public-ink);
-}
-:where(main,.site-main,.page-main) .eyebrow{color:var(--public-teal)}
-:where(main,.site-main,.page-main) :is(.tile,.step-card,.feature-card,.feature-group,.feature-tools,.contact-card,.contact-option,.callback-card,.callback-panel,.faq-item,.faq details,.action-tile,.how li,.safety ul,.hospital-result,.trust-item,.notice:not(.danger),.finder-panel,.card,.panel,.content-card,.feature-panel,.help-card,.community-steps,.community-faq,.price-card,.ambulance-card){
+}:where(main, .site-main, .page-main) .eyebrow{color:var(--public-teal)}:where(main, .site-main, .page-main) :is(.tile, .step-card, .feature-card, .feature-group, .feature-tools, .contact-card, .contact-option, .callback-card, .callback-panel, .faq-item, .faq details, .action-tile, .how li, .safety ul, .hospital-result, .trust-item, .notice:not(.danger), .finder-panel, .card, .panel, .content-card, .feature-panel, .help-card, .community-steps, .community-faq, .price-card, .ambulance-card){
   color:var(--public-ink);
   background:var(--public-glass);
   border:1px solid rgba(255,255,255,.94);
@@ -1253,34 +1115,27 @@ main,.site-main,.page-main{color:var(--public-ink);background:transparent}
   box-shadow:var(--public-shadow),inset 0 1px 0 #fff;
   backdrop-filter:blur(16px) saturate(140%);
   -webkit-backdrop-filter:blur(16px) saturate(140%);
-}
-:where(main,.site-main,.page-main) :is(.tile,.step-card,.feature-card,.contact-card,.contact-option,.faq-item,.action-tile,.hospital-result){
+}:where(main, .site-main, .page-main) :is(.tile, .step-card, .feature-card, .contact-card, .contact-option, .faq-item, .action-tile, .hospital-result){
   transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
-}
-:where(main,.site-main,.page-main) :is(.tile,.step-card,.feature-card,.contact-card,.contact-option,.faq-item,.action-tile,.hospital-result):hover{
+}:where(main, .site-main, .page-main) :is(.tile, .step-card, .feature-card, .contact-card, .contact-option, .faq-item, .action-tile, .hospital-result):hover{
   transform:translateY(-3px);
   border-color:#b9d8df;
   box-shadow:0 18px 42px rgba(20,57,79,.12);
-}
-:where(main,.site-main,.page-main) :is(input:not([type=checkbox]):not([type=radio]),select,textarea){
+}:where(main, .site-main, .page-main) :is(input:not([type=checkbox]):not([type=radio]), select, textarea){
   color:#17384f;
   background:rgba(255,255,255,.94);
   border:1px solid #c7dbe3;
   border-radius:12px;
-}
-:where(main,.site-main,.page-main) :is(input,select,textarea)::placeholder{color:#718797}
-:where(main,.site-main,.page-main) :is(.btn,.navcta){
+}:where(main, .site-main, .page-main) :is(input, select, textarea)::placeholder{color:#718797}:where(main, .site-main, .page-main) :is(.btn, .navcta){
   color:#fff;
   background:linear-gradient(120deg,#168b8a,#247d9b);
   border:1px solid rgba(255,255,255,.85);
   box-shadow:0 9px 22px rgba(23,117,133,.17);
-}
-:where(main,.site-main,.page-main) :is(.btn.secondary,.btn.o,.btn.ghost,.btn.light){
+}:where(main, .site-main, .page-main) :is(.btn.secondary, .btn.o, .btn.ghost, .btn.light){
   color:#15566a;
   background:#fff;
   border:1px solid #c7dce4;
-}
-:where(main,.site-main,.page-main) a:not(.btn):not(.navcta){color:#126b78}
+}:where(main, .site-main, .page-main) a:not(.btn):not(.navcta){color:#126b78}
 
 /* Homepage section rhythm: distinguish content bands without dark text-on-dark collisions. */
 body > main#main > section:not(.slider){position:relative}
@@ -1297,19 +1152,14 @@ body > main#main > #contact{background:linear-gradient(135deg,#e1efef,#f1f8f7)}
 footer.sitefoot,.sitefoot{
   color:#e7f3f8;
   background:linear-gradient(135deg,#071e33 0%,#0b2a45 55%,#075563 100%);
-}
-.sitefoot :is(h2,h3,h4,b,strong,.logo){color:#fff}
-.sitefoot :is(p,a,small,.copyright){color:#c3d6e2}
+}.sitefoot :is(h2, h3, h4, b, strong, .logo){color:#fff}.sitefoot :is(p, a, small, .copyright){color:#c3d6e2}
 .sitefoot a:hover{color:#fff}
 @media(max-width:640px){
   :root{--gutter:18px;--section-y:56px;--header-h:64px}
   body{font-size:15.5px}
-  .sitehead .navrow{min-height:64px}
-  :where(main,.site-main,.page-main) :is(.tile,.step-card,.feature-card,.contact-card,.faq-item){border-radius:17px}
+  .sitehead .navrow{min-height:64px}:where(main, .site-main, .page-main) :is(.tile, .step-card, .feature-card, .contact-card, .faq-item){border-radius:17px}
 }
-@media(prefers-reduced-motion:reduce){
-  body > .slider *, :where(main,.site-main,.page-main) *,
-  .sitehead *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+@media(prefers-reduced-motion:reduce){body > .slider *, :where(main, .site-main, .page-main) *, .sitehead *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 }
 /* ==========================================================================
    Care Associate — web app (/dashboard) theme
@@ -1317,11 +1167,9 @@ footer.sitefoot,.sitefoot{
    Class names are unchanged, so main.jsx / feature-pages.jsx keep working.
    ========================================================================== */   /* all other tokens come from site.css */
 /* Base rules (reset, body, links, focus) come from site.css - the app only scopes its own typography */
-.appshell{font:15px/1.6 var(--font-body)}
-:where(.appshell) :is(button,input,select,textarea){font:inherit}
+.appshell{font:15px/1.6 var(--font-body)}:where(.appshell) :is(button, input, select, textarea){font:inherit}
 :where(.appshell) button{cursor:pointer}
-:where(.appshell) a{color:var(--blue)}
-:where(.appshell) :is(h1,h2,h3){color:var(--navy)}
+:where(.appshell) a{color:var(--blue)}:where(.appshell) :is(h1, h2, h3){color:var(--navy)}
 
 /* ---------- Shell + sidebar ---------- */
 .appshell{display:grid;grid-template-columns:var(--sidebar) minmax(0,1fr)}
@@ -1760,9 +1608,7 @@ footer.sitefoot,.sitefoot{
 .app-main .listing article:hover{border-color:#c2d7d8;background:#fbfdfd}
 .app-main .listing input,.app-main .listing select,.app-main .listing textarea,.app-main .feature-panel input,.app-main .feature-panel select,.app-main .feature-panel textarea,.cms-url{
  color:#183149;background:#fff;border:1px solid #cbd9e1;border-radius:11px;min-height:46px
-}
-.app-main :is(input,select,textarea):hover,.cms-search:hover,.cms-url:hover{border-color:#9bb9c1}
-.app-main :is(input,select,textarea):focus,.cms-search:focus,.cms-url:focus{
+}.app-main :is(input, select, textarea):hover, .cms-search:hover, .cms-url:hover{border-color:#9bb9c1}.app-main :is(input, select, textarea):focus, .cms-search:focus, .cms-url:focus{
  outline:0;border-color:#287f83;box-shadow:0 0 0 3px rgba(40,127,131,.16);background:#fff;color:#102b46
 }
 .app-main button.primary,.app-main a.primary,.app-main .primary{
@@ -1866,21 +1712,17 @@ footer.sitefoot,.sitefoot{
   box-shadow:inset 3px 0 #8bd4d0,inset 0 1px 0 rgba(255,255,255,.1);
 }
 .side-foot button{backdrop-filter:blur(12px)}
-.page-head .head-right span{background:rgba(255,255,255,.62);border-color:rgba(255,255,255,.9);box-shadow:inset 0 1px 0 #fff}
-:where(.appshell) :is(.card,.stat,.listing,.profile,.booking,.feature-panel,.apphero,.story,.trust>div,.services article,.quiz-question,.feature-row,.donate-section,.donate-balance,.donate-record,.donate-thanks,.referral-code-card,.reward-balance,.cms-bar,.cms-pages,.cms-tabs,.admin-data-table,.modal,.dialog,.panel,.empty-state){
+.page-head .head-right span{background:rgba(255,255,255,.62);border-color:rgba(255,255,255,.9);box-shadow:inset 0 1px 0 #fff}:where(.appshell) :is(.card, .stat, .listing, .profile, .booking, .feature-panel, .apphero, .story, .trust>div, .services article, .quiz-question, .feature-row, .donate-section, .donate-balance, .donate-record, .donate-thanks, .referral-code-card, .reward-balance, .cms-bar, .cms-pages, .cms-tabs, .admin-data-table, .modal, .dialog, .panel, .empty-state){
   background:var(--ca-app-glass);
   border:1px solid var(--ca-app-glass-line);
   box-shadow:var(--ca-app-glass-shadow);
   backdrop-filter:blur(20px) saturate(150%);
   -webkit-backdrop-filter:blur(20px) saturate(150%);
-}
-:where(.appshell) :is(.card,.stat,.listing,.profile,.booking,.feature-panel,.apphero,.services article,.quiz-question,.feature-row,.donate-section,.donate-balance,.donate-record,.donate-thanks,.referral-code-card,.reward-balance,.cms-bar,.cms-pages,.cms-tabs,.admin-data-table,.modal,.dialog,.panel){
+}:where(.appshell) :is(.card, .stat, .listing, .profile, .booking, .feature-panel, .apphero, .services article, .quiz-question, .feature-row, .donate-section, .donate-balance, .donate-record, .donate-thanks, .referral-code-card, .reward-balance, .cms-bar, .cms-pages, .cms-tabs, .admin-data-table, .modal, .dialog, .panel){
   border-radius:21px;
-}
-:where(.appshell) :is(.card,.stat,.feature-panel,.services article,.trust>div,.quiz-question,.feature-row,.donate-section,.donate-balance,.donate-record,.donate-thanks,.referral-code-card,.reward-balance,.cms-bar,.cms-pages,.cms-tabs,.admin-data-table,.modal,.dialog,.panel){
+}:where(.appshell) :is(.card, .stat, .feature-panel, .services article, .trust>div, .quiz-question, .feature-row, .donate-section, .donate-balance, .donate-record, .donate-thanks, .referral-code-card, .reward-balance, .cms-bar, .cms-pages, .cms-tabs, .admin-data-table, .modal, .dialog, .panel){
   transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease,background .22s ease;
-}
-:where(.appshell) :is(.card,.stat,.feature-panel,.services article,.trust>div,.donate-section,.donate-balance,.donate-record,.donate-thanks,.reward-balance):hover{
+}:where(.appshell) :is(.card, .stat, .feature-panel, .services article, .trust>div, .donate-section, .donate-balance, .donate-record, .donate-thanks, .reward-balance):hover{
   border-color:rgba(112,174,194,.48);
   box-shadow:var(--ca-app-glass-hover);
 }
@@ -1894,22 +1736,17 @@ footer.sitefoot,.sitefoot{
   box-shadow:0 22px 50px rgba(11,42,69,.18);
   backdrop-filter:blur(20px);
 }
-:where(.appshell) :where(.appshell) .booking,:where(.appshell) .listing,:where(.appshell) .profile{padding:clamp(22px,3vw,36px)}
-:where(.appshell) :is(input:not([type=checkbox]):not([type=radio]),select,textarea){
+:where(.appshell) :where(.appshell) .booking,:where(.appshell) .listing,:where(.appshell) .profile{padding:clamp(22px,3vw,36px)}:where(.appshell) :is(input:not([type=checkbox]):not([type=radio]), select, textarea){
   box-shadow:inset 0 1px 2px rgba(11,42,69,.025);
   transition:border-color .2s,box-shadow .2s,background .2s;
-}
-:where(.appshell) :is(input:not([type=checkbox]):not([type=radio]),select,textarea):focus{
+}:where(.appshell) :is(input:not([type=checkbox]):not([type=radio]), select, textarea):focus{
   background:rgba(255,255,255,.98)!important;
   border-color:#63a8b3!important;
   box-shadow:0 0 0 4px rgba(75,151,166,.13),0 7px 18px rgba(11,42,69,.05)!important;
-}
-:where(.appshell) :is(button.primary,.primary,button.secondary,.secondary,.head-right button,.section-title button,.listing article button,.feature-panel article button,.feature-panel>button,.side-foot button){
+}:where(.appshell) :is(button.primary, .primary, button.secondary, .secondary, .head-right button, .section-title button, .listing article button, .feature-panel article button, .feature-panel>button, .side-foot button){
   border-radius:999px;
   transition:transform .2s,box-shadow .2s,background .2s,border-color .2s;
-}
-:where(.appshell) :is(button.primary,.primary):not(:disabled):hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(15,92,112,.2)}
-:where(.appshell) :is(button.secondary,.secondary,.head-right button,.section-title button,.listing article button:not(.primary),.feature-panel article button:not(.primary),.feature-panel>button){
+}:where(.appshell) :is(button.primary, .primary):not(:disabled):hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(15,92,112,.2)}:where(.appshell) :is(button.secondary, .secondary, .head-right button, .section-title button, .listing article button:not(.primary), .feature-panel article button:not(.primary), .feature-panel>button){
   background:rgba(255,255,255,.74);
   border:1px solid rgba(255,255,255,.95);
   box-shadow:0 7px 18px rgba(11,42,69,.055),inset 0 1px 0 #fff;
@@ -1925,8 +1762,7 @@ footer.sitefoot,.sitefoot{
 }
 :where(.appshell) .referral-code-motion{background:linear-gradient(125deg,rgba(255,255,255,.86),rgba(225,243,247,.72))}
 :where(.appshell) .donate-progress{background:rgba(195,218,229,.55);border:1px solid rgba(255,255,255,.8)}
-@media(max-width:620px){
-  :where(.appshell) :is(.card,.stat,.listing,.profile,.booking,.feature-panel,.apphero,.services article,.donate-section,.modal,.dialog,.panel){border-radius:17px}
+@media(max-width:620px){:where(.appshell) :is(.card, .stat, .listing, .profile, .booking, .feature-panel, .apphero, .services article, .donate-section, .modal, .dialog, .panel){border-radius:17px}
   .page-head{gap:12px;align-items:flex-start}
 }
 @media(prefers-reduced-motion:reduce){
@@ -1947,20 +1783,12 @@ footer.sitefoot,.sitefoot{
 .side-label{padding:17px 12px 5px;color:#8ebac7;font-size:10px;letter-spacing:.16em}
 .sidebar .nav{min-height:42px;padding:10px 12px;border-radius:12px;font-size:13.5px}.sidebar .nav:hover{transform:translateX(2px);background:rgba(255,255,255,.105);border-color:rgba(255,255,255,.1)}
 .sidebar .nav.active{background:linear-gradient(100deg,rgba(20,184,166,.25),rgba(255,255,255,.09));border-color:rgba(156,242,223,.22);box-shadow:inset 3px 0 #8fe6d4,inset 0 1px 0 rgba(255,255,255,.08)}
-.side-foot{gap:10px}.side-foot button{min-height:42px;border-radius:12px;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2)}.health{color:#a8c8d4}
-:where(.appshell) :is(.card,.listing,.profile,.booking,.feature-panel,.apphero,.stat,.trust>div,.services article,.quiz-question,.feature-row,.donate-section,.donate-balance,.donate-record,.donate-thanks,.referral-code-card,.reward-balance,.cms-bar,.cms-pages,.cms-tabs,.admin-data-table,.modal,.dialog,.panel,.empty-state,.feature-tile){background:rgba(255,255,255,.67)!important;border:1px solid rgba(255,255,255,.9)!important;border-radius:20px;box-shadow:0 17px 42px rgba(11,42,69,.075),inset 0 1px 0 rgba(255,255,255,.86);backdrop-filter:blur(20px) saturate(145%);-webkit-backdrop-filter:blur(20px) saturate(145%)}
-:where(.appshell) :is(.card,.listing,.profile,.booking,.feature-panel,.cms-bar,.cms-pages,.cms-tabs,.admin-data-table,.modal,.dialog,.panel){padding:clamp(18px,2.5vw,30px)}
-:where(.appshell) :is(.stat,.trust>div,.services article,.donate-balance,.donate-record,.donate-thanks,.reward-balance,.feature-tile){transition:transform .22s,box-shadow .22s,border-color .22s}
-:where(.appshell) :is(.stat,.trust>div,.services article,.donate-balance,.donate-record,.donate-thanks,.reward-balance,.feature-tile):hover{transform:translateY(-3px);border-color:rgba(20,184,166,.32)!important;box-shadow:0 22px 48px rgba(11,42,69,.12),inset 0 1px 0 #fff}
+.side-foot{gap:10px}.side-foot button{min-height:42px;border-radius:12px;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2)}.health{color:#a8c8d4}:where(.appshell) :is(.card, .listing, .profile, .booking, .feature-panel, .apphero, .stat, .trust>div, .services article, .quiz-question, .feature-row, .donate-section, .donate-balance, .donate-record, .donate-thanks, .referral-code-card, .reward-balance, .cms-bar, .cms-pages, .cms-tabs, .admin-data-table, .modal, .dialog, .panel, .empty-state, .feature-tile){background:rgba(255,255,255,.67)!important;border:1px solid rgba(255,255,255,.9)!important;border-radius:20px;box-shadow:0 17px 42px rgba(11,42,69,.075),inset 0 1px 0 rgba(255,255,255,.86);backdrop-filter:blur(20px) saturate(145%);-webkit-backdrop-filter:blur(20px) saturate(145%)}:where(.appshell) :is(.card, .listing, .profile, .booking, .feature-panel, .cms-bar, .cms-pages, .cms-tabs, .admin-data-table, .modal, .dialog, .panel){padding:clamp(18px,2.5vw,30px)}:where(.appshell) :is(.stat, .trust>div, .services article, .donate-balance, .donate-record, .donate-thanks, .reward-balance, .feature-tile){transition:transform .22s,box-shadow .22s,border-color .22s}:where(.appshell) :is(.stat, .trust>div, .services article, .donate-balance, .donate-record, .donate-thanks, .reward-balance, .feature-tile):hover{transform:translateY(-3px);border-color:rgba(20,184,166,.32)!important;box-shadow:0 22px 48px rgba(11,42,69,.12),inset 0 1px 0 #fff}
 :where(.appshell) .section-title{margin:30px 0 16px;padding-bottom:14px;border-bottom:1px solid rgba(112,153,174,.2)}
 :where(.appshell) .section-title h2{font-family:var(--font-body);font-size:clamp(19px,2vw,25px);font-weight:800;letter-spacing:-.035em;color:#0b2a45}
 :where(.appshell) .stat b{font-family:var(--font-body);font-size:clamp(1.7rem,2.5vw,2.25rem);font-weight:800;color:#087e82}:where(.appshell) .stat span{color:#24475d}
 :where(.appshell) .listing article{border:1px solid rgba(255,255,255,.8)!important;background:rgba(255,255,255,.38)!important;border-radius:15px;padding:15px 17px;margin:10px 0}
-:where(.appshell) .listing article:hover{background:rgba(255,255,255,.68)!important}
-:where(.appshell) :is(button.primary,.primary){background:linear-gradient(125deg,#14b8a6,#0d91a5)!important;border:1px solid rgba(255,255,255,.5)!important;color:#062c40!important;border-radius:999px!important;font-weight:800;box-shadow:0 10px 24px rgba(9,129,135,.17),inset 0 1px 0 rgba(255,255,255,.25)}
-:where(.appshell) :is(button.secondary,.secondary){border-radius:999px!important;background:rgba(255,255,255,.7)!important;border:1px solid rgba(255,255,255,.95)!important;color:#16435c!important}
-:where(.appshell) :is(input:not([type=checkbox]):not([type=radio]),select,textarea){background:rgba(255,255,255,.78)!important;border:1px solid rgba(125,165,187,.36)!important;border-radius:13px!important;min-height:44px;color:#17364d}
-:where(.appshell) :is(input,select,textarea):focus-visible{outline:3px solid rgba(20,184,166,.22);outline-offset:2px}
+:where(.appshell) .listing article:hover{background:rgba(255,255,255,.68)!important}:where(.appshell) :is(button.primary, .primary){background:linear-gradient(125deg,#14b8a6,#0d91a5)!important;border:1px solid rgba(255,255,255,.5)!important;color:#062c40!important;border-radius:999px!important;font-weight:800;box-shadow:0 10px 24px rgba(9,129,135,.17),inset 0 1px 0 rgba(255,255,255,.25)}:where(.appshell) :is(button.secondary, .secondary){border-radius:999px!important;background:rgba(255,255,255,.7)!important;border:1px solid rgba(255,255,255,.95)!important;color:#16435c!important}:where(.appshell) :is(input:not([type=checkbox]):not([type=radio]), select, textarea){background:rgba(255,255,255,.78)!important;border:1px solid rgba(125,165,187,.36)!important;border-radius:13px!important;min-height:44px;color:#17364d}:where(.appshell) :is(input, select, textarea):focus-visible{outline:3px solid rgba(20,184,166,.22);outline-offset:2px}
 :where(.appshell) .empty{background:rgba(255,255,255,.38);border:1px dashed rgba(92,145,170,.45);border-radius:16px;padding:22px;color:#536e80}
 :where(.appshell) .admin-data-table{overflow-x:auto}:where(.appshell) .admin-data-table table{min-width:720px;border-collapse:separate;border-spacing:0}
 :where(.appshell) .admin-data-table thead th{position:sticky;top:0;background:rgba(219,239,245,.92);color:#173d55;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
@@ -1982,7 +1810,7 @@ footer.sitefoot,.sitefoot{
 .associate-workspace .sidebar .side-user b{background:linear-gradient(140deg,#14b8a6,#38bdf8)}
 .patient-workspace .sidebar .side-user b{background:linear-gradient(140deg,#38bdf8,#14b8a6)}
 @media(max-width:900px){.app-main{padding:18px 20px 36px}.sidebar{width:100%;height:auto;position:relative;top:auto;box-shadow:0 12px 32px rgba(7,34,52,.12)}.appshell:not(.guest){grid-template-columns:1fr}.sidebar .side-user{padding-bottom:12px}.sidebar .side-label{display:none}.sidebar .nav{flex:0 0 auto;white-space:nowrap}.sidebar{display:flex;flex-direction:row;align-items:center;overflow-x:auto;gap:5px}.sidebar .side-user{flex:0 0 auto;border:0;margin:0 8px 0 0}.sidebar .nav{width:auto}.sidebar .side-foot{margin:0 0 0 auto;padding:0;flex:0 0 auto}.sidebar .health{display:none}}
-@media(max-width:620px){.app-main{padding:12px 12px 28px}.page-head{padding:15px 0 16px;min-height:0}.admin-workspace .page-head{padding:16px;border-radius:17px}.sidebar{padding:12px 10px}.sidebar .side-user b{width:38px;height:38px}.sidebar .nav{padding:9px 11px;font-size:12px}.side-foot button{padding:9px 11px}.appshell :is(.card,.listing,.profile,.booking,.feature-panel,.apphero){border-radius:17px!important}.admin-workspace .cms-field{padding:12px}.admin-workspace .cms-bar{padding:17px!important}}
+@media(max-width:620px){.app-main{padding:12px 12px 28px}.page-head{padding:15px 0 16px;min-height:0}.admin-workspace .page-head{padding:16px;border-radius:17px}.sidebar{padding:12px 10px}.sidebar .side-user b{width:38px;height:38px}.sidebar .nav{padding:9px 11px;font-size:12px}.side-foot button{padding:9px 11px}.appshell :is(.card, .listing, .profile, .booking, .feature-panel, .apphero){border-radius:17px!important}.admin-workspace .cms-field{padding:12px}.admin-workspace .cms-bar{padding:17px!important}}
 @media(prefers-reduced-motion:reduce){:where(.appshell) *,:where(.appshell) *:before,:where(.appshell) *:after{transition:none!important;animation:none!important;scroll-behavior:auto!important;transform:none!important}}
 
 /* Workspace surfaces use their own neutral backgrounds; no marble texture. */
@@ -2321,7 +2149,6 @@ button,input,textarea,select{font:inherit}
 .booking-summary .total{border-top:1px solid var(--line);padding-top:8px;margin-top:4px}
 .booking-summary .total dd{font-size:1.1rem}
 
-
 /* Detailed service pages: readable feature grids, process and scope panels */
 .detail-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:24px 0}
 .detail-panel{height:100%;padding:24px;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 8px 24px rgba(19,55,75,.06)}
@@ -2335,8 +2162,6 @@ button,input,textarea,select{font:inherit}
 .service-detail-list li:before{content:"✓";position:absolute;left:17px;top:17px;font-weight:900;color:var(--teal)}
 @media(max-width:800px){.detail-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.detail-grid,.service-detail-list{grid-template-columns:1fr}.detail-panel{padding:19px}}
-
-
 
 /* Compact, consistent service detail pages */
 .service-compact-hero .hero-solo { max-width: 900px; }
@@ -2375,7 +2200,6 @@ button,input,textarea,select{font:inherit}
   }
   .service-compact-bottom .actions { align-items: stretch; }
 }
-
 
 /* ==========================================================================
    Care Associate design refinement — informed by Unslop
@@ -2531,17 +2355,13 @@ input:focus,select:focus,textarea:focus {
 }
 .sitefoot { border-top: 1px solid rgba(255,255,255,.1); }
 .sitefoot b { letter-spacing: .035em; text-transform: none; }
-.sitefoot a:not(.logo) { transition: color .15s ease; }
-:where(.site-main,.page-main,main) :is(.tile,.step-card,.feature-card,.contact-card) {
+.sitefoot a:not(.logo) { transition: color .15s ease; }:where(.site-main, .page-main, main) :is(.tile, .step-card, .feature-card, .contact-card){
   will-change: auto;
   transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease;
-}
-:where(.site-main,.page-main,main) :is(.tile,.step-card,.feature-card,.contact-card):hover {
+}:where(.site-main, .page-main, main) :is(.tile, .step-card, .feature-card, .contact-card):hover{
   transform: translateY(-2px);
   box-shadow: var(--shadow);
-}
-:where(.site-main,.page-main,main) .btn { transition: background-color .15s ease,border-color .15s ease; }
-:where(.site-main,.page-main,main) .btn:hover { transform: none; box-shadow: none; }
+}:where(.site-main, .page-main, main) .btn{ transition: background-color .15s ease,border-color .15s ease; }:where(.site-main, .page-main, main) .btn:hover{ transform: none; box-shadow: none; }
 .motion-ready .motion-item { opacity: 1; transform: none; transition: none; }
 @media (max-width: 900px) {
   :root { --gutter: 22px; --section-y: 60px; }
@@ -2558,7 +2378,6 @@ input:focus,select:focus,textarea:focus {
 @media (prefers-reduced-motion: reduce) {
   *,*::before,*::after { animation: none !important; transition: none !important; }
 }
-
 
 /* Shared footer and public design system */
 
@@ -2856,7 +2675,6 @@ body.ca-auth-page .sitefoot {
   display: block !important;
 }
 
-
 /* Remaining Tailwind theme rules */
 
 /* Design tokens — unified medical blue (merged theme) */
@@ -3068,7 +2886,6 @@ body.ca-auth-page .sitefoot {
   }
 }
 
-
 /* Glass blue theme — merged + refined (Unslop / Hallmark principles)
    Shared by website (tailwind.src.css) and dashboard/admin (src/main.jsx).
    One accent, 4px grid, quieter glass, stronger hierarchy. Soft-glass medical look preserved. */
@@ -3136,33 +2953,8 @@ html body {
     var(--paper) !important;
   background-attachment: fixed !important;
   -webkit-font-smoothing: antialiased;
-}
-
-/* Surfaces — glass on primary containers only */
-html body :is(
-  .detail-panel,
-  .tile,
-  .step,
-  .calc-result,
-  .callback-card,
-  .hospital-request,
-  .contact-option,
-  .price-mini,
-  .svc-card,
-  .service-compact-card,
-  .service-compact-step,
-  .join-community,
-  .faq details,
-  .card,
-  .stat,
-  .listing,
-  .profile,
-  .booking,
-  .feature-panel,
-  .price-calc,
-  .emergency-dialog,
-  .admin-table-wrap
-) {
+}/* Surfaces — glass on primary containers only */
+html body :is(.detail-panel, .tile, .step, .calc-result, .callback-card, .hospital-request, .contact-option, .price-mini, .svc-card, .service-compact-card, .service-compact-step, .join-community, .faq details, .card, .stat, .listing, .profile, .booking, .feature-panel, .price-calc, .emergency-dialog, .admin-table-wrap){
   background: var(--g-glass) !important;
   border: 1px solid var(--g-edge) !important;
   border-radius: var(--radius-xl);
@@ -3323,8 +3115,6 @@ html body :is(.appshell, .adminshell) {
   }
 }
 
-
-
 /* Keep admin/dashboard sidebar backgrounds and labels readable. */
 .appshell > .sidebar {
   background: linear-gradient(165deg, rgba(7,31,52,.97), rgba(8,67,78,.96)) !important;
@@ -3355,8 +3145,6 @@ html body :is(.appshell, .adminshell) {
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
 }
-
-
 
 /* Admin content controls — retained independently from the auth form. */
 .appshell .app-main .feature-row button,.appshell .app-main .section-title button{background:#edf6f7!important;border:1px solid #b9d7da!important;color:#176b73!important;border-radius:11px!important;font-weight:700}
@@ -3668,7 +3456,6 @@ html.is-admin .sitefoot{margin-top:34px}
   .appshell.guest .app-main .auth * { animation:none; transition:none; }
 }
 
-
 /* Auth controls: follow the public header's teal gradient and keep password
    visibility controls visually quiet. These scoped rules intentionally win
    over the later global dashboard theme overrides. */
@@ -3732,7 +3519,6 @@ html.is-admin .sitefoot{margin-top:34px}
   box-shadow:none!important;
 }
 
-
 /* Role selector hover must never inherit the generic orange auth-button hover. */
 .appshell.guest .app-main .auth .roles button:hover:not(:disabled):not(.chosen) {
   color:#125f63!important;
@@ -3785,7 +3571,6 @@ html.is-admin .sitefoot{margin-top:34px}
   stroke-linejoin:round!important;
 }
 
-
 /* Use the full available form width whenever an auth row contains one field.
    Two-field registration rows remain a balanced 50/50 grid. */
 .appshell.guest .app-main .auth .auth-field-pair:has(> .auth-field:only-child) {
@@ -3818,12 +3603,8 @@ html.is-admin .sitefoot{margin-top:34px}
 .appshell.guest .app-main .kyc-box .feature-field input{margin-top:6px}
 
 /* Cream theme, matching the public side menu */
-.appshell > aside.sidebar{background:#f8f0e7 !important;border-right:1px solid #e6d9cc !important;color:#211e1b !important}
-.appshell > aside.sidebar :is(.side-user span,.nav,.side-foot button){color:#211e1b !important;-webkit-text-fill-color:#211e1b !important}
-.appshell > aside.sidebar :is(.side-user small,.side-label,.health){color:#6d655e !important;-webkit-text-fill-color:#6d655e !important}
-.appshell > aside.sidebar .nav{background:#fbf5ee !important;border-radius:14px !important;margin-bottom:7px;box-shadow:0 3px 7px rgba(80,55,35,.16)}
-.appshell > aside.sidebar .nav:is(.active,:hover){background:#2b2724 !important;color:#fff !important;-webkit-text-fill-color:#fff !important}
-
+.appshell > aside.sidebar{background:#f8f0e7 !important;border-right:1px solid #e6d9cc !important;color:#211e1b !important}.appshell > aside.sidebar :is(.side-user span, .nav, .side-foot button){color:#211e1b !important;-webkit-text-fill-color:#211e1b !important}.appshell > aside.sidebar :is(.side-user small, .side-label, .health){color:#6d655e !important;-webkit-text-fill-color:#6d655e !important}
+.appshell > aside.sidebar .nav{background:#fbf5ee !important;border-radius:14px !important;margin-bottom:7px;box-shadow:0 3px 7px rgba(80,55,35,.16)}.appshell > aside.sidebar .nav:is(.active, :hover){background:#2b2724 !important;color:#fff !important;-webkit-text-fill-color:#fff !important}
 
 /* Consolidated dashboard design layers (patient, associate and admin). */
 :root { --ca-brand:#1766b5; --ca-ink:#172b43; --ca-muted:#607187; --ca-line:#dce6f0; }
@@ -3835,29 +3616,21 @@ html body .appshell {
 html body .appshell > .sidebar, html body .appshell .sidebar {
   background:#12345a !important; color:#edf5fc !important; border-right:1px solid rgba(255,255,255,.1) !important;
   padding:16px 12px !important;
-}
-html body .appshell .sidebar :is(.nav,.side-user span,.side-foot button) { color:#e5eff9 !important; -webkit-text-fill-color:#e5eff9 !important; }
-html body .appshell .sidebar :is(.side-label,.side-user small,.health) { color:#b9cce0 !important; -webkit-text-fill-color:#b9cce0 !important; }
+}html body .appshell .sidebar :is(.nav, .side-user span, .side-foot button){ color:#e5eff9 !important; -webkit-text-fill-color:#e5eff9 !important; }html body .appshell .sidebar :is(.side-label, .side-user small, .health){ color:#b9cce0 !important; -webkit-text-fill-color:#b9cce0 !important; }
 html body .appshell .sidebar .nav {
   min-height:40px; margin:3px 0; padding:9px 12px; border:0 !important; border-radius:9px !important;
   background:transparent !important; box-shadow:none !important; font-weight:500 !important;
-}
-html body .appshell .sidebar .nav:is(:hover,.active,[aria-current="page"]) {
+}html body .appshell .sidebar .nav:is(:hover, .active, [aria-current="page"]){
   background:rgba(255,255,255,.13) !important; color:#fff !important; -webkit-text-fill-color:#fff !important;
 }
 html body .appshell .sidebar .side-label { margin:24px 12px 8px; font-size:12px; font-weight:500; letter-spacing:0; text-transform:none; opacity:.6; }
-html body .appshell .sidebar .side-user b { background:#1463c9 !important; box-shadow:none !important; }
-html body .appshell :is(.card,.stat,.listing,.profile,.booking,.feature-panel,.price-calc,.admin-table-wrap) {
+html body .appshell .sidebar .side-user b { background:#1463c9 !important; box-shadow:none !important; }html body .appshell :is(.card, .stat, .listing, .profile, .booking, .feature-panel, .price-calc, .admin-table-wrap){
   border:1px solid var(--ca-line) !important; border-radius:14px !important; background:#fff !important;
   box-shadow:0 4px 16px rgba(18,52,90,.045) !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important;
-}
-html body .appshell :is(h1,h2,h3,.cms-title) { color:var(--ca-ink) !important; letter-spacing:-.02em !important; font-weight:600 !important; }
-html body .appshell :is(small,th,.side-label) { text-transform:none !important; letter-spacing:0 !important; }
+}html body .appshell :is(h1, h2, h3, .cms-title){ color:var(--ca-ink) !important; letter-spacing:-.02em !important; font-weight:600 !important; }html body .appshell :is(small, th, .side-label){ text-transform:none !important; letter-spacing:0 !important; }
 html body .appshell .apphero { display:flex !important; align-items:flex-start; padding:4px 0 14px !important; background:transparent !important; border:0 !important; min-height:0; }
 html body .appshell .apphero h2 { font-size:clamp(24px,3vw,30px); font-weight:650 !important; margin:0 0 4px; }
-html body .appshell .apphero p { margin:0 0 16px; color:var(--t2); }
-html body .appshell :is(button,.btn,.primary) { min-height:40px; border-radius:9px !important; box-shadow:none !important; font-weight:650 !important; }
-html body .appshell :is(.primary,button.primary) { background:#1766b5 !important; border:1px solid #1766b5 !important; color:#fff !important; }
+html body .appshell .apphero p { margin:0 0 16px; color:var(--t2); }html body .appshell :is(button, .btn, .primary){ min-height:40px; border-radius:9px !important; box-shadow:none !important; font-weight:650 !important; }html body .appshell :is(.primary, button.primary){ background:#1766b5 !important; border:1px solid #1766b5 !important; color:#fff !important; }
 html body .appshell input, html body .appshell select, html body .appshell textarea { border-color:#cbd8e6; border-radius:9px; }
 html body .appshell :focus-visible { outline:3px solid #78b8f0 !important; outline-offset:2px; }
 html body .appshell .stats { gap:14px; }
@@ -3883,28 +3656,22 @@ html body .appshell .admin-table-wrap { max-width:100%; overflow-x:auto; }
   html body .appshell .apphero h2 { font-size:24px; }
 }
 
-
 /* Public website: final spacing, type and button rules. Loaded last. */
 html body { background:#fff!important; color:#14233A; }
 html body main h1, html body main h2, html body main h3 { opacity:1!important; background:none!important; -webkit-text-fill-color:currentColor!important; }
 html body main h2, html body main h3 { color:#12345A!important; }
 html body main h2 { font-size:clamp(1.5rem,2.6vw,2rem)!important; line-height:1.25!important; margin:0 0 8px!important; }
 html body main h3 { font-size:1.1rem!important; margin:0 0 6px!important; }
-html body main p { color:#4A5B70; line-height:1.6; margin:0 0 12px; }
-html body main .hero :is(h1,p,a:not(.btn)) { color:#fff!important; }
+html body main p { color:#4A5B70; line-height:1.6; margin:0 0 12px; }html body main .hero :is(h1, p, a:not(.btn)){ color:#fff!important; }
 html body main .hero h1 { font-size:clamp(2rem,4.5vw,3.25rem)!important; line-height:1.12!important; max-width:18ch!important; }
 
 html body main .section, html body main .section.compact { padding:40px 0!important; margin:0!important; min-height:0!important; }
 html body main .section:not(.white):not(.hero) { background:#F3F7FC!important; }
-html body main .section-head { margin:0 0 20px!important; max-width:720px; }
-
-html body main :is(.btn,.btn.secondary,button[type=submit]) { min-height:44px!important; min-width:0!important; padding:10px 20px!important; border-radius:8px!important; font-size:14px!important; font-weight:600!important; box-shadow:none!important; }
+html body main .section-head { margin:0 0 20px!important; max-width:720px; }html body main :is(.btn, .btn.secondary, button[type=submit]){ min-height:44px!important; min-width:0!important; padding:10px 20px!important; border-radius:8px!important; font-size:14px!important; font-weight:600!important; box-shadow:none!important; }
 html body main :not(.hero):not(.cta) > * .btn:not(.secondary):not(.ambulance-call), html body main .section:not(.hero) .btn:not(.secondary) { background:#1A66B8!important; color:#fff!important; border:1px solid #1A66B8!important; }
 html body main .section:not(.hero) .btn:not(.secondary):hover { background:#0F4C8A!important; }
 html body main .section:not(.hero) .btn.secondary { background:#fff!important; color:#0F4C8A!important; border:1px solid #B9CCE2!important; }
-html body main .actions { margin-top:16px!important; gap:12px!important; }
-
-html body main :is(.detail-panel,.tile,.step) { padding:20px!important; border:1px solid #DCE5F0!important; border-radius:12px!important; min-height:0!important; }
+html body main .actions { margin-top:16px!important; gap:12px!important; }html body main :is(.detail-panel, .tile, .step){ padding:20px!important; border:1px solid #DCE5F0!important; border-radius:12px!important; min-height:0!important; }
 .panel-img { display:block; width:100%; height:180px; object-fit:cover; border-radius:8px; margin-bottom:16px; background:#E6F0FB; }
 
 html body main .hero { padding:48px 0!important; }
@@ -3927,7 +3694,6 @@ html body .motion-item { opacity:1!important; transform:none!important; animatio
 html body .sitehead .mobile-menu > summary::after { content:none!important; }
 html body main .hero .hero-assurance { display:block!important; line-height:1.6; }
 @media(max-width:800px){ html body main .hero, html body main .hero.home { padding:28px 0!important; } }
-
 
 /* Active Next.js workspace component styles */
 
@@ -4554,16 +4320,13 @@ body {
   width: min(var(--ca-content-width), calc(100% - 48px));
   margin-inline: auto;
 }
-main { min-width: 0; }
-main :is(h1,h2,h3,h4,h5,h6) {
+main { min-width: 0; }main :is(h1, h2, h3, h4, h5, h6){
   color: var(--ca-ink);
   font-weight: 700;
   letter-spacing: -0.035em;
   text-wrap: balance;
   line-height: 1.15;
-}
-main :is(p,li) { text-wrap: pretty; }
-main :is(h1,h2,h3,h4,p,li,label) { text-align: left; }
+}main :is(p, li){ text-wrap: pretty; }main :is(h1, h2, h3, h4, p, li, label){ text-align: left; }
 main h1 { font-size: clamp(36px, 5vw, 60px); line-height: 1.06; }
 main h2 { font-size: clamp(28px, 3.2vw, 40px); }
 main h3 { font-size: 20px; }
@@ -4655,9 +4418,7 @@ main .btn.secondary {
   border-color: var(--ca-border);
   color: var(--ca-ink);
 }
-main .btn.secondary:hover { background: #f2f6fb; border-color: #b9cadd; }
-main :is(a,button,input,select,textarea,summary):focus-visible,
-.ca-workspace :is(a,button,input,select,textarea):focus-visible {
+main .btn.secondary:hover { background: #f2f6fb; border-color: #b9cadd; }main :is(a, button, input, select, textarea, summary):focus-visible, .ca-workspace :is(a, button, input, select, textarea):focus-visible{
   outline: 3px solid var(--ca-focus);
   outline-offset: 3px;
 }
@@ -4772,8 +4533,7 @@ main .hero.home .hero-assurance a { color: var(--ca-brand); font-weight: 700; }
 .ca-sidebar { background:#12385f; }
 .ca-main { width:min(100%, 1240px); padding:clamp(18px,3vw,36px); }
 .ca-card, .ca-auth-card { border-color:var(--ca-border); border-radius:var(--ca-radius-md); box-shadow:0 4px 16px rgba(23,43,67,.05); }
-.ca-primary { border-radius:var(--ca-radius-sm); background:var(--ca-brand); border-color:var(--ca-brand); }
-.ca-form :is(input,select,textarea) { font-family:var(--ca-font-family) !important; }
+.ca-primary { border-radius:var(--ca-radius-sm); background:var(--ca-brand); border-color:var(--ca-brand); }.ca-form :is(input, select, textarea){ font-family:var(--ca-font-family) !important; }
 
 /* Responsive layout */
 @media (max-width: 900px) {
@@ -4812,8 +4572,6 @@ main .hero.home .hero-assurance a { color: var(--ca-brand); font-weight: 700; }
   html { scroll-behavior:auto; }
   *, *::before, *::after { animation-duration:.01ms !important; transition-duration:.01ms !important; }
 }
-
-
 
 /* Header visual treatment, kept with the responsive layout rules. */
 html body[data-public-shell="true"] .sitehead--redesigned {
@@ -4857,8 +4615,7 @@ html body[data-public-shell="true"] .sitehead--redesigned .topnav > .nav-signin 
 html body[data-public-shell="true"] .sitehead--redesigned .head-cta { display:inline-flex; align-items:center; justify-content:center; justify-self:end; min-height:44px; padding:10px 14px; border-radius:10px; white-space:nowrap; font-size:13px; }
 html body[data-public-shell="true"] .sitehead--redesigned .mobile-menu { display:none; }
 html body[data-public-shell="true"] > .sitefoot { position:relative; clear:both; width:100%; max-width:100%; margin:0; padding:clamp(32px,4vw,56px) 0; overflow:visible; }
-html body[data-public-shell="true"] .sitefoot > .wrap { display:grid; grid-template-columns:minmax(0,1fr); align-items:stretch; gap:24px; width:min(1200px,calc(100% - 48px)); max-width:1200px; min-width:0; margin-inline:auto; padding-inline:0; }
-html body[data-public-shell="true"] .sitefoot :is(.ft-brand-row,.ft-top,.ft-strip,.ft-office-row,.footer-company,.ft-col) { min-width:0; max-width:100%; }
+html body[data-public-shell="true"] .sitefoot > .wrap { display:grid; grid-template-columns:minmax(0,1fr); align-items:stretch; gap:24px; width:min(1200px,calc(100% - 48px)); max-width:1200px; min-width:0; margin-inline:auto; padding-inline:0; }html body[data-public-shell="true"] .sitefoot :is(.ft-brand-row, .ft-top, .ft-strip, .ft-office-row, .footer-company, .ft-col){ min-width:0; max-width:100%; }
 html body[data-public-shell="true"] .sitefoot .ft-top { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:stretch; gap:16px; width:100%; margin:0; }
 html body[data-public-shell="true"] .sitefoot .ft-col { width:100%; overflow-wrap:anywhere; }
 html body[data-public-shell="true"] .sitefoot .ft-col a,
@@ -4867,9 +4624,7 @@ html body[data-public-shell="true"] .sitefoot .ft-strip { display:grid; grid-tem
 html body[data-public-shell="true"] .sitefoot .ft-strip > a { display:flex; align-items:center; gap:12px; min-width:0; max-width:100%; overflow-wrap:anywhere; }
 html body[data-public-shell="true"] .sitefoot .ft-strip span { min-width:0; }
 html body[data-public-shell="true"] .sitefoot .footer-company { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:14px 20px; }
-html body[data-public-shell="true"] main { min-width:0; }
-html body[data-public-shell="true"] main :is(img,video,iframe) { max-width:100%; }
-html body[data-public-shell="true"] main :is(.grid2,.grid3,.svc-grid,.cards,.features-grid) { min-width:0; }
+html body[data-public-shell="true"] main { min-width:0; }html body[data-public-shell="true"] main :is(img, video, iframe){ max-width:100%; }html body[data-public-shell="true"] main :is(.grid2, .grid3, .svc-grid, .cards, .features-grid){ min-width:0; }
 @media (max-width:1180px) {
  html body[data-public-shell="true"] .sitehead--redesigned .navrow { grid-template-columns:auto auto minmax(0,1fr); gap:10px; min-height:68px; padding-block:10px; }
  html body[data-public-shell="true"] .sitehead--redesigned .topnav { display:none; }
@@ -4909,7 +4664,6 @@ html body[data-public-shell="true"] main :is(.grid2,.grid3,.svc-grid,.cards,.fea
  html body[data-public-shell="true"] .sitehead--redesigned *,
  html body[data-public-shell="true"] .sitefoot * { transition:none !important; }
 }
-
 
 /* Public document flow: keep the footer in normal page flow and at the viewport
    bottom on short pages. Floating emergency and quick actions remain overlays. */
