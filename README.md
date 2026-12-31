@@ -74,7 +74,7 @@ The website dashboard shows only the core pages while booking is being stabilise
 Any other dashboard route redirects to Overview. Navigation is defined in `navFor()` in `client/src/main.jsx`.
 Login is Email OTP (register / reset) plus password sign-in. Firebase phone OTP has been removed.
 
-`server/tabs.js`, `server/eligibility.js`, `server/adminRoles.js` and `server/adminTools.js` are loaded with `optionalRequire` in `server/index.js` but are not in the repo; the server falls back to defaults without them.
+`server/eligibility.js` and `server/adminRoles.js` are implemented and loaded by the API. `server/tabs.js` and `server/adminTools.js` remain optional modules; the API uses conservative fallbacks when they are absent.
 Deferred features (donate / rewards / referrals pages, hero slider, company panel) are described in `docs/CLEANUP_NOTES.md`.
 
 ## Associate panel
