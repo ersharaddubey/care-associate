@@ -13,13 +13,21 @@ for (const s of ['privacy-policy', 'terms', 'refund-cancellation']) files[`${s}.
 const decode = (s) => s?.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&amp;/g, '&');
 const pages = {};
 for (const [slug, file] of Object.entries(files)) {
-  const dom = parse(fs.readFileSync(file, 'utf8'), { blockTextElements: { script: true, style: true } });
+  const dom = parse(fs.readFileSync(file, 'utf8'), { comment: true, blockTextElements: { script: true, style: true } });
   const attr = (s, a = 'content') => decode(dom.querySelector(s)?.getAttribute(a)) ?? null;
   const body = dom.querySelector('body');
   const jsonLd = dom.querySelector('script[type="application/ld+json"]')?.text ?? null;
   // The ambulance button and dialog are rendered by components/Emergency.jsx.
   body.querySelectorAll('.ambulance-fab, #emergency').forEach((n) => n.remove());
   body.querySelectorAll('script').forEach((s) => s.remove());
+  // Service pages still come from the generator; every other page renders its <main> natively.
+  const native = slug !== 'dashboard' && !body.querySelector('.service-compact-hero');
+  let parts = [body.innerHTML];
+  if (native) {
+    body.querySelector('main').set_content('<!--CA:main-->');
+    parts = body.innerHTML.split(/<main id="main">\s*<!--CA:main-->\s*<\/main>/);
+    if (parts.length !== 2) throw new Error(`${file}: could not split around <main>`);
+  }
   pages[slug] = {
     title: decode(dom.querySelector('title').text),
     description: attr('meta[name="description"]'),
@@ -27,7 +35,7 @@ for (const [slug, file] of Object.entries(files)) {
     noindex: attr('meta[name="robots"]') !== null,
     verification: attr('meta[name="google-site-verification"]'),
     jsonLd,
-    html: body.innerHTML,
+    native, parts,
   };
 }
 fs.mkdirSync('generated', { recursive: true });
