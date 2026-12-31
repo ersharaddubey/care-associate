@@ -1,6 +1,10 @@
-/* Public website styles: Tailwind + shared healthcare design system. */
+/* Public website styles: Tailwind + shared healthcare design system.
+   site-design + footer are imported so production still looks right
+   even when only /tailwind.css is linked (current live deploy). */
 @import "tailwindcss" source("./src/site");
 @import "./glass.css";
+@import "./footer-design.css";
+@import "./site-design.css";
 
 /* Design tokens — unified medical blue (merged theme) */
 @theme {
