@@ -55,3 +55,24 @@ html body #services.section{background:#eef8fa!important}
 html body .sitehead .sidemenu,html body #services .svc-list,html body #services .svc-card,html body .sidemenu .sm-card{background:#eef8fa!important;border-color:#d5e6ea!important}
 html body #services .svc-card .ico{background:radial-gradient(circle at 50% 75%,#fff,#d3e9ed 75%)}
 html body #services .svc-card,html body .sidemenu .sm-card{border:1px solid #d5e6ea!important;box-shadow:0 3px 9px rgba(30,60,80,.14)!important}
+
+
+/* Replace the fixed side drawer with the always-visible top navigation. */
+html body:has(#primary-nav){padding-left:0!important}
+html body .sitehead .sidemenu{display:none!important}
+html body .sitehead .navrow{justify-content:space-between;gap:clamp(10px,1.4vw,22px)}
+html body .sitehead .menu{display:none!important}
+html body .sitehead .topnav{display:flex!important;flex:1 1 auto;min-width:0;justify-content:center;gap:clamp(8px,1.1vw,18px)}
+html body .sitehead .topnav>a,
+html body .sitehead .topnav-services>summary{font-size:clamp(11px,.9vw,13px)}
+html body .sitehead .head-cta{flex:0 0 auto;margin-left:0}
+@media(max-width:1100px){
+  html body .sitehead .navrow{gap:10px;min-height:64px}
+  html body .sitehead .topnav{justify-content:flex-start;overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:thin;overscroll-behavior-x:contain;padding:4px 2px;gap:14px}
+  html body .sitehead .topnav>a,html body .sitehead .topnav-services>summary{min-height:44px;font-size:12px}
+  html body .sitehead .head-cta{display:none}
+}
+@media(max-width:620px){
+  html body .sitehead .logo-img{height:34px}
+  html body .sitehead .topnav{gap:12px}
+}
