@@ -77,6 +77,35 @@ for (const [label, ok] of seoChecks) {
   console.log((ok ? 'PASS ' : 'FAIL ') + label);
   if (!ok) process.exitCode = 1;
 }
+// ---- public route integrity: every generated page must be reachable and indexed ----
+const routeDirs = fs.readdirSync(root, { withFileTypes: true })
+  .filter((entry) => entry.isDirectory() && !['assets', 'dashboard', 'admin', '.well-known'].includes(entry.name))
+  .filter((entry) => fs.existsSync(path.join(root, entry.name, 'index.html')))
+  .map((entry) => entry.name);
+const sitemapPaths = new Set(sitemapUrls.map((url) => new URL(url).pathname));
+const routeChecks = [
+  ['services directory is generated as a standalone public page', fs.existsSync(path.join(root, 'services/index.html'))],
+  ['services directory is not redirected away by Vercel', !JSON.parse(read('vercel.json')).redirects.some((rule) => rule.source === '/services' || rule.source === '/services/:path*')],
+  ['every generated public route appears in the sitemap', routeDirs.every((slug) => sitemapPaths.has('/' + slug + '/'))],
+  ['services directory links only to existing local routes', (() => {
+    const html = read('services/index.html');
+    const links = [...html.matchAll(/href="(\/[^"#?]*)(?:[?#][^"]*)?"/g)].map((match) => match[1]);
+    return links.every((href) => {
+      const target = href === '/' ? 'index.html' : href.endsWith('/') ? href.slice(1) + 'index.html' : href.slice(1);
+      return fs.existsSync(path.join(root, target));
+    });
+  })()],
+  ['professional healthcare services remain callback-led', (() => {
+    const html = read('services/index.html');
+    const at = html.indexOf('id="professional-healthcare"');
+    const section = at >= 0 ? html.slice(at, html.indexOf('</section>', at)) : '';
+    return !!section && !/href="\/dashboard\/\?next=book/.test(section) && (section.match(/Request callback/g) || []).length >= 15;
+  })()]
+];
+for (const [label, ok] of routeChecks) {
+  console.log((ok ? 'PASS ' : 'FAIL ') + label);
+  if (!ok) process.exitCode = 1;
+}
 const companyFilled = /class="footer-company"/.test(home);
 console.log(companyFilled ? 'INFO footer shows company details' : 'WARN footer company name/address/registration are empty: fill client/site.config.json');
 if (!process.exitCode) console.log('Build audit passed: shared pages, ambulance copy, navigation and homepage checks are consistent.');
