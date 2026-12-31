@@ -22,9 +22,9 @@ for (const [slug, file] of Object.entries(files)) {
   body.querySelectorAll('script').forEach((s) => s.remove());
 
   // All public pages (including service and legal pages) now render their main content
-  // from src/site/pages/*.jsx through lib/native-main.jsx. Dashboard remains on its
-  // existing SPA path until its route-by-route migration is complete.
-  const native = slug !== 'dashboard';
+  // from src/site/pages/*.jsx through lib/native-main.jsx. The dashboard route
+  // itself is handled by the authenticated Next.js workspace in the App Router.
+  const native = true;
   let parts = [body.innerHTML];
   if (native) {
     const main = body.querySelector('main');
