@@ -27,7 +27,7 @@ const partial = (name) => (jsx.partials[name] ?? read(`templates/partials/${name
 const layout = read('templates/layout.html');
 const slideDefaults = JSON.parse(read('tools/slides.defaults.json'));
 // API server that stores the editable content (same server the dashboard talks to)
-const API_URL = (process.env.VITE_API_URL || JSON.parse(read('site.config.json')).apiUrl).replace(/\/$/, '');
+const API_URL = (process.env.NEXT_PUBLIC_API_URL || process.env.VITE_API_URL || JSON.parse(read('site.config.json')).apiUrl).replace(/\/$/, '');
 // Site-wide SEO / company settings (edit client/site.config.json; SITE_URL env overrides the domain)
 const cfg = JSON.parse(read('site.config.json'));
 const SITE = (process.env.SITE_URL || cfg.siteUrl).replace(/\/$/, '');

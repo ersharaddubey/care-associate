@@ -2,19 +2,19 @@ name: Web client build
 on:
   pull_request:
     paths:
-      - 'client/**'
+      - 'web/**'
       - '.github/workflows/client-check.yml'
   push:
     branches:
       - main
     paths:
-      - 'client/**'
+      - 'web/**'
 jobs:
   build:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: client
+        working-directory: web
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
