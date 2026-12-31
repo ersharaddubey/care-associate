@@ -96,9 +96,30 @@ main { display: block; min-height: 55vh; }
 .topbar .emergency { color: #ffd2d2; font-weight: 700; }
 .topbar .emergency b { color: #fff; }
 
-.sitehead { transition: box-shadow .2s ease; }
+.sitehead { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,.97); box-shadow: 0 4px 18px rgba(11,42,69,.08); transition: box-shadow .2s ease; }
+.sitehead .navrow { position: relative; }
+@media (prefers-reduced-motion: reduce) { .sitehead { transition: none; } }
 .navrow { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: var(--header-h); }
 .logo { display: inline-flex; align-items: center; text-decoration: none; font: 600 24px/1 var(--font-head); color: var(--navy); white-space: nowrap; }
+
+.topnav{display:flex;align-items:center;justify-content:center;gap:clamp(10px,1.35vw,22px);min-width:0}
+.topnav>a,.topnav-services>summary{display:inline-flex;align-items:center;min-height:42px;color:var(--navy);font-size:13px;font-weight:750;text-decoration:none;white-space:nowrap;cursor:pointer}
+.topnav>a:hover,.topnav-services>summary:hover{color:var(--teal)}
+.topnav-services{position:relative;margin:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+.topnav-services>summary{padding:0;list-style:none}
+.topnav-services>summary::-webkit-details-marker{display:none}
+.topnav-services>summary::after{content:"";width:7px;height:7px;margin:0 0 3px 8px;border-right:1.7px solid currentColor;border-bottom:1.7px solid currentColor;transform:rotate(45deg)}
+.topnav-services[open]>summary::after{transform:rotate(225deg);margin-bottom:-3px}
+.topnav-services>a{display:block;padding:9px 13px;color:var(--navy);font-size:13px;font-weight:600;text-decoration:none;white-space:normal;border-bottom:1px solid var(--line)}
+.topnav-services>a:hover{background:var(--sky);color:var(--blue)}
+.topnav-services[open]{z-index:30}
+.topnav-services[open]>a:first-of-type{margin-top:8px}
+.topnav-services[open]{position:relative}
+.topnav-services[open]::before{content:"";position:absolute;top:42px;left:-14px;width:230px;height:8px}
+.topnav-services[open]>a{position:relative;z-index:2;background:#fff}
+.topnav-services[open]>a:last-child{border-radius:0 0 12px 12px}
+@media(min-width:1101px){.topnav-services[open]{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 38px rgba(11,42,69,.14);max-height:min(70vh,560px);overflow-y:auto;position:absolute;top:calc(50% - 20px);min-width:230px}}
+@media(max-width:1100px){.topnav{display:none}}
 
 .navlinks { display: flex; align-items: center; }
 .navlinks a { display: inline-flex; align-items: center; text-decoration: none; font-size: 14px; font-weight: 650; white-space: nowrap; }
@@ -2450,3 +2471,18 @@ button,input,textarea,select{font:inherit}
 .booking-summary dd{margin:0;text-align:right;font-weight:600}
 .booking-summary .total{border-top:1px solid var(--line);padding-top:8px;margin-top:4px}
 .booking-summary .total dd{font-size:1.1rem}
+
+
+/* Detailed service pages: readable feature grids, process and scope panels */
+.detail-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:24px 0}
+.detail-panel{height:100%;padding:24px;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 8px 24px rgba(19,55,75,.06)}
+.detail-panel h3{margin:8px 0 12px}
+.detail-panel p{margin:0;color:var(--muted);line-height:1.7}
+.detail-number{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--teal-soft);color:var(--teal);font-weight:800}
+.detail-kicker{font-weight:700;color:var(--teal);margin-top:12px}
+.detail-process{margin-top:24px;padding:18px 22px;background:var(--teal-soft);border-radius:14px}
+.service-detail-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;list-style:none;margin:0;padding:0}
+.service-detail-list li{position:relative;padding:18px 18px 18px 46px;border:1px solid var(--line);border-radius:14px;background:#fff;line-height:1.6}
+.service-detail-list li:before{content:"✓";position:absolute;left:17px;top:17px;font-weight:900;color:var(--teal)}
+@media(max-width:800px){.detail-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.detail-grid,.service-detail-list{grid-template-columns:1fr}.detail-panel{padding:19px}}

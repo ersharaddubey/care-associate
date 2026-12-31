@@ -3,6 +3,21 @@
   "outputDirectory": "client/dist",
   "redirects": [
     {
+      "source": "/book",
+      "destination": "/dashboard/?next=book",
+      "permanent": false
+    },
+    {
+      "source": "/booking",
+      "destination": "/dashboard/?next=booking",
+      "permanent": false
+    },
+    {
+      "source": "/emergency",
+      "destination": "/#emergency",
+      "permanent": false
+    },
+    {
       "source": "/app",
       "destination": "/dashboard/",
       "permanent": true

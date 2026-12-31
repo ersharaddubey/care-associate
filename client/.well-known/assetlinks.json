@@ -7,7 +7,10 @@
       "namespace": "android_app",
       "package_name": "com.careassociate.app",
       "sha256_cert_fingerprints": [
-        "5D:C7:3D:E3:30:8B:C5:3F:E2:14:7A:D3:EA:C4:4D:BD:E3:CB:9A:B3:55:96:B1:72:DE:95:F7:80:0A:A9:CF:13"
+        "5D:C7:3D:E3:30:8B:C5:3F:E2:14:7A:D3:EA:C4:4D:BD:E3:CB:9A:B3:55:96:B1:72:DE:95:F7:80:0A:A9:CF:13",
+        "16:52:5C:6C:93:2F:8E:62:53:23:09:0F:56:B5:CC:27:B5:23:54:95:87:B2:8E:06:56:FA:EC:2D:AC:73:6E:80",
+        "F1:7D:DE:66:79:27:C5:F8:1A:F9:66:7A:43:4F:C8:3D:A4:7B:B8:AB:D2:3E:4E:7C:79:30:E3:C3:60:1E:66:A0",
+        "10:E0:47:8C:42:12:C1:88:54:22:E5:4B:23:2F:06:F2:87:0A:6C:01:F4:58:03:A1:08:97:C0:57:09:84:27:EF"
       ]
     }
   }

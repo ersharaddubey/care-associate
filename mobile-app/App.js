@@ -30,23 +30,70 @@ const ROLE_NAME = 'Care Associate';
 // Official support contacts shown wherever the app offers help.
 const SUPPORT_PHONES = ['+918922096699', '+19179094940'];
 const SERVICES = [
-  { id: 'queue', icon: 'Queue', label: 'Queue & token' },
-  { id: 'report', icon: 'Reports', label: 'Reports' },
-  { id: 'accompany', icon: 'Accompany', label: 'Patient companion' },
-  { id: 'medicine', icon: 'Medicine', label: 'Medicine pickup' },
-  { id: 'admission', icon: 'Admission', label: 'Admission & discharge' },
-  { id: 'insurance', icon: 'Insurance', label: 'Insurance help' },
-  { id: 'other', icon: 'Other', label: 'Other task' },
+  { id: 'queue', icon: 'queue', label: 'Queue assistance' },
+  { id: 'token', icon: 'token', label: 'Token booking' },
+  { id: 'report', icon: 'report', label: 'Reports collection' },
+  { id: 'accompany', icon: 'accompany', label: 'Patient companion' },
+  { id: 'appointment', icon: 'appointment', label: 'Doctor appointment assistance' },
+  { id: 'registration', icon: 'registration', label: 'OPD registration' },
+  { id: 'diagnostics', icon: 'diagnostics', label: 'Lab & diagnostic coordination' },
+  { id: 'medicine', icon: 'medicine', label: 'Medicine pickup' },
+  { id: 'pharmacy', icon: 'pharmacy', label: 'Pharmacy & prescription collection' },
+  { id: 'admission', icon: 'admission', label: 'Admission support' },
+  { id: 'insurance', icon: 'insurance', label: 'Insurance / Ayushman paperwork' },
+  { id: 'billing', icon: 'billing', label: 'Billing & payment desk assistance' },
+  { id: 'records', icon: 'records', label: 'Medical records & file collection' },
+  { id: 'attendant', icon: 'attendant', label: 'Attendant & family coordination' },
+  { id: 'food', icon: 'food', label: 'Meal & essentials coordination' },
+  { id: 'transport', icon: 'transport', label: 'Hospital transport coordination' },
+  { id: 'wheelchair', icon: 'wheelchair', label: 'Wheelchair / porter coordination' },
+  { id: 'discharge', icon: 'discharge', label: 'Discharge & follow-up coordination' },
+  { id: 'other', icon: 'other', label: 'Other hospital task' },
+  { id: 'bedside', icon: 'other', label: 'Bedside Non-Medical Attendant' },
+  { id: 'home-shift', icon: 'other', label: 'Hospital-to-Home Transfer Assistance' },
+  { id: 'home-setup', icon: 'other', label: 'Post-Hospital Home Preparation' },
+  { id: 'relief', icon: 'other', label: 'Family Attendant Relief Shift' },
+  { id: 'tiffin', icon: 'other', label: 'Patient Meal & Tiffin Subscription' },
+  { id: 'laundry', icon: 'other', label: 'Laundry & Essentials Pickup' },
+  { id: 'equipment', icon: 'other', label: 'Medical Equipment Rental Coordination' },
+  { id: 'home-diagnostics', icon: 'other', label: 'Home Diagnostic Booking' },
+  { id: 'elder-companion', icon: 'other', label: 'Elderly Daily Companion & Errands' },
+  { id: 'digitization', icon: 'other', label: 'Medical Document Digitisation' },
+  { id: 'followup', icon: 'other', label: 'Follow-up Reminder & Coordination' },
+  { id: 'refill', icon: 'other', label: 'Prescription Refill Coordination' },
+  { id: 'physio', icon: 'other', label: 'Home Physiotherapy Booking' },
+  { id: 'travel', icon: 'other', label: 'Outstation Patient Travel Assistance' },
+  { id: 'donor', icon: 'other', label: 'Blood Bank Availability Coordination' },
 ];
-const svcOf = (id) => SERVICES.find((x) => x.id === id) || SERVICES[6];
+const svcOf = (id) => SERVICES.find((x) => x.id === id) || SERVICES[SERVICES.length - 1];
+// Same rate card as the website and server/pricing.js. Checkout is always priced by the server.
+const priceTag = (id) => id === 'token' ? '₹500 flat' : id === 'queue' ? '₹1,500 / 8 hrs' : 'From ₹500';
+const priceLine = (id) => {
+  if (id === 'token') return '₹500 flat per booking. No hourly duration.';
+  if (id === 'queue') return '₹1,500 for the first 8-hour shift, then ₹250 per additional hour.';
+  if (id === 'transport') return '₹500 first hour + ₹250 per additional hour. Pickup & drop is separate: ₹2,500 day / ₹3,500 night.';
+  return '₹500 first hour + ₹250 per additional hour.';
+};
 const SERVICE_DETAILS = {
-  queue: { title: 'Queue & Token Assistance', subtitle: 'Help with hospital queues and token counters.', when: 'Use when you only need a token / counter queue, not full-day help.', points: ['Token counter assistance', 'Queue updates', 'Family updates'], notIncluded: ['Clinical care or diagnosis', 'Jumping medical queues illegally', 'Doctor consultation'], steps: ['Choose hospital and visit time', 'Add counter or department', 'Confirm your booking'] },
-  report: { title: 'Medical Reports Collection', subtitle: 'Help with collecting and submitting medical reports.', when: 'Use when reports are ready to collect or need to be submitted.', points: ['Collect reports', 'Submit reports', 'Share progress updates'], notIncluded: ['Interpreting medical results', 'Lab testing', 'Clinical advice'], steps: ['Choose the collection centre', 'Add report details', 'Confirm your booking'] },
-  accompany: { title: 'Patient Accompaniment', subtitle: 'A companion for non-clinical tasks during a hospital visit.', when: 'Use when a patient needs a non-clinical companion at the hospital.', points: ['Find departments and counters', 'Registration assistance', 'Family coordination'], notIncluded: ['Nursing or clinical procedures', 'Medication decisions', 'Acting as a doctor'], steps: ['Add patient details', 'Choose visit time', 'Meet your Care Associate'] },
-  medicine: { title: 'Medicine Assistance', subtitle: 'Help with pharmacy visits and medicine pickup.', when: 'Use for pharmacy queues and medicine pickup only.', points: ['Pharmacy pickup', 'Billing queue assistance', 'Medicine handover'], notIncluded: ['Prescribing medicine', 'Changing prescriptions', 'Clinical counselling'], steps: ['Add pharmacy details', 'Keep the prescription ready', 'Confirm handover'] },
-  admission: { title: 'Admission & Discharge Support', subtitle: 'Help with admission and discharge counters.', when: 'Use on admission or discharge day for desk and document help.', points: ['Find the right desk', 'Document and queue assistance', 'Family updates'], notIncluded: ['Medical admission decisions', 'Nursing care', 'Billing disputes with hospital'], steps: ['Choose the hospital', 'Select admission or discharge', 'Track your booking'] },
-  insurance: { title: 'Insurance & Ayushman Assistance', subtitle: 'Help with hospital insurance and scheme counters.', when: 'Use for help-desk visits for insurance / Ayushman paperwork.', points: ['Find the help desk', 'Organise your documents', 'Submission updates'], notIncluded: ['Guaranteed claim approval', 'Legal representation', 'Changing policy terms'], steps: ['Choose the hospital desk', 'Add document details', 'Track your booking'] },
-  other: { title: 'Custom Hospital Task', subtitle: 'Request help with another non-medical hospital task.', when: 'Use for any other non-medical hospital errand.', points: ['Hospital errands', 'Document assistance', 'Counter coordination'], notIncluded: ['Clinical care', 'Emergency medical response', 'Legal advice'], steps: ['Describe the task', 'Choose hospital and time', 'Review and confirm'] },
+  queue: { title: 'Queue assistance', subtitle: 'Non-clinical help with hospital queues and counters.', when: 'Shift starts: Morning 10 AM, Evening 6 PM or Night 2 AM.', points: ['Queue and counter navigation', 'Progress and wait updates', 'Family updates with permission'], notIncluded: ['Jumping queues illegally', 'Clinical care or diagnosis', 'Doctor consultation'], steps: ['Choose hospital and time', 'Add counter or department', 'Confirm booking'] },
+  token: { title: 'Token booking', subtitle: 'A separate flat-fee request for token collection only.', points: ['Token counter assistance', 'Counter / department details', 'Token handover and confirmation'], notIncluded: ['Queue accompaniment for extended periods', 'Clinical care', 'Guaranteed token availability'], steps: ['Choose hospital and arrival time', 'Add department / counter', 'Confirm flat-fee booking'] },
+  report: { title: 'Reports collection', subtitle: 'Collect or submit ready lab reports, scans and medical files.', points: ['Collect ready reports', 'Submit documents to designated desk', 'Handover to authorized recipient'], notIncluded: ['Interpreting results', 'Lab testing', 'Clinical advice'], steps: ['Choose collection centre', 'Add report details', 'Confirm booking'] },
+  accompany: { title: 'Patient companion', subtitle: 'Non-clinical accompaniment between hospital departments and counters.', points: ['Department navigation', 'Registration and counter guidance', 'Family coordination'], notIncluded: ['Nursing or clinical procedures', 'Medication decisions', 'Acting as a doctor'], steps: ['Add patient details', 'Choose visit time', 'Meet your Care Associate'] },
+  appointment: { title: 'Doctor appointment assistance', subtitle: 'Appointment desk, slot and consultation queue coordination.', points: ['Appointment desk navigation', 'Doctor timing confirmation with hospital', 'Queue and registration guidance'], notIncluded: ['Medical consultation', 'Guaranteed appointment slot', 'Clinical advice'], steps: ['Select department', 'Add preferred doctor / slot', 'Confirm booking'] },
+  registration: { title: 'OPD registration', subtitle: 'Help with OPD registration and paperwork.', points: ['OPD registration counter guidance', 'Form and document organization', 'Token slip collection'], notIncluded: ['Entering false patient information', 'Clinical triage', 'Medical decisions'], steps: ['Add department', 'Keep ID and prior records ready', 'Confirm booking'] },
+  diagnostics: { title: 'Lab & diagnostic coordination', subtitle: 'Help navigate diagnostic desks and collect ready reports.', points: ['Find lab / scan counters', 'Submit authorized requisitions', 'Collect ready reports'], notIncluded: ['Taking samples', 'Performing tests', 'Interpreting results'], steps: ['Add test centre', 'Keep doctor requisition ready', 'Confirm booking'] },
+  medicine: { title: 'Medicine pickup', subtitle: 'Prescription-based pharmacy pickup and handover.', points: ['Pharmacy pickup', 'Billing queue assistance', 'Medicine handover'], notIncluded: ['Prescribing or substituting medicines', 'Changing dosage', 'Clinical counselling'], steps: ['Add pharmacy details', 'Keep prescription ready', 'Confirm handover'] },
+  pharmacy: { title: 'Pharmacy & prescription collection', subtitle: 'Pharmacy counter queues, bill collection and prescribed medicine handover.', points: ['Pharmacy queue coordination', 'Collect bill / receipt', 'Prescription-based medicine handover'], notIncluded: ['Prescribing medicines', 'Substitution decisions', 'Dosage advice'], steps: ['Add pharmacy details', 'Share prescription details', 'Confirm handover'] },
+  admission: { title: 'Admission support', subtitle: 'Admission desk, forms, deposit desk navigation and document coordination.', points: ['Admission desk and form coordination', 'Document and deposit counter navigation', 'Family updates'], notIncluded: ['Admission decisions', 'Nursing care', 'Handling patient consent on their behalf'], steps: ['Choose hospital', 'Select admission desk', 'Track booking'] },
+  insurance: { title: 'Insurance / Ayushman paperwork', subtitle: 'TPA, cashless, Ayushman and insurance desk paperwork support.', points: ['Find insurance / TPA desk', 'Organize provided documents', 'Submission status updates'], notIncluded: ['Guaranteed claim approval', 'Legal representation', 'Changing policy terms'], steps: ['Choose help desk', 'Add policy / scheme details', 'Track booking'] },
+  billing: { title: 'Billing & payment desk assistance', subtitle: 'Non-clinical help navigating hospital billing counters.', points: ['Billing counter navigation', 'Collect estimates and receipts', 'Coordinate payment desk visits'], notIncluded: ['Handling UPI PINs, passwords or OTPs', 'Making financial decisions', 'Disputing bills as legal representative'], steps: ['Add billing desk details', 'Specify required documents', 'Confirm booking'] },
+  records: { title: 'Medical records & file collection', subtitle: 'Collect authorized copies of reports and patient files.', points: ['Request authorized copies', 'Collect reports / summaries', 'Handover to patient or authorized relative'], notIncluded: ['Access without patient authorization', 'Interpreting records', 'Changing medical records'], steps: ['List required records', 'Keep ID / authorization ready', 'Confirm booking'] },
+  attendant: { title: 'Attendant & family coordination', subtitle: 'Coordinate visitor passes and updates with the nominated family contact.', points: ['Visitor / attendant desk guidance', 'Family communication', 'Approved non-clinical errands'], notIncluded: ['Continuous bedside nursing', 'Personal medical care', 'Unapproved access'], steps: ['Add family contact', 'Explain coordination needs', 'Confirm booking'] },
+  food: { title: 'Meal & essentials coordination', subtitle: 'Coordinate permitted meals, water and personal essentials.', points: ['Coordinate permitted meal orders', 'Water and essentials pickup', 'Follow hospital food rules'], notIncluded: ['Medical diet planning', 'Feeding or nursing assistance', 'Bringing prohibited outside food'], steps: ['Check hospital rules', 'List permitted essentials', 'Confirm booking'] },
+  transport: { title: 'Hospital transport coordination', subtitle: 'Coordinate an approved vehicle or pickup / drop arrangement.', points: ['Pre-booked pickup / drop coordination', 'Confirm vehicle and pickup point', 'Coordinate with family'], notIncluded: ['Emergency ambulance dispatch', 'Medical transport without suitable vehicle', 'Guaranteed vehicle availability'], steps: ['Add pickup and drop addresses', 'Confirm vehicle availability', 'Confirm booking'] },
+  wheelchair: { title: 'Wheelchair / porter coordination', subtitle: 'Request and coordinate hospital wheelchair or porter availability.', points: ['Ask hospital for wheelchair / porter availability', 'Coordinate pickup and return', 'Help navigate permitted routes'], notIncluded: ['Lifting or clinical transfers', 'Operating medical equipment', 'Nursing care'], steps: ['Ask hospital about availability', 'Add pickup location', 'Confirm booking'] },
+  discharge: { title: 'Discharge & follow-up coordination', subtitle: 'Coordinate discharge desk, final bill, pharmacy and follow-up tasks.', points: ['Discharge paperwork and billing desk', 'Collect final reports and prescribed medicines', 'Follow-up appointment and transport coordination'], notIncluded: ['Doctor discharge decisions', 'Explaining clinical instructions', 'Removing IV / cannula or wound care'], steps: ['Choose discharge date', 'List documents and counters', 'Confirm booking'] },
+  other: { title: 'Other hospital task', subtitle: 'Request another permitted non-medical hospital errand.', points: ['Hospital errands', 'Document assistance', 'Counter coordination'], notIncluded: ['Clinical care', 'Emergency response', 'Legal advice'], steps: ['Describe the task', 'Choose hospital and time', 'Review and confirm'] },
 };
 const STATUS = { awaiting_payment: 'Payment pending', pending: 'Waiting for associate', accepted: 'Confirmed', on_the_way: 'Associate on the way', ongoing: 'In progress', completed: 'Completed', cancelled: 'Cancelled' };
 const UPI_RE = /^[a-zA-Z0-9.\-_]{2,256}@[a-zA-Z]{2,64}$/;
@@ -184,12 +231,12 @@ async function pickPhoto() {
 }
 
 // ---------- Official Care Associate logo ----------
-const LOGO_URI = 'https://careassociate.in/logo-icon.png';
+const LOGO_IMAGE = require('./assets/icon.png');
 function Logo({ size = 64 }) {
   return (
     <Image
-      source={{ uri: LOGO_URI }}
-      style={{ width: size, height: size * 0.68, resizeMode: 'contain' }}
+      source={LOGO_IMAGE}
+      style={{ width: size * 0.8, height: size * 0.8, borderRadius: size * 0.16, resizeMode: 'contain' }}
       accessibilityLabel="Care Associate"
     />
   );
@@ -734,7 +781,7 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
   const [hospitalOptions, setHospitalOptions] = useState([]);
   const [hospitalListOpen, setHospitalListOpen] = useState(false);
   const [date, setDate] = useState('');
-  const [time, setTime] = useState('09:00');
+  const [time, setTime] = useState('10:00');
   // Smart defaults: last hospital/city + next morning 09:00
   useEffect(() => {
     let live = true;
@@ -755,7 +802,7 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
         if (now.getHours() >= 18) {
           const tmr = new Date(now.getTime() + 24 * 60 * 60 * 1000);
           setDate(ymd(tmr));
-          setTime('09:00');
+          setTime('10:00');
         } else if (!date) {
           setDate(ymd(now));
           setTime('09:00');
@@ -764,8 +811,10 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
     })();
     return () => { live = false; };
   }, [user && user.id]);
-  const [hours, setHours] = useState(4);
+  const [hours, setHours] = useState(8);
   const [bookingType, setBookingType] = useState('hourly');
+  // Queue shifts are 8 hours minimum and can be extended up to 12 (same as the website calculator).
+  const queueHours = Math.min(12, Math.max(8, hours));
   const [pickupDrop, setPickupDrop] = useState(false);
   const [useReferralReward,setUseReferralReward]=useState(false);
   const [referralRewardBalance,setReferralRewardBalance]=useState(0);
@@ -787,15 +836,16 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
     setPayMethod(m);
     AsyncStorage.setItem('ca_pref_pay_method', m).catch(() => {});
   };
-  useEffect(() => { if (selectedService) setF(old => ({ ...old, service: selectedService })); }, [selectedService]);
+  useEffect(() => { if (selectedService) { setF(old => ({ ...old, service: selectedService })); setBookingType(selectedService === 'token' ? 'token' : 'hourly'); if (selectedService === 'token' || selectedService === 'queue') setPickupDrop(false); if (selectedService === 'queue') { setTime('10:00'); setHours(8); } } }, [selectedService]);
   useEffect(() => { if (user?.role === 'patient') { api('/patient/experience').then(setPatientExperience).catch(() => {}); api('/referrals/mine').then(r=>setReferralRewardBalance(Number(r.referralRewardBalance||0))).catch(()=>setReferralRewardBalance(0)); } else { setPatientExperience(null); } }, [user?.id]);
-  useEffect(() => { if (repeatBooking) { setF(old => ({ ...old, service: repeatBooking.service || 'queue', hospital: repeatBooking.hospital || '', city: repeatBooking.city || user?.city || '', details: repeatBooking.details || '' })); setDate(''); setPick('any'); } }, [repeatBooking?._id]);
+  useEffect(() => { if (repeatBooking) { const service=repeatBooking.service || 'queue'; setF(old => ({ ...old, service, hospital: repeatBooking.hospital || '', city: repeatBooking.city || user?.city || '', details: repeatBooking.details || '' })); setBookingType(service==='token'?'token':'hourly'); setPickupDrop(!!repeatBooking.pickupDrop && service!=='token' && service!=='queue'); if(service==='queue'){setTime('10:00');setHours(8);} setDate(''); setPick('any'); } }, [repeatBooking?._id]);
 
   const range = () => {
     const [y, mo, d] = date.split('-').map(Number);
     const [hh, mm] = time.split(':').map(Number);
     const start = new Date(y, mo - 1, d, hh, mm);
-    return { startTime: start.toISOString(), endTime: new Date(start.getTime() + (bookingType === 'token' ? 1 : hours) * 3600000).toISOString() };
+    const duration = bookingType === 'token' ? 1 : f.service === 'queue' ? queueHours : hours;
+    return { startTime: start.toISOString(), endTime: new Date(start.getTime() + duration * 3600000).toISOString() };
   };
 
   const [cityAvailNote, setCityAvailNote] = useState('');
@@ -817,12 +867,12 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
     const t = setTimeout(() => {
       const r = range();
       const q = `startTime=${encodeURIComponent(r.startTime)}&endTime=${encodeURIComponent(r.endTime)}&city=${encodeURIComponent(f.city.trim())}&hospital=${encodeURIComponent(f.hospital.trim())}`;
-      Promise.all([api('/price', 'POST', { ...r, bookingType }), api('/availability?' + q)])
+      Promise.all([api('/price', 'POST', { ...r, service: f.service, bookingType, pickupDrop }), api('/availability?' + q)])
         .then(([p, a]) => { if (live) { setPrice(p); setFree(a); setPick('any'); } })
         .catch((e) => { if (live) { setPrice(null); setFree([]); notify(e.message, true); } });
     }, 400);
     return () => { live = false; clearTimeout(t); };
-  }, [date, time, hours, bookingType, f.city, f.hospital]);
+  }, [date, time, hours, bookingType, pickupDrop, f.service, f.city, f.hospital]);
 
   const bookingRequestRef = useRef({ fingerprint: '', key: '' });
   const book = async () => {
@@ -850,7 +900,7 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
             if (result.paymentStatus === 'paid') {
               try { await AsyncStorage.setItem('ca_last_booking_place', JSON.stringify({ hospital: f.hospital, city: f.city })); } catch (e) {}
               try { await AsyncStorage.setItem('ca_preferred_pay', 'upi'); } catch (e) {}
-              const amount = Number((price && (price.total || price.baseAmount)) || 0) + (pickupDrop ? 500 : 0);
+              const amount = Number(order.amount || (price && price.totalWithAddons) || 0);
               setPaySuccess({
                 hospital: f.hospital,
                 city: f.city,
@@ -963,12 +1013,19 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
       <Text style={s.sec}>1. Book hospital help — what do you need?</Text>
       <View style={s.svcGrid}>
         {SERVICES.map((sv) => (
-          <TouchableOpacity key={sv.id} style={[s.svc, f.service === sv.id && s.svcOn]} onPress={() => onOpenService ? onOpenService(sv.id) : setF({ ...f, service: sv.id })}>
-            <MenuIcon id={sv.id} size={22} /><Text style={s.serviceLabel}>{sv.label}</Text>
+          <TouchableOpacity key={sv.id} style={[s.svc, f.service === sv.id && s.svcOn]} onPress={() => { setF({ ...f, service: sv.id }); setBookingType(sv.id === 'token' ? 'token' : 'hourly'); if (sv.id === 'token') setPickupDrop(false); if (onOpenService) onOpenService(sv.id); }}>
+            <MenuIcon id={sv.id} size={22} /><Text style={s.serviceLabel}>{sv.label}</Text><Text style={s.muted}>{priceTag(sv.id)}</Text>
           </TouchableOpacity>
         ))}
       </View>
+      <Text style={s.muted}>{priceLine(f.service)}</Text>
       {!!SERVICE_DETAILS[f.service]?.when && <Text style={s.muted}>{SERVICE_DETAILS[f.service].when}</Text>}
+      <View style={s.card}>
+        <Text style={s.h2}>Price list</Text>
+        {[['Token booking', '₹500 flat'], ['Queue assistance (8-hour shift)', '₹1,500'], ['Queue extra hour', '₹250'], ['Other services, first hour', '₹500'], ['Other services, extra hour', '₹250'], ['Pickup & drop, 10 AM–7 PM', '₹2,500'], ['Pickup & drop, 8 PM–10 AM', '₹3,500']].map(([name, amount]) => (
+          <View key={name} style={s.rowBetween}><Text style={[s.muted, { flex: 1 }]}>{name}</Text><Text style={s.muted}>{amount}</Text></View>
+        ))}
+      </View>
 
       <Text style={s.sec}>2. Which hospital?</Text>
       <Input placeholder="Type to search or enter hospital name" value={f.hospital} onChangeText={value => { set('hospital')(value); setHospitalListOpen(!!value.trim()); }} />
@@ -986,12 +1043,12 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
       {!!cityAvailNote && <Text style={[s.muted, { marginBottom: 8 }]}>{cityAvailNote}</Text>}
       {!!price && (
         <View style={{ backgroundColor: '#EDE9FE', borderRadius: 10, padding: 10, marginBottom: 8 }}>
-          <Text style={{ fontWeight: '700', color: C.p }}>Live estimate: ₹{Number(price.total || 0) + (pickupDrop ? 500 : 0)}</Text>
+          <Text style={{ fontWeight: '700', color: C.p }}>Live estimate: ₹{Number(price.totalWithAddons ?? price.total ?? 0)}</Text>
           <Text style={s.muted}>Updates as you change hours / time. Final charge after visit if hours change with consent.</Text>
         </View>
       )}
       <Input placeholder="Anything we should know? (doctor, department, reports...)" multiline value={f.details} onChangeText={set('details')} />
-      <View style={[s.card,s.newBookingView2]}><View style={s.rowBetween}><View style={s.newBookingView3}><Text style={s.newBookingText5}>Pickup & Drop service</Text><Text style={s.muted}>Travel expenses will be borne by you. We will provide a Care Associate to assist you with pickup and drop for your hospital visit. Fixed service charge: ₹500. Includes 2 hours of assistance; you can add more hours below.</Text></View><Switch value={pickupDrop} onValueChange={(on)=>{setPickupDrop(on);if(on){setBookingType('hourly');setHours((h)=>Math.max(2,h));}}} trackColor={{true:C.p}} /></View></View>
+      <View style={[s.card,s.newBookingView2]}><View style={s.rowBetween}><View style={s.newBookingView3}><Text style={s.newBookingText5}>Pickup & Drop service</Text><Text style={s.muted}>Travel expenses will be borne by you. We will provide a Care Associate to assist you with pickup and drop for your hospital visit. Fixed charge: ₹2,500 (10 AM–7 PM) or ₹3,500 (8 PM–10 AM), regardless of assistance duration. Travel expenses are yours.</Text></View><Switch disabled={f.service === 'queue'} value={pickupDrop} onValueChange={(on)=>{setPickupDrop(on);if(on){setBookingType('hourly');setHours((h)=>Math.max(1,h));}}} trackColor={{true:C.p}} /></View></View>
       <Text style={s.sec}>2. Booking for</Text>
       <View style={[s.card, s.newBookingView2]}>
         <View style={s.newBookingRow}>
@@ -1027,21 +1084,22 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
       </View>
       {!!date && <Text style={s.newBookingText9}>{fmtDay(date)}</Text>}
 
-      {f.service === 'queue' && <View style={s.card}><Text style={s.newBookingText5}>Booking type</Text><View style={s.chips}><Chip label="Hourly assistance" on={bookingType==='hourly'} onPress={()=>setBookingType('hourly')} /><Chip label="Token only • ₹250 fixed" on={bookingType==='token'} onPress={()=>{if(pickupDrop){notify('Pickup & drop needs an hourly booking (2 hours included). Turn it off to choose token only.',true);return;}setBookingType('token');}} /></View>{bookingType==='token' && <Text style={s.muted}>Choose your arrival time. No hourly duration is charged.</Text>}</View>}
+      {f.service === 'queue' && <View style={s.card}><Text style={s.newBookingText5}>Queue assistance · ₹1,500 / 8 hours</Text><Text style={s.muted}>Choose a shift start: Morning 10 AM, Evening 6 PM or Night 2 AM. Every hour after the first 8 costs ₹250.</Text></View>}
+       {f.service === 'token' && <View style={s.card}><Text style={s.newBookingText5}>Token booking • ₹500 fixed</Text><Text style={s.muted}>One booking for token collection. No hourly charge and no duration selection.</Text></View>}
       <Text style={s.sec}>4. Schedule your care</Text>
       <View style={[s.card, s.newBookingView2]}>
         <View style={s.authRow3}>
           <View style={s.authScrollView}>
             <Text style={s.newBookingText10}>Preferred start time</Text>
-            <Input placeholder="HH:MM" value={time} onChangeText={setTime} keyboardType="numbers-and-punctuation" />
-            <Text style={s.newBookingText11}>24-hour format</Text>
+            {f.service === 'queue' ? <Text style={s.muted}>Select a shift start</Text> : <Input placeholder="HH:MM" value={time} onChangeText={setTime} keyboardType="numbers-and-punctuation" />}
+            <Text style={s.newBookingText11}>{f.service === 'queue' ? 'Morning 10:00 · Evening 18:00 · Night 02:00' : '24-hour format'}</Text>
           </View>
           <LiveWatch />
         </View>
-        {!validTime(time) && <Text style={s.newBookingText12}>Enter time in HH:MM format, for example 09:30.</Text>}
+        {f.service !== 'queue' && !validTime(time) && <Text style={s.newBookingText12}>Enter time in HH:MM format, for example 09:30.</Text>}
         <Text style={s.newBookingText13}>Quick select</Text>
-        <View style={s.chips}>{['06:00', '09:00', '12:00', '15:00', '18:00', '21:00'].map((t) => <Chip key={t} label={t} on={time === t} onPress={() => setTime(t)} />)}</View>
-        {bookingType === 'hourly' && <><View style={s.newBookingBox2} />
+        <View style={s.chips}>{(f.service === 'queue' ? ['10:00', '18:00', '02:00'] : ['06:00', '09:00', '12:00', '15:00', '18:00', '21:00']).map((t) => <Chip key={t} label={f.service === 'queue' ? ({'10:00':'Morning · 10 AM','18:00':'Evening · 6 PM','02:00':'Night · 2 AM'}[t]) : t} on={time === t} onPress={() => setTime(t)} />)}</View>
+        {bookingType === 'hourly' && f.service !== 'queue' && <><View style={s.newBookingBox2} />
         <View style={s.newBookingRow2}>
           <View>
             <Text style={s.newBookingText14}>Care duration</Text>
@@ -1049,7 +1107,11 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
           </View>
           <Text style={s.newBookingText16}>{hours} <Text style={s.newBookingText17}>hrs</Text></Text>
         </View>
-        <View style={s.chips}>{[2, 4, 8, 12, 24, 48].map((h) => <Chip key={h} label={h >= 24 ? `${h / 24} day${h > 24 ? 's' : ''}` : `${h} hours`} on={hours === h} onPress={() => setHours(h)} />)}</View></>}
+        <View style={s.chips}>{[1, 2, 4, 8, 12, 24, 48].map((h) => <Chip key={h} label={h >= 24 ? `${h / 24} day${h > 24 ? 's' : ''}` : `${h} hours`} on={hours === h} onPress={() => setHours(h)} />)}</View></>}
+        {f.service === 'queue' && <>
+          <Text style={s.newBookingText14}>Shift duration</Text>
+          <Text style={s.newBookingText15}>8 hours included, extra hours ₹250 each</Text>
+          <View style={s.chips}>{[8, 9, 10, 11, 12].map((h) => <Chip key={h} label={`${h} hours`} on={queueHours === h} onPress={() => setHours(h)} />)}</View></>}
       </View>
 
       {!!date && <>
@@ -1069,20 +1131,20 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
           </TouchableOpacity>
         </View>}
         <View style={s.card}>
-          {!price ? <Text style={s.muted}>Calculating price…</Text> : bookingType === 'token' ? <Text style={s.muted}>Token booking • No duration • ₹250 fixed</Text> : <Text style={s.muted}>{price.totalHours} hours • Day ₹150/hr • Night (8 PM to 6 AM) ₹200/hr</Text>}
+          {!price ? <Text style={s.muted}>Calculating price…</Text> : bookingType === 'token' ? <Text style={s.muted}>Token booking • No duration • ₹500 fixed</Text> : <Text style={s.muted}>{f.service === 'queue' ? `${queueHours} hours · ₹1,500 for first 8 + ₹250 per extra hour` : `${price.totalHours} hours · first hour ₹500 + ₹250 per extra hour`}</Text>}
           <Text style={s.muted}>Need only a queue token? Choose a token booking. Need someone to stay with you? Book by the hour. Refunds for cancelled paid bookings go through support.</Text>
-          {!!price && <Text style={s.price}>Base price: ₹{price.baseAmount ?? price.total}</Text>}
-          {pickupDrop&&<Text style={s.muted}>Pickup & Drop service charge: +₹500 (travel expenses are yours)</Text>}
-          {!!price&&<Text style={s.price}>Estimated total: ₹{Number(price.total||0)+(pickupDrop?500:0)}</Text>}
+          {!!price && <Text style={s.price}>{pickupDrop ? 'Fixed pickup & drop price' : 'Base price'}: ₹{price.baseAmount ?? price.total}</Text>}
+          {pickupDrop&&<Text style={s.muted}>Travel expenses are yours. The fixed charge depends on the selected start time.</Text>}
+          {!!price&&<Text style={s.price}>Estimated total: ₹{Number(price.totalWithAddons ?? price.total ?? 0)}</Text>}
         </View>
         {!!date && !!f.hospital.trim() && (
           <View style={[s.card, { borderColor: C.p, borderWidth: 1 }]}>
             <Text style={s.h2}>Booking summary</Text>
             <Text style={s.muted}>Preferred checkout on this device: UPI (saved after first successful pay).</Text>
-            <Text style={s.supportCardText}>{svcOf(f.service).label}{bookingType === 'token' ? ' • Token' : ` • ${hours} hr`}</Text>
+            <Text style={s.supportCardText}>{svcOf(f.service).label}{bookingType === 'token' ? ' • Flat ₹500 token booking' : ` • ${f.service === 'queue' ? queueHours : hours} hr`}</Text>
             <Text>{f.hospital}, {f.city}</Text>
             <Text style={s.muted}>{fmtDay(date)} • {time}</Text>
-            {!!price && <Text style={s.price}>Amount: ₹{Number(price.total||0)+(pickupDrop?500:0)}</Text>}
+            {!!price && <Text style={s.price}>Amount: ₹{Number(price.totalWithAddons ?? price.total ?? 0)}</Text>}
             <Text style={s.muted}>Non-medical hospital assistance only. Not clinical care.</Text>
           </View>
         )}
@@ -1123,6 +1185,7 @@ function ServiceDetail({ serviceId, onBack, onContinue }) {
         <MenuIcon id={service.id} size={30} />
         <Text style={[s.h2, s.serviceDetailText]}>{detail.title}</Text>
         <Text style={s.serviceDetailText2}>{detail.subtitle}</Text>
+        <Text style={[s.muted, { marginTop: 6 }]}>{priceLine(service.id)}</Text>
         {!!detail.when && <Text style={[s.muted, { marginTop: 6 }]}>{detail.when}</Text>}
         <View style={s.serviceDetailRow}>
           <Text style={s.tag}>Verified associates</Text>

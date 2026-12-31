@@ -47,12 +47,12 @@
       const service = $('calcService'), mode = $('calcMode'), hours = $('calcHours'), pickup = $('calcPickup');
       const modeWrap = $('calcModeWrap'), hoursWrap = $('calcHoursWrap'), book = $('calcBook');
       const lines = $('calcLines'), totalEl = $('calcTotal');
-      const PICKUP_MIN_HOURS = 2;
+      const PICKUP_MIN_HOURS = 1;
       const rupee = (n) => '₹' + Number(n || 0).toLocaleString('en-IN');
-      // Hour options: 1-12, or 2-12 when pickup & drop is selected (2 hours are included with pickup & drop).
+      // Hour options: 1-12; pickup & drop pricing is fixed regardless of duration.
       const fillHours = () => {
-        const min = pickup.checked ? PICKUP_MIN_HOURS : 1;
-        const keep = Math.max(Number(hours.value) || 2, min);
+        const min = pickup.checked ? PICKUP_MIN_HOURS : (service.value === 'queue' ? 8 : 1);
+        const keep = Math.max(Number(hours.value) || 1, min);
         hours.replaceChildren();
         for (let h = min; h <= 12; h++) { const o = document.createElement('option'); o.value = String(h); o.textContent = h + (h === 1 ? ' hour' : ' hours'); hours.append(o); }
         hours.value = String(keep);
@@ -61,34 +61,36 @@
       const addLine = (label, amount) => { const row = document.createElement('div'); const a = document.createElement('span'); a.textContent = label; const b = document.createElement('span'); b.textContent = amount; row.append(a, b); lines.append(row); };
       // Calculated in the browser so the total never depends on the network. Same rules as server/pricing.js;
       // live rates replace these defaults when /api/pricing responds. Checkout is still priced by the server.
-      let rates = { dayRate: 150, nightRate: 200, tokenBase: 250, pickupDropFee: 500 };
+      let rates = { tokenBase: 500, standardBase: 500, queueAssistanceBase: 1500, extraHourRate: 250, pickupDropDayFee: 2500, pickupDropNightFee: 3500 };
       const update = () => {
         const isQueue = service.value === 'queue';
+        const token = service.value === 'token';
         // Pickup & drop is always an hourly booking, so token-only is switched off while it is ticked.
-        if (pickup.checked && mode.value === 'token') mode.value = 'hourly';
-        const tokenOpt = mode.querySelector('option[value="token"]'); if (tokenOpt) tokenOpt.disabled = pickup.checked;
-        modeWrap.hidden = !isQueue;
-        const token = isQueue && mode.value === 'token';
+        if (token) pickup.checked = false;
+        pickup.disabled = token;
+        modeWrap.hidden = true;
         hoursWrap.hidden = token;
         lines.replaceChildren();
         let total;
-        if (token) { total = rates.tokenBase; addLine('Queue token (flat fee)', rupee(total)); }
-        else { total = Number(hours.value) * rates.dayRate; addLine('Day rate · ' + hours.value + ' h × ' + rupee(rates.dayRate), rupee(total)); }
-        if (pickup.checked) { total += rates.pickupDropFee; addLine('Pickup & drop service charge', rupee(rates.pickupDropFee)); }
+        if (token) { total = rates.tokenBase; addLine('Token booking (one flat fee; no hourly charge)', rupee(total)); }
+        else if (pickup.checked) { total = rates.pickupDropDayFee; addLine('Fixed daytime pickup & drop (night rate ₹' + rates.pickupDropNightFee + ')', rupee(total)); }
+        else if (isQueue) { const extra = Math.max(0, Number(hours.value) - 8); total = rates.queueAssistanceBase + extra * rates.extraHourRate; addLine('Queue assistance · first 8 hours + ' + extra + ' extra hour(s) at ₹' + rates.extraHourRate, rupee(total)); }
+        else { total = rates.standardBase + Math.max(0, Number(hours.value) - 1) * rates.extraHourRate; addLine('Service starting charge · first hour + ' + Math.max(0, Number(hours.value) - 1) + ' extra hour(s)', rupee(total)); }
         totalEl.textContent = rupee(total);
         if (book) {
           const q = new URLSearchParams({ next: 'book', service: service.value });
           if (!token) q.set('hours', hours.value);
           if (pickup.checked) q.set('pickup', '1');
-          if (isQueue && !token) q.set('type', 'hourly');
+          if (isQueue) q.set('type', 'hourly');
           book.href = '/dashboard/?' + q.toString();
         }
       };
       pickup.addEventListener('change', () => { fillHours(); update(); });
-      [service, mode, hours].forEach((el) => { el.addEventListener('input', update); el.addEventListener('change', update); });
+      service.addEventListener('change', () => { fillHours(); update(); });
+      [mode, hours].forEach((el) => { el.addEventListener('input', update); el.addEventListener('change', update); });
       update();
       fetch(apiBase + '/api/pricing').then((r) => (r.ok ? r.json() : null)).then((d) => {
-        if (!d || !Object.keys(rates).every((k) => Number.isFinite(d[k]))) return;
+        if (!d || !['tokenBase','standardBase','queueAssistanceBase','extraHourRate','pickupDropDayFee','pickupDropNightFee'].every((k) => Number.isFinite(d[k]))) return;
         rates = d; update();
       }).catch(() => {});
     }
@@ -233,8 +235,8 @@
       document.querySelectorAll('[data-user-only]').forEach((el) => {
         // The public header never shows an admin entry; admins open /admin/ directly.
         el.hidden = !signedIn || user.role === 'admin';
-        if (signedIn) el.textContent = user.name ? user.name : 'My dashboard';
-        else if (el.dataset.defaultLabel) el.textContent = el.dataset.defaultLabel;
+        const label = el.querySelector('[data-user-name]') || el;
+        label.textContent = (signedIn && user.name) || label.dataset.defaultLabel || 'My dashboard';
       });
     }
     try { syncHeaderAuth(JSON.parse(localStorage.getItem('ca_web_user') || 'null')); }
@@ -247,20 +249,22 @@
       }
     });
 
-    // Mobile menu
+    // Side menu (all screen sizes)
     const btn = document.querySelector('.menu');
     const nav = document.getElementById('primary-nav');
     const setMenu = (open) => {
       if (!btn || !nav) return;
       nav.classList.toggle('open', open);
+      if (open) nav.querySelector('.sm-close').focus();
+      else if (nav.contains(document.activeElement)) btn.focus();
       btn.setAttribute('aria-expanded', String(open));
       btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     };
     if (btn && nav) {
       btn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
-      nav.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+      nav.addEventListener('click', (e) => { if (e.target.closest('a, .sm-close')) setMenu(false); });
+      document.addEventListener('click', (e) => { if (!nav.contains(e.target) && !btn.contains(e.target)) setMenu(false); });
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
-      window.addEventListener('resize', () => { if (window.innerWidth > 1320) setMenu(false); });
     }
 
     // Active nav link

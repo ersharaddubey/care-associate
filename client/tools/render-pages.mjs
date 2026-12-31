@@ -4,8 +4,8 @@
  * live in ONE place, and builds the editable-content map used by the Website Content panel.
  *
  *   templates/layout.html          page shell
- *   templates/partials/*.html      head, header, footer, icons, features, after-book
- *   templates/pages/<slug>.html    page body; first lines carry <!--title:--> / <!--description:-->
+ *   src/site/partials/*.jsx        (templates/partials/head.html) header, footer, icons, features, after-book
+ *   src/site/pages/<slug>.jsx      page body (React); first lines carry <!--title:--> / <!--description:-->
  *   tools/slides.defaults.json     default slider slides
  *
  * Output:  home.html, pages/<slug>/index.html   (copied to dist by build.sh)
@@ -17,10 +17,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'node-html-parser';
+import { loadTemplates } from './jsx-templates.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
-const partial = (name) => read(`templates/partials/${name}.html`).trim();
+const jsx = await loadTemplates(root);
+const partial = (name) => (jsx.partials[name] ?? read(`templates/partials/${name}.html`)).trim();
 
 const layout = read('templates/layout.html');
 const slideDefaults = JSON.parse(read('tools/slides.defaults.json'));
@@ -34,6 +36,7 @@ const pagePath = (slug) => (slug === 'home' ? '/' : LEGAL.has(slug) ? `/${slug}.
 const clean = (v) => String(v == null ? '' : v).trim();
 const company = {
   legalName: clean(cfg.company?.legalName),
+  merchantLegalName: clean(cfg.company?.merchantLegalName),
   address: Object.fromEntries(['line1', 'line2', 'city', 'state', 'pincode'].map((k) => [k, clean(cfg.company?.address?.[k])])),
   addresses: (cfg.company?.addresses || []).map((a) => ({
     label: clean(a.label),
@@ -52,13 +55,40 @@ const addressLine = company.addresses.length
   : [company.address.line1, company.address.line2, company.address.city, company.address.state, company.address.pincode].filter(Boolean).join(', ');
 const hasAddress = company.addresses.length > 0 || !!(company.address.line1 && company.address.city && company.address.state && company.address.pincode);
 const SERVICE_LIST = [
-  ['Queue & token assistance', 'Queue support, token collection and updates when your turn is near.'],
-  ['Medical report collection', 'Help collecting diagnostic and lab reports and delivering them to you.'],
-  ['Patient companion', 'A companion for non-clinical tasks and movement between hospital departments.'],
-  ['Prescription-based medicine pickup', 'Medicine pickup only against a valid prescription; no medical advice.'],
-  ['Admission & discharge paperwork', 'Forms, billing counters and hospital file formalities.'],
-  ['Insurance paperwork assistance', 'Paperwork help only; we are not an insurer, TPA or government body.'],
-  ['Ambulance service arrangements', 'Ambulance service requests arranged by phone at +91 89220 96699.'],
+  ['Token booking', 'Flat ₹500 per booking for token collection only; no hourly duration.'],
+  ['Queue assistance', 'Non-clinical queue and counter coordination, ₹1,500 for the first 8-hour shift, then ₹250 per additional hour.'],
+  ['OPD registration', 'Registration forms, identity documents, counter navigation and token slips.'],
+  ['Doctor appointment assistance', 'Appointment desk, doctor timing and consultation queue coordination.'],
+  ['Reports collection', 'Collect ready lab reports, scans and authorized medical documents.'],
+  ['Lab and diagnostic coordination', 'Find diagnostic counters, submit authorized requisitions and collect ready reports.'],
+  ['Patient companion', 'Non-clinical accompaniment between hospital departments and counters.'],
+  ['Medicine pickup', 'Prescription-based pharmacy pickup and handover only.'],
+  ['Pharmacy and prescription collection', 'Pharmacy queues, bills and prescribed medicine handover.'],
+  ['Admission support', 'Admission desk, forms, deposit counter and document coordination.'],
+  ['Insurance and Ayushman paperwork', 'TPA, cashless and government-scheme desk paperwork coordination.'],
+  ['Billing and payment desk assistance', 'Hospital estimate, billing counter, receipts and payment desk navigation.'],
+  ['Medical records and file collection', 'Collect records and reports only with patient or authorized-relative permission.'],
+  ['Attendant and family coordination', 'Visitor passes, approved errands and family updates.'],
+  ['Meal and essentials coordination', 'Coordinate permitted meals, water and personal essentials.'],
+  ['Hospital transport coordination', 'Coordinate pre-arranged pickup and drop; not emergency dispatch.'],
+  ['Wheelchair and porter coordination', 'Coordinate hospital wheelchair or porter availability.'],
+  ['Discharge and follow-up coordination', 'Discharge documents, final bill, pharmacy, reports and follow-up tasks.'],
+  ['Other hospital task', 'Other permitted non-medical hospital errands and coordination.'],
+  ['Bedside Non-Medical Attendant', 'Non-clinical bedside presence, meal and water assistance, belongings and family coordination. No nursing, medication administration or clinical care.'],
+  ['Hospital-to-Home Transfer Assistance', 'Coordinate a planned ride, luggage and a non-clinical escort from hospital discharge to home.'],
+  ['Post-Hospital Home Preparation', 'Basic room and bed setup, housekeeping and essential-grocery preparation before the patient returns home.'],
+  ['Family Attendant Relief Shift', 'A verified non-clinical companion temporarily relieves a family member during an agreed shift.'],
+  ['Patient Meal & Tiffin Subscription', 'Coordinate meal delivery that follows the patient\'s instructions from their treating clinician or dietitian.'],
+  ['Laundry & Essentials Pickup', 'Pickup and return laundry, toiletries and other permitted personal essentials.'],
+  ['Medical Equipment Rental Coordination', 'Coordinate rental and delivery of mobility or recovery equipment through an appropriate supplier.'],
+  ['Home Diagnostic Booking', 'Book home sample collection with an authorised diagnostic laboratory; sample collection is performed by qualified lab staff.'],
+  ['Elderly Daily Companion & Errands', 'Non-clinical companionship, walks where appropriate, groceries and routine errands.'],
+  ['Medical Document Digitisation', 'Scan and organise patient-authorised reports, prescriptions and discharge documents securely.'],
+  ['Follow-up Reminder & Coordination', 'Appointment and test reminders, report-ready follow-up and family coordination; no medical advice.'],
+  ['Prescription Refill Coordination', 'Coordinate repeat orders with a licensed pharmacy against a valid prescription; no prescribing or substitution.'],
+  ['Home Physiotherapy Booking', 'Arrange sessions with a registered/qualified physiotherapist according to the treating clinician\'s plan.'],
+  ['Outstation Patient Travel Assistance', 'Coordinate planned station or airport pickup, local travel and accommodation logistics.'],
+  ['Blood Bank Availability Coordination', 'Help families contact authorised blood banks and donation centres; no blood sale or donor medical screening.'],
 ];
 const SERVICE_SLUGS = new Set(['home']);
 
@@ -101,7 +131,7 @@ function jsonLd(slug, title, description) {
       { '@type': 'ContactPoint', telephone: '+1-917-909-4940', contactType: 'customer support', areaServed: 'US' },
     ],
   };
-  if (company.legalName) business.legalName = company.legalName;
+  if (company.merchantLegalName || company.legalName) business.legalName = company.merchantLegalName || company.legalName;
   if (hasAddress) {
     const primary = company.addresses.find((a) => /india/i.test(a.country || '')) || company.addresses[0] || {
       line1: company.address.line1, line2: company.address.line2, city: company.address.city,
@@ -124,7 +154,7 @@ function jsonLd(slug, title, description) {
   // Deliberately no aggregateRating / review markup: only add it from real, consented review data.
   const graph = [business, { '@type': 'WebPage', '@id': url + '#webpage', url, name: title, description, isPartOf: { '@type': 'WebSite', name: cfg.brandName, url: SITE + '/' }, about: { '@id': SITE + '/#business' } }];
   if (slug !== 'home') graph.push({ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: PAGE_NAMES[slug] || slug, item: url }] });
-  if (SERVICE_SLUGS.has(slug)) graph.push({ '@type': 'Service', '@id': SITE + '/#service', name: 'Hospital assistance', serviceType: 'Non-medical hospital assistance', provider: { '@id': SITE + '/#business' }, areaServed: { '@type': 'Country', name: 'India' }, description: 'Non-medical help for hospital visits: queues, reports, prescribed medicine pickup, paperwork and ambulance service arrangements.', hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Care Associate services', itemListElement: SERVICE_LIST.map(([name, d]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name, description: d } })) } });
+  if (SERVICE_SLUGS.has(slug)) graph.push({ '@type': 'Service', '@id': SITE + '/#service', name: 'Hospital assistance', serviceType: 'Non-medical hospital assistance', provider: { '@id': SITE + '/#business' }, areaServed: { '@type': 'Country', name: 'India' }, description: 'Non-medical help for token booking, queues, OPD, appointments, reports, pharmacy, admission, insurance paperwork, billing, records, patient accompaniment, discharge and transport coordination.', hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Care Associate services', itemListElement: SERVICE_LIST.map(([name, d]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name, description: d } })) } });
   const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
   return `<script type="application/ld+json">${json}</script>`;
 }
@@ -142,6 +172,7 @@ function companyBlock() {
   } else if (addressLine) {
     block('Office', addressLine);
   }
+  if (company.merchantLegalName) block("Legal name", company.merchantLegalName);
   // Skip registrations that only repeat the legal name.
   const regs = company.registrations.filter((r) => r.value !== company.legalName);
   const operator = [company.legalName, ...regs.map((r) => `${r.label}: ${r.value}`)].filter(Boolean).join(' · ');
@@ -154,7 +185,7 @@ const indexable = [];
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const include = (str) => str.replace(/\{\{>\s*([\w-]+)\s*\}\}/g, (_, n) => include(partial(n)));
 
-const PAGE_NAMES = { 'privacy-policy': 'Privacy Policy', terms: 'Terms of Use', home: 'Home', 'how-it-works': 'How it works', 'for-associates': 'For associates', foundation: 'Community initiatives', 'community-support': 'Community benefits', donate: 'Donate', rewards: 'Rewards', referrals: 'Referrals', safety: 'Safety', about: 'About', contact: 'Contact', faq: 'FAQ', features: 'Features', 'refund-cancellation': 'Refund & Cancellation', grievance: 'Grievance & privacy', '404': 'Page not found' };
+const PAGE_NAMES = { 'queue-assistance': 'Hospital Queue Assistance', 'token-booking': 'Hospital Token Booking', 'opd-registration': 'OPD Registration Assistance', 'doctor-appointment-assistance': 'Doctor Appointment Assistance', 'patient-companion': 'Hospital Patient Companion', 'diagnostic-coordination': 'Hospital Lab & Diagnostic Coordination', 'reports-collection': 'Medical Reports Collection', 'admission-support': 'Hospital Admission Assistance', 'insurance-paperwork': 'Health Insurance & Ayushman Paperwork Assistance', 'billing-assistance': 'Hospital Billing & Payment Desk Assistance', 'pharmacy-collection': 'Pharmacy Queue & Prescription Collection', 'medicine-pickup': 'Prescription Medicine Pickup', 'medical-records-collection': 'Medical Records & Patient File Collection', 'attendant-family-coordination': 'Attendant & Family Coordination', 'meal-essentials-coordination': 'Hospital Meal & Essentials Coordination', 'wheelchair-porter-coordination': 'Wheelchair & Porter Coordination', 'hospital-transport-coordination': 'Hospital Transport Coordination', 'discharge-follow-up': 'Hospital Discharge & Follow-up Coordination', 'other-hospital-task': 'Other Hospital Administrative Task', 'bedside-attendant': 'Bedside Non-Medical Attendant', 'hospital-to-home-transfer': 'Hospital-to-Home Transfer Assistance', 'post-hospital-home-preparation': 'Post-Hospital Home Preparation', 'family-attendant-relief': 'Family Attendant Relief Shift', 'patient-meal-tiffin': 'Patient Meal & Tiffin Subscription', 'laundry-essentials-pickup': 'Laundry & Essentials Pickup', 'medical-equipment-rental': 'Medical Equipment Rental Coordination', 'home-diagnostic-booking': 'Home Diagnostic Booking', 'elderly-companion-errands': 'Elderly Daily Companion & Errands', 'medical-document-digitisation': 'Medical Document Digitisation', 'follow-up-reminder-coordination': 'Follow-up Reminder & Coordination', 'prescription-refill-coordination': 'Prescription Refill Coordination', 'home-physiotherapy-booking': 'Home Physiotherapy Booking', 'outstation-patient-travel': 'Outstation Patient Travel Assistance', 'blood-bank-availability': 'Blood Bank Availability Coordination', services: 'All Services', 'privacy-policy': 'Privacy Policy', terms: 'Terms of Use', home: 'Home', 'how-it-works': 'How it works', 'for-associates': 'For associates', foundation: 'Community initiatives', 'community-support': 'Community benefits', donate: 'Donate', rewards: 'Rewards', referrals: 'Referrals', safety: 'Safety', about: 'About', contact: 'Contact', faq: 'FAQ', features: 'Features', 'refund-cancellation': 'Refund & Cancellation', grievance: 'Grievance & privacy', jobs: 'Jobs', 'refer-and-earn': 'Refer and earn', '404': 'Page not found' };
 const content = { version: 1, pages: [{ id: 'global', name: 'Header, footer & steps (all pages)' }], fields: {}, sliders: {} };
 
 /* ---- slider ---- */
@@ -192,15 +223,14 @@ function tagRegion(el, scope, pageId, counters) {
   visit(el);
 }
 
-const pagesDir = path.join(root, 'templates/pages');
 // Bump a page's key prefix when its layout is restructured, so text saved for the old layout is not applied to new elements.
 const KEY_SCOPE = { home: 'home2', about: 'about2', contact: 'contact2' };
 const counters = {};
 let globalDone = false;
 let afterDone = false;
-for (const file of fs.readdirSync(pagesDir).filter((f) => f.endsWith('.html')).sort()) {
+for (const file of Object.keys(jsx.pages).map((s) => `${s}.html`)) {
   const slug = file.replace(/\.html$/, '');
-  let body = include(fs.readFileSync(path.join(pagesDir, file), 'utf8'));
+  let body = include(jsx.pages[file.slice(0, -5)]);
   const meta = (k) => (body.match(new RegExp(`<!--\\s*${k}:\\s*([\\s\\S]*?)\\s*-->`)) || [, ''])[1].trim();
   const title = meta('title');
   const description = meta('description');
