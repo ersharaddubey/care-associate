@@ -4556,7 +4556,12 @@ html body[data-public-shell="true"] .sitehead--redesigned .topnav > a:focus-visi
 html body[data-public-shell="true"] .sitehead--redesigned .topnav > a[aria-current="page"] { color:#155fa8; background:#eef5fc; border-color:#dce9f6; }
 html body[data-public-shell="true"] .sitehead--redesigned .topnav > .nav-signin { color:#155fa8; background:#f4f8fc; border-color:#dce5ef; }
 html body[data-public-shell="true"] .sitehead--redesigned .head-cta { display:inline-flex; align-items:center; justify-content:center; justify-self:end; min-height:44px; padding:10px 14px; border-radius:10px; white-space:nowrap; font-size:13px; }
-html body[data-public-shell="true"] > .sitefoot { position:relative; clear:both; width:100%; max-width:100%; margin:0; padding:clamp(32px,4vw,56px) 0; overflow:visible; }
+/* The footer owns two blurred decorative glows (::before / ::after) that are
+   deliberately offset outside its box. Keep them inside the footer so they can
+   never extend the document scroll width or add empty space below the page.
+   `clip` is used instead of `hidden` so the footer never becomes a scroll
+   container; browsers without support fall back to the base `overflow:hidden`. */
+html body[data-public-shell="true"] > .sitefoot { position:relative; clear:both; width:100%; max-width:100%; margin:0; padding:clamp(32px,4vw,56px) 0; overflow:clip; }
 html body[data-public-shell="true"] .sitefoot > .wrap { display:grid; grid-template-columns:minmax(0,1fr); align-items:stretch; gap:24px; width:min(1200px,calc(100% - 48px)); max-width:1200px; min-width:0; margin-inline:auto; padding-inline:0; }
 html body[data-public-shell="true"] .sitefoot :is(.ft-brand-row,.ft-top,.ft-strip,.ft-office-row,.footer-company,.ft-col) { min-width:0; max-width:100%; }
 html body[data-public-shell="true"] .sitefoot .ft-top { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:stretch; gap:16px; width:100%; margin:0; }
@@ -4571,6 +4576,13 @@ html body[data-public-shell="true"] .sitefoot .footer-company { display:grid; gr
 html body[data-public-shell="true"] main :is(img,video,iframe) { max-width:100%; }
 html body[data-public-shell="true"] main :is(.grid2,.grid3,.svc-grid,.cards,.features-grid) { min-width:0; }
 @media (max-width:1180px) {
+ /* Below 1180px the inline navigation needs two rows, so a
+    sticky header would permanently eat a large slice of the viewport and hide
+    the top of every page. Let the header scroll away with the page instead and
+    drop the sticky-header scroll offset; the fixed mobile quick actions keep
+    Call / WhatsApp / Ambulance / Book within one tap. */
+ html { scroll-padding-top: 16px; }
+ html body[data-public-shell="true"] > .sitehead--redesigned { position: static; }
  html body[data-public-shell="true"] .sitehead--redesigned .navrow { grid-template-columns:auto minmax(0,1fr) auto; grid-template-rows:auto auto; gap:8px 14px; min-height:0; padding-block:10px; }
  html body[data-public-shell="true"] .sitehead--redesigned .topnav { display:grid; grid-column:1 / -1; grid-row:2; grid-template-columns:repeat(5,minmax(0,1fr)); align-items:stretch; justify-content:stretch; gap:4px; width:100%; }
  html body[data-public-shell="true"] .sitehead--redesigned .topnav > a { min-height:40px; padding:7px 4px; white-space:normal; overflow-wrap:anywhere; font-size:12px; }
@@ -4584,8 +4596,10 @@ html body[data-public-shell="true"] main :is(.grid2,.grid3,.svc-grid,.cards,.fea
  html body[data-public-shell="true"] .topbar-ambulance { white-space:normal; }
  html body[data-public-shell="true"] .sitehead--redesigned .navrow { width:calc(100% - 28px); grid-template-columns:minmax(0,1fr) auto; grid-template-rows:auto auto; gap:8px; }
  html body[data-public-shell="true"] .sitehead--redesigned .logo-img { width:42px; height:38px; }
- html body[data-public-shell="true"] .sitehead--redesigned .topnav { grid-column:1 / -1; grid-row:2; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px; }
- html body[data-public-shell="true"] .sitehead--redesigned .topnav > a { justify-content:flex-start; min-height:42px; padding:9px 10px; text-align:left; font-size:13px; }
+ /* Ten inline links in two compact rows: the full menu stays visible (no
+    dropdown) without turning the top of every phone page into a wall of links. */
+ html body[data-public-shell="true"] .sitehead--redesigned .topnav { grid-column:1 / -1; grid-row:2; grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px; }
+ html body[data-public-shell="true"] .sitehead--redesigned .topnav > a { justify-content:center; min-height:42px; padding:6px 3px; text-align:center; font-size:11.5px; line-height:1.2; }
  html body[data-public-shell="true"] .sitehead--redesigned .head-cta { grid-column:2; grid-row:1; min-height:42px; padding:9px 10px; font-size:12px; }
  html body[data-public-shell="true"] > .sitefoot { padding:32px 0 96px; }
  html body[data-public-shell="true"] .sitefoot > .wrap { width:calc(100% - 32px); gap:18px; }
@@ -4597,7 +4611,7 @@ html body[data-public-shell="true"] main :is(.grid2,.grid3,.svc-grid,.cards,.fea
 }
 @media (max-width:360px) {
  html body[data-public-shell="true"] .sitehead--redesigned .navrow { gap:6px; }
- html body[data-public-shell="true"] .sitehead--redesigned .topnav > a { padding-inline:7px; font-size:12px; }
+ html body[data-public-shell="true"] .sitehead--redesigned .topnav > a { padding-inline:2px; font-size:10.5px; }
  html body[data-public-shell="true"] .sitehead--redesigned .head-cta { padding-inline:7px; font-size:11px; }
  html body[data-public-shell="true"] .sitefoot > .wrap { width:calc(100% - 24px); }
  html body[data-public-shell="true"] .sitefoot .ft-col { padding:14px; }
@@ -4710,7 +4724,6 @@ html body[data-public-shell="true"] .sitefoot {
   .ca-auth { padding: 16px; }
   .ca-auth-card { padding: clamp(16px, 5vw, 24px); }
   .admin-data-table { min-width: 720px; }
-  html body[data-public-shell="true"] > .sitefoot { overflow: clip; }
   html body[data-public-shell="true"] .sitefoot::before { width: min(330px, 60vw); }
   html body[data-public-shell="true"] .sitefoot::after { width: min(360px, 65vw); }
 }
