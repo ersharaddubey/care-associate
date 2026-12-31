@@ -157,7 +157,110 @@ color:#152b43;background:#f4f7fb;font-synthesis:none;text-rendering:optimizeLegi
   --ca-space-7: 40px;
   --ca-space-8: 48px;
   --ca-content-width: 1200px;
-}
+
+--ca-app-glass:rgba(255,255,255,.72);
+  --ca-app-glass-strong:rgba(255,255,255,.86);
+  --ca-app-glass-line:rgba(255,255,255,.94);
+  --ca-app-glass-shadow:0 16px 42px rgba(13,48,75,.085),inset 0 1px 0 rgba(255,255,255,.9);
+  --ca-app-glass-hover:0 22px 48px rgba(13,48,75,.13),inset 0 1px 0 #fff;
+
+color:#152b43;background:#f4f7fb;font-synthesis:none;text-rendering:optimizeLegibility
+
+--gutter: 28px;
+  --header-h: 72px;
+  --section-y: 76px;
+  --radius-sm: 8px;
+  --radius: 12px;
+  --shadow-sm: 0 1px 3px rgba(16,43,70,.045);
+
+/* Core palette — single brand family */
+  --brand: #1A66B8;
+  --brand-dark: #0F4C8A;
+  --brand-bright: #2B7DE0;
+  --ink: #14233A;
+  --muted: #5B6B80;
+  --line: #D5E2F0;
+  --paper: #F2F6FB;
+  --soft: #E8F0F9;
+  --sky: #E6F0FB;
+  --teal-soft: #E6F0FB;
+  --danger: #B91C1C;
+  --success: #15803D;
+
+  /* Glass tokens */
+  --g-deep: #0F4C8A;
+  --g-blue: #1A66B8;
+  --g-bright: #2B7DE0;
+  --g-ink: #14233A;
+  --g-muted: #5B6B80;
+  --g-glass: rgba(255, 255, 255, 0.72);
+  --g-edge: rgba(255, 255, 255, 0.88);
+  --g-shadow: 0 8px 24px rgba(15, 76, 138, 0.08);
+  --g-blur: blur(14px) saturate(140%);
+
+  /* Legacy aliases (existing classes keep working) */
+  --navy: #0F4C8A;
+  --blue: #1A66B8;
+  --blue-dark: #0F4C8A;
+  --teal: #1A66B8;
+
+  /* Spacing (4px grid) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-full: 999px;
+
+  /* Elevation — quiet */
+  --shadow-sm: 0 1px 3px rgba(15, 76, 138, 0.06);
+  --shadow: 0 8px 24px rgba(15, 76, 138, 0.08);
+  --shadow-lg: 0 16px 40px rgba(15, 76, 138, 0.10);
+
+--ca-blue: #1767c5;
+  --ca-blue-dark: #124f96;
+  --ca-line: #e2e8f0;
+  --ca-bg: #f4f7fb;
+  --ca-radius: 12px;
+  --ca-shadow: 0 3px 14px rgba(16, 32, 57, 0.06);
+
+--ca-brand-strong: #124f96;
+  --ca-text: #172b43;
+  --ca-text-muted: #607187;
+  --ca-space-section: clamp(28px, 4vw, 40px);
+  --ca-space-card: clamp(16px, 2vw, 24px);
+
+--ca-font-family: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ca-brand: #155fa8;
+  --ca-brand-hover: #104b86;
+  --ca-ink: #172b43;
+  --ca-muted: #607187;
+  --ca-page: #f5f8fc;
+  --ca-surface: #ffffff;
+  --ca-border: #dce5ef;
+  --ca-focus: #236fbd;
+  --ca-radius-sm: 8px;
+  --ca-radius-md: 12px;
+  --ca-radius-lg: 16px;
+  --ca-space-1: 4px;
+  --ca-space-2: 8px;
+  --ca-space-3: 12px;
+  --ca-space-4: 16px;
+  --ca-space-5: 24px;
+  --ca-space-6: 32px;
+  --ca-space-7: 40px;
+  --ca-space-8: 48px;
+  --ca-content-width: 1200px;
+
 
 /* ---------- 2. Base ---------- */
 *::before, *::after { box-sizing: border-box; }
@@ -1840,13 +1943,7 @@ footer.sitefoot,.sitefoot{
    COMPLETE GLASS EXPERIENCE — dashboard, associate workspace and admin
    Loaded after the workspace base styles so every app screen shares one system.
    ========================================================================== */
-:root{
-  --ca-app-glass:rgba(255,255,255,.72);
-  --ca-app-glass-strong:rgba(255,255,255,.86);
-  --ca-app-glass-line:rgba(255,255,255,.94);
-  --ca-app-glass-shadow:0 16px 42px rgba(13,48,75,.085),inset 0 1px 0 rgba(255,255,255,.9);
-  --ca-app-glass-hover:0 22px 48px rgba(13,48,75,.13),inset 0 1px 0 #fff;
-}
+
 .app-main{position:relative}
 .sidebar{
   backdrop-filter:blur(24px) saturate(145%);
@@ -1985,7 +2082,7 @@ footer.sitefoot,.sitefoot{
 
 /* Workspace surfaces use their own neutral backgrounds; no marble texture. */
 /* Remote font import removed; use the local system font stack. */
-:root{color:#152b43;background:#f4f7fb;font-synthesis:none;text-rendering:optimizeLegibility}
+
 *{box-sizing:border-box}
 html,body,#root{min-height:100%;margin:0}
 body{background:#f4f7fb!important}
@@ -2337,14 +2434,7 @@ button,input,textarea,select{font:inherit}
    Adapted from Unslop by Damir Sokolovsky (CC BY 4.0):
    https://github.com/heydamir/unslop
    ========================================================================== */
-:root {
-  --gutter: 28px;
-  --header-h: 72px;
-  --section-y: 76px;
-  --radius-sm: 8px;
-  --radius: 12px;
-  --shadow-sm: 0 1px 3px rgba(16,43,70,.045);
-}
+
 body {
 }
 h1,h2,h3,h4 { letter-spacing: -.025em; }
@@ -2949,60 +3039,7 @@ body.ca-auth-page .sitefoot {
    Shared by website (tailwind.src.css) and dashboard/admin (src/main.jsx).
    One accent, 4px grid, quieter glass, stronger hierarchy. Soft-glass medical look preserved. */
 
-:root {
-  /* Core palette — single brand family */
-  --brand: #1A66B8;
-  --brand-dark: #0F4C8A;
-  --brand-bright: #2B7DE0;
-  --ink: #14233A;
-  --muted: #5B6B80;
-  --line: #D5E2F0;
-  --paper: #F2F6FB;
-  --soft: #E8F0F9;
-  --sky: #E6F0FB;
-  --teal-soft: #E6F0FB;
-  --danger: #B91C1C;
-  --success: #15803D;
 
-  /* Glass tokens */
-  --g-deep: #0F4C8A;
-  --g-blue: #1A66B8;
-  --g-bright: #2B7DE0;
-  --g-ink: #14233A;
-  --g-muted: #5B6B80;
-  --g-glass: rgba(255, 255, 255, 0.72);
-  --g-edge: rgba(255, 255, 255, 0.88);
-  --g-shadow: 0 8px 24px rgba(15, 76, 138, 0.08);
-  --g-blur: blur(14px) saturate(140%);
-
-  /* Legacy aliases (existing classes keep working) */
-  --navy: #0F4C8A;
-  --blue: #1A66B8;
-  --blue-dark: #0F4C8A;
-  --teal: #1A66B8;
-
-  /* Spacing (4px grid) */
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 24px;
-  --space-6: 32px;
-  --space-7: 48px;
-  --space-8: 64px;
-
-  /* Radii */
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 20px;
-  --radius-full: 999px;
-
-  /* Elevation — quiet */
-  --shadow-sm: 0 1px 3px rgba(15, 76, 138, 0.06);
-  --shadow: 0 8px 24px rgba(15, 76, 138, 0.08);
-  --shadow-lg: 0 16px 40px rgba(15, 76, 138, 0.10);
-}
 
 html body {
   color: var(--g-ink) !important;
@@ -3638,7 +3675,7 @@ html.is-admin .sitefoot{margin-top:34px}
 .appshell > aside.sidebar .nav:is(.active,:hover){background:#2b2724 !important;color:#fff !important;-webkit-text-fill-color:#fff !important}
 
 /* Consolidated dashboard design layers (patient, associate and admin). */
-:root { }
+
 html body:has(.appshell) { background:#f4f7fb !important; }
 html body .appshell {
   --a:var(--ca-brand); --t:var(--ca-ink); --t2:#40566e; --m:var(--ca-muted); --l:var(--ca-line);
@@ -3734,14 +3771,7 @@ html body main .hero .hero-assurance { display:block!important; line-height:1.6;
 /* Active Next.js workspace component styles */
 
 /* Active Next.js patient, associate and admin workspace styles. */
-:root {
-  --ca-blue: #1767c5;
-  --ca-blue-dark: #124f96;
-  --ca-line: #e2e8f0;
-  --ca-bg: #f4f7fb;
-  --ca-radius: 12px;
-  --ca-shadow: 0 3px 14px rgba(16, 32, 57, 0.06);
-}
+
 
 .ca-workspace,
 .ca-workspace * {
@@ -4167,13 +4197,7 @@ html body main .hero .hero-assurance { display:block!important; line-height:1.6;
    Final shared rules: one font family, restrained alignment and spacing.
    Legacy component colours remain where they communicate semantic states.
    ========================================================================== */
-:root {
-  --ca-brand-strong: #124f96;
-  --ca-text: #172b43;
-  --ca-text-muted: #607187;
-  --ca-space-section: clamp(28px, 4vw, 40px);
-  --ca-space-card: clamp(16px, 2vw, 24px);
-}
+
 
 /* Enforce one family across public pages, forms, dashboards and admin. */
 html,
@@ -4249,29 +4273,7 @@ main .section {
    CARE ASSOCIATE — unified website design system
    Applied to public pages and authenticated workspaces.
    ========================================================================== */
-:root {
-  --ca-font-family: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --ca-brand: #155fa8;
-  --ca-brand-hover: #104b86;
-  --ca-ink: #172b43;
-  --ca-muted: #607187;
-  --ca-page: #f5f8fc;
-  --ca-surface: #ffffff;
-  --ca-border: #dce5ef;
-  --ca-focus: #236fbd;
-  --ca-radius-sm: 8px;
-  --ca-radius-md: 12px;
-  --ca-radius-lg: 16px;
-  --ca-space-1: 4px;
-  --ca-space-2: 8px;
-  --ca-space-3: 12px;
-  --ca-space-4: 16px;
-  --ca-space-5: 24px;
-  --ca-space-6: 32px;
-  --ca-space-7: 40px;
-  --ca-space-8: 48px;
-  --ca-content-width: 1200px;
-}
+
 html { scroll-behavior: smooth; }
 body, body *, body *::before, body *::after {
   font-family: var(--ca-font-family) !important;
