@@ -1,3 +1,8 @@
+import '../global.css';
+import '../glass.css';
+import '../src/admin-sidebar-match.css';
+import '../src/dashboard.css';
+import '../src/design-system.css';
 export default function Shell({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>

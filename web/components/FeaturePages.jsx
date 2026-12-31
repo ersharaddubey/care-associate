@@ -1,10 +1,10 @@
 import React,{useEffect,useState} from 'react';
-import {FavouritePicker,UpiEditor} from './parity.jsx';
-import {KycProfile} from './kyc.jsx';
+import {FavouritePicker,UpiEditor} from './WorkspaceParity.jsx';
+import {KycProfile} from './Kyc.jsx';
 
 const Panel=({title,children,actions})=><section className="card listing feature-panel"><div className="section-title"><h2>{title}</h2>{actions}</div>{children}</section>;
 const Field=({label,...props})=><label className="feature-field">{label}<input {...props}/></label>;
-import {LABELS as SERVICE_LABELS} from './services.js';
+import {LABELS as SERVICE_LABELS} from '../lib/services.js';
 const serviceLabel=id=>SERVICE_LABELS[id]||id;
 const money=v=>'₹'+Number(v||0).toLocaleString('en-IN',{maximumFractionDigits:2});
 const when=v=>v?new Date(v).toLocaleString('en-IN'):'—';
