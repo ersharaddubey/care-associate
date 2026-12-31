@@ -59,6 +59,21 @@ assert.match(footer, /className="sitefoot"/, 'Footer markup changed unexpectedly
 /* Do not hide layout bugs behind document level clipping. */
 assert.doesNotMatch(css, /(html|body)[^{}]*\{[^}]*overflow-x:\s*hidden/, 'Fix overflow at the source instead of hiding it on html/body');
 
+/* 4b. The public shell can never scroll sideways, and the legacy app-shell
+      layer that used to fight the responsive rules stays deleted. */
+assert.match(
+  css,
+  /html:has\(body\[data-public-shell="true"\]\)\s*\{[^}]*overflow-x:\s*clip/,
+  'Public shell must clip horizontal overflow at the document level'
+);
+assert.match(
+  css,
+  /html body\[data-public-shell="true"\]\s*\{[^}]*overflow-x:\s*clip/,
+  'Public body must clip horizontal overflow'
+);
+assert.doesNotMatch(css, /\.appshell\b/, 'Legacy .appshell layer must stay removed');
+assert.ok(css.split('\n').length < 4500, 'global.css keeps growing back: prune dead layers instead of appending more overrides');
+
 /* 5. Fixed mobile controls stay usable and never stack into a tall column. */
 assert.match(css, /\.mobile-quickbar\s*\{[^}]*grid-template-columns:\s*repeat\(4,/, 'Mobile quick actions must stay a single row of four buttons');
 assert.match(
@@ -73,4 +88,4 @@ for (const label of ['Record', 'Status', 'Details', 'Location / Role', 'Actions'
   assert.ok(featurePages.includes('data-label="' + label + '"'), 'Admin table cell missing label: ' + label);
 }
 
-console.log('Responsive layout source checks passed (inline public navigation, non-sticky mobile header, clipped footer decoration, fluid workspace, admin table labels and quick action bar).');
+console.log('Responsive layout source checks passed (inline public navigation, non-sticky mobile header, clipped footer decoration, no sideways scroll, no legacy app-shell CSS, fluid workspace, admin table labels and quick action bar).');
