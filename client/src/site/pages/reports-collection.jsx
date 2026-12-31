@@ -2,179 +2,130 @@ export default function PReportsCollection() {
   return (
     <>
       <ca-comment data-v={"title: Medical Reports Collection | Care Associate"} />
-      {" "}
-      <ca-comment data-v={"description: For patients whose reports are ready but need an authorised person to collect them. Learn who this service is for, what's included, benefits and how to request it."} />
-      {" "}
-      <section className="hero home">
-        <div className="wrap hero-solo">
-          <span className="eyebrow">
-            {"Hospital assistance"}
-          </span>
-          <h1>
-            {"Medical Reports Collection"}
-          </h1>
-          <p>
-            {"Non-clinical assistance to collect ready reports, scans or other patient documents from a hospital or diagnostic centre with proper authorisation."}
-          </p>
-          <p className="detail-kicker">
-            {"For patients whose reports are ready but need an authorised person to collect them"}
-          </p>
-          <div className="actions">
-            <a className="btn" href={"/dashboard/?next=book&service=report"}>
-              {"Request this service"}
-            </a>
-            <a className="btn secondary" href="/contact/">
-              {"Ask our team"}
-            </a>
+      <ca-comment data-v={"description: For patients whose reports are ready but need an authorised person to collect them. Learn who this service is for, what's included and how to request it."} />
+
+      <section className="hero home svc-hero">
+        <div className="wrap grid grid-cols-1 min-[761px]:grid-cols-[1.1fr_1fr] gap-10 items-center">
+          <div>
+            <span className="eyebrow">Hospital assistance</span>
+            <h1>Medical Reports Collection</h1>
+            <p>
+              For patients whose reports are ready but need an authorised person to collect them from the diagnostic centre or hospital.
+            </p>
+            <div className="actions">
+              <a className="btn" href="/dashboard/?next=book&service=report">
+                Request this service
+              </a>
+              <a className="btn secondary" href="/contact/">
+                Ask our team
+              </a>
+            </div>
+            <p className="hero-assurance">
+              We confirm readiness, identity and authorisation rules, availability and charges before booking.
+            </p>
           </div>
-          <p className="hero-assurance">
-            {"We confirm the service scope, location coverage, provider availability and applicable charges before a booking is accepted."}
-          </p>
+          <img
+            className="w-full h-auto aspect-4/3 object-cover rounded-2xl shadow-sm"
+            src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&q=80&w=900"
+            alt="Medical reports and documents ready for authorised collection from a diagnostic centre"
+            width="900"
+            height="675"
+            loading="eager"
+          />
         </div>
       </section>
-      {" "}
+
       <section className="section white">
         <div className="wrap">
           <div className="section-head">
-            <span className="eyebrow">
-              {"Is this right for me?"}
-            </span>
-            <h2>
-              {"Who this service is for"}
-            </h2>
+            <span className="eyebrow">Who needs this?</span>
+            <h2>Is this service right for your situation?</h2>
             <p>
-              {"Patients recovering at home, elderly people, working relatives and families managing several hospital visits."}
+              Patients who cannot visit the counter themselves and need an authorised person to collect sealed or printed reports.
             </p>
           </div>
           <div className="detail-grid">
             <article className="detail-panel">
-              <h3>
-                {"What you can expect"}
-              </h3>
+              <h3>What you can expect</h3>
               <p>
-                {"Non-clinical assistance to collect ready reports, scans or other patient documents from a hospital or diagnostic centre with proper authorisation."}
+                Collection against valid patient authorisation and required ID, with handover to the nominated recipient.
               </p>
             </article>
             <article className="detail-panel">
-              <h3>
-                {"Why families use it"}
-              </h3>
+              <h3>Why families use it</h3>
               <p>
-                {"Avoids an extra trip just to collect paperwork and helps keep the patient's next appointment preparation on track."}
+                Avoids an extra trip when reports are ready and the patient is resting or unable to travel.
               </p>
             </article>
           </div>
         </div>
       </section>
-      {" "}
+
       <section className="section">
         <div className="wrap">
           <div className="section-head">
-            <span className="eyebrow">
-              {"Service scope"}
-            </span>
-            <h2>
-              {"What is included"}
-            </h2>
+            <span className="eyebrow">Included support</span>
+            <h2>What we arrange</h2>
             <p>
-              {"These are the tasks we can coordinate or assist with when permitted by the hospital, provider and patient's authorisation."}
+              Sensitive records are not shared without permission; identity and authorisation rules of the centre apply.
             </p>
           </div>
           <ul className="service-detail-list">
-            <li>
-              {"Confirm which report or document is ready and where it can be collected."}
-            </li>
-            <li>
-              {"Check the centre's identity and authorisation requirements before dispatch."}
-            </li>
-            <li>
-              {"Collect sealed or printed reports against valid patient authorisation and required ID."}
-            </li>
-            <li>
-              {"Deliver the documents to the patient or nominated recipient and confirm handover."}
-            </li>
+            <li>Confirm which report or document is ready and where it can be collected</li>
+            <li>Check the centre&apos;s identity and authorisation requirements before dispatch</li>
+            <li>Collect sealed or printed reports against valid patient authorisation and required ID</li>
+            <li>Deliver the documents to the patient or nominated recipient and confirm handover</li>
           </ul>
         </div>
       </section>
-      {" "}
+
       <section className="section white">
         <div className="wrap">
           <div className="section-head">
-            <span className="eyebrow">
-              {"Simple booking process"}
-            </span>
-            <h2>
-              {"How it works"}
-            </h2>
+            <span className="eyebrow">Simple booking process</span>
+            <h2>How it works</h2>
           </div>
           <div className="detail-grid">
             <article className="detail-panel">
-              <span className="detail-number">
-                {"01"}
-              </span>
-              <h3>
-                {"Tell us what you need"}
-              </h3>
-              <p>
-                {"Share the patient requirement, hospital/home location, preferred date and any relevant authorisation."}
-              </p>
+              <span className="detail-number">01</span>
+              <h3>Tell us what you need</h3>
+              <p>Share centre name, report type, readiness status and authorised recipient details.</p>
             </article>
             <article className="detail-panel">
-              <span className="detail-number">
-                {"02"}
-              </span>
-              <h3>
-                {"Confirm scope & charges"}
-              </h3>
-              <p>
-                {"We check coverage, provider/hospital rules, availability and charges. You decide whether to proceed."}
-              </p>
+              <span className="detail-number">02</span>
+              <h3>Confirm scope &amp; charges</h3>
+              <p>We check collection rules, availability and charges. You approve before proceeding.</p>
             </article>
             <article className="detail-panel">
-              <span className="detail-number">
-                {"03"}
-              </span>
-              <h3>
-                {"Receive the agreed support"}
-              </h3>
-              <p>
-                {"We coordinate the confirmed task and share the agreed handover or status update with the authorised contact."}
-              </p>
+              <span className="detail-number">03</span>
+              <h3>Receive the agreed support</h3>
+              <p>Reports are collected and handed over to the authorised contact as confirmed.</p>
             </article>
           </div>
-          <p className="detail-process">
-            {"Share report details and authorisation; we confirm readiness and collection rules; the associate collects and hands over the documents."}
-          </p>
         </div>
       </section>
-      {" "}
+
       <section className="section">
         <div className="wrap">
           <div className="section-head">
-            <span className="eyebrow">
-              {"Important to know"}
-            </span>
-            <h2>
-              {"What this service does not include"}
-            </h2>
+            <span className="eyebrow">Important to know</span>
+            <h2>What this service does not include</h2>
             <p>
-              {"Associates do not explain, interpret or alter test results. Reports are handed to the patient or authorised recipient; sensitive records are not shared without permission."}
+              Associates do not explain, interpret or alter test results. Reports are handed to the patient or authorised recipient only.
             </p>
           </div>
           <article className="detail-panel">
-            <h3>
-              {"Common question"}
-            </h3>
+            <h3>Common question</h3>
             <p>
-              {"Can you collect reports without patient consent? No. The diagnostic centre's authorisation and identity rules must be followed."}
+              Can you collect reports without patient consent? No. The diagnostic centre&apos;s authorisation and identity rules must be followed.
             </p>
           </article>
           <div className="actions">
-            <a className="btn" href={"/dashboard/?next=book&service=report"}>
-              {"Request Medical Reports Collection"}
+            <a className="btn" href="/dashboard/?next=book&service=report">
+              Request Medical Reports Collection
             </a>
             <a className="btn secondary" href="/services/">
-              {"Compare all services"}
+              Compare all services
             </a>
           </div>
         </div>
