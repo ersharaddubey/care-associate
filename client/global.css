@@ -96,7 +96,9 @@ main { display: block; min-height: 55vh; }
 .topbar .emergency { color: #ffd2d2; font-weight: 700; }
 .topbar .emergency b { color: #fff; }
 
-.sitehead { transition: box-shadow .2s ease; }
+.sitehead { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,.97); box-shadow: 0 4px 18px rgba(11,42,69,.08); transition: box-shadow .2s ease; }
+.sitehead .navrow { position: relative; }
+@media (prefers-reduced-motion: reduce) { .sitehead { transition: none; } }
 .navrow { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: var(--header-h); }
 .logo { display: inline-flex; align-items: center; text-decoration: none; font: 600 24px/1 var(--font-head); color: var(--navy); white-space: nowrap; }
 
