@@ -1,5 +1,3 @@
-<!--title: Hospital & Patient Support Network | Care Associate-->
-<!--description: Arrange non-medical hospital assistance, patient companionship and home support, or register interest as a local Care Associate. Hospital partnerships welcome.-->
 export default function PHospitalNetwork() {
   return (
     <>

@@ -1,5 +1,6 @@
 /* Public website styles: Tailwind only. (The dashboard still has its own CSS.) */
 @import "tailwindcss" source("./src/site");
+@import "./glass.css";
 @theme { --color-brand:#0a6fd1; --color-brand-dark:#085aab; --color-navy:#0a2740; --color-soft:#f3f7fc; --color-line:#d9e5f1; --font-sans:Inter,system-ui,sans-serif; }
 @layer base {
   html{@apply scroll-smooth} body{@apply bg-white text-slate-700 leading-relaxed pb-16 md:pb-0}

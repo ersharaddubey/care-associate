@@ -3,6 +3,7 @@ import React,{useEffect,useState} from 'react';
 import{createRoot}from'react-dom/client';
 import '../global.css';
 import './admin-sidebar-match.css';
+import '../glass.css';
 import FeaturePage from './feature-pages.jsx';
 import {KycPicker,uploadKyc} from './kyc.jsx';
 import {ReferralCentre,ReferralPayouts} from './referrals.jsx';
