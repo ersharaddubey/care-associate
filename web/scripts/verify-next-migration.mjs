@@ -74,6 +74,14 @@ for (const sourcePath of linkSources) {
 }
 
 const globalStyles = fs.readFileSync(path.join(root, 'global.css'), 'utf8');
+const publicShell = fs.readFileSync(path.join(root, 'components/Shell.jsx'), 'utf8');
+assert.match(publicShell, /<Header \/>/, 'Every public route must render the shared header');
+assert.match(publicShell, /<Footer \/>/, 'Every public route must render the shared footer');
+assert.match(publicShell, /data-public-shell="true"/, 'Public shell must identify its document for visibility guards');
+assert.match(globalStyles, /data-public-shell="true".*sitehead--redesigned/s, 'Public header visibility guard must be present');
+assert.match(globalStyles, /data-public-shell="true".*sitefoot/s, 'Public footer visibility guard must be present');
+assert.match(globalStyles, /\.sitehead--redesigned \.topnav[\\s\\S]*display: flex !important/, 'Redesigned navigation must override legacy responsive hide rules');
+
 assert.match(fs.readFileSync(path.join(root, 'components/Shell.jsx'), 'utf8'), /import ['"]\.\.\/global\.css['"]/, 'Public shell must load the single global stylesheet');
 assert.match(fs.readFileSync(path.join(root, 'app/(app)/layout.jsx'), 'utf8'), /import ['"]\.\.\/\.\.\/global\.css['"]/, 'Workspace layout must load the single global stylesheet');
 assert.doesNotMatch(fs.readFileSync(path.join(root, 'components/Workspace.jsx'), 'utf8'), /\.css['"]/, 'Workspace components must not import separate stylesheets');
