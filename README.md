@@ -74,12 +74,12 @@ The website dashboard shows only the core pages while booking is being stabilise
 Any other dashboard route redirects to Overview. Navigation is defined in `navFor()` in `client/src/main.jsx`.
 Login is Email OTP (register / reset) plus password sign-in. Firebase phone OTP has been removed.
 
-`server/tabs.js`, `server/eligibility.js`, `server/adminRoles.js` and `server/adminTools.js` are loaded with `optionalRequire` in `server/index.js` but are not in the repo; the server falls back to defaults without them.
+`server/eligibility.js` and `server/adminRoles.js` are implemented and loaded by the API. `server/tabs.js` and `server/adminTools.js` remain optional modules; the API uses conservative fallbacks when they are absent.
 Deferred features (donate / rewards / referrals pages, hero slider, company panel) are described in `docs/CLEANUP_NOTES.md`.
 
 ## Associate panel
 
-- **Jobs checklist:** before accepting, each job shows pass/fail for verified, available, city match (plus hospital coverage, leave, time clash) with a reason. `GET /api/bookings/:id/eligibility` (planned `server/eligibility.js`, not in the repo yet) uses the same rules as `POST /api/bookings/:id/accept`.
+- **Jobs checklist:** before accepting, each job shows pass/fail for verified, available, city match (plus hospital coverage, leave, time clash) with a reason. `GET /api/bookings/:id/eligibility` uses `server/eligibility.js` and the same checks as `POST /api/bookings/:id/accept`.
 - **Availability** (old "calendar"): one ON/OFF switch; leave dates are optional below it.
 - **Earnings** spells out the commission: percent, ₹ deducted per booking, refunds and net. The percent comes from the server's `PLATFORM_COMMISSION_BPS` (`GET /api/helper/earnings` → `commission`). If it is not set the associate sees a plain "rate not set yet" message, never the variable name.
 - **Payout explainer:** payouts are not automatic. The admin transfers to the associate's UPI ID manually and records the reference. The page shows payable / pending / paid and the history. Optional `PAYOUT_SCHEDULE_NOTE` lets the owner state a timeline; without it the page says there is no fixed time.
