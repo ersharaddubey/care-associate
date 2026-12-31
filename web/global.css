@@ -5975,3 +5975,37 @@ main .hero.home .hero-assurance a { color: var(--ca-brand); font-weight: 700; }
 @media (prefers-reduced-motion:reduce) {
   .sitehead--redesigned .topnav > a { transition:none; }
 }
+
+
+/* Public shell visibility guard: legacy admin/mobile rules must never hide shared chrome. */
+html body[data-public-shell="true"] > .topbar,
+html body[data-public-shell="true"] > .sitehead--redesigned,
+html body[data-public-shell="true"] > .sitefoot {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+html body[data-public-shell="true"] > .sitehead--redesigned {
+  position: sticky !important;
+  top: 0;
+  z-index: 120 !important;
+}
+html body[data-public-shell="true"] .sitehead--redesigned .topnav {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+@media (max-width: 700px) {
+  html body[data-public-shell="true"] .sitehead--redesigned .topnav {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 380px) {
+  html body[data-public-shell="true"] .sitehead--redesigned .topnav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
