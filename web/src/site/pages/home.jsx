@@ -51,6 +51,24 @@ export default function PHome() {
         </div>
       </section>
       {" "}
+      <section className="tagline-reveal" aria-label="Care Associate support">
+        <div className="wrap">
+          <h2 data-word-reveal aria-label="Stay with your patient. We will help with the hospital tasks.">
+            <span data-reveal-word aria-hidden="true">Stay</span>
+            <span data-reveal-word aria-hidden="true">with</span>
+            <span data-reveal-word aria-hidden="true">your</span>
+            <span data-reveal-word aria-hidden="true">patient.</span>
+            <span data-reveal-word aria-hidden="true">We</span>
+            <span data-reveal-word aria-hidden="true">will</span>
+            <span data-reveal-word aria-hidden="true">help</span>
+            <span data-reveal-word aria-hidden="true">with</span>
+            <span data-reveal-word aria-hidden="true">the</span>
+            <span data-reveal-word aria-hidden="true">hospital</span>
+            <span data-reveal-word aria-hidden="true">tasks.</span>
+          </h2>
+        </div>
+      </section>
+      {" "}
       <section className="section white compact" id="services">
         <div className="wrap">
           <div className="section-head">
