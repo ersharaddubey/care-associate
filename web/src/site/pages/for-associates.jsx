@@ -82,7 +82,7 @@ export default function PForAssociates() {
               Respect patient privacy, follow hospital rules, never provide medical advice and never request or accept unauthorised access to patient records.
             </p>
           </div>
-          <div className="noticeNone flex gap-3 items-start max-w-3xl">
+          <div className="notice flex gap-3 items-start max-w-3xl">
             <span className="text-sm text-slate-600 leading-relaxed">
               Registration does not guarantee approval, a particular number of tasks or a fixed income. Work availability depends on customer demand, location, hospital coverage and platform review.
             </span>
