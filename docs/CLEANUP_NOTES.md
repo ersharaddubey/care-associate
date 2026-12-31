@@ -43,4 +43,4 @@ The old HTML page renderer (`web/tools/render-pages.mjs`), static JSX-to-templat
 
 The duplicate `web/src/services.js` and unused `web/src/polish.css` were removed after the web imports were audited. Keep `web/lib/services.js`, which is the active shared service catalogue, and keep the remaining CSS files while they are imported by the public/workspace layouts.
 
-SEO/sitemap expansion is not part of this migration task. The build includes a structural migration check; it does not replace authenticated end-to-end tests of payment, OTP, KYC, admin or payout workflows.
+SEO/sitemap expansion is not part of this migration task. The web build includes a structural migration check, and the web PR workflow also runs the existing server API test suite. These automated checks do not replace authenticated browser end-to-end tests of payment, OTP, KYC, admin or payout workflows; those still require configured accounts, MongoDB and external payment/email services.
