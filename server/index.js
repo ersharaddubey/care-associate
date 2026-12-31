@@ -195,7 +195,7 @@ app.use((err, req, res, next) => {
 // Aadhaar files are stored as authenticated Cloudinary assets; never expose public delivery URLs.
 const imgType = (b) => (b[0] === 0xff && b[1] === 0xd8 ? 'image/jpeg' : b[0] === 0x89 && b[1] === 0x50 ? 'image/png' : null);
 const UPI_RE = /^[a-zA-Z0-9.\-_]{2,256}@[a-zA-Z]{2,64}$/;
-const SERVICES = new Set(["queue","token","report","accompany","appointment","registration","diagnostics","medicine","pharmacy","admission","insurance","billing","records","attendant","food","transport","wheelchair","discharge","other","bedside","home-shift","home-setup","relief","tiffin","laundry","equipment","home-diagnostics","elder-companion","digitization","followup","refill","physio","travel","donor"]);
+const SERVICES = new Set(["queue","token","report","accompany","appointment","registration","diagnostics","medicine","pharmacy","admission","insurance","billing","records","attendant","food","transport","wheelchair","discharge","other","bedside","home-shift","home-setup","relief","tiffin","laundry","equipment","home-diagnostics","elder-companion","digitization","followup","refill","physio","travel","donor","home-nursing","post-surgery-nursing","wound-dressing","injection-at-home","catheter-care","vitals-monitoring","doctor-home-visit","specialist-home-visit","video-consult","followup-consult","ecg-home","home-health-checkup","diagnostic-packages","home-vaccination","senior-vaccination","child-vaccination","occupational-therapy","speech-therapy","stroke-rehab","mobility-rehab"]);
 const MAX_BOOKING_HOURS = 240;
 const cleanText = (value, max) => String(value || '').trim().slice(0, max);
 

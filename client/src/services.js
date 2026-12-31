@@ -34,9 +34,29 @@ export const LABELS = {
   'physio': 'Home Physiotherapy Booking',
   'travel': 'Outstation Patient Travel Assistance',
   'donor': 'Blood Bank Availability Coordination',
+  'home-nursing': 'Home Nursing Visit',
+  'post-surgery-nursing': 'Post-Surgery Nursing Care',
+  'wound-dressing': 'Wound Dressing at Home',
+  'injection-at-home': 'Injection at Home',
+  'catheter-care': 'Catheter Care at Home',
+  'vitals-monitoring': 'Vital Signs Monitoring',
+  'doctor-home-visit': 'Doctor Home Visit',
+  'specialist-home-visit': 'Specialist Home Visit',
+  'video-consult': 'Video Consultation Coordination',
+  'followup-consult': 'Follow-up Consultation Booking',
+  'ecg-home': 'ECG at Home',
+  'home-health-checkup': 'Home Health Checkup',
+  'diagnostic-packages': 'Diagnostic Test Packages',
+  'home-vaccination': 'Home Vaccination',
+  'senior-vaccination': 'Senior Citizen Vaccination',
+  'child-vaccination': 'Child Vaccination Coordination',
+  'occupational-therapy': 'Occupational Therapy at Home',
+  'speech-therapy': 'Speech Therapy at Home',
+  'stroke-rehab': 'Post-Stroke Rehabilitation',
+  'mobility-rehab': 'Mobility Rehabilitation',
 };
 export const SERVICES = Object.values(LABELS);
 export const serviceId = (label) => Object.keys(LABELS).find((id) => LABELS[id] === label) || 'other';
 // Services delivered at the patient's home: the booking asks for an address instead of a hospital
-export const HOME_SERVICES = new Set(['bedside','home-setup','relief','tiffin','laundry','equipment','home-diagnostics','elder-companion','digitization','followup','refill','physio'].map((id) => LABELS[id]));
-export const SHIFT_SERVICES = new Set(['attendant','accompany','bedside','relief','elder-companion'].map((id) => LABELS[id]));
+export const HOME_SERVICES = new Set(['bedside','home-setup','relief','tiffin','laundry','equipment','home-diagnostics','elder-companion','digitization','followup','refill','physio','home-nursing','post-surgery-nursing','wound-dressing','injection-at-home','catheter-care','vitals-monitoring','doctor-home-visit','specialist-home-visit','video-consult','followup-consult','ecg-home','home-health-checkup','diagnostic-packages','home-vaccination','senior-vaccination','child-vaccination','occupational-therapy','speech-therapy','stroke-rehab','mobility-rehab'].map((id) => LABELS[id]));
+export const SHIFT_SERVICES = new Set(['attendant','accompany','bedside','relief','elder-companion','home-nursing','post-surgery-nursing'].map((id) => LABELS[id]));
