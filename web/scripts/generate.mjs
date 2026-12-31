@@ -1,12 +1,9 @@
 import fs from 'node:fs';
-import { execSync } from 'node:child_process';
-
-execSync('npx tailwindcss -i tailwind.src.css -o tailwind.css --minify', { stdio: 'inherit' });
 await import('../tools/generate-cms-content.mjs');
 
 fs.rmSync('public', { recursive: true, force: true });
 fs.mkdirSync('public/.well-known', { recursive: true });
-for (const file of ['icon.svg', 'favicon.svg', 'logo-icon.png', 'og-image.png', 'robots.txt', 'sitemap.xml', 'global.css', 'polish.css', 'footer-design.css', 'site-design.css', 'tailwind.css']) {
+for (const file of ['icon.svg', 'favicon.svg', 'logo-icon.png', 'og-image.png', 'robots.txt', 'sitemap.xml', 'global.css']) {
   fs.copyFileSync(file, `public/${file}`);
 }
 fs.cpSync('assets', 'public/assets', { recursive: true });
