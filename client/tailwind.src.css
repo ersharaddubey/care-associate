@@ -2,27 +2,27 @@
 @import "tailwindcss" source("./src/site");
 @import "./glass.css";
 
-/* Design tokens — aligned with glass.css / theme-polish medical blue */
+/* Design tokens — unified medical blue (merged theme) */
 @theme {
   --color-brand: #1A66B8;
   --color-brand-dark: #0F4C8A;
-  --color-brand-bright: #2f86e8;
+  --color-brand-bright: #2B7DE0;
   --color-navy: #0F4C8A;
   --color-ink: #14233A;
   --color-muted: #5B6B80;
-  --color-soft: #F3F7FC;
-  --color-paper: #EEF3F9;
-  --color-line: #DCE5F0;
+  --color-soft: #E8F0F9;
+  --color-paper: #F2F6FB;
+  --color-line: #D5E2F0;
   --color-sky: #E6F0FB;
   --font-sans: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --radius-card: 1rem;
-  --shadow-card: 0 10px 30px rgba(8, 47, 102, 0.10);
+  --radius-card: 1.25rem;
+  --shadow-card: 0 8px 24px rgba(15, 76, 138, 0.08);
 }
 
 @layer base {
   html { @apply scroll-smooth; }
   body {
-    @apply bg-soft text-ink leading-relaxed pb-16 md:pb-0 font-sans antialiased;
+    @apply bg-paper text-ink leading-relaxed pb-16 md:pb-0 font-sans antialiased;
   }
   h1, h2, h3 {
     @apply text-navy font-bold leading-tight tracking-tight;
@@ -56,7 +56,7 @@
   .topbar a { @apply text-white flex gap-1.5 items-center; }
   .topbar-left, .topbar-right { @apply flex items-center gap-2; }
   .sitehead {
-    @apply sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-line;
+    @apply sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-line;
   }
   .navrow { @apply flex flex-wrap items-center gap-x-5 py-3; }
   .topnav {
@@ -68,7 +68,7 @@
   /* Buttons */
   .btn, .navcta {
     @apply inline-flex items-center justify-center gap-2 min-h-12 min-w-[12rem] rounded-full bg-brand px-5 text-white font-semibold no-underline border-0 cursor-pointer shadow-sm transition;
-    @apply hover:bg-brand-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500;
+    @apply hover:bg-brand-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand;
   }
   .btn.secondary {
     @apply bg-white text-navy border border-line hover:border-brand hover:text-brand;
