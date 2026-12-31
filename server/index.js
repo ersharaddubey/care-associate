@@ -13,9 +13,9 @@ const { User, Booking, PrivateDocument, Referral, Notification, CallbackRequest,
 const { creditReferralReward, mountReferralRoutes } = require('./referrals');
 const { buildPublicStats, limits: publicStatsLimits } = require('./publicStats');
 const { mountEmailAuthRoutes } = require('./emailAuth');
-// These modules (tabs, adminRoles, eligibility, adminTools) are not in the repository. A missing file used to crash
-// the whole API (500 FUNCTION_INVOCATION_FAILED). Each one is now loaded if present, otherwise a safe fallback is used:
-// features that depend on a missing module are disabled (never silently allowed). Add the real file and it takes over.
+// The tabs, adminRoles and eligibility modules are active source files. adminTools is an optional
+// extension and is not currently present; keep its route group disabled until its implementation and tests exist.
+// The fallback loader prevents an optional extension from taking down the API, while required modules stay explicit.
 function optionalRequire(name, fallback) {
   try { return require(name); } catch (e) {
     if (e && e.code === 'MODULE_NOT_FOUND' && String(e.message).includes(`'${name}'`)) {
