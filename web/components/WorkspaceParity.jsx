@@ -9,7 +9,7 @@ export function BookingExtras({b,SB,user,api}){
   useEffect(()=>{let live=true;setHospitals([]);if(b.city.trim())api('/hospitals?city='+encodeURIComponent(b.city.trim())).then(r=>{if(live)setHospitals(r.items||[])}).catch(()=>{});return()=>{live=false}},[b.city]);
   useEffect(()=>{let live=true;setNote('');const start=new Date(`${b.date}T${b.time}`);if(!b.city.trim()||Number.isNaN(start.getTime())||start<=new Date())return;const end=new Date(start.getTime()+Number(b.hours||1)*3600000);const q=new URLSearchParams({city:b.city.trim(),hospital:b.hospital.trim(),startTime:start.toISOString(),endTime:end.toISOString()});const t=setTimeout(()=>api('/availability?'+q).then(r=>{if(live)setNote(r.length?`${r.length} associate(s) free for this time.`:'No associate is free for this time. Try another slot.')}).catch(()=>{}),400);return()=>{live=false;clearTimeout(t)}},[b.city,b.hospital,b.date,b.time,b.hours]);
   return <>
-    {last&&<button type="button" className="parity-again" onClick={()=>SB(x=>({...x,service:LABELS[last.service]||x.service,bookingType:last.bookingType||'hourly',hospital:last.hospital||'',city:last.city||x.city,details:last.details||'',date:'',time:''}))}>Book again: {last.hospital}, {last.city}</button>}
+    {last&&<button type="button" className="parity-again" onClick={()=>SB(x=>({...x,service:last.service||x.service,bookingType:last.bookingType||'hourly',hospital:last.hospital||'',city:last.city||x.city,details:last.details||'',date:'',time:''}))}>Book again: {last.hospital}, {last.city}</button>}
     <datalist id="covered-hospitals">{hospitals.map(h=><option key={h.name} value={h.name}/>)}</datalist>
     {note&&<p className="parity-note" role="status">{note}</p>}
   </>;
