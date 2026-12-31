@@ -9,6 +9,7 @@ const required = [
   'app/(app)/layout.jsx',
   'app/(app)/dashboard/[[...path]]/page.jsx',
   'app/(app)/admin/[[...path]]/page.jsx',
+  'components/Page.jsx',
   'components/Workspace.jsx',
   'components/WorkspaceParity.jsx',
   'components/Dashboard.jsx',
