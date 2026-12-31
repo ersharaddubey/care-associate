@@ -1,227 +1,83 @@
 export default function PContact() {
   return (
     <>
-      <ca-comment data-v={"title: Contact &amp; Support | Care Associate"} />
-      {" "}
-      <ca-comment data-v={"description: Contact Care Associate for booking help, account access, associate registration and callback support."} />
-      {" "}
-      <section className="section white contact-hub compact">
-        <div className="wrap">
-          <div className="contact-intro">
-            <span className="eyebrow">
-              {"Care Associate support"}
-            </span>
-            <h1 className="page-h1">
-              {"How can we help you today?"}
-            </h1>
+      <ca-comment data-v={"title: Contact Care Associate | Talk to our team"} />
+      <ca-comment data-v={"description: Call, email or request a callback from Care Associate for hospital assistance and home-support questions. Not for medical emergencies."} />
+
+      <section className="hero home svc-hero">
+        <div className="wrap grid grid-cols-1 min-[761px]:grid-cols-[1.1fr_1fr] gap-10 items-center">
+          <div>
+            <span className="eyebrow">Contact</span>
+            <h1>Talk to the Care Associate team</h1>
             <p>
-              {"Request a callback or contact us directly. Never share your password, OTP or payment PIN."}
+              Questions about services, coverage, bookings or associate registration — we are here for non-clinical coordination support. For a life-threatening emergency, call <a href="tel:112">112</a> first.
             </p>
-          </div>
-          {" "}
-          <div className="contact-page-grid">
-            <div className="callback-card" id="callback">
-              <span className="eyebrow">
-                {"WE CAN CALL YOU"}
-              </span>
-              <h2>
-                {"Request a callback"}
-              </h2>
-              <p>
-                {"Leave your contact details and our team will receive your request."}
-              </p>
-              {" "}
-              <form id="callbackForm" className="callback-form">
-                <label htmlFor="callbackName">
-                  {"Full name"}
-                </label>
-                <input id="callbackName" name="name" required minlength="2" maxLength="80" autoComplete="name" placeholder="Enter your name" />
-                <label htmlFor="callbackPhone">
-                  {"Mobile number"}
-                </label>
-                <input id="callbackPhone" name="phone" required type="tel" inputmode="tel" minlength="10" maxLength="18" autoComplete="tel" placeholder="10-digit mobile number" />
-                <label htmlFor="callbackCity">
-                  {"City"}
-                </label>
-                <input id="callbackCity" name="city" required minlength="2" maxLength="80" autoComplete="address-level2" placeholder="Your city" />
-                <label htmlFor="callbackReason">
-                  {"How can we help?"}
-                </label>
-                <select id="callbackReason" name="reason" required>
-                  <option value="">
-                    {"Choose one"}
-                  </option>
-                  <option>
-                    {"Book hospital assistance"}
-                  </option>
-                  <option>
-                    {"Ambulance arrangement"}
-                  </option>
-                  <option>
-                    {"Price or payment question"}
-                  </option>
-                  <option>
-                    {"Cancel or refund a booking"}
-                  </option>
-                  <option>
-                    {"Register as a Care Associate"}
-                  </option>
-                  <option>
-                    {"Something else"}
-                  </option>
-                </select>
-                <label htmlFor="callbackDetails">
-                  {"Details (optional)"}
-                </label>
-                <textarea id="callbackDetails" name="details" rows="3" maxLength="300" placeholder="Anything we should know before we call" />
-                <div className="callback-honey" aria-hidden="true">
-                  <label htmlFor="callbackWebsite">
-                    {"Leave this field empty"}
-                  </label>
-                  <input id="callbackWebsite" name="website" tabIndex="-1" autoComplete="off" />
-                </div>
-                <label className="consent-row">
-                  <input type="checkbox" name="consent" required />
-                  <span>
-                    {"I agree that Care Associate may use these details to contact me about this request. See the "}
-                    <a href="/privacy-policy.html">
-                      {"Privacy Policy"}
-                    </a>
-                    {"."}
-                  </span>
-                </label>
-                <button className="btn" type="submit">
-                  {"Submit callback request"}
-                </button>
-                <p id="callbackStatus" className="callback-note" role="status" aria-live="polite" />
-                <small className="callback-privacy">
-                  {"Your details are used to respond to this enquiry."}
-                </small>
-              </form>
-            </div>
-            {" "}
-            <div className="contact-options">
-              {" "}
-              <a className="contact-option" href="tel:+918922096699">
-                <span className="ico">
-                  <svg className="icon">
-                    <use href="#i-phone" />
-                  </svg>
-                </span>
-                <span>
-                  <b>
-                    {"Phone & ambulance service"}
-                  </b>
-                  <small>
-                    {"India: bookings, registration and ambulance availability · 24x7"}
-                  </small>
-                  <strong>
-                    {"+91 89220 96699"}
-                  </strong>
-                </span>
-                <span className="contact-arrow">
-                  {"→"}
-                </span>
-              </a>
-              {" "}
-              <a className="contact-option" href="https://wa.me/918922096699">
-                <span className="ico blue">
-                  <svg className="icon">
-                    <use href="#i-whatsapp" />
-                  </svg>
-                </span>
-                <span>
-                  <b>
-                    {"WhatsApp support"}
-                  </b>
-                  <small>
-                    {"For quick, non-sensitive questions"}
-                  </small>
-                  <strong>
-                    {"Message Care Associate"}
-                  </strong>
-                </span>
-                <span className="contact-arrow">
-                  {"→"}
-                </span>
-              </a>
-              {" "}
-              <a className="contact-option" href="tel:+19179094940">
-                <span className="ico blue">
-                  <svg className="icon">
-                    <use href="#i-phone" />
-                  </svg>
-                </span>
-                <span>
-                  <b>
-                    {"International support"}
-                  </b>
-                  <small>
-                    {"For families calling from outside India"}
-                  </small>
-                  <strong>
-                    {"+1 917 909 4940"}
-                  </strong>
-                </span>
-                <span className="contact-arrow">
-                  {"→"}
-                </span>
-              </a>
-              {" "}
-              <a className="contact-option" href="/dashboard/?auth=login">
-                <span className="ico">
-                  <svg className="icon">
-                    <use href="#i-user" />
-                  </svg>
-                </span>
-                <span>
-                  <b>
-                    {"Account & booking help"}
-                  </b>
-                  <small>
-                    {"Sign in to review your bookings and raise a support ticket"}
-                  </small>
-                  <strong>
-                    {"Open my dashboard"}
-                  </strong>
-                </span>
-                <span className="contact-arrow">
-                  {"→"}
-                </span>
-              </a>
-              {" "}
-              <div className="contact-response-note">
-                <b>
-                  {"Need help with an email verification code?"}
-                </b>
-                <p>
-                  {"Check the inbox and spam folder for the email used during registration. Never share the 6-digit code with anyone."}
-                </p>
-                <a href="/dashboard/?auth=login">
-                  {"Go to sign in / account access →"}
-                </a>
-              </div>
+            <div className="actions">
+              <a className="btn" href="tel:+918922096699">Call +91 89220 96699</a>
+              <a className="btn secondary" href="/dashboard/?next=book">Request assistance</a>
             </div>
           </div>
-          {" "}
-          <div className="contact-emergency">
-            <span className="ico gold">
-              <svg className="icon">
-                <use href="#i-alert" />
-              </svg>
-            </span>
-            <div>
-              <b>
-                {"Medical emergency?"}
-              </b>
+          <img
+            className="w-full h-auto aspect-4/3 object-cover rounded-2xl shadow-sm"
+            src="https://images.unsplash.com/photo-1423666639041-f56000c27a9a?auto=format&fit=crop&q=80&w=900"
+            alt="Contact Care Associate for hospital assistance questions"
+            width="900"
+            height="675"
+            loading="eager"
+          />
+        </div>
+      </section>
+
+      <section className="section white">
+        <div className="wrap">
+          <div className="section-head">
+            <span className="eyebrow">Reach us</span>
+            <h2>Phone, email and booking</h2>
+          </div>
+          <div className="svc-grid grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-5">
+            <article className="detail-panel">
+              <h3>Phone</h3>
               <p>
-                {"Care Associate is not an emergency response service. Call "}
-                <strong>
-                  {"112"}
-                </strong>
-                {" in India or contact the hospital emergency department immediately."}
+                <a href="tel:+918922096699">+91 89220 96699</a>
               </p>
-            </div>
+              <p className="text-sm text-slate-600">For service questions and booking help. Not a medical helpline.</p>
+            </article>
+            <article className="detail-panel">
+              <h3>Email</h3>
+              <p>
+                <a href="mailto:hello@careassociate.in">hello@careassociate.in</a>
+              </p>
+              <p className="text-sm text-slate-600">We aim to respond during business hours on working days.</p>
+            </article>
+            <article className="detail-panel">
+              <h3>Book online</h3>
+              <p>
+                <a className="btn" href="/dashboard/?next=book">Request assistance</a>
+              </p>
+              <p className="text-sm text-slate-600 mt-2">Choose a service, share details and complete verification as prompted.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="wrap">
+          <div className="section-head">
+            <span className="eyebrow">Before you write</span>
+            <h2>Helpful details to include</h2>
+          </div>
+          <ul className="prose text-slate-600 leading-relaxed list-disc pl-5 space-y-2 max-w-2xl">
+            <li>City and hospital (if known)</li>
+            <li>The practical task you need help with</li>
+            <li>Preferred date or time window</li>
+            <li>A reachable mobile number for callbacks</li>
+          </ul>
+          <p className="text-slate-600 mt-4 max-w-2xl">
+            We do not provide medical advice, diagnose conditions or guarantee clinical outcomes. Associates help with authorised, non-clinical logistics only.
+          </p>
+          <div className="actions mt-6">
+            <a className="btn secondary" href="/faq/">Read FAQs</a>
+            <a className="btn secondary" href="/services/">Browse services</a>
           </div>
         </div>
       </section>
