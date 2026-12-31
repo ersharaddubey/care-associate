@@ -3,6 +3,10 @@
 export default function PHospitalNetwork() {
   return (
     <>
+      <ca-comment data-v={"title: Hospital & Patient Support Network | Care Associate"} />
+      {" "}
+      <ca-comment data-v={"description: Arrange non-medical hospital assistance, patient companionship and home support, or register interest as a local Care Associate. Hospital partnerships welcome."} />
+      {" "}
       <section className="hero home">
         <div className="wrap hero-solo">
           <span className="eyebrow">Hospital & patient support network</span>
