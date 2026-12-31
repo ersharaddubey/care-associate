@@ -85,7 +85,7 @@ const routeDirs = fs.readdirSync(root, { withFileTypes: true })
 const sitemapPaths = new Set(sitemapUrls.map((url) => new URL(url).pathname));
 const routeChecks = [
   ['services directory is generated as a standalone public page', fs.existsSync(path.join(root, 'services/index.html'))],
-  ['services directory is not redirected away by Vercel', !JSON.parse(read('vercel.json')).redirects.some((rule) => rule.source === '/services' || rule.source === '/services/:path*')],
+  ['services directory is not redirected away by Vercel', !JSON.parse(fs.readFileSync(path.resolve(root, '../vercel.json'), 'utf8')).redirects.some((rule) => rule.source === '/services' || rule.source === '/services/:path*')],
   ['every generated public route appears in the sitemap', routeDirs.every((slug) => sitemapPaths.has('/' + slug + '/'))],
   ['services directory links only to existing local routes', (() => {
     const html = read('services/index.html');
