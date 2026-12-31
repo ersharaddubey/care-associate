@@ -29,6 +29,12 @@ for (const file of pages) {
   assert.match(source, /data-v=\{"description:\s*[^"]+"\}/, file + ' is missing its description metadata');
 }
 
+const route = fs.readFileSync(path.join(root, 'app/(site)/[[...slug]]/page.jsx'), 'utf8');
+assert.match(route, /main=\{await nativeMain\(slug\)\}/, 'Public routes must render native JSX');
+assert.doesNotMatch(route, /page\.native/, 'Legacy generated-page bridge must not be required');
+const pageRegistry = fs.readFileSync(path.join(root, 'lib/pages.js'), 'utf8');
+assert.match(pageRegistry, /slug \+ '\\.html'/, 'Legal .html URLs must remain statically generated');
+
 const readme = fs.readFileSync(path.join(root, '..', 'README.md'), 'utf8');
 assert.match(readme, /native Next\.js App Router pages/i);
 assert.doesNotMatch(readme, /web\/tools\/render-pages\.mjs/);
