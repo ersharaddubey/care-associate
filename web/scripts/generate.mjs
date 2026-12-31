@@ -6,7 +6,7 @@ await import('../tools/generate-cms-content.mjs');
 
 fs.rmSync('public', { recursive: true, force: true });
 fs.mkdirSync('public/.well-known', { recursive: true });
-for (const file of ['icon.svg', 'favicon.svg', 'logo-icon.png', 'og-image.png', 'robots.txt', 'global.css', 'theme-polish.css', 'menu.css', 'service.css', 'polish.css', 'footer-design.css', 'site-design.css', 'tailwind.css']) {
+for (const file of ['icon.svg', 'favicon.svg', 'logo-icon.png', 'og-image.png', 'robots.txt', 'sitemap.xml', 'global.css', 'theme-polish.css', 'menu.css', 'service.css', 'polish.css', 'footer-design.css', 'site-design.css', 'tailwind.css']) {
   fs.copyFileSync(file, `public/${file}`);
 }
 fs.cpSync('assets', 'public/assets', { recursive: true });
