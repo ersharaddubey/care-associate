@@ -74,6 +74,14 @@ for (const sourcePath of linkSources) {
 }
 
 const globalStyles = fs.readFileSync(path.join(root, 'global.css'), 'utf8');
+const publicShell = fs.readFileSync(path.join(root, 'components/Shell.jsx'), 'utf8');
+assert.match(publicShell, /<Header \/>/, 'Every public route must render the shared header');
+assert.match(publicShell, /<Footer \/>/, 'Every public route must render the shared footer');
+assert.match(publicShell, /data-public-shell="true"/, 'Public shell must identify its document for visibility guards');
+assert.match(globalStyles, /data-public-shell="true".*sitehead--redesigned/s, 'Public header visibility guard must be present');
+assert.match(globalStyles, /data-public-shell="true".*sitefoot/s, 'Public footer visibility guard must be present');
+assert.match(globalStyles, /\.sitehead--redesigned \.topnav[\s\S]*display: flex !important/, 'Redesigned navigation must override legacy responsive hide rules');
+
 assert.match(fs.readFileSync(path.join(root, 'components/Shell.jsx'), 'utf8'), /import ['"]\.\.\/global\.css['"]/, 'Public shell must load the single global stylesheet');
 assert.match(fs.readFileSync(path.join(root, 'app/(app)/layout.jsx'), 'utf8'), /import ['"]\.\.\/\.\.\/global\.css['"]/, 'Workspace layout must load the single global stylesheet');
 assert.doesNotMatch(fs.readFileSync(path.join(root, 'components/Workspace.jsx'), 'utf8'), /\.css['"]/, 'Workspace components must not import separate stylesheets');
@@ -105,6 +113,15 @@ assert.ok(consistentStyles.includes('--ca-font-family:'), 'Global font family to
 assert.ok(consistentStyles.includes('body *::before') && consistentStyles.includes('font-family: var(--ca-font-family) !important;'), 'All website and workspace elements must inherit the same font family');
 assert.ok(consistentStyles.includes('main :is(h1, h2, h3, h4, h5, h6, p, li, label)') && consistentStyles.includes('text-align: left;'), 'Main content typography must use left alignment');
 assert.match(consistentStyles, /--ca-space-section:/, 'Global section spacing token must be defined');
+
+const unifiedDesign = globalStyles.slice(globalStyles.lastIndexOf('CARE ASSOCIATE — unified website design system'));
+assert.ok(unifiedDesign.includes('--ca-font-family: "Manrope"'), 'Website design system must use the approved single Manrope typeface');
+assert.ok(unifiedDesign.includes('--ca-space-8: 48px') && unifiedDesign.includes('--ca-space-900') === false, 'Website design system must define the spacing scale');
+assert.ok(unifiedDesign.includes('prefers-reduced-motion: reduce'), 'Website design system must respect reduced motion');
+const homepage = fs.readFileSync(path.join(root, 'src/site/pages/home.jsx'), 'utf8');
+assert.ok(homepage.includes('data-word-reveal') && homepage.includes('data-reveal-word'), 'Homepage must include the accessible tagline reveal section');
+const siteBehaviour = fs.readFileSync(path.join(root, 'lib/site-behaviour.js'), 'utf8');
+assert.ok(siteBehaviour.includes('IntersectionObserver') && siteBehaviour.includes('is-visible'), 'Tagline words must reveal with IntersectionObserver');
 
 const nextConfig = fs.readFileSync(path.join(root, 'next.config.mjs'), 'utf8');
 assert.doesNotMatch(nextConfig, /VITE_API_URL/, 'Next.js web config must not retain Vite environment compatibility');

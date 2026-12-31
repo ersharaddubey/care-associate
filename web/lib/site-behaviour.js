@@ -457,3 +457,30 @@
 
 /* Home-only FAQ disclosure state and gentle reveal enhancement */
 (function(){const ready=()=>{document.querySelectorAll('#faq details').forEach(d=>{const s=d.querySelector('summary');if(!s)return;const sync=()=>s.setAttribute('aria-expanded',String(d.open));sync();d.addEventListener('toggle',sync)});};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready,{once:true});else ready()})();
+
+/* Landing page tagline: reveal each word once as it enters the reading area. */
+(function initTaglineReveal() {
+  const start = () => {
+    const words = [...document.querySelectorAll('[data-word-reveal] [data-reveal-word]')];
+    if (!words.length) return;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      words.forEach((word) => word.classList.add('is-visible'));
+      return;
+    }
+    const observer = new IntersectionObserver((entries, currentObserver) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        currentObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.6, rootMargin: '0px 0px -12% 0px' });
+    words.forEach((word) => observer.observe(word));
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start, { once: true });
+  } else {
+    start();
+  }
+})();
+

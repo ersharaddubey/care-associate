@@ -8,7 +8,7 @@ import SiteBehaviour from './SiteBehaviour';
 export default function Shell({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body suppressHydrationWarning>
+      <body data-public-shell="true" suppressHydrationWarning>
         <Icons />
         <Header />
         {children}
