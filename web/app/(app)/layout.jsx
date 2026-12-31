@@ -1,8 +1,7 @@
 import '../../global.css';
 import '../../glass.css';
 import '../../src/admin-sidebar-match.css';
-import '../../src/dashboard.css';
-import '../../src/design-system.css';
+import '../../src/workspace.css';
 import SiteBehaviour from '../../components/SiteBehaviour';
 
 export default function WorkspaceLayout({ children }) {
