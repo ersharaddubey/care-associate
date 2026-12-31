@@ -1,48 +1,53 @@
-# Cleanup notes (repo hygiene)
+# Project cleanup status
 
-> Historical cleanup entries below may mention the former `client/` layout. The current website source and build live in `web/`; see **Current web architecture** at the end of this document.
+Last reviewed: 31 December 2026.
 
-## Removed (Dec 2026 cleanup)
-- `mobile-app/`: `bookingCta.js` (never imported), `MERGE_THEME.sh`, `apply-soft-theme.py`, `APPLY_TEXT_FIX.md`, `APPLY_BOOKING_BUTTON_FIX.md`, `BOOKING_CTA_FIX.md`, `THEME_SOFT_GLASS.md` (one-off patch helpers; changes already applied).
-- `mobile-app/App.js`: unused `API_PORT`, `devHost`, `FlatList`, `Keyboard`/`useKeyboard`, the `serverStatus` health-check request (result was never shown), 145 dead `className="ca-web-*"` props (React Native ignores them), and `stepColors`/`gradients` in `theme.js`.
-- `mobile-app/App.js`: fixed `hospitalLocation` ReferenceError in the booking payload (variable did not exist; the server never read it).
-- `client/src/shims/*` and the matching Vite aliases, `react-native-web` and `react-native-svg` dependencies: the website no longer bundles `mobile-app/App.js`, so they were dead.
-- `client/global.css`: 291 unused rules (including the `ca-web-*` react-native-web leftovers).
-- `server/index.js`: unreachable body of the disabled `POST /api/auth/register` route (the route still rejects with the same message).
-- Unused imports/variables in `server/company.js`, `server/training.js`, `server/phase6.js`, two test files, `client/src/*.jsx`, `client/site.js`, `client/tools/render-pages.mjs`.
+This file records the current repository structure and remaining cleanup work. Older cleanup notes that referenced the former `client/` application have been replaced with the current `web/` architecture.
 
-## Not unnecessary (keep)
-- `mobile-app/Phase3.js` - imported by `App.js` (chat/ETA tools).
-- `mobile-app/google-services.json` - required for FCM; restrict the API key by package name + SHA-1.
-- `server/tests/*`.
+## Active project areas
 
-## Generated files (not committed)
-`client/home.html`, `client/index.html`, `client/content.default.json`, `client/pages/**` and the legal `client/*.html` are produced by `client/tools/render-pages.mjs` on every build (`bash client/build.sh`) and are git-ignored. Run `npm run render` in `client/` to produce them locally.
+- `web/`: Next.js 15 App Router website, public service pages, patient/associate dashboard and admin console.
+- `server/`: Express API, MongoDB models, authentication, booking, payment, notification and admin route modules.
+- `mobile-app/`: Expo / React Native mobile application.
+- `.github/workflows/`: independent web, server, mobile and Android build workflows.
+- `docs/`: current deployment/release guidance and clearly labelled historical records.
 
-## Legal pages
-Single source: `client/templates/pages/{privacy-policy,terms,refund-cancellation}.html`. The old standalone copies in `docs/` were older (30 Nov vs 4 Dec) and were removed. `docs/delete-account.html` is kept as-is.
+## Web migration and cleanup
 
-## API URL
-One value: `apiUrl` in `client/site.config.json` (override with `VITE_API_URL`). Mobile: `expo.extra.apiUrl` in `mobile-app/app.json`. The only other copy is the `connect-src` entry of the Content-Security-Policy in `vercel.json` (JSON cannot read config), so change it there too when the API moves.
+- The old Vite/HTML-renderer website has been replaced by the Next.js App Router in `web/`.
+- Public JSX page components remain in `web/src/site/pages/`; shared public shell components remain in `web/src/site/partials/`.
+- `web/scripts/generate.mjs` generates Tailwind CSS, CMS defaults and the public assets consumed by Next.js.
+- `web/tools/generate-cms-content.mjs` uses esbuild, React server rendering and node-html-parser to derive editable CMS defaults. These dependencies are active and must not be removed as unused.
+- `web/src/dashboard.css` and `web/src/design-system.css` are the historical workspace style layers. They are being consolidated into `web/src/workspace.css`; remove the old files only after the consolidation PR is merged and verified.
+- `web/lib/services.js` is the active service catalogue. Keep it.
+- Keep the source assets under `web/assets/`, including slide art referenced by `web/tools/slides.defaults.json`.
+- Do not expand sitemap/SEO as part of this cleanup pass.
 
-## Deferred (Dec 2026)
-Donate / rewards / referrals / foundation / community-support / features pages (`client/templates/_deferred/`), hero slider, company panel (`ENABLE_COMPANY_PANEL=1`), extra dashboard pages, Firebase phone OTP (removed).
+## Server
 
-## Known debt
-- `client/global.css` is still one large layered file (~2400 lines, ~380 `!important`); consolidate page by page.
-- `mobile-app/App.js` (~2700 lines) and `server/index.js` (~1300 lines) should be split.
-- `server/eligibility.js` and `server/adminRoles.js` are implemented and loaded by `server/index.js`. `server/tabs.js` and `server/adminTools.js` remain optional modules with conservative fallbacks; implement only alongside matching dashboard/API contracts and tests.
-- `docs/UPDATE_NOTES.md` still lists items that point to files that do not exist (`server/tabs.js`, `associate-tools.jsx`).
-- Workflows: `mobile-app-check.yml` was merged into `mobile-check.yml`; server tests run only in `server-check.yml`.
+- Active server modules include `tabs.js`, `adminRoles.js`, and `eligibility.js`; they are imported by `server/index.js`.
+- `adminTools.js` is not present. The API currently treats that optional module as absent; do not create or delete a placeholder without implementing and testing its matching route contract.
+- `server/tests/` contains the API regression suite and must be retained.
+- `server/index.js` and `mobile-app/App.js` remain large files. Splitting them is a separate refactor that needs route/component boundaries and regression tests; it is not safe to do as blind file deletion.
 
-> Dec 2026: the `_deferred` templates, `partials/features.html`, the sponsor popup and the dashboard Rewards/Referrals/Donate pages were deleted. Restore them from git history if those features return.
+## Mobile
 
-## Current web architecture (31 Dec 2026)
+- `mobile-app/App.js` is the active Expo application entry and imports `Phase3.js`, `theme.js`, and native modules.
+- Keep `mobile-app/google-services.json` for the configured Android Firebase project. Restrict its API key in Firebase/Google Cloud console; do not remove it as an unused file.
+- Keep app assets referenced by `mobile-app/app.json`.
+- Expo Go does not support the native Cashfree payment module; use a native development build for payment testing.
 
-The website in `web/` is a Next.js App Router application. Public page content is authored in `web/src/site/pages/*.jsx`; the shared Header and Footer are native JSX components in `web/src/site/partials/`. Page metadata is read from each page component's `ca-comment` metadata declarations by `web/lib/pages.js`.
+## Generated and local-only files
 
-The old HTML page renderer (`web/tools/render-pages.mjs`), static JSX-to-template bridge (`web/tools/jsx-templates.mjs`), and `web/templates/` shell were removed. `web/scripts/generate.mjs` now generates Tailwind CSS, CMS defaults and public static assets only. CMS defaults are generated from JSX by `web/tools/generate-cms-content.mjs`; the dashboard CMS editor continues to fetch and save content through the existing API.
+Generated output such as `node_modules/`, `.next/`, `dist/`, `build/`, `coverage/`, `web/public/`, `web/tailwind.css`, and `web/content.default.json` should not be committed. Local `.env` files, logs and OS metadata should also remain untracked. Keep `.env.example` templates.
 
-The duplicate `web/src/services.js` and unused `web/src/polish.css` were removed after the web imports were audited. A follow-up Next.js layout/build audit also removed `web/theme-polish.css`, `web/menu.css`, and `web/service.css`: none is imported by either App Router layout, and none is linked by the active shared shell. The generator no longer copies those stylesheets into `public/`, and the migration verifier prevents them from returning. Keep `web/lib/services.js`, which is the active shared service catalogue, and keep the CSS files still imported by the public/workspace layouts or Tailwind entrypoint.
+## Known work that is not cleanup
 
-SEO/sitemap expansion is not part of this migration task. The web build includes a structural migration check, and the web PR workflow also runs the existing server API test suite. These automated checks do not replace authenticated browser end-to-end tests of payment, OTP, KYC, admin or payout workflows; those still require configured accounts, MongoDB and external payment/email services.
+- Authenticated browser/device E2E checks for OTP, payment, KYC, admin and payout need configured test accounts, MongoDB and external service credentials.
+- Live Vercel deployment depends on the hosting account and deployment limits.
+- Refactoring the two large entry files requires dedicated, test-backed work.
+- Feature roadmap items are tracked in `FEATURE_ROADMAP.md`, not treated as disposable cleanup.
+
+## Verification boundary
+
+The requested cleanup is not complete merely because a PR is opened. Merge only after repository checks pass. The user will run local builds on their Mac; no local build or deployment is run as part of this task.
