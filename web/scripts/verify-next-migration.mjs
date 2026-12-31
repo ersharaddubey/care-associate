@@ -53,6 +53,10 @@ for (const file of pages) {
   assert.match(source, /data-v=\{"description:\s*[^"]+"\}/, file + ' is missing its description metadata');
 }
 
+const workspace = fs.readFileSync(path.join(root, 'components/Workspace.jsx'), 'utf8');
+assert.match(workspace, /requestedRole\\s*=\\s*params\\.get\\('role'\\)/, 'Registration must read the requested role from the URL');
+assert.match(workspace, /role:\s*requestedRole\s*===\s*'helper'\s*\?\s*'helper'\s*:\s*'patient'/, 'Associate registration links must preserve helper role while defaulting to patient');
+
 const route = fs.readFileSync(path.join(root, 'app/(site)/[[...slug]]/page.jsx'), 'utf8');
 assert.match(route, /main=\{await nativeMain\(slug\)\}/, 'Public routes must render native JSX');
 assert.doesNotMatch(route, /page\.native/, 'Legacy generated-page bridge must not be required');
