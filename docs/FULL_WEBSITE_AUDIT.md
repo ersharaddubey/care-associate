@@ -2,7 +2,7 @@
 
 Audit started: 31 December 2026
 Base: `main`
-Scope: Next.js public website, Patient/Associate/Admin workspaces, Express API, Expo app, CI and deployment.
+Scope: Next.js public website, Patient/Associate/Admin workspaces, website-facing Express APIs, website build and deployment. Mobile app and native Android/iOS are excluded.
 Out of scope for this pass: sitemap and SEO expansion (not started by request).
 
 ## Status legend
@@ -19,7 +19,6 @@ This is an audit plan and evidence register, not a claim that every item below i
 - [x] Public pages use the catch-all App Router route in `web/app/(site)/[[...slug]]/page.jsx`.
 - [x] Patient/Associate/Admin workspace is implemented in `web/components/Workspace.jsx`.
 - [x] Backend is Express/MongoDB under `server/`; API tests are run with `node --test`.
-- [x] Mobile app is Expo/React Native under `mobile-app/`.
 - [x] A previous web build generated 52/52 static pages; a previous backend regression run passed 91/91 tests. These are historical results, not verification of the latest commit.
 - [x] The product roadmap explicitly states that authenticated browser/device E2E checks require configured test accounts, MongoDB and external service credentials.
 
@@ -34,7 +33,7 @@ This is an audit plan and evidence register, not a claim that every item below i
 - [ ] Verify refund authorization, duplicate refund protection, failed refunds and reconciliation.
 - [ ] Verify private document upload/download/delete ownership, MIME/size validation and expiry handling.
 - [ ] Verify guest emergency request, status lookup and later account linking without exposing another request.
-- [ ] Verify emergency contact/112 wording and non-medical scope across website and app.
+- [ ] Verify emergency contact/112 wording and non-medical scope across the website.
 - [ ] Run dependency/security review and data-retention/privacy review; do not apply force upgrades blindly.
 
 ## P1 — Public website
@@ -64,7 +63,7 @@ This is an audit plan and evidence register, not a claim that every item below i
 - [ ] Notifications: read/unread, preferences, delivery and failure handling.
 - [ ] Support tickets: create, reply, status lifecycle and ownership.
 - [ ] Emergency: guest and signed-in flows, duplicate guard, optional GPS and status lookup.
-- [ ] [ ] Add invoice/receipt history and downloadable receipts (roadmap item).
+- [ ] Add invoice/receipt history and downloadable receipts (roadmap item).
 - [ ] [ ] Add senior-friendly/accessibility preferences (roadmap item).
 
 ## P1 — Associate workspace
@@ -105,28 +104,10 @@ This is an audit plan and evidence register, not a claim that every item below i
 - [ ] Expand suspicious-activity monitoring (roadmap item).
 - [ ] Review privacy, retention, export/delete and access logging (roadmap item).
 
-## Confirmed code findings from first-pass inspection
-- [!] **Mobile API health probe false-positive:** `mobile-app/App.js` had an unconditional `|| true` in `checkServerHealth()`, so any non-empty JSON body on HTTP 200 was treated as healthy even if the API reported a disconnected database. Fix proposed in PR #185; do not mark resolved until CI/device verification passes.
-- [!] **Android cleartext traffic enabled:** `mobile-app/app.json` sets `expo-build-properties.android.usesCleartextTraffic` to `true`. Confirm whether any required endpoint is HTTP; if all production endpoints are HTTPS, disable cleartext traffic and test native build before release.
-- [!] **Location permissions blocked in Android config:** `mobile-app/app.json` blocks coarse/fine/background location permissions. Confirm this is intentional against the product requirement for optional GPS pickup and location/ETA sharing; if required, request only the minimum foreground permission with clear consent. Do not change permissions until native flow and privacy requirements are agreed.
-
-## P1 — Mobile app / Android
-- [ ] Install and launch on supported physical Android devices.
-- [ ] Test Patient, Associate and Admin (where supported) flows on device.
-- [ ] Test native Cashfree payment in a native development build; Expo Go is not sufficient.
-- [ ] Test push notification permission, token registration, foreground/background delivery and tap routing.
-- [ ] Test offline job cache and recovery after reconnect.
-- [ ] Test deep links and app resume/auth restoration.
-- [ ] Test emergency app shortcut/lock-screen entry (roadmap item).
-- [ ] Test image/document permissions, camera/gallery and upload failures.
-- [ ] Add native crash/Sentry integration (roadmap item).
-- [ ] Verify app config, Firebase restrictions, signing and release build.
-
 ## P1 — Build, CI and deployment
 - [ ] Run current main web migration verifier and production build.
 - [ ] Run current main server test suite.
-- [ ] Run Expo/Android dependency and native build checks.
-- [ ] Confirm CI workflows cover web, server, mobile and Android, and fail on relevant regressions.
+- [ ] Confirm CI workflows cover website and website-facing server/API regressions.
 - [ ] Confirm latest main commit has successful workflow runs (historical green runs are not enough).
 - [ ] Verify environment variable templates and production secrets are configured outside Git.
 - [ ] Verify CORS, API base URL, health checks, domains and TLS in deployed environment.
@@ -153,9 +134,10 @@ This is an audit plan and evidence register, not a claim that every item below i
 | Date | Area | Result | Evidence / follow-up |
 |---|---|---|---|
 | 2026-12-31 | Repository architecture and roadmap | Baseline captured; end-to-end audit not yet run | `docs/FULL_WEBSITE_AUDIT.md` |
-| 2026-12-31 | Public header/footer | Responsive code and CSS loading changes present; device/browser verification pending | `web/src/site/partials/header.jsx`, `web/src/site/partials/footer.jsx`, `web/components/Shell.jsx` |
+| 2026-12-31 | Public header/footer | All statically declared internal header/footer destinations match registered public routes; keyboard and real-browser interaction still pending | `web/src/site/partials/header.jsx`, `web/src/site/partials/footer.jsx`, `web/lib/pages.js` |
+| 2026-12-31 | Public route registry | 50 JSX page components present; navigation/footer routes cross-checked against registry. Full route response/smoke test pending | `web/src/site/pages/`, `web/lib/pages.js` |
 | 2026-12-31 | CI/build | Prior build/test green, latest-main verification pending | Previous PR #182 workflow; rerun on current main |
-| 2026-12-31 | Mobile source review | Found health-probe false-positive and two Android config risks; PR #185 proposes health fix | `mobile-app/App.js`, `mobile-app/app.json` |
+
 
 ## Rules for closing an audit item
 1. Record the exact route/API/file and reproducible test.
