@@ -27,8 +27,8 @@ for (const label of ['Record', 'Status', 'Details', 'Location / Role', 'Actions'
 assert.match(css, /\.sitehead--redesigned \.topnav\.open/);
 assert.match(css, /@media\s*\(max-width:\s*1023px\)/);
 assert.match(css, /\.navtoggle\s*\{[^}]*display:none/s);
-assert.match(css, /html body\\[data-public-shell="true"\\] > \\.sitefoot\\s*\\{[^}]*overflow:\\s*hidden;\\s*overflow:\\s*clip/s,
+assert.match(css, /html body\[data-public-shell="true"\] > \.sitefoot\s*\{[^}]*overflow:\s*hidden;\s*overflow:\s*clip/s,
   'Public footer must clip decorative overflow with hidden fallback and clip');
-assert.doesNotMatch(css, /html body\\[data-public-shell="true"\\] > \\.sitefoot\\s*\\{[^}]*overflow:\\s*visible/s,
+assert.doesNotMatch(css, /html body\[data-public-shell="true"\] > \.sitefoot\s*\{[^}]*overflow:\s*visible/s,
   'Public footer must not allow decorative pseudo-elements to expand document scroll width');
 console.log('Responsive layout source checks passed (desktop nav, mobile drawer, workspace, cards and admin table labels).');
