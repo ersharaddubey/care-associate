@@ -1,3 +1,4 @@
+import '../../global.css';
 import Shell from '../../components/Shell';
 
 export default function WorkspaceLayout({ children }) {
