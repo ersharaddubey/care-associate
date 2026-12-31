@@ -80,23 +80,20 @@ assert.match(publicShell, /<Footer \/>/, 'Every public route must render the sha
 assert.match(publicShell, /data-public-shell="true"/, 'Public shell must identify its document for visibility guards');
 assert.match(globalStyles, /data-public-shell="true".*sitehead--redesigned/s, 'Public header visibility guard must be present');
 assert.match(globalStyles, /data-public-shell="true".*sitefoot/s, 'Public footer visibility guard must be present');
-assert.match(globalStyles, /\.sitehead--redesigned \.topnav[\s\S]*display: flex !important/, 'Redesigned navigation must override legacy responsive hide rules');
+assert.match(globalStyles, /\.sitehead--redesigned \.topnav[\s\S]*display:flex/, 'Redesigned navigation must have one authoritative desktop layout rule');
 
 assert.match(fs.readFileSync(path.join(root, 'components/Shell.jsx'), 'utf8'), /import ['"]\.\.\/global\.css['"]/, 'Public shell must load the single global stylesheet');
-const responsiveNavigation = fs.readFileSync(path.join(root, 'responsive-navigation.css'), 'utf8');
-const responsiveLayout = fs.readFileSync(path.join(root, 'responsive-layout.css'), 'utf8');
-assert.match(responsiveLayout, /\.sitefoot > \.wrap/, 'Public footer must use a constrained responsive inner wrapper');
-assert.match(responsiveLayout, /@media \(max-width: 620px\)/, 'Footer must use a single-column phone layout');
-assert.match(responsiveLayout, /grid-template-columns: repeat\(3, minmax\(0, 1fr\)\)/, 'Footer must use minmax-safe desktop columns');
-assert.match(responsiveNavigation, /@media \(max-width: 1180px\)/, 'Responsive navigation must switch to a menu at tablet widths');
-assert.match(responsiveNavigation, /\.mobile-menu > nav/, 'Responsive menu panel styles must be present');
-assert.match(responsiveNavigation, /@media \(max-width: 520px\)/, 'Responsive navigation must include phone-sized layout rules');
+assert.match(globalStyles, /\.sitefoot > \.wrap/, 'Public footer must use a constrained responsive inner wrapper');
+assert.match(globalStyles, /@media \(max-width:620px\)/, 'Footer must use a single-column phone layout');
+assert.match(globalStyles, /grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/, 'Footer must use minmax-safe desktop columns');
+assert.match(globalStyles, /@media \(max-width:1180px\)/, 'Responsive navigation must switch to a menu at tablet widths');
+assert.match(globalStyles, /mobile-menu > nav/, 'Responsive menu panel styles must be present');
 assert.match(fs.readFileSync(path.join(root, 'app/(app)/layout.jsx'), 'utf8'), /import ['"]\.\.\/\.\.\/global\.css['"]/, 'Workspace layout must load the single global stylesheet');
 assert.doesNotMatch(fs.readFileSync(path.join(root, 'components/Workspace.jsx'), 'utf8'), /\.css['"]/, 'Workspace components must not import separate stylesheets');
 for (const selector of ['.ca-workspace', '.ca-sidebar', '.ca-main', '.ca-grid', '.ca-form', '.ca-auth-card', '.sitehead', '.sitefoot']) {
   assert.ok(globalStyles.includes(selector), 'Missing consolidated global CSS selector: ' + selector);
 }
-for (const file of ['tailwind.src.css','site-design.css','footer-design.css','polish.css','glass.css','clean.css','src/admin-sidebar-match.css','src/workspace.css','components/workspace.css']) {
+for (const file of ['tailwind.src.css','site-design.css','footer-design.css','polish.css','glass.css','clean.css','src/admin-sidebar-match.css','src/workspace.css','components/workspace.css','responsive-navigation.css','responsive-layout.css']) {
   assert.equal(fs.existsSync(path.join(root, file)), false, 'Stylesheet should be consolidated into global.css: ' + file);
 }
 assert.match(fs.readFileSync(path.join(root, 'components/Workspace.jsx'), 'utf8'), /params\.get\(['"]role['"]\)\s*===\s*['"]helper['"]/, 'Associate registration query parameter must select the helper role');
@@ -109,7 +106,7 @@ assert.ok(pageRegistry.includes("slug + '.html'"), 'Legal .html URLs must remain
 
 const shell = fs.readFileSync(path.join(root, 'components/Shell.jsx'), 'utf8');
 assert.match(shell, /import ['"]\.\.\/global\.css['"]/, 'Public shell must use the one global CSS entrypoint');
-assert.deepEqual(shell.split('\n').filter((line) => /^import .*\.css['"]/.test(line)), ["import '../global.css';", "import '../responsive-navigation.css';", "import '../responsive-layout.css';"], 'Public shell must load global.css followed by the responsive navigation override');
+assert.deepEqual(shell.split('\n').filter((line) => /^import .*\.css['"]/.test(line)), ["import '../global.css';"], 'Public shell must load only global.css');
 assert.doesNotMatch(shell, /href=\{\`\/\$\{n\}\.css\`\}/, 'Public shell must not reference missing static CSS files');
 const workspaceLayout = fs.readFileSync(path.join(root, 'app/(app)/layout.jsx'), 'utf8');
 assert.match(workspaceLayout, /import ['"]\.\.\/\.\.\/global\.css['"]/, 'Workspace layout must use the one global CSS entrypoint');
