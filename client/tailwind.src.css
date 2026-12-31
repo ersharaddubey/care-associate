@@ -1,55 +1,212 @@
-/* Public website styles: Tailwind only. (The dashboard still has its own CSS.) */
+/* Public website styles: Tailwind + shared healthcare design system. */
 @import "tailwindcss" source("./src/site");
 @import "./glass.css";
-@theme { --color-brand:#0a6fd1; --color-brand-dark:#085aab; --color-navy:#0a2740; --color-soft:#f3f7fc; --color-line:#d9e5f1; --font-sans:Inter,system-ui,sans-serif; }
+
+/* Design tokens — aligned with glass.css / theme-polish medical blue */
+@theme {
+  --color-brand: #1A66B8;
+  --color-brand-dark: #0F4C8A;
+  --color-brand-bright: #2f86e8;
+  --color-navy: #0F4C8A;
+  --color-ink: #14233A;
+  --color-muted: #5B6B80;
+  --color-soft: #F3F7FC;
+  --color-paper: #EEF3F9;
+  --color-line: #DCE5F0;
+  --color-sky: #E6F0FB;
+  --font-sans: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --radius-card: 1rem;
+  --shadow-card: 0 10px 30px rgba(8, 47, 102, 0.10);
+}
+
 @layer base {
-  html{@apply scroll-smooth} body{@apply bg-white text-slate-700 leading-relaxed pb-16 md:pb-0}
-  h1,h2,h3{@apply text-navy font-bold leading-tight} h1{@apply text-3xl md:text-5xl mb-4} h2{@apply text-2xl md:text-3xl mb-3} h3{@apply text-lg mb-2}
-  p{@apply mb-3} ul{@apply list-disc pl-5} ol{@apply list-decimal pl-5} a{@apply text-brand}
-  input,select,textarea{@apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-slate-800}
-  input[type=checkbox],input[type=radio]{@apply w-4 h-4} label{@apply block font-medium text-sm}
-  [hidden]{display:none!important}
+  html { @apply scroll-smooth; }
+  body {
+    @apply bg-soft text-ink leading-relaxed pb-16 md:pb-0 font-sans antialiased;
+  }
+  h1, h2, h3 {
+    @apply text-navy font-bold leading-tight tracking-tight;
+  }
+  h1 { @apply text-3xl md:text-5xl mb-4; }
+  h2 { @apply text-2xl md:text-3xl mb-3; }
+  h3 { @apply text-lg mb-2; }
+  p { @apply mb-3; }
+  ul { @apply list-disc pl-5; }
+  ol { @apply list-decimal pl-5; }
+  a { @apply text-brand; }
+  input, select, textarea {
+    @apply w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-ink;
+  }
+  input[type="checkbox"], input[type="radio"] { @apply w-4 h-4; }
+  label { @apply block font-medium text-sm text-ink; }
+  [hidden] { display: none !important; }
 }
+
 @layer components {
-  .wrap{@apply mx-auto w-full max-w-6xl px-4 sm:px-6}
-  .svg-sprite{@apply absolute w-0 h-0 overflow-hidden} .icon{@apply inline-block w-5 h-5 shrink-0 fill-current}
-  .skip{@apply sr-only focus:not-sr-only} .callback-honey{@apply absolute -left-[9999px]}
-  .topbar{@apply bg-navy text-white text-sm py-2} .topbar .wrap{@apply flex flex-wrap justify-between gap-2} .topbar a{@apply text-white flex gap-1 items-center} .topbar-left,.topbar-right{@apply flex items-center gap-2}
-  .sitehead{@apply sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-line}
-  .navrow{@apply flex flex-wrap items-center gap-x-5 py-3}
-  .topnav{@apply order-3 lg:order-none w-full lg:w-auto lg:flex-1 flex gap-5 overflow-x-auto whitespace-nowrap text-sm font-semibold} .topnav a{@apply text-navy no-underline hover:text-brand py-1}
-  .head-cta{@apply ml-auto}
-  .btn,.navcta{@apply inline-flex items-center justify-center gap-2 min-h-12 min-w-52 rounded-lg bg-brand px-5 text-white font-semibold no-underline border-0 cursor-pointer hover:bg-brand-dark focus-visible:outline-3 focus-visible:outline-amber-500}
-  .actions,.cta-actions{@apply flex flex-wrap gap-3 mt-5}
-  .hero{@apply bg-soft py-12 md:py-20} .hero p{@apply text-lg max-w-2xl} .hero-grid,.contact-page-grid,.legal-layout,.split{@apply grid gap-8 md:grid-cols-2 items-start} .legal-layout{@apply md:grid-cols-[220px_1fr]}
-  .hero-assurance,.city-chips,.hospital-search-row,.bandrow{@apply flex flex-wrap gap-3 items-center}
-  .section{@apply py-12 md:py-16} .white{@apply bg-white} .tint{@apply bg-soft} .section-head{@apply mb-8 max-w-3xl}
-  .grid:not(.grid-cols-1),.grid2,.grid3,.detail-grid{@apply grid gap-5 sm:grid-cols-2} .grid3,.grid.full{@apply lg:grid-cols-3}
-  .detail-panel,.tile,.step,.calc-result,.callback-card,.hospital-request,.contact-option,.price-mini,.hero-price,.proof-list>*,.faq details{@apply rounded-xl border border-line bg-white p-5 shadow-sm}
-  .svc-card{@apply block overflow-hidden rounded-xl border border-line bg-white no-underline text-slate-600 shadow-sm hover:border-brand hover:shadow-md transition} .svc-card img{@apply w-full h-44 object-cover} .svc-card div{@apply p-4}
-  .eyebrow,.detail-kicker{@apply text-sm font-semibold uppercase tracking-wide text-brand} .muted,.callback-note,.calc-hint,.legal-meta,.art-note,.proof-note{@apply text-sm text-slate-500}
-  .detail-number,.ico{@apply inline-grid place-items-center w-10 h-10 rounded-full bg-blue-100 text-brand font-bold}
-  .city-chip{@apply rounded-full border border-line bg-white px-3 py-1 text-sm cursor-pointer} .hospital-result-list{@apply grid gap-2 mt-4}
-  .callback-form,.gf,.calc-form,.calc-field,.contact-options{@apply grid gap-3} .consent-row,.calc-check{@apply flex gap-2 items-start} .calc-lines{@apply my-3} .calc-total{@apply text-2xl font-bold text-navy}
-  .notice,.legal-disclaimer,.after-book{@apply rounded-xl bg-amber-50 border border-amber-200 p-4}
-  .prose,.legal-content{@apply max-w-3xl} .legal-content section{@apply mb-6}
-  .band,.blue,.cta{@apply bg-navy text-white py-10} .band :is(h2,h3,p,a),.blue :is(h2,h3,p),.cta :is(h2,h3,p){@apply text-white}
-  .sitefoot{@apply bg-navy text-slate-300 py-12 border-t-4 border-brand} .sitefoot a{@apply text-slate-200 no-underline hover:underline} .sitefoot b{@apply block text-white mb-2}
-  .ft-top{@apply grid grid-cols-2 md:grid-cols-3 gap-6} .ft-top>:last-child{@apply col-span-2 md:col-span-1} .ft-col>a{@apply block py-1.5}
-  .ft-strip{@apply grid gap-3 sm:grid-cols-3 my-8} .ft-strip a{@apply flex items-center gap-3 rounded-xl border border-white/20 p-4} .ft-strip span{@apply grid}
-  .footer-company{@apply grid gap-4 sm:grid-cols-2 lg:grid-cols-4 text-sm} .ft-copy{@apply block mt-2} .ft-wordmark{@apply hidden}
-  .ambulance-fab{@apply fixed right-4 bottom-4 z-50 hidden md:inline-flex items-center gap-2 rounded-full bg-red-700 px-5 py-3 text-white font-bold shadow-lg cursor-pointer}
-  .mobile-quickbar{@apply fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 gap-1 text-sm bg-white border-t border-line p-2 md:hidden} .mobile-quickbar>*{@apply flex justify-center items-center rounded-lg p-3 font-semibold no-underline text-white bg-brand} .mobile-quickbar .qb-ambulance{@apply bg-red-700}
-  .emergency-dialog{@apply m-auto w-[min(92vw,460px)] max-h-[90vh] overflow-auto rounded-2xl p-5 backdrop:bg-black/50} .ed-head{@apply flex justify-between items-start gap-3} .ed-close{@apply text-2xl cursor-pointer}
-  .ed-call,.ambulance-call,.ambulance-112{@apply flex justify-center items-center gap-2 rounded-lg bg-red-700 p-3 text-white font-bold no-underline my-2} .ed-or{@apply text-center text-sm}
-  .job p{@apply text-sm} .job .btn{@apply w-full} #jobq{@apply max-w-md block mb-5} .app-qr{@apply w-56}
+  /* Layout */
+  .wrap { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+  .svg-sprite { @apply absolute w-0 h-0 overflow-hidden; }
+  .icon { @apply inline-block w-5 h-5 shrink-0 fill-current; }
+  .skip { @apply sr-only focus:not-sr-only; }
+  .callback-honey { @apply absolute -left-[9999px]; }
+
+  /* Top bar + Header */
+  .topbar { @apply bg-navy text-white text-sm py-2; }
+  .topbar .wrap { @apply flex flex-wrap justify-between gap-2; }
+  .topbar a { @apply text-white flex gap-1.5 items-center; }
+  .topbar-left, .topbar-right { @apply flex items-center gap-2; }
+  .sitehead {
+    @apply sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-line;
+  }
+  .navrow { @apply flex flex-wrap items-center gap-x-5 py-3; }
+  .topnav {
+    @apply order-3 lg:order-none w-full lg:w-auto lg:flex-1 flex gap-5 overflow-x-auto whitespace-nowrap text-sm font-semibold;
+  }
+  .topnav a { @apply text-navy no-underline hover:text-brand py-1 transition-colors; }
+  .head-cta { @apply ml-auto; }
+
+  /* Buttons */
+  .btn, .navcta {
+    @apply inline-flex items-center justify-center gap-2 min-h-12 min-w-[12rem] rounded-full bg-brand px-5 text-white font-semibold no-underline border-0 cursor-pointer shadow-sm transition;
+    @apply hover:bg-brand-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500;
+  }
+  .btn.secondary {
+    @apply bg-white text-navy border border-line hover:border-brand hover:text-brand;
+  }
+  .actions, .cta-actions { @apply flex flex-wrap gap-3 mt-5; }
+
+  /* Hero */
+  .hero { @apply bg-soft py-12 md:py-20; }
+  .hero p { @apply text-lg max-w-2xl; }
+  .hero-grid, .contact-page-grid, .legal-layout, .split {
+    @apply grid gap-8 md:grid-cols-2 items-start;
+  }
+  .legal-layout { @apply md:grid-cols-[220px_1fr]; }
+  .hero-assurance, .city-chips, .hospital-search-row, .bandrow {
+    @apply flex flex-wrap gap-3 items-center;
+  }
+
+  /* Sections */
+  .section { @apply py-12 md:py-16; }
+  .section.compact { @apply py-8 md:py-12; }
+  .white { @apply bg-white; }
+  .tint { @apply bg-soft; }
+  .section-head { @apply mb-8 max-w-3xl; }
+
+  /* Grids */
+  .grid:not(.grid-cols-1), .grid2, .grid3, .detail-grid {
+    @apply grid gap-5 sm:grid-cols-2;
+  }
+  .grid3, .grid.full { @apply lg:grid-cols-3; }
+
+  /* Cards & panels */
+  .detail-panel, .tile, .step, .calc-result, .callback-card,
+  .hospital-request, .contact-option, .price-mini, .hero-price,
+  .proof-list > *, .faq details {
+    @apply rounded-2xl border border-line bg-white p-5 shadow-sm;
+  }
+
+  /* Service cards */
+  .svc-card {
+    @apply block overflow-hidden rounded-2xl border border-line bg-white no-underline text-slate-600 shadow-sm transition;
+    @apply hover:border-brand hover:shadow-md;
+  }
+  .svc-card img { @apply w-full h-44 object-cover; }
+  .svc-card div { @apply p-4; }
+  .svc-card-media { @apply relative; }
+
+  /* Typography helpers */
+  .eyebrow, .detail-kicker {
+    @apply text-sm font-semibold uppercase tracking-wide text-brand;
+  }
+  .muted, .callback-note, .calc-hint, .legal-meta, .art-note, .proof-note {
+    @apply text-sm text-muted;
+  }
+  .detail-number, .ico {
+    @apply inline-grid place-items-center w-10 h-10 rounded-full bg-sky text-brand font-bold;
+  }
+
+  /* Chips & forms */
+  .city-chip {
+    @apply rounded-full border border-line bg-white px-3 py-1.5 text-sm cursor-pointer transition hover:border-brand hover:text-brand;
+  }
+  .hospital-result-list { @apply grid gap-2 mt-4; }
+  .callback-form, .gf, .calc-form, .calc-field, .contact-options { @apply grid gap-3; }
+  .consent-row, .calc-check { @apply flex gap-2 items-start; }
+  .calc-lines { @apply my-3; }
+  .calc-total { @apply text-2xl font-bold text-navy; }
+
+  /* Notices */
+  .notice, .legal-disclaimer, .after-book {
+    @apply rounded-2xl bg-amber-50 border border-amber-200 p-4;
+  }
+  .prose, .legal-content { @apply max-w-3xl; }
+  .legal-content section { @apply mb-6; }
+
+  /* Bands / CTAs / Footer */
+  .band, .blue, .cta { @apply bg-navy text-white py-10; }
+  .band :is(h2, h3, p, a), .blue :is(h2, h3, p), .cta :is(h2, h3, p) {
+    @apply text-white;
+  }
+  .sitefoot {
+    @apply bg-navy text-slate-300 py-12 border-t-4 border-brand;
+  }
+  .sitefoot a { @apply text-slate-200 no-underline hover:underline; }
+  .sitefoot b { @apply block text-white mb-2; }
+  .ft-top { @apply grid grid-cols-2 md:grid-cols-3 gap-6; }
+  .ft-top > :last-child { @apply col-span-2 md:col-span-1; }
+  .ft-col > a { @apply block py-1.5; }
+  .ft-strip { @apply grid gap-3 sm:grid-cols-3 my-8; }
+  .ft-strip a {
+    @apply flex items-center gap-3 rounded-xl border border-white/20 p-4 transition hover:bg-white/5;
+  }
+  .ft-strip span { @apply grid; }
+  .footer-company { @apply grid gap-4 sm:grid-cols-2 lg:grid-cols-4 text-sm; }
+  .ft-copy { @apply block mt-2; }
+  .ft-wordmark { @apply hidden; }
+
+  /* Floating / mobile */
+  .ambulance-fab {
+    @apply fixed right-4 bottom-4 z-50 hidden md:inline-flex items-center gap-2 rounded-full bg-red-700 px-5 py-3 text-white font-bold shadow-lg cursor-pointer;
+  }
+  .mobile-quickbar {
+    @apply fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 gap-1 text-sm bg-white border-t border-line p-2 md:hidden;
+  }
+  .mobile-quickbar > * {
+    @apply flex justify-center items-center rounded-lg p-3 font-semibold no-underline text-white bg-brand;
+  }
+  .mobile-quickbar .qb-ambulance { @apply bg-red-700; }
+
+  /* Dialogs */
+  .emergency-dialog {
+    @apply m-auto w-[min(92vw,460px)] max-h-[90vh] overflow-auto rounded-2xl p-5 backdrop:bg-black/50;
+  }
+  .ed-head { @apply flex justify-between items-start gap-3; }
+  .ed-close { @apply text-2xl cursor-pointer; }
+  .ed-call, .ambulance-call, .ambulance-112 {
+    @apply flex justify-center items-center gap-2 rounded-lg bg-red-700 p-3 text-white font-bold no-underline my-2;
+  }
+  .ed-or { @apply text-center text-sm; }
+
+  /* Jobs etc. */
+  .job p { @apply text-sm; }
+  .job .btn { @apply w-full; }
+  #jobq { @apply max-w-md block mb-5; }
+  .app-qr { @apply w-56; }
 }
+
 /* Compact service detail pages */
 @layer components {
-  .service-compact-grid{@apply grid gap-6 md:grid-cols-2}
-  .service-compact-card,.service-compact-step{@apply rounded-2xl border border-line bg-white p-6 md:p-8}
-  .service-compact-card ul{@apply list-disc pl-5 grid gap-2 mt-3}
-  .service-compact-steps{@apply grid gap-5 md:grid-cols-3}
-  .service-compact-step .detail-number{@apply inline-block mb-3 font-bold text-brand}
-  .service-compact-bottom{@apply grid gap-6 md:grid-cols-[1fr_auto] md:items-center}
+  .service-compact-grid { @apply grid gap-6 md:grid-cols-2; }
+  .service-compact-card, .service-compact-step {
+    @apply rounded-2xl border border-line bg-white p-6 md:p-8;
+  }
+  .service-compact-card ul { @apply list-disc pl-5 grid gap-2 mt-3; }
+  .service-compact-steps { @apply grid gap-5 md:grid-cols-3; }
+  .service-compact-step .detail-number {
+    @apply inline-block mb-3 font-bold text-brand;
+  }
+  .service-compact-bottom {
+    @apply grid gap-6 md:grid-cols-[1fr_auto] md:items-center;
+  }
 }
