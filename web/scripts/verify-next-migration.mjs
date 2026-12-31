@@ -33,7 +33,7 @@ const route = fs.readFileSync(path.join(root, 'app/(site)/[[...slug]]/page.jsx')
 assert.match(route, /main=\{await nativeMain\(slug\)\}/, 'Public routes must render native JSX');
 assert.doesNotMatch(route, /page\.native/, 'Legacy generated-page bridge must not be required');
 const pageRegistry = fs.readFileSync(path.join(root, 'lib/pages.js'), 'utf8');
-assert.match(pageRegistry, /slug \+ '\\.html'/, 'Legal .html URLs must remain statically generated');
+assert.ok(pageRegistry.includes("slug + '.html'"), 'Legal .html URLs must remain statically generated');
 
 const readme = fs.readFileSync(path.join(root, '..', 'README.md'), 'utf8');
 assert.match(readme, /native Next\.js App Router pages/i);
