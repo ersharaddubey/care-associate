@@ -1,0 +1,62 @@
+/* Shared workspace/dashboard styling.
+   Preserve the historical dashboard -> design-system cascade in one entrypoint. */
+
+/* Base dashboard layout and booking progress */
+html body:has(.appshell){background:#f5f7fa!important}
+html body .appshell{--a:#1463c9;--t:#10243f;--t2:#43556e;--m:#64748b;--l:rgba(16,36,63,.1);background:#f5f7fa!important;color:var(--t);font-variant-numeric:tabular-nums}
+html body .appshell .sidebar{background:#0d1b2e!important;box-shadow:none!important;border:0!important;padding:16px 12px!important}
+html body .appshell .sidebar .nav{min-height:36px;padding:8px 12px;margin:0 0 2px;border:0!important;border-radius:8px!important;box-shadow:none!important;background:transparent!important;font-weight:500!important;transition:background-color .15s}
+html body .appshell .sidebar .nav:hover{background:rgba(255,255,255,.06)!important}
+html body .appshell .sidebar .nav.active{background:rgba(255,255,255,.12)!important}
+html body .appshell .sidebar .side-label{margin:24px 12px 8px;font-size:12px;font-weight:500;letter-spacing:0;text-transform:none;opacity:.6}
+html body .appshell .sidebar .side-user b{background:#1463c9!important;box-shadow:none!important}
+html body .appshell :is(.card,.stat,.listing,.profile,.booking,.feature-panel,.price-calc,.admin-table-wrap){background:#fff!important;border:1px solid var(--l)!important;border-radius:12px!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html body .appshell :is(h1,h2,h3,.cms-title){color:var(--t)!important;font-weight:600!important;letter-spacing:0!important}
+html body .appshell :is(small,th,.side-label){text-transform:none!important;letter-spacing:0!important}
+html body .appshell .apphero{display:flex!important;padding:0 0 8px!important;background:transparent!important;border:0!important;min-height:0}
+html body .appshell .apphero h2{font-size:28px;margin:0 0 4px}
+html body .appshell .apphero p{margin:0 0 16px;color:var(--t2)}
+html body .appshell :is(button,.btn,.primary){border-radius:8px!important;box-shadow:none!important;font-weight:500!important}
+html body .appshell :is(.primary,button.primary){background:var(--a)!important;border:1px solid var(--a)!important;color:#fff!important}
+html body .appshell :focus-visible{outline:2px solid var(--a);outline-offset:2px}
+html body .appshell .stats{gap:12px}
+html body .appshell .stats .stat{padding:16px 20px!important;text-align:left;align-items:flex-start}
+html body .appshell .stat b{color:var(--t)!important;font-size:28px!important;font-weight:600!important}
+html body .appshell .stat span{color:var(--m)!important;font-weight:500!important}
+html body .appshell .listing{padding:20px 24px!important}
+html body .appshell .listing article{border:0!important;border-top:1px solid var(--l)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:16px 0}
+html body .appshell .listing article b{font-weight:600}
+.visit-steps{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;margin:8px 0 0;padding:0;font-size:12px;color:#64748b}
+.visit-steps li{display:flex;align-items:center;gap:6px}
+.visit-steps li::before{content:"";width:8px;height:8px;border-radius:50%;border:1.5px solid #94a3b8}
+.visit-steps li.done{color:#10243f}
+.visit-steps li.done::before{background:#1463c9;border-color:#1463c9}
+
+/* Final design-system overrides (kept after base rules intentionally). */
+:root { --ca-brand:#1766b5; --ca-ink:#172b43; --ca-muted:#607187; --ca-line:#dce6f0; }
+html body:has(.appshell) { background:#f4f7fb !important; }
+html body .appshell { --a:var(--ca-brand); --t:var(--ca-ink); --t2:#40566e; --m:var(--ca-muted); --l:var(--ca-line); background:#f4f7fb !important; color:var(--ca-ink); }
+html body .appshell > .sidebar, html body .appshell .sidebar { background:#12345a !important; color:#edf5fc !important; border-right:1px solid rgba(255,255,255,.1) !important; }
+html body .appshell .sidebar :is(.nav,.side-user span,.side-foot button) { color:#e5eff9 !important; -webkit-text-fill-color:#e5eff9 !important; }
+html body .appshell .sidebar :is(.side-label,.side-user small,.health) { color:#b9cce0 !important; -webkit-text-fill-color:#b9cce0 !important; }
+html body .appshell .sidebar .nav { min-height:40px; margin:3px 0; padding:9px 12px; border-radius:9px !important; background:transparent !important; box-shadow:none !important; }
+html body .appshell .sidebar .nav:is(:hover,.active,[aria-current="page"]) { background:rgba(255,255,255,.13) !important; color:#fff !important; -webkit-text-fill-color:#fff !important; }
+html body .appshell :is(.card,.stat,.listing,.profile,.booking,.feature-panel,.price-calc,.admin-table-wrap) { border:1px solid var(--ca-line) !important; border-radius:14px !important; background:#fff !important; box-shadow:0 4px 16px rgba(18,52,90,.045) !important; }
+html body .appshell :is(h1,h2,h3,.cms-title) { color:var(--ca-ink) !important; letter-spacing:-.02em !important; }
+html body .appshell .apphero { align-items:flex-start; padding:4px 0 14px !important; }
+html body .appshell .apphero h2 { font-size:clamp(24px,3vw,30px); font-weight:650 !important; }
+html body .appshell :is(button,.btn,.primary) { min-height:40px; border-radius:9px !important; font-weight:650 !important; }
+html body .appshell :is(.primary,button.primary) { background:#1766b5 !important; border-color:#1766b5 !important; color:#fff !important; }
+html body .appshell input, html body .appshell select, html body .appshell textarea { border-color:#cbd8e6; border-radius:9px; }
+html body .appshell :focus-visible { outline:3px solid #78b8f0 !important; outline-offset:2px; }
+html body .appshell .stats { gap:14px; }
+html body .appshell .stats .stat { padding:18px 20px !important; }
+html body .appshell .stat b { font-size:clamp(24px,2.5vw,30px) !important; }
+html body .appshell .listing { padding:18px 22px !important; }
+html body .appshell .admin-table-wrap { max-width:100%; overflow-x:auto; }
+@media(max-width:760px) {
+  html body .appshell .app-main { min-width:0; }
+  html body .appshell .stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  html body .appshell .listing { padding:14px !important; }
+  html body .appshell .apphero h2 { font-size:24px; }
+}
