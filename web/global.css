@@ -53,7 +53,7 @@
   --public-glass:rgba(255,255,255,.78);
   --public-shadow:0 14px 38px rgba(20,57,79,.09);
 
---sidebar:272px
+--sidebar:272px;
 
 --ca-app-glass:rgba(255,255,255,.72);
   --ca-app-glass-strong:rgba(255,255,255,.86);
@@ -61,7 +61,7 @@
   --ca-app-glass-shadow:0 16px 42px rgba(13,48,75,.085),inset 0 1px 0 rgba(255,255,255,.9);
   --ca-app-glass-hover:0 22px 48px rgba(13,48,75,.13),inset 0 1px 0 #fff;
 
-color:#152b43;background:#f4f7fb;font-synthesis:none;text-rendering:optimizeLegibility
+color:#152b43;background:#f4f7fb;font-synthesis:none;text-rendering:optimizeLegibility;
 
 --gutter: 28px;
   --header-h: 72px;
@@ -157,110 +157,7 @@ color:#152b43;background:#f4f7fb;font-synthesis:none;text-rendering:optimizeLegi
   --ca-space-7: 40px;
   --ca-space-8: 48px;
   --ca-content-width: 1200px;
-
---ca-app-glass:rgba(255,255,255,.72);
-  --ca-app-glass-strong:rgba(255,255,255,.86);
-  --ca-app-glass-line:rgba(255,255,255,.94);
-  --ca-app-glass-shadow:0 16px 42px rgba(13,48,75,.085),inset 0 1px 0 rgba(255,255,255,.9);
-  --ca-app-glass-hover:0 22px 48px rgba(13,48,75,.13),inset 0 1px 0 #fff;
-
-color:#152b43;background:#f4f7fb;font-synthesis:none;text-rendering:optimizeLegibility
-
---gutter: 28px;
-  --header-h: 72px;
-  --section-y: 76px;
-  --radius-sm: 8px;
-  --radius: 12px;
-  --shadow-sm: 0 1px 3px rgba(16,43,70,.045);
-
-/* Core palette — single brand family */
-  --brand: #1A66B8;
-  --brand-dark: #0F4C8A;
-  --brand-bright: #2B7DE0;
-  --ink: #14233A;
-  --muted: #5B6B80;
-  --line: #D5E2F0;
-  --paper: #F2F6FB;
-  --soft: #E8F0F9;
-  --sky: #E6F0FB;
-  --teal-soft: #E6F0FB;
-  --danger: #B91C1C;
-  --success: #15803D;
-
-  /* Glass tokens */
-  --g-deep: #0F4C8A;
-  --g-blue: #1A66B8;
-  --g-bright: #2B7DE0;
-  --g-ink: #14233A;
-  --g-muted: #5B6B80;
-  --g-glass: rgba(255, 255, 255, 0.72);
-  --g-edge: rgba(255, 255, 255, 0.88);
-  --g-shadow: 0 8px 24px rgba(15, 76, 138, 0.08);
-  --g-blur: blur(14px) saturate(140%);
-
-  /* Legacy aliases (existing classes keep working) */
-  --navy: #0F4C8A;
-  --blue: #1A66B8;
-  --blue-dark: #0F4C8A;
-  --teal: #1A66B8;
-
-  /* Spacing (4px grid) */
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 24px;
-  --space-6: 32px;
-  --space-7: 48px;
-  --space-8: 64px;
-
-  /* Radii */
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 20px;
-  --radius-full: 999px;
-
-  /* Elevation — quiet */
-  --shadow-sm: 0 1px 3px rgba(15, 76, 138, 0.06);
-  --shadow: 0 8px 24px rgba(15, 76, 138, 0.08);
-  --shadow-lg: 0 16px 40px rgba(15, 76, 138, 0.10);
-
---ca-blue: #1767c5;
-  --ca-blue-dark: #124f96;
-  --ca-line: #e2e8f0;
-  --ca-bg: #f4f7fb;
-  --ca-radius: 12px;
-  --ca-shadow: 0 3px 14px rgba(16, 32, 57, 0.06);
-
---ca-brand-strong: #124f96;
-  --ca-text: #172b43;
-  --ca-text-muted: #607187;
-  --ca-space-section: clamp(28px, 4vw, 40px);
-  --ca-space-card: clamp(16px, 2vw, 24px);
-
---ca-font-family: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --ca-brand: #155fa8;
-  --ca-brand-hover: #104b86;
-  --ca-ink: #172b43;
-  --ca-muted: #607187;
-  --ca-page: #f5f8fc;
-  --ca-surface: #ffffff;
-  --ca-border: #dce5ef;
-  --ca-focus: #236fbd;
-  --ca-radius-sm: 8px;
-  --ca-radius-md: 12px;
-  --ca-radius-lg: 16px;
-  --ca-space-1: 4px;
-  --ca-space-2: 8px;
-  --ca-space-3: 12px;
-  --ca-space-4: 16px;
-  --ca-space-5: 24px;
-  --ca-space-6: 32px;
-  --ca-space-7: 40px;
-  --ca-space-8: 48px;
-  --ca-content-width: 1200px;
-
+}
 
 /* ---------- 2. Base ---------- */
 *::before, *::after { box-sizing: border-box; }
@@ -649,7 +546,10 @@ button:not(.filter-btn):not(.slider-btn):not(.slider-pause){min-height:44px}
 @keyframes ca-booking-ticket-pulse{0%,100%{box-shadow:0 0 0 0 rgba(15,118,110,.13)}50%{box-shadow:0 0 0 7px rgba(15,118,110,0)}}
 @keyframes ca-step-check{0%,100%{box-shadow:0 0 0 0 rgba(15,118,110,.16)}50%{box-shadow:0 0 0 5px rgba(15,118,110,0)}}
 @keyframes ca-service-icon{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
-@keyframes ca-trust-sheen{0%,100%{border-color:var(--line)}50%{borderket-label::before{animation:ca-booking-ticket-pulse 2.6s ease-in-out infinite}
+@keyframes ca-trust-sheen{0%,100%{border-color:var(--line)}50%{border-color:#b9dcd8}}
+
+/* Booking journey: animate the existing ticket indicator and completed steps only. */
+.ticket-label::before{animation:ca-booking-ticket-pulse 2.6s ease-in-out infinite}
 .steps-list li:not(.pending) i{animation:ca-step-check 3s ease-in-out infinite}
 .steps-list li:nth-child(2) i{animation-delay:.35s}
 .steps-list li:nth-child(3) i{animation-delay:.7s}
@@ -704,10 +604,7 @@ button:not(.filter-btn):not(.slider-btn):not(.slider-pause){min-height:44px}
    Premium, calm, accessible healthcare-service experience.
    Footer layout and content intentionally remain unchanged.
    ========================================================================== */
-:root{
-  --navy:#102b46;--white:#fff;--gold:#bd8a3b;--cta:#b94e2d;--cta-dark:#963b22;
-  --container:1200px;
-}
+
 h1,h2,h3,h4{color:var(--navy);}
 p{color:inherit}
 
@@ -885,7 +782,8 @@ html body :where(main,.site-main,.page-main) > :is(section,.hero,.band,.cta,.tru
 html body :where(main,.site-main,.page-main) > :is(section,.hero,.band,.cta,.truststrip):nth-of-type(even){
   background:linear-gradient(135deg,rgba(255,255,255,.62),rgba(226,243,239,.46))!important;
 }
-html body :where(main,.site-main,.page-main) :is(article, .tile, .ticket, .step-card, .feature-card, .feature-group, .contact-card, .faq-item, .action-tile, .how li, .safety ul, .hospital-result, .trust-item, .finder-panel, .card, .panel, .content-card, .feature-panel, .price-card, .ambulance-card, .dashboard-card, .stat-card, .admin-card, .admin-panel, .auth-card, .login-card, .profile-card, .booking-card, .booking-panel, .modal-content, .dialog, .popover-panel, .table-wrap, [class*="glass-card"], [class*ound:rgba(255,255,255,.52)!important;
+html body :where(main,.site-main,.page-main) :is(article, .tile, .ticket, .step-card, .feature-card, .feature-group, .contact-card, .faq-item, .action-tile, .how li, .safety ul, .hospital-result, .trust-item, .finder-panel, .card, .panel, .content-card, .feature-panel, .price-card, .ambulance-card, .dashboard-card, .stat-card, .admin-card, .admin-panel, .auth-card, .login-card, .profile-card, .booking-card, .booking-panel, .modal-content, .dialog, .popover-panel, .table-wrap, [class*="glass-card"], [class*="glass-panel"]){
+  background:rgba(255,255,255,.52)!important;
   border:1px solid rgba(255,255,255,.92)!important;
   border-radius:22px!important;
   box-shadow:var(--ca-glass-shadow)!important;
@@ -940,7 +838,12 @@ html body :where(main,.site-main,.page-main) :is(td){
   background:rgba(255,255,255,.40)!important;color:#29495d!important;
 }
 html body :where(main,.site-main,.page-main) :is(.sitehead,.topbar){
-  backgroundml body :where(main,.site-main,.page-main) :is(.sidebar,.dashboard-sidebar,.admin-sidebar){
+  background:rgba(246,251,253,.78)!important;
+  border-color:rgba(255,255,255,.82)!important;
+  backdrop-filter:blur(20px) saturate(155%)!important;
+  -webkit-backdrop-filter:blur(20px) saturate(155%)!important;
+}
+html body :where(main,.site-main,.page-main) :is(.sidebar,.dashboard-sidebar,.admin-sidebar){
   background:rgba(236,247,250,.68)!important;
   border:1px solid rgba(255,255,255,.92)!important;
   box-shadow:var(--ca-glass-shadow)!important;
@@ -951,8 +854,7 @@ html body :where(main,.site-main,.page-main) :is(.sitehead,.topbar){
 @media(prefers-reduced-motion:reduce){
   html body :where(main,.site-main,.page-main) *{transition:none!important}
 }
-:root{--ca-teal:#147f83;
-}
+
 html{background:#eef5f8}
 body{
   color:var(--ca-ink)!important;
@@ -965,7 +867,8 @@ body{
   background:linear-gradient(135deg,rgba(255,255,255,.74),rgba(228,241,246,.66))!important;
   color:var(--ca-ink)!important;
 }
-:where(main,.site-main,.page-main)>section:not),rgba(246,250,251,.88))!important;
+:where(main,.site-main,.page-main)>section:not(.slider):nth-of-type(even){
+  background:linear-gradient(135deg,rgba(225,242,241,.82),rgba(246,250,251,.88))!important;
 }
 :where(main,.site-main,.page-main)>section :is(h1,h2,h3,h4,h5,p,li,b,strong,label,small,summary,.muted,.eyebrow){
   color:var(--ca-ink)!important;
@@ -1001,15 +904,7 @@ html body .sitefoot a:not(.logo):hover{color:#fff!important}
 @media(max-width:640px){
   :where(main,.site-main,.page-main)>section:not(.slider){padding-block:42px!important}
 }
-:root{
-  --ink:#18384d!important;
-  --muted:#587184!important;
-  --paper:#f4f8fa!important;
-  --sky:#edf5f8!important;
-  --teal:#147f83!important;
-  --blue:#147f83!important;
-  --line:#d4e2e8!important;
-}
+
 html{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important}
 
 :where(h1,h2,h3,h4,h5,h6,.logo,button,input,select,textarea){
@@ -1027,7 +922,12 @@ html{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-seri
 :where(main,.site-main,.page-main) :is(.tile, .faq-item, .price-card, .hospital-result, .finder-panel, .feature-group, .trust-item, .help-card, .ticket, .safety ul){
   color:#18384d!important;
 }
-:where(main,.site-main,.page-main) :is(.tile, .faq-item, .price-card, .hospital-rege grid intact. */
+:where(main,.site-main,.page-main) :is(.tile, .faq-item, .price-card, .hospital-result, .finder-panel, .feature-group, .trust-item, .help-card, .ticket, .safety ul) :is(h2,h3,h4,p,li,b,strong,label,small,summary,span){
+  color:#294b60!important;
+}
+/* Refined glass layer: preserve the original Care Associate colour system and layout. */
+
+/* Keep the original paper/blue backgrounds, typography and page grid intact. */
 .wrap{max-width:calc(var(--container,1200px) + var(--gutter,24px)*2);padding-inline:var(--gutter,24px)}
 .section{position:relative}
 .section.white{background:var(--white,#fff)}
@@ -1090,15 +990,7 @@ html{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-seri
    COMPLETE GLASS EXPERIENCE — public website
    Shared visual language for every public page. Footer intentionally excluded.
    ========================================================================== */
-:root{
-  --ca-glass-bg:rgba(255,255,255,.68);
-  --ca-glass-bg-strong:rgba(255,255,255,.84);
-  --ca-glass-border:rgba(255,255,255,.92);
-  --ca-glass-edge:rgba(120,166,190,.24);
-  --ca-glass-blur:blur(22px) saturate(155%);
-  --ca-glass-shadow:0 18px 48px rgba(11,42,69,.09),inset 0 1px 0 rgba(255,255,255,.82);
-  --ca-glass-shadow-hover:0 24px 58px rgba(11,42,69,.14),inset 0 1px 0 rgba(255,255,255,.96);
-}
+
 
 
 .hero-grid .ticket,.ticket{
@@ -1118,7 +1010,11 @@ html{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-seri
   border-radius:22px;
 }
 :where(main,.site-main,.page-main) :is(.tile, .step-card, .feature-card, .contact-card, .faq-item, .faq details, .action-tile, .hospital-result){
-  transition:transform .26s cubic-bezier(.2,.7,.2,1),bba(255,255,255,.82);
+  transition:transform .26s cubic-bezier(.2,.7,.2,1),box-shadow .26s,border-color .26s,background .26s;
+}
+:where(main,.site-main,.page-main) :is(.tile, .step-card, .feature-card, .contact-card, .faq-item, .faq details, .action-tile, .hospital-result):hover{
+  transform:translateY(-4px);
+  background:rgba(255,255,255,.82);
   border-color:rgba(112,174,194,.55);
   box-shadow:var(--ca-glass-shadow-hover);
 }
@@ -1170,16 +1066,7 @@ html{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-seri
    PUBLIC WEBSITE — single canonical theme layer
    The dashboard/admin component styles continue below this section.
    ========================================================================== */
-:root{
-  --public-ink:#17384f;
-  --public-muted:#526d7f;
-  --public-paper:#f5fafc;
-  --public-line:#dce9ef;
-  --public-teal:#147f83;
-  --public-blue:#247b9b;
-  --public-glass:rgba(255,255,255,.78);
-  --public-shadow:0 14px 38px rgba(20,57,79,.09);
-}
+
 html{scroll-padding-top:calc(var(--header-h,72px) + 18px)}
 
 .topbar{
@@ -1790,7 +1677,8 @@ footer.sitefoot,.sitefoot{
 
 /* Website Content editor: preserve readable contrast in every hover/focus state. */
 .app-main .cms-field .feature-field{color:#17344d}
-.app-main .cms-lab-main .cms-label i{color:#647b8e}
+.app-main .cms-label{color:#23445e}
+.app-main .cms-label i{color:#647b8e}
 .app-main .cms-field input,.app-main .cms-field textarea,.app-main .cms-search,
 .app-main .cms-slide-fields input,.app-main .cms-url{
   color:#17344d!important;background:#fff!important;border:1px solid #cbdbe7!important;
@@ -1846,7 +1734,7 @@ footer.sitefoot,.sitefoot{
    CARE ASSOCIATE — APPLICATION & ADMIN EXPERIENCE
    Shared visual language, accessible interaction states, readable CMS editor.
    ========================================================================== */
-:root{--sidebar:272px}
+
 .appshell{color:#183149}
 .side-user b,.head-right b{background:linear-gradient(145deg,#1a6574,#16847d)}
 .nav{min-height:44px;padding:11px 14px;border-radius:11px;color:#d0e0e7}
@@ -1891,7 +1779,10 @@ footer.sitefoot,.sitefoot{
 .app-main .empty,.admin-empty-state{background:#f8fbfc;border:1px dashed #cbd9e1;border-radius:14px;color:#526779}
 .app-main .admin-table-wrap{border-color:#dce6eb;border-radius:14px;box-shadow:0 5px 18px rgba(16,43,70,.04)}
 .app-main .admin-data-table thead th{background:#eff5f6;color:#365569}
-.app-main .admin-data-table tbody tr:hove:#b9ddc9}
+.app-main .admin-data-table tbody tr:hover td{background:#f5faf9}
+.app-main .admin-table-actions button{border-radius:9px;color:#28576a;background:#fff}
+.app-main .admin-table-actions button:hover{background:#edf5f4;border-color:#8fb8b7;color:#124e5b}
+.app-main .admin-table-actions button.is-positive{background:#edf8f2;color:#216748;border-color:#b9ddc9}
 .app-main .admin-table-actions button.is-danger{background:#fff3f2;color:#9c3c32;border-color:#edc9c5}
 /* CMS: label, helper key and field stay readable in every state, including hover/focus. */
 .cms-bar{padding:25px 28px;margin-bottom:18px}
@@ -2057,7 +1948,7 @@ footer.sitefoot,.sitefoot{
 :where(.appshell) .empty{background:rgba(255,255,255,.38);border:1px dashed rgba(92,145,170,.45);border-radius:16px;padding:22px;color:#536e80}
 :where(.appshell) .admin-data-table{overflow-x:auto}:where(.appshell) .admin-data-table table{min-width:720px;border-collapse:separate;border-spacing:0}
 :where(.appshell) .admin-data-table thead th{position:sticky;top:0;background:rgba(219,239,245,.92);color:#173d55;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
-:where(.appshell) .admin-data-table tbody td{background:rgba(255,255,255,.2);border-background:rgba(213,240,239,.58)}
+:where(.appshell) .admin-data-table tbody td{background:rgba(255,255,255,.2);border-bottom:1px solid rgba(117,157,178,.17)}:where(.appshell) .admin-data-table tbody tr:hover td{background:rgba(213,240,239,.58)}
 :where(.appshell) .admin-table-actions button{border-radius:999px;background:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.95);color:#16445c;padding:7px 12px}
 :where(.appshell) .cms-bar,:where(.appshell) .cms-pages,:where(.appshell) .cms-tabs{background:rgba(255,255,255,.52)!important}
 :where(.appshell) .cms-title{font-family:var(--font-body);font-weight:800;letter-spacing:-.04em;color:#0b2a45!important}
@@ -2389,7 +2280,9 @@ button,input,textarea,select{font:inherit}
 .emergency-dialog::backdrop{background:rgba(16,43,70,.55)}
 .emergency-dialog .ed-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .emergency-dialog h2{margin:0}
-.emergency-dialog .ed-close{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:#flex;justify-content:center;width:100%}
+.emergency-dialog .ed-close{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:#fff;font-size:1.5rem;line-height:1;cursor:pointer}
+.emergency-dialog .ed-lead{margin:10px 0 14px;color:var(--muted)}
+.emergency-dialog .ed-call{display:flex;justify-content:center;width:100%}
 .emergency-dialog .ed-or{margin:14px 0 8px;text-align:center;color:var(--muted);font-weight:650}
 .emergency-dialog .guest-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;padding:0;border:0;box-shadow:none;background:none}
 .emergency-dialog .guest-form .gf.full,.emergency-dialog .guest-form .btn,.emergency-dialog .guest-form .ambulance-112{grid-column:1/-1}
@@ -2974,7 +2867,41 @@ body.ca-auth-page .sitefoot {
   /* Cards & panels */
 .detail-panel, .tile, .step, .calc-result, .hospital-request, .price-mini, .hero-price, .proof-list > *, .faq details {
     @apply rounded-2xl border border-line bg-white p-5 shadow-sm;
- -2xl bg-amber-50 border border-amber-200 p-4;
+  }
+
+  /* Service cards */
+  .svc-card {
+    @apply block overflow-hidden rounded-2xl border border-line bg-white no-underline text-slate-600 shadow-sm transition;
+    @apply hover:border-brand hover:shadow-md;
+  }
+  .svc-card img { @apply w-full h-44 object-cover; }
+  .svc-card div { @apply p-4; }
+  .svc-card-media { @apply relative; }
+
+  /* Typography helpers */
+  .eyebrow, .detail-kicker {
+    @apply text-sm font-semibold uppercase tracking-wide text-brand;
+  }
+  .muted, .callback-note, .calc-hint, .legal-meta, .art-note {
+    @apply text-sm text-muted;
+  }
+  .detail-number, .ico {
+    @apply inline-grid place-items-center w-10 h-10 rounded-full bg-sky text-brand font-bold;
+  }
+
+  /* Chips & forms */
+  .city-chip {
+    @apply rounded-full border border-line bg-white px-3 py-1.5 text-sm cursor-pointer transition hover:border-brand hover:text-brand;
+  }
+  .hospital-result-list { @apply grid gap-2 mt-4; }
+  .callback-form, .gf, .calc-form, .calc-field { @apply grid gap-3; }
+  .consent-row, .calc-check { @apply flex gap-2 items-start; }
+  .calc-lines { @apply my-3; }
+  .calc-total { @apply text-2xl font-bold text-navy; }
+
+  /* Notices */
+  .notice, .legal-disclaimer, .after-book {
+    @apply rounded-2xl bg-amber-50 border border-amber-200 p-4;
   }
   .prose, .legal-content { @apply max-w-3xl; }
   .legal-content section { @apply mb-6; }
@@ -3595,7 +3522,7 @@ html.is-admin .sitefoot{margin-top:34px}
   transform:none!important;
 }
 
-/* Minimal  no coloured tile behind it. */
+/* Minimal eye icon: no coloured tile behind it. */
 .appshell.guest .app-main .auth .password-field button {
   display:inline-flex!important;
   align-items:center!important;
@@ -3723,7 +3650,11 @@ html body .appshell .admin-table-wrap { max-width:100%; overflow-x:auto; }
   html body .appshell .app-main { min-width:0; }
   html body .appshell .stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
   html body .appshell .listing { padding:14px !important; }
- or:#14233A; }
+  html body .appshell .apphero h2 { font-size:24px; }
+}
+
+/* Public website: final spacing, type and button rules. Loaded last. */
+html body { background:#fff!important; color:#14233A; }
 html body main h1, html body main h2, html body main h3 { opacity:1!important; background:none!important; -webkit-text-fill-color:currentColor!important; }
 html body main h2, html body main h3 { color:#12345A!important; }
 html body main h2 { font-size:clamp(1.5rem,2.6vw,2rem)!important; line-height:1.25!important; margin:0 0 8px!important; }
@@ -4022,7 +3953,16 @@ html body main .hero .hero-assurance { display:block!important; line-height:1.6;
   font-weight: 650;
 }
 
-.ca-form inpu#fff;
+.ca-form input,
+.ca-form select,
+.ca-form textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 11px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #fff;
   color: var(--ca-ink);
   font: inherit;
   font-weight: 400;
@@ -4119,7 +4059,43 @@ html body main .hero .hero-assurance { display:block!important; line-height:1.6;
   right: 24px;
   bottom: 24px;
   z-index: 100;
-  width: min(420px, calcbar nav {
+  width: min(420px, calc(100vw - 32px));
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+.ca-workspace :is(a, button, input, select, textarea):focus-visible {
+  outline: 3px solid #78b8f0;
+  outline-offset: 2px;
+}
+
+@media (max-width: 960px) {
+  .ca-sidebar {
+    flex-basis: 230px;
+    width: 230px;
+  }
+
+  .ca-main {
+    padding: 28px 22px;
+  }
+
+  .ca-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .ca-workspace {
+    display: block;
+  }
+
+  .ca-sidebar {
+    width: 100%;
+    min-height: 0;
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .ca-sidebar nav {
     display: flex;
     overflow-x: auto;
     overscroll-behavior-x: contain;
