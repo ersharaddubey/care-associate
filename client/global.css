@@ -100,6 +100,25 @@ main { display: block; min-height: 55vh; }
 .navrow { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: var(--header-h); }
 .logo { display: inline-flex; align-items: center; text-decoration: none; font: 600 24px/1 var(--font-head); color: var(--navy); white-space: nowrap; }
 
+.topnav{display:flex;align-items:center;justify-content:center;gap:clamp(10px,1.35vw,22px);min-width:0}
+.topnav>a,.topnav-services>summary{display:inline-flex;align-items:center;min-height:42px;color:var(--navy);font-size:13px;font-weight:750;text-decoration:none;white-space:nowrap;cursor:pointer}
+.topnav>a:hover,.topnav-services>summary:hover{color:var(--teal)}
+.topnav-services{position:relative;margin:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+.topnav-services>summary{padding:0;list-style:none}
+.topnav-services>summary::-webkit-details-marker{display:none}
+.topnav-services>summary::after{content:"";width:7px;height:7px;margin:0 0 3px 8px;border-right:1.7px solid currentColor;border-bottom:1.7px solid currentColor;transform:rotate(45deg)}
+.topnav-services[open]>summary::after{transform:rotate(225deg);margin-bottom:-3px}
+.topnav-services>a{display:block;padding:9px 13px;color:var(--navy);font-size:13px;font-weight:600;text-decoration:none;white-space:normal;border-bottom:1px solid var(--line)}
+.topnav-services>a:hover{background:var(--sky);color:var(--blue)}
+.topnav-services[open]{z-index:30}
+.topnav-services[open]>a:first-of-type{margin-top:8px}
+.topnav-services[open]{position:relative}
+.topnav-services[open]::before{content:"";position:absolute;top:42px;left:-14px;width:230px;height:8px}
+.topnav-services[open]>a{position:relative;z-index:2;background:#fff}
+.topnav-services[open]>a:last-child{border-radius:0 0 12px 12px}
+@media(min-width:1101px){.topnav-services[open]{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 38px rgba(11,42,69,.14);max-height:min(70vh,560px);overflow-y:auto;position:absolute;top:calc(50% - 20px);min-width:230px}}
+@media(max-width:1100px){.topnav{display:none}}
+
 .navlinks { display: flex; align-items: center; }
 .navlinks a { display: inline-flex; align-items: center; text-decoration: none; font-size: 14px; font-weight: 650; white-space: nowrap; }
 .navlinks .nav-sep { width: 1px; height: 24px; background: var(--line); margin: 0 8px; }

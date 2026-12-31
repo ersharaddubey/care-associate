@@ -49,6 +49,21 @@ const SERVICES = [
   { id: 'wheelchair', icon: 'wheelchair', label: 'Wheelchair / porter coordination' },
   { id: 'discharge', icon: 'discharge', label: 'Discharge & follow-up coordination' },
   { id: 'other', icon: 'other', label: 'Other hospital task' },
+  { id: 'bedside', icon: 'other', label: 'Bedside Non-Medical Attendant' },
+  { id: 'home-shift', icon: 'other', label: 'Hospital-to-Home Transfer Assistance' },
+  { id: 'home-setup', icon: 'other', label: 'Post-Hospital Home Preparation' },
+  { id: 'relief', icon: 'other', label: 'Family Attendant Relief Shift' },
+  { id: 'tiffin', icon: 'other', label: 'Patient Meal & Tiffin Subscription' },
+  { id: 'laundry', icon: 'other', label: 'Laundry & Essentials Pickup' },
+  { id: 'equipment', icon: 'other', label: 'Medical Equipment Rental Coordination' },
+  { id: 'home-diagnostics', icon: 'other', label: 'Home Diagnostic Booking' },
+  { id: 'elder-companion', icon: 'other', label: 'Elderly Daily Companion & Errands' },
+  { id: 'digitization', icon: 'other', label: 'Medical Document Digitisation' },
+  { id: 'followup', icon: 'other', label: 'Follow-up Reminder & Coordination' },
+  { id: 'refill', icon: 'other', label: 'Prescription Refill Coordination' },
+  { id: 'physio', icon: 'other', label: 'Home Physiotherapy Booking' },
+  { id: 'travel', icon: 'other', label: 'Outstation Patient Travel Assistance' },
+  { id: 'donor', icon: 'other', label: 'Blood Bank Availability Coordination' },
 ];
 const svcOf = (id) => SERVICES.find((x) => x.id === id) || SERVICES[SERVICES.length - 1];
 // Same rate card as the website and server/pricing.js. Checkout is always priced by the server.
