@@ -68,7 +68,7 @@ This is an audit plan and evidence register, not a claim that every item below i
 - [ ] Support tickets: create, reply, status lifecycle and ownership.
 - [ ] Emergency: guest and signed-in flows, duplicate guard, optional GPS and status lookup.
 - [ ] Add invoice/receipt history and downloadable receipts (roadmap item).
-- [ ] [ ] Add senior-friendly/accessibility preferences (roadmap item).
+- [ ] Add senior-friendly/accessibility preferences (roadmap item).
 
 ## P1 — Associate workspace
 - [ ] KYC: upload, file validation, status, resubmission and admin review.
@@ -122,7 +122,6 @@ This is an audit plan and evidence register, not a claim that every item below i
 ## P2 — Product enhancements explicitly listed in roadmap
 - [ ] PWA Add to Home Screen prompt.
 - [ ] Reduce first-time patient navigation tabs.
-- [ ] Android emergency shortcut and device phone prefill.
 - [ ] Admin high-volume-city default filter.
 - [ ] Invoice/receipt history.
 - [ ] Senior-friendly/accessibility settings.
