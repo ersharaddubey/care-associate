@@ -41,6 +41,9 @@ export default function HealthcareVisuals() {
         const content = hero.querySelector(':scope > .wrap') || hero;
         const heading = hero.querySelector('h1');
         if (!heading) return;
+        const copy = document.createElement('div');
+        copy.className = 'ca-auto-hero-copy';
+        while (content.firstChild) copy.appendChild(content.firstChild);
         const visual = document.createElement('div');
         visual.className = 'ca-auto-hero-visual';
         const data = photoFor(heading.textContent + ' ' + (hero.textContent || '').slice(0, 260));
@@ -50,7 +53,7 @@ export default function HealthcareVisuals() {
         image.loading = 'eager';
         image.decoding = 'async';
         visual.appendChild(image);
-        content.appendChild(visual);
+        content.append(copy, visual);
         hero.classList.add('ca-has-health-visual');
       });
 
@@ -60,7 +63,8 @@ export default function HealthcareVisuals() {
         '.hospital-result', '.trust-item', '.feature-panel', '.dashboard-card',
         '.stat-card', '.admin-card', '.booking-card', '.profile-card'
       ].join(',');
-      document.querySelectorAll('main ' + selectors).forEach((card) => {
+      document.querySelectorAll(selectors).forEach((card) => {
+        if (!card.closest('main')) return;
         if (card.querySelector('img,form,input,select,textarea,table,button,video,canvas')) return;
         const heading = card.querySelector('h2,h3,h4,strong');
         const copy = (heading?.textContent || card.textContent || '').trim();
