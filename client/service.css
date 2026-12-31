@@ -23,3 +23,8 @@ main .hero .actions{justify-content:flex-start}
 @media(max-width:760px){.sitefoot .ft-top{grid-template-columns:repeat(2,minmax(0,1fr))}.sitefoot .ft-top>:last-child{grid-column:1/-1}}
 .sitefoot .ft-office-row{display:block}
 .sitefoot .ft-office-row .footer-company{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 32px;align-items:start}
+/* Footer office details: below the contact numbers, 4 equal columns (2 on tablet, 1 on phone) */
+.sitefoot .ft-office-row .footer-company{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 24px}
+.sitefoot .ft-office-row .footer-company p{margin:0;padding:14px 0 0;border-top:1px solid rgba(195,214,226,.22);overflow-wrap:anywhere}
+@media(max-width:900px){.sitefoot .ft-office-row .footer-company{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.sitefoot .ft-office-row .footer-company{grid-template-columns:1fr}}
