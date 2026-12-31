@@ -3212,7 +3212,7 @@ html body[data-public-shell="true"] .sitehead--redesigned .head-cta { display:in
    never extend the document scroll width or add empty space below the page.
    `clip` is used instead of `hidden` so the footer never becomes a scroll
    container; browsers without support fall back to the base `overflow:hidden`. */
-html body[data-public-shell="true"] > .sitefoot { position:relative; clear:both; width:100%; max-width:100%; margin:0; padding:clamp(32px,4vw,56px) 0; overflow:clip; }
+html body[data-public-shell="true"] > .sitefoot { position:relative; clear:both; width:100%; max-width:100%; margin:0; padding:clamp(32px,4vw,56px) 0; overflow:hidden; overflow:clip; }
 html body[data-public-shell="true"] .sitefoot > .wrap { display:grid; grid-template-columns:minmax(0,1fr); align-items:stretch; gap:24px; width:min(1200px,calc(100% - 48px)); max-width:1200px; min-width:0; margin-inline:auto; padding-inline:0; }
 html body[data-public-shell="true"] .sitefoot :is(.ft-brand-row,.ft-top,.ft-strip,.ft-office-row,.footer-company,.ft-col) { min-width:0; max-width:100%; }
 html body[data-public-shell="true"] .sitefoot .ft-top { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:stretch; gap:16px; width:100%; margin:0; }
