@@ -16,7 +16,7 @@ const bySlug = new Map(records.map((page) => [page.slug, page]));
 const legal = new Set(['privacy-policy', 'terms', 'refund-cancellation']);
 
 export const siteSlugs = () => records
-  .map(({ slug }) => slug === 'home' ? '' : slug)
+  .map(({ slug }) => slug === 'home' ? '' : legal.has(slug) ? slug + '.html' : slug)
   .filter((slug) => slug && slug !== '404' && slug !== 'dashboard')
   .concat('');
 export const getPage = (slug) => {
