@@ -4848,3 +4848,12 @@ html body[data-public-shell="true"] .sitehead--redesigned .sm-close { display:no
 @media (prefers-reduced-motion:reduce) {
   html body[data-public-shell="true"] .sitehead--redesigned .topnav { transition:none; }
 }
+
+
+/* Public document boundary: clip horizontal paint/overflow without disabling sticky positioning. */
+html:has(body[data-public-shell="true"]) {
+  overflow-x: clip;
+}
+body[data-public-shell="true"] {
+  overflow-x: clip;
+}
