@@ -1,25 +1,150 @@
-/* Service theme: one button style, left-aligned content, photo cards, footer */
-:root{--sv-blue:#0a6fd1;--sv-navy:#0a2740}
-main .btn,.sitehead .navcta,main .btn.secondary,main .btn.light,main .btn.ghost{box-sizing:border-box;min-width:210px;height:48px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 20px;border:0;border-radius:8px;background:var(--sv-blue);color:#fff;font-weight:600}
-main .btn:hover,.sitehead .navcta:hover{background:#085aab;color:#fff}
-main .btn:focus-visible{outline:3px solid #f5b301;outline-offset:2px}
-main .hero .wrap,main .section-head{text-align:left;margin-left:auto;margin-right:auto;justify-items:start}
-main .section-head p{margin-left:0}
-main .hero .actions{justify-content:flex-start}
-.svc-card{display:block;background:#fff;color:var(--sv-navy);border:1px solid #d9e5f1;border-radius:12px;overflow:hidden;text-decoration:none;text-align:left}
-.svc-card:hover,.svc-card:focus-visible{border-color:var(--sv-blue)}
-.svc-card img{width:100%;height:170px;object-fit:cover;display:block}
-.svc-card div{padding:16px}.svc-card h3{margin:0 0 8px;font-size:1.05rem}.svc-card p{margin:0;color:#4a6078;font-size:.92rem}
-.sitefoot{background:var(--sv-navy);border-top:4px solid var(--sv-blue)}
-.sitefoot .ft-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px;text-align:left}
-.sitefoot .ft-col a:hover{text-decoration:underline}
-@media(max-width:760px){main .btn{width:100%}}
-.job[hidden]{display:none}
-#jobq{height:48px;padding:0 14px;margin-bottom:20px;max-width:100%;border:1px solid #9db3c9;border-radius:8px}
-.svc-grid+.actions{margin-top:20px}
-.sitefoot .ft-top{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.sitefoot .ft-office-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 32px;align-items:start;margin-top:0;text-align:left}
-.sitefoot .ft-office-row>b{grid-column:1/-1}
-@media(max-width:760px){.sitefoot .ft-top{grid-template-columns:repeat(2,minmax(0,1fr))}.sitefoot .ft-top>:last-child{grid-column:1/-1}}
-.sitefoot .ft-office-row{display:block}
-.sitefoot .ft-office-row .footer-company{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 32px;align-items:start}
+/* Service theme — aligned to Care Associate medical blue (merged) */
+:root {
+  --sv-blue: #1A66B8;
+  --sv-navy: #0F4C8A;
+  --sv-ink: #14233A;
+  --sv-muted: #5B6B80;
+  --sv-line: #D5E2F0;
+}
+
+main .btn,
+.sitehead .navcta,
+main .btn.secondary,
+main .btn.light,
+main .btn.ghost {
+  box-sizing: border-box;
+  min-width: 210px;
+  height: 48px;
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--sv-blue);
+  color: #fff;
+  font-weight: 600;
+}
+
+main .btn:hover,
+.sitehead .navcta:hover {
+  background: #0F4C8A;
+  color: #fff;
+}
+
+main .btn:focus-visible {
+  outline: 3px solid #f5b301;
+  outline-offset: 2px;
+}
+
+main .hero .wrap,
+main .section-head {
+  text-align: left;
+  margin-left: auto;
+  margin-right: auto;
+  justify-items: start;
+}
+
+main .section-head p {
+  margin-left: 0;
+}
+
+main .hero .actions {
+  justify-content: flex-start;
+}
+
+.svc-card {
+  display: block;
+  background: #fff;
+  color: var(--sv-navy);
+  border: 1px solid var(--sv-line);
+  border-radius: 12px;
+  overflow: hidden;
+  text-decoration: none;
+  text-align: left;
+}
+
+.svc-card:hover,
+.svc-card:focus-visible {
+  border-color: var(--sv-blue);
+}
+
+.svc-card img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  display: block;
+}
+
+.svc-card div {
+  padding: 16px;
+}
+
+.svc-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+}
+
+.svc-card p {
+  margin: 0;
+  color: var(--sv-muted);
+  font-size: 0.92rem;
+}
+
+.sitefoot {
+  background: var(--sv-navy);
+  border-top: 4px solid var(--sv-blue);
+}
+
+.sitefoot .ft-top {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  text-align: left;
+}
+
+.sitefoot .ft-col a:hover {
+  text-decoration: underline;
+}
+
+.sitefoot .ft-office-row {
+  display: block;
+}
+
+.sitefoot .ft-office-row .footer-company {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 8px 32px;
+  align-items: start;
+}
+
+@media (max-width: 760px) {
+  main .btn {
+    width: 100%;
+  }
+  .sitefoot .ft-top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sitefoot .ft-top > :last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+.job[hidden] {
+  display: none;
+}
+
+#jobq {
+  height: 48px;
+  padding: 0 14px;
+  margin-bottom: 20px;
+  max-width: 100%;
+  border: 1px solid #9db3c9;
+  border-radius: 8px;
+}
+
+.svc-grid + .actions {
+  margin-top: 20px;
+}
