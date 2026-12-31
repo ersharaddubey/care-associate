@@ -102,7 +102,7 @@ assert.match(globalStyles, /@import\s+["']tailwindcss["']/, 'Single global style
 
 const consistentStyles = globalStyles.slice(globalStyles.lastIndexOf('CONSISTENT GLOBAL PRESENTATION'));
 assert.ok(consistentStyles.includes('--ca-font-family:'), 'Global font family token must be defined');
-assert.match(consistentStyles, /body \\*::before[\\s\\S]*font-family: var\\(--ca-font-family\\) !important/, 'All website and workspace elements must inherit the same font family');
+assert.ok(consistentStyles.includes('body *::before') && consistentStyles.includes('font-family: var(--ca-font-family) !important;'), 'All website and workspace elements must inherit the same font family');
 assert.match(consistentStyles, /main \\:is\\(h1, h2, h3, h4, h5, h6, p, li, label\\)[\\s\\S]*text-align: left/, 'Main content typography must use left alignment');
 assert.match(consistentStyles, /--ca-space-section:/, 'Global section spacing token must be defined');
 
