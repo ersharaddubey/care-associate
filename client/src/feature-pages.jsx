@@ -4,7 +4,7 @@ import {KycProfile} from './kyc.jsx';
 
 const Panel=({title,children,actions})=><section className="card listing feature-panel"><div className="section-title"><h2>{title}</h2>{actions}</div>{children}</section>;
 const Field=({label,...props})=><label className="feature-field">{label}<input {...props}/></label>;
-const SERVICE_LABELS={queue:'Queue assistance',token:'Token booking',report:'Reports collection',accompany:'Patient companion',appointment:'Doctor appointment assistance',registration:'OPD registration',diagnostics:'Lab & diagnostic coordination',medicine:'Medicine pickup',pharmacy:'Pharmacy & prescription collection',admission:'Admission support',insurance:'Insurance / Ayushman paperwork',billing:'Billing & payment desk assistance',records:'Medical records & file collection',attendant:'Attendant & family coordination',food:'Meal & essentials coordination',transport:'Hospital transport coordination',wheelchair:'Wheelchair / porter coordination',discharge:'Discharge & follow-up coordination',other:'Other hospital task'};
+import {LABELS as SERVICE_LABELS} from './services.js';
 const serviceLabel=id=>SERVICE_LABELS[id]||id;
 const money=v=>'₹'+Number(v||0).toLocaleString('en-IN',{maximumFractionDigits:2});
 const when=v=>v?new Date(v).toLocaleString('en-IN'):'—';
