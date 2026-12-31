@@ -1,4 +1,6 @@
 import '../../global.css';
+import '../../tailwind.src.css';
+import '../../polish.css';
 import '../../glass.css';
 import '../../src/admin-sidebar-match.css';
 import '../../src/dashboard.css';
