@@ -120,6 +120,10 @@
   --ca-space-7: 40px;
   --ca-space-8: 48px;
   --ca-content-width: 1200px;
+  color: #152b43;
+  background: #f4f7fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
 }
 
 /* ---------- 2. Base ---------- */
