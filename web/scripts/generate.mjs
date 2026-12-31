@@ -1,4 +1,4 @@
-/** Prebuild: page data for the App Router + static files into public/. */
+/** Prebuild: page metadata + shell fragments for the Next.js App Router and static assets. */
 import fs from 'node:fs';
 import { execSync } from 'node:child_process';
 import { parse } from 'node-html-parser';
@@ -17,14 +17,19 @@ for (const [slug, file] of Object.entries(files)) {
   const attr = (s, a = 'content') => decode(dom.querySelector(s)?.getAttribute(a)) ?? null;
   const body = dom.querySelector('body');
   const jsonLd = dom.querySelector('script[type="application/ld+json"]')?.text ?? null;
-  // The ambulance button and dialog are rendered by components/Emergency.jsx.
+  // Emergency UI and scripts are provided by dedicated Next.js components.
   body.querySelectorAll('.ambulance-fab, #emergency').forEach((n) => n.remove());
   body.querySelectorAll('script').forEach((s) => s.remove());
-  // Service pages still come from the generator; every other page renders its <main> natively.
-  const native = slug !== 'dashboard' && !body.querySelector('.service-compact-hero');
+
+  // All public pages (including service and legal pages) now render their main content
+  // from src/site/pages/*.jsx through lib/native-main.jsx. Dashboard remains on its
+  // existing SPA path until its route-by-route migration is complete.
+  const native = slug !== 'dashboard';
   let parts = [body.innerHTML];
   if (native) {
-    body.querySelector('main').set_content('<!--CA:main-->');
+    const main = body.querySelector('main');
+    if (!main) throw new Error(`${file}: missing <main> element`);
+    main.set_content('<!--CA:main-->');
     parts = body.innerHTML.split(/<main id="main">\s*<!--CA:main-->\s*<\/main>/);
     if (parts.length !== 2) throw new Error(`${file}: could not split around <main>`);
   }
