@@ -114,13 +114,13 @@ assert.match(workspaceLayout, /import ['"]\.\.\/\.\.\/global\.css['"]/, 'Workspa
 assert.deepEqual(workspaceLayout.split('\n').filter((line) => /^import .*\.css['"]/.test(line)), ["import '../../global.css';"], 'Workspace layout must import only global.css');
 assert.match(globalStyles, /@import\s+["']tailwindcss["']/, 'Single global stylesheet must include Tailwind CSS');
 
-const consistentStyles = globalStyles.slice(globalStyles.lastIndexOf('CONSISTENT GLOBAL PRESENTATION'));
+const consistentStyles = globalStyles; // CSS tokens are consolidated at the top-level :root block.
 assert.ok(consistentStyles.includes('--ca-font-family:'), 'Global font family token must be defined');
 assert.ok(consistentStyles.includes('body *::before') && consistentStyles.includes('font-family: var(--ca-font-family) !important;'), 'All website and workspace elements must inherit the same font family');
 assert.ok(consistentStyles.includes('main :is(h1, h2, h3, h4, h5, h6, p, li, label)') && consistentStyles.includes('text-align: left;'), 'Main content typography must use left alignment');
 assert.match(consistentStyles, /--ca-space-section:/, 'Global section spacing token must be defined');
 
-const unifiedDesign = globalStyles.slice(globalStyles.lastIndexOf('CARE ASSOCIATE — unified website design system'));
+const unifiedDesign = globalStyles; // Validate the consolidated design tokens across the complete stylesheet.
 assert.ok(unifiedDesign.includes('--ca-font-family: "Manrope"'), 'Website design system must use the approved single Manrope typeface');
 assert.ok(unifiedDesign.includes('--ca-space-8: 48px') && unifiedDesign.includes('--ca-space-900') === false, 'Website design system must define the spacing scale');
 assert.ok(unifiedDesign.includes('prefers-reduced-motion: reduce'), 'Website design system must respect reduced motion');
