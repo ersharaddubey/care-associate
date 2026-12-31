@@ -1,1 +1,18 @@
-export { default, viewport } from '../../components/Shell';
+import '../../global.css';
+import '../../glass.css';
+import '../../src/admin-sidebar-match.css';
+import '../../src/dashboard.css';
+import '../../src/design-system.css';
+import SiteBehaviour from '../../components/SiteBehaviour';
+
+export default function WorkspaceLayout({ children }) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <body suppressHydrationWarning>
+        {children}
+        <SiteBehaviour />
+      </body>
+    </html>
+  );
+}
+export const viewport = { width: 'device-width', initialScale: 1, themeColor: '#0F4C8A' };
