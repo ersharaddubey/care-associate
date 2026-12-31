@@ -20,7 +20,6 @@ export default function PFooter() {
         {config.company?.merchantLegalName && <p><b>Legal name</b>{config.company.merchantLegalName}</p>}
         <p><b>Operated by</b>{[config.company?.legalName, ...(config.company?.registrations || []).filter((r) => r.value !== config.company?.legalName).map((r) => `${r.label}: ${r.value}`)].filter(Boolean).join(' · ') || config.brandName}<span className="ft-copy">© <span data-year /> {config.brandName}. All rights reserved.</span></p>
       </div></div>
-      <p className="ft-emergency">Life-threatening emergency? Call <a href="tel:112">112</a> first. Care Associate is not an ambulance or clinical provider.</p>
     </div></footer>, 'global.ftr')}
   </>;
 }

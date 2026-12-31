@@ -5,8 +5,8 @@ export default function PHeader() {
     <>
       <a className="skip" href="#main">{"Skip to main content"}</a>
       <div className="topbar"><div className="wrap">
-        <span className="topbar-left"><svg className="icon"><use href="#i-shield" /></svg>{"Hospital assistance & ambulance service"}</span>
-        <span className="topbar-right"><a className="topbar-ambulance" href="tel:+918922096699"><svg className="icon"><use href="#i-phone" /></svg>{"Ambulance service · +91 89220 96699"}</a></span>
+        <span className="topbar-left"><svg className="icon"><use href="#i-shield" /></svg>{"Non-medical hospital assistance"}</span>
+        <span className="topbar-right"><a className="topbar-ambulance" href="tel:+918922096699"><svg className="icon"><use href="#i-phone" /></svg>{"Call support · +91 89220 96699"}</a></span>
       </div></div>
       <header className="sitehead"><div className="wrap navrow">
         <a className="logo logo--icon" href="/#top" aria-label="Care Associate home"><img className="logo-img" src="/logo-icon.png" alt="Care Associate" width="64" height="44" /></a>

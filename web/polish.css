@@ -205,3 +205,87 @@ body { color: var(--ink); background: #fff; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+
+
+/* Header refinement: consistent alignment and readable responsive navigation. */
+html body .topbar .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 6px;
+}
+html body .topbar-left,
+html body .topbar-ambulance {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 1.35;
+}
+html body .sitehead .navrow {
+  min-height: 76px;
+  flex-wrap: nowrap;
+  gap: clamp(10px, 1.4vw, 20px);
+}
+html body .sitehead .logo {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+}
+html body .sitehead .logo-img {
+  width: 64px;
+  height: 48px;
+}
+html body .sitehead .topnav {
+  min-width: 0;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+html body .sitehead .topnav > a,
+html body .sitehead .nav-more > summary {
+  white-space: nowrap;
+  line-height: 1.35;
+}
+html body .sitehead .head-cta {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+@media (max-width: 1100px) {
+  html body .sitehead .navrow {
+    min-height: 68px;
+    flex-wrap: nowrap;
+  }
+  html body .sitehead .mobile-menu {
+    flex: 0 0 auto;
+  }
+}
+@media (max-width: 620px) {
+  html body .topbar .wrap {
+    align-items: flex-start;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    padding-block: 7px;
+  }
+  html body .topbar-left {
+    max-width: none;
+  }
+  html body .topbar-ambulance {
+    font-size: 11px;
+  }
+  html body .sitehead .navrow {
+    gap: 8px;
+    min-height: 62px;
+  }
+  html body .sitehead .logo-img {
+    width: 48px;
+    height: 40px;
+  }
+  html body .sitehead .head-cta {
+    min-height: 40px;
+    padding-inline: 10px;
+    font-size: 11px;
+  }
+}
