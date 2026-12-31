@@ -15,20 +15,26 @@
 
 /* ---------- 1. Tokens ---------- */
 /* --------------------------------------------------------------------------
-   Global design tokens
-   Consolidated from the former scattered :root declarations. Keep responsive
-   overrides inside their respective media queries; conditional fallbacks stay
-   next to the feature they support.
+   Global design tokens — consolidated from the former scattered :root rules.
+   Responsive and feature-specific overrides remain in their own conditions.
    -------------------------------------------------------------------------- */
 :root {
-  --blue: #1A66B8;
+  --accent-top: 4px solid var(--teal);
+  --blue: #147f83!important;
+  --blue-dark: #0F4C8A;
   --brand: #1A66B8;
   --brand-bright: #2B7DE0;
+  --brand-dark: #0F4C8A;
   --ca-app-glass: rgba(255,255,255,.72);
   --ca-app-glass-hover: 0 22px 48px rgba(13,48,75,.13),inset 0 1px 0 #fff;
   --ca-app-glass-line: rgba(255,255,255,.94);
+  --ca-app-glass-shadow: 0 16px 42px rgba(13,48,75,.085),inset 0 1px 0 rgba(255,255,255,.9);
+  --ca-app-glass-strong: rgba(255,255,255,.86);
+  --ca-bg: #f4f7fb;
   --ca-blue: #1767c5;
-  --ca-brand: #1766b5;
+  --ca-blue-dark: #124f96;
+  --ca-border: #dce5ef;
+  --ca-brand: #155fa8;
   --ca-brand-hover: #104b86;
   --ca-brand-strong: #124f96;
   --ca-content-width: 1200px;
@@ -36,58 +42,97 @@
   --ca-font-family: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --ca-glass: rgba(255,255,255,.76);
   --ca-glass-bg: rgba(255,255,255,.68);
+  --ca-glass-bg-strong: rgba(255,255,255,.84);
   --ca-glass-blur: blur(22px) saturate(155%);
   --ca-glass-border: rgba(255,255,255,.92);
+  --ca-glass-edge: rgba(120,166,190,.24);
+  --ca-glass-line: rgba(255,255,255,.88);
+  --ca-glass-shadow: 0 18px 48px rgba(11,42,69,.09),inset 0 1px 0 rgba(255,255,255,.82);
   --ca-glass-shadow-hover: 0 24px 58px rgba(11,42,69,.14),inset 0 1px 0 rgba(255,255,255,.96);
-  --ca-ink: #14243a;
+  --ca-ink: #172b43;
   --ca-line: #e2e8f0;
   --ca-muted: #607187;
-  --ca-page: #f7f9fc;
+  --ca-page: #f5f8fc;
   --ca-radius: 12px;
+  --ca-radius-lg: 16px;
   --ca-radius-md: 12px;
+  --ca-radius-sm: 8px;
+  --ca-shadow: 0 3px 14px rgba(16, 32, 57, 0.06);
   --ca-space-1: 4px;
+  --ca-space-2: 8px;
   --ca-space-3: 12px;
+  --ca-space-4: 16px;
   --ca-space-5: 24px;
+  --ca-space-6: 32px;
   --ca-space-7: 40px;
+  --ca-space-8: 48px;
+  --ca-space-card: clamp(16px, 2vw, 24px);
   --ca-space-section: clamp(28px, 4vw, 40px);
   --ca-surface: #ffffff;
   --ca-teal: #147f83;
+  --ca-text: #172b43;
   --ca-text-muted: #607187;
+  --container: 1200px;
+  --cta: #b94e2d;
   --cta-dark: #963b22;
   --danger: #B91C1C;
+  --danger-soft: #fef2f2;
   --font-body: Figtree, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-head: Newsreader, Georgia, "Times New Roman", serif;
+  --g-blue: #1A66B8;
   --g-blur: blur(14px) saturate(140%);
   --g-bright: #2B7DE0;
   --g-deep: #0F4C8A;
   --g-edge: rgba(255, 255, 255, 0.88);
+  --g-glass: rgba(255, 255, 255, 0.72);
+  --g-ink: #14233A;
   --g-muted: #5B6B80;
+  --g-shadow: 0 8px 24px rgba(15, 76, 138, 0.08);
   --gold: #bd8a3b;
   --gutter: 28px;
+  --header-h: 72px;
   --ink: #18384d!important;
   --line: #d4e2e8!important;
-  --muted: #5B6B80;
-  --navy: #102b46;
+  --muted: #587184!important;
+  --navy: #0F4C8A;
   --paper: #f4f8fa!important;
+  --public-blue: #247b9b;
   --public-glass: rgba(255,255,255,.78);
   --public-ink: #17384f;
+  --public-line: #dce9ef;
+  --public-muted: #526d7f;
   --public-paper: #f5fafc;
+  --public-shadow: 0 14px 38px rgba(20,57,79,.09);
   --public-teal: #147f83;
   --radius: 12px;
+  --radius-full: 999px;
+  --radius-lg: 16px;
   --radius-md: 12px;
+  --radius-sm: 8px;
   --radius-xl: 20px;
   --section-y: 76px;
+  --shadow: 0 8px 24px rgba(15, 76, 138, 0.08);
   --shadow-lg: 0 16px 40px rgba(15, 76, 138, 0.10);
   --shadow-sm: 0 1px 3px rgba(15, 76, 138, 0.06);
-  --sky: #E6F0FB;
+  --sidebar: 272px;
+  --sky: #edf5f8!important;
+  --soft: #E8F0F9;
+  --space-1: 4px;
   --space-2: 8px;
+  --space-3: 12px;
   --space-4: 16px;
+  --space-5: 24px;
   --space-6: 32px;
+  --space-7: 48px;
   --space-8: 64px;
-  --success: #15803d;
+  --success: #15803D;
   --teal: #147f83!important;
-  --teal-soft: #e8f4f2;
+  --teal-soft: #E6F0FB;
+  --white: #fff;
+  background: #f4f7fb;
   color: #152b43;
   font-synthesis: none;
+  text-rendering: optimizeLegibility;
 }
 
 /* ---------- 2. Base ---------- */
