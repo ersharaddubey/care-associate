@@ -74,8 +74,7 @@ The website dashboard and admin console are rendered by the Next.js App Router u
 Any other dashboard route redirects to Overview. Navigation is implemented by the native Next.js workspace components in `web/components/Workspace.jsx` and the role-specific feature modules in `web/components/`.
 Login is Email OTP (register / reset) plus password sign-in. Firebase phone OTP has been removed.
 
-`server/eligibility.js` and `server/adminRoles.js` are implemented and loaded by the API. `server/tabs.js` and `server/adminTools.js` remain optional modules; the API uses conservative fallbacks when they are absent.
-Deferred features (donate / rewards / referrals pages, hero slider, company panel) are described in `docs/CLEANUP_NOTES.md`.
+The API actively loads `server/tabs.js`, `server/adminRoles.js`, and `server/eligibility.js`. The optional `server/adminTools.js` module is not present; its related route group is therefore not mounted. Current project cleanup status and remaining technical debt are tracked in `docs/CLEANUP_NOTES.md`.
 
 ## Associate panel
 
