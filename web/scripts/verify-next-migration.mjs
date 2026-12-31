@@ -93,11 +93,11 @@ assert.ok(pageRegistry.includes("slug + '.html'"), 'Legal .html URLs must remain
 
 const shell = fs.readFileSync(path.join(root, 'components/Shell.jsx'), 'utf8');
 assert.match(shell, /import ['"]\.\.\/global\.css['"]/, 'Public shell must use the one global CSS entrypoint');
-assert.doesNotMatch(shell, /\.css['"]/g, 'Public shell must not import secondary stylesheets');
+assert.deepEqual(shell.split('\n').filter((line) => /^import .*\.css['"]/.test(line)), ["import '../global.css';"], 'Public shell must import only global.css');
 assert.doesNotMatch(shell, /href=\{\`\/\$\{n\}\.css\`\}/, 'Public shell must not reference missing static CSS files');
 const workspaceLayout = fs.readFileSync(path.join(root, 'app/(app)/layout.jsx'), 'utf8');
 assert.match(workspaceLayout, /import ['"]\.\.\/\.\.\/global\.css['"]/, 'Workspace layout must use the one global CSS entrypoint');
-assert.doesNotMatch(workspaceLayout, /\.css['"]/g, 'Workspace layout must not import secondary stylesheets');
+assert.deepEqual(workspaceLayout.split('\n').filter((line) => /^import .*\.css['"]/.test(line)), ["import '../../global.css';"], 'Workspace layout must import only global.css');
 assert.match(globalStyles, /@import\s+["']tailwindcss["']/, 'Single global stylesheet must include Tailwind CSS');
 
 const nextConfig = fs.readFileSync(path.join(root, 'next.config.mjs'), 'utf8');
