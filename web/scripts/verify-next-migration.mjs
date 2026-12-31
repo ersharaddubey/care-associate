@@ -62,6 +62,8 @@ assert.doesNotMatch(shell, /footer-design|site-design/, 'Footer and site design 
 const tailwind = fs.readFileSync(path.join(root, 'tailwind.src.css'), 'utf8');
 assert.doesNotMatch(tailwind, /@import "\.\/glass\.css"/, 'Glass CSS is imported by App Router layouts and must not be bundled twice');
 
+const nextConfig = fs.readFileSync(path.join(root, 'next.config.mjs'), 'utf8');
+assert.doesNotMatch(nextConfig, /VITE_API_URL/, 'Next.js web config must not retain Vite environment compatibility');
 const readme = fs.readFileSync(path.join(root, '..', 'README.md'), 'utf8');
 assert.match(readme, /native Next\.js App Router pages/i);
 assert.doesNotMatch(readme, /web\/tools\/render-pages\.mjs/);

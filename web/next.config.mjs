@@ -5,7 +5,7 @@ const old = JSON.parse(fs.readFileSync(new URL('./redirects-headers.json', impor
 
 export default {
   trailingSlash: true,
-  env: { NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL || process.env.VITE_API_URL || site.apiUrl },
+  env: { NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL || site.apiUrl },
   redirects: async () => old.redirects,
   headers: async () => (process.env.NODE_ENV === 'production' ? old.headers : []),
 };
