@@ -1,1 +1,3 @@
-export { default, viewport } from '../../components/Shell';
+export default function SiteLayout({ children }) {
+  return children;
+}
