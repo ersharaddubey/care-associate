@@ -10,5 +10,5 @@ export const generateMetadata = async ({ params }) => metadataFor(await find(par
 export default async function SitePage({ params }) {
   const page = await find(params);
   const slug = ((await params).slug ?? []).join('/');
-  return <Page page={page} main={page.native ? await nativeMain(slug) : null} />;
+  return <Page page={page} main={await nativeMain(slug)} />;
 }

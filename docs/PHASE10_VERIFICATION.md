@@ -96,3 +96,11 @@ Dashboard / booking / admin flows were **not** redesigned in these design phases
 ## 8. Summary
 
 The public Care Associate site now has a **consistent premium healthcare presentation** across the service catalogue, individual service pages, and core info pages, while keeping **clinical safety language** and **callback-only / non-medical positioning** intact. Phase 10 closes the redesign track with hospital-network alignment and this verification record.
+
+---
+
+## Next.js migration architecture update (31 Dec 2026)
+
+This report describes the earlier public-site design phase; it is not evidence of end-to-end runtime verification. The current web app is under `web/` and uses the Next.js App Router. Public JSX page components and shared shell components are rendered natively; the old HTML renderer and `web/templates/` shell have been removed. Current implementation details and remaining runtime test limitations are tracked in `docs/CLEANUP_NOTES.md` and the root `README.md`.
+
+Do not use the older `client/tools/render-pages.mjs` references in this historical report as current build instructions.

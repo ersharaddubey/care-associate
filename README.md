@@ -9,7 +9,7 @@ Care Associate helps patients arrange practical assistance during hospital visit
   - Note: `App.js` is still a large monolith; gradual split into `patient/`, `helper/`, `admin/` is planned (see FEATURE_ROADMAP Phase G).
 - `server/` — Express API, MongoDB models and pricing logic
 - `web/` — public website, `/dashboard/` (patient / associate) and `/admin/` console
-- `docs/` — release checklists and notes (legal pages live in `web/templates/pages/`)
+- `docs/` — release checklists and notes (legal page JSX lives in `web/src/site/pages/`)
 
 ## Run locally
 
@@ -65,13 +65,13 @@ Use a physical Android device or emulator. The deployed API URL is set via `expo
 
 ## Dashboard navigation (current)
 
-The website dashboard shows only the core pages while booking is being stabilised:
+The website dashboard and admin console are rendered by the Next.js App Router using the shared workspace and role-specific feature modules:
 
 - **Patients:** Overview, Book assistance, My bookings, Profile.
 - **Care Associates:** Overview, Available jobs, My jobs, Earnings, Profile.
 - **Admins:** the admin tools (website content, bookings, approvals, users, finance, emergency, support, ...).
 
-Any other dashboard route redirects to Overview. Navigation is defined in `navFor()` in `web/src/main.jsx`.
+Any other dashboard route redirects to Overview. Navigation is implemented by the native Next.js workspace components in `web/components/Workspace.jsx` and the role-specific feature modules in `web/components/`.
 Login is Email OTP (register / reset) plus password sign-in. Firebase phone OTP has been removed.
 
 `server/eligibility.js` and `server/adminRoles.js` are implemented and loaded by the API. `server/tabs.js` and `server/adminTools.js` remain optional modules; the API uses conservative fallbacks when they are absent.
@@ -187,27 +187,27 @@ Phase 6 server endpoints and mobile/admin screens are merged into `main` (city/h
 
 ## Website, dashboard and admin console (`web/`)
 
-`cd web && npm run build` builds the Next.js app (this is what the website's Vercel project runs):
+`cd web && npm run build` builds the Next.js App Router website (this is what the website's Vercel project runs):
 
 | URL | What it is |
 | --- | --- |
-| `/` and the public pages | Marketing website (rendered from `web/templates/`) |
-| `/dashboard/` | Patient / Care Associate / Admin workspace (React). Old `/app/…` links redirect here |
+| `/` and the public pages | Marketing website (native Next.js App Router pages from `web/src/site/pages/*.jsx`) |
+| `/dashboard/` | Patient / Care Associate / Admin workspace (Next.js App Router). Old `/app/…` links redirect here |
 | `/admin/` | **Admin console.** Admin-only sign-in, all admin tools (bookings, approvals, finance, …) and **Website content** (edit text, contact numbers and slider images of every public page) |
 
 ### Signing in to `/admin/`
 Use the primary admin mobile number and password (`ADMIN_PHONE` / `ADMIN_PASSWORD` on the API project), then enter the 6-digit code emailed to `ADMIN_EMAIL`. There is no separate content password. Staff accounts need the **website** permission (or **all**) to edit website content.
 
 ### How website edits are stored
-- The public pages ship with built-in text/slides and fetch `GET /api/content` from the API server (`window.CA_API`, set at build time from `VITE_API_URL`) to apply edits.
+- The public pages are rendered by the Next.js App Router from JSX components. They fetch `GET /api/content` from the API server (`window.CA_API`, set from `NEXT_PUBLIC_API_URL` or `VITE_API_URL`) to apply edits.
 - Edits are saved in MongoDB (`SiteContent`), uploaded images in MongoDB (`SiteImage`, served from `/api/uploads/<name>`). Nothing is written to disk, so it works on Vercel. Images are limited to 3 MB (large photos are shrunk in the browser first).
 - Content API: `GET /api/content` (public), `PUT /api/admin/cms/content` and `POST /api/admin/cms/upload` (admin). Code: `server/cms.js`.
 - Public edits appear after the short edge cache (about 20 seconds).
 
 ### Editing page copy and design
-- Page templates: `web/templates/`. After changing them run `node web/tools/render-pages.mjs` (or the full build) and commit the regenerated `web/home.html`, `web/pages/**` and `web/content.default.json`.
+- Public page components: `web/src/site/pages/*.jsx`; shared Header/Footer: `web/src/site/partials/`. Edit the JSX source directly.\n- Default CMS slides: `web/tools/slides.defaults.json`, slide art: `web/assets/slides/`. `npm run build` generates CMS defaults from JSX using `web/tools/generate-cms-content.mjs`; no HTML page templates or renderer are used.
 - Default slides: `web/tools/slides.defaults.json`, slide art: `web/assets/slides/`.
-- If the API lives on another URL, set `VITE_API_URL` in the website's Vercel project.
+- If the API lives on another URL, set `NEXT_PUBLIC_API_URL` (or `VITE_API_URL` for compatibility) in the website's Vercel project.
 
 
 ## Removed mobile patch files
