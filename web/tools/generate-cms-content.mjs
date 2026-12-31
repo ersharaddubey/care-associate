@@ -5,7 +5,7 @@ import { build } from 'esbuild';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { parse } from 'node-html-parser';
-import slides from './slides.defaults.json';
+const slides = JSON.parse(fs.readFileSync(new URL('./slides.defaults.json', import.meta.url), 'utf8'));
 
 const root = process.cwd();
 const temp = path.join(root, '.generated-cms');
