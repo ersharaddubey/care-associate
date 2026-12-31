@@ -2,179 +2,130 @@ export default function PTokenBooking() {
   return (
     <>
       <ca-comment data-v={"title: Hospital Token Booking | Care Associate"} />
-      {" "}
-      <ca-comment data-v={"description: For patients who need help with token or registration-counter logistics. Learn who this service is for, what's included, benefits and how to request it."} />
-      {" "}
-      <section className="hero home">
-        <div className="wrap hero-solo">
-          <span className="eyebrow">
-            {"Hospital assistance"}
-          </span>
-          <h1>
-            {"Hospital Token Booking"}
-          </h1>
-          <p>
-            {"Assistance with the administrative token-collection step at a hospital, subject to that hospital's rules and token process."}
-          </p>
-          <p className="detail-kicker">
-            {"For patients who need help with token or registration-counter logistics"}
-          </p>
-          <div className="actions">
-            <a className="btn" href={"/dashboard/?next=book&service=token"}>
-              {"Request this service"}
-            </a>
-            <a className="btn secondary" href="/contact/">
-              {"Ask our team"}
-            </a>
+      <ca-comment data-v={"description: For patients who need help with token or registration-counter logistics. Learn who this service is for, what's included, benefits and how to request help."} />
+
+      <section className="hero home svc-hero">
+        <div className="wrap grid grid-cols-1 min-[761px]:grid-cols-[1.1fr_1fr] gap-10 items-center">
+          <div>
+            <span className="eyebrow">Hospital assistance</span>
+            <h1>Hospital Token Booking</h1>
+            <p>
+              For patients who need help with token or registration-counter logistics at the hospital.
+            </p>
+            <div className="actions">
+              <a className="btn" href="/dashboard/?next=book&service=token">
+                Request this service
+              </a>
+              <a className="btn secondary" href="/contact/">
+                Ask our team
+              </a>
+            </div>
+            <p className="hero-assurance">
+              We confirm the hospital&apos;s token process, what is permitted, availability and charges before booking.
+            </p>
           </div>
-          <p className="hero-assurance">
-            {"We confirm the service scope, location coverage, provider availability and applicable charges before a booking is accepted."}
-          </p>
+          <img
+            className="w-full h-auto aspect-4/3 object-cover rounded-2xl shadow-sm"
+            src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&q=80&w=900"
+            alt="Hospital token and registration counter where patients obtain queue numbers"
+            width="900"
+            height="675"
+            loading="eager"
+          />
         </div>
       </section>
-      {" "}
+
       <section className="section white">
         <div className="wrap">
           <div className="section-head">
-            <span className="eyebrow">
-              {"Is this right for me?"}
-            </span>
-            <h2>
-              {"Who this service is for"}
-            </h2>
+            <span className="eyebrow">Who needs this?</span>
+            <h2>Is this service right for your situation?</h2>
             <p>
-              {"Patients unfamiliar with the hospital, relatives arranging a visit for an elderly family member, and people who need help understanding where token collection happens."}
+              Patients who need practical help locating token counters, organising required details and sharing the next step with family.
             </p>
           </div>
           <div className="detail-grid">
             <article className="detail-panel">
-              <h3>
-                {"What you can expect"}
-              </h3>
+              <h3>What you can expect</h3>
               <p>
-                {"Assistance with the administrative token-collection step at a hospital, subject to that hospital's rules and token process."}
+                Coordination around the hospital&apos;s own token process — not a guarantee of appointment time or priority.
               </p>
             </article>
             <article className="detail-panel">
-              <h3>
-                {"Why families use it"}
-              </h3>
+              <h3>Why families use it</h3>
               <p>
-                {"Reduces confusion around the first administrative step and helps families arrive better prepared."}
+                Reduces confusion at busy counters and keeps token numbers and next steps clearly shared.
               </p>
             </article>
           </div>
         </div>
       </section>
-      {" "}
+
       <section className="section">
         <div className="wrap">
           <div className="section-head">
-            <span className="eyebrow">
-              {"Service scope"}
-            </span>
-            <h2>
-              {"What is included"}
-            </h2>
+            <span className="eyebrow">Included support</span>
+            <h2>What we arrange</h2>
             <p>
-              {"These are the tasks we can coordinate or assist with when permitted by the hospital, provider and patient's authorisation."}
+              A token does not guarantee a consultation time or doctor availability. The hospital controls issuance and queue order.
             </p>
           </div>
           <ul className="service-detail-list">
-            <li>
-              {"Confirm the hospital's token process and counter location where information is available."}
-            </li>
-            <li>
-              {"Coordinate the required patient details and documents with the authorised family member."}
-            </li>
-            <li>
-              {"Collect or help obtain a token only where the hospital permits an associate to do so."}
-            </li>
-            <li>
-              {"Share token number, counter and next-step information with the patient or family."}
-            </li>
+            <li>Confirm the hospital&apos;s token process and counter location where information is available</li>
+            <li>Coordinate the required patient details and documents with the authorised family member</li>
+            <li>Collect or help obtain a token only where the hospital permits an associate to do so</li>
+            <li>Share token number, counter and next-step information with the patient or family</li>
           </ul>
         </div>
       </section>
-      {" "}
+
       <section className="section white">
         <div className="wrap">
           <div className="section-head">
-            <span className="eyebrow">
-              {"Simple booking process"}
-            </span>
-            <h2>
-              {"How it works"}
-            </h2>
+            <span className="eyebrow">Simple booking process</span>
+            <h2>How it works</h2>
           </div>
           <div className="detail-grid">
             <article className="detail-panel">
-              <span className="detail-number">
-                {"01"}
-              </span>
-              <h3>
-                {"Tell us what you need"}
-              </h3>
-              <p>
-                {"Share the patient requirement, hospital/home location, preferred date and any relevant authorisation."}
-              </p>
+              <span className="detail-number">01</span>
+              <h3>Tell us what you need</h3>
+              <p>Share hospital, department and whether remote or on-site token steps are required.</p>
             </article>
             <article className="detail-panel">
-              <span className="detail-number">
-                {"02"}
-              </span>
-              <h3>
-                {"Confirm scope & charges"}
-              </h3>
-              <p>
-                {"We check coverage, provider/hospital rules, availability and charges. You decide whether to proceed."}
-              </p>
+              <span className="detail-number">02</span>
+              <h3>Confirm scope &amp; charges</h3>
+              <p>We check hospital rules, availability and charges. You approve before proceeding.</p>
             </article>
             <article className="detail-panel">
-              <span className="detail-number">
-                {"03"}
-              </span>
-              <h3>
-                {"Receive the agreed support"}
-              </h3>
-              <p>
-                {"We coordinate the confirmed task and share the agreed handover or status update with the authorised contact."}
-              </p>
+              <span className="detail-number">03</span>
+              <h3>Receive the agreed support</h3>
+              <p>We coordinate the confirmed task and share token details with the authorised contact.</p>
             </article>
           </div>
-          <p className="detail-process">
-            {"Tell us the hospital and department; we check the process; the token task is completed only through permitted official channels."}
-          </p>
         </div>
       </section>
-      {" "}
+
       <section className="section">
         <div className="wrap">
           <div className="section-head">
-            <span className="eyebrow">
-              {"Important to know"}
-            </span>
-            <h2>
-              {"What this service does not include"}
-            </h2>
+            <span className="eyebrow">Important to know</span>
+            <h2>What this service does not include</h2>
             <p>
-              {"A token does not guarantee a consultation time or doctor availability. The hospital controls token issuance, eligibility and queue order. No false identity or proxy use."}
+              No false identity or proxy use. Eligibility, token issuance and queue order remain under hospital control.
             </p>
           </div>
           <article className="detail-panel">
-            <h3>
-              {"Common question"}
-            </h3>
+            <h3>Common question</h3>
             <p>
-              {"Can a token be booked remotely? It depends on the hospital's own system and rules; availability is confirmed before booking."}
+              Can a token be booked remotely? It depends on the hospital&apos;s own system and rules; availability is confirmed before booking.
             </p>
           </article>
           <div className="actions">
-            <a className="btn" href={"/dashboard/?next=book&service=token"}>
-              {"Request Hospital Token Booking"}
+            <a className="btn" href="/dashboard/?next=book&service=token">
+              Request Hospital Token Booking
             </a>
             <a className="btn secondary" href="/services/">
-              {"Compare all services"}
+              Compare all services
             </a>
           </div>
         </div>
