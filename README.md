@@ -199,7 +199,7 @@ Phase 6 server endpoints and mobile/admin screens are merged into `main` (city/h
 Use the primary admin mobile number and password (`ADMIN_PHONE` / `ADMIN_PASSWORD` on the API project), then enter the 6-digit code emailed to `ADMIN_EMAIL`. There is no separate content password. Staff accounts need the **website** permission (or **all**) to edit website content.
 
 ### How website edits are stored
-- The public pages are rendered by the Next.js App Router from JSX components. They fetch `GET /api/content` from the API server (`window.CA_API`, set from `NEXT_PUBLIC_API_URL` or `VITE_API_URL`) to apply edits.
+- The public pages are rendered by the Next.js App Router from JSX components. They fetch `GET /api/content` from the API server (`window.CA_API`, set from `NEXT_PUBLIC_API_URL`) to apply edits.
 - Edits are saved in MongoDB (`SiteContent`), uploaded images in MongoDB (`SiteImage`, served from `/api/uploads/<name>`). Nothing is written to disk, so it works on Vercel. Images are limited to 3 MB (large photos are shrunk in the browser first).
 - Content API: `GET /api/content` (public), `PUT /api/admin/cms/content` and `POST /api/admin/cms/upload` (admin). Code: `server/cms.js`.
 - Public edits appear after the short edge cache (about 20 seconds).
@@ -207,7 +207,7 @@ Use the primary admin mobile number and password (`ADMIN_PHONE` / `ADMIN_PASSWOR
 ### Editing page copy and design
 - Public page components: `web/src/site/pages/*.jsx`; shared Header/Footer: `web/src/site/partials/`. Edit the JSX source directly.\n- Default CMS slides: `web/tools/slides.defaults.json`, slide art: `web/assets/slides/`. `npm run build` generates CMS defaults from JSX using `web/tools/generate-cms-content.mjs`; no HTML page templates or renderer are used.
 - Default slides: `web/tools/slides.defaults.json`, slide art: `web/assets/slides/`.
-- If the API lives on another URL, set `NEXT_PUBLIC_API_URL` (or `VITE_API_URL` for compatibility) in the website's Vercel project.
+- If the API lives on another URL, set `NEXT_PUBLIC_API_URL` in the website's Vercel project.
 
 
 ## Removed mobile patch files
