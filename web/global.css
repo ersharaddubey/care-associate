@@ -5619,6 +5619,30 @@ main .hero.home .hero-assurance a { color: var(--ca-brand); font-weight: 700; }
 
 
 
+/* Header visual treatment, kept with the responsive layout rules. */
+html body[data-public-shell="true"] .sitehead--redesigned {
+  background: rgba(255,255,255,.97);
+  border-bottom: 1px solid #e3eaf2;
+  box-shadow: 0 8px 24px rgba(18,42,68,.055);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+html body[data-public-shell="true"] .sitehead--redesigned .head-cta {
+  background: #1766b5;
+  color: #fff;
+  box-shadow: 0 5px 14px rgba(21,95,168,.16);
+}
+html body[data-public-shell="true"] .sitehead--redesigned .head-cta:hover {
+  background: #0f4c8a;
+  color: #fff;
+}
+html body[data-public-shell="true"] .sitehead--redesigned .head-cta span {
+  font-size: 16px;
+  line-height: 1;
+}
+html body[data-public-shell="true"] .sitehead--redesigned .topnav > a {
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+}
 /* Unified responsive rules for the public website. */
 html body[data-public-shell="true"] { min-width:0; }
 html body[data-public-shell="true"] > .topbar,
