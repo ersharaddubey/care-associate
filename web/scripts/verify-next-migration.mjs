@@ -54,7 +54,7 @@ for (const file of pages) {
 }
 
 // Guard static internal links in public JSX pages and shared navigation against route drift.
-const publicSlugs = new Set(pages.map((file) => file.slice(0, -4)));
+const publicSlugs = new Set(pages.map((file) => file.slice(0, -4)).filter((slug) => slug !== '404'));
 const linkSources = [
   ...pages.map((file) => path.join(pageDir, file)),
   path.join(root, 'src/site/partials/header.jsx'),
