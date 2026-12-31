@@ -14,7 +14,6 @@ export default function PHome() {
           <h1>
             {"Your hospital visit, with a helping hand."}
           </h1>
-          <img className="home-context-image" src="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&q=80&w=1100" alt="Healthcare professional assisting a patient in a hospital" width="1100" height="560" fetchPriority="high" />
           <p className="hero-price">
             {"Token booking ₹500 flat · Queue assistance ₹1,500 / 8 hours + ₹250 per extra hour · Other services from ₹500"}
           </p>
@@ -40,7 +39,8 @@ export default function PHome() {
             {" first."}
           </p>
         </div>
-          <aside className="visit-card" aria-label="Example of a booked visit">
+          <aside className="visit-card home-visual-card" aria-label="Example of a booked visit">
+            <img className="home-hero-photo" src="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&q=80&w=1100" alt="Healthcare professional assisting a patient in a hospital" width="1100" height="560" fetchPriority="high" />
             <p className="visit-meta"><span>{"Queue assistance"}</span><span>{"Example"}</span></p>
             <p className="visit-fee">{"₹1,500"}<small>{" for 8 hours"}</small></p>
             <ol>
