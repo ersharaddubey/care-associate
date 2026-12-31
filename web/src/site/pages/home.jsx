@@ -66,6 +66,7 @@ export default function PHome() {
           </div>
           <div className="grid2">
             <article className="detail-panel">
+              <img className="panel-img" src="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&q=70&w=700" alt="Hospital staff at work" width="700" height="360" loading="lazy" />
               <h3>
                 {"Hospital assistance"}
               </h3>
@@ -77,6 +78,7 @@ export default function PHome() {
               </a>
             </article>
             <article className="detail-panel">
+              <img className="panel-img" src="https://images.unsplash.com/photo-1765896387387-0538bc9f997e?auto=format&fit=crop&q=70&w=700" alt="Caregiver supporting a patient" width="700" height="360" loading="lazy" />
               <h3>
                 {"Home & recovery support"}
               </h3>
@@ -221,18 +223,22 @@ export default function PHome() {
           </div>
           <div className="svc-grid grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-5">
             <article className="detail-panel">
+              <img className="panel-img" src="https://images.unsplash.com/photo-1762955911431-4c44c7c3f408?auto=format&fit=crop&q=70&w=700" alt="Older adult with a companion" width="700" height="360" loading="lazy" />
               <h3>{"Family lives in another city"}</h3>
               <p>{"Book help for a parent or relative, with their permission, and give a contact for updates and handover."}</p>
             </article>
             <article className="detail-panel">
+              <img className="panel-img" src="https://images.unsplash.com/photo-1631815590058-860e4f83c1e8?auto=format&fit=crop&q=70&w=700" alt="Healthcare coordination" width="700" height="360" loading="lazy" />
               <h3>{"One person, many counters"}</h3>
               <p>{"An associate can wait in a queue or collect reports while you stay with the patient."}</p>
             </article>
             <article className="detail-panel">
+              <img className="panel-img" src="https://images.unsplash.com/photo-1543333995-a78aea2eee50?auto=format&fit=crop&q=70&w=700" alt="Planned ride home after discharge" width="700" height="360" loading="lazy" />
               <h3>{"Coming home after discharge"}</h3>
               <p>{"Plan the ride, home setup, meals and follow-up reminders before discharge day."}</p>
             </article>
             <article className="detail-panel">
+              <img className="panel-img" src="https://images.unsplash.com/photo-1773227059334-38d10a9075f2?auto=format&fit=crop&q=70&w=700" alt="Caregiver helping an elderly person" width="700" height="360" loading="lazy" />
               <h3>{"Elderly visiting alone"}</h3>
               <p>{"A companion helps them move between departments. Medical care stays with hospital staff."}</p>
             </article>
@@ -290,18 +296,6 @@ export default function PHome() {
             <a className="btn" href="/dashboard/?next=book">{"Book assistance"}</a>
             <a className="btn secondary" href="/safety/">{"Safety standards"}</a>
             <a className="btn secondary" href="/contact/">{"Contact us"}</a>
-          </div>
-        </div>
-      </section>
-      {" "}
-      <section className="section compact">
-        <div className="wrap">
-          <div className="section-head">
-            <h2>{"Need help at a hospital?"}</h2>
-            <p>{"Request assistance online or call the team. For a life-threatening emergency, call 112 first."}</p>
-          </div>
-          <div className="actions">
-            <a className="btn" href="/dashboard/?next=book">{"Book assistance"}</a>
             <a className="btn secondary" href="tel:+918922096699">{"Call +91 89220 96699"}</a>
           </div>
         </div>
