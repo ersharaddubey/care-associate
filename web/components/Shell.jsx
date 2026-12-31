@@ -1,8 +1,7 @@
 import '../global.css';
 import '../glass.css';
 import '../src/admin-sidebar-match.css';
-import '../src/dashboard.css';
-import '../src/design-system.css';
+import '../src/workspace.css';
 import Header from '../src/site/partials/header.jsx';
 import Footer from '../src/site/partials/footer.jsx';
 import Icons from '../src/site/partials/icons.jsx';
