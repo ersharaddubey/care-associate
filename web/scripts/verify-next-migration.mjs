@@ -88,9 +88,15 @@ assert.match(globalStyles, /@media \(max-width:620px\)/, 'Footer must use a sing
 assert.match(globalStyles, /grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/, 'Footer must use minmax-safe desktop columns');
 assert.match(globalStyles, /@media \(max-width:1180px\)/, 'Responsive navigation must define tablet layout rules');
 assert.doesNotMatch(globalStyles, /navlinks|topnav-services|nav-more|\.menu\b/, 'Obsolete dropdown and legacy navigation selectors must be removed');
-assert.match(globalStyles, /\.sitehead--redesigned \.topnav\s*\{[^}]*display:grid/s, 'Responsive navigation must keep all links visible in a grid');
-assert.match(globalStyles, /grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/, 'Tablet navigation must use a five-column grid');
-assert.match(globalStyles, /grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/, 'Mobile navigation must use a two-column grid');
+assert.match(globalStyles, /\.sitehead--redesigned \.topnav\s*\{[^}]*display:flex/s, 'Desktop navigation must remain inline');
+assert.match(globalStyles, /\.sitehead--redesigned \.topnav\s*\{[^}]*position:fixed/s, 'Mobile navigation must use a fixed drawer');
+assert.match(globalStyles, /\.sitehead--redesigned \.topnav\.open/, 'Mobile drawer must expose an open state');
+assert.match(globalStyles, /\.navtoggle\s*\{[^}]*display:none/s, 'Drawer toggle must be hidden on desktop');
+assert.match(globalStyles, /body\[data-public-shell="true"\]\.nav-open/, 'Open drawer must lock page scrolling');
+const publicHeader = fs.readFileSync(path.join(root, 'src/site/partials/header.jsx'), 'utf8');
+assert.match(publicHeader, /className="navtoggle"[^>]*aria-controls="primary-nav"/, 'Drawer toggle must control the navigation panel');
+assert.match(publicHeader, /id="primary-nav"/, 'Navigation panel must have a stable id');
+assert.match(publicHeader, /className="sm-close"/, 'Navigation drawer must have a close control');
 assert.doesNotMatch(globalStyles, /mobile-menu/, 'Dropdown navigation CSS must be removed');
 assert.match(fs.readFileSync(path.join(root, 'app/(app)/layout.jsx'), 'utf8'), /import ['"]\.\.\/\.\.\/global\.css['"]/, 'Workspace layout must load the single global stylesheet');
 assert.doesNotMatch(fs.readFileSync(path.join(root, 'components/Workspace.jsx'), 'utf8'), /\.css['"]/, 'Workspace components must not import separate stylesheets');
