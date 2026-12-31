@@ -370,7 +370,63 @@ export default function PServices() {
         </div>
       </section>
 
-      <section className="section">
+      
+      <section className="section white" id="professional-healthcare">
+        <div className="wrap">
+          <div className="section-head">
+            <span className="eyebrow">Qualified healthcare partners</span>
+            <h2>Professional home healthcare</h2>
+            <p>Request nursing, doctor visits, diagnostics, vaccination and rehabilitation through appropriately qualified and authorised healthcare partners. Provider credentials and availability are confirmed before any service is accepted.</p>
+          </div>
+          {[
+            { title: 'Home nursing & clinical care', items: [
+              ['Home Nursing Visit','Qualified nurse visits for clinician-directed care plans.','home-nursing'],
+              ['Post-Surgery Nursing Care','Qualified nursing support after surgery, based on the treating clinician’s instructions.','post-surgery-nursing'],
+              ['Wound Dressing at Home','Wound assessment and dressing by an appropriately qualified professional.','wound-dressing'],
+              ['Injection at Home','Prescribed injections administered by an appropriately qualified professional.','injection-at-home'],
+              ['Catheter Care at Home','Catheter-related care by a qualified professional, as clinically directed.','catheter-care'],
+              ['Vital Signs Monitoring','Blood pressure, pulse, temperature and other observations by trained staff.','vitals-monitoring'],
+            ]},
+            { title: 'Doctor & consultation services', items: [
+              ['Doctor Home Visit','Request a home consultation from a verified registered medical practitioner.','doctor-home-visit'],
+              ['Specialist Home Visit','Coordinate a home visit with an appropriate medical specialist.','specialist-home-visit'],
+              ['Video Consultation Coordination','Arrange a teleconsultation with a verified healthcare professional.','video-consult'],
+              ['Follow-up Consultation Booking','Arrange a follow-up consultation with the treating clinic or doctor.','followup-consult'],
+            ]},
+            { title: 'Home diagnostics', items: [
+              ['ECG at Home','Home ECG appointment with a qualified technician and authorised diagnostic partner.','ecg-home'],
+              ['Home Health Checkup','Book a home health checkup through an authorised diagnostic provider.','home-health-checkup'],
+              ['Diagnostic Test Packages','Coordinate clinician-recommended diagnostic packages through partner labs.','diagnostic-packages'],
+            ]},
+            { title: 'Vaccination services', items: [
+              ['Home Vaccination','Arrange vaccination at home through an authorised provider, subject to eligibility and availability.','home-vaccination'],
+              ['Senior Citizen Vaccination','Coordinate age-appropriate vaccination through an authorised provider.','senior-vaccination'],
+              ['Child Vaccination Coordination','Coordinate child vaccination appointments with an authorised provider and documented schedule.','child-vaccination'],
+            ]},
+            { title: 'Rehabilitation & therapy', items: [
+              ['Occupational Therapy at Home','Home occupational therapy sessions with a qualified therapist.','occupational-therapy'],
+              ['Speech Therapy at Home','Home speech and language therapy sessions with a qualified therapist.','speech-therapy'],
+              ['Post-Stroke Rehabilitation','Coordinate rehabilitation sessions with appropriately qualified professionals.','stroke-rehab'],
+              ['Mobility Rehabilitation','Home mobility and functional rehabilitation with a qualified professional.','mobility-rehab'],
+            ]},
+          ].map((group) => (
+            <div className="mt-8" key={group.title}>
+              <div className="section-head"><h3>{group.title}</h3></div>
+              <div className="svc-grid grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-5">
+                {group.items.map(([name, description, service]) => (
+                  <article className="svc-card flex flex-col justify-between gap-4 p-5" key={service}>
+                    <div><h3>{name}</h3><p>{description}</p></div>
+                    <a className="btn" href={`/dashboard/?next=book&service=${service}`}>Request availability</a>
+                  </article>
+                ))}
+              </div>
+            </div>
+          ))}
+          <p className="appnotice mt-8">Clinical services are coordinated only with verified, appropriately qualified professionals and authorised partners. Care Associate does not diagnose, prescribe or replace emergency care. Provider availability and any additional clinical charges must be confirmed before service delivery.</p>
+        </div>
+      </section>
+
+<section className="section">
         <div className="wrap">
           <div className="section-head">
             <span className="eyebrow">Not sure what to choose?</span>
