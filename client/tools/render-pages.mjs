@@ -76,7 +76,7 @@ const SERVICE_LIST = [
   ['Hospital-to-Home Transfer Assistance', 'Coordinate a planned ride, luggage and a non-clinical escort from hospital discharge to home.'],
   ['Post-Hospital Home Preparation', 'Basic room and bed setup, housekeeping and essential-grocery preparation before the patient returns home.'],
   ['Family Attendant Relief Shift', 'A verified non-clinical companion temporarily relieves a family member during an agreed shift.'],
-  ['Patient Meal & Tiffin Subscription', 'Coordinate meal delivery that follows the patient\\'s instructions from their treating clinician or dietitian.'],
+  ['Patient Meal & Tiffin Subscription', 'Coordinate meal delivery that follows the patient\'s instructions from their treating clinician or dietitian.'],
   ['Laundry & Essentials Pickup', 'Pickup and return laundry, toiletries and other permitted personal essentials.'],
   ['Medical Equipment Rental Coordination', 'Coordinate rental and delivery of mobility or recovery equipment through an appropriate supplier.'],
   ['Home Diagnostic Booking', 'Book home sample collection with an authorised diagnostic laboratory; sample collection is performed by qualified lab staff.'],
@@ -84,7 +84,7 @@ const SERVICE_LIST = [
   ['Medical Document Digitisation', 'Scan and organise patient-authorised reports, prescriptions and discharge documents securely.'],
   ['Follow-up Reminder & Coordination', 'Appointment and test reminders, report-ready follow-up and family coordination; no medical advice.'],
   ['Prescription Refill Coordination', 'Coordinate repeat orders with a licensed pharmacy against a valid prescription; no prescribing or substitution.'],
-  ['Home Physiotherapy Booking', 'Arrange sessions with a registered/qualified physiotherapist according to the treating clinician\\'s plan.'],
+  ['Home Physiotherapy Booking', 'Arrange sessions with a registered/qualified physiotherapist according to the treating clinician\'s plan.'],
   ['Outstation Patient Travel Assistance', 'Coordinate planned station or airport pickup, local travel and accommodation logistics.'],
   ['Blood Bank Availability Coordination', 'Help families contact authorised blood banks and donation centres; no blood sale or donor medical screening.'],
 ];
