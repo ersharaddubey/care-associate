@@ -42,7 +42,7 @@ const { ADMIN_PERMISSIONS, templateList, resolvePermissions } = optionalRequire(
 });
 const { acceptChecks } = optionalRequire('./eligibility', { acceptChecks: unavailable('The eligibility checklist') });
 const { adminPasswordIsStrong, adminOtpEmail, startAdminOtp, verifyAdminOtp } = require('./adminAuth');
-const { calculatePrice, calculateTokenPrice, minPayable, CONFIG: PRICING } = require('./pricing');
+const { calculatePrice, calculateTokenPrice, calculateBookingPrice, minPayable, CONFIG: PRICING } = require('./pricing');
 const { createCashfreeOrder, fetchCashfreeOrder, verifyWebhookSignature } = require('./cashfree');
 const { notifyBooking, notifyUser, sendPushToUser, registerPushToken, removePushToken, firebaseConfigured, isFcmToken, isExpoToken } = require('./notifications');
 const { uploadAadhaar, uploadPrivateDocument, deleteAadhaar, deletePrivateDocument, downloadAadhaar } = require('./cloudinary');
@@ -195,7 +195,7 @@ app.use((err, req, res, next) => {
 // Aadhaar files are stored as authenticated Cloudinary assets; never expose public delivery URLs.
 const imgType = (b) => (b[0] === 0xff && b[1] === 0xd8 ? 'image/jpeg' : b[0] === 0x89 && b[1] === 0x50 ? 'image/png' : null);
 const UPI_RE = /^[a-zA-Z0-9.\-_]{2,256}@[a-zA-Z]{2,64}$/;
-const SERVICES = new Set(['queue', 'report', 'accompany', 'medicine', 'admission', 'insurance', 'other']);
+const SERVICES = new Set(["queue","token","report","accompany","appointment","registration","diagnostics","medicine","pharmacy","admission","insurance","billing","records","attendant","food","transport","wheelchair","discharge","other","bedside","home-shift","home-setup","relief","tiffin","laundry","equipment","home-diagnostics","elder-companion","digitization","followup","refill","physio","travel","donor"]);
 const MAX_BOOKING_HOURS = 240;
 const cleanText = (value, max) => String(value || '').trim().slice(0, max);
 
@@ -703,13 +703,14 @@ app.patch('/api/admin/callback-requests/:id', auth('admin'), wrap(async(req,res)
 }));
 
 // ---------- Price + availability ----------
+// Queue Assistance shift lengths and prices are enforced in pricing.js at estimate and checkout.
 // Public rate card so every screen shows the same numbers the checkout will charge.
-app.get('/api/pricing', (req, res) => res.json({ dayRate: PRICING.dayRate, nightRate: PRICING.nightRate, tokenBase: PRICING.tokenBase, dayStartHour: PRICING.dayStartHour, nightStartHour: PRICING.nightStartHour, pickupDropFee: 500 }));
+app.get('/api/pricing', (req, res) => res.json({ ...PRICING }));
 
 app.post('/api/price', wrap(async (req, res) => {
-  const base=req.body.bookingType === 'token' ? calculateTokenPrice() : calculatePrice(req.body.startTime, req.body.endTime);
-  const pickupDropFee=req.body.pickupDrop===true?500:0;
-  res.json({...base,pickupDropFee,totalWithAddons:Number(base.total||0)+pickupDropFee});
+  const bookingType=req.body.bookingType==='token'?'token':'hourly';
+  const price=calculateBookingPrice(req.body.service||'other',bookingType,req.body.startTime,req.body.endTime,req.body.pickupDrop===true);
+  res.json({...price,pickupDropFee:Number(price.pickupDropFee||0),totalWithAddons:Number(price.total||0)});
 }));
 
 app.get('/api/availability', wrap(async (req, res) => {
@@ -747,13 +748,16 @@ app.post('/api/bookings/create-payment', auth('patient'), wrap(async (req, res) 
   if(req.body.familyProfileId&&!familyProfile)throw new Error('Selected family profile was not found');
   if(req.body.familyProfileId&&req.body.familyConsent!==true)throw new Error('Confirm permission to book for this family member');
   if(!SERVICES.has(service)||!hospital||!city)throw new Error('Choose a valid service, hospital and city');
-  if(bookingType==='token'&&service!=='queue')throw new Error('Token-only booking is available for Queue / token assistance');
+  if(bookingType==='token'&&service!=='token')throw new Error('Token booking must be selected as a separate service');
+  if(service==='token'&&bookingType!=='token')throw new Error('Token booking is a flat ₹500 booking, not an hourly service');
+  if(service==='queue'&&bookingType!=='hourly')throw new Error('Queue assistance must use a scheduled shift. Choose Token booking for a flat-fee token request');
   const start=new Date(req.body.startTime);
   if(Number.isNaN(start.getTime()))throw new Error('Invalid date or time');
   const [validatedStart]=parseRange(start.toISOString(),new Date(start.getTime()+3600000).toISOString());
   const end=bookingType==='token'?new Date(validatedStart.getTime()+3600000):new Date(req.body.endTime);
   if(bookingType==='hourly')parseRange(validatedStart,end);
-  const price=bookingType==='token'?calculateTokenPrice():calculatePrice(validatedStart,end);
+  const pickupDrop=req.body.pickupDrop===true;
+  const price=calculateBookingPrice(service,bookingType,validatedStart,end,pickupDrop);
   // An account saved without a mobile number must add one with its next booking.
   if(!req.user.phone){
     const contactPhone=cleanText(req.body.contactPhone,20), digits=contactPhone.replace(/\D/g,'');
@@ -767,12 +771,10 @@ app.post('/api/bookings/create-payment', auth('patient'), wrap(async (req, res) 
   const chosen=helperId?free.find(u=>String(u._id)===String(helperId)):free[0];
   if(helperId&&!chosen)throw new Error('This Care Associate is not free at that time');
 
-  const pickupDrop=req.body.pickupDrop===true, pickupDropFee=pickupDrop?500:0;
-  if(pickupDrop&&bookingType==='token')throw new Error('Pickup & drop needs an hourly booking (minimum 2 hours)');
-  if(pickupDrop&&price.totalHours<2)throw new Error('Pickup & drop includes a minimum of 2 hours of assistance');
+  const pickupDropFee=Number(price.pickupDropFee||0);
   const payableFloor=minPayable(price.total);
   let payable=price.total, referralRewardUsed=0;
-  if(bookingType==='hourly'&&req.body.useReferralReward===true){
+  if(bookingType==='hourly'&&!pickupDrop&&req.body.useReferralReward===true){
     const freshPatient=await User.findById(req.user._id).select('referralRewardBalance');
     referralRewardUsed=Math.min(Math.max(0,payable-payableFloor),Number(freshPatient?.referralRewardBalance||0));
     if(referralRewardUsed>0){
@@ -783,23 +785,22 @@ app.post('/api/bookings/create-payment', auth('patient'), wrap(async (req, res) 
   }
 
   try{
-    // The pickup/drop add-on is a fixed service fee and is not discounted by rewards.
-    payable+=pickupDropFee;
+    // Pickup/drop is a single fixed total; other services use the calculated hourly total.
     const booking=await Booking.create({
       patient:req.user._id,idempotencyKey,service,bookingType,pickupDrop,pickupDropFee,hospital,city,details,
       patientProfile:familyProfile?{name:familyProfile.name,relation:familyProfile.relation,phone:familyProfile.phone,age:familyProfile.age,notes:familyProfile.notes}:undefined,
       familyConsentAt:familyProfile?new Date():undefined,startTime:validatedStart,endTime:end,
       hours:bookingType==='token'?0:price.totalHours,amount:payable,
-      discountAmount:Math.max(0,price.total-(payable-pickupDropFee)),
+      discountAmount:referralRewardUsed,
       referralRewardUsed,referralRewardReserved:referralRewardUsed>0,
       helper:chosen?chosen._id:undefined,status:'awaiting_payment',paymentStatus:'pending',
-      amount:payable,paymentAmount:payable,paymentCurrency:'INR',baseAmount:price.total+pickupDropFee,
+      amount:payable,paymentAmount:payable,paymentCurrency:'INR',baseAmount:price.total,
     });
     try{
       const orderId=`ca_${booking._id}`;
       const order=await createCashfreeOrder({orderId,amount:payable,customerId:req.user._id,customerPhone:req.user.phone});
       booking.cashfreeOrderId=order.order_id||orderId;booking.paymentSessionId=order.payment_session_id;await booking.save();
-      res.json({bookingId:booking._id,orderId:booking.cashfreeOrderId,paymentSessionId:order.payment_session_id,environment:order.environment,amount:payable,currency:'INR',baseAmount:price.total,pickupDropFee,totalWithAddons:price.total+pickupDropFee,referralRewardUsed});
+      res.json({bookingId:booking._id,orderId:booking.cashfreeOrderId,paymentSessionId:order.payment_session_id,environment:order.environment,amount:payable,currency:'INR',baseAmount:price.total,pickupDropFee,totalWithAddons:price.total,referralRewardUsed});
     }catch(error){await Booking.deleteOne({_id:booking._id,paymentStatus:'pending'});throw error;}
   }catch(error){
     if(referralRewardUsed>0)await User.updateOne({_id:req.user._id},{$inc:{referralRewardBalance:referralRewardUsed}});

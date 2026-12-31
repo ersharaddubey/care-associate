@@ -490,3 +490,10 @@ html.is-admin .sitefoot{margin-top:34px}
 .appshell.guest .app-main .kyc-box p{margin:0 0 10px;color:var(--muted);font-size:12px;line-height:1.5}
 .appshell.guest .app-main .kyc-box .feature-field{display:block;margin:0 0 10px;color:var(--navy);font-size:12px;font-weight:800}
 .appshell.guest .app-main .kyc-box .feature-field input{margin-top:6px}
+
+/* Cream theme, matching the public side menu */
+.appshell > aside.sidebar{background:#f8f0e7 !important;border-right:1px solid #e6d9cc !important;color:#211e1b !important}
+.appshell > aside.sidebar :is(.side-user span,.nav,.side-foot button){color:#211e1b !important;-webkit-text-fill-color:#211e1b !important}
+.appshell > aside.sidebar :is(.side-user small,.side-label,.health){color:#6d655e !important;-webkit-text-fill-color:#6d655e !important}
+.appshell > aside.sidebar .nav{background:#fbf5ee !important;border-radius:14px !important;margin-bottom:7px;box-shadow:0 3px 7px rgba(80,55,35,.16)}
+.appshell > aside.sidebar .nav:is(.active,:hover){background:#2b2724 !important;color:#fff !important;-webkit-text-fill-color:#fff !important}
