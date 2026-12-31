@@ -1,171 +1,131 @@
 export default function PWheelchairPorterCoordination() {
   return (
     <>
-      <ca-comment data-v={"title: Wheelchair &amp; Porter Coordination | Care Associate"} />
-      {" "}
+      <ca-comment data-v={"title: Wheelchair & Porter Coordination | Care Associate"} />
       <ca-comment data-v={"description: For visitors who need help locating hospital wheelchair or porter services. Learn what's included, the benefits and how to request help."} />
-      {" "}
-      <section className="hero home">
-        <div className="wrap hero-solo">
-          <span className="eyebrow">
-            {"Hospital assistance"}
-          </span>
-          <h1>
-            {"Wheelchair & Porter Coordination"}
-          </h1>
-          <p>
-            {"For visitors who need help locating hospital wheelchair or porter services."}
-          </p>
-          <div className="actions">
-            <a className="btn" href={"/dashboard/?next=book&service=wheelchair"}>
-              {"Request this service"}
-            </a>
-            <a className="btn secondary" href="/contact/">
-              {"Ask our team"}
-            </a>
+
+      <section className="hero home svc-hero">
+        <div className="wrap grid grid-cols-1 min-[761px]:grid-cols-[1.1fr_1fr] gap-10 items-center">
+          <div>
+            <span className="eyebrow">Hospital assistance</span>
+            <h1>Wheelchair &amp; Porter Coordination</h1>
+            <p>
+              For visitors who need help locating hospital wheelchair or porter services on campus.
+            </p>
+            <div className="actions">
+              <a className="btn" href="/dashboard/?next=book&service=wheelchair">
+                Request this service
+              </a>
+              <a className="btn secondary" href="/contact/">
+                Ask our team
+              </a>
+            </div>
+            <p className="hero-assurance">
+              We confirm hospital request points, availability and official charges before booking.
+            </p>
           </div>
-          <p className="hero-assurance">
-            {"We confirm hospital rules, authorisation, availability and charges before accepting a booking."}
-          </p>
+          <img
+            className="w-full h-auto aspect-4/3 object-cover rounded-2xl shadow-sm"
+            src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&q=80&w=900"
+            alt="Hospital corridor where wheelchair and porter assistance is coordinated for visitors"
+            width="900"
+            height="675"
+            loading="eager"
+          />
         </div>
       </section>
-      {" "}
+
       <section className="section white">
         <div className="wrap">
           <div className="section-head">
-            <span className="eyebrow">
-              {"What this means"}
-            </span>
-            <h2>
-              {"How this service helps"}
-            </h2>
+            <span className="eyebrow">Who needs this?</span>
+            <h2>Is this service right for your situation?</h2>
             <p>
-              {"Makes arrival and movement around a large hospital easier to organise. Associates do not lift or transfer patients."}
+              Patients and families who need help finding the official wheelchair desk or porter request point inside a large hospital campus.
             </p>
           </div>
           <div className="detail-grid">
             <article className="detail-panel">
-              <h3>
-                {"Who it is for"}
-              </h3>
+              <h3>What you can expect</h3>
               <p>
-                {"For visitors who need help locating hospital wheelchair or porter services."}
+                Help locating the hospital&apos;s own wheelchair or porter service and coordinating the request at the official point.
               </p>
             </article>
             <article className="detail-panel">
-              <h3>
-                {"What is included"}
-              </h3>
+              <h3>Why families use it</h3>
               <p>
-                {"Locate the hospital request point; confirm availability and official charges; coordinate the request and pickup point; help navigate the campus where appropriate."}
+                Saves time navigating unfamiliar campuses when mobility support is needed between counters or buildings.
               </p>
             </article>
           </div>
         </div>
       </section>
-      {" "}
+
       <section className="section">
         <div className="wrap">
           <div className="section-head">
-            <span className="eyebrow">
-              {"Scope of support"}
-            </span>
-            <h2>
-              {"What the associate can help with"}
-            </h2>
+            <span className="eyebrow">Included support</span>
+            <h2>What we arrange</h2>
+            <p>
+              Wheelchairs and porters are provided by the hospital or its authorised vendor; we help you reach them.
+            </p>
           </div>
           <ul className="service-detail-list">
-            <li>
-              {"Locate the hospital request point"}
-            </li>
-            <li>
-              {"confirm availability and official charges"}
-            </li>
-            <li>
-              {"coordinate the request and pickup point"}
-            </li>
-            <li>
-              {"help navigate the campus where appropriate."}
-            </li>
+            <li>Locate the hospital request point</li>
+            <li>Confirm availability and official charges</li>
+            <li>Coordinate the request and pickup point</li>
+            <li>Help navigate the campus where appropriate</li>
           </ul>
         </div>
       </section>
-      {" "}
+
       <section className="section white">
         <div className="wrap">
           <div className="section-head">
-            <span className="eyebrow">
-              {"Booking process"}
-            </span>
-            <h2>
-              {"Three steps"}
-            </h2>
+            <span className="eyebrow">Simple booking process</span>
+            <h2>How it works</h2>
           </div>
           <div className="detail-grid">
             <article className="detail-panel">
-              <span className="detail-number">
-                {"01"}
-              </span>
-              <h3>
-                {"Share the task"}
-              </h3>
-              <p>
-                {"Tell us the hospital, department, patient requirement and preferred time."}
-              </p>
+              <span className="detail-number">01</span>
+              <h3>Tell us what you need</h3>
+              <p>Share hospital, entry point and mobility needs for the visit.</p>
             </article>
             <article className="detail-panel">
-              <span className="detail-number">
-                {"02"}
-              </span>
-              <h3>
-                {"Confirm rules and charges"}
-              </h3>
-              <p>
-                {"We check hospital policy, patient authorisation, coverage and applicable fees before you proceed."}
-              </p>
+              <span className="detail-number">02</span>
+              <h3>Confirm scope &amp; charges</h3>
+              <p>We check request-point rules, availability and official charges. You approve before proceeding.</p>
             </article>
             <article className="detail-panel">
-              <span className="detail-number">
-                {"03"}
-              </span>
-              <h3>
-                {"Get an update"}
-              </h3>
-              <p>
-                {"The associate completes the agreed administrative task and shares the handover/status with the authorised contact."}
-              </p>
+              <span className="detail-number">03</span>
+              <h3>Receive the agreed support</h3>
+              <p>We coordinate the request and share status with the authorised contact.</p>
             </article>
           </div>
         </div>
       </section>
-      {" "}
+
       <section className="section">
         <div className="wrap">
           <div className="section-head">
-            <span className="eyebrow">
-              {"Important limits"}
-            </span>
-            <h2>
-              {"What is not included"}
-            </h2>
+            <span className="eyebrow">Important to know</span>
+            <h2>What this service does not include</h2>
             <p>
-              {" Associates do not lift or transfer patients"}
+              Associates do not provide clinical lifting, medical transfer or emergency evacuation. Hospital equipment and staff remain under hospital control.
             </p>
           </div>
           <article className="detail-panel">
-            <h3>
-              {"Frequently asked"}
-            </h3>
+            <h3>Common question</h3>
             <p>
-              {"Can the associate lift a patient into a wheelchair? No. Request trained hospital staff."}
+              Do you supply your own wheelchairs? No. We help you access the hospital&apos;s official wheelchair or porter service.
             </p>
           </article>
           <div className="actions">
-            <a className="btn" href={"/dashboard/?next=book&service=wheelchair"}>
-              {"Request Wheelchair & Porter Coordination"}
+            <a className="btn" href="/dashboard/?next=book&service=wheelchair">
+              Request Wheelchair &amp; Porter Coordination
             </a>
             <a className="btn secondary" href="/services/">
-              {"See all services"}
+              Compare all services
             </a>
           </div>
         </div>
