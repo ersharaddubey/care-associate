@@ -285,14 +285,14 @@ ul, ol { margin: 0; padding: 0; }
 a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible { border-radius: 6px; }
 
 /* ---------- 3. Layout ---------- */
-.wrap { }
+
 main { display: block; min-height: 55vh; }
 .section { padding: var(--section-y) 0; }
 
 .eyebrow { display: inline-block; }
 .section-head, .intro { margin-bottom: 44px; }
 .section-head p, .intro p { margin: 14px 0 0; }
-.section-head.center, .intro.center { }
+
 
 .grid2, .grid3 { display: grid; gap: 22px; }
 
@@ -326,7 +326,7 @@ main { display: block; min-height: 55vh; }
 .actions { display: flex; flex-wrap: wrap; }
 
 /* ---------- 5. Top bar + header ---------- */
-.topbar { }
+
 .topbar .wrap { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
 .topbar span, .topbar a { display: inline-flex; align-items: center; gap: 8px; }
 .topbar a { text-decoration: none; color: #fff; font-weight: 600; }
@@ -372,7 +372,7 @@ main { display: block; min-height: 55vh; }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 64px; align-items: center; }
 .hero:not(.home) h1 { font-size: clamp(2.2rem, 4.2vw, 3.3rem); }
 .hero.home { padding: 88px 0 80px; }
-.hero.home h1 { }
+
 
 .hero-art { position: relative; min-height: 320px; border: 1px solid var(--line); display: grid; place-items: center; overflow: hidden; }
 .hero-art::before, .hero-art::after { content: ""; position: absolute; border-radius: 50%; border: 1px solid rgba(23, 105, 170, .16); width: 300px; height: 300px; }
@@ -460,7 +460,7 @@ a.tile { text-decoration: none; color: inherit; }
 .faq h2 { margin: 0 0 22px; font-size: clamp(1.6rem, 2.6vw, 2.1rem); }
 .faq h2:not(:first-child) { margin-top: 56px; }
 details { background: #fff; border: 1px solid var(--line); margin: 0 0 12px; transition: border-color .2s; }
-details[open] {}
+
 summary { position: relative; list-style: none; cursor: pointer; padding: 18px 56px 18px 22px; color: var(--navy); }
 summary::-webkit-details-marker { display: none; }
 summary::after { content: ""; position: absolute; right: 22px; top: 50%; width: 9px; height: 9px; margin-top: -7px; border-right: 2px solid var(--blue); border-bottom: 2px solid var(--blue); transform: rotate(45deg); transition: transform .2s; }
@@ -516,7 +516,7 @@ a.contact-card:hover { border-color: #bcd3e4; }
   .topbar .wrap { justify-content: center; }
 }
 @media (max-width: 620px) {
-  :root { }
+  
   .topbar-right { gap: 14px; font-size: 12px; }
   .topbar-right { justify-content: center; width: 100%; }
   .topbar-ambulance { font-size: 12px; }
@@ -568,7 +568,7 @@ a.contact-card:hover { border-color: #bcd3e4; }
 .hero-assurance,.callback-note{color:var(--muted);font-size:.92rem;margin-top:14px}.hero-assurance{font-weight:650}.hospital-finder{max-width:760px;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-sm)}.hospital-finder label,.callback-form label{display:block;margin:0 0 7px;color:var(--navy);font-weight:750}.hospital-search-row{flex-wrap:wrap}.hospital-search-row input,.callback-form input{min-width:0;flex:1;padding:14px 15px;border:1px solid #b8cbd8;border-radius:11px;font:inherit;color:var(--ink);background:#fff}#hospitalResults{font-weight:600}.callback-form{display:grid;gap:8px;padding:22px;background:#fff;border:1px solid var(--line);}.callback-form .btn{min-height:48px;margin-top:8px}@media(max-width:700px){.hospital-search-row{display:grid}.hospital-search-row .btn{width:100%}}
 
 /* Larger controls and explicit consent layout for accessibility */
-.btn{}
+
 button:not(.filter-btn):not(.slider-btn):not(.slider-pause){min-height:44px}
 .consent-row{display:flex;align-items:flex-start;gap:10px;padding:14px;border:1px solid var(--line);border-radius:12px;background:#f5f9fb;color:var(--ink);font-size:14px;line-height:1.55}
 .consent-row input[type=checkbox]{width:20px;height:20px;min-width:20px;margin:2px 0 0;accent-color:var(--teal)}
@@ -599,10 +599,10 @@ button:not(.filter-btn):not(.slider-btn):not(.slider-pause){min-height:44px}
 :where(.site-main,.page-main,main) :is(.tile,.step-card,.feature-card,.contact-card,.faq-item){will-change:transform}
 :where(.site-main,.page-main,main) :is(.tile,.step-card,.feature-card,.contact-card){transform:translateY(0);}
 :where(.site-main,.page-main,main) :is(.tile,.step-card,.feature-card,.contact-card):hover{border-color:#b8d0df}
-:where(.site-main,.page-main,main) .btn{}
-:where(.site-main,.page-main,main) .btn:hover{}
+
+
 :where(.site-main,.page-main,main) a:not(.btn){transition:color .2s ease}
-.motion-ready .motion-item{}
+
 .motion-ready .motion-item.is-visible{opacity:1;transform:translateY(0)}
 .motion-ready .motion-item:nth-child(3n){transition-delay:90ms}
 .motion-ready .motion-item:nth-child(3n+2){transition-delay:45ms}
@@ -710,19 +710,19 @@ button:not(.filter-btn):not(.slider-btn):not(.slider-pause){min-height:44px}
 }
 h1,h2,h3,h4{color:var(--navy);}
 p{color:inherit}
-.section{}
-.eyebrow{}
-.section-head p,.intro p{}
+
+
+
 .logo{gap:12px;}
-.btn{}
+
 .btn:hover{background:linear-gradient(135deg,#ad492c,#8e351f);border-color:#8e351f}
 .btn.secondary,.btn.o{color:#176b70;border:1px solid #c9dcdd;box-shadow:0 2px 7px rgba(16,43,70,.035)}
 .btn.secondary:hover,.btn.o:hover{background:#edf6f5;color:#10545f;border-color:#8ebcba;box-shadow:0 7px 16px rgba(16,43,70,.07)}
 .btn.light{background:#fff;color:#102b46;border-color:#fff}
 .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
-.hero.home{}
+
 .hero h1{max-width:13em;line-height:1.02;letter-spacing:-.045em}
-.hero p{}
+
 .ticket{border-radius:26px;padding:32px}
 .safety ul, .faq details{
  border:1px solid #e1e9ed;border-radius:18px;box-shadow:0 5px 18px rgba(16,43,70,.04)
@@ -741,7 +741,7 @@ input,select,textarea{accent-color:#176b70}
  outline:0;border-color:#318d88;box-shadow:0 0 0 3px rgba(49,141,136,.15)
 }
 a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #237d82;outline-offset:3px}
-.notice{}
+
 /* Intentional animation hierarchy: motion supports orientation, never competes with content. */
 @keyframes ca-brand-arrive{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 @keyframes ca-brand-sheen{0%{transform:translateX(-140%) skewX(-18deg)}100%{transform:translateX(260%) skewX(-18deg)}}
@@ -1011,7 +1011,7 @@ html body .sitefoot a:not(.logo):hover{color:#fff!important}
   --line:#d4e2e8!important;
 }
 html{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important}
-body{}
+
 :where(h1,h2,h3,h4,h5,h6,.logo,button,input,select,textarea){
   font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
 }
@@ -1099,9 +1099,8 @@ body{}
   --ca-glass-shadow:0 18px 48px rgba(11,42,69,.09),inset 0 1px 0 rgba(255,255,255,.82);
   --ca-glass-shadow-hover:0 24px 58px rgba(11,42,69,.14),inset 0 1px 0 rgba(255,255,255,.96);
 }
-html{}
-.hero{
-}
+
+
 .hero-grid .ticket,.ticket{
   background:rgba(255,255,255,.76);
   border:1px solid rgba(255,255,255,.94);
@@ -1159,7 +1158,7 @@ html{}
 /* ==========================================================================
    GLASS FOOTER — redesigned shared footer, all existing destinations retained
    ========================================================================== */
-.sitefoot{}
+
 .sitefoot:before,.sitefoot:after{content:"";position:absolute;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(65px);opacity:.34}
 .sitefoot:before{width:330px;height:330px;left:-120px;top:-170px;background:#14b8a6}.sitefoot:after{width:360px;height:360px;right:-130px;bottom:-200px;background:#38bdf8}
 .sitefoot>.wrap{position:relative}
@@ -1182,8 +1181,7 @@ html{}
   --public-shadow:0 14px 38px rgba(20,57,79,.09);
 }
 html{scroll-padding-top:calc(var(--header-h,72px) + 18px)}
-body{
-}
+
 .topbar{
   border-bottom:1px solid var(--public-line);
 }
@@ -2301,7 +2299,7 @@ button,input,textarea,select{font:inherit}
 @media(max-width:640px){.calc-form{grid-template-columns:1fr}}
 
 /* ---------- Hospital finder: city chips + request form ---------- */
-.city-chips{}
+
 .city-chip:hover{background:var(--sky)}
 .city-chip:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .hospital-request{max-width:760px;margin:22px 0 0;padding:26px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-sm)}
@@ -2323,7 +2321,7 @@ button,input,textarea,select{font:inherit}
 .proof-item span:not(.proof-ico){color:var(--muted);font-size:.92rem}
 
 /* ---------- Footer ---------- */
-.sitefoot{}
+
 @media(max-width:640px){.sitefoot .ft-top{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}.sitefoot .ft-col{padding:18px}.sitefoot .ft-office{order:1;grid-column:1/-1}.sitefoot .ft-col a{padding:6px 0}}
 
 /* Logo: icon only (brand name text removed) */
@@ -2435,8 +2433,7 @@ button,input,textarea,select{font:inherit}
    https://github.com/heydamir/unslop
    ========================================================================== */
 
-body {
-}
+
 h1,h2,h3,h4 { letter-spacing: -.025em; }
 h1 { line-height: 1.04; letter-spacing: -.04em; }
 h2 { line-height: 1.12; letter-spacing: -.03em; }
@@ -2444,16 +2441,15 @@ h2 { line-height: 1.12; letter-spacing: -.03em; }
   margin-bottom: 12px;
   text-transform: none;
 }
-.wrap { }
-.section { }
-.section + .section:not(.white):not(.tint) { }
+
+
+
 .section-head { margin-bottom: 32px; }
 .section-head p,.intro p { color: var(--muted); font-size: 1rem; line-height: 1.7; }
-.sitehead {
-}
-.navrow { }
+
+
 .logo { letter-spacing: -.035em; }
-.topnav { }
+
 .hero {
   padding-block: 68px;
   background: #f0f5f6;
@@ -2507,7 +2503,7 @@ h2 { line-height: 1.12; letter-spacing: -.03em; }
   color: var(--ink);
 }
 .btn.secondary:hover { background: #f4f8f8; border-color: #8eabb2; color: var(--ink); }
-.actions { }
+
 .tile, .detail-panel, .contact-card, .hospital-finder {
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -2518,15 +2514,15 @@ h2 { line-height: 1.12; letter-spacing: -.03em; }
 .tile h3,.how h3 { font-family: var(--font-body); font-weight: 700; letter-spacing: -.015em; }
 .tile p,.how p { color: #587184; }
 .grid2,.grid3 { gap: 18px; }
-.detail-panel { }
+
 .svc-card {
   border: 1px solid var(--line);
   border-radius: 12px;
   background: #fff;
   box-shadow: var(--shadow-sm);
 }
-.svc-card:hover { }
-.notice { }
+
+
 details { border-radius: 10px; box-shadow: none; }
 details[open] { border-color: #9bbfc0; }
 summary { font-weight: 650; }
@@ -2551,7 +2547,7 @@ input:focus,select:focus,textarea:focus {
   outline-offset: 1px;
   border-color: #147f83;
 }
-.sitefoot { }
+
 .sitefoot b { letter-spacing: .035em; text-transform: none; }
 .sitefoot a:not(.logo) { transition: color .15s ease; }
 :where(.site-main,.page-main,main) :is(.tile,.step-card,.feature-card,.contact-card) {
@@ -3463,8 +3459,7 @@ html.is-admin .sitefoot{margin-top:34px}
   background:linear-gradient(135deg,var(--cta),var(--cta-dark));
   box-shadow:0 5px 12px rgba(194,65,12,.18);
 }
-.appshell.guest .app-main .auth .password-field button {
-}
+
 .appshell.guest .app-main .auth .section-title button,
 .appshell.guest .app-main .auth .hospital-city-control .auth-remove {
   flex:0 0 auto;
@@ -3554,8 +3549,7 @@ html.is-admin .sitefoot{margin-top:34px}
   background:linear-gradient(120deg,#117b7b,#1c6987)!important;
   border-color:rgba(255,255,255,.9)!important;
 }
-.appshell.guest .app-main .auth .password-field button {
-}
+
 .appshell.guest .app-main .auth .password-field button:hover:not(:disabled) {
   border-color:#9fcaca!important;
 }
@@ -4215,8 +4209,7 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-body {
-}
+
 
 /* Content headings and copy should read naturally from the left.
    Keep centering available for compact controls and icon-only elements. */
@@ -4259,8 +4252,7 @@ main .section {
 }
 
 /* Consistent neutral surfaces and borders for active Next.js workspaces. */
-.ca-workspace {
-}
+
 
 .ca-card,
 .ca-auth-card,
@@ -4573,7 +4565,7 @@ html body[data-public-shell="true"] .sitehead--redesigned .topnav > a {
   transition: background-color .18s ease, color .18s ease, border-color .18s ease;
 }
 /* Unified responsive rules for the public website. */
-html body[data-public-shell="true"] { }
+
 html body[data-public-shell="true"] > .topbar,
 html body[data-public-shell="true"] > .sitehead--redesigned,
 html body[data-public-shell="true"] > .sitefoot { display:block; visibility:visible; opacity:1; }
@@ -4599,7 +4591,7 @@ html body[data-public-shell="true"] .sitefoot .ft-strip { display:grid; grid-tem
 html body[data-public-shell="true"] .sitefoot .ft-strip > a { display:flex; align-items:center; gap:12px; min-width:0; max-width:100%; overflow-wrap:anywhere; }
 html body[data-public-shell="true"] .sitefoot .ft-strip span { min-width:0; }
 html body[data-public-shell="true"] .sitefoot .footer-company { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:14px 20px; }
-html body[data-public-shell="true"] main { }
+
 html body[data-public-shell="true"] main :is(img,video,iframe) { max-width:100%; }
 html body[data-public-shell="true"] main :is(.grid2,.grid3,.svc-grid,.cards,.features-grid) { min-width:0; }
 @media (max-width:1180px) {
