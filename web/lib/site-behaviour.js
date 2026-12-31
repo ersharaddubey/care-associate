@@ -212,22 +212,33 @@
       }
     });
 
-    // Side menu (all screen sizes)
-    const btn = document.querySelector('.menu');
+    // Accessible mobile navigation drawer.
+    const btn = document.querySelector('.navtoggle');
     const nav = document.getElementById('primary-nav');
+    const closeBtn = nav?.querySelector('.sm-close');
     const setMenu = (open) => {
       if (!btn || !nav) return;
       nav.classList.toggle('open', open);
-      if (open) nav.querySelector('.sm-close').focus();
-      else if (nav.contains(document.activeElement)) btn.focus();
+      document.body.classList.toggle('nav-open', open);
       btn.setAttribute('aria-expanded', String(open));
       btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      if (open) closeBtn?.focus();
+      else if (nav.contains(document.activeElement)) btn.focus();
     };
     if (btn && nav) {
       btn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
-      nav.addEventListener('click', (e) => { if (e.target.closest('a, .sm-close')) setMenu(false); });
-      document.addEventListener('click', (e) => { if (!nav.contains(e.target) && !btn.contains(e.target)) setMenu(false); });
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+      nav.addEventListener('click', (e) => {
+        if (e.target.closest('a, .sm-close')) setMenu(false);
+      });
+      document.addEventListener('click', (e) => {
+        if (nav.classList.contains('open') && !nav.contains(e.target) && !btn.contains(e.target)) setMenu(false);
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && nav.classList.contains('open')) setMenu(false);
+      });
+      window.addEventListener('resize', () => {
+        if (window.innerWidth >= 1024 && nav.classList.contains('open')) setMenu(false);
+      });
     }
 
     // Active nav link
