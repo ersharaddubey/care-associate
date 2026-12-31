@@ -25,24 +25,7 @@ export default function PHeader() {
             <a href="/contact/">{"Contact"}</a>
             <a className="nav-signin" href="/dashboard/?auth=login">{"Sign in"}</a>
           </nav>
-          <details className="mobile-menu">
-            <summary aria-label="Open main navigation">
-              <span className="mobile-menu-icon" aria-hidden="true">☰</span>
-              <span>Menu</span>
-            </summary>
-            <nav aria-label="Mobile navigation">
-              <a href="/">{"Home"}</a>
-              <a href="/services/">{"Services"}</a>
-              <a href="/hospital-network/">{"Patient Network"}</a>
-              <a href="/how-it-works/">{"How it works"}</a>
-              <a href="/safety/">{"Safety"}</a>
-              <a href="/jobs/">{"Jobs"}</a>
-              <a href="/refer-and-earn/">{"Refer & Earn"}</a>
-              <a href="/faq/">{"FAQ"}</a>
-              <a href="/contact/">{"Contact"}</a>
-              <a href="/dashboard/?auth=login">{"Sign in"}</a>
-            </nav>
-          </details>
+
           <a className="navcta head-cta" href="/dashboard/?next=book">{"Book assistance"}<span aria-hidden="true">↗</span></a>
         </div>
       </header>
