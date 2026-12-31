@@ -3,7 +3,7 @@ body{--h-ink:#14233A;--h-blue:#1A66B8;--h-navy:#0F4C8A;--h-line:#DCE5F0;--h-mut:
 body .sitehead{background:#fff!important;box-shadow:none!important;border-bottom:1px solid var(--h-line)!important;backdrop-filter:none!important}
 body .hero{background:var(--h-navy)!important;padding:56px 0!important}
 body .hero::before,body .hero::after{display:none}
-.hero.home .hero-solo{display:grid!important;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:center}
+.hero .hero-solo:has(.visit-card){display:grid!important;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:center}
 .hero .hero-price{background:none!important;border:0!important;padding:0!important;box-shadow:none!important;backdrop-filter:none!important}
 .hero .hero-assurance a{display:inline!important;padding:0!important;margin:0!important;min-height:0!important;min-width:0!important;text-decoration:underline}
 .visit-card{background:#fff;color:var(--h-ink);border-radius:16px;padding:24px;font-variant-numeric:tabular-nums}
@@ -35,7 +35,7 @@ body footer{background:#082f66!important}
  body .topnav a{padding-left:6px!important;padding-right:6px!important;font-size:13px!important;font-weight:500!important}
  body .head-cta{padding:10px 16px!important;min-width:0!important;white-space:nowrap}
 }
-@media(max-width:800px){.hero.home .hero-solo{grid-template-columns:1fr;gap:24px}body .hero{padding:32px 0!important}}
+@media(max-width:800px){.hero .hero-solo:has(.visit-card){grid-template-columns:1fr;gap:24px}body .hero{padding:32px 0!important}}
 body .hero .visit-card :is(p,li,span,small){color:var(--h-ink)!important;font-size:16px}
 body .hero .visit-card :is(.visit-meta span,small){color:var(--h-mut)!important;font-size:14px}
 body .hero .visit-card .visit-fee{font-size:36px}
@@ -69,3 +69,24 @@ html body main .section:not(.hero){background:transparent!important}
 html body main .section.white{background:#fff!important}
 html body main :is(.tile,.card,.detail-panel,.step,details){box-shadow:none!important;background:#fff!important}
 html body main .hero .eyebrow{color:#CFE3FA!important}
+
+/* Flat blue: remove the remaining gradients */
+html body{background:#F3F7FC!important}
+html body main :is(.hero,.hero.home,.band,.cta){background:#0F4C8A!important;background-image:none!important}
+html body .sitefoot{background:#082f66!important;background-image:none!important}
+html body :is(.btn,.navcta,.ico.blue){background-image:none!important}
+html body .btn.ambulance-call{background-color:#B80F14!important;color:#fff!important}
+html body main .hero .btn:not(.secondary){background:#fff!important;color:#0F4C8A!important}
+html body main .band :is(h1,h2,h3,p){color:#fff}
+/* Mobile menu: wrap instead of cutting links off */
+@media(max-width:800px){html body .sitehead .topnav{flex-wrap:wrap!important;overflow:visible!important;width:100%!important;gap:0 14px!important}html body .sitehead{position:static!important}}
+html body footer.sitefoot.sitefoot.sitefoot{background:#082f66!important;background-image:none!important}
+@media(max-width:800px){html body .sitehead .navrow{display:flex!important;flex-wrap:wrap!important;height:auto!important}html body .sitehead .head-cta{display:inline-flex!important;order:2;margin-left:auto!important}html body .sitehead .topnav{order:3}}
+html body main .hero.home .visit-card :is(p,li,span,small){color:#14233A!important}
+html body main .hero.home .visit-card :is(.visit-meta span,small){color:#5B6B80!important}
+html body main .hero.home .visit-card li b{color:#1A66B8!important}
+html body main .hero.home .hero-price{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+html body .sitehead.sitehead .navrow .head-cta{visibility:visible!important;opacity:1!important}
+html body .sitehead.sitehead .navrow .head-cta{background-color:#1A66B8!important;color:#fff!important}
+html body main .btn:not(.secondary):not(.ambulance-call){background-color:#1A66B8}
+html body main :is(.hero,.cta) .btn:not(.secondary){background-color:#fff!important;color:#0F4C8A!important}
