@@ -9,7 +9,7 @@ Care Associate helps patients arrange practical assistance during hospital visit
   - Note: `App.js` is still a large monolith; gradual split into `patient/`, `helper/`, `admin/` is planned (see FEATURE_ROADMAP Phase G).
 - `server/` — Express API, MongoDB models and pricing logic
 - `web/` — public website, `/dashboard/` (patient / associate) and `/admin/` console
-- `docs/` — release checklists and notes (legal pages live in `web/templates/pages/`)
+- `docs/` — release checklists and notes (legal page JSX lives in `web/src/site/pages/`)
 
 ## Run locally
 
@@ -205,9 +205,9 @@ Use the primary admin mobile number and password (`ADMIN_PHONE` / `ADMIN_PASSWOR
 - Public edits appear after the short edge cache (about 20 seconds).
 
 ### Editing page copy and design
-- Page templates: `web/templates/`. After changing them run `node web/tools/render-pages.mjs` (or the full build) and commit the regenerated `web/home.html`, `web/pages/**` and `web/content.default.json`.
+- Public page components: `web/src/site/pages/*.jsx`; shared Header/Footer: `web/src/site/partials/`. Edit the JSX source directly.\n- Default CMS slides: `web/tools/slides.defaults.json`, slide art: `web/assets/slides/`. `npm run build` generates CMS defaults from JSX using `web/tools/generate-cms-content.mjs`; no HTML page templates or renderer are used.
 - Default slides: `web/tools/slides.defaults.json`, slide art: `web/assets/slides/`.
-- If the API lives on another URL, set `VITE_API_URL` in the website's Vercel project.
+- If the API lives on another URL, set `NEXT_PUBLIC_API_URL` (or `VITE_API_URL` for compatibility) in the website's Vercel project.
 
 
 ## Removed mobile patch files
