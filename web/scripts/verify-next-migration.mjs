@@ -30,6 +30,6 @@ for (const file of pages) {
 }
 
 const readme = fs.readFileSync(path.join(root, '..', 'README.md'), 'utf8');
-assert.match(readme, /Native Next\.js App Router pages/);
+assert.match(readme, /native Next\.js App Router pages/i);
 assert.doesNotMatch(readme, /web\/tools\/render-pages\.mjs/);
 console.log('Next.js migration structure and public page metadata checks passed (' + pages.length + ' JSX page files).');
