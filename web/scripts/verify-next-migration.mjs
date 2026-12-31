@@ -86,9 +86,12 @@ assert.match(fs.readFileSync(path.join(root, 'components/Shell.jsx'), 'utf8'), /
 assert.match(globalStyles, /\.sitefoot > \.wrap/, 'Public footer must use a constrained responsive inner wrapper');
 assert.match(globalStyles, /@media \(max-width:620px\)/, 'Footer must use a single-column phone layout');
 assert.match(globalStyles, /grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/, 'Footer must use minmax-safe desktop columns');
-assert.match(globalStyles, /@media \(max-width:1180px\)/, 'Responsive navigation must switch to a menu at tablet widths');
+assert.match(globalStyles, /@media \(max-width:1180px\)/, 'Responsive navigation must define tablet layout rules');
 assert.doesNotMatch(globalStyles, /navlinks|topnav-services|nav-more|\.menu\b/, 'Obsolete dropdown and legacy navigation selectors must be removed');
-assert.match(globalStyles, /mobile-menu > nav/, 'Responsive menu panel styles must be present');
+assert.match(globalStyles, /\.sitehead--redesigned \.topnav\s*\{[^}]*display:grid/s, 'Responsive navigation must keep all links visible in a grid');
+assert.match(globalStyles, /grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/, 'Tablet navigation must use a five-column grid');
+assert.match(globalStyles, /grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/, 'Mobile navigation must use a two-column grid');
+assert.doesNotMatch(globalStyles, /mobile-menu/, 'Dropdown navigation CSS must be removed');
 assert.match(fs.readFileSync(path.join(root, 'app/(app)/layout.jsx'), 'utf8'), /import ['"]\.\.\/\.\.\/global\.css['"]/, 'Workspace layout must load the single global stylesheet');
 assert.doesNotMatch(fs.readFileSync(path.join(root, 'components/Workspace.jsx'), 'utf8'), /\.css['"]/, 'Workspace components must not import separate stylesheets');
 for (const selector of ['.ca-workspace', '.ca-sidebar', '.ca-main', '.ca-grid', '.ca-form', '.ca-auth-card', '.sitehead', '.sitefoot']) {
@@ -98,6 +101,12 @@ for (const file of ['tailwind.src.css','site-design.css','footer-design.css','po
   assert.equal(fs.existsSync(path.join(root, file)), false, 'Stylesheet should be consolidated into global.css: ' + file);
 }
 assert.match(fs.readFileSync(path.join(root, 'components/Workspace.jsx'), 'utf8'), /params\.get\(['"]role['"]\)\s*===\s*['"]helper['"]/, 'Associate registration query parameter must select the helper role');
+
+const header = fs.readFileSync(path.join(root, 'src/site/partials/header.jsx'), 'utf8');
+assert.doesNotMatch(header, /<details|mobile-menu/, 'Public navigation must not use a dropdown menu');
+for (const href of ['/', '/services/', '/hospital-network/', '/how-it-works/', '/safety/', '/jobs/', '/refer-and-earn/', '/faq/', '/contact/', '/dashboard/?auth=login']) {
+  assert.ok(header.includes('href="' + href + '"'), 'Public navigation must retain link: ' + href);
+}
 
 const route = fs.readFileSync(path.join(root, 'app/(site)/[[...slug]]/page.jsx'), 'utf8');
 assert.match(route, /main=\{await nativeMain\(slug\)\}/, 'Public routes must render native JSX');
@@ -113,14 +122,15 @@ const workspaceLayout = fs.readFileSync(path.join(root, 'app/(app)/layout.jsx'),
 assert.match(workspaceLayout, /import ['"]\.\.\/\.\.\/global\.css['"]/, 'Workspace layout must use the one global CSS entrypoint');
 assert.deepEqual(workspaceLayout.split('\n').filter((line) => /^import .*\.css['"]/.test(line)), ["import '../../global.css';"], 'Workspace layout must import only global.css');
 assert.match(globalStyles, /@import\s+["']tailwindcss["']/, 'Single global stylesheet must include Tailwind CSS');
+assert.match(globalStyles, /@import\s+["']tailwindcss["']\s+source\(["']\.["']\)/, 'Tailwind must scan the complete web project');
 
-const consistentStyles = globalStyles.slice(globalStyles.lastIndexOf('CONSISTENT GLOBAL PRESENTATION'));
+const consistentStyles = globalStyles; // Validate the complete stylesheet.
 assert.ok(consistentStyles.includes('--ca-font-family:'), 'Global font family token must be defined');
 assert.ok(consistentStyles.includes('body *::before') && consistentStyles.includes('font-family: var(--ca-font-family) !important;'), 'All website and workspace elements must inherit the same font family');
 assert.ok(consistentStyles.includes('main :is(h1, h2, h3, h4, h5, h6, p, li, label)') && consistentStyles.includes('text-align: left;'), 'Main content typography must use left alignment');
 assert.match(consistentStyles, /--ca-space-section:/, 'Global section spacing token must be defined');
 
-const unifiedDesign = globalStyles.slice(globalStyles.lastIndexOf('CARE ASSOCIATE — unified website design system'));
+const unifiedDesign = globalStyles; // Validate design tokens across the complete stylesheet.
 assert.ok(unifiedDesign.includes('--ca-font-family: "Manrope"'), 'Website design system must use the approved single Manrope typeface');
 assert.ok(unifiedDesign.includes('--ca-space-8: 48px') && unifiedDesign.includes('--ca-space-900') === false, 'Website design system must define the spacing scale');
 assert.ok(unifiedDesign.includes('prefers-reduced-motion: reduce'), 'Website design system must respect reduced motion');
