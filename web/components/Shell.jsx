@@ -1,4 +1,6 @@
 import '../global.css';
+import '../tailwind.src.css';
+import '../polish.css';
 import '../glass.css';
 import '../src/admin-sidebar-match.css';
 import '../src/dashboard.css';
@@ -12,9 +14,6 @@ import SiteBehaviour from './SiteBehaviour';
 export default function Shell({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head>
-        {['tailwind', 'polish'].map((n) => <link key={n} rel="stylesheet" href={`/${n}.css`} />)}
-      </head>
       <body suppressHydrationWarning>
         <Icons />
         <Header />
