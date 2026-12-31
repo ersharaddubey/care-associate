@@ -1,11 +1,4 @@
 import '../global.css';
-import '../tailwind.src.css';
-import '../polish.css';
-import '../glass.css';
-import '../src/admin-sidebar-match.css';
-import '../src/workspace.css';
-import '../clean.css';
-import './workspace.css';
 import Header from '../src/site/partials/header.jsx';
 import Footer from '../src/site/partials/footer.jsx';
 import Icons from '../src/site/partials/icons.jsx';

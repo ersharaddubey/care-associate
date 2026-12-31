@@ -19,7 +19,7 @@ const required = [
   'components/CmsPage.jsx',
   'scripts/generate.mjs',
   'tools/generate-cms-content.mjs',
-  'src/workspace.css',
+  'global.css',
 ];
 for (const file of required) assert.ok(fs.existsSync(path.join(root, file)), 'Missing Next.js migration file: ' + file);
 
@@ -73,12 +73,17 @@ for (const sourcePath of linkSources) {
   }
 }
 
-const workspaceStyles = fs.readFileSync(path.join(root, 'components/workspace.css'), 'utf8');
-assert.match(fs.readFileSync(path.join(root, 'components/Shell.jsx'), 'utf8'), /import ['"]\.\/workspace\.css['"]/, 'Public shell must load the active workspace component styles');
-assert.match(fs.readFileSync(path.join(root, 'app/(app)/layout.jsx'), 'utf8'), /import ['"]\.\.\/\.\.\/components\/workspace\.css['"]/, 'App Router workspace layout must load the active workspace component styles');
-for (const selector of ['.ca-workspace', '.ca-sidebar', '.ca-main', '.ca-grid', '.ca-form', '.ca-auth-card']) {
-  assert.ok(workspaceStyles.includes(selector), 'Missing active workspace CSS selector: ' + selector);
+const globalStyles = fs.readFileSync(path.join(root, 'global.css'), 'utf8');
+assert.match(fs.readFileSync(path.join(root, 'components/Shell.jsx'), 'utf8'), /import ['"]\.\.\/global\.css['"]/, 'Public shell must load the single global stylesheet');
+assert.match(fs.readFileSync(path.join(root, 'app/(app)/layout.jsx'), 'utf8'), /import ['"]\.\.\/\.\.\/global\.css['"]/, 'Workspace layout must load the single global stylesheet');
+assert.doesNotMatch(fs.readFileSync(path.join(root, 'components/Workspace.jsx'), 'utf8'), /\.css['"]/, 'Workspace components must not import separate stylesheets');
+for (const selector of ['.ca-workspace', '.ca-sidebar', '.ca-main', '.ca-grid', '.ca-form', '.ca-auth-card', '.sitehead', '.sitefoot']) {
+  assert.ok(globalStyles.includes(selector), 'Missing consolidated global CSS selector: ' + selector);
 }
+for (const file of ['tailwind.src.css','site-design.css','footer-design.css','polish.css','glass.css','clean.css','src/admin-sidebar-match.css','src/workspace.css','components/workspace.css']) {
+  assert.equal(fs.existsSync(path.join(root, file)), false, 'Stylesheet should be consolidated into global.css: ' + file);
+}
+assert.match(fs.readFileSync(path.join(root, 'components/Workspace.jsx'), 'utf8'), /params\.get\(['"]role['"]\)\s*===\s*['"]helper['"]/, 'Associate registration query parameter must select the helper role');
 
 const route = fs.readFileSync(path.join(root, 'app/(site)/[[...slug]]/page.jsx'), 'utf8');
 assert.match(route, /main=\{await nativeMain\(slug\)\}/, 'Public routes must render native JSX');
@@ -87,15 +92,13 @@ const pageRegistry = fs.readFileSync(path.join(root, 'lib/pages.js'), 'utf8');
 assert.ok(pageRegistry.includes("slug + '.html'"), 'Legal .html URLs must remain statically generated');
 
 const shell = fs.readFileSync(path.join(root, 'components/Shell.jsx'), 'utf8');
-assert.match(shell, /import ['"]\.\.\/tailwind\.src\.css['"]/, 'Public shell must load the generated Tailwind source stylesheet through Next.js');
-assert.match(shell, /import ['"]\.\.\/polish\.css['"]/, 'Public shell must load the site polish stylesheet through Next.js');
-assert.doesNotMatch(shell, /href=\{`\/\$\{n\}\.css`\}/, 'Public shell must not reference missing static CSS files');
-assert.doesNotMatch(shell, /footer-design|site-design/, 'Footer and site design CSS are already bundled by Tailwind');
+assert.match(shell, /import ['"]\.\.\/global\.css['"]/, 'Public shell must use the one global CSS entrypoint');
+assert.deepEqual(shell.split('\n').filter((line) => /^import .*\.css['"]/.test(line)), ["import '../global.css';"], 'Public shell must import only global.css');
+assert.doesNotMatch(shell, /href=\{\`\/\$\{n\}\.css\`\}/, 'Public shell must not reference missing static CSS files');
 const workspaceLayout = fs.readFileSync(path.join(root, 'app/(app)/layout.jsx'), 'utf8');
-assert.match(workspaceLayout, /import ['"]\.\.\/\.\.\/tailwind\.src\.css['"]/, 'Workspace layout must load Tailwind CSS through Next.js');
-assert.match(workspaceLayout, /import ['"]\.\.\/\.\.\/polish\.css['"]/, 'Workspace layout must load polish CSS through Next.js');
-const tailwind = fs.readFileSync(path.join(root, 'tailwind.src.css'), 'utf8');
-assert.doesNotMatch(tailwind, /@import "\.\/glass\.css"/, 'Glass CSS is imported by App Router layouts and must not be bundled twice');
+assert.match(workspaceLayout, /import ['"]\.\.\/\.\.\/global\.css['"]/, 'Workspace layout must use the one global CSS entrypoint');
+assert.deepEqual(workspaceLayout.split('\n').filter((line) => /^import .*\.css['"]/.test(line)), ["import '../../global.css';"], 'Workspace layout must import only global.css');
+assert.match(globalStyles, /@import\s+["']tailwindcss["']/, 'Single global stylesheet must include Tailwind CSS');
 
 const nextConfig = fs.readFileSync(path.join(root, 'next.config.mjs'), 'utf8');
 assert.doesNotMatch(nextConfig, /VITE_API_URL/, 'Next.js web config must not retain Vite environment compatibility');
