@@ -100,6 +100,12 @@ assert.match(workspaceLayout, /import ['"]\.\.\/\.\.\/global\.css['"]/, 'Workspa
 assert.deepEqual(workspaceLayout.split('\n').filter((line) => /^import .*\.css['"]/.test(line)), ["import '../../global.css';"], 'Workspace layout must import only global.css');
 assert.match(globalStyles, /@import\s+["']tailwindcss["']/, 'Single global stylesheet must include Tailwind CSS');
 
+const consistentStyles = globalStyles.slice(globalStyles.lastIndexOf('CONSISTENT GLOBAL PRESENTATION'));
+assert.ok(consistentStyles.includes('--ca-font-family:'), 'Global font family token must be defined');
+assert.match(consistentStyles, /body \\*::before[\\s\\S]*font-family: var\\(--ca-font-family\\) !important/, 'All website and workspace elements must inherit the same font family');
+assert.match(consistentStyles, /main \\:is\\(h1, h2, h3, h4, h5, h6, p, li, label\\)[\\s\\S]*text-align: left/, 'Main content typography must use left alignment');
+assert.match(consistentStyles, /--ca-space-section:/, 'Global section spacing token must be defined');
+
 const nextConfig = fs.readFileSync(path.join(root, 'next.config.mjs'), 'utf8');
 assert.doesNotMatch(nextConfig, /VITE_API_URL/, 'Next.js web config must not retain Vite environment compatibility');
 const readme = fs.readFileSync(path.join(root, '..', 'README.md'), 'utf8');
