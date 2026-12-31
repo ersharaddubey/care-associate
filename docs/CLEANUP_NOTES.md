@@ -1,5 +1,7 @@
 # Cleanup notes (repo hygiene)
 
+> Historical cleanup entries below may mention the former `client/` layout. The current website source and build live in `web/`; see **Current web architecture** at the end of this document.
+
 ## Removed (Dec 2026 cleanup)
 - `mobile-app/`: `bookingCta.js` (never imported), `MERGE_THEME.sh`, `apply-soft-theme.py`, `APPLY_TEXT_FIX.md`, `APPLY_BOOKING_BUTTON_FIX.md`, `BOOKING_CTA_FIX.md`, `THEME_SOFT_GLASS.md` (one-off patch helpers; changes already applied).
 - `mobile-app/App.js`: unused `API_PORT`, `devHost`, `FlatList`, `Keyboard`/`useKeyboard`, the `serverStatus` health-check request (result was never shown), 145 dead `className="ca-web-*"` props (React Native ignores them), and `stepColors`/`gradients` in `theme.js`.
