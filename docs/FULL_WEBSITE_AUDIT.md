@@ -105,6 +105,11 @@ This is an audit plan and evidence register, not a claim that every item below i
 - [ ] Expand suspicious-activity monitoring (roadmap item).
 - [ ] Review privacy, retention, export/delete and access logging (roadmap item).
 
+## Confirmed code findings from first-pass inspection
+- [!] **Mobile API health probe false-positive:** `mobile-app/App.js` had an unconditional `|| true` in `checkServerHealth()`, so any non-empty JSON body on HTTP 200 was treated as healthy even if the API reported a disconnected database. Fix proposed in PR #185; do not mark resolved until CI/device verification passes.
+- [!] **Android cleartext traffic enabled:** `mobile-app/app.json` sets `expo-build-properties.android.usesCleartextTraffic` to `true`. Confirm whether any required endpoint is HTTP; if all production endpoints are HTTPS, disable cleartext traffic and test native build before release.
+- [!] **Location permissions blocked in Android config:** `mobile-app/app.json` blocks coarse/fine/background location permissions. Confirm this is intentional against the product requirement for optional GPS pickup and location/ETA sharing; if required, request only the minimum foreground permission with clear consent. Do not change permissions until native flow and privacy requirements are agreed.
+
 ## P1 — Mobile app / Android
 - [ ] Install and launch on supported physical Android devices.
 - [ ] Test Patient, Associate and Admin (where supported) flows on device.
@@ -150,6 +155,7 @@ This is an audit plan and evidence register, not a claim that every item below i
 | 2026-12-31 | Repository architecture and roadmap | Baseline captured; end-to-end audit not yet run | `docs/FULL_WEBSITE_AUDIT.md` |
 | 2026-12-31 | Public header/footer | Responsive code and CSS loading changes present; device/browser verification pending | `web/src/site/partials/header.jsx`, `web/src/site/partials/footer.jsx`, `web/components/Shell.jsx` |
 | 2026-12-31 | CI/build | Prior build/test green, latest-main verification pending | Previous PR #182 workflow; rerun on current main |
+| 2026-12-31 | Mobile source review | Found health-probe false-positive and two Android config risks; PR #185 proposes health fix | `mobile-app/App.js`, `mobile-app/app.json` |
 
 ## Rules for closing an audit item
 1. Record the exact route/API/file and reproducible test.
