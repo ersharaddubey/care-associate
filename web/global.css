@@ -5444,3 +5444,101 @@ html body main .hero .hero-assurance { display:block!important; line-height:1.6;
     animation-duration: 0.01ms !important;
   }
 }
+
+/* ==========================================================================
+   CONSISTENT GLOBAL PRESENTATION
+   Final shared rules: one font family, restrained alignment and spacing.
+   Legacy component colours remain where they communicate semantic states.
+   ========================================================================== */
+:root {
+  --ca-font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --ca-brand: #1767c5;
+  --ca-brand-strong: #124f96;
+  --ca-text: #172b43;
+  --ca-text-muted: #607187;
+  --ca-surface: #ffffff;
+  --ca-page: #f7f9fc;
+  --ca-border: #dce6f0;
+  --ca-space-section: clamp(28px, 4vw, 40px);
+  --ca-space-card: clamp(16px, 2vw, 24px);
+}
+
+/* Enforce one family across public pages, forms, dashboards and admin. */
+html,
+body,
+body * ,
+body *::before,
+body *::after {
+  font-family: var(--ca-font-family) !important;
+}
+
+html,
+body {
+  color: var(--ca-text);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background: var(--ca-surface);
+}
+
+/* Content headings and copy should read naturally from the left.
+   Keep centering available for compact controls and icon-only elements. */
+main :is(h1, h2, h3, h4, h5, h6, p, li, label),
+main .section-head.center,
+main .intro.center,
+main .contact-intro {
+  text-align: left;
+}
+
+main .section-head.center,
+main .intro.center,
+main .contact-intro {
+  margin-inline: 0;
+}
+
+/* Remove oversized default whitespace from common content panels. */
+main .booking {
+  padding: var(--ca-space-card);
+}
+
+main .empty {
+  padding: var(--ca-space-card);
+}
+
+main .coupon-slot {
+  padding: var(--ca-space-card);
+}
+
+main .section {
+  padding-block: var(--ca-space-section);
+}
+
+@media (max-width: 640px) {
+  main .section,
+  main .section.compact {
+    padding-block: 28px;
+  }
+
+  main .booking,
+  main .empty,
+  main .coupon-slot {
+    padding: 16px;
+  }
+}
+
+/* Consistent neutral surfaces and borders for active Next.js workspaces. */
+.ca-workspace {
+  color: var(--ca-text);
+  background: var(--ca-page);
+  font-family: var(--ca-font-family) !important;
+}
+
+.ca-card,
+.ca-auth-card,
+.ca-record,
+.ca-form {
+  border-color: var(--ca-border);
+}
+
