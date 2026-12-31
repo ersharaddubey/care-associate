@@ -289,3 +289,147 @@ html body .sitehead .head-cta {
     font-size: 11px;
   }
 }
+
+/* Responsive navigation: one clear desktop row and a usable mobile panel. */
+html body .sitehead { position: relative; z-index: 30; }
+html body .sitehead .navrow {
+  display: flex;
+  align-items: center;
+  min-height: 76px;
+  gap: clamp(10px, 1.25vw, 18px);
+}
+html body .sitehead .topnav {
+  display: flex !important;
+  flex: 1 1 auto;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(3px, .55vw, 9px) !important;
+  overflow: visible !important;
+}
+html body .sitehead .topnav > a,
+html body .sitehead .nav-more > summary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 clamp(5px, .65vw, 10px) !important;
+  border-radius: 8px;
+  color: #29445f;
+  font-size: clamp(12px, .92vw, 14px) !important;
+  font-weight: 650;
+  text-decoration: none;
+  white-space: nowrap;
+}
+html body .sitehead .topnav > a:hover,
+html body .sitehead .nav-more > summary:hover,
+html body .sitehead .topnav > a:focus-visible {
+  background: #edf4fb;
+  color: #1766b5;
+}
+html body .sitehead .nav-more { position: relative; flex: 0 0 auto; }
+html body .sitehead .nav-more > summary { cursor: pointer; list-style: none; }
+html body .sitehead .nav-more > summary::-webkit-details-marker { display: none; }
+html body .sitehead .nav-more-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 120;
+  display: none;
+  min-width: 220px;
+  padding: 7px;
+  border: 1px solid #dce6f0;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 16px 38px rgba(18,52,90,.16);
+}
+html body .sitehead .nav-more[open] .nav-more-menu { display: grid; }
+html body .sitehead .nav-more-menu a {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 11px;
+  border-radius: 7px;
+  color: #172b43;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+html body .sitehead .nav-more-menu a:hover { background: #edf4fb; color: #1766b5; }
+html body .sitehead .head-cta { flex: 0 0 auto; white-space: nowrap; }
+html body .sitehead .mobile-menu { display: none; }
+@media (max-width: 1100px) {
+  html body .sitehead .navrow { min-height: 68px; gap: 10px; }
+  html body .sitehead .topnav { display: none !important; }
+  html body .sitehead .mobile-menu {
+    display: block;
+    position: relative;
+    flex: 0 0 auto;
+    order: 3;
+    margin-left: 0;
+  }
+  html body .sitehead .mobile-menu > summary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 42px;
+    padding: 0 12px;
+    border: 1px solid #dce6f0;
+    border-radius: 9px;
+    background: #fff;
+    color: #12345a;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+  }
+  html body .sitehead .mobile-menu > summary::-webkit-details-marker { display: none; }
+  html body .sitehead .mobile-menu[open] > nav {
+    position: absolute;
+    top: calc(100% + 9px);
+    right: 0;
+    z-index: 130;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3px;
+    width: min(420px, calc(100vw - 28px));
+    max-height: min(72vh, 560px);
+    overflow-y: auto;
+    padding: 10px;
+    border: 1px solid #dce6f0;
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 18px 42px rgba(18,52,90,.18);
+  }
+  html body .sitehead .mobile-menu[open] > nav a {
+    display: flex;
+    align-items: center;
+    min-height: 42px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    color: #172b43;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.35;
+    text-decoration: none;
+  }
+  html body .sitehead .mobile-menu[open] > nav a:hover { background: #edf4fb; color: #1766b5; }
+}
+@media (max-width: 620px) {
+  html body .sitehead .navrow { min-height: 62px; gap: 7px; }
+  html body .sitehead .logo-img { width: 46px; height: 38px; }
+  html body .sitehead .head-cta { min-height: 39px; padding: 0 9px !important; font-size: 11px !important; }
+  html body .sitehead .mobile-menu > summary { min-height: 39px; padding: 0 9px; font-size: 12px; }
+  html body .sitehead .mobile-menu[open] > nav {
+    grid-template-columns: 1fr;
+    width: min(340px, calc(100vw - 24px));
+    max-height: 70vh;
+  }
+}
+@media (max-width: 360px) {
+  html body .sitehead .navrow { gap: 5px; }
+  html body .sitehead .logo-img { width: 40px; }
+  html body .sitehead .head-cta { padding-inline: 7px !important; font-size: 10px !important; }
+  html body .sitehead .mobile-menu > summary { gap: 4px; padding-inline: 7px; }
+}
