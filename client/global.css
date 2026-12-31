@@ -2486,3 +2486,43 @@ button,input,textarea,select{font:inherit}
 .service-detail-list li:before{content:"✓";position:absolute;left:17px;top:17px;font-weight:900;color:var(--teal)}
 @media(max-width:800px){.detail-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.detail-grid,.service-detail-list{grid-template-columns:1fr}.detail-panel{padding:19px}}
+
+
+
+/* Compact, consistent service detail pages */
+.service-compact-hero .hero-solo { max-width: 900px; }
+.service-compact-hero h1 { max-width: 850px; }
+.service-compact-hero .hero-assurance { margin-top: 22px; }
+.service-compact .service-compact-grid {
+  display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr);
+  gap: 22px; align-items: stretch;
+}
+.service-compact-card, .service-compact-step {
+  background: var(--surface, #fff); border: 1px solid var(--line, #e5e7eb);
+  border-radius: 18px; padding: clamp(22px,3vw,34px);
+}
+.service-compact-card h2 { font-size: clamp(1.55rem,2.5vw,2rem); margin: 0 0 14px; }
+.service-compact-card p { margin: 0; }
+.service-compact-card ul { list-style: none; display: grid; gap: 12px; }
+.service-compact-card li { position: relative; padding-left: 22px; line-height: 1.55; }
+.service-compact-card li::before {
+  content: ""; position: absolute; left: 0; top: .55em; width: 8px; height: 8px;
+  border-radius: 50%; background: var(--teal, #0f766e);
+}
+.service-compact-process .section-head { margin-bottom: 24px; }
+.service-compact-steps { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; }
+.service-compact-step .detail-number { display: inline-flex; margin-bottom: 16px; }
+.service-compact-step h3 { margin-bottom: 10px; }
+.service-compact-step p { margin: 0; }
+.service-compact-bottom {
+  display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 30px; align-items: center;
+}
+.service-compact-bottom h2 { margin-bottom: 12px; }
+.service-compact-bottom p { max-width: 760px; margin: 0; }
+.service-compact-bottom .actions { margin: 0; }
+@media (max-width: 760px) {
+  .service-compact .service-compact-grid, .service-compact-steps, .service-compact-bottom {
+    grid-template-columns: 1fr;
+  }
+  .service-compact-bottom .actions { align-items: stretch; }
+}
