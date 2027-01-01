@@ -70,6 +70,10 @@ assert.match(css, /repeat\(auto-fit, minmax\(min\(100%, 280px\), 1fr\)\)/, 'Shar
 assert.match(css, /main :is\(\.tile, \.detail-panel[\s\S]*?display: flex;\s*flex-direction: column;/, 'Content cards use equal-height flex columns');
 assert.match(home, /className="btn btn-primary"/, 'Homepage calls to action use the shared button classes');
 assert.match(publicPartials, /className="btn btn-primary"/, 'Public header calls to action use the shared button classes');
+assert.doesNotMatch(publicPages + publicPartials, /className="button(?:\\s|\")/, 'Public pages must not retain legacy button class markup');
+assert.match(publicPages, /className="btn btn-secondary"/, 'Public pages must use the shared secondary button modifier');
+assert.match(home, /className="btn btn-secondary city-chip"/, 'Hospital city filters use the secondary button modifier');
+
 assert.match(css, /grid-template-columns:\s*repeat\(12,\s*minmax\(0,\s*1fr\)\)/, 'Public service heroes must use a 12-column split');
 assert.match(css, /\.svc-card > \.svc-card-media\s*\{\s*padding:\s*0 !important/, 'Service card images must remain full-bleed');
 assert.doesNotMatch(css, /opacity:\s*0(?:\s*[;}])/, 'Public content must not default to zero opacity');
