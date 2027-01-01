@@ -4072,7 +4072,8 @@ html body[data-public-shell="true"] main :is(p, ul, ol) + :is(.actions, .button-
 
 /* One button contract. Legacy .button remains a compatibility alias while
    page JSX is migrated; it receives exactly the same dimensions and tokens. */
-html body[data-public-shell="true"] :is(.btn, .button),
+html body[data-public-shell="true"] .btn,
+html body[data-public-shell="true"] .button,
 html body[data-public-shell="true"] main :is(button:not(.city-chip):not(.unstyled), input[type="submit"], input[type="button"]) {
   display: inline-flex;
   align-items: center;
