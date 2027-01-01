@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Figtree:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&display=swap");
 /* Care Associate — single global stylesheet for public pages and all workspaces. */
 
 @import "tailwindcss" source(".");
@@ -17,7 +17,7 @@
 --danger-soft: #fef2f2;
   --accent-top: 4px solid var(--teal);   /* teal top border on main cards only. Set to  0 solid transparent  to switch it off everywhere */
 
-  --font-body: Figtree, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-body: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   --font-head: Newsreader, Georgia, "Times New Roman", serif;
 
 --navy:#102b46;--white:#fff;--gold:#bd8a3b;--cta:#b94e2d;--cta-dark:#963b22;
@@ -25,13 +25,13 @@
 
 --ca-teal:#147f83;
 
---ink:#18384d!important;
-  --muted:#587184!important;
-  --paper:#f4f8fa!important;
-  --sky:#edf5f8!important;
-  --teal:#147f83!important;
-  --blue:#147f83!important;
-  --line:#d4e2e8!important;
+--ink:#18384d;
+  --muted:#587184;
+  --paper:#f4f8fa;
+  --sky:#edf5f8;
+  --teal:#147f83;
+  --blue:#147f83;
+  --line:#d4e2e8;
 
 --ca-glass:rgba(255,255,255,.76);
   --ca-glass-line:rgba(255,255,255,.88);
@@ -1403,7 +1403,8 @@ button,input,textarea,select{font:inherit}
 .cms-thumb{overflow:hidden;position:relative}
 .cms-thumb img{display:block;width:100%;height:100%;object-fit:cover}
 
-:root,body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important}
+/* Typography tokens (--font-body / --font-head) defined in the root above. */
+:root,body{font-family:var(--font-body)}
 
 /* ==========================================================================
    GLOBAL LAYOUT REPAIR — slider, navigation and readable text
@@ -1951,7 +1952,7 @@ body.ca-auth-page .sitefoot {
   --color-paper: #F2F6FB;
   --color-line: #D5E2F0;
   --color-sky: #E6F0FB;
-  --font-sans: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: var(--font-body);
   --radius-card: 1.25rem;
   --shadow-card: 0 8px 24px rgba(15, 76, 138, 0.08);
 }
@@ -2373,7 +2374,7 @@ html body main .hero .hero-assurance { display:block!important; line-height:1.6;
   min-height: 100vh;
   width: 100%;
   overflow-x: clip;
-  font: 15px/1.5 Inter, ui-sans-serif, system-ui, sans-serif;
+  font: 15px/1.5 var(--font-body);
 }
 
 .ca-sidebar {
