@@ -13,8 +13,8 @@ export default function PHospitalNetwork() {
               Care Associate connects patients and families with coordinated, non-clinical help around hospital visits and everyday recovery needs. We also welcome hospitals, clinics and qualified care providers interested in working together.
             </p>
             <div className="actions">
-              <a className="button" href="/dashboard/?next=book">Request patient support</a>
-              <a className="button" href="/for-associates/">Explore associate work</a>
+              <a className="btn btn-primary" href="/dashboard/?next=book">Request patient support</a>
+              <a className="btn btn-primary" href="/for-associates/">Explore associate work</a>
             </div>
             <p className="hero-assurance">
               Service availability, scope and charges are confirmed before any request is accepted.
@@ -107,9 +107,9 @@ export default function PHospitalNetwork() {
             <p>Whether you need help today, want to work as an associate, or represent a hospital — start with a clear request.</p>
           </div>
           <div className="actions">
-            <a className="button" href="/dashboard/?next=book">Request support</a>
-            <a className="button" href="/for-associates/">Register as associate</a>
-            <a className="button" href="/contact/">Contact partnerships</a>
+            <a className="btn btn-primary" href="/dashboard/?next=book">Request support</a>
+            <a className="btn btn-primary" href="/for-associates/">Register as associate</a>
+            <a className="btn btn-primary" href="/contact/">Contact partnerships</a>
           </div>
         </div>
       </section>
