@@ -4045,7 +4045,7 @@ html body[data-public-shell="true"] .sitehead--redesigned .mobile-nav { display:
 html body[data-public-shell="true"] .sitehead--redesigned .mobile-nav > summary {
   display:inline-flex; align-items:center; justify-content:center; gap:7px;
   min-height:44px; padding:9px 13px; border:1px solid #d6e3ef; border-radius:10px;
-  color:#174b78; background:#f5f9fd; font:700 13px/1.2 inherit; cursor:pointer;
+  color:#174b78; background:#f5f9fd; font-family:inherit; font-size:13px; font-weight:700; line-height:1.2; cursor:pointer;
   list-style:none;
 }
 html body[data-public-shell="true"] .sitehead--redesigned .mobile-nav > summary::-webkit-details-marker { display:none; }
