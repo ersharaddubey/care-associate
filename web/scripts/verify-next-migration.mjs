@@ -92,7 +92,10 @@ assert.match(globalStyles, /\.sitehead--redesigned \.topnav\s*\{[^}]*display:gri
 assert.match(globalStyles, /grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/, 'Tablet navigation must use a five-column grid');
 assert.match(globalStyles, /grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/, 'Mobile navigation must use a two-column grid');
 assert.doesNotMatch(globalStyles, /mobile-menu/, 'Dropdown navigation CSS must be removed');
-assert.match(fs.readFileSync(path.join(root, 'app/layout.jsx'), 'utf8'), /export \{ default, viewport \} from ['"]\.\.\/components\/Shell['"]/, 'Root layout must provide the shared document shell and global stylesheet');
+const rootLayout = fs.readFileSync(path.join(root, 'app/layout.jsx'), 'utf8');
+assert.match(rootLayout, /from ['"]\.\.\/components\/Shell['"]/, 'Root layout must import the shared document shell');
+assert.match(rootLayout, /<Shell\b[\s\S]*\{children\}[\s\S]*<\/Shell>/, 'Root layout must wrap all routes in the shared document shell');
+assert.match(rootLayout, /export \{ viewport \}/, 'Root layout must preserve the shared viewport export');
 assert.doesNotMatch(fs.readFileSync(path.join(root, 'app/(app)/layout.jsx'), 'utf8'), /\.css['"]/, 'Nested workspace layout must not load a duplicate global stylesheet');
 assert.doesNotMatch(fs.readFileSync(path.join(root, 'components/Workspace.jsx'), 'utf8'), /\.css['"]/, 'Workspace components must not import separate stylesheets');
 for (const selector of ['.ca-workspace', '.ca-sidebar', '.ca-main', '.ca-grid', '.ca-form', '.ca-auth-card', '.sitehead', '.sitefoot']) {
