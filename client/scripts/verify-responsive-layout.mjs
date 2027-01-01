@@ -8,6 +8,18 @@ const workspace = fs.readFileSync('components/Workspace.jsx', 'utf8');
 const featurePages = fs.readFileSync('components/FeaturePages.jsx', 'utf8');
 const mobileApp = fs.readFileSync('../mobile-app/App.js', 'utf8');
 
+/* 0. Public website layout contract: one box model, one padded container,
+      one button system and equal-height responsive card grids. */
+assert.match(css, /\\*,\\s*\\*::before,\\s*\\*::after\\s*\\{\\s*box-sizing:\\s*border-box/s);
+assert.match(css, /--ca-content-max:\\s*1200px/);
+assert.match(css, /--ca-page-gutter:\\s*24px/);
+assert.match(css, /html body\\[data-public-shell="true"\\] main :is\\(\\.wrap, \\.max-w-7xl, \\.page-container, \\.container\\)[\\s\\S]*?padding-inline:\\s*var\\(--ca-page-gutter\\)/);
+assert.match(css, /html body\\[data-public-shell="true"\\] \\.btn,/);
+assert.match(css, /--ca-button-height:\\s*44px/);
+assert.match(css, /padding:\\s*12px 24px/);
+assert.match(css, /grid-template-columns:\\s*repeat\\(auto-fit, minmax\\(min\\(100%, 280px\\), 1fr\\)\\)/);
+assert.match(css, /@media \\(max-width: 760px\\)[\\s\\S]*?--ca-page-gutter:\\s*16px/);
+
 /* 1. Workspace + admin surfaces that must stay fluid. */
 for (const selector of ['.ca-workspace', '.ca-sidebar', '.ca-main', '.ca-grid', '.ca-card', '.admin-table-wrap', '.admin-data-table']) {
   assert.ok(css.includes(selector), 'Missing responsive selector: ' + selector);
