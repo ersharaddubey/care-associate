@@ -26,8 +26,8 @@ export default function PWheelchairPorterCoordination() {
           </div>
           <img
             className="w-full h-auto aspect-4/3 object-cover rounded-2xl shadow-sm"
-            src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&q=80&w=900"
-            alt="Hospital corridor where wheelchair and porter assistance is coordinated for visitors"
+            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=900"
+            alt="A supportive moment for patients and families"
             width="900"
             height="675"
             loading="eager"

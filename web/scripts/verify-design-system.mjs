@@ -12,6 +12,14 @@ const home = fs.readFileSync(path.join(root, 'src/site/pages/home.jsx'), 'utf8')
 const layout = fs.readFileSync(path.join(root, 'app/layout.jsx'), 'utf8');
 const mobileConfig = JSON.parse(fs.readFileSync(path.resolve(root, '../mobile-app/app.json'), 'utf8'));
 const master = path.resolve(root, '..', 'DESIGN_SYSTEM.md');
+const publicPages = fs.readdirSync(path.join(root, 'src/site/pages'))
+  .filter((name) => name.endsWith('.jsx'))
+  .map((name) => fs.readFileSync(path.join(root, 'src/site/pages', name), 'utf8'))
+  .join('\n');
+const publicPartials = fs.readdirSync(path.join(root, 'src/site/partials'))
+  .filter((name) => name.endsWith('.jsx'))
+  .map((name) => fs.readFileSync(path.join(root, 'src/site/partials', name), 'utf8'))
+  .join('\n');
 
 assert.ok(fs.existsSync(master), 'Root DESIGN_SYSTEM.md must remain the source of truth');
 assert.match(css, /--font-head:\s*var\(--font-plus-jakarta/, 'Web headings must use Plus Jakarta Sans');
@@ -47,6 +55,15 @@ assert.equal(pkg.dependencies['@gsap/react'], '^2.1.2', 'GSAP React integration 
 
 assert.match(css, /font-family:\s*var\(--font-head\)/, 'Homepage headings must use the shared Plus Jakarta Sans font variable');
 assert.match(css, /color:\s*#0F172A/i, 'Homepage hero headline must use the requested dark ink');
+assert.match(css, /html body\[data-public-shell="true"\] main :is\(h1, h2, h3\)\s*\{\s*color:\s*#0F172A/i, 'Every public-page heading must use slate-900');
+assert.match(css, /html body\[data-public-shell="true"\] main :is\(p, li, span\)\s*\{\s*color:\s*#334155 !important;[\s\S]*?font-size:\s*17px !important/i, 'Public-page body text must use slate-700 and be at least 17px');
+assert.match(css, /grid-template-columns:\s*repeat\(12,\s*minmax\(0,\s*1fr\)\)/, 'Public service heroes must use a 12-column split');
+assert.match(css, /\.svc-card > \.svc-card-media\s*\{\s*padding:\s*0 !important/, 'Service card images must remain full-bleed');
+assert.doesNotMatch(css, /opacity:\s*0(?:\s*[;}])/, 'Public content must not default to zero opacity');
+assert.doesNotMatch(css, /\.thumbnail\b/, 'Bootstrap thumbnail boxes must not be used');
+assert.doesNotMatch(publicPages, /photo-1584515933487-779824d29309|photo-1576765608535-5f04d1e3f289|blood pressure being checked|stethoscope/i, 'Clinical blood-pressure imagery must be removed from public pages');
+const publicPhotoUrls = [...(publicPages + publicPartials).matchAll(/https:\/\/images\.unsplash\.com\/[^"'\s)]+/g)].map(([url]) => url);
+assert.equal(new Set(publicPhotoUrls).size, publicPhotoUrls.length, 'Public pages must not repeat image URLs');
 assert.match(home, /max-w-7xl mx-auto px-6/, 'Homepage hero must use the centered max-width 7xl container');
 assert.match(home, /lg:col-span-6/, 'Homepage hero must use a balanced six-column split');
 assert.match(css, /aspect-ratio:\s*4\s*\/\s*3/, 'Homepage hero photograph must use a 4:3 frame');

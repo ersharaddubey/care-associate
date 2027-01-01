@@ -29,7 +29,7 @@ export default function PHomeDiagnosticBooking() {
               {"We confirm location coverage, provider credentials where applicable, availability and charges before booking."}
             </p>
           </div>
-          <img className="w-full h-auto aspect-4/3 object-cover rounded-2xl" src={"https://images.unsplash.com/photo-1631815590058-860e4f83c1e8?auto=format&fit=crop&q=70&w=900"} alt="Health worker checking blood pressure" width="900" height="675" />
+          <img className="w-full h-auto aspect-4/3 object-cover rounded-2xl" src={"https://images.unsplash.com/photo-1773227055624-07b515ba87c5?auto=format&fit=crop&q=80&w=900"} alt="A caregiver helping an older adult with a mobility aid" width="900" height="675" />
         </div>
       </section>
       {" "}

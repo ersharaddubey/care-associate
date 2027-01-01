@@ -26,8 +26,8 @@ export default function PReportsCollection() {
           </div>
           <img
             className="w-full h-auto aspect-4/3 object-cover rounded-2xl shadow-sm"
-            src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&q=80&w=900"
-            alt="Medical reports and documents ready for authorised collection from a diagnostic centre"
+            src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&q=80&w=900"
+            alt="A supportive moment for patients and families"
             width="900"
             height="675"
             loading="eager"
