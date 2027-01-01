@@ -4086,3 +4086,96 @@ html body[data-public-shell="true"] .sitehead--redesigned .mobile-nav-panel a:fo
   html body[data-public-shell="true"] .sitehead--redesigned .mobile-nav-panel,
   html body[data-public-shell="true"] .sitehead--redesigned .mobile-nav-panel a { transition:none; }
 }
+
+
+/* Care Associate shared component finish — consistent controls and surfaces. */
+/* Shared controls: one height, radius, type scale and focus treatment. */
+html body[data-public-shell="true"] main :is(.btn,.navcta,.head-cta),
+html body[data-public-shell="true"] .sitefoot :is(.btn,.navcta) {
+  min-height: 44px;
+  padding: 11px 18px;
+  border-radius: 10px;
+  font-family: var(--ca-font-family, "Manrope", ui-sans-serif, system-ui, sans-serif);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0;
+  text-decoration: none;
+  transition: color .18s ease, background-color .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+html body[data-public-shell="true"] main :is(.btn,.navcta,.head-cta):focus-visible {
+  outline: 3px solid #79b9ee;
+  outline-offset: 3px;
+}
+html body[data-public-shell="true"] main :is(.btn,.navcta,.head-cta):active {
+  transform: translateY(1px);
+}
+/* One quiet card language across the public service and information grids. */
+html body[data-public-shell="true"] main :is(.detail-panel,.svc-card,.tile,.feature-card,.price-card,.contact-card) {
+  min-width: 0;
+  border: 1px solid var(--ca-border, #dce5ef);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(20, 57, 79, .06);
+}
+html body[data-public-shell="true"] main :is(.detail-panel,.tile,.feature-card,.price-card,.contact-card) {
+  padding: clamp(16px, 2vw, 24px);
+}
+html body[data-public-shell="true"] main .svc-card {
+  overflow: hidden;
+  padding: 0;
+  text-decoration: none;
+}
+html body[data-public-shell="true"] main :is(.detail-panel,.svc-card,.tile,.feature-card,.price-card,.contact-card):focus-within {
+  border-color: #9bbbd8;
+  box-shadow: 0 10px 28px rgba(20, 57, 79, .10);
+}
+html body[data-public-shell="true"] .sitefoot .ft-col {
+  padding: clamp(14px, 1.8vw, 22px);
+  border: 1px solid rgba(206, 225, 239, .16);
+  border-radius: 14px;
+  background: rgba(255,255,255,.045);
+}
+html body[data-public-shell="true"] .sitefoot .ft-col b {
+  margin-top: 0;
+  margin-bottom: 14px;
+}
+@media (max-width: 1180px) {
+  html body[data-public-shell="true"] .sitehead--redesigned .navrow {
+    grid-template-columns: auto minmax(0,1fr) auto;
+    grid-template-rows: auto;
+  }
+  html body[data-public-shell="true"] .sitehead--redesigned .mobile-nav {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+  html body[data-public-shell="true"] .sitehead--redesigned .head-cta {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}
+@media (max-width: 620px) {
+  html body[data-public-shell="true"] .sitehead--redesigned .navrow {
+    grid-template-columns: minmax(0,1fr) auto auto;
+    grid-template-rows: auto;
+  }
+  html body[data-public-shell="true"] .sitehead--redesigned .mobile-nav {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  html body[data-public-shell="true"] .sitehead--redesigned .head-cta {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  html body[data-public-shell="true"] .sitefoot .ft-col { padding: 14px; }
+  html body[data-public-shell="true"] main :is(.detail-panel,.tile,.feature-card,.price-card,.contact-card) {
+    padding: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body[data-public-shell="true"] main :is(.btn,.navcta,.head-cta,.detail-panel,.svc-card,.tile,.feature-card,.price-card,.contact-card) {
+    transition: none;
+    transform: none;
+  }
+}
