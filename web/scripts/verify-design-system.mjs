@@ -39,12 +39,10 @@ assert.doesNotMatch(motion, /autoAlpha|opacity\s*:\s*0(?:[.,\s}]|$)/, 'GSAP reve
 assert.match(motion, /clearProps:\s*'all'/, 'GSAP must clear all inline animation properties after reveals');
 assert.match(motion, /immediateRender\s*=\s*false/, 'Scroll-triggered reveals must not pre-hide off-screen content');
 assert.match(motion, /start:\s*'top 90%'/, 'Scroll reveals must start at the specified 90 percent viewport threshold');
+assert.doesNotMatch(motion, /pointerdown|pointerover|keydown|scale:\s*0\.97|y:\s*-2/, 'No GSAP press or hover movement handlers');
 assert.match(motion, /once:\s*true/, 'Scroll reveals must run only once');
 assert.match(motion, /usePathname/, 'Motion must reinitialize on client-side route changes');
 assert.match(motion, /revertOnUpdate:\s*true/, 'GSAP contexts must revert on route updates');
-assert.match(motion, /scale:\s*0\.97/, 'Controls must have tactile press feedback');
-assert.ok(motion.includes("addEventListener('keydown'"), 'Keyboard users must receive tactile press feedback');
-assert.match(motion, /y:\s*-2/, 'Cards must use restrained hover lift');
 assert.match(mobileTheme, /p:\s*'#1767A5'/, 'Mobile primary action must use the shared established brand blue');
 assert.match(mobileTheme, /bg:\s*'#FAF9F6'/, 'Mobile canvas must use warm alabaster');
 assert.match(mobileTheme, /text:\s*'#18181B'/, 'Mobile text must use deep charcoal');
@@ -53,7 +51,6 @@ assert.equal(mobileConfig.expo.plugins.find((entry) => Array.isArray(entry) && e
 assert.equal(pkg.dependencies.gsap, '^3.15.1', 'GSAP runtime dependency is required');
 assert.equal(pkg.dependencies['@gsap/react'], '^2.1.2', 'GSAP React integration dependency is required');
 
-assert.match(css, /font-family:\s*"Plus Jakarta Sans"/, 'Homepage hero must use Plus Jakarta Sans');
 assert.match(css, /font-family:\s*var\(--font-head\)/, 'Homepage headings must use the shared Plus Jakarta Sans font variable');
 assert.match(css, /color:\s*#0F172A/i, 'Homepage hero headline must use the requested dark ink');
 assert.match(home, /max-w-7xl mx-auto px-6/, 'Homepage hero must use the centered max-width 7xl container');
@@ -69,9 +66,9 @@ assert.doesNotMatch(home + css, /photo-1584515933487-779824d29309|photo-15767656
 assert.equal((home.match(/className="home-service-card"/g) || []).length, 15, 'Homepage service directory must render all 15 icon cards');
 assert.equal((home.match(/className="home-service-points"/g) || []).length, 15, 'Each icon service card must include a readable bullet point');
 assert.match(css, /\.home-service-grid\s*\{[^}]*grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\)/s, 'Homepage service directory must use three columns on desktop');
-assert.equal((home.match(/className="detail-panel home-image-card p-0"/g) || []).length, 6, 'Homepage image cards must use edge-to-edge zero-padding wrappers');
-assert.equal((home.match(/className="panel-img p-0"/g) || []).length, 6, 'Homepage card images must have zero inner padding');
-assert.equal((home.match(/home-image-card-content p-6/g) || []).length, 6, 'Homepage image card copy must use consistent 24px padding');
+assert.equal((home.match(/className="home-media-card"/g) || []).length, 2, 'Homepage has two full-bleed media cards');
+assert.equal((home.match(/className="home-story-card"/g) || []).length, 4, 'Story section uses four icon cards');
+assert.equal((home.match(/images\.unsplash\.com/g) || []).length, 3, 'Homepage uses exactly three photos');
 const photoIds = [...home.matchAll(/images\.unsplash\.com\/(photo-[^?"]+)/g)].map((match) => match[1]);
 assert.equal(new Set(photoIds).size, photoIds.length, 'Homepage photography must not repeat an image');
 

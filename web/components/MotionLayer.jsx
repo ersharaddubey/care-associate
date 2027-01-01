@@ -9,7 +9,7 @@ import { useGSAP } from '@gsap/react';
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const CARD_SELECTOR = [
-  '.detail-panel', '.svc-card', '.service-card', '.home-service-card', '.feature-card', '.feature-group',
+  '.detail-panel', '.svc-card', '.service-card', '.home-service-card', '.home-media-card', '.home-story-card', '.feature-card', '.feature-group',
   '.contact-card', '.price-card', '.step-card', '.process-step', '.trust-item',
   '.faq-item', '.hospital-finder', '.tile', '.ca-card', '.ca-panel',
   '.ca-section-card', '.ca-auth-card', '.ca-stat-card', '.ca-dashboard-card', '.info-card'
@@ -81,57 +81,12 @@ export default function MotionLayer({ children }) {
           y: 0, duration: 0.36, stagger: 0.045, ease: 'power2.out'
         }, { trigger: '[data-word-reveal]', start: 'top 90%', once: true });
 
-        const controlSelector = 'a.btn, a.navcta, a.head-cta, button, [role="button"], .mobile-quickbar a';
-        const cardSelector = '.svc-card, .service-card, .detail-panel, .feature-card, .tile, .step-card, .trust-item, .contact-card, .price-card';
-        const find = (event, selector) => event.target?.closest?.(selector);
-        const press = (event) => {
-          const control = find(event, controlSelector);
-          if (control && !control.matches(':disabled, [aria-disabled="true"]')) {
-            gsap.to(control, { scale: 0.97, duration: 0.12, ease: 'power2.out', overwrite: true });
-          }
-        };
-        const release = (event) => {
-          const control = find(event, controlSelector);
-          if (control) gsap.to(control, { scale: 1, duration: 0.18, ease: 'power3.out', overwrite: true });
-        };
-        const keyPress = (event) => {
-          if (event.key === 'Enter' || event.key === ' ') press(event);
-        };
-        const keyRelease = (event) => {
-          if (event.key === 'Enter' || event.key === ' ') release(event);
-        };
-        const lift = (event) => {
-          if (event.pointerType === 'touch') return;
-          const card = find(event, cardSelector);
-          if (card && !card.contains(event.relatedTarget)) gsap.to(card, { y: -2, duration: 0.18, ease: 'power3.out', overwrite: true });
-        };
-        const settle = (event) => {
-          const control = find(event, controlSelector);
-          if (control && !control.contains(event.relatedTarget)) release(event);
-          const card = find(event, cardSelector);
-          if (card && !card.contains(event.relatedTarget)) gsap.to(card, { y: 0, duration: 0.2, ease: 'power3.out', overwrite: true });
-        };
-        root.addEventListener('pointerdown', press);
-        root.addEventListener('pointerup', release);
-        root.addEventListener('pointercancel', release);
-        root.addEventListener('keydown', keyPress);
-        root.addEventListener('keyup', keyRelease);
-        root.addEventListener('pointerover', lift);
-        root.addEventListener('pointerout', settle);
-
         const refresh = () => ScrollTrigger.refresh();
         root.querySelectorAll('img').forEach((img) => {
           if (!img.complete) { img.addEventListener('load', refresh); imageListeners.push(img); }
         });
 
         return () => {
-          root.removeEventListener('pointerdown', press);
-          root.removeEventListener('pointerup', release);
-          root.removeEventListener('pointercancel', release);
-          root.removeEventListener('keydown', keyPress);
-          root.removeEventListener('keyup', keyRelease);
-          root.removeEventListener('pointerover', lift);
-          root.removeEventListener('pointerout', settle);
           imageListeners.forEach((img) => img.removeEventListener('load', refresh));
           pending.forEach((node) => node.removeAttribute('data-motion-reveal'));
           root.removeAttribute('data-motion-active');
