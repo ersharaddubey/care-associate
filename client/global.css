@@ -4017,10 +4017,9 @@ html body[data-public-shell="true"] main #hospitals.hp-sec > .max-w-7xl > p.mt-4
 }
 
 /* Predictable sizing for every element, including generated pseudo-elements. */
-html body[data-public-shell="true"],
-html body[data-public-shell="true"] *,
-html body[data-public-shell="true"] *::before,
-html body[data-public-shell="true"] *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 html body[data-public-shell="true"] {
