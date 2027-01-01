@@ -21,11 +21,11 @@ export function FavouritePicker({api,msg,favourites,reload}){
   useEffect(()=>{api('/bookings/mine').then(rows=>setHelpers([...new Map(rows.filter(x=>x.helper?._id).map(x=>[x.helper._id,x.helper])).values()])).catch(e=>msg(e.message))},[]);
   const saved=new Set(favourites.map(x=>String(x._id)));
   const toggle=id=>api('/patient/favourites/'+id,'POST').then(reload).catch(e=>msg(e.message));
-  return <>{helpers.map(h=><p className="parity-row" key={h._id}><span>{h.name}</span><button type="button" className="parity-btn" onClick={()=>toggle(h._id)}>{saved.has(String(h._id))?'Remove favourite':'Add favourite'}</button></p>)}</>;
+  return <>{helpers.map(h=><p className="parity-row" key={h._id}><span>{h.name}</span><button type="button" className="button" onClick={()=>toggle(h._id)}>{saved.has(String(h._id))?'Remove favourite':'Add favourite'}</button></p>)}</>;
 }
 
 export function UpiEditor({user,api,msg,onUserChange}){
   const [upi,setUpi]=useState(user.upiId||'');
   const save=async e=>{e.preventDefault();try{await api('/me/upi','POST',{upiId:upi.trim()});onUserChange({...user,upiId:upi.trim(),verified:false});msg('UPI ID saved. An admin will verify your account again.')}catch(x){msg(x.message)}};
-  return <form className="card listing feature-panel parity-upi" onSubmit={save}><h2>Payout UPI ID</h2><p>Changing this pauses job acceptance until an admin verifies you again.</p><input required value={upi} onChange={e=>setUpi(e.target.value)} placeholder="name@bank"/><button className="primary" disabled={upi.trim()===(user.upiId||'')}>Save UPI ID</button></form>;
+  return <form className="card listing feature-panel parity-upi" onSubmit={save}><h2>Payout UPI ID</h2><p>Changing this pauses job acceptance until an admin verifies you again.</p><input required value={upi} onChange={e=>setUpi(e.target.value)} placeholder="name@bank"/><button className="button" disabled={upi.trim()===(user.upiId||'')}>Save UPI ID</button></form>;
 }
