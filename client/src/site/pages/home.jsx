@@ -336,12 +336,12 @@ export default function PHome() {
           <div className="hospital-finder" id="hospital-finder">
             <label htmlFor="hospitalCity">{"Your city"}</label>
             <div className="city-chips" role="group" aria-label="Popular cities">
-              <button type="button" className="city-chip" data-city="Delhi">{"Delhi"}</button>
-              <button type="button" className="city-chip" data-city="Gurugram">{"Gurugram"}</button>
-              <button type="button" className="city-chip" data-city="Noida">{"Noida"}</button>
-              <button type="button" className="city-chip" data-city="Faridabad">{"Faridabad"}</button>
-              <button type="button" className="city-chip" data-city="Ghaziabad">{"Ghaziabad"}</button>
-              <button type="button" className="city-chip" data-city="Varanasi">{"Varanasi"}</button>
+              <button type="button" className="button" data-city="Delhi">{"Delhi"}</button>
+              <button type="button" className="button" data-city="Gurugram">{"Gurugram"}</button>
+              <button type="button" className="button" data-city="Noida">{"Noida"}</button>
+              <button type="button" className="button" data-city="Faridabad">{"Faridabad"}</button>
+              <button type="button" className="button" data-city="Ghaziabad">{"Ghaziabad"}</button>
+              <button type="button" className="button" data-city="Varanasi">{"Varanasi"}</button>
             </div>
             <div className="hospital-search-row">
               <input id="hospitalCity" type="text" placeholder="Or type your city" autoComplete="address-level2" />
