@@ -4340,6 +4340,9 @@ html body[data-public-shell="true"] main .svc-grid {
   gap: clamp(16px, 1.8vw, 22px);
 }
 html body[data-public-shell="true"] main .svc-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   overflow: hidden;
   border: 1px solid var(--border-subtle) !important;
   border-radius: 16px !important;
@@ -4348,10 +4351,16 @@ html body[data-public-shell="true"] main .svc-card {
   color: var(--text-body) !important;
   text-decoration: none;
 }
+html body[data-public-shell="true"] main .svc-card > .svc-card-media {
+  flex: none;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: var(--ca-mist);
+}
 html body[data-public-shell="true"] main .svc-card-media img {
   display: block;
   width: 100%;
-  height: 190px;
+  height: 100%;
   object-fit: cover;
 }
 html body[data-public-shell="true"] main .svc-card > div:not(.svc-card-media) {
@@ -4460,7 +4469,7 @@ html body[data-public-shell="true"] main .actions .btn {
     padding: 19px !important;
   }
   html body[data-public-shell="true"] main .svc-card-media img {
-    height: 176px;
+    height: 100%;
   }
   html body[data-public-shell="true"] main .actions .btn {
     flex: 1 1 180px;
