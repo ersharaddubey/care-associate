@@ -8,4 +8,10 @@ export default {
   env: { NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL || site.apiUrl },
   redirects: async () => old.redirects,
   headers: async () => (process.env.NODE_ENV === 'production' ? old.headers : []),
+  // pages.js reads these JSX files at runtime to build the public page index.
+  // Include them in Vercel's serverless function trace so /dashboard and
+  // other routes that load the shared page module do not fail with ENOENT.
+  outputFileTracingIncludes: {
+    '/*': ['./src/site/pages/**/*.jsx'],
+  },
 };
