@@ -18,10 +18,10 @@ export default function PLaundryEssentialsPickup() {
               {"Hospital attendants, older adults and recovering patients who need permitted personal items collected or delivered."}
             </p>
             <div className="actions">
-              <a className="btn" href={"/dashboard/?next=book&service=laundry"}>
+              <a className="button" href={"/dashboard/?next=book&service=laundry"}>
                 {"Request this service"}
               </a>
-              <a className="btn secondary" href="/contact/">
+              <a className="button" href="/contact/">
                 {"Ask our team"}
               </a>
             </div>
@@ -167,10 +167,10 @@ export default function PLaundryEssentialsPickup() {
             </p>
           </article>
           <div className="actions">
-            <a className="btn" href={"/dashboard/?next=book&service=laundry"}>
+            <a className="button" href={"/dashboard/?next=book&service=laundry"}>
               {"Request Laundry & Essentials Pickup"}
             </a>
-            <a className="btn secondary" href="/services/">
+            <a className="button" href="/services/">
               {"Compare services"}
             </a>
           </div>
