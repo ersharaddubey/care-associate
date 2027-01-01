@@ -18,10 +18,10 @@ export default function PHomeDiagnosticBooking() {
               {"Patients with an existing test requisition who are eligible for home sample collection."}
             </p>
             <div className="actions">
-              <a className="btn" href={"/dashboard/?next=book&service=home-diagnostics"}>
+              <a className="button" href={"/dashboard/?next=book&service=home-diagnostics"}>
                 {"Request this service"}
               </a>
-              <a className="btn secondary" href="/contact/">
+              <a className="button" href="/contact/">
                 {"Ask our team"}
               </a>
             </div>
@@ -170,10 +170,10 @@ export default function PHomeDiagnosticBooking() {
             </p>
           </article>
           <div className="actions">
-            <a className="btn" href={"/dashboard/?next=book&service=home-diagnostics"}>
+            <a className="button" href={"/dashboard/?next=book&service=home-diagnostics"}>
               {"Request Home Diagnostic Booking"}
             </a>
-            <a className="btn secondary" href="/services/">
+            <a className="button" href="/services/">
               {"Compare services"}
             </a>
           </div>
