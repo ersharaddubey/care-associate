@@ -4,7 +4,6 @@ import Footer from '../src/site/partials/footer.jsx';
 import Icons from '../src/site/partials/icons.jsx';
 import Emergency from './Emergency';
 import SiteBehaviour from './SiteBehaviour';
-import HealthcareVisuals from './HealthcareVisuals';
 
 export default function Shell({ children }) {
   return (
@@ -21,7 +20,6 @@ export default function Shell({ children }) {
           <a className="qb-ambulance" href="#emergency" data-open-emergency>Ambulance</a>
           <a className="qb-book" href="/dashboard/?next=book">Book</a>
         </div>
-        <HealthcareVisuals />
         <SiteBehaviour />
       </body>
     </html>
