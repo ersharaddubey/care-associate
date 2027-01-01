@@ -3925,7 +3925,10 @@ html body[data-public-shell="true"] main .actions {
   border-radius: 10px;
   background: #4C685C;
   color: #FFFFFF;
-  font: 600 14px/1.2 var(--font-body, inherit);
+  font-family: var(--font-body, Arial, sans-serif);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
   text-align: center;
   text-decoration: none;
   cursor: pointer;
