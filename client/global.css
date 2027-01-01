@@ -3061,8 +3061,6 @@ main .hp-sec .section-head { max-width: 720px; margin: 0 0 32px; }
 .home-hero-copy, .home-hero-media { min-width: 0; }
 main .home-hero .hero-price { margin: 20px 0; padding: 16px 20px; background: #F8FAFC; border: 1px solid #D8DDD9; border-radius: 12px; color: #1E293B; }
 .hp-sec .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 16px; }
-main .hp-sec :is(a, button).hp-btn-outline:not(.hp-x) { background: #FFFFFF; color: #4C685C; }
-main .hp-sec :is(a, button).hp-btn-outline:not(.hp-x):hover { background: #F4F5F4; }
 .home-hero-trust { display: grid; gap: 12px; margin-top: 24px; }
 .home-hero-trust > div { display: flex; flex-direction: column; }
 .home-hero-trust strong { color: #222B27; font-size: 14px; }
