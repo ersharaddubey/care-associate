@@ -26,8 +26,8 @@ export default function PQueueAssistance() {
           </div>
           <img
             className="w-full h-auto aspect-4/3 object-cover rounded-2xl shadow-sm"
-            src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=900"
-            alt="Hospital waiting area where patients and families manage OPD and diagnostic queues"
+            src="https://images.unsplash.com/photo-1555252333-9f8e92e65df9?auto=format&fit=crop&q=80&w=900"
+            alt="A supportive moment for patients and families"
             width="900"
             height="675"
             loading="eager"

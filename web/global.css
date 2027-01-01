@@ -128,7 +128,7 @@ main { display: block; min-height: 55vh; }
 .topnav{display:flex;align-items:center;justify-content:center;min-width:0}
 /* ---------- 5b. Slider (every public page) ---------- */
 
-.slide { inset: 0; display: flex; align-items: center; background: var(--navy) center / cover no-repeat; opacity: 0; visibility: hidden; transition: opacity .5s ease, visibility .5s; }
+.slide { inset: 0; display: flex; align-items: center; background: var(--navy) center / cover no-repeat; opacity: 1; visibility: visible; transition: opacity .5s ease, visibility .5s; }
 .slide.is-active { opacity: 1; visibility: visible; }
 .slide::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(24, 24, 27, .82) 0%, rgba(24, 24, 27, .5) 38%, rgba(24, 24, 27, 0) 62%); }
 .slide .wrap { position: relative; }
@@ -362,7 +362,7 @@ button:not(.filter-btn):not(.slider-btn):not(.slider-pause){min-height:44px}
 :where(.site-main,.page-main,main) :is(.tile,.step-card,.feature-card,.contact-card,.faq-item,.action-tile)::after{
   content:"";position:absolute;z-index:0;top:0;bottom:0;left:0;width:38%;pointer-events:none;
   background:linear-gradient(100deg,transparent,rgba(255,255,255,.52),transparent);
-  transform:translateX(-130%) skewX(-18deg);opacity:0;
+  transform:translateX(-130%) skewX(-18deg);opacity:1;
 }
 :where(.site-main,.page-main,main) :is(.tile,.step-card,.feature-card,.contact-card,.action-tile):hover{border-color:color-mix(in srgb,var(--teal) 42%,var(--line));
   box-shadow:0 22px 44px rgba(24, 24, 27, .12),0 0 0 4px rgba(18, 79, 128, .045);
@@ -415,7 +415,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 :where(main,.site-main,.page-main) .tile{isolation:isolate}
 :where(main,.site-main,.page-main) .tile:after{
  content:"";position:absolute;inset:0 auto 0 -55%;width:36%;pointer-events:none;
- background:linear-gradient(100deg,transparent,rgba(255,255,255,.62),transparent);transform:skewX(-18deg);opacity:0
+ background:linear-gradient(100deg,transparent,rgba(255,255,255,.62),transparent);transform:skewX(-18deg);opacity:1
 }
 :where(main,.site-main,.page-main) .tile:hover:after{opacity:1;}
 
@@ -3757,7 +3757,7 @@ main .hero.ca-has-health-visual > .wrap {
 
 /* ---------- Shared navigation, controls, surfaces and motion ---------- */
 .ca-motion-root { display: contents; }
-/* Reveal targets remain visible until their GSAP ScrollTrigger actually starts. */
+/* Motion targets stay visible at their default state. */
 
 html body[data-public-shell="true"] .sitehead--redesigned .mobile-nav {
   display: none;
@@ -4032,4 +4032,98 @@ main p > a.btn + a.btn, main div > a.btn + a.btn { margin-inline-start: 4px; }
 main ul.service-detail-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; padding: 0; list-style: none; }
 main ul.service-detail-list > li { margin: 0; padding: 20px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; color: #334155; }
 main ul.service-detail-list > li::before { content: none; }
-main .home-service-grid > :nth-child(n+7) { display: none; }
+/* Public pages follow the strict slate contrast, readable type and split-hero rules. */
+html body[data-public-shell="true"] {
+  background-color: #FFFFFF;
+  color: #0F172A;
+}
+html body[data-public-shell="true"] main :is(h1, h2, h3) {
+  color: #0F172A !important;
+  font-family: var(--font-head);
+  font-weight: 700;
+  letter-spacing: -.025em;
+}
+html body[data-public-shell="true"] main h1 { font-size: 36px; }
+html body[data-public-shell="true"] main h2 { font-size: 30px; }
+html body[data-public-shell="true"] main h3 { font-size: 20px; }
+html body[data-public-shell="true"] main :is(p, li, span) {
+  color: #334155 !important;
+  font-family: var(--font-body);
+  font-size: 17px !important;
+  font-weight: 400;
+  line-height: 1.65;
+}
+html body[data-public-shell="true"] main :is(p, li, span) a {
+  color: inherit;
+}
+html body[data-public-shell="true"] main :is(.btn, .hp-btn, .navcta, .head-cta) span {
+  color: #FFFFFF !important;
+  font-size: inherit !important;
+}
+html body[data-public-shell="true"] main > section:first-of-type {
+  background: #F8FAFC !important;
+}
+html body[data-public-shell="true"] main > section:nth-of-type(even):not(.cta) {
+  background-color: #F8FAFC;
+}
+html body[data-public-shell="true"] main .hp-mint {
+  background: #F8FAFC !important;
+}
+html body[data-public-shell="true"] main .hero.svc-hero {
+  padding-block: 64px;
+}
+html body[data-public-shell="true"] .topbar,
+html body[data-public-shell="true"] .sitefoot {
+  background: #0F172A !important;
+  background-image: none !important;
+  color: #FFFFFF;
+}
+html body[data-public-shell="true"] .sitehead--redesigned .head-cta,
+html body[data-public-shell="true"] main :is(.btn, .navcta):not(.secondary):not(.ghost):not(.light) {
+  border-color: #0F766E;
+  background-color: #0F766E;
+  color: #FFFFFF;
+}
+html body[data-public-shell="true"] main :is(.btn, .navcta):not(.secondary):not(.ghost):not(.light):hover {
+  border-color: #115E59;
+  background-color: #115E59;
+}
+html body[data-public-shell="true"] main .btn.secondary {
+  border-color: #0F766E;
+  background-color: #FFFFFF;
+  color: #0F766E;
+}
+html body[data-public-shell="true"] main .hero.svc-hero > .wrap {
+  display: grid;
+  width: min(100% - 48px, 1280px);
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+}
+html body[data-public-shell="true"] main .hero.svc-hero > .wrap > img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  height: auto;
+  object-fit: cover;
+  border-radius: 16px;
+}
+html body[data-public-shell="true"] main .svc-card > .svc-card-media {
+  padding: 0 !important;
+}
+html body[data-public-shell="true"] main .svc-card > div:not(.svc-card-media) {
+  padding: 24px;
+}
+@media (min-width: 1024px) {
+  html body[data-public-shell="true"] main h1 { font-size: 48px; }
+  html body[data-public-shell="true"] main .hero.svc-hero > .wrap {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: center;
+  }
+  html body[data-public-shell="true"] main .hero.svc-hero > .wrap > :first-child,
+  html body[data-public-shell="true"] main .hero.svc-hero > .wrap > img {
+    grid-column: span 6;
+  }
+}

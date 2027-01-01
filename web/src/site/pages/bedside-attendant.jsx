@@ -26,8 +26,8 @@ export default function PBedsideAttendant() {
           </div>
           <img
             className="w-full h-auto aspect-4/3 object-cover rounded-2xl shadow-sm"
-            src="https://images.unsplash.com/photo-1762955911431-4c44c7c3f408?auto=format&fit=crop&q=80&w=900"
-            alt="Caregiver sitting with an elderly patient, providing non-medical companionship at the bedside"
+            src="https://images.unsplash.com/photo-1516820612845-a13894592046?auto=format&fit=crop&q=80&w=900"
+            alt="A supportive moment for patients and families"
             width="900"
             height="675"
             loading="eager"

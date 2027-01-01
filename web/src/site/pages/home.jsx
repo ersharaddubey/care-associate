@@ -6,7 +6,7 @@ export default function PHome() {
       <ca-comment data-v={"description: Book hospital assistance for queues, reports, prescribed medicine pickup, paperwork and ambulance arrangements from Care Associate."} />
       {" "}
       <section className="hp-sec home-hero">
-        <div className="home-hero-grid grid grid-cols-1 lg:grid-cols-12 gap-12 items-center max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+        <div className="home-hero-grid grid grid-cols-1 lg:grid-cols-12 gap-10 items-center max-w-7xl mx-auto px-6 lg:px-10">
           <div className="home-hero-copy col-span-12 lg:col-span-6">
             <span className="eyebrow">{"Non-medical hospital assistance"}</span>
             <h1>{"A trusted companion for every hospital visit."}</h1>

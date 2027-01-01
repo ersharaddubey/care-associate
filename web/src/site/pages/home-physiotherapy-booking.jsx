@@ -26,8 +26,8 @@ export default function PHomePhysiotherapyBooking() {
           </div>
           <img
             className="w-full h-auto aspect-4/3 object-cover rounded-2xl shadow-sm"
-            src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&q=80&w=900"
-            alt="Physiotherapist helping a patient with mobility exercises at home"
+            src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&q=80&w=900"
+            alt="A supportive moment for patients and families"
             width="900"
             height="675"
             loading="eager"

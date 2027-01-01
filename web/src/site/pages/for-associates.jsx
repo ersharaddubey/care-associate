@@ -19,8 +19,8 @@ export default function PForAssociates() {
           </div>
           <img
             className="w-full h-auto aspect-4/3 object-cover rounded-2xl shadow-sm"
-            src="https://images.unsplash.com/photo-1581579438747-1dc8d17bbce4?auto=format&fit=crop&q=80&w=900"
-            alt="Care Associates providing local non-clinical hospital support"
+            src="https://images.unsplash.com/photo-1582461683408-8e3bca6d05d4?auto=format&fit=crop&q=80&w=900"
+            alt="A supportive moment for patients and families"
             width="900"
             height="675"
             loading="eager"
