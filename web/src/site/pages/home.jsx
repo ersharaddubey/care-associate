@@ -7,7 +7,7 @@ export default function PHome() {
       {" "}
       <section className="hero home home-hero">
         <div className="home-hero-grid max-w-7xl mx-auto px-6">
-          <div className="home-hero-copy col-span-12 lg:col-span-5">
+          <div className="home-hero-copy col-span-12 lg:col-span-6">
             <span className="eyebrow">{"Non-medical hospital assistance"}</span>
             <h1>{"A trusted companion for every hospital visit."}</h1>
             <p className="hero-intro">
@@ -31,8 +31,13 @@ export default function PHome() {
               <a href="tel:112">{"112"}</a>
               {" first."}
             </p>
+            <div className="home-hero-trust" aria-label="Care Associate service commitments">
+              <div><strong>{"Non-medical support"}</strong><span>{"Practical help, not clinical care"}</span></div>
+              <div><strong>{"Clear pricing"}</strong><span>{"Know the fee before booking"}</span></div>
+              <div><strong>{"Family updates"}</strong><span>{"Stay informed during the task"}</span></div>
+            </div>
           </div>
-          <div className="home-hero-media col-span-12 lg:col-span-7">
+          <div className="home-hero-media col-span-12 lg:col-span-6">
             <img
               className="home-hero-photo"
               src="https://images.unsplash.com/photo-1762955911431-4c44c7c3f408?auto=format&fit=crop&q=85&w=1600"
@@ -41,6 +46,13 @@ export default function PHome() {
               height="1200"
               fetchPriority="high"
             />
+            <div className="home-hero-verification">
+              <span className="home-hero-verified">
+                <svg className="icon" aria-hidden="true"><use href="#i-shield" /></svg>
+                {"Verified Care Associates"}
+              </span>
+              <p>{"Practical support with clear task updates for your family."}</p>
+            </div>
           </div>
         </div>
       </section>
@@ -59,7 +71,6 @@ export default function PHome() {
             <span data-reveal-word aria-hidden="true">hospital</span>
             <span data-reveal-word aria-hidden="true">tasks.</span>
           </h2>
-          <img className="section-context-image" src="https://images.unsplash.com/photo-1631815590058-860e4f83c1e8?auto=format&fit=crop&q=75&w=1100" alt="Healthcare professional preparing diagnostic samples" width="1100" height="520" loading="lazy" />
         </div>
       </section>
       {" "}
@@ -320,7 +331,6 @@ export default function PHome() {
           <div>
             <h2>{"Get the Care Associate app"}</h2>
             <p>{"Book help, follow your booking and apply to work as a Care Associate from your Android phone. Scan the QR code or use the button."}</p>
-            <img className="section-context-image app-context-image" src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&q=75&w=900" alt="Healthcare professional discussing care with a patient" width="900" height="480" loading="lazy" />
             <a className="btn" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">{"Download the app"}</a>
           </div>
           <div className="app-qr-wrap">
@@ -366,7 +376,6 @@ export default function PHome() {
           <div className="section-head">
             <h2>{"Safe and accountable"}</h2>
             <p>{"Non-clinical hospital assistance with clear limits. Clinical care stays with hospital staff and licensed providers."}</p>
-            <img className="section-context-image" src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&q=75&w=1100" alt="Healthcare team working together in a clinical setting" width="1100" height="520" loading="lazy" />
           </div>
           <div className="actions">
             <a className="btn" href="/dashboard/?next=book">{"Book assistance"}</a>
