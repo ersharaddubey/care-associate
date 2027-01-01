@@ -64,6 +64,7 @@ assert.match(home, /home-hero-trust/, 'Homepage hero must surface trust details'
 assert.match(home, /home-hero-photo/, 'Homepage hero must use the dedicated senior-companion photo');
 assert.doesNotMatch(home + css, /photo-1584515933487-779824d29309|photo-1576765608535-5f04d1e3f289/, 'Legacy blood-pressure imagery must be removed');
 assert.equal((home.match(/className="home-service-card"/g) || []).length, 15, 'Homepage service directory must render all 15 icon cards');
+assert.equal((home.match(/className="home-service-points"/g) || []).length, 15, 'Each icon service card must include a readable bullet point');
 assert.match(css, /\.home-service-grid\s*\{[^}]*grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\)/s, 'Homepage service directory must use three columns on desktop');
 assert.equal((home.match(/className="detail-panel home-image-card p-0"/g) || []).length, 6, 'Homepage image cards must use edge-to-edge zero-padding wrappers');
 assert.equal((home.match(/className="panel-img p-0"/g) || []).length, 6, 'Homepage card images must have zero inner padding');
