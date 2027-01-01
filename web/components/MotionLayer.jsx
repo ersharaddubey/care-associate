@@ -88,18 +88,28 @@ export default function MotionLayer({ children }) {
           const control = find(event, controlSelector);
           if (control) gsap.to(control, { scale: 1, duration: 0.18, ease: 'power3.out', overwrite: true });
         };
+        const keyPress = (event) => {
+          if (event.key === 'Enter' || event.key === ' ') press(event);
+        };
+        const keyRelease = (event) => {
+          if (event.key === 'Enter' || event.key === ' ') release(event);
+        };
         const lift = (event) => {
           if (event.pointerType === 'touch') return;
           const card = find(event, cardSelector);
           if (card && !card.contains(event.relatedTarget)) gsap.to(card, { y: -2, duration: 0.18, ease: 'power3.out', overwrite: true });
         };
         const settle = (event) => {
+          const control = find(event, controlSelector);
+          if (control && !control.contains(event.relatedTarget)) release(event);
           const card = find(event, cardSelector);
           if (card && !card.contains(event.relatedTarget)) gsap.to(card, { y: 0, duration: 0.2, ease: 'power3.out', overwrite: true });
         };
         root.addEventListener('pointerdown', press);
         root.addEventListener('pointerup', release);
         root.addEventListener('pointercancel', release);
+        root.addEventListener('keydown', keyPress);
+        root.addEventListener('keyup', keyRelease);
         root.addEventListener('pointerover', lift);
         root.addEventListener('pointerout', settle);
 
@@ -112,6 +122,8 @@ export default function MotionLayer({ children }) {
           root.removeEventListener('pointerdown', press);
           root.removeEventListener('pointerup', release);
           root.removeEventListener('pointercancel', release);
+          root.removeEventListener('keydown', keyPress);
+          root.removeEventListener('keyup', keyRelease);
           root.removeEventListener('pointerover', lift);
           root.removeEventListener('pointerout', settle);
           imageListeners.forEach((img) => img.removeEventListener('load', refresh));
