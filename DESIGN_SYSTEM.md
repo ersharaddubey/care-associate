@@ -85,3 +85,27 @@ Before finalizing frontend work, verify:
 8. **Robustness:** Does essential content remain available if motion or JavaScript fails?
 
 Do not declare a design-system pass based on source inspection alone. Validate the actual rendered UI at mobile, tablet, and desktop widths, run the project's verification scripts and production build, and review browser screenshots before calling the work complete.
+---
+
+## PART 4: NEXT.JS + GSAP TECHNICAL RULES
+*(Inspired by Official GreenSock gsap-skills & gsap-nextjs)*
+
+### 1. Mandatory Next.js & React Setup
+* **Client Directive:** Every component using GSAP MUST include `'use client';` at the top of the file.
+* **Use `useGSAP()` Hook Only:** Never use `useEffect` or `useLayoutEffect` for GSAP animations. Always import and use `useGSAP` from `@gsap/react` with a container `scope` ref for automatic React StrictMode cleanup:
+  ```tsx
+  const container = useRef<HTMLDivElement>(null);
+  useGSAP(() => {
+    // All gsap.to / gsap.from / ScrollTrigger code here
+  }, { scope: container });
+  ```
+* **Plugin Registration:** Register plugins once outside the component (`gsap.registerPlugin(ScrollTrigger)`). Note: All GSAP plugins (including SplitText, ScrollSmoother, DrawSVG) are 100% free in the standard `gsap` package.
+
+### 2. GSAP Animation & ScrollTrigger Standards
+* **No Flash of Unstyled Content (FOUC):** When using `gsap.from()`, set initial hidden states via CSS (`opacity: 0`) or `gsap.set()` before animating, or use `autoAlpha: 0` instead of `opacity: 0` so hidden elements aren't clickable.
+* **ScrollTrigger Hygiene:**
+  * Always attach `ScrollTrigger` to a parent timeline or scoped ref.
+  * For scrubbed animations (`scrub: 1`), always set `ease: "none"` so scroll tracking feels 1:1 and natural.
+  * Never animate the trigger element itself on the Y-axis if it shifts trigger start/end positions.
+* **Responsive Animations:** Always wrap breakpoint-specific animations inside `gsap.matchMedia()` so mobile devices don't get heavy desktop parallax/pinning effects.
+* **Performance:** Use `gsap.quickTo()` for high-frequency mouse-follow or magnetic button effects instead of creating new tweens on every `mousemove` event.
