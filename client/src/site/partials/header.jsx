@@ -13,7 +13,6 @@ export default function PHeader() {
           <a className="logo logo--icon" href="/" aria-label="Care Associate home">
             <img className="logo-img" src="/logo-icon.png" alt="" width="64" height="44" /><span className="logo-wordmark"><strong>Care Associate</strong><small>HOSPITAL &amp; HOME ASSISTANCE</small></span>
           </a>
-</details>
           <nav className="topnav" aria-label="Main navigation">
             <a href="/">{"Home"}</a>
             <a href="/services/">{"Services"}</a>
