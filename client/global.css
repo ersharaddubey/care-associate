@@ -3963,7 +3963,7 @@ html body[data-public-shell="true"] .sitefoot .ft-col > b {
 
 /* Strict homepage contrast and typography contract. */
 
-/* ===== Homepage (DESIGN_SYSTEM.md) ===== */
+/* ===== Homepage visual system ===== */
 main .hp-sec { padding-block: clamp(56px, 7vw, 96px); background: #FFFFFF; }
 main .hp-alt { background: #F8FAFC; }
 main .hp-mint { background: #F0FDFA; }
