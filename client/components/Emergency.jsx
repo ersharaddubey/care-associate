@@ -53,13 +53,13 @@ export default function Emergency() {
 
   return (
     <>
-      <button className="button" type="button" data-open-emergency aria-haspopup="dialog">
+      <button className="btn btn-primary" type="button" data-open-emergency aria-haspopup="dialog">
         <svg className="icon"><use href="#i-alert" /></svg>Ambulance
       </button>
       <dialog ref={dialog} id="emergency" className="emergency-dialog" aria-labelledby="emergency-title" onClose={onClose} onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}>
         <div className="ed-head">
           <h2 id="emergency-title">Ambulance / urgent help</h2>
-          <button type="button" className="button" aria-label="Close" onClick={() => dialog.current.close()}>×</button>
+          <button type="button" className="btn btn-primary" aria-label="Close" onClick={() => dialog.current.close()}>×</button>
         </div>
         <p className="ed-lead">Life-threatening emergency? Call <a href="tel:112">112</a> first. No account needed; our team usually calls back in 5–15 min.</p>
         <a className="button ambulance-call ed-call" href="tel:+918922096699"><svg className="icon"><use href="#i-phone" /></svg>Call +91 89220 96699</a>
@@ -74,7 +74,7 @@ export default function Emergency() {
               <div className="gf full"><label htmlFor="ge-details">Notes</label><textarea id="ge-details" name="details" rows={2} /></div>
             </div>
           </details>
-          <button type="submit" className="button" disabled={sending}>Send ambulance request</button>
+          <button type="submit" className="btn btn-primary" disabled={sending}>Send ambulance request</button>
           <p id="guest-emergency-msg" className="ambulance-112" role="status">{status}</p>
         </form>
       </dialog>
