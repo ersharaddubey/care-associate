@@ -4,7 +4,6 @@ import { tagCmsContent } from '../../../lib/native-main';
 export default function PFooter() {
   return <>{tagCmsContent(
     <footer className="sitefoot" role="contentinfo"><div className="wrap">
-      <div className="ft-brand-row"><a className="ft-brand" href="/"><img className="ft-brand-mark" src="/logo-icon.png" alt="" width="48" height="40" /><span><strong>Care Associate</strong></span></a></div>
       <div className="ft-top">
         <nav className="ft-col" aria-label="Services"><b>Services</b><a href="/services/">All services</a><a href="/how-it-works/">How it works</a><a href="/jobs/">Jobs</a><a href="/for-associates/">For Associates</a><a href="/refer-and-earn/">Refer &amp; Earn</a><a href="/safety/">Safety</a><a href="/about/" data-cms-key="8">About us</a><a href="https://play.google.com/store/apps/details?id=com.careassociate.app" rel="noopener noreferrer">Android app</a><a data-guest-only href="/dashboard/?auth=register">Create an account</a><a data-user-only hidden href="/dashboard/">My dashboard</a></nav>
         <nav className="ft-col" aria-label="Home care"><b>Home care</b><a href="/bedside-attendant/">Bedside attendant</a><a href="/hospital-to-home-transfer/">Hospital to home</a><a href="/medical-equipment-rental/">Equipment rental</a><a href="/home-diagnostic-booking/">Home diagnostics</a><a href="/home-physiotherapy-booking/">Home physiotherapy</a><a href="/elderly-companion-errands/">Elderly companion</a><a href="/blood-bank-availability/">Blood bank help</a></nav>
