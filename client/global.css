@@ -3914,7 +3914,7 @@ html body[data-public-shell="true"] main .actions {
 }
 
 
-/* Single shared button style */
+/* One shared button class for all web controls */
 .button {
   display: inline-flex;
   align-items: center;
