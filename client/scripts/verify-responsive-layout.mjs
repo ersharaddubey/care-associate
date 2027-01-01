@@ -19,15 +19,24 @@ assert.match(css, /\.admin-data-table td::before\s*\{[^}]*content:\s*attr\(data-
 
 /* 2. Public navigation stays desktop-inline and uses a native accessible details menu on compact widths. */
 assert.match(header, /<nav className="topnav" aria-label="Main navigation">/);
-assert.match(header, /<details className="mobile-nav">/);
-assert.match(header, /<summary aria-label="Open main navigation">/);
-assert.match(header, /<nav className="mobile-nav-panel" aria-label="Mobile navigation">/);
+/* No hamburger/dropdown: compact navigation remains inline as requested. */
+assert.doesNotMatch(header, /<details className="mobile-nav">/);
+assert.doesNotMatch(header, /mobile-nav-panel/);
 for (const href of ['/', '/services/', '/hospital-network/', '/how-it-works/', '/safety/', '/jobs/', '/refer-and-earn/', '/faq/', '/contact/', '/dashboard/?auth=login']) {
   assert.ok(header.includes('href="' + href + '"'), 'Missing navigation link: ' + href);
 }
 assert.match(css, /@media\s*\(max-width:\s*1180px\)[\s\S]*?\.mobile-nav\s*\{\s*display:\s*block/s);
 assert.match(css, /\.mobile-nav-panel\s*\{[^}]*position:\s*absolute/s);
-assert.match(css, /\.mobile-nav[^}]*summary[^}]*:focus-visible|\.mobile-nav[^}]*summary:focus-visible/s);
+assert.match(
+  css,
+  /@media\\s*\\(max-width:\\s*1180px\\)[\\s\\S]*?\\.sitehead--redesigned \\.topnav \\{[^}]*display:grid/s,
+  'Compact navigation must reflow into an inline grid without a dropdown'
+);
+assert.match(
+  css,
+  /@media\\s*\\(max-width:\\s*620px\\)[\\s\\S]*?\\.sitehead--redesigned \\.topnav \\{[^}]*grid-template-columns:repeat\\(5,minmax\\(0,1fr\\)\\)/s,
+  'Phone navigation must remain visible in a five-column inline grid'
+);
 
 /* 3. The multi-row public header must not stay pinned on tablet/phone widths,
       otherwise it permanently covers the top of every page. */
