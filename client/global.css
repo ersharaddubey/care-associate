@@ -4101,3 +4101,21 @@ html body[data-public-shell="true"] main .home-media-card:not(#_):not(#_):not(#_
 /* Keep service card text visible below its image */
 html body[data-public-shell="true"] main .home-media-card:not(#_):not(#_):not(#_):not(#_) { display: flex !important; flex-direction: column !important; }
 html body[data-public-shell="true"] main .home-media-card .home-media-img:not(#_):not(#_):not(#_):not(#_) { flex: none; width: 100% !important; height: 260px !important; aspect-ratio: auto !important; object-fit: cover; }
+
+/* Ambulance dialog layout */
+html body .emergency-dialog:not(#_):not(#_):not(#_):not(#_) { width: min(480px, calc(100vw - 24px)) !important; padding: 20px !important; background: #FFFFFF !important; border: 0 !important; border-top: 6px solid #B42318 !important; border-radius: 16px !important; }
+html body .emergency-dialog .ed-head:not(#_):not(#_):not(#_):not(#_) { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+html body .emergency-dialog .ed-head h2:not(#_):not(#_):not(#_):not(#_) { font-size: 22px !important; line-height: 1.25; margin: 0; }
+html body .emergency-dialog .ed-head button:not(#_):not(#_):not(#_):not(#_) { flex: none; width: 44px; height: 44px; min-height: 44px; padding: 0 !important; border-radius: 50% !important; background: #F3F8FC !important; color: #0F2438 !important; border: 1px solid #D6E3EE !important; box-shadow: none !important; font-size: 26px !important; }
+html body .emergency-dialog .ed-lead:not(#_):not(#_):not(#_):not(#_) { margin: 12px 0 !important; padding: 12px !important; background: #FEF2F2 !important; border-radius: 10px; color: #0F2438 !important; }
+html body .emergency-dialog .ed-lead a:not(#_):not(#_):not(#_):not(#_) { color: #B42318 !important; font-weight: 800; font-size: 20px; text-decoration: underline; }
+html body .emergency-dialog a.ed-call:not(#_):not(#_):not(#_):not(#_) { display: flex !important; justify-content: center; align-items: center; gap: 8px; width: 100% !important; min-height: 52px; background: #B42318 !important; border: 1px solid #B42318 !important; color: #FFFFFF !important; border-radius: 12px !important; }
+html body .emergency-dialog .guest-form:not(#_):not(#_):not(#_):not(#_) { display: grid !important; grid-template-columns: minmax(0,1fr) !important; gap: 12px !important; }
+html body .emergency-dialog .guest-form .gf:not(#_):not(#_):not(#_):not(#_) { margin: 0; min-width: 0; width: 100%; }
+html body .emergency-dialog .guest-form input:not(#_):not(#_):not(#_):not(#_), html body .emergency-dialog .guest-form textarea:not(#_):not(#_):not(#_):not(#_) { width: 100% !important; min-height: 48px; border: 1px solid #7B93A8 !important; border-radius: 10px !important; }
+html body .emergency-dialog .guest-form details:not(#_):not(#_):not(#_):not(#_) { grid-column: 1 / -1; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; }
+html body .emergency-dialog .guest-form summary:not(#_):not(#_):not(#_):not(#_) { padding: 10px 0; color: #0B6394 !important; font-weight: 700; }
+html body .emergency-dialog .ge-more-grid:not(#_):not(#_):not(#_):not(#_) { display: grid; gap: 12px; }
+html body .emergency-dialog .guest-form button[type="submit"]:not(#_):not(#_):not(#_):not(#_) { width: 100% !important; min-height: 52px; border-radius: 12px !important; }
+html body .emergency-dialog #guest-emergency-msg:not(#_):not(#_):not(#_):not(#_) { margin: 0 !important; padding: 12px !important; background: #F3F8FC !important; border: 1px solid #D6E3EE !important; border-radius: 10px; color: #0F2438 !important; }
+html body .emergency-dialog #guest-emergency-msg:empty:not(#_):not(#_):not(#_):not(#_) { padding: 0 !important; border: 0 !important; background: none !important; min-height: 0 !important; }
