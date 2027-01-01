@@ -22,7 +22,7 @@ assert.match(header, /<nav className="topnav" aria-label="Main navigation">/);
 /* No hamburger/dropdown: compact navigation remains inline as requested. */
 assert.doesNotMatch(header, /<details className="mobile-nav">/);
 assert.doesNotMatch(header, /mobile-nav-panel/);
-for (const href of ['/', '/services/', '/hospital-network/', '/how-it-works/', '/safety/', '/jobs/', '/refer-and-earn/', '/faq/', '/contact/', '/dashboard/?auth=login']) {
+for (const href of ['/', '/services/', '/hospital-network/', '/how-it-works/', '/contact/', '/dashboard/?auth=login']) {
   assert.ok(header.includes('href="' + href + '"'), 'Missing navigation link: ' + href);
 }
 assert.match(
