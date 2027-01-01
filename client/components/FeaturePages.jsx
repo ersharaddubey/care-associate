@@ -141,7 +141,7 @@ function CallbackRequests({api,msg}){
  useEffect(()=>{load()},[filter]);
  const update=async(id,status)=>{try{await api('/admin/callback-requests/'+id,'PATCH',{status});msg('Callback request updated');load()}catch(e){msg(e.message)}};
  return <Panel title="Callback requests" actions={<button className="button" onClick={load}>Refresh</button>}>
-  <div className="chips">{['pending','contacted','closed','all'].map(x=><button key={x} className={filter===x?'active':''} onClick={()=>F(x)}>{x==='all'?'All':x[0].toUpperCase()+x.slice(1)}</button>)}</div>
+  <div className="chips">{['pending','contacted','closed','all'].map(x=><button key={x} className="button" onClick={()=>F(x)}>{x==='all'?'All':x[0].toUpperCase()+x.slice(1)}</button>)}</div>
   {items.map(x=><article key={x._id}><div><b>{x.name} · {x.city}</b>{x.source==='hospital-request'&&<p>Hospital request: <b>{x.hospital||'—'}</b></p>}{x.reason&&<p>Help needed: <b>{x.reason}</b>{x.details?' — '+x.details:''}</p>}<p><a href={'tel:'+x.phone}>{x.phone}</a> · {when(x.createdAt)}</p><small>Status: {x.status}</small></div><div className="btn-row">{x.status!=='contacted'&&<button className="button" onClick={()=>update(x._id,'contacted')}>Mark contacted</button>}{x.status!=='closed'&&<button className="button" onClick={()=>update(x._id,'closed')}>Close</button>}{x.status!=='pending'&&<button className="button" onClick={()=>update(x._id,'pending')}>Reopen</button>}</div></article>)}
   {!items.length&&<Empty/>}
  </Panel>
@@ -197,7 +197,7 @@ function AdminPage({page,api,msg,openFile}){
  {page==='incidents'&&<>{['investigating','resolved','dismissed'].map(v=><button className="button" key={v} onClick={()=>api('/admin/incidents/'+id,'PATCH',{status:v,resolutionNote:notes[id]||''}).then(load).catch(e=>msg(e.message))}>{v}</button>)}<input aria-label="Resolution note" placeholder="Resolution note" value={notes[id]||''} onChange={e=>NO(v=>({...v,[id]:e.target.value}))}/></>}
  {page==='emergency'&&<div className="admin-emergency-actions">
  {(x.contactPhone||x.phone)&&<a className="button" href={'tel:'+String(x.contactPhone||x.phone).replace(/\s/g,'')}>Click to call</a>}
- {['called','confirmed','acknowledged','rejected','closed'].map(v=><button key={v} className={v==='confirmed'?'is-positive':v==='rejected'?'is-danger':''} onClick={()=>api('/admin/emergency/'+id+'/status','POST',{status:v}).then(r=>{load();if(r?.emailNotice?.sent)msg('Status updated · email sent');else if(r?.emailNotice?.reason)msg('Status updated · email: '+r.emailNotice.reason);else msg('Status updated')}).catch(e=>msg(e.message))}>{v}</button>)}
+ {['called','confirmed','acknowledged','rejected','closed'].map(v=><button key={v} className="button" onClick={()=>api('/admin/emergency/'+id+'/status','POST',{status:v}).then(r=>{load();if(r?.emailNotice?.sent)msg('Status updated · email sent');else if(r?.emailNotice?.reason)msg('Status updated · email: '+r.emailNotice.reason);else msg('Status updated')}).catch(e=>msg(e.message))}>{v}</button>)}
  </div>}
  
  
