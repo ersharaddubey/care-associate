@@ -35,6 +35,7 @@ assert.match(motion, /autoAlpha/, 'Animated elements must not remain clickable w
 assert.match(motion, /usePathname/, 'Motion must reinitialize on client-side route changes');
 assert.match(motion, /revertOnUpdate:\s*true/, 'GSAP contexts must revert on route updates');
 assert.match(motion, /scale:\s*0\.97/, 'Controls must have tactile press feedback');
+assert.ok(motion.includes("addEventListener('keydown'"), 'Keyboard users must receive tactile press feedback');
 assert.match(motion, /y:\s*-2/, 'Cards must use restrained hover lift');
 assert.match(mobileTheme, /p:\s*'#1767A5'/, 'Mobile primary action must use the shared established brand blue');
 assert.match(mobileTheme, /bg:\s*'#FAF9F6'/, 'Mobile canvas must use warm alabaster');
