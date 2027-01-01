@@ -99,6 +99,9 @@ export default function PHome() {
             </div>
             </article>
           </div>
+          <div className="home-services-all">
+            <a className="hp-btn" href="/services/">{"View all services"}</a>
+          </div>
         </div>
       </section>
       {" "}
