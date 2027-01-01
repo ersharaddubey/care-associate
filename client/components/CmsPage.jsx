@@ -116,8 +116,8 @@ export default function CmsPage({ msg, adminMode, token, onAuthError }) {
     </div>
 
     {!isGlobal && !isSettings && <div className="roles cms-tabs" role="tablist">
-      <button role="tab" className="button" onClick={() => setTab('text')}>Page text</button>
-      <button role="tab" className="button" onClick={() => setTab('slider')}>Slider images ({slides.length})</button>
+      <button role="tab" aria-selected={tab === 'text'} className="button" onClick={() => setTab('text')}>Page text</button>
+      <button role="tab" aria-selected={tab === 'slider'} className="button" onClick={() => setTab('slider')}>Slider images ({slides.length})</button>
     </div>}
 
     {isSettings ? <section className="card listing feature-panel">
