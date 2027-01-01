@@ -25,7 +25,7 @@ for (const href of ['/', '/services/', '/hospital-network/', '/how-it-works/', '
   assert.ok(header.includes('href="' + href + '"'), 'Missing navigation link: ' + href);
 }
 assert.match(css, /@media\s*\(max-width:1180px\)[\s\S]*?\.mobile-nav\s*\{\s*display:block/s);
-assert.match(css, /\.mobile-nav-panel\s*\{[^}]*position:absolute/s);
+assert.match(css, /\.mobile-nav-panel\s*\{[^}]*position:\s*absolute/s);
 assert.match(css, /\.mobile-nav[^}]*summary[^}]*:focus-visible|\.mobile-nav[^}]*summary:focus-visible/s);
 
 /* 3. The multi-row public header must not stay pinned on tablet/phone widths,
