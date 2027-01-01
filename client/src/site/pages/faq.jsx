@@ -13,8 +13,8 @@ export default function PFaq() {
               Straight answers about what Care Associate does, what it does not do, and how bookings work.
             </p>
             <div className="actions">
-              <a className="btn" href="/dashboard/?next=book">Request assistance</a>
-              <a className="btn secondary" href="/contact/">Still need help?</a>
+              <a className="button" href="/dashboard/?next=book">Request assistance</a>
+              <a className="button" href="/contact/">Still need help?</a>
             </div>
           </div>
           <img
@@ -82,9 +82,9 @@ export default function PFaq() {
             <p>Browse services or talk to the team.</p>
           </div>
           <div className="actions">
-            <a className="btn" href="/services/">All services</a>
-            <a className="btn secondary" href="/contact/">Contact</a>
-            <a className="btn secondary" href="/how-it-works/">How it works</a>
+            <a className="button" href="/services/">All services</a>
+            <a className="button" href="/contact/">Contact</a>
+            <a className="button" href="/how-it-works/">How it works</a>
           </div>
         </div>
       </section>
