@@ -18,8 +18,8 @@ assert.match(css, /--paper:\s*#FAF9F6/i, 'Warm alabaster canvas token is require
 assert.match(css, /--soft:\s*#F3F1EC/i, 'Soft stone surface token is required');
 assert.match(css, /--ink:\s*#18181B/i, 'Deep charcoal ink token is required');
 assert.match(css, /--muted:\s*#52525B/i, 'Muted charcoal text token is required');
-assert.match(css, /--brand:\s*#0F766E/i, 'Deep teal brand token is required');
-assert.match(css, /--brand-dark:\s*#115E59/i, 'Deep teal hover token is required');
+assert.match(css, /--brand:\s*#1767A5/i, 'Deep teal brand token is required');
+assert.match(css, /--brand-dark:\s*#124F80/i, 'Deep teal hover token is required');
 assert.match(css, /--gold:\s*#D97706/i, 'Warm amber highlight token is required');
 assert.match(css, /--motion-ui:/, 'Shared motion duration token must exist');
 assert.match(css, /--ease-out:\s*cubic-bezier\(/, 'Shared motion easing must exist');
@@ -36,11 +36,11 @@ assert.match(motion, /usePathname/, 'Motion must reinitialize on client-side rou
 assert.match(motion, /revertOnUpdate:\s*true/, 'GSAP contexts must revert on route updates');
 assert.match(motion, /scale:\s*0\.97/, 'Controls must have tactile press feedback');
 assert.match(motion, /y:\s*-2/, 'Cards must use restrained hover lift');
-assert.match(mobileTheme, /p:\s*'#0F766E'/, 'Mobile primary action must use the shared deep teal');
+assert.match(mobileTheme, /p:\s*'#1767A5'/, 'Mobile primary action must use the shared established brand blue');
 assert.match(mobileTheme, /bg:\s*'#FAF9F6'/, 'Mobile canvas must use warm alabaster');
 assert.match(mobileTheme, /text:\s*'#18181B'/, 'Mobile text must use deep charcoal');
 assert.doesNotMatch(mobileTheme, /#6F4FD6|#28224E|#8B6FE8|#BBA6F5|#EFE9FF|#DDD4FB/i, 'Legacy lavender palette must be removed');
-assert.equal(mobileConfig.expo.plugins.find((entry) => Array.isArray(entry) && entry[0] === 'expo-notifications')[1].color, '#0F766E', 'Notification accent must use deep teal');
+assert.equal(mobileConfig.expo.plugins.find((entry) => Array.isArray(entry) && entry[0] === 'expo-notifications')[1].color, '#1767A5', 'Notification accent must use established brand blue');
 assert.equal(pkg.dependencies.gsap, '^3.15.1', 'GSAP runtime dependency is required');
 assert.equal(pkg.dependencies['@gsap/react'], '^2.1.2', 'GSAP React integration dependency is required');
 console.log('Design-system source contract passed (cross-platform palette, typography, GSAP motion and reduced-motion support).');
