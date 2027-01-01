@@ -3928,7 +3928,7 @@ main .hero.home .hero-copy {
 .home-visual-card {
   overflow: hidden;
   padding: 0;
-  animation: ca-visual-float 7s ease-in-out infinite;
+  
 }
 .home-hero-photo {
   display: block;
@@ -3951,7 +3951,7 @@ main .hero.home .hero-copy {
   border-radius: 24px;
   background: #fff;
   box-shadow: 0 20px 54px rgba(16, 48, 78, .13);
-  animation: ca-visual-float 8s ease-in-out infinite;
+  
 }
 .ca-auto-hero-visual img {
   display: block;
@@ -3990,15 +3990,9 @@ main .hero.ca-has-health-visual > .wrap {
 .home-visual-card:hover {
   box-shadow: 0 24px 60px rgba(16, 48, 78, .17);
 }
-@keyframes ca-visual-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-5px); }
+50% { box-shadow: 0 18px 42px rgba(26, 102, 184, .15); }
 }
-@keyframes ca-visual-glow {
-  0%, 100% { box-shadow: 0 10px 28px rgba(26, 102, 184, .07); }
-  50% { box-shadow: 0 18px 42px rgba(26, 102, 184, .15); }
-}
-.ca-has-auto-image:nth-child(3n) { animation: ca-visual-glow 8s ease-in-out infinite; }
+.ca-has-auto-image:nth-child(3n) {  }
 @media (max-width: 900px) {
   main .hero.home .hero-solo,
   main .hero.ca-has-health-visual > .wrap {
