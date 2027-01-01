@@ -4,11 +4,13 @@ import Footer from '../src/site/partials/footer.jsx';
 import Icons from '../src/site/partials/icons.jsx';
 import Emergency from './Emergency';
 import SiteBehaviour from './SiteBehaviour';
+import MotionLayer from './MotionLayer.jsx';
 
 export default function Shell({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <body data-public-shell="true" suppressHydrationWarning>
+        <MotionLayer>
         <Icons />
         <Header />
         {children}
@@ -21,6 +23,7 @@ export default function Shell({ children }) {
           <a className="qb-book" href="/dashboard/?next=book">Book</a>
         </div>
         <SiteBehaviour />
+        </MotionLayer>
       </body>
     </html>
   );
