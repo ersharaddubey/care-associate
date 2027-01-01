@@ -43,11 +43,11 @@ assert.match(motion, /gsap\.matchMedia\(/, 'Animations must be responsive and re
 assert.doesNotMatch(motion, /autoAlpha|opacity\s*:\s*0(?:[.,\s}]|$)/, 'GSAP reveals must never fade headings or cards below full opacity');
 assert.match(motion, /usePathname/, 'Motion must reinitialize on client-side route changes');
 assert.match(motion, /revertOnUpdate:\s*true/, 'GSAP contexts must revert on route updates');
-assert.match(mobileTheme, /p:\s*'#1767A5'/, 'Mobile primary action must use the shared established brand blue');
+assert.match(mobileTheme, /p:\s*'#0F766E'/, 'Mobile primary action must use the shared teal brand accent');
 assert.match(mobileTheme, /bg:\s*'#FAF9F6'/, 'Mobile canvas must use warm alabaster');
 assert.match(mobileTheme, /text:\s*'#18181B'/, 'Mobile text must use deep charcoal');
 assert.doesNotMatch(mobileTheme, /#6F4FD6|#28224E|#8B6FE8|#BBA6F5|#EFE9FF|#DDD4FB/i, 'Legacy lavender palette must be removed');
-assert.equal(mobileConfig.expo.plugins.find((entry) => Array.isArray(entry) && entry[0] === 'expo-notifications')[1].color, '#1767A5', 'Notification accent must use established brand blue');
+assert.equal(mobileConfig.expo.plugins.find((entry) => Array.isArray(entry) && entry[0] === 'expo-notifications')[1].color, '#0F766E', 'Notification accent must use shared teal brand accent');
 assert.equal(pkg.dependencies.gsap, '^3.15.1', 'GSAP runtime dependency is required');
 assert.equal(pkg.dependencies['@gsap/react'], '^2.1.2', 'GSAP React integration dependency is required');
 
