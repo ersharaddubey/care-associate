@@ -841,7 +841,7 @@ footer.sitefoot,.sitefoot{
 
 .head-right button,.section-title button{border:1.5px solid #C5B6A6;background:#fff;color:var(--blue);font-weight:700;white-space:nowrap;padding:8px 16px;border-radius:10px;transition:background .18s,border-color .18s}
 .head-right button:hover,.section-title button:hover{background:var(--sky);border-color:var(--blue)}.head-right button:disabled,.section-title button:disabled{opacity:.5;cursor:not-allowed}
-.btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.button-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
 
 /* ---------- Overview hero + services ---------- */
 .apphero{padding:44px;display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:center;background:radial-gradient(ellipse at 90% 10%,rgba(17, 94, 89, .14),transparent 40%),linear-gradient(135deg,#fff 40%,#F4F5F4);min-height:300px;border-radius:24px}
@@ -915,7 +915,7 @@ footer.sitefoot,.sitefoot{
 .nav-badge{min-width:22px;height:22px;padding:0 7px;border-radius:999px;background:#ffb4b4;color:#5b1111;font-size:11px;font-weight:800;display:inline-grid;place-items:center}
 .page-head h1{margin-top:10px}
 
-.apphero .btn-row{margin-top:24px}
+.apphero .button-row{margin-top:24px}
 .section-title{margin:36px 0 16px}
 .listing .section-title{margin:0 0 6px}
 .listing article{border-top:1px solid #F4F5F4}
@@ -929,7 +929,7 @@ footer.sitefoot,.sitefoot{
 /* ---------- Website content panel ---------- */
 .cms-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .cms-bar h2{margin-bottom:4px}.cms-bar p{margin:0}
-.cms-bar .btn-row{margin:0}
+.cms-bar .button-row{margin:0}
 .cms-pages{margin:0 0 14px}
 .cms-tabs{max-width:420px;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:14px}
 .cms-search{max-width:260px}
