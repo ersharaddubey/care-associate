@@ -102,19 +102,16 @@ const s = StyleSheet.create({
     paddingVertical: 13, marginVertical: 6, fontSize: 14, lineHeight: 20, color: C.text,
     backgroundColor: C.ice, minHeight: 50,
   },
-  btn: {
+  button: {
     paddingVertical: 14, paddingHorizontal: 20, borderRadius: 999, marginVertical: 6,
     alignItems: 'center', justifyContent: 'center', alignSelf: 'stretch', minHeight: 52,
     backgroundColor: C.p, borderWidth: 1, borderColor: C.p,
     shadowColor: C.p, shadowOpacity: 0.2, shadowRadius: 10,
     shadowOffset: { width: 0, height: 5 }, elevation: 3,
   },
-  btnDanger: { backgroundColor: C.err, borderColor: C.err },
-  btnAlt: { backgroundColor: C.pSoft, borderColor: C.pSoft, shadowOpacity: 0, elevation: 0 },
-  btnLight: { backgroundColor: C.card, borderWidth: 2, borderColor: C.p },
-  btnDisabled: { opacity: 0.45 },
-  btnSmall: { paddingVertical: 10, paddingHorizontal: 16, borderRadius: 999, alignSelf: 'auto', marginVertical: 0, minHeight: 40 },
-  btnTxt: { color: C.card, fontSize: 14, lineHeight: 20, fontWeight: '700', letterSpacing: 0.2 },
+  buttonDisabled: { opacity: 0.45 },
+
+  buttonText: { color: C.card, fontSize: 14, lineHeight: 20, fontWeight: '700', letterSpacing: 0.2 },
   preview: { width: '100%', height: 200, marginVertical: 8, backgroundColor: C.ice, borderRadius: 16, borderWidth: 1, borderColor: C.line },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginVertical: 6 },
   chip: { borderWidth: 1, borderColor: C.line, backgroundColor: C.card, borderRadius: 999, paddingVertical: 9, paddingHorizontal: 16 },
@@ -216,7 +213,6 @@ const s = StyleSheet.create({
   toast: { position: 'absolute', alignSelf: 'center', backgroundColor: C.pDark, paddingVertical: 12, paddingHorizontal: 20, borderRadius: 14, zIndex: 20, maxWidth: '92%', shadowColor: C.shadow, shadowOpacity: 0.16, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 6 },
 
   // Screen-level styles (moved out of App.js / Phase3.js)
-  btnText: { color: C.pDark },
   chipText: { color: C.text, fontWeight: '600' },
   supportCardRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   supportCardText: { fontWeight: '700' },
