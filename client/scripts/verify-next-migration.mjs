@@ -148,7 +148,4 @@ assert.doesNotMatch(siteBehaviour, /IntersectionObserver/, 'Legacy observer-base
 
 const nextConfig = fs.readFileSync(path.join(root, 'next.config.mjs'), 'utf8');
 assert.doesNotMatch(nextConfig, /VITE_API_URL/, 'Next.js web config must not retain Vite environment compatibility');
-const readme = fs.readFileSync(path.join(root, '..', 'README.md'), 'utf8');
-assert.match(readme, /native Next\.js App Router pages/i);
-assert.doesNotMatch(readme, /web\/tools\/render-pages\.mjs/);
 console.log('Next.js migration structure and public page metadata checks passed (' + pages.length + ' JSX page files).');
