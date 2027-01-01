@@ -4196,7 +4196,9 @@ html body main .home-image-card > .panel-img {
   font: 700 20px/1.3 var(--font-head);
   letter-spacing: -.015em;
 }
-.home-service-copy p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+.home-service-points { margin: 0; padding-left: 18px; color: #334155; list-style: disc; }
+.home-service-points li { padding-left: 2px; font-size: 17px; line-height: 1.6; }
+.home-service-points li::marker { color: #0F766E; }
 .home-service-more {
   display: inline-flex;
   align-items: center;
@@ -4248,7 +4250,7 @@ html body main:has(.home-hero) p { color: #334155; font-size: 17px; line-height:
 html body main:has(.home-hero) .home-hero-copy .hero-intro { font-size: 18px; line-height: 1.7; }
 html body main:has(.home-hero) .home-hero-copy .hero-price { font-size: 17px; line-height: 1.65; }
 html body main:has(.home-hero) .home-image-card-content p,
-html body main:has(.home-hero) .home-service-copy p { font-size: 17px; line-height: 1.65; }
+html body main:has(.home-hero) .home-service-points li { font-size: 17px; line-height: 1.65; }
 .home-service-icon { background: #F0FDFA; color: #0F766E; }
 .home-service-more { color: #0F766E; }
 .home-service-card:hover,
@@ -4274,5 +4276,6 @@ html body main:has(.home-hero) #hospitals { background: #fff; }
 @media (max-width: 680px) {
   html body main:has(.home-hero) p { font-size: 16px; }
   html body main:has(.home-hero) .home-hero-copy .hero-intro { font-size: 16px; }
+  html body main:has(.home-hero) .home-service-points li { font-size: 16px; }
   .home-hero-trust { grid-template-columns: 1fr; }
 }
