@@ -268,7 +268,7 @@ export default function PHome() {
             </a>
           </div>
           <p className="mt-6">
-            <a className="button hp-btn-outline" href="/services/">View all services</a>
+            <a className="button button" href="/services/">View all services</a>
           </p>
         </div>
       </section>
@@ -350,7 +350,7 @@ export default function PHome() {
             <p id="hospitalResults" aria-live="polite">{"Pick a city to check current coverage."}</p>
           </div>
           <p className="mt-4">
-            <a className="button hp-btn-outline" href="/hospital-network/">View hospital network</a>
+            <a className="button button" href="/hospital-network/">View hospital network</a>
           </p>
         </div>
       </section>
@@ -363,9 +363,9 @@ export default function PHome() {
           </div>
           <div className="actions">
             <a className="button" href="/dashboard/?next=book">{"Book assistance"}</a>
-            <a className="button hp-btn-outline" href="/safety/">{"Safety standards"}</a>
-            <a className="button hp-btn-outline" href="/contact/">{"Contact us"}</a>
-            <a className="button hp-btn-outline" href="tel:+918922096699">{"Call +91 89220 96699"}</a>
+            <a className="button button" href="/safety/">{"Safety standards"}</a>
+            <a className="button button" href="/contact/">{"Contact us"}</a>
+            <a className="button button" href="tel:+918922096699">{"Call +91 89220 96699"}</a>
           </div>
         </div>
       </section>
