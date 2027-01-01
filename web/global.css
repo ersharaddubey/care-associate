@@ -3828,9 +3828,7 @@ main .hero.ca-has-health-visual > .wrap {
 
 /* ---------- Shared navigation, controls, surfaces and motion ---------- */
 .ca-motion-root { display: contents; }
-@media (prefers-reduced-motion: no-preference) {
-  .ca-motion-root[data-motion-active="true"] [data-motion-reveal] { visibility: hidden; }
-}
+/* Reveal targets remain visible until their GSAP ScrollTrigger actually starts. */
 
 html body[data-public-shell="true"] .sitehead--redesigned .mobile-nav {
   display: none;
