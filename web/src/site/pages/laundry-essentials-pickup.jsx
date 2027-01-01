@@ -29,7 +29,7 @@ export default function PLaundryEssentialsPickup() {
               {"We confirm location coverage, provider credentials where applicable, availability and charges before booking."}
             </p>
           </div>
-          <img className="w-full h-auto aspect-4/3 object-cover rounded-2xl" src={"https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&q=70&w=900"} alt="Hands offering support" width="900" height="675" />
+          <img className="w-full h-auto aspect-4/3 object-cover rounded-2xl" src={"https://images.unsplash.com/photo-1765896387387-0538bc9f997e?auto=format&fit=crop&q=70&w=900"} alt="Hands offering support" width="900" height="675" />
         </div>
       </section>
       {" "}

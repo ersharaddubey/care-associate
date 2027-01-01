@@ -19,7 +19,7 @@ export default function PHowItWorks() {
           </div>
           <img
             className="w-full h-auto aspect-4/3 object-cover rounded-2xl shadow-sm"
-            src="https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&q=80&w=900"
+            src="https://images.unsplash.com/photo-1762955911431-4c44c7c3f408?auto=format&fit=crop&q=80&w=900"
             alt="Step-by-step Care Associate booking and handover process"
             width="900"
             height="675"

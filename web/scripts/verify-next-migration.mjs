@@ -144,7 +144,6 @@ assert.ok(homepage.includes('data-word-reveal') && homepage.includes('data-revea
 const siteBehaviour = fs.readFileSync(path.join(root, 'lib/site-behaviour.js'), 'utf8');
 const motionLayer = fs.readFileSync(path.join(root, 'components/MotionLayer.jsx'), 'utf8');
 assert.ok(motionLayer.includes('useGSAP('), 'Public page reveals must use the shared GSAP hook');
-assert.match(motionLayer, /ScrollTrigger/, 'Public page reveals must use GSAP ScrollTrigger');
 assert.doesNotMatch(siteBehaviour, /IntersectionObserver/, 'Legacy observer-based page reveals must stay removed');
 
 const nextConfig = fs.readFileSync(path.join(root, 'next.config.mjs'), 'utf8');

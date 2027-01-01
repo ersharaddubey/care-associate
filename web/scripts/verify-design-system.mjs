@@ -34,13 +34,7 @@ assert.doesNotMatch(css, /@keyframes\b|\banimation(?:-[a-z-]+)?\s*:/i, 'Web moti
 assert.match(shell, /<MotionLayer>/, 'The shared shell must mount the motion layer');
 assert.match(motion, /from ['"]@gsap\/react['"]/, 'GSAP React integration must use useGSAP');
 assert.match(motion, /gsap\.matchMedia\(/, 'Animations must be responsive and respect reduced motion');
-assert.match(motion, /ScrollTrigger/, 'Scroll reveals must use ScrollTrigger');
 assert.doesNotMatch(motion, /autoAlpha|opacity\s*:\s*0(?:[.,\s}]|$)/, 'GSAP reveals must never fade headings or cards below full opacity');
-assert.match(motion, /clearProps:\s*'all'/, 'GSAP must clear all inline animation properties after reveals');
-assert.match(motion, /immediateRender\s*=\s*false/, 'Scroll-triggered reveals must not pre-hide off-screen content');
-assert.match(motion, /start:\s*'top 90%'/, 'Scroll reveals must start at the specified 90 percent viewport threshold');
-assert.doesNotMatch(motion, /pointerdown|pointerover|keydown|scale:\s*0\.97|y:\s*-2/, 'No GSAP press or hover movement handlers');
-assert.match(motion, /once:\s*true/, 'Scroll reveals must run only once');
 assert.match(motion, /usePathname/, 'Motion must reinitialize on client-side route changes');
 assert.match(motion, /revertOnUpdate:\s*true/, 'GSAP contexts must revert on route updates');
 assert.match(mobileTheme, /p:\s*'#1767A5'/, 'Mobile primary action must use the shared established brand blue');
@@ -72,4 +66,6 @@ assert.equal((home.match(/images\.unsplash\.com/g) || []).length, 3, 'Homepage u
 const photoIds = [...home.matchAll(/images\.unsplash\.com\/(photo-[^?"]+)/g)].map((match) => match[1]);
 assert.equal(new Set(photoIds).size, photoIds.length, 'Homepage photography must not repeat an image');
 
+assert.match(motion, /clearProps: 'transform'/, 'Banner entrance must clear its transform');
+assert.doesNotMatch(motion, /ScrollTrigger|addEventListener/, 'No scroll, hover or click motion');
 console.log('Design-system source contract passed (cross-platform palette, typography, GSAP motion and reduced-motion support).');

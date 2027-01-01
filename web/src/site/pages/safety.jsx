@@ -19,7 +19,7 @@ export default function PSafety() {
           </div>
           <img
             className="w-full h-auto aspect-4/3 object-cover rounded-2xl shadow-sm"
-            src="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&q=80&w=900"
+            src="https://images.unsplash.com/photo-1765896387387-0538bc9f997e?auto=format&fit=crop&q=80&w=900"
             alt="Safety and accountability standards for Care Associate"
             width="900"
             height="675"
