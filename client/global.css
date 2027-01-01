@@ -4300,3 +4300,38 @@ main :where(.grid2,.grid3,.home-service-grid,.home-media-grid,.home-story-grid) 
   html { scroll-behavior: auto !important; }
   *,*::before,*::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+/* Mobile safe-area and touch-target finishing pass. */
+@media (max-width: 767px) {
+  html body[data-public-shell="true"] > .mobile-quickbar {
+    min-height: 68px;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+    gap: 8px;
+    background: rgba(255,255,255,.98);
+    box-shadow: 0 -8px 24px rgba(24,24,27,.08);
+  }
+  html body[data-public-shell="true"] > .mobile-quickbar > * {
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 6px;
+    font-size: clamp(11px, 2.8vw, 13px);
+    line-height: 1.2;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  html body[data-public-shell="true"] > .sitefoot {
+    padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px));
+  }
+}
+@media (max-width: 420px) {
+  .sitehead--redesigned .navrow { gap: 10px; }
+  .sitehead--redesigned .logo-img { width: 46px; }
+  .sitehead--redesigned .mobile-nav > summary {
+    min-height: 44px;
+    padding-inline: 11px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  html body[data-public-shell="true"] > .mobile-quickbar { gap: 5px; padding-inline: 8px; }
+}
