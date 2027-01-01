@@ -111,13 +111,13 @@ export default function CmsPage({ msg, adminMode, token, onAuthError }) {
     </section>
 
     <div className="chips cms-pages" role="tablist" aria-label="Pages">
-      {defaults.pages.map((p) => <button key={p.id} role="tab" aria-selected={page === p.id} className={page === p.id ? 'on' : ''} onClick={() => { setPage(p.id); setLimit(40); setQuery(''); if (p.id === 'global') setTab('text'); }}>{p.name}</button>)}
-      <button role="tab" aria-selected={isSettings} className={isSettings ? 'on' : ''} onClick={() => setPage('__settings')}>Contact details</button>
+      {defaults.pages.map((p) => <button key={p.id} role="tab" aria-selected={page === p.id} className="button" onClick={() => { setPage(p.id); setLimit(40); setQuery(''); if (p.id === 'global') setTab('text'); }}>{p.name}</button>)}
+      <button role="tab" aria-selected={isSettings} className="button" onClick={() => setPage('__settings')}>Contact details</button>
     </div>
 
     {!isGlobal && !isSettings && <div className="roles cms-tabs" role="tablist">
-      <button role="tab" className={tab === 'text' ? 'chosen' : ''} onClick={() => setTab('text')}>Page text</button>
-      <button role="tab" className={tab === 'slider' ? 'chosen' : ''} onClick={() => setTab('slider')}>Slider images ({slides.length})</button>
+      <button role="tab" className="button" onClick={() => setTab('text')}>Page text</button>
+      <button role="tab" className="button" onClick={() => setTab('slider')}>Slider images ({slides.length})</button>
     </div>}
 
     {isSettings ? <section className="card listing feature-panel">
