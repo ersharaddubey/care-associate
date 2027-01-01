@@ -88,9 +88,9 @@ assert.match(globalStyles, /@media \(max-width:620px\)/, 'Footer must use a sing
 assert.match(globalStyles, /grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/, 'Footer must use minmax-safe desktop columns');
 assert.match(globalStyles, /@media \(max-width:1180px\)/, 'Responsive navigation must define tablet layout rules');
 assert.doesNotMatch(globalStyles, /navlinks|topnav-services|nav-more|\.menu\b/, 'Obsolete dropdown and legacy navigation selectors must be removed');
-assert.match(globalStyles, /\.sitehead--redesigned \.topnav\s*\{[^}]*display:grid/s, 'Responsive navigation must keep all links visible in a grid');
-assert.match(globalStyles, /grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/, 'Tablet navigation must use a five-column grid');
-assert.match(globalStyles, /grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/, 'Mobile navigation must use a two-column grid');
+assert.match(globalStyles, /\.sitehead--redesigned \.mobile-nav\s*\{[^}]*display:\s*none/s, 'Mobile navigation must be hidden on desktop');
+assert.match(globalStyles, /@media\s*\(max-width:\s*1180px\)[\s\S]*?\.sitehead--redesigned \.mobile-nav\s*\{[^}]*display:\s*block/s, 'Mobile navigation must be available on compact layouts');
+assert.match(globalStyles, /\.sitehead--redesigned \.mobile-nav-panel\s*\{[^}]*position:\s*absolute/s, 'Mobile navigation panel must be anchored to the header');
 assert.doesNotMatch(globalStyles, /mobile-menu/, 'Dropdown navigation CSS must be removed');
 assert.match(fs.readFileSync(path.join(root, 'app/layout.jsx'), 'utf8'), /export \{ default, viewport \} from ['"]\.\.\/components\/Shell['"]/, 'Root layout must provide the shared document shell and global stylesheet');
 assert.doesNotMatch(fs.readFileSync(path.join(root, 'app/(app)/layout.jsx'), 'utf8'), /\.css['"]/, 'Nested workspace layout must not load a duplicate global stylesheet');
