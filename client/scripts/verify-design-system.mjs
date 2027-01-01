@@ -88,4 +88,11 @@ assert.equal(new Set(photoIds).size, photoIds.length, 'Homepage photography must
 
 assert.match(motion, /clearProps: 'transform'/, 'Banner entrance must clear its transform');
 assert.doesNotMatch(motion, /ScrollTrigger|addEventListener/, 'No scroll, hover or click motion');
+assert.match(css, /PUBLIC WEBSITE — FINAL SHARED COMPONENT CONTRACT/, 'Public pages must use the final shared component contract');
+assert.doesNotMatch(css, /html body\[data-public-shell="true"\] main :is\(p, li, span\)\s*\{/, 'Generic paragraph rules must not recolor semantic spans inside buttons and cards');
+assert.match(css, /main :is\(a\.button, button\.button, input\.button, \.actions > a, \.actions > button\)[\s\S]*?color: #FFFFFF !important/, 'Public buttons must retain readable white text on the brand background');
+assert.match(css, /#hospital-finder \+ p > \.button[\s\S]*?color: #FFFFFF !important/, 'Hospital network action must retain readable button text');
+assert.match(css, /main \.home-service-copy\s*\{[\s\S]*?display: flex;[\s\S]*?flex-direction: column/s, 'Service cards must align their call-to-action consistently');
+assert.match(css, /main \.hospital-search-row\s*\{[\s\S]*?grid-template-columns: minmax\(0, 1fr\) auto/s, 'Hospital finder controls must align in a responsive row');
+assert.match(css, /@media \(max-width: 760px\)[\s\S]*?\.hospital-search-row\s*\{\s*grid-template-columns: minmax\(0, 1fr\)/s, 'Hospital finder controls must stack on mobile');
 console.log('Design-system source contract passed (cross-platform palette, typography, GSAP motion and reduced-motion support).');
