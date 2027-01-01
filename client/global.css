@@ -3958,3 +3958,15 @@ img,video,svg{max-width:100%}
 .tagline span.on{opacity:1}
 @media(prefers-reduced-motion:reduce){.tagline span{opacity:1;transition:none}}
 .ad-detail{display:block;margin-top:4px}
+/* ===== Fixes: hero photo, cards, header ===== */
+body[data-public-shell="true"] main .editorial-hero::after{background:linear-gradient(90deg,rgba(248,251,253,.97) 0%,rgba(248,251,253,.9) 45%,rgba(248,251,253,.3) 100%)}
+body[data-public-shell="true"] main .editorial-hero-cards>a:last-child{background:#0B6394!important;color:#fff!important}
+body[data-public-shell="true"] main .editorial-hero-cards>a:last-child :is(h2,h3,strong,p,small,span,b){color:#fff!important}
+body[data-public-shell="true"] main .editorial-hero-cards>a:last-child span[class*="arrow"]{color:#0B6394!important}
+body[data-public-shell="true"] .sitehead.sitehead--redesigned .navrow{width:100%;max-width:none;padding-inline:16px;gap:12px}
+body[data-public-shell="true"] .sitehead--redesigned .topnav a{padding-inline:8px}
+@media(max-width:1180px){body[data-public-shell="true"] .sitehead--redesigned .navrow{flex-wrap:wrap}}
+@media(max-width:620px){
+  body[data-public-shell="true"] .sitehead--redesigned .navrow>a.button{display:none!important}
+  body[data-public-shell="true"] main .editorial-hero::after{background:rgba(248,251,253,.88)}
+}
