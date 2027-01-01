@@ -27,12 +27,12 @@ for (const href of ['/', '/services/', '/hospital-network/', '/how-it-works/', '
 }
 assert.match(
   css,
-  /@media\\s*\\(max-width:\\s*1180px\\)[\\s\\S]*?\\.sitehead--redesigned \\.topnav \\{[^}]*display:grid/s,
+  /@media\s*\(max-width:\s*1180px\)[\s\S]*?\.sitehead--redesigned \.topnav \{[^}]*display:grid/s,
   'Compact navigation must reflow into an inline grid without a dropdown'
 );
 assert.match(
   css,
-  /@media\\s*\\(max-width:\\s*620px\\)[\\s\\S]*?\\.sitehead--redesigned \\.topnav \\{[^}]*grid-template-columns:repeat\\(5,minmax\\(0,1fr\\)\\)/s,
+  /@media\s*\(max-width:\s*620px\)[\s\S]*?\.sitehead--redesigned \.topnav \{[^}]*grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/s,
   'Phone navigation must remain visible in a five-column inline grid'
 );
 
