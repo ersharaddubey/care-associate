@@ -11,7 +11,7 @@ export default function PHeader() {
       <header className="sitehead sitehead--redesigned">
         <div className="wrap navrow">
           <a className="logo logo--icon" href="/" aria-label="Care Associate home">
-            <img className="logo-img" src="/logo-icon.png" alt="" width="54" height="44" /><span className="logo-wordmark"><strong>Care Associate</strong><small>HOSPITAL &amp; HOME ASSISTANCE</small></span>
+            <img className="logo-img" src="/logo-icon.png" alt="" width="64" height="44" /><span className="logo-wordmark"><strong>Care Associate</strong><small>HOSPITAL &amp; HOME ASSISTANCE</small></span>
           </a>
           <details className="mobile-nav">
             <summary aria-label="Open main navigation">
@@ -32,10 +32,14 @@ export default function PHeader() {
             </nav>
           </details>
           <nav className="topnav" aria-label="Main navigation">
+            <a href="/">{"Home"}</a>
             <a href="/services/">{"Services"}</a>
+            <a href="/hospital-network/">{"Patient Network"}</a>
             <a href="/how-it-works/">{"How it works"}</a>
-            <a href="/about/">{"About"}</a>
-            <a href="/faq/">{"FAQs"}</a>
+            <a href="/safety/">{"Safety"}</a>
+            <a href="/jobs/">{"Jobs"}</a>
+            <a href="/refer-and-earn/">{"Refer & Earn"}</a>
+            <a href="/faq/">{"FAQ"}</a>
             <a href="/contact/">{"Contact"}</a>
             <a className="nav-signin" href="/dashboard/?auth=login">{"Sign in"}</a>
           </nav>
