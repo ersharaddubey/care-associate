@@ -13,10 +13,10 @@ export default function PInsurancePaperwork() {
               Practical help organising hospital and insurer documents for cashless or reimbursement processes the family already has underway.
             </p>
             <div className="actions">
-              <a className="button" href="/dashboard/?next=book&service=insurance">
+              <a className="btn btn-primary" href="/dashboard/?next=book&service=insurance">
                 Request this service
               </a>
-              <a className="button" href="/contact/">
+              <a className="btn btn-primary" href="/contact/">
                 Ask our team
               </a>
             </div>
@@ -127,10 +127,10 @@ export default function PInsurancePaperwork() {
             </p>
           </article>
           <div className="actions">
-            <a className="button" href="/dashboard/?next=book&service=insurance">
+            <a className="btn btn-primary" href="/dashboard/?next=book&service=insurance">
               Request Insurance Paperwork Coordination
             </a>
-            <a className="button" href="/services/">
+            <a className="btn btn-primary" href="/services/">
               Compare all services
             </a>
           </div>
