@@ -16,6 +16,10 @@ export default function PHome() {
             <h1>Care that makes hospital days feel easier.</h1>
             <p>Practical, non-medical help for patients and families in Varanasi — from hospital queues and reports to everyday support at home.</p>
             <p className="hero-assurance">Clear tasks. Thoughtful support. Family updates.</p>
+            <div className="actions">
+              <a className="button" href="/dashboard/?next=book">Book assistance</a>
+              <a className="button" href="tel:+918922096699">Call +91 89220 96699</a>
+            </div>
           </div>
           <div className="editorial-hero-cards" aria-label="Popular Care Associate services">
             <a className="editorial-hero-card" href="/queue-assistance/">
@@ -177,6 +181,11 @@ export default function PHome() {
                 <span className="home-service-more">{"Explore service"} <svg className="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span>
               </div>
             </a>
+          </div>
+          <details className="mt-6">
+            <summary className="button">Show 9 more services</summary>
+            <div className="home-service-grid grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 mt-6">
+              
             <a className="home-service-card" href="/medical-equipment-rental/">
               <span className="home-service-icon" aria-hidden="true">
                 <svg className="icon"><use href="#i-cross" /></svg>
@@ -267,7 +276,8 @@ export default function PHome() {
                 <span className="home-service-more">{"Explore service"} <svg className="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span>
               </div>
             </a>
-          </div>
+            </div>
+          </details>
           <p className="mt-6">
             <a className="button button" href="/services/">View all services</a>
           </p>
