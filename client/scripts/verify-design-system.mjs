@@ -48,6 +48,11 @@ assert.match(mobileTheme, /bg:\s*'#FAF9F6'/, 'Mobile canvas must use warm alabas
 assert.match(mobileTheme, /text:\s*'#18181B'/, 'Mobile text must use deep charcoal');
 assert.doesNotMatch(mobileTheme, /#6F4FD6|#28224E|#8B6FE8|#BBA6F5|#EFE9FF|#DDD4FB/i, 'Legacy lavender palette must be removed');
 assert.equal(mobileConfig.expo.plugins.find((entry) => Array.isArray(entry) && entry[0] === 'expo-notifications')[1].color, '#0F766E', 'Notification accent must use shared teal brand accent');
+
+const androidBuildProperties = mobileConfig.expo.plugins.find((entry) => Array.isArray(entry) && entry[0] === 'expo-build-properties')?.[1]?.android || {};
+assert.notEqual(androidBuildProperties.usesCleartextTraffic, true, 'Android must not permit cleartext network traffic');
+assert.match(mobileConfig.expo.extra.apiUrl, /^https:\/\//, 'Mobile API must use HTTPS');
+
 assert.equal(pkg.dependencies.gsap, '^3.15.1', 'GSAP runtime dependency is required');
 assert.equal(pkg.dependencies['@gsap/react'], '^2.1.2', 'GSAP React integration dependency is required');
 
