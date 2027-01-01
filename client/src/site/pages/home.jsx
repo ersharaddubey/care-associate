@@ -1,3 +1,4 @@
+import TaglineReveal from '../../../components/TaglineReveal';
 export default function PHome() {
   return (
     <>
@@ -369,6 +370,7 @@ export default function PHome() {
           </div>
         </div>
       </section>
+      <TaglineReveal />
     </>
   );
 }
