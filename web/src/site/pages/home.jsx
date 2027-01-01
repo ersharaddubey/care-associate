@@ -135,151 +135,151 @@ export default function PHome() {
               <span className="home-service-icon" aria-hidden="true">
                 <svg className="icon"><use href="#i-heart" /></svg>
               </span>
-              <span className="home-service-copy">
+              <div className="home-service-copy">
                 <h3>{"Bedside Non-Medical Attendant"}</h3>
                 <ul className="home-service-points"><li>{"Companionship and practical everyday help for stable patients at the bedside."}</li></ul>
                 <span className="home-service-more">{"Explore service"} <svg className="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span>
-              </span>
+              </div>
             </a>
             <a className="home-service-card" href="/hospital-to-home-transfer/">
               <span className="home-service-icon" aria-hidden="true">
                 <svg className="icon"><use href="#i-car" /></svg>
               </span>
-              <span className="home-service-copy">
+              <div className="home-service-copy">
                 <h3>{"Hospital-to-Home Transfer Assistance"}</h3>
                 <ul className="home-service-points"><li>{"A planned ride home after the treating team has authorised discharge."}</li></ul>
                 <span className="home-service-more">{"Explore service"} <svg className="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span>
-              </span>
+              </div>
             </a>
             <a className="home-service-card" href="/post-hospital-home-preparation/">
               <span className="home-service-icon" aria-hidden="true">
                 <svg className="icon"><use href="#i-building" /></svg>
               </span>
-              <span className="home-service-copy">
+              <div className="home-service-copy">
                 <h3>{"Post-Hospital Home Preparation"}</h3>
                 <ul className="home-service-points"><li>{"Prepare the room and everyday essentials before a planned return home."}</li></ul>
                 <span className="home-service-more">{"Explore service"} <svg className="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span>
-              </span>
+              </div>
             </a>
             <a className="home-service-card" href="/family-attendant-relief/">
               <span className="home-service-icon" aria-hidden="true">
                 <svg className="icon"><use href="#i-users" /></svg>
               </span>
-              <span className="home-service-copy">
+              <div className="home-service-copy">
                 <h3>{"Family Attendant Relief Shift"}</h3>
                 <ul className="home-service-points"><li>{"A scheduled short break for a family caregiver while a stable patient has company."}</li></ul>
                 <span className="home-service-more">{"Explore service"} <svg className="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span>
-              </span>
+              </div>
             </a>
             <a className="home-service-card" href="/patient-meal-tiffin/">
               <span className="home-service-icon" aria-hidden="true">
                 <svg className="icon"><use href="#i-heart" /></svg>
               </span>
-              <span className="home-service-copy">
+              <div className="home-service-copy">
                 <h3>{"Patient Meal & Tiffin Subscription"}</h3>
                 <ul className="home-service-points"><li>{"Coordinate recurring meals for patients recovering at home."}</li></ul>
                 <span className="home-service-more">{"Explore service"} <svg className="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span>
-              </span>
+              </div>
             </a>
             <a className="home-service-card" href="/laundry-essentials-pickup/">
               <span className="home-service-icon" aria-hidden="true">
                 <svg className="icon"><use href="#i-umbrella" /></svg>
               </span>
-              <span className="home-service-copy">
+              <div className="home-service-copy">
                 <h3>{"Laundry & Essentials Pickup"}</h3>
                 <ul className="home-service-points"><li>{"Collect or deliver permitted personal items and everyday essentials."}</li></ul>
                 <span className="home-service-more">{"Explore service"} <svg className="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span>
-              </span>
+              </div>
             </a>
             <a className="home-service-card" href="/medical-equipment-rental/">
               <span className="home-service-icon" aria-hidden="true">
                 <svg className="icon"><use href="#i-cross" /></svg>
               </span>
-              <span className="home-service-copy">
+              <div className="home-service-copy">
                 <h3>{"Medical Equipment Rental Coordination"}</h3>
                 <ul className="home-service-points"><li>{"Coordinate clinician-specified home-care and mobility equipment."}</li></ul>
                 <span className="home-service-more">{"Explore service"} <svg className="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span>
-              </span>
+              </div>
             </a>
             <a className="home-service-card" href="/home-diagnostic-booking/">
               <span className="home-service-icon" aria-hidden="true">
                 <svg className="icon"><use href="#i-clipboard" /></svg>
               </span>
-              <span className="home-service-copy">
+              <div className="home-service-copy">
                 <h3>{"Home Diagnostic Booking"}</h3>
                 <ul className="home-service-points"><li>{"Arrange eligible home sample collection against an existing test requisition."}</li></ul>
                 <span className="home-service-more">{"Explore service"} <svg className="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span>
-              </span>
+              </div>
             </a>
             <a className="home-service-card" href="/elderly-companion-errands/">
               <span className="home-service-icon" aria-hidden="true">
                 <svg className="icon"><use href="#i-users" /></svg>
               </span>
-              <span className="home-service-copy">
+              <div className="home-service-copy">
                 <h3>{"Elderly Daily Companion & Errands"}</h3>
                 <ul className="home-service-points"><li>{"Company and practical help with routine, low-risk errands."}</li></ul>
                 <span className="home-service-more">{"Explore service"} <svg className="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span>
-              </span>
+              </div>
             </a>
             <a className="home-service-card" href="/medical-document-digitisation/">
               <span className="home-service-icon" aria-hidden="true">
                 <svg className="icon"><use href="#i-file" /></svg>
               </span>
-              <span className="home-service-copy">
+              <div className="home-service-copy">
                 <h3>{"Medical Document Digitisation"}</h3>
                 <ul className="home-service-points"><li>{"Organise reports shared across hospitals, specialists and cities."}</li></ul>
                 <span className="home-service-more">{"Explore service"} <svg className="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span>
-              </span>
+              </div>
             </a>
             <a className="home-service-card" href="/follow-up-reminder-coordination/">
               <span className="home-service-icon" aria-hidden="true">
                 <svg className="icon"><use href="#i-clock" /></svg>
               </span>
-              <span className="home-service-copy">
+              <div className="home-service-copy">
                 <h3>{"Follow-up Reminder & Coordination"}</h3>
                 <ul className="home-service-points"><li>{"Keep appointment, test and report dates organised."}</li></ul>
                 <span className="home-service-more">{"Explore service"} <svg className="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span>
-              </span>
+              </div>
             </a>
             <a className="home-service-card" href="/prescription-refill-coordination/">
               <span className="home-service-icon" aria-hidden="true">
                 <svg className="icon"><use href="#i-pill" /></svg>
               </span>
-              <span className="home-service-copy">
+              <div className="home-service-copy">
                 <h3>{"Prescription Refill Coordination"}</h3>
                 <ul className="home-service-points"><li>{"Coordinate repeat orders against a current valid prescription."}</li></ul>
                 <span className="home-service-more">{"Explore service"} <svg className="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span>
-              </span>
+              </div>
             </a>
             <a className="home-service-card" href="/home-physiotherapy-booking/">
               <span className="home-service-icon" aria-hidden="true">
                 <svg className="icon"><use href="#i-check" /></svg>
               </span>
-              <span className="home-service-copy">
+              <div className="home-service-copy">
                 <h3>{"Home Physiotherapy Booking"}</h3>
                 <ul className="home-service-points"><li>{"Arrange home physiotherapy recommended by the treating clinician."}</li></ul>
                 <span className="home-service-more">{"Explore service"} <svg className="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span>
-              </span>
+              </div>
             </a>
             <a className="home-service-card" href="/outstation-patient-travel/">
               <span className="home-service-icon" aria-hidden="true">
                 <svg className="icon"><use href="#i-pin" /></svg>
               </span>
-              <span className="home-service-copy">
+              <div className="home-service-copy">
                 <h3>{"Outstation Patient Travel Assistance"}</h3>
                 <ul className="home-service-points"><li>{"Plan travel for consultations, procedures and follow-up visits."}</li></ul>
                 <span className="home-service-more">{"Explore service"} <svg className="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span>
-              </span>
+              </div>
             </a>
             <a className="home-service-card" href="/blood-bank-availability/">
               <span className="home-service-icon" aria-hidden="true">
                 <svg className="icon"><use href="#i-drop" /></svg>
               </span>
-              <span className="home-service-copy">
+              <div className="home-service-copy">
                 <h3>{"Blood Bank Availability Coordination"}</h3>
                 <ul className="home-service-points"><li>{"Contact authorised blood banks for a hospital-specified component."}</li></ul>
                 <span className="home-service-more">{"Explore service"} <svg className="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span>
-              </span>
+              </div>
             </a>
           </div>
           <p className="mt-6">
