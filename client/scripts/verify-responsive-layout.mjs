@@ -17,7 +17,7 @@ assert.match(css, /\.ca-sidebar nav\s*\{[^}]*flex-wrap:\s*wrap/s);
 assert.match(css, /grid-template-columns:\s*repeat\(auto-fit,\s*minmax\(min\(100%,\s*220px\),\s*1fr\)\)/);
 assert.match(css, /\.admin-data-table td::before\s*\{[^}]*content:\s*attr\(data-label\)/s);
 
-/* 2. Public navigation stays desktop-inline and uses a native accessible details menu on compact widths. */
+/* 2. Public navigation stays inline on desktop and reflows without a dropdown on compact widths. */
 assert.match(header, /<nav className="topnav" aria-label="Main navigation">/);
 /* No hamburger/dropdown: compact navigation remains inline as requested. */
 assert.doesNotMatch(header, /<details className="mobile-nav">/);
@@ -25,8 +25,6 @@ assert.doesNotMatch(header, /mobile-nav-panel/);
 for (const href of ['/', '/services/', '/hospital-network/', '/how-it-works/', '/safety/', '/jobs/', '/refer-and-earn/', '/faq/', '/contact/', '/dashboard/?auth=login']) {
   assert.ok(header.includes('href="' + href + '"'), 'Missing navigation link: ' + href);
 }
-assert.match(css, /@media\s*\(max-width:\s*1180px\)[\s\S]*?\.mobile-nav\s*\{\s*display:\s*block/s);
-assert.match(css, /\.mobile-nav-panel\s*\{[^}]*position:\s*absolute/s);
 assert.match(
   css,
   /@media\\s*\\(max-width:\\s*1180px\\)[\\s\\S]*?\\.sitehead--redesigned \\.topnav \\{[^}]*display:grid/s,
