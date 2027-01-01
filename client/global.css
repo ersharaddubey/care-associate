@@ -4132,6 +4132,8 @@ html body[data-public-shell="true"] main .svc-card > div:not(.svc-card-media) {
 
 /* Care Associate UI consistency pass */
 :root {
+  --brand: #0F766E;
+  --brand-dark: #115E59;
   --brand-bright: #0F766E;
   --teal: #0F766E;
   --teal-soft: #F0FDFA;
