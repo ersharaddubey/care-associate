@@ -147,7 +147,7 @@ const s = StyleSheet.create({
   guestAuthText: { color: C.pDark, fontWeight: '700', fontSize: 13 },
   backLink: { alignSelf: 'flex-start', paddingTop: 8, paddingLeft: 8 },
 
-  // Bottom navigation: white bar, rounded top, blue active icon + label
+  // Bottom navigation: white bar with a shared teal active state.
   bottomNav: {
     flexDirection: 'row', backgroundColor: C.card, borderTopWidth: 1, borderTopColor: C.line,
     paddingTop: 10, paddingBottom: 4, paddingHorizontal: 10, borderTopLeftRadius: 20,
