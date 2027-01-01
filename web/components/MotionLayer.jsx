@@ -66,20 +66,20 @@ export default function MotionLayer({ children }) {
           const heading = section.querySelector('.section-head, [data-motion-heading]');
           if (heading) reveal(heading, { y: 14 }, {
             y: 0, duration: 0.48, ease: 'power3.out'
-          }, { trigger: heading, start: 'top 88%', once: true });
+          }, { trigger: heading, start: 'top 90%', once: true });
           const items = Array.from(section.querySelectorAll(CARD_SELECTOR)).filter((node) => !node.closest('[hidden], [aria-hidden="true"]'));
           for (let index = 0; index < items.length; index += 4) {
             const group = items.slice(index, index + 4);
             reveal(group, { y: 16 }, {
               y: 0, duration: 0.44, stagger: 0.055, ease: 'power3.out'
-            }, { trigger: group[0], start: 'top 86%', once: true });
+            }, { trigger: group[0], start: 'top 90%', once: true });
           }
         });
 
         const words = root.querySelectorAll('[data-word-reveal] [data-reveal-word]');
         if (words.length) reveal(words, { y: 10 }, {
           y: 0, duration: 0.36, stagger: 0.045, ease: 'power2.out'
-        }, { trigger: '[data-word-reveal]', start: 'top 78%', once: true });
+        }, { trigger: '[data-word-reveal]', start: 'top 90%', once: true });
 
         const controlSelector = 'a.btn, a.navcta, a.head-cta, button, [role="button"], .mobile-quickbar a';
         const cardSelector = '.svc-card, .service-card, .detail-panel, .feature-card, .tile, .step-card, .trust-item, .contact-card, .price-card';
