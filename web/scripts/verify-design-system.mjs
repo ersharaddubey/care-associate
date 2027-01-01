@@ -23,7 +23,7 @@ assert.match(motion, /gsap\.matchMedia\(/, 'Animations must be responsive and re
 assert.match(motion, /ScrollTrigger/, 'Scroll reveals must use ScrollTrigger');
 assert.match(motion, /autoAlpha/, 'Animated elements must not remain clickable while hidden');
 assert.match(motion, /usePathname/, 'Motion must reinitialize on client-side route changes');
-assert.match(motion, /revertOnUpdate:\\s*true/, 'GSAP contexts must revert on route updates');
+assert.match(motion, /revertOnUpdate:\s*true/, 'GSAP contexts must revert on route updates');
 assert.equal(pkg.dependencies.gsap, '^3.15.1', 'GSAP runtime dependency is required');
 assert.equal(pkg.dependencies['@gsap/react'], '^2.1.2', 'GSAP React integration dependency is required');
 console.log('Design-system source contract passed (GSAP setup, responsive motion, reduced motion and shared layout).');
