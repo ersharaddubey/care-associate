@@ -309,8 +309,8 @@ function Logo({ size = 64 }) {
 function Btn({ title, onPress, kind, disabled, small, style }) {
   return (
     <TouchableOpacity disabled={disabled} onPress={onPress} activeOpacity={0.8}
-      style={[s.btn, kind === 'danger' && s.btnDanger, kind === 'alt' && s.btnAlt, kind === 'light' && s.btnLight, disabled && s.btnDisabled, small && s.btnSmall, style]}>
-      <Text style={[s.btnTxt, (kind === 'light' || kind === 'alt') && s.btnText]}>{title}</Text>
+      style={[s.button, disabled && s.buttonDisabled, style]}>
+      <Text style={s.buttonText}>{title}</Text>
     </TouchableOpacity>
   );
 }
