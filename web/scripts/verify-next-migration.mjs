@@ -134,13 +134,17 @@ assert.ok(consistentStyles.includes('main :is(h1, h2, h3, h4, h5, h6, p, li, lab
 assert.match(consistentStyles, /--ca-space-section:/, 'Global section spacing token must be defined');
 
 const unifiedDesign = globalStyles; // Validate design tokens across the complete stylesheet.
-assert.ok(unifiedDesign.includes('--ca-font-family: "Manrope"'), 'Website design system must use the approved single Manrope typeface');
+assert.ok(unifiedDesign.includes('--ca-font-family: "Inter"'), 'Website body typography must use Inter');
+assert.ok(unifiedDesign.includes('--font-head: "Instrument Serif"'), 'Website headings must use Instrument Serif');
 assert.ok(unifiedDesign.includes('--ca-space-8: 48px') && unifiedDesign.includes('--ca-space-900') === false, 'Website design system must define the spacing scale');
 assert.ok(unifiedDesign.includes('prefers-reduced-motion: reduce'), 'Website design system must respect reduced motion');
 const homepage = fs.readFileSync(path.join(root, 'src/site/pages/home.jsx'), 'utf8');
 assert.ok(homepage.includes('data-word-reveal') && homepage.includes('data-reveal-word'), 'Homepage must include the accessible tagline reveal section');
 const siteBehaviour = fs.readFileSync(path.join(root, 'lib/site-behaviour.js'), 'utf8');
-assert.ok(siteBehaviour.includes('IntersectionObserver') && siteBehaviour.includes('is-visible'), 'Tagline words must reveal with IntersectionObserver');
+const motionLayer = fs.readFileSync(path.join(root, 'components/MotionLayer.jsx'), 'utf8');
+assert.match(motionLayer, /useGSAP\\(/, 'Public page reveals must use the shared GSAP hook');
+assert.match(motionLayer, /ScrollTrigger/, 'Public page reveals must use GSAP ScrollTrigger');
+assert.doesNotMatch(siteBehaviour, /IntersectionObserver/, 'Legacy observer-based page reveals must stay removed');
 
 const nextConfig = fs.readFileSync(path.join(root, 'next.config.mjs'), 'utf8');
 assert.doesNotMatch(nextConfig, /VITE_API_URL/, 'Next.js web config must not retain Vite environment compatibility');
