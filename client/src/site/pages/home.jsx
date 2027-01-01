@@ -183,7 +183,8 @@ export default function PHome() {
               </div>
             </a>
           </div>
-          <details className="mt-6">
+          <div className="home-more">
+          <details>
             <summary className="button">Show 9 more services</summary>
             <div className="home-service-grid grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 mt-6">
               
@@ -279,9 +280,8 @@ export default function PHome() {
             </a>
             </div>
           </details>
-          <p className="mt-6">
-            <a className="button button" href="/services/">View all services</a>
-          </p>
+          <a className="button" href="/services/">View all services</a>
+          </div>
         </div>
       </section>
       {" "}

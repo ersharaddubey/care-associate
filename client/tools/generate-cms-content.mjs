@@ -47,7 +47,10 @@ function tagRegion(node, scope, page) {
 }
 const content = { version: 1, pages: [{ id: 'global', name: 'Header, footer & steps (all pages)' }], fields, sliders: {} };
 tagRegion(parse(await render('partials', 'header')), 'global.head', 'global');
-tagRegion(parse(await render('partials', 'footer')), 'global.ftr', 'global');
+const footer = parse(await render('partials', 'footer'));
+// The call-to-action and brand row are not CMS fields; the site tags only the block below them.
+footer.querySelector('.ft-lead')?.remove();
+tagRegion(footer, 'global.ftr', 'global');
 tagRegion(parse(await render('partials', 'after-book')), 'global.after3', 'global');
 
 const pageFiles = fs.readdirSync(path.join(root, 'src/site/pages')).filter((f) => f.endsWith('.jsx')).sort();
