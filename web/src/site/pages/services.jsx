@@ -155,7 +155,7 @@ export default function PServices() {
             </a>
             <a className="svc-card group" href="/attendant-family-coordination/">
               <div className="svc-card-media relative overflow-hidden">
-                <img src="https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&q=80&w=600" alt="Family coordinating hospital visit logistics" loading="lazy" width="600" height="400" className="w-full h-44 object-cover transition duration-300 group-hover:scale-[1.03]" />
+                <img src="https://images.unsplash.com/photo-1762955911431-4c44c7c3f408?auto=format&fit=crop&q=80&w=600" alt="Family coordinating hospital visit logistics" loading="lazy" width="600" height="400" className="w-full h-44 object-cover transition duration-300 group-hover:scale-[1.03]" />
               </div>
               <div className="p-4">
                 <h3 className="text-navy font-bold text-base leading-snug mb-1.5 group-hover:text-brand transition-colors">Attendant & Family Coordination</h3>
@@ -191,7 +191,7 @@ export default function PServices() {
             </a>
             <a className="svc-card group" href="/discharge-follow-up/">
               <div className="svc-card-media relative overflow-hidden">
-                <img src="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&q=80&w=600" alt="Discharge paperwork and follow-up coordination" loading="lazy" width="600" height="400" className="w-full h-44 object-cover transition duration-300 group-hover:scale-[1.03]" />
+                <img src="https://images.unsplash.com/photo-1765896387387-0538bc9f997e?auto=format&fit=crop&q=80&w=600" alt="Discharge paperwork and follow-up coordination" loading="lazy" width="600" height="400" className="w-full h-44 object-cover transition duration-300 group-hover:scale-[1.03]" />
               </div>
               <div className="p-4">
                 <h3 className="text-navy font-bold text-base leading-snug mb-1.5 group-hover:text-brand transition-colors">Hospital Discharge & Follow-up Coordination</h3>
@@ -221,7 +221,7 @@ export default function PServices() {
           <div className="svc-grid grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-5">
             <a className="svc-card group" href="/bedside-attendant/">
               <div className="svc-card-media relative overflow-hidden">
-                <img src="https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&q=80&w=600" alt="Non-medical bedside companionship" loading="lazy" width="600" height="400" className="w-full h-44 object-cover transition duration-300 group-hover:scale-[1.03]" />
+                <img src="https://images.unsplash.com/photo-1762955911431-4c44c7c3f408?auto=format&fit=crop&q=80&w=600" alt="Non-medical bedside companionship" loading="lazy" width="600" height="400" className="w-full h-44 object-cover transition duration-300 group-hover:scale-[1.03]" />
               </div>
               <div className="p-4">
                 <h3 className="text-navy font-bold text-base leading-snug mb-1.5 group-hover:text-brand transition-colors">Bedside Non-Medical Attendant</h3>
@@ -239,7 +239,7 @@ export default function PServices() {
             </a>
             <a className="svc-card group" href="/post-hospital-home-preparation/">
               <div className="svc-card-media relative overflow-hidden">
-                <img src="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&q=80&w=600" alt="Home preparation before hospital discharge" loading="lazy" width="600" height="400" className="w-full h-44 object-cover transition duration-300 group-hover:scale-[1.03]" />
+                <img src="https://images.unsplash.com/photo-1765896387387-0538bc9f997e?auto=format&fit=crop&q=80&w=600" alt="Home preparation before hospital discharge" loading="lazy" width="600" height="400" className="w-full h-44 object-cover transition duration-300 group-hover:scale-[1.03]" />
               </div>
               <div className="p-4">
                 <h3 className="text-navy font-bold text-base leading-snug mb-1.5 group-hover:text-brand transition-colors">Post-Hospital Home Preparation</h3>
@@ -248,7 +248,7 @@ export default function PServices() {
             </a>
             <a className="svc-card group" href="/family-attendant-relief/">
               <div className="svc-card-media relative overflow-hidden">
-                <img src="https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&q=80&w=600" alt="Family caregiver relief shift support" loading="lazy" width="600" height="400" className="w-full h-44 object-cover transition duration-300 group-hover:scale-[1.03]" />
+                <img src="https://images.unsplash.com/photo-1762955911431-4c44c7c3f408?auto=format&fit=crop&q=80&w=600" alt="Family caregiver relief shift support" loading="lazy" width="600" height="400" className="w-full h-44 object-cover transition duration-300 group-hover:scale-[1.03]" />
               </div>
               <div className="p-4">
                 <h3 className="text-navy font-bold text-base leading-snug mb-1.5 group-hover:text-brand transition-colors">Family Attendant Relief Shift</h3>
