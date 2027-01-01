@@ -4038,3 +4038,51 @@ main .hero.ca-has-health-visual > .wrap {
 }
 
 .ca-auto-hero-copy { min-width: 0; }
+
+
+/* Accessible compact navigation: keep the full link list out of the phone header. */
+html body[data-public-shell="true"] .sitehead--redesigned .mobile-nav { display:none; position:relative; }
+html body[data-public-shell="true"] .sitehead--redesigned .mobile-nav > summary {
+  display:inline-flex; align-items:center; justify-content:center; gap:7px;
+  min-height:44px; padding:9px 13px; border:1px solid #d6e3ef; border-radius:10px;
+  color:#174b78; background:#f5f9fd; font:700 13px/1.2 inherit; cursor:pointer;
+  list-style:none;
+}
+html body[data-public-shell="true"] .sitehead--redesigned .mobile-nav > summary::-webkit-details-marker { display:none; }
+html body[data-public-shell="true"] .sitehead--redesigned .mobile-nav > summary:focus-visible {
+  outline:3px solid #79b9ee; outline-offset:3px;
+}
+html body[data-public-shell="true"] .sitehead--redesigned .mobile-nav-panel {
+  position:absolute; z-index:150; top:calc(100% + 8px); right:0; width:min( min(88vw, 340px), calc(100vw - 28px));
+  display:grid; grid-template-columns:1fr; gap:3px; padding:10px;
+  border:1px solid #dce6f0; border-radius:14px; background:#fff;
+  box-shadow:0 18px 44px rgba(20,48,76,.16);
+}
+html body[data-public-shell="true"] .sitehead--redesigned .mobile-nav-panel a {
+  display:flex; align-items:center; min-height:44px; padding:10px 12px;
+  border-radius:8px; color:#29445f; font-size:14px; font-weight:650; text-decoration:none;
+}
+html body[data-public-shell="true"] .sitehead--redesigned .mobile-nav-panel a:hover,
+html body[data-public-shell="true"] .sitehead--redesigned .mobile-nav-panel a:focus-visible {
+  color:#155fa8; background:#eef5fc; outline:none;
+}
+@media (max-width:1180px) {
+  html body[data-public-shell="true"] .sitehead--redesigned .topnav { display:none; }
+  html body[data-public-shell="true"] .sitehead--redesigned .mobile-nav { display:block; justify-self:end; }
+  html body[data-public-shell="true"] .sitehead--redesigned .navrow {
+    grid-template-columns:auto minmax(0,1fr) auto auto; grid-template-rows:auto;
+  }
+  html body[data-public-shell="true"] .sitehead--redesigned .head-cta { grid-column:auto; grid-row:auto; }
+}
+@media (max-width:620px) {
+  html body[data-public-shell="true"] .sitehead--redesigned .navrow {
+    grid-template-columns:auto minmax(0,1fr) auto; gap:8px; width:calc(100% - 28px);
+  }
+  html body[data-public-shell="true"] .sitehead--redesigned .mobile-nav { grid-column:3; grid-row:1; }
+  html body[data-public-shell="true"] .sitehead--redesigned .mobile-nav > summary { padding:8px 10px; }
+  html body[data-public-shell="true"] .sitehead--redesigned .head-cta { display:none; }
+}
+@media (prefers-reduced-motion:reduce) {
+  html body[data-public-shell="true"] .sitehead--redesigned .mobile-nav-panel,
+  html body[data-public-shell="true"] .sitehead--redesigned .mobile-nav-panel a { transition:none; }
+}
