@@ -1017,7 +1017,7 @@ footer.sitefoot,.sitefoot{
 
 /* Keep all subject motion subtle and fully optional for reduced-motion users. */
 @media(prefers-reduced-motion:reduce){
- .app-main .booking .primary,.donate-progress span,.donate-submit,.admin-data-table tbody tr{transition:none!important}
+ .app-main .booking .button,.donate-progress span,.donate-submit,.admin-data-table tbody tr{transition:none!important}
 }
 
 /* Website Content editor: preserve readable contrast in every hover/focus state. */
@@ -2913,8 +2913,8 @@ html body .mobile-quickbar a:active { transform: scale(.98) !important; }
 /* ---------- Motion: one easing, entrance reveals, tactile press ---------- */
 /* Reduced motion: quiet everything */
 @media (prefers-reduced-motion: reduce) {
-  html body :is(.btn, .navcta, .head-cta, .primary, .secondary,
-                .city-chip, .ambulance-fab, .parity-btn, .parity-again, .mobile-quickbar a) {
+  html body :is(.button, .button, .button, .button, .button,
+                .city-chip, .ambulance-fab, .button, .parity-again, .mobile-quickbar a) {
     transition: none !important;
     transform: none !important;
   }
