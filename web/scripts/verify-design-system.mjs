@@ -18,8 +18,8 @@ assert.match(css, /--paper:\s*#FAF9F6/i, 'Warm alabaster canvas token is require
 assert.match(css, /--soft:\s*#F3F1EC/i, 'Soft stone surface token is required');
 assert.match(css, /--ink:\s*#18181B/i, 'Deep charcoal ink token is required');
 assert.match(css, /--muted:\s*#52525B/i, 'Muted charcoal text token is required');
-assert.match(css, /--brand:\s*#1767A5/i, 'Deep teal brand token is required');
-assert.match(css, /--brand-dark:\s*#124F80/i, 'Deep teal hover token is required');
+assert.match(css, /--brand:\s*#1767A5/i, 'Established Care Associate brand accent is required');
+assert.match(css, /--brand-dark:\s*#124F80/i, 'Established brand hover token is required');
 assert.match(css, /--gold:\s*#D97706/i, 'Warm amber highlight token is required');
 assert.match(css, /--motion-ui:/, 'Shared motion duration token must exist');
 assert.match(css, /--ease-out:\s*cubic-bezier\(/, 'Shared motion easing must exist');
