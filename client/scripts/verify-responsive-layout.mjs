@@ -100,11 +100,11 @@ for (const label of ['Record', 'Status', 'Details', 'Location / Role', 'Actions'
 }
 
 /* 7. Mobile quick actions respect device safe areas and keep service icons specific. */
-assert.match(css, /env\\(safe-area-inset-bottom,\\s*0px\\)/, 'Mobile quick actions must respect the device bottom safe area');
-assert.match(css, /min-height:\\s*44px/, 'Mobile quick actions must retain accessible touch targets');
+assert.match(css, /env\(safe-area-inset-bottom,\s*0px\)/, 'Mobile quick actions must respect the device bottom safe area');
+assert.match(css, /min-height:\s*44px/, 'Mobile quick actions must retain accessible touch targets');
 assert.ok((mobileApp.match(/icon: 'other'/g) || []).length <= 1, 'Only the generic Other service may use the fallback icon');
 for (const icon of ['home', 'food', 'transport', 'health', 'doctor', 'blood', 'appointment']) {
-  assert.match(mobileApp, new RegExp('\\\\b' + icon + ':\\\\s*\\\\''), 'Missing dedicated mobile service icon: ' + icon);
+  assert.ok(mobileApp.includes(icon + ": '"), 'Missing dedicated mobile service icon: ' + icon);
 }
 
 console.log('Responsive layout source checks passed (inline public navigation, non-sticky mobile header, clipped footer decoration, no sideways scroll, no legacy app-shell CSS, fluid workspace, admin table labels and quick action bar).');
