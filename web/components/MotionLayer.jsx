@@ -52,36 +52,33 @@ export default function MotionLayer({ children }) {
         };
 
         const hero = root.querySelector('main .hero');
-        const heroCopy = root.querySelector('.hero-copy') || hero?.querySelector('.wrap > :first-child');
+        const heroCopy = root.querySelector('.home-hero-copy, .hero-copy') || hero?.querySelector('.wrap > :first-child');
         const heroVisual = root.querySelector('.home-hero-media, .visit-card, .ca-auto-hero-visual') || hero?.querySelector('.wrap > img, .wrap > :last-child img');
         if (heroCopy) reveal(heroCopy, { y: conditions.mobile ? 12 : 18 }, {
-          autoAlpha: 1, y: 0, duration: 0.58, ease: 'power3.out', clearProps: 'transform,opacity,visibility'
+          autoAlpha: 1, y: 0, duration: 0.58, ease: 'power3.out'
         });
         if (heroVisual) reveal(heroVisual, conditions.desktop ? { x: 18 } : { y: 12 }, {
-          autoAlpha: 1, x: 0, y: 0, duration: 0.62, delay: 0.08, ease: 'power3.out',
-          clearProps: 'transform,opacity,visibility'
+          autoAlpha: 1, x: 0, y: 0, duration: 0.62, delay: 0.08, ease: 'power3.out'
         });
 
         const sections = new Set(root.querySelectorAll('main > section, main section, main .section, .ca-workspace'));
         sections.forEach((section) => {
           const heading = section.querySelector('.section-head, [data-motion-heading]');
           if (heading) reveal(heading, { y: 14 }, {
-            autoAlpha: 1, y: 0, duration: 0.48, ease: 'power3.out', clearProps: 'transform,opacity,visibility'
+            autoAlpha: 1, y: 0, duration: 0.48, ease: 'power3.out'
           }, { trigger: heading, start: 'top 88%', once: true });
           const items = Array.from(section.querySelectorAll(CARD_SELECTOR)).filter((node) => !node.closest('[hidden], [aria-hidden="true"]'));
           for (let index = 0; index < items.length; index += 4) {
             const group = items.slice(index, index + 4);
             reveal(group, { y: 16 }, {
-              autoAlpha: 1, y: 0, duration: 0.44, stagger: 0.055, ease: 'power3.out',
-              clearProps: 'transform,opacity,visibility'
+              autoAlpha: 1, y: 0, duration: 0.44, stagger: 0.055, ease: 'power3.out'
             }, { trigger: group[0], start: 'top 86%', once: true });
           }
         });
 
         const words = root.querySelectorAll('[data-word-reveal] [data-reveal-word]');
         if (words.length) reveal(words, { y: 10 }, {
-          autoAlpha: 1, y: 0, duration: 0.36, stagger: 0.045, ease: 'power2.out',
-          clearProps: 'transform,opacity,visibility'
+          autoAlpha: 1, y: 0, duration: 0.36, stagger: 0.045, ease: 'power2.out'
         }, { trigger: '[data-word-reveal]', start: 'top 78%', once: true });
 
         const controlSelector = 'a.btn, a.navcta, a.head-cta, button, [role="button"], .mobile-quickbar a';
