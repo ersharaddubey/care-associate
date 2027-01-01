@@ -79,7 +79,7 @@ export default function PHome() {
               <p>
                 {"OPD, appointments, queues, admission, insurance paperwork, reports, pharmacy, billing and discharge coordination."}
               </p>
-              <a className="button" href="/services/#hospital-assistance">
+              <a className="btn btn-primary" href="/services/#hospital-assistance">
                 {"Explore hospital services"}
               </a>
             </div>
@@ -93,14 +93,14 @@ export default function PHome() {
               <p>
                 {"Bedside companionship, family relief, meal and essentials coordination, diagnostics, physiotherapy and travel planning."}
               </p>
-              <a className="button" href="/services/#home-recovery-support">
+              <a className="btn btn-primary" href="/services/#home-recovery-support">
                 {"Explore home services"}
               </a>
             </div>
             </article>
           </div>
           <div className="home-services-all">
-            <a className="button" href="/services/">{"View all services"}</a>
+            <a className="btn btn-primary" href="/services/">{"View all services"}</a>
           </div>
         </div>
       </section>
@@ -316,7 +316,7 @@ export default function PHome() {
           <div>
             <h2>{"Get the Care Associate app"}</h2>
             <p>{"Book help, follow your booking and apply to work as a Care Associate from your Android phone. Scan the QR code or use the button."}</p>
-            <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">{"Download the app"}</a>
+            <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">{"Download the app"}</a>
           </div>
           <div className="app-qr-wrap">
             <img className="max-w-full h-auto rounded-xl border border-[#d9e5f1]" src="/assets/app-qr.png" alt="QR code for the Care Associate app on Google Play" width="220" height="220" />
@@ -336,16 +336,16 @@ export default function PHome() {
           <div className="hospital-finder" id="hospital-finder">
             <label htmlFor="hospitalCity">{"Your city"}</label>
             <div className="city-chips" role="group" aria-label="Popular cities">
-              <button type="button" className="button" data-city="Delhi">{"Delhi"}</button>
-              <button type="button" className="button" data-city="Gurugram">{"Gurugram"}</button>
-              <button type="button" className="button" data-city="Noida">{"Noida"}</button>
-              <button type="button" className="button" data-city="Faridabad">{"Faridabad"}</button>
-              <button type="button" className="button" data-city="Ghaziabad">{"Ghaziabad"}</button>
-              <button type="button" className="button" data-city="Varanasi">{"Varanasi"}</button>
+              <button type="button" className="btn btn-primary" data-city="Delhi">{"Delhi"}</button>
+              <button type="button" className="btn btn-primary" data-city="Gurugram">{"Gurugram"}</button>
+              <button type="button" className="btn btn-primary" data-city="Noida">{"Noida"}</button>
+              <button type="button" className="btn btn-primary" data-city="Faridabad">{"Faridabad"}</button>
+              <button type="button" className="btn btn-primary" data-city="Ghaziabad">{"Ghaziabad"}</button>
+              <button type="button" className="btn btn-primary" data-city="Varanasi">{"Varanasi"}</button>
             </div>
             <div className="hospital-search-row">
               <input id="hospitalCity" type="text" placeholder="Or type your city" autoComplete="address-level2" />
-              <button className="button" id="findHospitals" type="button">{"Find hospitals"}</button>
+              <button className="btn btn-primary" id="findHospitals" type="button">{"Find hospitals"}</button>
             </div>
             <p id="hospitalResults" aria-live="polite">{"Pick a city to check current coverage."}</p>
           </div>
@@ -362,7 +362,7 @@ export default function PHome() {
             <p>{"Non-clinical hospital assistance with clear limits. Clinical care stays with hospital staff and licensed providers."}</p>
           </div>
           <div className="actions">
-            <a className="button" href="/dashboard/?next=book">{"Book assistance"}</a>
+            <a className="btn btn-primary" href="/dashboard/?next=book">{"Book assistance"}</a>
             <a className="button button" href="/safety/">{"Safety standards"}</a>
             <a className="button button" href="/contact/">{"Contact us"}</a>
             <a className="button button" href="tel:+918922096699">{"Call +91 89220 96699"}</a>
