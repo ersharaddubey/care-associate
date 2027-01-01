@@ -5,53 +5,36 @@ export default function PHome() {
       {" "}
       <ca-comment data-v={"description: Book hospital assistance for queues, reports, prescribed medicine pickup, paperwork and ambulance arrangements from Care Associate."} />
       {" "}
-      <section className="hp-sec home-hero">
-        <div className="home-hero-grid grid grid-cols-1 lg:grid-cols-12 gap-10 items-center max-w-7xl mx-auto px-6 lg:px-10">
-          <div className="home-hero-copy col-span-12 lg:col-span-6">
-            <span className="eyebrow">{"Non-medical hospital assistance"}</span>
-            <h1>{"A trusted companion for every hospital visit."}</h1>
-            <p className="hero-intro">
-              {"Practical, non-medical help for patients and families — from hospital queues and reports to everyday support at home."}
-            </p>
-            <p className="hero-price">
-              {"Token booking ₹500 flat · Queue assistance ₹1,500 / 8 hours + ₹250 per extra hour · Other services from ₹500"}
-            </p>
-            <div className="actions">
-              <a className="hp-btn" href="/dashboard/?next=book">
-                {"Book assistance "}
-                <svg className="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
-              </a>
-              <a className="hp-btn hp-btn-outline" href="/how-it-works/" data-cms-key="how-it-works">
-                {"How it works"}
-              </a>
-            </div>
-            <p className="hero-assurance">
-              {"For a life-threatening emergency, call "}
-              <a href="tel:112">{"112"}</a>
-              {" first."}
-            </p>
-            <div className="home-hero-trust" aria-label="Care Associate service commitments">
-              <div><strong>{"Non-medical support"}</strong><span>{"Practical help, not clinical care"}</span></div>
-              <div><strong>{"Clear pricing"}</strong><span>{"Know the fee before booking"}</span></div>
-              <div><strong>{"Family updates"}</strong><span>{"Stay informed during the task"}</span></div>
-            </div>
+      <section className="hp-sec editorial-hero">
+        <div className="editorial-hero-backdrop" aria-hidden="true">
+          <img src="https://images.unsplash.com/photo-1762955911431-4c44c7c3f408?auto=format&fit=crop&q=85&w=1800" alt="" width="1800" height="1100" fetchPriority="high" />
+        </div>
+        <div className="editorial-hero-inner">
+          <div className="editorial-hero-copy">
+            <span className="eyebrow">Non-medical hospital assistance</span>
+            <h1>Care that makes hospital days feel easier.</h1>
+            <p>Practical, non-medical help for patients and families in Varanasi — from hospital queues and reports to everyday support at home.</p>
+            <p className="hero-assurance">Clear tasks. Thoughtful support. Family updates.</p>
           </div>
-          <div className="home-hero-media col-span-12 lg:col-span-6">
-            <img
-              className="home-hero-photo"
-              src="https://images.unsplash.com/photo-1762955911431-4c44c7c3f408?auto=format&fit=crop&q=85&w=1600"
-              alt="An older adult sharing a warm, reassuring moment with a companion"
-              width="1600"
-              height="1200"
-              fetchPriority="high"
-            />
-            <div className="home-hero-verification">
-              <span className="home-hero-verified">
-                <svg className="icon" aria-hidden="true"><use href="#i-shield" /></svg>
-                {"Verified Care Associates"}
-              </span>
-              <p>{"Practical support with clear task updates for your family."}</p>
-            </div>
+          <div className="editorial-hero-cards" aria-label="Popular Care Associate services">
+            <a className="editorial-hero-card" href="/queue-assistance/">
+              <span className="editorial-card-symbol" aria-hidden="true">◉</span>
+              <strong>Queue Assistance</strong>
+              <small>Help with hospital counters and waiting lines.</small>
+              <span className="editorial-card-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a className="editorial-hero-card" href="/reports-collection/">
+              <span className="editorial-card-symbol" aria-hidden="true">▤</span>
+              <strong>Reports &amp; Documents</strong>
+              <small>Authorised collection and paperwork support.</small>
+              <span className="editorial-card-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a className="editorial-hero-card editorial-hero-card-primary" href="/dashboard/?next=book">
+              <span className="editorial-card-symbol" aria-hidden="true">▦</span>
+              <strong>Book Assistance</strong>
+              <small>Tell us what help you need.</small>
+              <span className="editorial-card-arrow" aria-hidden="true">↗</span>
+            </a>
           </div>
         </div>
       </section>
