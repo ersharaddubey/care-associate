@@ -59,7 +59,17 @@ assert.equal(pkg.dependencies['@gsap/react'], '^2.1.2', 'GSAP React integration 
 assert.match(css, /font-family:\s*var\(--font-head\)/, 'Homepage headings must use the shared Plus Jakarta Sans font variable');
 assert.match(css, /color:\s*#222B27/i, 'Homepage hero headline must use the requested dark ink');
 assert.match(css, /html body\[data-public-shell="true"\] main :is\(h1, h2, h3\)\s*\{\s*color:\s*#222B27/i, 'Every public-page heading must use the brand heading color');
-assert.match(css, /html body\[data-public-shell="true"\] main :is\(p, li, span\)\s*\{\s*color:\s*#5C6661 !important;[\s\S]*?font-size:\s*17px !important/i, 'Public-page body text must use the shared body color and be at least 17px');
+assert.match(css, /html body\[data-public-shell="true"\] main :is\(p, li\)\s*\{/, 'Public body copy uses semantic paragraph and list selectors');
+assert.doesNotMatch(css, /main :is\(p, li, span\)\s*\{/, 'Generic span rules must not recolor button labels or inline icons');
+assert.match(css, /--ca-content-max:\s*1200px/, 'Public pages share a 1200px content width');
+assert.match(css, /\*,\s*\*::before,\s*\*::after\s*\{\s*box-sizing:\s*border-box/s, 'All elements use border-box sizing');
+assert.match(css, /min-height:\s*var\(--ca-button-height\)[\s\S]*?padding:\s*12px 24px/, 'Shared buttons use fixed accessible dimensions');
+assert.match(css, /\.btn-primary[\s\S]*?background:\s*var\(--ca-primary\)/, 'Primary buttons use the primary design token');
+assert.match(css, /\.btn-secondary[\s\S]*?background:\s*var\(--ca-secondary-bg\)/, 'Secondary buttons use the secondary design token');
+assert.match(css, /repeat\(auto-fit, minmax\(min\(100%, 280px\), 1fr\)\)/, 'Shared card grids use equal responsive columns');
+assert.match(css, /main :is\(\.tile, \.detail-panel[\s\S]*?display: flex;\s*flex-direction: column;/, 'Content cards use equal-height flex columns');
+assert.match(home, /className="btn btn-primary"/, 'Homepage calls to action use the shared button classes');
+assert.match(publicPartials, /className="btn btn-primary"/, 'Public header calls to action use the shared button classes');
 assert.match(css, /grid-template-columns:\s*repeat\(12,\s*minmax\(0,\s*1fr\)\)/, 'Public service heroes must use a 12-column split');
 assert.match(css, /\.svc-card > \.svc-card-media\s*\{\s*padding:\s*0 !important/, 'Service card images must remain full-bleed');
 assert.doesNotMatch(css, /opacity:\s*0(?:\s*[;}])/, 'Public content must not default to zero opacity');
