@@ -3122,14 +3122,14 @@ html body[data-public-shell="true"] main :is(h1, h2, h3) {
 html body[data-public-shell="true"] main h1 { font-size: 36px; }
 html body[data-public-shell="true"] main h2 { font-size: 30px; }
 html body[data-public-shell="true"] main h3 { font-size: 20px; }
-html body[data-public-shell="true"] main :is(p, li, span) {
+html body[data-public-shell="true"] main :is(p, li) {
   color: #5C6661 !important;
   font-family: var(--font-body);
   font-size: 17px !important;
   font-weight: 400;
   line-height: 1.65;
 }
-html body[data-public-shell="true"] main :is(p, li, span) a {
+html body[data-public-shell="true"] main :is(p, li) a {
   color: inherit;
 }
 html body[data-public-shell="true"] main > section:first-of-type {
@@ -3937,3 +3937,283 @@ html body[data-public-shell="true"] main .actions {
 .button:hover:not(:disabled) { background: #384F45; border-color: #384F45; }
 .button:focus-visible { outline: 3px solid rgba(76,104,92,.3); outline-offset: 2px; }
 .button:disabled, .button[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
+
+
+/* ==========================================================================
+   PUBLIC WEBSITE — FINAL SHARED COMPONENT CONTRACT
+   Keep public pages consistent without changing the mobile app or workspaces.
+   This layer resolves legacy selector collisions above; page-specific hero
+   and editorial layouts remain intentionally page-scoped.
+   ========================================================================== */
+:root {
+  --ca-page-width: 1240px;
+  --ca-page-gutter: clamp(16px, 3.2vw, 32px);
+  --ca-section-space: clamp(44px, 5.5vw, 72px);
+  --ca-card-radius: 16px;
+  --ca-control-radius: 10px;
+  --ca-control-height: 46px;
+  --ca-card-border: #D8DDD9;
+  --ca-card-shadow: 0 3px 14px rgba(34, 43, 39, .045);
+  --ca-card-shadow-hover: 0 12px 28px rgba(34, 43, 39, .09);
+}
+
+/* One predictable content width on every public route. */
+html body[data-public-shell="true"] main :is(.wrap, .max-w-7xl, .container, .page-container) {
+  width: min(calc(100% - (var(--ca-page-gutter) * 2)), var(--ca-page-width));
+  max-width: var(--ca-page-width);
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+html body[data-public-shell="true"] main > section {
+  min-width: 0;
+  padding-block: var(--ca-section-space);
+}
+html body[data-public-shell="true"] main > section > :is(.wrap, .max-w-7xl, .container, .page-container) {
+  min-width: 0;
+}
+
+/* Remove accidental browser-default margins and keep a reliable type rhythm. */
+html body[data-public-shell="true"] main :is(h1, h2, h3, h4) {
+  color: var(--text-heading) !important;
+  overflow-wrap: anywhere;
+}
+html body[data-public-shell="true"] main :is(p, ul, ol) {
+  margin-top: 0;
+}
+html body[data-public-shell="true"] main p {
+  color: var(--text-body);
+  max-width: 72ch;
+}
+html body[data-public-shell="true"] main :is(img, svg, video) {
+  max-width: 100%;
+}
+html body[data-public-shell="true"] main :is(.grid2, .grid3, .svc-grid, .cards, .features-grid, .home-media-grid, .home-service-grid, .home-story-grid) {
+  align-items: stretch;
+  min-width: 0;
+}
+html body[data-public-shell="true"] main :is(.grid2, .grid3, .svc-grid, .cards, .features-grid) > *,
+html body[data-public-shell="true"] main :is(.home-media-grid, .home-service-grid, .home-story-grid) > * {
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* Cards share the same border, radius and restrained elevation. */
+html body[data-public-shell="true"] main :is(
+  .tile, .detail-panel, .svc-card, .home-media-card, .home-service-card,
+  .home-story-card, .feature-card, .contact-card, .faq-item, .price-card,
+  .hospital-result, .finder-panel, .trust-item, .job
+) {
+  border: 1px solid var(--ca-card-border);
+  border-radius: var(--ca-card-radius);
+  box-shadow: var(--ca-card-shadow);
+  box-sizing: border-box;
+  min-width: 0;
+}
+html body[data-public-shell="true"] main :is(.home-service-card, .home-story-card, .svc-card, .job) {
+  height: 100%;
+}
+html body[data-public-shell="true"] main .home-service-card {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 22px;
+  color: var(--text-body);
+  text-decoration: none;
+}
+html body[data-public-shell="true"] main .home-service-copy {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  align-self: stretch;
+}
+html body[data-public-shell="true"] main .home-service-copy h3 {
+  margin: 0 0 8px;
+  color: var(--text-heading) !important;
+  font-size: 18px;
+  line-height: 1.35;
+}
+html body[data-public-shell="true"] main .home-service-points {
+  margin: 0 0 16px;
+  padding-left: 18px;
+}
+html body[data-public-shell="true"] main .home-service-points li {
+  color: var(--text-body) !important;
+  font-size: 15px !important;
+}
+html body[data-public-shell="true"] main .home-service-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: auto;
+  padding-top: 10px;
+  color: var(--color-primary) !important;
+  font-size: 14px !important;
+  font-weight: 700;
+}
+html body[data-public-shell="true"] main :is(.home-service-card, .home-story-card, .svc-card, .feature-card, .contact-card, .faq-item, .tile):hover {
+  border-color: #B8C7BE;
+  box-shadow: var(--ca-card-shadow-hover);
+}
+html body[data-public-shell="true"] main .home-media-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+html body[data-public-shell="true"] main .home-media-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 22px 24px 24px;
+}
+html body[data-public-shell="true"] main .home-media-body .button {
+  margin-top: auto;
+}
+
+/* One accessible button treatment for links and native controls. */
+html body[data-public-shell="true"] main :is(a.button, button.button, input.button, .actions > a, .actions > button) {
+  display: inline-flex;
+  min-height: var(--ca-control-height);
+  max-width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border: 1px solid var(--color-primary) !important;
+  border-radius: var(--ca-control-radius) !important;
+  background: var(--color-primary) !important;
+  color: #FFFFFF !important;
+  font-family: var(--ca-font-family) !important;
+  font-size: 14px !important;
+  font-weight: 650 !important;
+  line-height: 1.25 !important;
+  text-align: center;
+  text-decoration: none !important;
+  white-space: normal;
+  box-shadow: none;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+html body[data-public-shell="true"] main :is(a.button, button.button, input.button, .actions > a, .actions > button) :is(span, strong, small) {
+  color: #FFFFFF !important;
+}
+html body[data-public-shell="true"] main :is(a.button, button.button, input.button, .actions > a, .actions > button):hover:not(:disabled) {
+  border-color: var(--color-primary-dark) !important;
+  background: var(--color-primary-dark) !important;
+  color: #FFFFFF !important;
+  transform: translateY(-1px);
+}
+html body[data-public-shell="true"] main :is(a.button, button.button, input.button, .actions > a, .actions > button):focus-visible {
+  outline: 3px solid rgba(76, 104, 92, .32);
+  outline-offset: 3px;
+}
+html body[data-public-shell="true"] main :is(button, input[type="submit"], input[type="button"]) {
+  min-height: var(--ca-control-height);
+  font: inherit;
+}
+html body[data-public-shell="true"] main :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--ca-control-height);
+  padding: 11px 14px;
+  border: 1px solid var(--ca-card-border);
+  border-radius: var(--ca-control-radius);
+  background: #FFFFFF;
+  color: var(--text-heading);
+  font: 400 15px/1.4 var(--ca-font-family);
+  box-sizing: border-box;
+}
+html body[data-public-shell="true"] main textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+html body[data-public-shell="true"] main :is(input, select, textarea):focus-visible {
+  outline: 3px solid rgba(76, 104, 92, .2);
+  outline-offset: 1px;
+  border-color: var(--color-primary);
+}
+
+/* Hospital finder controls must remain visible and never inherit card text colors. */
+html body[data-public-shell="true"] main .hospital-finder {
+  width: min(100%, 760px);
+  max-width: 760px;
+  padding: 22px;
+  border: 1px solid var(--ca-card-border);
+  border-radius: var(--ca-card-radius);
+  background: #FFFFFF;
+  box-shadow: var(--ca-card-shadow);
+  box-sizing: border-box;
+}
+html body[data-public-shell="true"] main .city-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+html body[data-public-shell="true"] main .city-chips > .button {
+  min-height: 42px;
+  padding: 9px 16px;
+}
+html body[data-public-shell="true"] main .hospital-search-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+}
+html body[data-public-shell="true"] main #hospitalResults {
+  margin: 8px 0 0;
+  color: var(--text-body) !important;
+}
+html body[data-public-shell="true"] main #hospital-finder + p {
+  margin: 14px 0 0;
+}
+html body[data-public-shell="true"] main #hospital-finder + p > .button {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF;
+}
+
+/* Keep the fixed mobile action row and public header out of page content flow. */
+html body[data-public-shell="true"] main :is(.actions, .button-row) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+@media (max-width: 760px) {
+  html body[data-public-shell="true"] main > section {
+    padding-block: 42px;
+  }
+  html body[data-public-shell="true"] main :is(.home-service-grid, .home-media-grid, .home-story-grid, .svc-grid, .grid3, .grid2) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html body[data-public-shell="true"] main .hospital-search-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html body[data-public-shell="true"] main .hospital-search-row > .button {
+    width: 100%;
+  }
+  html body[data-public-shell="true"] main :is(.actions, .button-row) {
+    align-items: stretch;
+  }
+  html body[data-public-shell="true"] main :is(.actions, .button-row) > .button,
+  html body[data-public-shell="true"] main :is(.actions, .button-row) > a,
+  html body[data-public-shell="true"] main :is(.actions, .button-row) > button {
+    width: 100%;
+  }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  html body[data-public-shell="true"] main :is(.home-service-grid, .svc-grid, .grid3) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body[data-public-shell="true"] main * {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
