@@ -680,10 +680,9 @@ html body .sitefoot a:not(.logo):hover{color:#fff!important}
   :where(main,.site-main,.page-main)>section:not(.slider){padding-block:42px!important}
 }
 
-html{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important}
-
-:where(h1,h2,h3,h4,h5,h6,.logo,button,input,select,textarea){
-  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+/* Keep the same Inter-based font family across public pages, workspaces and generated UI. */
+body, body *, body *::before, body *::after {
+  font-family: var(--ca-font-family) !important;
 }
 :where(main,.site-main,.page-main):where(:not(:has(.home-hero))) :is(h1,h2,h3,h4,h5,h6){
   color:#222B27!important;letter-spacing:-.025em;
