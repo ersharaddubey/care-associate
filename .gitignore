@@ -19,3 +19,4 @@ web/content.default.json
 # Local OS / editor files
 .DS_Store
 *.log
+story-frames/*.png
