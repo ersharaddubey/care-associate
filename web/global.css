@@ -370,11 +370,11 @@ button:not(.filter-btn):not(.slider-btn):not(.slider-pause){min-height:44px}
   transform:translateY(-7px);border-color:color-mix(in srgb,var(--teal) 42%,var(--line));
   box-shadow:0 22px 44px rgba(11,42,69,.12),0 0 0 4px rgba(15,118,110,.045);
 }
-:where(.site-main,.page-main,main) :is(.tile,.step-card,.feature-card,.contact-card,.action-tile):hover::after{animation:ca-tile-shimmer .9s ease-out}
+:where(.site-main,.page-main,main) :is(.tile,.step-card,.feature-card,.contact-card,.action-tile):hover::after{}
 :where(.site-main,.page-main,main) .tile .ico{filter:drop-shadow(0 5px 8px rgba(15,118,110,.12))}
-.hero::before{animation:ca-orbit-breathe 8s ease-in-out infinite}
+.hero::before{}
 @media(prefers-reduced-motion:reduce){
- .hero::before{animation:none!important}
+ .hero::before{}
  :where(.site-main,.page-main,main) :is(.tile,.step-card,.feature-card,.contact-card,.faq-item,.action-tile){transition:none!important;transform:none!important}
  :where(.site-main,.page-main,main) :is(.tile,.step-card,.feature-card,.contact-card,.action-tile)::after{display:none!important}
 }
@@ -423,10 +423,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
  content:"";position:absolute;inset:0 auto 0 -55%;width:36%;pointer-events:none;
  background:linear-gradient(100deg,transparent,rgba(255,255,255,.62),transparent);transform:skewX(-18deg);opacity:0
 }
-:where(main,.site-main,.page-main) .tile:hover:after{opacity:1;animation:ca-brand-sheen .8s ease-out}
+:where(main,.site-main,.page-main) .tile:hover:after{opacity:1;}
 
 @media(max-width:640px){.hero.home{padding-block:54px}}
-@media(prefers-reduced-motion:reduce){.hero .hero-grid>*,:where(main,.site-main,.page-main) .tile:after{animation:none!important}.btn, .tile{transition:none!important;transform:none!important}}
+@media(prefers-reduced-motion:reduce){.hero .hero-grid>*,:where(main,.site-main,.page-main) .tile:after{}.btn, .tile{transition:none!important;transform:none!important}}
 
 /* ==========================================================================
    CARE ASSOCIATE — SITE-WIDE GLASS DESIGN SYSTEM
@@ -526,7 +526,7 @@ body :where(main,.site-main,.page-main) :is(.mobile-actionbar,.mobile-quickbar){
   .topbar{background:rgba(239,247,250,.92)!important}
 }
 @media(prefers-reduced-motion:reduce){
-  body :where(main,.site-main,.page-main) *,body :where(main,.site-main,.page-main) *::before,body :where(main,.site-main,.page-main) *::after{transition:none!important;animation:none!important}
+  body :where(main,.site-main,.page-main) *,body :where(main,.site-main,.page-main) *::before,body :where(main,.site-main,.page-main) *::after{transition:none!important;}
 }
 
 /* ==========================================================================
@@ -1103,7 +1103,7 @@ footer.sitefoot,.sitefoot{
 /* Donation: progress width is driven by the amount entered vs the real available balance. */
 
 /* Admin: only pending records get a gentle status heartbeat; completed records stay still. */
-.status-pending{animation:ca-status-heartbeat 2.8s ease-in-out infinite}
+.status-pending{}
 .admin-data-table tbody tr{transition:background-color .18s ease}
 .admin-data-table tbody tr:hover td{background:#f3f9fb}
 
@@ -1111,7 +1111,7 @@ footer.sitefoot,.sitefoot{
 
 /* Keep all subject motion subtle and fully optional for reduced-motion users. */
 @media(prefers-reduced-motion:reduce){
- .rewards-balance-grid .reward-balance b,.referral-code-motion::after,.status-pending{animation:none!important}
+ .rewards-balance-grid .reward-balance b,.referral-code-motion::after,.status-pending{}
  .app-main .booking .primary,.donate-progress span,.donate-submit,.admin-data-table tbody tr{transition:none!important}
 }
 
