@@ -92,7 +92,8 @@ assert.match(globalStyles, /\.sitehead--redesigned \.topnav\s*\{[^}]*display:gri
 assert.match(globalStyles, /grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/, 'Tablet navigation must use a five-column grid');
 assert.match(globalStyles, /grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/, 'Mobile navigation must use a two-column grid');
 assert.doesNotMatch(globalStyles, /mobile-menu/, 'Dropdown navigation CSS must be removed');
-assert.match(fs.readFileSync(path.join(root, 'app/(app)/layout.jsx'), 'utf8'), /import ['"]\.\.\/\.\.\/global\.css['"]/, 'Workspace layout must load the single global stylesheet');
+assert.match(fs.readFileSync(path.join(root, 'app/layout.jsx'), 'utf8'), /export \{ default, viewport \} from ['"]\.\.\/components\/Shell['"]/, 'Root layout must provide the shared document shell and global stylesheet');
+assert.doesNotMatch(fs.readFileSync(path.join(root, 'app/(app)/layout.jsx'), 'utf8'), /\.css['"]/, 'Nested workspace layout must not load a duplicate global stylesheet');
 assert.doesNotMatch(fs.readFileSync(path.join(root, 'components/Workspace.jsx'), 'utf8'), /\.css['"]/, 'Workspace components must not import separate stylesheets');
 for (const selector of ['.ca-workspace', '.ca-sidebar', '.ca-main', '.ca-grid', '.ca-form', '.ca-auth-card', '.sitehead', '.sitefoot']) {
   assert.ok(globalStyles.includes(selector), 'Missing consolidated global CSS selector: ' + selector);
@@ -118,9 +119,8 @@ const shell = fs.readFileSync(path.join(root, 'components/Shell.jsx'), 'utf8');
 assert.match(shell, /import ['"]\.\.\/global\.css['"]/, 'Public shell must use the one global CSS entrypoint');
 assert.deepEqual(shell.split('\n').filter((line) => /^import .*\.css['"]/.test(line)), ["import '../global.css';"], 'Public shell must load only global.css');
 assert.doesNotMatch(shell, /href=\{\`\/\$\{n\}\.css\`\}/, 'Public shell must not reference missing static CSS files');
-const workspaceLayout = fs.readFileSync(path.join(root, 'app/(app)/layout.jsx'), 'utf8');
-assert.match(workspaceLayout, /import ['"]\.\.\/\.\.\/global\.css['"]/, 'Workspace layout must use the one global CSS entrypoint');
-assert.deepEqual(workspaceLayout.split('\n').filter((line) => /^import .*\.css['"]/.test(line)), ["import '../../global.css';"], 'Workspace layout must import only global.css');
+const rootLayout = fs.readFileSync(path.join(root, 'app/layout.jsx'), 'utf8');
+assert.match(rootLayout, /export \{ default, viewport \} from ['"]\.\.\/components\/Shell['"]/, 'Root layout must use the shared Shell as the single global CSS entrypoint');
 assert.match(globalStyles, /@import\s+["']tailwindcss["']/, 'Single global stylesheet must include Tailwind CSS');
 assert.match(globalStyles, /@import\s+["']tailwindcss["']\s+source\(["']\.["']\)/, 'Tailwind must scan the complete web project');
 
