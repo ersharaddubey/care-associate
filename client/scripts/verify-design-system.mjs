@@ -24,13 +24,13 @@ assert.match(css, /--font-head:\s*var\(--font-plus-jakarta/, 'Web headings must 
 assert.match(css, /--ca-font-family:\s*var\(--font-inter/, 'Web body text must use Inter');
 assert.match(layout, /Plus_Jakarta_Sans/, 'Plus Jakarta Sans must load through next/font/google in the root layout');
 assert.match(layout, /Inter\(/, 'Inter must load through next/font/google in the root layout');
-assert.match(css, /--paper:\s*#FAF9F6/i, 'Warm alabaster canvas token is required');
-assert.match(css, /--soft:\s*#F3F1EC/i, 'Soft stone surface token is required');
-assert.match(css, /--ink:\s*#18181B/i, 'Deep charcoal ink token is required');
-assert.match(css, /--muted:\s*#52525B/i, 'Muted charcoal text token is required');
-assert.match(css, /--brand:\s*#0F766E/i, 'Shared teal Care Associate brand accent is required');
-assert.match(css, /--brand-dark:\s*#115E59/i, 'Shared dark teal hover token is required');
-assert.match(css, /--gold:\s*#D97706/i, 'Warm amber highlight token is required');
+assert.match(css, /--bg-main:\s*#FFFFFF/i, 'White main background token is required');
+assert.match(css, /--bg-section-alt:\s*#F4F5F4/i, 'Alternate section background token is required');
+assert.match(css, /--text-heading:\s*#222B27/i, 'Heading text token is required');
+assert.match(css, /--text-body:\s*#5C6661/i, 'Body text token is required');
+assert.match(css, /--color-primary:\s*#4C685C/i, 'Shared sage Care Associate brand accent is required');
+assert.match(css, /--color-primary-dark:\s*#384F45/i, 'Shared dark sage hover token is required');
+assert.match(css, /--color-accent-warm:\s*#C5B6A6/i, 'Warm accent token is required');
 assert.match(css, /--motion-ui:/, 'Shared motion duration token must exist');
 assert.match(css, /--ease-out:\s*cubic-bezier\(/, 'Shared motion easing must exist');
 assert.match(css, /prefers-reduced-motion:\s*reduce/, 'Reduced-motion support is required');
@@ -57,9 +57,9 @@ assert.equal(pkg.dependencies.gsap, '^3.15.1', 'GSAP runtime dependency is requi
 assert.equal(pkg.dependencies['@gsap/react'], '^2.1.2', 'GSAP React integration dependency is required');
 
 assert.match(css, /font-family:\s*var\(--font-head\)/, 'Homepage headings must use the shared Plus Jakarta Sans font variable');
-assert.match(css, /color:\s*#0F172A/i, 'Homepage hero headline must use the requested dark ink');
-assert.match(css, /html body\[data-public-shell="true"\] main :is\(h1, h2, h3\)\s*\{\s*color:\s*#0F172A/i, 'Every public-page heading must use slate-900');
-assert.match(css, /html body\[data-public-shell="true"\] main :is\(p, li, span\)\s*\{\s*color:\s*#334155 !important;[\s\S]*?font-size:\s*17px !important/i, 'Public-page body text must use slate-700 and be at least 17px');
+assert.match(css, /color:\s*#222B27/i, 'Homepage hero headline must use the requested dark ink');
+assert.match(css, /html body\[data-public-shell="true"\] main :is\(h1, h2, h3\)\s*\{\s*color:\s*#222B27/i, 'Every public-page heading must use the brand heading color');
+assert.match(css, /html body\[data-public-shell="true"\] main :is\(p, li, span\)\s*\{\s*color:\s*#5C6661 !important;[\s\S]*?font-size:\s*17px !important/i, 'Public-page body text must use the shared body color and be at least 17px');
 assert.match(css, /grid-template-columns:\s*repeat\(12,\s*minmax\(0,\s*1fr\)\)/, 'Public service heroes must use a 12-column split');
 assert.match(css, /\.svc-card > \.svc-card-media\s*\{\s*padding:\s*0 !important/, 'Service card images must remain full-bleed');
 assert.doesNotMatch(css, /opacity:\s*0(?:\s*[;}])/, 'Public content must not default to zero opacity');
