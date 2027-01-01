@@ -5,8 +5,8 @@ export default function PHome() {
       {" "}
       <ca-comment data-v={"description: Book hospital assistance for queues, reports, prescribed medicine pickup, paperwork and ambulance arrangements from Care Associate."} />
       {" "}
-      <section className="hero home home-hero">
-        <div className="home-hero-grid max-w-7xl mx-auto px-6">
+      <section className="hp-sec home-hero">
+        <div className="home-hero-grid grid grid-cols-1 lg:grid-cols-12 gap-12 items-center max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
           <div className="home-hero-copy col-span-12 lg:col-span-6">
             <span className="eyebrow">{"Non-medical hospital assistance"}</span>
             <h1>{"A trusted companion for every hospital visit."}</h1>
@@ -17,13 +17,12 @@ export default function PHome() {
               {"Token booking ₹500 flat · Queue assistance ₹1,500 / 8 hours + ₹250 per extra hour · Other services from ₹500"}
             </p>
             <div className="actions">
-              <a className="btn" href="/dashboard/?next=book">
+              <a className="hp-btn" href="/dashboard/?next=book">
                 {"Book assistance "}
                 <svg className="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
               </a>
-              <a className="btn secondary" href="tel:+918922096699">
-                <svg className="icon" aria-hidden="true"><use href="#i-phone" /></svg>
-                {"Call"}
+              <a className="hp-btn hp-btn-outline" href="/how-it-works/" data-cms-key="how-it-works">
+                {"How it works"}
               </a>
             </div>
             <p className="hero-assurance">
@@ -56,8 +55,8 @@ export default function PHome() {
           </div>
         </div>
       </section>
-      <section className="tagline-reveal" aria-label="Care Associate support">
-        <div className="wrap">
+      <section className="hp-sec hp-mint tagline-reveal" aria-label="Care Associate support">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
           <h2 data-word-reveal aria-label="Stay with your patient. We will help with the hospital tasks.">
             <span data-reveal-word aria-hidden="true">Stay</span>
             <span data-reveal-word aria-hidden="true">with</span>
@@ -74,8 +73,8 @@ export default function PHome() {
         </div>
       </section>
       {" "}
-      <section className="section white compact" id="services">
-        <div className="wrap">
+      <section className="hp-sec" id="services">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
           <div className="section-head">
             <span className="eyebrow">
               {"Our services"}
@@ -87,31 +86,31 @@ export default function PHome() {
               {"Explore clear service pages by need. See exactly who each service is for, what it includes and what it does not include."}
             </p>
           </div>
-          <div className="grid2">
-            <article className="detail-panel home-image-card p-0">
-              <img className="panel-img p-0" src="/assets/slides/hospital-corridor.jpg" alt="Hospital staff at work" width="700" height="360" loading="lazy" />
-              <div className="home-image-card-content p-6">
+          <div className="home-media-grid">
+            <article className="home-media-card">
+              <img className="home-media-img" src="https://images.unsplash.com/photo-1765896387387-0538bc9f997e?auto=format&fit=crop&q=80&w=1100" alt="A caregiver offering practical support to an older patient" width="700" height="360" loading="lazy" />
+              <div className="home-media-body">
               <h3>
                 {"Hospital assistance"}
               </h3>
               <p>
                 {"OPD, appointments, queues, admission, insurance paperwork, reports, pharmacy, billing and discharge coordination."}
               </p>
-              <a className="btn" href="/services/#hospital-assistance">
+              <a className="hp-btn" href="/services/#hospital-assistance">
                 {"Explore hospital services"}
               </a>
             </div>
             </article>
-            <article className="detail-panel home-image-card p-0">
-              <img className="panel-img p-0" src="https://images.unsplash.com/photo-1608979827489-2b855e79debe?auto=format&fit=crop&q=80&w=1100" alt="A prepared home room and everyday essentials for recovery" width="700" height="360" loading="lazy" />
-              <div className="home-image-card-content p-6">
+            <article className="home-media-card">
+              <img className="home-media-img" src="https://images.unsplash.com/photo-1608979827489-2b855e79debe?auto=format&fit=crop&q=80&w=1100" alt="A prepared home room and everyday essentials for recovery" width="700" height="360" loading="lazy" />
+              <div className="home-media-body">
               <h3>
                 {"Home & recovery support"}
               </h3>
               <p>
                 {"Bedside companionship, family relief, meal and essentials coordination, diagnostics, physiotherapy and travel planning."}
               </p>
-              <a className="btn" href="/services/#home-recovery-support">
+              <a className="hp-btn" href="/services/#home-recovery-support">
                 {"Explore home services"}
               </a>
             </div>
@@ -120,8 +119,8 @@ export default function PHome() {
         </div>
       </section>
       {" "}
-      <section className="section compact" id="home-care">
-        <div className="wrap">
+      <section className="hp-sec hp-alt" id="home-care">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
           <div className="section-head">
             <h2>
               {"Home and recovery services"}
@@ -283,41 +282,41 @@ export default function PHome() {
             </a>
           </div>
           <p className="mt-6">
-            <a className="btn secondary" href="/services/">View all services</a>
+            <a className="hp-btn hp-btn-outline" href="/services/">View all services</a>
           </p>
         </div>
       </section>
       {" "}
-      <section className="section">
-        <div className="wrap">
+      <section className="hp-sec">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
           <div className="section-head">
             <h2>{"When can we help?"}</h2>
           </div>
           <div className="home-story-grid grid grid-cols-1 md:grid-cols-2 gap-5">
-            <article className="detail-panel home-image-card p-0">
-              <img className="panel-img p-0" src="https://images.unsplash.com/photo-1765896387387-0538bc9f997e?auto=format&fit=crop&q=80&w=1100" alt="A caregiver offering practical support to an older patient at home" width="700" height="360" loading="lazy" />
-              <div className="home-image-card-content p-6">
+            <article className="home-story-card">
+              <span className="home-service-icon" aria-hidden="true"><svg className="icon"><use href="#i-pin" /></svg></span>
+              <div>
               <h3>{"Family lives in another city"}</h3>
               <p>{"Book help for a parent or relative, with their permission, and give a contact for updates and handover."}</p>
                         </div>
             </article>
-            <article className="detail-panel home-image-card p-0">
-              <img className="panel-img p-0" src="https://images.unsplash.com/photo-1706799191377-96a80beaee24?auto=format&fit=crop&q=80&w=1100" alt="Healthcare coordination" width="700" height="360" loading="lazy" />
-              <div className="home-image-card-content p-6">
+            <article className="home-story-card">
+              <span className="home-service-icon" aria-hidden="true"><svg className="icon"><use href="#i-clock" /></svg></span>
+              <div>
               <h3>{"One person, many counters"}</h3>
               <p>{"An associate can wait in a queue or collect reports while you stay with the patient."}</p>
                         </div>
             </article>
-            <article className="detail-panel home-image-card p-0">
-              <img className="panel-img p-0" src="https://images.unsplash.com/photo-1543333995-a78aea2eee50?auto=format&fit=crop&q=80&w=1100" alt="Planned ride home after discharge" width="700" height="360" loading="lazy" />
-              <div className="home-image-card-content p-6">
+            <article className="home-story-card">
+              <span className="home-service-icon" aria-hidden="true"><svg className="icon"><use href="#i-car" /></svg></span>
+              <div>
               <h3>{"Coming home after discharge"}</h3>
               <p>{"Plan the ride, home setup, meals and follow-up reminders before discharge day."}</p>
                         </div>
             </article>
-            <article className="detail-panel home-image-card p-0">
-              <img className="panel-img p-0" src="https://images.unsplash.com/photo-1773227059334-38d10a9075f2?auto=format&fit=crop&q=80&w=1100" alt="Caregiver helping an elderly person" width="700" height="360" loading="lazy" />
-              <div className="home-image-card-content p-6">
+            <article className="home-story-card">
+              <span className="home-service-icon" aria-hidden="true"><svg className="icon"><use href="#i-users" /></svg></span>
+              <div>
               <h3>{"Elderly visiting alone"}</h3>
               <p>{"A companion helps them move between departments. Medical care stays with hospital staff."}</p>
                         </div>
@@ -326,12 +325,12 @@ export default function PHome() {
         </div>
       </section>
       {" "}
-      <section className="section white" id="get-app">
-        <div className="wrap grid grid-cols-1 min-[761px]:grid-cols-[1.1fr_1fr] gap-10 items-center">
+      <section className="hp-sec hp-alt" id="get-app">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 grid grid-cols-1 min-[761px]:grid-cols-[1.1fr_1fr] gap-10 items-center">
           <div>
             <h2>{"Get the Care Associate app"}</h2>
             <p>{"Book help, follow your booking and apply to work as a Care Associate from your Android phone. Scan the QR code or use the button."}</p>
-            <a className="btn" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">{"Download the app"}</a>
+            <a className="hp-btn" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">{"Download the app"}</a>
           </div>
           <div className="app-qr-wrap">
             <img className="max-w-full h-auto rounded-xl border border-[#d9e5f1]" src="/assets/app-qr.png" alt="QR code for the Care Associate app on Google Play" width="220" height="220" />
@@ -339,13 +338,12 @@ export default function PHome() {
         </div>
       </section>
       {" "}
-      <section className="section compact" id="hospitals">
-        <div className="wrap">
+      <section className="hp-sec" id="hospitals">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
           <div className="section-head">
             <span className="eyebrow">{"Service availability"}</span>
             <h2>{"Find a covered hospital"}</h2>
             <p>{"Pick your city to see hospitals currently covered by verified Care Associates."}</p>
-            <img className="section-context-image" src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=75&w=1100" alt="Modern hospital reception and patient services area" width="1100" height="520" loading="lazy" />
           </div>
           <div className="hospitals-pulse">
           </div>
@@ -361,27 +359,27 @@ export default function PHome() {
             </div>
             <div className="hospital-search-row">
               <input id="hospitalCity" type="text" placeholder="Or type your city" autoComplete="address-level2" />
-              <button className="btn" id="findHospitals" type="button">{"Find hospitals"}</button>
+              <button className="hp-btn" id="findHospitals" type="button">{"Find hospitals"}</button>
             </div>
             <p id="hospitalResults" aria-live="polite">{"Pick a city to check current coverage."}</p>
           </div>
           <p className="mt-4">
-            <a className="btn secondary" href="/hospital-network/">View hospital network</a>
+            <a className="hp-btn hp-btn-outline" href="/hospital-network/">View hospital network</a>
           </p>
         </div>
       </section>
       {" "}
-      <section className="section white compact">
-        <div className="wrap">
+      <section className="hp-sec hp-alt">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
           <div className="section-head">
             <h2>{"Safe and accountable"}</h2>
             <p>{"Non-clinical hospital assistance with clear limits. Clinical care stays with hospital staff and licensed providers."}</p>
           </div>
           <div className="actions">
-            <a className="btn" href="/dashboard/?next=book">{"Book assistance"}</a>
-            <a className="btn secondary" href="/safety/">{"Safety standards"}</a>
-            <a className="btn secondary" href="/contact/">{"Contact us"}</a>
-            <a className="btn secondary" href="tel:+918922096699">{"Call +91 89220 96699"}</a>
+            <a className="hp-btn" href="/dashboard/?next=book">{"Book assistance"}</a>
+            <a className="hp-btn hp-btn-outline" href="/safety/">{"Safety standards"}</a>
+            <a className="hp-btn hp-btn-outline" href="/contact/">{"Contact us"}</a>
+            <a className="hp-btn hp-btn-outline" href="tel:+918922096699">{"Call +91 89220 96699"}</a>
           </div>
         </div>
       </section>

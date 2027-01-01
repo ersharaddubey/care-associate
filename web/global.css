@@ -251,7 +251,6 @@ details p { margin: 0; padding: 0 22px 20px; color: var(--muted); }
 
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {  }
 }
 @media print {
   .topbar, .sitehead, .band, .cta, .sitefoot { display: none !important; }
@@ -369,11 +368,8 @@ button:not(.filter-btn):not(.slider-btn):not(.slider-pause){min-height:44px}
   transform:translateY(-7px);border-color:color-mix(in srgb,var(--teal) 42%,var(--line));
   box-shadow:0 22px 44px rgba(24, 24, 27, .12),0 0 0 4px rgba(18, 79, 128, .045);
 }
-:where(.site-main,.page-main,main) :is(.tile,.step-card,.feature-card,.contact-card,.action-tile):hover::after{}
 :where(.site-main,.page-main,main) .tile .ico{filter:drop-shadow(0 5px 8px rgba(18, 79, 128, .12))}
-.hero::before{}
 @media(prefers-reduced-motion:reduce){
- .hero::before{}
  :where(.site-main,.page-main,main) :is(.tile,.step-card,.feature-card,.contact-card,.faq-item,.action-tile){transition:none!important;transform:none!important}
  :where(.site-main,.page-main,main) :is(.tile,.step-card,.feature-card,.contact-card,.action-tile)::after{display:none!important}
 }
@@ -425,7 +421,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 :where(main,.site-main,.page-main) .tile:hover:after{opacity:1;}
 
 @media(max-width:640px){.hero.home{padding-block:54px}}
-@media(prefers-reduced-motion:reduce){.hero .hero-grid>*,:where(main,.site-main,.page-main) .tile:after{}.btn, .tile{transition:none!important;transform:none!important}}
+@media(prefers-reduced-motion:reduce){.btn, .tile{transition:none!important;transform:none!important}}
 
 /* ==========================================================================
    CARE ASSOCIATE — SITE-WIDE GLASS DESIGN SYSTEM
@@ -455,7 +451,7 @@ body :where(main,.site-main,.page-main) > :is(.hero,.section,.band,.cta,.trustst
 body :where(main,.site-main,.page-main) > .section:nth-of-type(even){
   background:linear-gradient(135deg,rgba(255,255,255,.72),rgba(230, 240, 251, .68))!important;
 }
-body :where(main,.site-main,.page-main) > :is(.hero,.section,.band,.cta,.truststrip) :is(h1,h2,h3,h4,p,li,b,strong,label,.eyebrow,.muted,.section-head p){
+body :where(main,.site-main,.page-main):where(:not(:has(.home-hero))) > :is(.hero,.section,.band,.cta,.truststrip) :is(h1,h2,h3,h4,p,li,b,strong,label,.eyebrow,.muted,.section-head p){
   color:#18181B!important;
 }
 
@@ -469,10 +465,10 @@ body :where(main,.site-main,.page-main) :is(.tile, .step-card, .feature-card, .c
   border-color:rgba(23, 103, 165, .52)!important;
   box-shadow:var(--ca-glass-shadow-hover)!important;
 }
-body :where(main,.site-main,.page-main) :is(h1,h2,h3,h4,h5,p,li,b,strong,label,small,.eyebrow,.muted,.section-head p,.form-hint,.help-text){
+body :where(main,.site-main,.page-main):where(:not(:has(.home-hero))) :is(h1,h2,h3,h4,h5,p,li,b,strong,label,small,.eyebrow,.muted,.section-head p,.form-hint,.help-text){
   color:#18181B;
 }
-body :where(main,.site-main,.page-main) :is(.muted,.form-hint,.help-text,.section-head p){color:#1767A5!important}
+body :where(main,.site-main,.page-main):where(:not(:has(.home-hero))) :is(.muted,.form-hint,.help-text,.section-head p){color:#1767A5!important}
 body :where(main,.site-main,.page-main) :is(a:not(.btn):not(.navcta)){color:#124F80}
 body :where(main,.site-main,.page-main) :is(input:not([type=checkbox]):not([type=radio]),select,textarea){
   color:#18181B!important;background:rgba(255,255,255,.82)!important;
@@ -548,7 +544,7 @@ html body :where(main,.site-main,.page-main) > :is(section,.hero,.band,.cta,.tru
 html body :where(main,.site-main,.page-main) > :is(section,.hero,.band,.cta,.truststrip):nth-of-type(even){
   background:linear-gradient(135deg,rgba(255,255,255,.62),rgba(230, 240, 251, .46))!important;
 }
-html body :where(main,.site-main,.page-main) :is(article, .tile, .ticket, .step-card, .feature-card, .feature-group, .contact-card, .faq-item, .action-tile, .how li, .safety ul, .hospital-result, .trust-item, .finder-panel, .card, .panel, .content-card, .feature-panel, .price-card, .ambulance-card, .dashboard-card, .stat-card, .admin-card, .admin-panel, .auth-card, .login-card, .profile-card, .booking-card, .booking-panel, .modal-content, .dialog, .popover-panel, .table-wrap, [class*="glass-card"], [class*="glass-panel"]){
+html body :where(main,.site-main,.page-main):where(:not(:has(.home-hero))) :is(article, .tile, .ticket, .step-card, .feature-card, .feature-group, .contact-card, .faq-item, .action-tile, .how li, .safety ul, .hospital-result, .trust-item, .finder-panel, .card, .panel, .content-card, .feature-panel, .price-card, .ambulance-card, .dashboard-card, .stat-card, .admin-card, .admin-panel, .auth-card, .login-card, .profile-card, .booking-card, .booking-panel, .modal-content, .dialog, .popover-panel, .table-wrap, [class*="glass-card"], [class*="glass-panel"]){
   background:rgba(255,255,255,.52)!important;
   border:1px solid rgba(255,255,255,.92)!important;
   border-radius:22px!important;
@@ -565,10 +561,10 @@ html body :where(main,.site-main,.page-main) :is(.tile, .step-card, .feature-car
   border-color:rgba(23, 103, 165, .58)!important;
   box-shadow:var(--ca-glass-shadow-hover)!important;
 }
-html body :where(main,.site-main,.page-main) :is(h1,h2,h3,h4,h5){
+html body :where(main,.site-main,.page-main):where(:not(:has(.home-hero))) :is(h1,h2,h3,h4,h5){
   color:#18181B!important;
 }
-html body :where(main,.site-main,.page-main) :is(p,li,label,small,.muted,.eyebrow,.section-head p,.form-hint,.help-text){
+html body :where(main,.site-main,.page-main):where(:not(:has(.home-hero))) :is(p,li,label,small,.muted,.eyebrow,.section-head p,.form-hint,.help-text){
   color:#124F80!important;
 }
 html body :where(main,.site-main,.page-main) :is(input:not([type=checkbox]):not([type=radio]),select,textarea){
@@ -636,10 +632,10 @@ body{
 :where(main,.site-main,.page-main)>section:not(.slider):nth-of-type(even){
   background:linear-gradient(135deg,rgba(230, 240, 251, .82),rgba(230, 240, 251, .88))!important;
 }
-:where(main,.site-main,.page-main)>section :is(h1,h2,h3,h4,h5,p,li,b,strong,label,small,summary,.muted,.eyebrow){
+:where(main,.site-main,.page-main):where(:not(:has(.home-hero)))>section :is(h1,h2,h3,h4,h5,p,li,b,strong,label,small,summary,.muted,.eyebrow){
   color:var(--ca-ink)!important;
 }
-:where(main,.site-main,.page-main)>section .eyebrow{color:var(--ca-teal)!important}
+:where(main,.site-main,.page-main):where(:not(:has(.home-hero)))>section .eyebrow{color:var(--ca-teal)!important}
 :where(main,.site-main,.page-main) :is(.tile, .card, .panel, .content-card, .feature-card, .feature-group, .faq-item, .finder-panel, .hospital-result, .trust-item, .safety ul, .price-card, .ambulance-card, .ticket, .help-card, .cta){
   background:var(--ca-surface)!important;color:var(--ca-ink)!important;
   border:1px solid rgba(255,255,255,.96)!important;border-radius:20px!important;
@@ -676,19 +672,19 @@ html{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-seri
 :where(h1,h2,h3,h4,h5,h6,.logo,button,input,select,textarea){
   font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
 }
-:where(main,.site-main,.page-main) :is(h1,h2,h3,h4,h5,h6){
+:where(main,.site-main,.page-main):where(:not(:has(.home-hero))) :is(h1,h2,h3,h4,h5,h6){
   color:#18181B!important;letter-spacing:-.025em;
 }
-:where(main,.site-main,.page-main) :is(p,li,label,small,summary,span){
+:where(main,.site-main,.page-main):where(:not(:has(.home-hero))) :is(p,li,label,small,summary,span){
   color:#124F80;
 }
-:where(main,.site-main,.page-main) :is(.muted,.section-head p,.feature-note,.pricing-note,.callback-note){
+:where(main,.site-main,.page-main):where(:not(:has(.home-hero))) :is(.muted,.section-head p,.feature-note,.pricing-note,.callback-note){
   color:#1767A5!important;
 }
 :where(main,.site-main,.page-main) :is(.tile, .faq-item, .price-card, .hospital-result, .finder-panel, .feature-group, .trust-item, .help-card, .ticket, .safety ul){
   color:#18181B!important;
 }
-:where(main,.site-main,.page-main) :is(.tile, .faq-item, .price-card, .hospital-result, .finder-panel, .feature-group, .trust-item, .help-card, .ticket, .safety ul) :is(h2,h3,h4,p,li,b,strong,label,small,summary,span){
+:where(main,.site-main,.page-main):where(:not(:has(.home-hero))) :is(.tile, .faq-item, .price-card, .hospital-result, .finder-panel, .feature-group, .trust-item, .help-card, .ticket, .safety ul) :is(h2,h3,h4,p,li,b,strong,label,small,summary,span){
   color:#124F80!important;
 }
 /* Refined glass layer: preserve the original Care Associate colour system and layout. */
@@ -722,7 +718,7 @@ html{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-seri
 
 .cta{background:linear-gradient(135deg,rgba(255,255,255,.88),rgba(230, 240, 251, .76))}
 .btn{transition:transform .2s ease,box-shadow .2s ease}
-.btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(18, 79, 128, .18)}
+.btn:hover{box-shadow:0 12px 24px rgba(18, 79, 128, .18)}
 .btn.secondary,.btn.o{background:rgba(255,255,255,.82)}
 /* Hospital finder: keep the section background, glass the form panel only. */
 .hospital-finder{background:linear-gradient(180deg,#E6F0FB 0%,#FAF9F6 100%)}
@@ -738,7 +734,6 @@ html{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-seri
 }
 @media(prefers-reduced-motion:reduce){
   .tile,.feature-card,.contact-card,.hospital-result,.btn{transition:none}
-  .tile:hover,.feature-card:hover,.contact-card:hover,.hospital-result:hover,.btn:hover{transform:none}
 }
 
 /* ==========================================================================
@@ -758,7 +753,7 @@ html{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-seri
   border-color:rgba(23, 103, 165, .55);
   box-shadow:var(--ca-glass-shadow-hover);
 }
-:where(main,.site-main,.page-main) :is(.tile, .feature-card, .feature-group, .contact-card, .faq-item, .faq details, .action-tile) :is(h2,h3,h4){color:var(--navy,#18181B)}
+:where(main,.site-main,.page-main):where(:not(:has(.home-hero))) :is(.tile, .feature-card, .feature-group, .contact-card, .faq-item, .faq details, .action-tile) :is(h2,h3,h4){color:var(--navy,#18181B)}
 :where(main,.site-main,.page-main) :is(.ico,.iconbox,.step-num){
   box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 8px 20px rgba(24, 24, 27, .055);
 }
@@ -775,7 +770,7 @@ html{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-seri
   border-radius:999px;
   transition:transform .22s,box-shadow .22s,filter .22s;
 }
-:where(main,.site-main,.page-main) :is(.btn,.navcta):hover{transform:translateY(-2px);box-shadow:0 15px 30px rgba(18, 79, 128, .2)}
+:where(main,.site-main,.page-main) :is(.btn,.navcta):hover{box-shadow:0 15px 30px rgba(18, 79, 128, .2)}
 :where(main,.site-main,.page-main) .btn.secondary,:where(main,.site-main,.page-main) .btn.o{
   background:rgba(255,255,255,.76);border:1px solid rgba(255,255,255,.95);
   box-shadow:0 8px 20px rgba(24, 24, 27, .06),inset 0 1px 0 #fff;
@@ -823,9 +818,9 @@ html{scroll-padding-top:calc(var(--header-h,72px) + 18px)}
 
 /* Readable public-page canvas, sections and cards. */
 main,.site-main,.page-main{color:var(--public-ink);background:transparent}
-:where(main,.site-main,.page-main) :is(h1,h2,h3,h4,h5,h6){color:#18181B}
-:where(main,.site-main,.page-main) :is(p,li,label,small,summary){color:#124F80}
-:where(main,.site-main,.page-main) :is(.muted,.section-head p,.intro p,.form-hint,.help-text,.feature-note,.pricing-note,.callback-note){color:#124F80}
+:where(main,.site-main,.page-main):where(:not(:has(.home-hero))) :is(h1,h2,h3,h4,h5,h6){color:#18181B}
+:where(main,.site-main,.page-main):where(:not(:has(.home-hero))) :is(p,li,label,small,summary){color:#124F80}
+:where(main,.site-main,.page-main):where(:not(:has(.home-hero))) :is(.muted,.section-head p,.intro p,.form-hint,.help-text,.feature-note,.pricing-note,.callback-note){color:#124F80}
 :where(main,.site-main,.page-main) > .hero{
   color:var(--public-ink);
   background:linear-gradient(125deg,#E6F0FB 0%,#E6F0FB 58%,#E6F0FB 100%);
@@ -840,10 +835,10 @@ main,.site-main,.page-main{color:var(--public-ink);background:transparent}
   border:1px solid #E6F0FB;
   box-shadow:0 14px 34px rgba(18, 79, 128, .07);
 }
-:where(main,.site-main,.page-main) > :is(.hero,.section,.band,.cta) :is(h1,h2,h3,h4,p,li,b,strong,label,small,.eyebrow,.muted){
+:where(main,.site-main,.page-main):where(:not(:has(.home-hero))) > :is(.hero,.section,.band,.cta) :is(h1,h2,h3,h4,p,li,b,strong,label,small,.eyebrow,.muted){
   color:var(--public-ink);
 }
-:where(main,.site-main,.page-main) .eyebrow{color:var(--public-teal)}
+:where(main,.site-main,.page-main):where(:not(:has(.home-hero))) .eyebrow{color:var(--public-teal)}
 
 :where(main,.site-main,.page-main) :is(.tile, .step-card, .feature-card, .contact-card, .faq-item, .action-tile, .hospital-result){
   transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
@@ -1088,7 +1083,6 @@ footer.sitefoot,.sitefoot{
 /* ---------- Workspace live motion (quiet, functional, no moving cards) ---------- */
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {  }
 }
 
 /* Subject-aware micro-interactions: motion stays inside the feature it describes. */
@@ -1102,7 +1096,6 @@ footer.sitefoot,.sitefoot{
 /* Donation: progress width is driven by the amount entered vs the real available balance. */
 
 /* Admin: only pending records get a gentle status heartbeat; completed records stay still. */
-.status-pending{}
 .admin-data-table tbody tr{transition:background-color .18s ease}
 .admin-data-table tbody tr:hover td{background:#E6F0FB}
 
@@ -1110,7 +1103,6 @@ footer.sitefoot,.sitefoot{
 
 /* Keep all subject motion subtle and fully optional for reduced-motion users. */
 @media(prefers-reduced-motion:reduce){
- .rewards-balance-grid .reward-balance b,.referral-code-motion::after,.status-pending{}
  .app-main .booking .primary,.donate-progress span,.donate-submit,.admin-data-table tbody tr{transition:none!important}
 }
 
@@ -1400,7 +1392,6 @@ h2 { line-height: 1.12; letter-spacing: -.03em; }
   background: #124F80;
   border-color: #124F80;
   box-shadow: none;
-  transform: none;
 }
 .btn.secondary {
   background: #fff;
@@ -1459,7 +1450,7 @@ input:focus,select:focus,textarea:focus {
   box-shadow: var(--shadow);
 }
 :where(.site-main,.page-main,main) .btn { transition: background-color .15s ease,border-color .15s ease; }
-:where(.site-main,.page-main,main) .btn:hover { transform: none; box-shadow: none; }
+:where(.site-main,.page-main,main) .btn:hover { box-shadow: none; }
 .motion-ready .motion-item { opacity: 1; transform: none; transition: none; }
 @media (max-width: 900px) {
   :root { --gutter: 22px; --section-y: 60px; }
@@ -2013,21 +2004,15 @@ html body .topbar {
 }
 
 /* Deep blue areas: hero, CTA bands, footer, sidebar */
-html body :is(.hero, .hero.home, .band, .blue, .cta, .sitefoot, .sidebar) {
+html body :is(.band, .blue, .cta, .sitefoot, .sidebar) {
   color: #fff !important;
   background:
     radial-gradient(40rem 26rem at 85% 0, rgba(230, 240, 251, 0.35), transparent 65%),
     linear-gradient(145deg, #124F80 0%, #1767A5 45%, #1767A5 100%) !important;
 }
 
-html body .hero :is(h1, h2, h3, p, span, a:not(.btn), li),
 html body :is(.band, .blue, .cta) :is(h2, h3, p) {
   color: #fff !important;
-}
-
-html body .hero :is(.detail-panel, .hero-price) {
-  background: rgba(255, 255, 255, 0.14) !important;
-  border-color: rgba(255, 255, 255, 0.3) !important;
 }
 
 html body .hero p.hero-price {
@@ -2054,12 +2039,12 @@ html body :is(.btn, .navcta, .primary):hover {
   background: linear-gradient(135deg, var(--g-blue), var(--g-deep)) !important;
 }
 
-html body :is(.hero, .band, .blue, .cta) .btn {
+html body :is(.band, .blue, .cta) .btn {
   background: #fff !important;
   color: var(--g-deep) !important;
 }
 
-html body :is(.hero, .band, .blue, .cta) .btn.secondary {
+html body :is(.band, .blue, .cta) .btn.secondary {
   background: rgba(255, 255, 255, 0.12) !important;
   color: #fff !important;
   border: 1px solid rgba(255, 255, 255, 0.45) !important;
@@ -2152,13 +2137,12 @@ html body .topbar :is(a, span, div, b, svg) {
 
 /* Public website: final spacing, type and button rules. Loaded last. */
 html body { background:#fff!important; color:#18181B; }
-html body main h1, html body main h2, html body main h3 { opacity:1!important; background:none!important; -webkit-text-fill-color:currentColor!important; }
-html body main h2, html body main h3 { color:#18181B!important; }
-html body main h2 { font-size:clamp(1.5rem,2.6vw,2rem)!important; line-height:1.25!important; margin:0 0 8px!important; }
-html body main h3 { font-size:1.1rem!important; margin:0 0 6px!important; }
-html body main p { color:#124F80; line-height:1.6; margin:0 0 12px; }
-html body main .hero :is(h1,p,a:not(.btn)) { color:#fff!important; }
-html body main .hero h1 { font-size:clamp(2rem,4.5vw,3.25rem)!important; line-height:1.12!important; max-width:18ch!important; }
+html body main:not(:has(.home-hero)) h1, html body main:not(:has(.home-hero)) h2, html body main:not(:has(.home-hero)) h3 { opacity:1!important; background:none!important; -webkit-text-fill-color:currentColor!important; }
+html body main:not(:has(.home-hero)) h2, html body main:not(:has(.home-hero)) h3 { color:#18181B!important; }
+html body main:not(:has(.home-hero)) h2 { font-size:clamp(1.5rem,2.6vw,2rem)!important; line-height:1.25!important; margin:0 0 8px!important; }
+html body main:not(:has(.home-hero)) h3 { font-size:1.1rem!important; margin:0 0 6px!important; }
+html body main:where(:not(:has(.home-hero))) p { color:#124F80; line-height:1.6; margin:0 0 12px; }
+html body main:where(:not(:has(.home-hero))) .hero h1 { font-size:clamp(2rem,4.5vw,3.25rem)!important; line-height:1.12!important; max-width:18ch!important; }
 
 html body main .section, html body main .section.compact { padding:40px 0!important; margin:0!important; min-height:0!important; }
 html body main .section:not(.white):not(.hero) { background:#E6F0FB!important; }
@@ -2745,7 +2729,7 @@ body {
   margin-inline: auto;
 }
 main { min-width: 0; }
-main :is(h1,h2,h3,h4,h5,h6) {
+main:where(:not(:has(.home-hero))) :is(h1,h2,h3,h4,h5,h6) {
   color: var(--ca-ink);
   font-weight: 700;
   letter-spacing: -0.035em;
@@ -2754,9 +2738,9 @@ main :is(h1,h2,h3,h4,h5,h6) {
 }
 main :is(p,li) { text-wrap: pretty; }
 main :is(h1,h2,h3,h4,p,li,label) { text-align: left; }
-main h1 { font-size: clamp(36px, 5vw, 60px); line-height: 1.06; }
-main h2 { font-size: clamp(28px, 3.2vw, 40px); }
-main h3 { font-size: 20px; }
+main:where(:not(:has(.home-hero))) h1 { font-size: clamp(36px, 5vw, 60px); line-height: 1.06; }
+main:where(:not(:has(.home-hero))) h2 { font-size: clamp(28px, 3.2vw, 40px); }
+main:where(:not(:has(.home-hero))) h3 { font-size: 20px; }
 .eyebrow {
   margin: 0 0 12px;
   color: var(--ca-brand);
@@ -2838,7 +2822,7 @@ main .btn {
   box-shadow: none;
   transition: background-color 300ms cubic-bezier(.22,1,.36,1), border-color 300ms cubic-bezier(.22,1,.36,1), transform 300ms cubic-bezier(.22,1,.36,1);
 }
-main .btn:hover { background: var(--ca-brand-hover); border-color: var(--ca-brand-hover); transform: translateY(-1px); }
+main .btn:hover { background: var(--ca-brand-hover); border-color: var(--ca-brand-hover); }
 main .btn.secondary {
   background: #fff;
   border-color: var(--ca-border);
@@ -2874,7 +2858,7 @@ main .hero.home .hero-solo {
   gap: clamp(28px, 5vw, 64px);
 }
 main .hero.home .hero-copy { max-width: 680px; }
-main .hero.home h1 {
+main:where(:not(:has(.home-hero))) .hero.home h1 {
   max-width: 680px;
   margin: 0;
   color: var(--ca-ink);
@@ -2911,14 +2895,6 @@ main .hero.home .hero-assurance a { color: var(--ca-brand); font-weight: 700; }
 .visit-card li { display:flex; align-items:center; gap:14px; padding:14px 0; border-top:1px solid var(--ca-border); color:#124F80; font-size:14px; font-weight:600; }
 .visit-card li b { display:grid; width:32px; height:32px; place-items:center; border-radius:8px; background:#E6F0FB; color:var(--ca-brand); font-size:12px; }
 
-/* Word by word tagline reveal */
-.tagline-reveal { padding-block: clamp(56px, 8vw, 104px); background:#fff; }
-.tagline-reveal h2 { max-width: 850px; margin:0; font-size:clamp(32px,4.8vw,56px); line-height:1.12; }
-.tagline-reveal [data-reveal-word] { display:inline-block; margin-right:.22em; color:#E6F0FB; transition:color 500ms cubic-bezier(.22,1,.36,1); }
-.tagline-reveal [data-reveal-word].is-visible { color:var(--ca-ink); }
-@media (prefers-reduced-motion: reduce) {
-  .tagline-reveal [data-reveal-word] { color:var(--ca-ink); transition:none; }
-}
 
 /* Cards, service directory and content panels */
 .detail-panel, .svc-card, .tile, .contact-card, .hospital-finder {
@@ -2933,7 +2909,7 @@ main .hero.home .hero-assurance a { color: var(--ca-brand); font-weight: 700; }
 .detail-panel h3, .svc-card h3 { margin:0 0 8px; color:var(--ca-ink); font-size:18px; }
 .detail-panel p, .svc-card p { color:var(--ca-muted); font-size:14px; line-height:1.6; }
 .svc-card { display:flex; flex-direction:column; overflow:hidden; color:inherit; text-decoration:none; transition:transform 300ms cubic-bezier(.22,1,.36,1), box-shadow 300ms cubic-bezier(.22,1,.36,1), border-color 300ms cubic-bezier(.22,1,.36,1); }
-.svc-card:hover { transform:translateY(-3px); border-color:#E6F0FB; box-shadow:0 12px 28px rgba(24, 24, 27, .09); }
+.svc-card:hover { border-color:#E6F0FB; box-shadow:0 12px 28px rgba(24, 24, 27, .09); }
 .svc-card > img, .svc-card .svc-card-media img { display:block; width:100%; height:190px; object-fit:cover; }
 .svc-card > div:not(.svc-card-media), .svc-card > .p-4 { padding:18px; }
 .svc-card p { margin:0; }
@@ -2978,7 +2954,7 @@ main .hero.home .hero-assurance a { color: var(--ca-brand); font-weight: 700; }
   .head-cta { padding:9px 12px; font-size:13px; }
   main .hero.home { padding-block:40px; }
   main .hero.home .hero-solo { grid-template-columns:1fr; gap:24px; }
-  main .hero.home h1 { font-size:clamp(38px,10vw,52px); }
+  main:where(:not(:has(.home-hero))) .hero.home h1 { font-size:clamp(38px,10vw,52px); }
   .visit-card { justify-self:stretch; max-width:none; }
   .section { padding-block:40px; }
   .section-head { margin-bottom:22px; }
@@ -2990,7 +2966,7 @@ main .hero.home .hero-assurance a { color: var(--ca-brand); font-weight: 700; }
 }
 @media (max-width: 390px) {
   .wrap { width:calc(100% - 28px); }
-  main .hero.home h1 { font-size:36px; }
+  main:where(:not(:has(.home-hero))) .hero.home h1 { font-size:36px; }
   main .hero.home .actions { display:grid; grid-template-columns:1fr; }
   main .hero.home .actions .btn { width:100%; }
   .visit-card { padding:18px; }
@@ -3304,10 +3280,7 @@ html body[data-public-shell="true"] :is(main, .section, .wrap, .hero, .panel, .c
 
 
 /* Homepage healthcare imagery: responsive, content-led photography */
-.home-context-image{display:block;width:100%;max-width:680px;max-height:340px;object-fit:cover;aspect-ratio:16/8;border-radius:18px;margin:22px 0 18px;box-shadow:0 14px 36px rgba(24, 24, 27, .12)}
-.section-context-image{display:block;width:100%;max-width:100%;max-height:340px;object-fit:cover;aspect-ratio:16/7;border-radius:16px;margin:22px 0 28px}
 .app-context-image{max-width:520px;max-height:250px;aspect-ratio:16/7}
-@media(max-width:620px){.home-context-image{aspect-ratio:5/4;max-height:280px;margin:18px 0}.section-context-image{aspect-ratio:4/3;max-height:250px;margin:18px 0 22px}}
 
 /* Public header navigation: keep menu links as plain text, never pill buttons. */
 .sitehead .topnav > a,
@@ -3366,7 +3339,6 @@ html body[data-public-shell="true"] :is(main, .section, .wrap, .hero, .panel, .c
   border-color: #1767A5;
   color: #fff;
   box-shadow: 0 4px 12px rgba(18, 79, 128, .16);
-  transform: none;
 }
 :where(body) :is(.btn,.navcta,.primary,button[type="submit"],button.action,.button-link):focus-visible {
   outline: 3px solid rgba(23, 103, 165, .32);
@@ -3461,7 +3433,7 @@ html body :is(.btn, .navcta, .head-cta, .primary):hover {
   border-color: var(--ca-accent-hover) !important;
 }
 html body :is(.btn, .navcta, .head-cta, .primary):active {
-  transform: scale(.97) !important;
+  transform: scale(.98) !important;
 }
 html body :is(.btn, .navcta, .head-cta, .primary):focus-visible {
   outline: 3px solid rgba(23, 103, 165, .45) !important;
@@ -3517,31 +3489,27 @@ html body :is(.btn, .navcta, .head-cta, .primary, .secondary) :is(.icon, svg) {
 }
 
 /* Hero / primary action: a touch taller */
-html body :is(.hero .btn, .cta .btn, .band .btn) {
-  min-height: 48px !important;
-  padding: 0 22px !important;
-}
 
 /* Buttons on dark surfaces (hero, band, cta, footer) flip to light */
-html body :is(.hero, .band, .blue, .cta, .sitefoot)
+html body :is(.band, .blue, .cta, .sitefoot)
   :is(.btn, .navcta, .primary):not(.secondary):not(.ghost):not(.light) {
   background: #ffffff !important;
   color: var(--ca-accent-ink) !important;
   border-color: #ffffff !important;
 }
-html body :is(.hero, .band, .blue, .cta, .sitefoot)
+html body :is(.band, .blue, .cta, .sitefoot)
   :is(.btn, .navcta, .primary):not(.secondary):not(.ghost):not(.light):hover {
   background: var(--ca-accent-soft) !important;
   border-color: var(--ca-accent-soft) !important;
   color: var(--ca-accent-hover) !important;
 }
-html body :is(.hero, .band, .blue, .cta, .sitefoot)
+html body :is(.band, .blue, .cta, .sitefoot)
   :is(.btn.secondary, .secondary) {
   background: rgba(255, 255, 255, .12) !important;
   color: #ffffff !important;
   border: 1px solid rgba(255, 255, 255, .45) !important;
 }
-html body :is(.hero, .band, .blue, .cta, .sitefoot)
+html body :is(.band, .blue, .cta, .sitefoot)
   :is(.btn.secondary, .secondary):hover {
   background: rgba(255, 255, 255, .2) !important;
   border-color: rgba(255, 255, 255, .7) !important;
@@ -3629,7 +3597,7 @@ html body .ambulance-fab {
   transition: background-color 150ms var(--ca-ease), transform 120ms var(--ca-ease) !important;
 }
 html body .ambulance-fab:hover { background: #991b1b !important; }
-html body .ambulance-fab:active { transform: scale(.97) !important; }
+html body .ambulance-fab:active { transform: scale(.98) !important; }
 
 /* Parity buttons */
 html body :is(.parity-btn, .parity-again) {
@@ -3669,15 +3637,9 @@ html body .mobile-quickbar a:nth-child(3) {
   border-color: var(--ca-accent-line) !important;
   color: var(--ca-accent-ink) !important;
 }
-html body .mobile-quickbar a:active { transform: scale(.97) !important; }
+html body .mobile-quickbar a:active { transform: scale(.98) !important; }
 
 /* Full-width helpers keep their layout intent */
-@media (max-width: 620px) {
-  html body :is(.actions .btn, .hero .btn, .cta .btn, .job .btn,
-                .hospital-search-row .btn, .hospital-result .btn) {
-    width: 100% !important;
-  }
-}
 
 /* ---------- Motion: one easing, entrance reveals, tactile press ---------- */
 /* Reduced motion: quiet everything */
@@ -3704,15 +3666,10 @@ html body .mobile-quickbar a:active { transform: scale(.97) !important; }
   html body :is(.tile, .step-card, .feature-card, .contact-card, .action-tile,
                 .hospital-result, .svc-card, .faq-item, .card, .panel,
                 .detail-panel, .price-card, .trust-item, .finder-panel):hover {
-    transform: none !important;
     box-shadow: none !important;
     border-color: var(--ca-border, #E6F0FB) !important;
   }
-  html body :is(.btn, .navcta, .head-cta, .primary, .secondary):hover {
-    transform: none !important;
-  }
   html body :is(.tile:hover .ico, .svc-card:hover, .hospital-result:hover) {
-    transform: none !important;
     box-shadow: none !important;
   }
 }
@@ -3737,24 +3694,6 @@ main .hero.home .hero-copy {
   max-width: 720px;
   min-width: 0;
 }
-.home-visual-card {
-  overflow: hidden;
-  padding: 0;
-}
-.home-hero-photo {
-  display: block;
-  width: 100%;
-  height: clamp(230px, 29vw, 360px);
-  object-fit: cover;
-}
-.home-visual-card .visit-meta,
-.home-visual-card .visit-fee,
-.home-visual-card ol {
-  margin-left: clamp(18px, 2.4vw, 28px);
-  margin-right: clamp(18px, 2.4vw, 28px);
-}
-.home-visual-card .visit-meta { margin-top: 20px; }
-.home-visual-card ol { margin-bottom: 18px; }
 .ca-auto-hero-visual {
   min-width: 0;
   overflow: hidden;
@@ -3796,8 +3735,7 @@ main .hero.ca-has-health-visual > .wrap {
 .ca-has-auto-image > :not(.ca-auto-card-image) {
   position: relative;
 }
-.ca-auto-hero-visual:hover,
-.home-visual-card:hover {
+.ca-auto-hero-visual:hover {
   box-shadow: 0 24px 60px rgba(18, 79, 128, .17);
 }
 @media (max-width: 900px) {
@@ -3812,11 +3750,11 @@ main .hero.ca-has-health-visual > .wrap {
   main .hero.ca-has-health-visual > .wrap {
     grid-template-columns: 1fr;
   }
-  .home-hero-photo, .ca-auto-hero-visual img { height: 220px; }
+  .ca-auto-hero-visual img { height: 220px; }
   .ca-auto-card-image { height: 170px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ca-has-auto-image, .ca-auto-hero-visual, .home-visual-card {
+  .ca-has-auto-image, .ca-auto-hero-visual {
     transition: none !important;
     transform: none !important;
   }
@@ -3905,11 +3843,8 @@ html body[data-public-shell="true"] .sitefoot :is(.btn, .navcta) {
   text-decoration: none;
   transition: color var(--motion-ui) var(--ease-out), background-color var(--motion-ui) var(--ease-out), border-color var(--motion-ui) var(--ease-out), box-shadow var(--motion-ui) var(--ease-out), transform var(--motion-fast) var(--ease-out);
 }
-html body[data-public-shell="true"] main :is(.btn, .navcta, .head-cta):hover {
-  transform: translateY(-2px);
-}
 html body[data-public-shell="true"] main :is(.btn, .navcta, .head-cta):active {
-  transform: scale(.97);
+  transform: scale(.98);
 }
 
 html body[data-public-shell="true"] main :is(.detail-panel, .svc-card, .tile, .feature-card, .price-card, .contact-card) {
@@ -3929,7 +3864,6 @@ html body[data-public-shell="true"] main .svc-card {
   transition: border-color var(--motion-ui) var(--ease-out), box-shadow var(--motion-ui) var(--ease-out), transform var(--motion-ui) var(--ease-out);
 }
 html body[data-public-shell="true"] main .svc-card:hover {
-  transform: translateY(-2px);
   border-color: #E6F0FB;
   box-shadow: var(--shadow);
 }
@@ -3983,7 +3917,7 @@ html body[data-public-shell="true"] .sitefoot .ft-col > b {
 .ca-workspace :is(button, [role="button"], .ca-button) {
   transition: color var(--motion-ui) var(--ease-out), background-color var(--motion-ui) var(--ease-out), border-color var(--motion-ui) var(--ease-out), box-shadow var(--motion-ui) var(--ease-out), transform var(--motion-fast) var(--ease-out);
 }
-.ca-workspace :is(button, [role="button"], .ca-button):active { transform: scale(.97); }
+.ca-workspace :is(button, [role="button"], .ca-button):active { transform: scale(.98); }
 
 @media (max-width: 1180px) {
   html body[data-public-shell="true"] .sitehead--redesigned .topnav { display: none; }
@@ -4025,257 +3959,76 @@ html body[data-public-shell="true"] .sitefoot .ft-col > b {
    Homepage art direction — 12-column split, full-bleed photography, service
    icon directory. Scoped to the homepage so other public routes stay intact.
    ========================================================================== */
-html body main .hero.home.home-hero {
-  isolation: isolate;
-  padding: clamp(44px, 6vw, 84px) 0 !important;
-  overflow: clip;
-  background: var(--paper) !important;
-}
-html body main .hero.home.home-hero::before { display: none; }
-.home-hero-grid {
-  width: min(100% - 48px, 80rem);
-  margin-inline: auto;
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  align-items: center;
-  gap: clamp(28px, 4vw, 64px);
-}
-.home-hero-copy { grid-column: span 6; min-width: 0; }
-.home-hero-copy .eyebrow {
-  margin-bottom: 18px;
-  color: var(--brand-dark);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-}
-html body main .hero.home.home-hero h1 {
-  max-width: 11ch;
-  margin: 0;
-  color: #0F172A;
-  font-family: "Plus Jakarta Sans", var(--ca-font-family);
-  font-size: clamp(2.55rem, 4.25vw, 4.35rem);
-  font-weight: 800;
-  letter-spacing: -.055em;
-  line-height: 1.04;
-}
-.home-hero-copy .hero-intro {
-  max-width: 40ch;
-  margin: 22px 0 0;
-  color: var(--muted);
-  font-size: clamp(1rem, 1.3vw, 1.12rem);
-  line-height: 1.7;
-}
-.home-hero-copy .hero-price {
-  max-width: 44ch;
-  margin: 18px 0 0;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.7;
-}
-.home-hero-copy .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
-.home-hero-copy .hero-assurance { margin-top: 18px; color: var(--muted); font-size: 13px; }
-.home-hero-copy .hero-assurance a { color: var(--brand-dark); font-weight: 800; }
-.home-hero-media {
-  position: relative;
-  grid-column: span 6;
-  min-width: 0;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  border-radius: 24px;
-  background: #F8FAFC;
-}
-.home-hero-photo {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 42%;
-}
-.home-hero-verification {
-  position: absolute;
-  left: clamp(14px, 2vw, 24px);
-  bottom: clamp(14px, 2vw, 24px);
-  width: min(330px, calc(100% - 28px));
-  padding: 16px 18px;
-  border: 1px solid rgba(255,255,255,.72);
-  border-radius: 16px;
-  background: rgba(255,255,255,.96);
-  box-shadow: 0 12px 34px rgba(15,23,42,.16);
-}
-.home-hero-verified {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: #D97706;
-  font-size: 13px;
-  font-weight: 800;
-}
-.home-hero-verified .icon { width: 18px; height: 18px; }
-.home-hero-verification p { margin: 7px 0 0; color: #334155; font-size: 14px; line-height: 1.5; }
-.home-hero-trust {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  margin-top: 26px;
-  padding-top: 20px;
-  border-top: 1px solid #E2E8F0;
-}
-.home-hero-trust > div { display: flex; flex-direction: column; gap: 4px; }
-.home-hero-trust strong { color: #0F172A; font-size: 12px; line-height: 1.35; }
-.home-hero-trust span { color: #334155; font-size: 11px; line-height: 1.45; }
 
 /* Image-led category and use-case cards: images touch all four card edges;
    copy owns the consistent 24px inset. */
-html body main .home-image-card {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  overflow: hidden;
-  padding: 0 !important;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: #fff;
-  box-shadow: 0 1px 2px rgba(24,24,27,.03), 0 8px 24px rgba(24,24,27,.04);
-}
-html body main .home-image-card > .panel-img {
-  display: block;
-  width: 100%;
-  height: clamp(190px, 22vw, 260px);
-  margin: 0 !important;
-  border-radius: 0 !important;
-  object-fit: cover;
-}
-.home-image-card-content,
-.home-image-card-content.p-6 { padding: 24px !important; }
-.home-image-card-content h3 { margin: 0 0 10px; }
-.home-image-card-content p { margin: 0 0 18px; color: var(--muted); line-height: 1.65; }
-.home-image-card-content .btn { align-self: flex-start; }
 
 /* Three-column services directory. Left-aligned icon-and-copy rows avoid the
    generic centered icon-tile treatment while keeping service discovery quick. */
-.home-service-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-}
-.home-service-card {
-  display: grid;
-  grid-template-columns: 48px minmax(0, 1fr);
-  align-items: start;
-  gap: 16px;
-  min-width: 0;
-  padding: 22px 20px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: #fff;
-  color: inherit;
-  text-align: left;
-  text-decoration: none;
-  transition: border-color var(--motion-ui) var(--ease-out), background-color var(--motion-ui) var(--ease-out);
-}
-.home-service-card:hover,
-.home-service-card:focus-visible {
-  border-color: rgba(23,103,165,.34);
-  background: #fff;
-}
-.home-service-icon {
-  display: grid;
-  width: 48px;
-  height: 48px;
-  place-items: center;
-  border-radius: 12px;
-  background: var(--soft);
-  color: var(--brand-dark);
-}
-.home-service-icon .icon { width: 22px; height: 22px; stroke-width: 1.7; }
-.home-service-copy { display: flex; min-width: 0; flex-direction: column; align-items: flex-start; }
-.home-service-copy h3 {
-  margin: 1px 0 7px;
-  color: var(--ink);
-  font: 700 20px/1.3 var(--font-head);
-  letter-spacing: -.015em;
-}
-.home-service-points { margin: 0; padding-left: 18px; color: #334155; list-style: disc; }
-.home-service-points li { padding-left: 2px; font-size: 17px; line-height: 1.6; }
-.home-service-points li::marker { color: #0F766E; }
-.home-service-more {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  margin-top: 14px;
-  color: var(--brand-dark);
-  font-size: 12px;
-  font-weight: 800;
-}
-.home-service-more .icon { width: 14px; height: 14px; }
 
 /* Use-case cards form a balanced two-column editorial spread. */
-.home-story-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-
-@media (max-width: 1023px) {
-  .home-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-  .home-hero-copy, .home-hero-media { grid-column: 1; }
-}
-@media (max-width: 980px) {
-  .home-hero-grid { gap: 28px; }
-  .home-hero-copy { grid-column: span 6; }
-  .home-hero-media { grid-column: span 6; min-height: 0; }
-  .home-service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 680px) {
-  html body main .hero.home.home-hero { padding: 36px 0 !important; }
-  .home-hero-grid { width: min(100% - 32px, 80rem); grid-template-columns: minmax(0, 1fr); gap: 26px; }
-  .home-hero-copy, .home-hero-media { grid-column: 1; }
-  html body main .hero.home.home-hero h1 { max-width: 12ch; font-size: clamp(2.4rem, 11vw, 3.5rem); }
-  .home-hero-media { min-height: 0; aspect-ratio: 4 / 3; }
-  .home-hero-photo { min-height: 0; height: 100%; }
-  .home-hero-trust { gap: 9px; }
-  .home-hero-trust strong { font-size: 11px; }
-  .home-hero-trust span { font-size: 10px; }
-  .home-service-grid, .home-story-grid { grid-template-columns: minmax(0, 1fr); }
-  .home-service-card { padding: 20px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .home-service-card { transition: none; }
-}
 
 
 /* Strict homepage contrast and typography contract. */
-html body main:has(.home-hero) :is(h1, h2, h3, h4, h5, h6) {
-  color: #0F172A;
-  font-family: var(--font-head);
+
+/* ===== Homepage (DESIGN_SYSTEM.md) ===== */
+main .hp-sec { padding-block: clamp(56px, 7vw, 96px); background: #FFFFFF; }
+main .hp-alt { background: #F8FAFC; }
+main .hp-mint { background: #F0FDFA; }
+main .home-hero { padding-block: clamp(64px, 8vw, 96px); }
+main .hp-sec :is(h1, h2, h3) { color: #0F172A; font-family: var(--font-head) !important; letter-spacing: -.025em; line-height: 1.12; opacity: 1; margin: 0 0 16px; }
+main .hp-sec h1 { font-size: 36px; font-weight: 800; }
+main .hp-sec h2 { font-size: 30px; font-weight: 700; }
+main .hp-sec h3 { font-size: 20px; font-weight: 700; }
+main .hp-sec :is(p, li, label, .hero-assurance) { color: #334155; font-size: 16px; line-height: 1.65; }
+main .hp-sec .section-head { max-width: 720px; margin: 0 0 32px; }
+.hp-sec .eyebrow { display: inline-block; margin-bottom: 16px; padding: 6px 14px; border-radius: 99px; background: #F0FDFA; color: #0F766E; font-size: 14px; font-weight: 600; }
+.home-hero-copy, .home-hero-media { min-width: 0; }
+main .home-hero .hero-price { margin: 20px 0; padding: 16px 20px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; color: #1E293B; }
+.hp-sec .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 16px; }
+main .hp-sec :is(a, button).hp-btn:not(.hp-x) { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 24px; border: 1px solid #0F766E; border-radius: 99px; background: #0F766E; color: #FFFFFF; font-weight: 600; text-decoration: none; cursor: pointer; }
+main .hp-sec :is(a, button).hp-btn:not(.hp-x):hover { background: #115E59; }
+main .hp-btn:active { transform: scale(.98); }
+main .hp-sec :is(a, button).hp-btn-outline:not(.hp-x) { background: #FFFFFF; color: #0F766E; }
+main .hp-sec :is(a, button).hp-btn-outline:not(.hp-x):hover { background: #F0FDFA; }
+.hp-btn .icon { width: 18px; height: 18px; }
+.home-hero-trust { display: grid; gap: 12px; margin-top: 24px; }
+.home-hero-trust > div { display: flex; flex-direction: column; }
+.home-hero-trust strong { color: #0F172A; font-size: 14px; }
+.home-hero-trust span { color: #334155; font-size: 14px; }
+.home-hero-media { position: relative; }
+.home-hero-photo { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid #E2E8F0; border-radius: 16px; box-shadow: 0 20px 25px -5px rgb(15 23 42 / .12); }
+.home-hero-verification { margin-top: 12px; padding: 16px; background: rgb(255 255 255 / .95); border: 1px solid #E2E8F0; border-radius: 12px; box-shadow: 0 10px 15px -3px rgb(15 23 42 / .1); color: #0F172A; backdrop-filter: blur(8px); }
+main .home-hero-verification p { margin: 4px 0 0; font-size: 14px; }
+.home-hero-verified { display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px; border-radius: 99px; background: #FEF3C7; color: #B45309; font-size: 14px; font-weight: 600; }
+.home-hero-verified .icon { width: 16px; height: 16px; }
+main .tagline-reveal h2 { max-width: 850px; margin: 0; }
+.tagline-reveal [data-reveal-word] { display: inline-block; margin-right: .22em; color: #0F172A; }
+.home-media-grid, .home-service-grid, .home-story-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.home-media-card { display: flex; flex-direction: column; overflow: hidden; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; }
+.home-media-img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.home-media-body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 24px; }
+.home-service-card, .home-story-card { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 24px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; color: #334155; text-decoration: none; }
+.home-service-card:hover, .home-service-card:focus-visible { border-color: #0F766E; }
+.home-service-icon { display: grid; place-items: center; width: 48px; height: 48px; flex: none; border-radius: 12px; background: #F0FDFA; color: #0F766E; }
+.home-service-icon .icon { width: 24px; height: 24px; }
+.home-service-copy { display: flex; flex: 1; flex-direction: column; align-items: flex-start; }
+.home-service-points { margin: 0 0 16px; padding-left: 18px; list-style: disc; }
+.home-service-more { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; color: #0F766E; font-weight: 600; }
+.home-service-more .icon { width: 16px; height: 16px; }
+@media (min-width: 640px) {
+  main .hp-sec h1 { font-size: 48px; }
+  main .hp-sec h2 { font-size: 36px; }
+  main .hp-sec h3 { font-size: 22px; }
+  .home-hero-trust { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-html body main:has(.home-hero) p { color: #334155; font-size: 17px; line-height: 1.7; }
-html body main:has(.home-hero) .home-hero-copy .hero-intro { font-size: 18px; line-height: 1.7; }
-html body main:has(.home-hero) .home-hero-copy .hero-price { font-size: 17px; line-height: 1.65; }
-html body main:has(.home-hero) .home-image-card-content p,
-html body main:has(.home-hero) .home-service-points li { font-size: 17px; line-height: 1.65; }
-.home-service-icon { background: #F0FDFA; color: #0F766E; }
-.home-service-more { color: #0F766E; }
-.home-service-card:hover,
-.home-service-card:focus-visible { border-color: rgba(15,118,110,.35); }
-html body main:has(.home-hero) .home-hero-copy .btn:not(.secondary) {
-  background: #0F766E;
-  border-color: #0F766E;
-  color: #fff;
+@media (min-width: 761px) {
+  main .hp-sec :is(p, li, label, .hero-assurance) { font-size: 17px; }
+  .home-media-grid, .home-story-grid, .home-service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-html body main:has(.home-hero) .home-hero-copy .btn:not(.secondary):hover {
-  background: #115E59;
-  border-color: #115E59;
+@media (min-width: 1024px) {
+  main .hp-sec h1 { font-size: 56px; }
+  .home-service-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .home-hero-verification { position: absolute; left: 20px; right: 20px; bottom: 20px; margin: 0; }
 }
-html body main:has(.home-hero) .home-hero-copy .btn.secondary {
-  border: 1px solid #0F766E;
-  color: #0F766E;
-  background: #fff;
-}
-html body main:has(.home-hero) #services { background: #fff; }
-html body main:has(.home-hero) #home-care { background: #F8FAFC; }
-html body main:has(.home-hero) #get-app { background: #F8FAFC; }
-html body main:has(.home-hero) #hospitals { background: #fff; }
-@media (max-width: 680px) {
-  html body main:has(.home-hero) p { font-size: 16px; }
-  html body main:has(.home-hero) .home-hero-copy .hero-intro { font-size: 16px; }
-  html body main:has(.home-hero) .home-service-points li { font-size: 16px; }
-  .home-hero-trust { grid-template-columns: 1fr; }
-}
+@media (prefers-reduced-motion: no-preference) { html:has(.home-hero) { scroll-behavior: smooth; } }
