@@ -9,12 +9,16 @@ const motion = fs.readFileSync(path.join(root, 'components/MotionLayer.jsx'), 'u
 const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
 const mobileTheme = fs.readFileSync(path.resolve(root, '../mobile-app/theme.js'), 'utf8');
 const home = fs.readFileSync(path.join(root, 'src/site/pages/home.jsx'), 'utf8');
+const layout = fs.readFileSync(path.join(root, 'app/layout.jsx'), 'utf8');
 const mobileConfig = JSON.parse(fs.readFileSync(path.resolve(root, '../mobile-app/app.json'), 'utf8'));
 const master = path.resolve(root, '..', 'DESIGN_SYSTEM.md');
 
 assert.ok(fs.existsSync(master), 'Root DESIGN_SYSTEM.md must remain the source of truth');
 assert.match(css, /--ca-font-family:\s*"Inter"/, 'Web body typeface must be Inter');
-assert.match(css, /--font-head:\s*"Instrument Serif"/, 'Web headings must use Instrument Serif');
+assert.match(css, /--font-head:\s*var\(--font-plus-jakarta/, 'Web headings must use Plus Jakarta Sans');
+assert.match(css, /--ca-font-family:\s*var\(--font-inter/, 'Web body text must use Inter');
+assert.match(layout, /Plus_Jakarta_Sans/, 'Plus Jakarta Sans must load through next/font/google in the root layout');
+assert.match(layout, /Inter\(/, 'Inter must load through next/font/google in the root layout');
 assert.match(css, /--paper:\s*#FAF9F6/i, 'Warm alabaster canvas token is required');
 assert.match(css, /--soft:\s*#F3F1EC/i, 'Soft stone surface token is required');
 assert.match(css, /--ink:\s*#18181B/i, 'Deep charcoal ink token is required');
@@ -32,7 +36,7 @@ assert.match(shell, /<MotionLayer>/, 'The shared shell must mount the motion lay
 assert.match(motion, /from ['"]@gsap\/react['"]/, 'GSAP React integration must use useGSAP');
 assert.match(motion, /gsap\.matchMedia\(/, 'Animations must be responsive and respect reduced motion');
 assert.match(motion, /ScrollTrigger/, 'Scroll reveals must use ScrollTrigger');
-assert.match(motion, /autoAlpha/, 'Animated elements must not remain clickable while hidden');
+assert.doesNotMatch(motion, /autoAlpha|opacity\s*:\s*0(?:[.,\s}]|$)/, 'GSAP reveals must never fade headings or cards below full opacity');
 assert.match(motion, /clearProps:\s*'all'/, 'GSAP must clear all inline animation properties after reveals');
 assert.match(motion, /immediateRender\s*=\s*false/, 'Scroll-triggered reveals must not pre-hide off-screen content');
 assert.match(motion, /usePathname/, 'Motion must reinitialize on client-side route changes');
@@ -50,10 +54,13 @@ assert.equal(pkg.dependencies['@gsap/react'], '^2.1.2', 'GSAP React integration 
 
 assert.match(css, /family=Plus\+Jakarta\+Sans/, 'Plus Jakarta Sans must be loaded for the homepage hero');
 assert.match(css, /font-family:\s*"Plus Jakarta Sans"/, 'Homepage hero must use Plus Jakarta Sans');
+assert.match(css, /font-family:\s*var\(--font-head\)/, 'Homepage headings must use the shared Plus Jakarta Sans font variable');
 assert.match(css, /color:\s*#0F172A/i, 'Homepage hero headline must use the requested dark ink');
 assert.match(home, /max-w-7xl mx-auto px-6/, 'Homepage hero must use the centered max-width 7xl container');
-assert.match(home, /lg:col-span-5/, 'Homepage hero copy must occupy five columns');
-assert.match(home, /lg:col-span-7/, 'Homepage hero image must occupy seven columns');
+assert.match(home, /lg:col-span-6/, 'Homepage hero must use a balanced six-column split');
+assert.match(css, /aspect-ratio:\s*4\s*\/\s*3/, 'Homepage hero photograph must use a 4:3 frame');
+assert.match(home, /home-hero-verification/, 'Homepage hero must include the floating verification card');
+assert.match(home, /home-hero-trust/, 'Homepage hero must surface trust details');
 assert.match(home, /home-hero-photo/, 'Homepage hero must use the dedicated senior-companion photo');
 assert.doesNotMatch(home + css, /photo-1584515933487-779824d29309|photo-1576765608535-5f04d1e3f289/, 'Legacy blood-pressure imagery must be removed');
 assert.equal((home.match(/className="home-service-card"/g) || []).length, 15, 'Homepage service directory must render all 15 icon cards');
