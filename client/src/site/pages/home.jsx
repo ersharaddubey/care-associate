@@ -268,7 +268,7 @@ export default function PHome() {
             </a>
           </div>
           <p className="mt-6">
-            <a className="button button" href="/services/">View all services</a>
+            <a className="btn btn-secondary" href="/services/">View all services</a>
           </p>
         </div>
       </section>
@@ -336,12 +336,12 @@ export default function PHome() {
           <div className="hospital-finder" id="hospital-finder">
             <label htmlFor="hospitalCity">{"Your city"}</label>
             <div className="city-chips" role="group" aria-label="Popular cities">
-              <button type="button" className="btn btn-primary" data-city="Delhi">{"Delhi"}</button>
-              <button type="button" className="btn btn-primary" data-city="Gurugram">{"Gurugram"}</button>
-              <button type="button" className="btn btn-primary" data-city="Noida">{"Noida"}</button>
-              <button type="button" className="btn btn-primary" data-city="Faridabad">{"Faridabad"}</button>
-              <button type="button" className="btn btn-primary" data-city="Ghaziabad">{"Ghaziabad"}</button>
-              <button type="button" className="btn btn-primary" data-city="Varanasi">{"Varanasi"}</button>
+              <button type="button" className="btn btn-secondary city-chip" data-city="Delhi">{"Delhi"}</button>
+              <button type="button" className="btn btn-secondary city-chip" data-city="Gurugram">{"Gurugram"}</button>
+              <button type="button" className="btn btn-secondary city-chip" data-city="Noida">{"Noida"}</button>
+              <button type="button" className="btn btn-secondary city-chip" data-city="Faridabad">{"Faridabad"}</button>
+              <button type="button" className="btn btn-secondary city-chip" data-city="Ghaziabad">{"Ghaziabad"}</button>
+              <button type="button" className="btn btn-secondary city-chip" data-city="Varanasi">{"Varanasi"}</button>
             </div>
             <div className="hospital-search-row">
               <input id="hospitalCity" type="text" placeholder="Or type your city" autoComplete="address-level2" />
@@ -350,7 +350,7 @@ export default function PHome() {
             <p id="hospitalResults" aria-live="polite">{"Pick a city to check current coverage."}</p>
           </div>
           <p className="mt-4">
-            <a className="button button" href="/hospital-network/">View hospital network</a>
+            <a className="btn btn-secondary" href="/hospital-network/">View hospital network</a>
           </p>
         </div>
       </section>
@@ -363,9 +363,9 @@ export default function PHome() {
           </div>
           <div className="actions">
             <a className="btn btn-primary" href="/dashboard/?next=book">{"Book assistance"}</a>
-            <a className="button button" href="/safety/">{"Safety standards"}</a>
-            <a className="button button" href="/contact/">{"Contact us"}</a>
-            <a className="button button" href="tel:+918922096699">{"Call +91 89220 96699"}</a>
+            <a className="btn btn-secondary" href="/safety/">{"Safety standards"}</a>
+            <a className="btn btn-secondary" href="/contact/">{"Contact us"}</a>
+            <a className="btn btn-secondary" href="tel:+918922096699">{"Call +91 89220 96699"}</a>
           </div>
         </div>
       </section>
