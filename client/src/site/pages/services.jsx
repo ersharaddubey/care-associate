@@ -14,7 +14,7 @@ export default function PServices() {
             </p>
             <div className="actions">
               <a className="btn btn-primary" href="/dashboard/?next=book">Request assistance</a>
-              <a className="btn btn-primary" href="/contact/">Talk to our team</a>
+              <a className="btn btn-secondary" href="/contact/">Talk to our team</a>
             </div>
           </div>
           <img
