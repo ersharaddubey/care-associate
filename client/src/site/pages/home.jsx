@@ -289,7 +289,7 @@ export default function PHome() {
           <div className="section-head">
             <h2>{"When can we help?"}</h2>
           </div>
-          <div className="home-story-grid grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="home-story-grid" tabIndex={0} role="region" aria-label="When we can help, swipe to see more">
             <article className="home-story-card">
               <span className="home-service-icon" aria-hidden="true"><svg className="icon"><use href="#i-pin" /></svg></span>
               <div>

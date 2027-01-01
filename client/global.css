@@ -4046,3 +4046,31 @@ html body main :is(.svc-grid,.grid,.hospital-finder)+:is(a.button,div,p):has(.bu
   html body main img:not(#_){max-width:100%;height:auto}
 }
 @media(max-width:700px){html body main .hospital-finder input:not(#_){flex:0 0 auto;width:100%;height:48px}html body main .hospital-finder .hospital-search-row>.button:not(#_){width:100%}}
+
+/* Design polish: backgrounds, buttons, boxes, slider */
+body[data-public-shell="true"] main .hp-sec.hp-alt { background: linear-gradient(180deg,#EDF6FC,#F8FBFD); }
+body[data-public-shell="true"] main .button:not(#_):not(#_):not(#_):not(#_) { border-radius: 999px; min-height: 48px; transition: background-color .2s, box-shadow .2s; }
+body[data-public-shell="true"] main .button:hover { box-shadow: 0 6px 18px rgba(11,99,148,.28); }
+body[data-public-shell="true"] main .button:focus-visible { outline: 3px solid #0F2438; outline-offset: 3px; }
+body[data-public-shell="true"] main :is(.home-service-card,.home-media-card,.home-story-card) { border: 1px solid #D6E3EE; border-radius: 20px; background: #FFFFFF; box-shadow: 0 2px 10px rgba(15,36,56,.05); transition: border-color .2s, box-shadow .2s; }
+body[data-public-shell="true"] main :is(a.home-service-card,.home-media-card):hover { border-color: #0B6394; box-shadow: 0 10px 28px rgba(15,36,56,.10); }
+body[data-public-shell="true"] main .home-story-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 16px; padding-bottom: 12px; scrollbar-width: thin; }
+body[data-public-shell="true"] main .home-story-grid > * { flex: 0 0 min(85%,360px); scroll-snap-align: start; }
+html body[data-public-shell="true"] main .button:not(#_):not(#_):not(#_):not(#_) { border-radius: 999px !important; }
+html body[data-public-shell="true"] main .editorial-hero-copy a.button[href^="tel:"]:not(#_):not(#_):not(#_):not(#_) { background: #FFFFFF !important; color: #084A70 !important; border: 1px solid #0B6394 !important; }
+html body[data-public-shell="true"] main .hp-sec details:not(#_) { border: 0; background: none; padding: 0; overflow: visible; box-shadow: none; }
+html body[data-public-shell="true"] main .hp-sec details > summary.button:not(#_):not(#_):not(#_):not(#_) { display: flex; width: fit-content; position: static; padding: 12px 24px; list-style: none; }
+html body[data-public-shell="true"] main .hp-sec details > summary.button::after, html body[data-public-shell="true"] main .hp-sec details > summary.button::-webkit-details-marker { display: none; content: none; }
+
+/* Site-wide parallax stars */
+html { background: #F4F9FD; }
+html body[data-public-shell="true"]:not(#_):not(#_):not(#_):not(#_) { background: transparent !important; isolation: auto; }
+.ca-stars { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; color: rgba(11,99,148,.55); background: radial-gradient(ellipse at bottom, #DCEDF9 0%, #F8FBFE 75%); }
+.ca-stars-layer { position: absolute; top: 0; left: 0; }
+.ca-stars-layer i { position: absolute; left: 0; top: 0; width: 2px; height: 2px; border-radius: 50%; }
+.ca-stars-layer i + i { top: 2000px; }
+.ca-stars-2 i { width: 3px; height: 3px; }
+.ca-stars-3 i { width: 4px; height: 4px; }
+@media print { .ca-stars { display: none; } }
+html body[data-public-shell="true"] main :is(.hp-sec,.editorial-hero):not(#_):not(#_):not(#_):not(#_) { background: transparent !important; }
+html body[data-public-shell="true"] main .hp-sec.hp-alt:not(#_):not(#_):not(#_):not(#_) { background: rgba(231,242,251,.6) !important; }
