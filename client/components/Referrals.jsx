@@ -17,7 +17,7 @@ export function ReferralCentre({api,msg}){
   <section className="card listing"><h2>Balance: {money(d.referralRewardBalance)}</h2>
    <p>Use it on an hourly booking, or withdraw it at {money(d.withdraw.minAmount)} or after {d.withdraw.holdDays} days.</p>
    {pending?<p className="appnotice">Your withdrawal is being processed.</p>
-   :d.withdraw.eligible?<form onSubmit={withdraw}><label className="feature-field">UPI ID<input required value={upi} onChange={e=>U(e.target.value)} placeholder="name@bank"/></label><button className="primary" disabled={busy}>{busy?'Requesting…':'Withdraw '+money(d.referralRewardBalance)}</button></form>
+   :d.withdraw.eligible?<form onSubmit={withdraw}><label className="feature-field">UPI ID<input required value={upi} onChange={e=>U(e.target.value)} placeholder="name@bank"/></label><button className="button" disabled={busy}>{busy?'Requesting…':'Withdraw '+money(d.referralRewardBalance)}</button></form>
    :d.referralRewardBalance>0&&<p className="appnotice">Withdrawal opens on {day(d.withdraw.unlockAt)}.</p>}
    {d.withdrawals.map(w=><article key={w._id}><div><b>{money(w.amount)}</b><p>{w.upiId} · {day(w.createdAt)}</p></div><small>{w.status}</small></article>)}
   </section>
