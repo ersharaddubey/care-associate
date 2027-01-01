@@ -1093,7 +1093,7 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
       <Input placeholder="Address / City" value={f.city} onChangeText={set('city')} />
       {!!cityAvailNote && <Text style={[s.muted, { marginBottom: 8 }]}>{cityAvailNote}</Text>}
       {!!price && (
-        <View style={{ backgroundColor: '#E6F2EF', borderRadius: 10, padding: 10, marginBottom: 8 }}>
+        <View style={{ backgroundColor: '#E6F0FB', borderRadius: 10, padding: 10, marginBottom: 8 }}>
           <Text style={{ fontWeight: '700', color: C.p }}>Live estimate: ₹{Number(price.totalWithAddons ?? price.total ?? 0)}</Text>
           <Text style={s.muted}>Updates as you change hours / time. Final charge after visit if hours change with consent.</Text>
         </View>
