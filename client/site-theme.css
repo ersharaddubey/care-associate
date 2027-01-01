@@ -211,14 +211,6 @@ body[data-public-shell="true"] main :is(input,select,textarea):focus {
 body[data-public-shell="true"] main :is(button,.city-chip) {
   border-radius:999px; border-color:var(--ca-line);
 }
-body[data-public-shell="true"] .mobile-nav > summary {
-  min-height:44px; border:1px solid var(--ca-line); border-radius:999px;
-  color:var(--ca-sage); background:#fff;
-}
-body[data-public-shell="true"] .mobile-nav-panel {
-  border:1px solid var(--ca-line); border-radius:14px; background:#fff; box-shadow:var(--ca-soft-shadow);
-}
-body[data-public-shell="true"] .mobile-nav-panel a { color:var(--ca-ink); padding:12px 16px; }
 body[data-public-shell="true"] .mobile-quickbar {
   background:rgba(255,255,255,.97); border-top:1px solid var(--ca-line);
   box-shadow:0 -8px 24px rgba(34,43,39,.07);
@@ -235,7 +227,6 @@ body[data-public-shell="true"] :is(a,button,input,select,textarea,summary):focus
 @media (max-width:900px) {
   body[data-public-shell="true"] .sitehead--redesigned .navrow { min-height:70px; }
   body[data-public-shell="true"] .topnav { display:none; }
-  body[data-public-shell="true"] .mobile-nav { display:block; margin-left:auto; }
   body[data-public-shell="true"] .sitehead--redesigned .head-cta { min-height:44px; }
   body[data-public-shell="true"] main .hero.svc-hero > .wrap { grid-template-columns:1fr; }
   body[data-public-shell="true"] main .hero.svc-hero > .wrap > img { max-height:420px; }
