@@ -4058,3 +4058,6 @@ body[data-public-shell="true"] main .home-story-grid { display: flex; overflow-x
 body[data-public-shell="true"] main .home-story-grid > * { flex: 0 0 min(85%,360px); scroll-snap-align: start; }
 html body[data-public-shell="true"] main .button:not(#_):not(#_):not(#_):not(#_) { border-radius: 999px !important; }
 html body[data-public-shell="true"] main .editorial-hero-copy a.button[href^="tel:"]:not(#_):not(#_):not(#_):not(#_) { background: #FFFFFF !important; color: #084A70 !important; border: 1px solid #0B6394 !important; }
+html body[data-public-shell="true"] main .hp-sec details:not(#_) { border: 0; background: none; padding: 0; overflow: visible; box-shadow: none; }
+html body[data-public-shell="true"] main .hp-sec details > summary.button:not(#_):not(#_):not(#_):not(#_) { display: flex; width: fit-content; position: static; padding: 12px 24px; list-style: none; }
+html body[data-public-shell="true"] main .hp-sec details > summary.button::after, html body[data-public-shell="true"] main .hp-sec details > summary.button::-webkit-details-marker { display: none; content: none; }
