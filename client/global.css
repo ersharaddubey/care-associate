@@ -3970,3 +3970,23 @@ body[data-public-shell="true"] .sitehead--redesigned .topnav a{padding-inline:8p
   body[data-public-shell="true"] .sitehead--redesigned .navrow>a.button{display:none!important}
   body[data-public-shell="true"] main .editorial-hero::after{background:rgba(248,251,253,.88)}
 }
+/* ===== Unified buttons: one colour, one shape ===== */
+:root{--btn:#0B6394;--btn-hover:#084A70;--btn-soft:#F3F8FC}
+html body :is(.button,button[type="submit"],.mobile-quickbar a,.nav-signin):not(#_):not(#_){
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;
+  min-height:44px;max-width:100%;margin:0;padding:8px 16px;border:1px solid var(--btn)!important;border-radius:8px!important;
+  background:var(--btn)!important;color:#fff!important;box-shadow:none!important;
+  font-size:14px!important;line-height:20px!important;font-weight:600!important;text-align:center;white-space:normal;text-decoration:none;
+  transition:background-color 300ms cubic-bezier(.22,1,.36,1)}
+html body :is(.button,button[type="submit"],.mobile-quickbar a,.nav-signin):not(#_):not(#_) :is(span,svg,b,strong){color:inherit!important}
+html body :is(.button,button[type="submit"],.mobile-quickbar a):not(#_):not(#_):hover{background:var(--btn-hover)!important;border-color:var(--btn-hover)!important}
+/* secondary: outline in the same colour */
+html body :is(.button.secondary,.button.ghost,.button.outline,.button-row>.button+.button,.nav-signin,.mobile-quickbar a:not(.qb-book)):not(#_):not(#_){background:#fff!important;color:var(--btn)!important}
+html body :is(.button.secondary,.button.ghost,.button.outline,.button-row>.button+.button,.nav-signin,.mobile-quickbar a:not(.qb-book)):not(#_):not(#_):hover{background:var(--btn-soft)!important}
+html body .button:disabled:not(#_):not(#_){opacity:.5;cursor:not-allowed}
+html body .button-row:not(#_){display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+@media(max-width:620px){html body .mobile-quickbar a:not(#_):not(#_){padding:8px 4px;font-size:12px!important}}
+/* ===== Boxes: one padding, border and radius ===== */
+html body main :is(.card,.service-card,.editorial-hero-card,.legal-content,.callback-form):not(#_){box-sizing:border-box;min-width:0;padding:24px;border:1px solid #D6E3EE;border-radius:16px;overflow-wrap:break-word}
+@media(max-width:620px){html body main :is(.card,.service-card,.editorial-hero-card,.legal-content,.callback-form):not(#_){padding:16px}}
+html body .nav-signin:not(#_):not(#_){white-space:nowrap;padding:8px}
