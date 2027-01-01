@@ -16,12 +16,17 @@ assert.match(css, /\.ca-sidebar nav\s*\{[^}]*flex-wrap:\s*wrap/s);
 assert.match(css, /grid-template-columns:\s*repeat\(auto-fit,\s*minmax\(min\(100%,\s*220px\),\s*1fr\)\)/);
 assert.match(css, /\.admin-data-table td::before\s*\{[^}]*content:\s*attr\(data-label\)/s);
 
-/* 2. Public navigation stays inline (no dropdown / drawer) on every width. */
+/* 2. Public navigation stays desktop-inline and uses a native accessible details menu on compact widths. */
 assert.match(header, /<nav className="topnav" aria-label="Main navigation">/);
+assert.match(header, /<details className="mobile-nav">/);
+assert.match(header, /<summary aria-label="Open main navigation">/);
+assert.match(header, /<nav className="mobile-nav-panel" aria-label="Mobile navigation">/);
 for (const href of ['/', '/services/', '/hospital-network/', '/how-it-works/', '/safety/', '/jobs/', '/refer-and-earn/', '/faq/', '/contact/', '/dashboard/?auth=login']) {
-  assert.ok(header.includes('href="' + href + '"'), 'Missing visible navigation link: ' + href);
+  assert.ok(header.includes('href="' + href + '"'), 'Missing navigation link: ' + href);
 }
-assert.doesNotMatch(header, /<details|mobile-menu|data-nav-toggle/, 'Public navigation must remain inline with no dropdown toggle');
+assert.match(css, /@media\s*\(max-width:1180px\)[\s\S]*?\.mobile-nav\s*\{\s*display:block/s);
+assert.match(css, /\.mobile-nav-panel\s*\{[^}]*position:absolute/s);
+assert.match(css, /\.mobile-nav[^}]*summary[^}]*:focus-visible|\.mobile-nav[^}]*summary:focus-visible/s);
 
 /* 3. The multi-row public header must not stay pinned on tablet/phone widths,
       otherwise it permanently covers the top of every page. */
