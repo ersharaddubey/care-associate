@@ -1,109 +1,67 @@
-# CARE ASSOCIATE — MASTER DESIGN & MOTION SYSTEM (ANTI-AI SLOP)
+# CARE ASSOCIATE — STRICT PRODUCTION DESIGN & GSAP SYSTEM
 
-You are an elite Design Engineer and Art Director building **Care Associate** (a trusted platform helping patients arrange practical assistance during hospital visits and enabling verified Care Associates to manage assigned work). Every UI component, layout, and animation you build across `web/` (Next.js) and `mobile-app/` (Expo) MUST strictly follow this document.
-
----
-
-## PART 1: HUMAN TOUCH & ANTI-AI SLOP RULES
-*(Inspired by Impeccable, Taste-Skill, and Anthropic Frontend-Design)*
-
-### 1. Visual Hierarchy & Layout Discipline
-* **No Generic AI Templates:** Never generate repetitive 3-column icon cards with centered text, generic hero mockups, or cookie-cutter SaaS layouts. Use editorial asymmetry, bento grids with varied spans, and strong left-aligned typography.
-* **Intentional Whitespace:** Give elements generous breathing room (`py-20` to `py-32` for web sections, `gap-6` to `gap-8` for cards). Never cram information.
-* **Visual Restraint:** Never stack a border, heavy shadow, and background tint on the same card. Pick ONE subtle separation method: a hairline border (`1px solid`), a soft surface shift, or clean whitespace.
-
-### 2. Design Tokens & Color Palette (Healthcare Trust + Warmth)
-* **Ban "AI Slop" Colors:** Strictly prohibit neon purple/cyan gradients, glowing dark-mode blobs, and harsh default Tailwind primaries (`bg-blue-600`, `bg-purple-500`).
-* **Curated Brand Palette:**
-  * **Primary Canvas (Warm Alabaster):** `#FAF9F6`
-  * **Secondary Surface (Soft Stone):** `#F3F1EC`
-  * **Elevated Card Surface:** `#FFFFFF`
-  * **Primary Ink (Deep Charcoal):** `#18181B`
-  * **Secondary Muted Ink:** `#52525B`
-  * **Primary Accent (Healing Sage / Deep Teal):** `#0F766E` (Hover: `#115E59`)
-  * **Warm Highlight (Reassuring Amber/Terracotta):** `#D97706` (for verified badges & gentle alerts)
-  * **Hairline Border:** `rgba(24, 24, 27, 0.08)`
-* **Tactile Surfaces:** Use subtle layered shadows (`0 1px 2px rgba(0,0,0,0.03), 0 8px 24px rgba(0,0,0,0.04)`) and crisp `1px` borders.
-
-### 3. Typography & Human Copywriting
-* **Font Pairing:** Use `Plus Jakarta Sans` or `Instrument Serif` for expressive headings (`letter-spacing: -0.03em`, `line-height: 1.08`) paired with `Inter` or `Geist` for clean body text (`line-height: 1.6`, max readable width `62ch`).
-* **Tabular Numbers:** Always apply `tabular-nums` for appointment times, durations, pricing, and OTP codes.
-* **Anti-Fluff Microcopy:** Ban robotic buzzwords (*"Elevate," "Unleash," "Seamless," "Next-gen," "Revolutionize"*). Write calm, empathetic, clear human copy focused on patient reassurance and clarity.
-* **Iconography:** Never spam emojis in headings or lists. Use crisp, consistent `1.5px` stroke icons from `lucide-react`.
+You are a Senior Product Designer and Next.js Frontend Architect building **Care Associate** (non-medical practical assistance during hospital visits and home recovery support). Strictly follow every rule below—do NOT revert to legacy Bootstrap-style layouts or faint animations.
 
 ---
 
-## PART 2: NATURAL PHYSICS & MOTION PRINCIPLES
-*(Inspired by Emil Kowalski, Motion AI-Kit, Struq-Design, and LottieFiles Motion)*
+## PART 1: BAN BOOTSTRAP-3 THUMBNAIL BOXES & LEGACY LAYOUTS
 
-### 1. Core Motion Philosophy
-* **Mandatory Animation Engine:** For all web animations, page transitions, and scroll effects in `web/`, **strictly use GSAP (`gsap` + `@gsap/react`)**. Do NOT use Framer Motion or generic CSS keyframes unless explicitly requested.
-* **Purposeful & Fast:** Every motion must guide attention or confirm user action. Keep micro-interactions between **150ms–280ms** and entrance reveals under **600ms**. Never make users wait for animations.
-* **No Linear Easing:** Never use `linear` or robotic default `ease` for UI transitions. Use natural deceleration curves (`power3.out`, `expo.out`, or `cubic-bezier(0.22, 1, 0.36, 1)`).
-
-### 2. Tactile Micro-Interactions
-* **Button Feedback:** Apply a crisp tactile press state (`active:scale-[0.97]`) with fast recovery (`120ms`).
-* **Hover Polish:** Use smooth surface shifts, subtle `y: -2` lifts, or clean underline reveals instead of jarring color inversions.
-* **Staggered Cascades:** Stagger list items, associate cards, and hero lines by `0.05s`–`0.07s` so content enters organically.
-
----
-
-## PART 3: NEXT.JS + GSAP TECHNICAL RULES
-*(Inspired by Official GreenSock gsap-skills & gsap-nextjs)*
-
-### 1. Mandatory Next.js & React Setup
-* **Client Directive:** Every component using GSAP MUST include `'use client';` at the top of the file.
-* **Use `useGSAP()` Hook Only:** Never use `useEffect` or `useLayoutEffect` for GSAP animations. Always import `useGSAP` from `@gsap/react` with a scoped container ref for automatic React StrictMode cleanup:
-  ```tsx
-  const container = useRef<HTMLDivElement>(null);
-  useGSAP(() => {
-    // Scoped GSAP tweens & ScrollTriggers here
-  }, { scope: container });
-  ```
-* **Plugin Registration:** Register plugins once outside the component (`gsap.registerPlugin(ScrollTrigger)`).
-
-### 2. ScrollTrigger, Performance & Accessibility
-* **GPU Properties Only:** Only animate `transform` (`x`, `y`, `scale`, `rotate`) and `opacity` / `autoAlpha`. Never animate `width`, `height`, `top`, `left`, or `margin`.
-* **Prevent FOUC:** Use `autoAlpha: 0` with initial CSS hidden states when animating entrances so elements don't flash before hydration.
-* **Scroll Hygiene:** Trigger scroll reveals once (`once: true`) with subtle travel (`y: 18` to `y: 24`). For scrubbed timelines (`scrub: 1`), always use `ease: "none"`.
-* **Responsive Breakpoints:** Wrap desktop-only parallax or pinning inside `gsap.matchMedia()`.
-* **High-Frequency Events:** Use `gsap.quickTo()` for cursor-following or magnetic hover interactions.
-* **Reduced Motion:** Always respect `prefers-reduced-motion` by disabling spatial transforms and falling back to instant/opacity transitions.
+### 1. Modern Card Architecture (Zero "Padded Image Box" Cards)
+* **Strictly Ban Bootstrap-3 `.thumbnail` Cards:** NEVER put a small rectangular image inside a padded white card border (`p-4` around a tiny `h-36` box) followed by tiny text.
+* **Use Modern Full-Bleed or Clean Editorial Cards Instead:**
+  * **Option A (Full-Bleed Edge-to-Edge Media Cards):** Image must touch the top, left, and right edges of the card (`overflow-hidden rounded-2xl border border-slate-200 bg-white`) with zero inner padding around the image (`aspect-[16/10] w-full object-cover`), followed by generous content padding (`p-6 sm:p-8`).
+  * **Option B (No-Image Icon + Action Cards):** For service lists (3+ items), do NOT force tiny stock photos into every box. Use crisp `48px` rounded-xl Teal icon badges (`bg-teal-50 text-teal-700`), bold titles, clear bullet points, and a clean action link.
+* **Balanced 2-Column Hero Banner (`max-w-7xl mx-auto`):**
+  * Never stack a faint centered title above a single floating wide photo.
+  * Build a **12-column desktop split hero (`grid-cols-1 lg:grid-cols-12 gap-12 items-center`)**:
+    * **Left (`lg:col-span-6`):** Dark Midnight Navy (`#0F172A`) bold `h1` headline (`text-4xl sm:text-5xl lg:text-[56px] font-extrabold leading-[1.1]`), high-contrast `#334155` subtitle (`text-lg`), primary Teal button + secondary outline button, and trust stats.
+    * **Right (`lg:col-span-6`):** One large, crisp `aspect-[4/3]` rounded-2xl hero photograph with a clean floating verification card overlay.
 
 ---
 
-## PART 4: UI COMPONENT SOURCES & VISUAL BENCHMARKS
-*(Where to draw component architecture, patterns, and aesthetic inspiration from)*
+## PART 2: CONTEXTUAL UNSPLASH IMAGE RULES (NO CLINICAL / REPEATED PHOTOS)
 
-### 1. Open-Source Component & Motion Repos
-Model component architecture, accessibility, and Tailwind styling after these benchmarks:
-* **Core Primitives, Forms & Dashboards:** Follow [shadcn/ui](https://github.com) and [Origin UI](https://github.com) patterns—clean semantic HTML, keyboard navigation, subtle `1px` borders, and zero clutter.
-* **Landing Page Sections & Bento Grids:** Model layouts and interactive cards after [Magic UI](https://github.com) and [Motion Primitives](https://github.com), animated via **GSAP**.
-* **Text Reveals & Interactive Polish:** Model masked headline reveals and smooth counters after [React Bits](https://github.com).
-
-### 2. Visual & Domain Benchmarks (Healthcare & Care Assistance)
-* **Aesthetic Direction:** Blend the calm, trustworthy healthcare warmth of **One Medical** and **Apple Health** with the crisp layout precision of **Linear** and **Stripe**.
-* **Flow & Screen References:** Structure booking flows, associate profiles, and task dashboards using real-world UI patterns from **Mobbin**, **Refero.design**, and **Godly.website**.
-
----
-
-## PART 5: DOMAIN-SPECIFIC UX & EDGE CASES (CARE ASSOCIATE)
-
-### 1. Healthcare Trust & Accessibility Standards
-* **Touch & Readability:** Patients and families may use this under stress. Maintain high contrast (`WCAG AA+`), generous body font sizes (`16px` minimum on mobile), and large touch targets (`min-h-[44px]`).
-* **Trust Signals:** Always surface verification badges, clear hospital visit timelines, and transparent status pills (`Confirmed`, `In Progress`, `Completed`) cleanly without visual noise.
-* **Cross-Platform Consistency:** Keep the same warm alabaster (`#FAF9F6`) and deep teal (`#0F766E`) token system across both `web/` (Next.js) and `mobile-app/` (Expo).
-
-### 2. Complete UI States (Never Leave Blank Screens)
-* **Loading States:** Never show a generic spinning wheel alone. Build calm, layout-matched skeleton placeholders (`animate-pulse` with soft stone `#F3F1EC`).
-* **Empty States:** Design helpful empty states with a clear 1-line explanation and a single primary action button.
-* **Error & Form Validation:** Show polite, inline validation messages right below inputs rather than jarring alert popups.
+### 1. Domain-Accurate Photography Only
+* **Care Associate is Non-Medical Support:** Medical procedures belong to hospital staff. **STRICTLY BAN** photos of blood pressure cuffs, stethoscopes, syringes, surgeries, or doctors examining patients.
+* **What Images to Use Instead:**
+  * *Hospital Assistance / Escort:* A warm companion walking beside a senior patient in a bright lobby/corridor, pushing a wheelchair, or helping with paperwork/tablet check-in.
+  * *Family Relief / Peace of Mind:* Adult son/daughter smiling calmly while a verified caregiver sits with an elderly parent at home.
+  * *Home Recovery:* Caregiver assisting an older adult with a walker or serving tea/meals in a sunlit living room.
+* **Zero Duplicate Images Rule:** **NEVER use the same image URL twice on the same page.** Every image slot must have a unique, context-matched photo.
+* **Verified Free Unsplash References (Use these exact free Unsplash photos or search matching keywords):**
+  * *Hero / Caregiver & Senior Support:* [Caregiver assists elderly woman with walker](https://unsplash.com/photos/caregiver-assists-elderly-woman-with-walker-2obyM4zYt3Y)
+  * *Warm Companion Conversation:* [Nurse smiling with elderly patient in room](https://unsplash.com/photos/nurse-smiling-with-elderly-patient-in-room-dMhB7w99ju8)
+  * *Home Recovery & Companionship:* [Two women laughing together indoors](https://unsplash.com/photos/two-women-laughing-together-indoors-GPrh_GLiWCI)
+  * *Family & Senior Care:* [Caregiver assisting elderly couple](https://unsplash.com/photos/caregiver-assisting-elderly-couple-with-coloring-bSXk1lOp8T0)
+  * *(When querying Unsplash API/search, use exact terms: `"caregiver helping senior walk"`, `"daughter comforting elderly mother"`, `"wheelchair hospital lobby"`, `"elderly care companion home"`—never `"blood pressure"` or `"medical exam"`).*
 
 ---
 
-## PART 6: MANDATORY SELF-CRITIQUE CHECKLIST
-Before outputting any UI code, verify:
-1. Does this feel crafted by a senior human designer rather than a generic AI template?
-2. Are all colors strictly from the warm alabaster + deep teal palette (zero generic purple/blue gradients)?
-3. Are all web animations built with `useGSAP()`, scoped refs, and GPU-accelerated properties?
-4. Are loading, empty, mobile responsiveness, and `prefers-reduced-motion` states handled?
+## PART 3: TYPOGRAPHY & HIGH-CONTRAST VISIBILITY (NO FAINT TEXT)
+
+### 1. Modern Sans-Serif Font System (`next/font/google`)
+* **Ban Generic Default Serif Fonts:** Do NOT use Times/Georgia-style serifs. Load **`Plus Jakarta Sans`** (weights `600, 700, 800`) for all headings and **`Inter`** (weights `400, 500, 600`) for body/UI in `app/layout.tsx`.
+* **Minimum Sizes:**
+  * Hero `h1`: `text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900`
+  * Section `h2`: `text-3xl sm:text-4xl font-bold text-slate-900`
+  * Card `h3`: `text-xl sm:text-2xl font-bold text-slate-900`
+  * Body text: **Minimum `17px` (`text-[17px] leading-relaxed text-slate-700`)** on desktop and `16px` (`text-base`) on mobile.
+* **Strict Contrast Lock:** Every heading MUST be `#0F172A` (`slate-900`) and every paragraph MUST be `#334155` (`slate-700`). Never use `opacity-50`, `text-slate-400`, or white text on light blue backgrounds.
+
+---
+
+## PART 4: GSAP ANIMATION SAFETY (NO STUCK / FADED CARDS)
+
+### 1. Fix Invisible / Stuck Opacity Bugs
+* **NEVER Leave Elements Stuck at Low Opacity:** In previous builds, `gsap.from()` with `ScrollTrigger` left cards frozen at `opacity: 0.2`.
+* **Mandatory GSAP Pattern:**
+  * Always use `'use client';` and `useGSAP(() => { ... }, { scope: container })` from `@gsap/react`.
+  * Keep elements visible by default (`opacity-100`) and animate subtle transform lift (`y: 16 -> 0`) OR use `gsap.fromTo('.card', { y: 20, opacity: 0.99 }, { y: 0, opacity: 1, duration: 0.5, stagger: 0.08, ease: 'power3.out', clearProps: 'all' })` so no card or heading can EVER become faint or unreadable.
+  * Set `ScrollTrigger` to `start: 'top 90%'` and `once: true`.
+
+---
+
+## PART 5: COLOR PALETTE & VISUAL POLISH
+* **Navbar:** Crisp white sticky header (`bg-white/95 backdrop-blur border-b border-slate-200`) with dark `slate-800` links and a solid `#0F766E` (Deep Medical Teal) `"Book assistance"` button.
+* **Page Sections:** Alternate cleanly between `#FFFFFF` (Pure White) and `#F8FAFC` (Cool Slate Mist) with `#0F766E` (Teal) accents and `#D97706` (Warm Amber) trust badges.
+* **Emergency Button:** Keep the floating `"Ambulance"` button clean (`rounded-full bg-rose-600 hover:bg-rose-700 text-white shadow-lg`).
