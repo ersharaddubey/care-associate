@@ -3746,7 +3746,7 @@ main :where(.grid2,.grid3,.home-service-grid,.home-media-grid,.home-story-grid) 
 .sitehead--redesigned .topnav a { white-space: nowrap; font-size: 13px; font-weight: 650; }
 .sitefoot { color: #D8DDD9; }
 .sitefoot :where(p,li,a,small) { color: #D8DDD9; }
-.sitefoot a:hover { color: #FFFFFF; }
+
 .ca-workspace {
   min-height: 100vh;
   background: #FFFFFF;
