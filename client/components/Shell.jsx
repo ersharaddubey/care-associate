@@ -1,4 +1,5 @@
 import '../global.css';
+import '../site-theme.css';
 import Header from '../src/site/partials/header.jsx';
 import Footer from '../src/site/partials/footer.jsx';
 import Icons from '../src/site/partials/icons.jsx';
