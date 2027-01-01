@@ -13,10 +13,10 @@ export default function PPharmacyCollection() {
               For patients managing hospital pharmacy counters, bills and prescribed medicine handover.
             </p>
             <div className="actions">
-              <a className="button" href="/dashboard/?next=book&service=pharmacy">
+              <a className="btn btn-primary" href="/dashboard/?next=book&service=pharmacy">
                 Request this service
               </a>
-              <a className="button" href="/contact/">
+              <a className="btn btn-primary" href="/contact/">
                 Ask our team
               </a>
             </div>
@@ -121,10 +121,10 @@ export default function PPharmacyCollection() {
             </p>
           </article>
           <div className="actions">
-            <a className="button" href="/dashboard/?next=book&service=pharmacy">
+            <a className="btn btn-primary" href="/dashboard/?next=book&service=pharmacy">
               Request Pharmacy Queue &amp; Collection
             </a>
-            <a className="button" href="/services/">
+            <a className="btn btn-primary" href="/services/">
               Compare all services
             </a>
           </div>
