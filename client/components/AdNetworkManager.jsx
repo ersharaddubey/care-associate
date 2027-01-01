@@ -22,6 +22,6 @@ export default function AdNetworkManager({token,api,msg}){
   <label>Maximum rewarded videos per user per day<input type="number" min="1" max="20" value={config.rewarded.dailyCap} onChange={e=>setConfig(v=>({...v,rewarded:{...v.rewarded,dailyCap:Number(e.target.value)}}))}/></label>
   <label>Cooldown between rewarded videos (minutes)<input type="number" min="5" max="1440" value={config.rewarded.cooldownMinutes} onChange={e=>setConfig(v=>({...v,rewarded:{...v.rewarded,cooldownMinutes:Number(e.target.value)}}))}/></label>
   <p className="ca-notice">Important: Saving this page stores the admin selection only. It does not activate ad delivery. Native SDKs, ad-unit IDs, provider account approval and a new Android build are required. CrossIndie video promotion is kept separate from rewarded ads.</p>
-  <button className="button" disabled={busy||!loaded} onClick={save}>{busy?'Saving…':'Save ad network settings'}</button></div>
+  <button className="btn btn-primary" disabled={busy||!loaded} onClick={save}>{busy?'Saving…':'Save ad network settings'}</button></div>
  </section>;
 }
