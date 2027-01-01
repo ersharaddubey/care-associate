@@ -268,3 +268,70 @@ body[data-public-shell="true"] :is(a,button,input,select,textarea,summary):focus
 @media (prefers-reduced-motion:reduce) {
   body[data-public-shell="true"] * { scroll-behavior:auto !important; transition:none !important; }
 }
+
+/* Editorial homepage image banner and floating service choices. */
+body[data-public-shell="true"] main .editorial-hero {
+  position:relative; isolation:isolate; display:flex; align-items:flex-end;
+  min-height:620px; padding:clamp(56px,7vw,88px) 0 24px; overflow:hidden;
+  background:#E9ECE9 !important;
+}
+body[data-public-shell="true"] main .editorial-hero-backdrop { position:absolute; z-index:-2; inset:0; }
+body[data-public-shell="true"] main .editorial-hero-backdrop img {
+  width:100%; height:100%; display:block; object-fit:cover; object-position:center 38%;
+}
+body[data-public-shell="true"] main .editorial-hero::after {
+  content:""; position:absolute; z-index:-1; inset:0;
+  background:linear-gradient(90deg,rgba(248,249,247,.98) 0%,rgba(248,249,247,.92) 31%,rgba(248,249,247,.44) 54%,rgba(248,249,247,.04) 100%);
+}
+body[data-public-shell="true"] main .editorial-hero-inner {
+  width:min(100% - 48px,1240px); margin-inline:auto;
+}
+body[data-public-shell="true"] main .editorial-hero-copy { max-width:590px; padding:24px 0 0; }
+body[data-public-shell="true"] main .editorial-hero-copy h1 { max-width:560px; margin:0 0 18px; }
+body[data-public-shell="true"] main .editorial-hero-copy p { max-width:490px; font-size:16px; }
+body[data-public-shell="true"] main .editorial-hero-copy .hero-assurance {
+  margin-top:18px; color:var(--ca-sage) !important; font-size:12px; font-weight:700;
+}
+body[data-public-shell="true"] main .editorial-hero-cards {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-top:44px;
+}
+body[data-public-shell="true"] main .editorial-hero-card {
+  position:relative; display:flex; flex-direction:column; align-items:flex-start;
+  min-height:174px; padding:20px 22px; border:1px solid rgba(216,221,217,.9);
+  border-radius:16px; background:rgba(255,255,255,.94); color:var(--ca-ink);
+  text-decoration:none; box-shadow:0 12px 28px rgba(34,43,39,.08);
+  backdrop-filter:blur(12px); transition:transform .2s ease,background .2s ease;
+}
+body[data-public-shell="true"] main .editorial-hero-card:hover { transform:translateY(-4px); }
+body[data-public-shell="true"] main .editorial-card-symbol {
+  display:grid; place-items:center; width:34px; height:34px; margin-bottom:12px;
+  border:1px solid var(--ca-line); border-radius:50%; color:var(--ca-sage); font-size:18px;
+}
+body[data-public-shell="true"] main .editorial-hero-card strong {
+  color:var(--ca-ink); font:400 21px/1.2 Georgia,serif;
+}
+body[data-public-shell="true"] main .editorial-hero-card small {
+  max-width:220px; margin-top:8px; color:var(--ca-copy); font-size:11px; line-height:1.5;
+}
+body[data-public-shell="true"] main .editorial-card-arrow {
+  position:absolute; right:16px; bottom:16px; display:grid; place-items:center;
+  width:30px; height:30px; border-radius:50%; background:var(--ca-sage); color:#fff;
+}
+body[data-public-shell="true"] main .editorial-hero-card-primary {
+  border-color:var(--ca-sage); background:var(--ca-sage); color:#fff;
+}
+body[data-public-shell="true"] main .editorial-hero-card-primary :is(strong,small,.editorial-card-symbol) { color:#fff; }
+body[data-public-shell="true"] main .editorial-hero-card-primary .editorial-card-symbol { border-color:rgba(255,255,255,.35); }
+body[data-public-shell="true"] main .editorial-hero-card-primary .editorial-card-arrow { background:#fff; color:var(--ca-sage); }
+@media (max-width:760px) {
+  body[data-public-shell="true"] main .editorial-hero { min-height:0; padding:50px 0 18px; }
+  body[data-public-shell="true"] main .editorial-hero-backdrop img { object-position:62% center; }
+  body[data-public-shell="true"] main .editorial-hero::after {
+    background:linear-gradient(180deg,rgba(248,249,247,.96) 0%,rgba(248,249,247,.90) 48%,rgba(248,249,247,.55) 100%);
+  }
+  body[data-public-shell="true"] main .editorial-hero-inner { width:calc(100% - 32px); }
+  body[data-public-shell="true"] main .editorial-hero-copy { max-width:100%; }
+  body[data-public-shell="true"] main .editorial-hero-copy h1 { font-size:clamp(38px,10vw,54px); }
+  body[data-public-shell="true"] main .editorial-hero-cards { grid-template-columns:1fr; gap:10px; margin-top:28px; }
+  body[data-public-shell="true"] main .editorial-hero-card { min-height:132px; padding:16px 18px; }
+}
