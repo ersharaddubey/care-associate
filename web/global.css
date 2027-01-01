@@ -3839,8 +3839,6 @@ html body .mobile-quickbar a:active { transform: scale(.97) !important; }
     transition: none !important;
     transform: none !important;
   }
-  html body.motion-ready .motion-item { opacity: 1 !important; transform: none !important; }
-  html body [data-word-reveal] [data-reveal-word] { color: var(--ca-accent-ink) !important; transition: none !important; }
   html { scroll-behavior: auto !important; }
 }
 
