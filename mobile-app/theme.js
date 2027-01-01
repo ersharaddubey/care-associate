@@ -123,8 +123,7 @@ const s = StyleSheet.create({
   svcGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   svc: {
     width: '47%', minHeight: 104, borderWidth: 1, borderColor: C.line, backgroundColor: C.card,
-    borderRadius: 20, padding: 14, alignItems: 'center', justifyContent: 'center', gap: 8,
-    ...shadow, shadowOpacity: 0.07,
+    borderRadius: 16, padding: 14, alignItems: 'center', justifyContent: 'center', gap: 8,
   },
   svcOn: { backgroundColor: C.pSoft, borderColor: C.p, borderWidth: 1.5 },
   serviceLabel: { color: C.text, textAlign: 'center', fontSize: 12, lineHeight: 17, fontWeight: '700' },
@@ -196,8 +195,6 @@ const s = StyleSheet.create({
     width: '48%', flexGrow: 0, flexShrink: 0, minWidth: 0, minHeight: 112, marginHorizontal: 0, marginBottom: 12,
     paddingHorizontal: 8, paddingVertical: 13, alignItems: 'center', justifyContent: 'center',
     borderRadius: 16, backgroundColor: C.card, borderWidth: 1, borderColor: C.line,
-    shadowColor: C.shadow, shadowOpacity: 0.055, shadowRadius: 9,
-    shadowOffset: { width: 0, height: 3 }, elevation: 2,
   },
   drawerMenuItemActive: {
     backgroundColor: C.pSoft, borderColor: C.accent, borderWidth: 1.5,
