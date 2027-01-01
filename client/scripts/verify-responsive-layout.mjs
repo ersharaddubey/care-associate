@@ -6,6 +6,7 @@ const header = fs.readFileSync('src/site/partials/header.jsx', 'utf8');
 const footer = fs.readFileSync('src/site/partials/footer.jsx', 'utf8');
 const workspace = fs.readFileSync('components/Workspace.jsx', 'utf8');
 const featurePages = fs.readFileSync('components/FeaturePages.jsx', 'utf8');
+const mobileApp = fs.readFileSync('../mobile-app/App.js', 'utf8');
 
 /* 1. Workspace + admin surfaces that must stay fluid. */
 for (const selector of ['.ca-workspace', '.ca-sidebar', '.ca-main', '.ca-grid', '.ca-card', '.admin-table-wrap', '.admin-data-table']) {
@@ -96,6 +97,14 @@ assert.match(
 assert.match(workspace, /className="ca-workspace"/);
 for (const label of ['Record', 'Status', 'Details', 'Location / Role', 'Actions']) {
   assert.ok(featurePages.includes('data-label="' + label + '"'), 'Admin table cell missing label: ' + label);
+}
+
+/* 7. Mobile quick actions respect device safe areas and keep service icons specific. */
+assert.match(css, /env\\(safe-area-inset-bottom,\\s*0px\\)/, 'Mobile quick actions must respect the device bottom safe area');
+assert.match(css, /min-height:\\s*44px/, 'Mobile quick actions must retain accessible touch targets');
+assert.ok((mobileApp.match(/icon: 'other'/g) || []).length <= 1, 'Only the generic Other service may use the fallback icon');
+for (const icon of ['home', 'food', 'transport', 'health', 'doctor', 'blood', 'appointment']) {
+  assert.match(mobileApp, new RegExp('\\\\b' + icon + ':\\\\s*\\\\''), 'Missing dedicated mobile service icon: ' + icon);
 }
 
 console.log('Responsive layout source checks passed (inline public navigation, non-sticky mobile header, clipped footer decoration, no sideways scroll, no legacy app-shell CSS, fluid workspace, admin table labels and quick action bar).');
