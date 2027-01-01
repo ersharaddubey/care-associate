@@ -11,18 +11,18 @@ export default function Shell({ children }) {
     <html lang="en" suppressHydrationWarning>
       <body data-public-shell="true" suppressHydrationWarning>
         <MotionLayer>
-        <Icons />
-        <Header />
-        {children}
-        <Footer />
-        <Emergency />
-        <div className="mobile-quickbar" aria-label="Quick actions">
-          <a href="tel:+918922096699">Call</a>
-          <a href="https://wa.me/918922096699" rel="noopener noreferrer">WhatsApp</a>
-          <a className="qb-ambulance" href="#emergency" data-open-emergency>Ambulance</a>
-          <a className="qb-book" href="/dashboard/?next=book">Book</a>
-        </div>
-        <SiteBehaviour />
+          <Icons />
+          <Header />
+          {children}
+          <Footer />
+          <Emergency />
+          <div className="mobile-quickbar" aria-label="Quick actions">
+            <a href="tel:+918922096699">Call</a>
+            <a href="https://wa.me/918922096699" rel="noopener noreferrer">WhatsApp</a>
+            <a className="qb-ambulance" href="#emergency" data-open-emergency>Ambulance</a>
+            <a className="qb-book" href="/dashboard/?next=book">Book</a>
+          </div>
+          <SiteBehaviour />
         </MotionLayer>
       </body>
     </html>
