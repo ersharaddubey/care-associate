@@ -59,10 +59,10 @@ export function BookingTools({ booking, isAssoc, api, apiUrl, notify }) {
   return (
     <View style={s.bookingToolsView}>
       <View style={s.newBookingRow}>
-        {canChat && <TouchableOpacity onPress={() => setChatOpen(!chatOpen)} style={s.bookingToolsTouchBox}>
+        {canChat && <TouchableOpacity onPress={() => setChatOpen(!chatOpen)} style={s.button}>
           <ActionIcon name="chat" color={C.card} /><Text style={s.bookingToolsText}>{chatOpen ? 'Close chat' : 'Chat'}</Text>
         </TouchableOpacity>}
-        {!!otherPhone && <TouchableOpacity onPress={() => Linking.openURL('tel:' + otherPhone).catch(() => Alert.alert('Call', otherPhone))} style={s.bookingToolsTouchBox2}>
+        {!!otherPhone && <TouchableOpacity onPress={() => Linking.openURL('tel:' + otherPhone).catch(() => Alert.alert('Call', otherPhone))} style={s.button}>
           <View style={s.bookingToolsRow}><ActionIcon name="phone" color={C.card}/><Text style={s.bookingToolsText2}>Call {isAssoc ? 'patient' : 'associate'}</Text></View>
         </TouchableOpacity>}
       </View>
@@ -77,7 +77,7 @@ export function BookingTools({ booking, isAssoc, api, apiUrl, notify }) {
         ))}
         <View style={s.bookingToolsRow2}>
           <TextInput value={draft} onChangeText={setDraft} placeholder="Message" maxLength={2000} style={s.bookingToolsFieldBox} />
-          <TouchableOpacity disabled={sending || !draft.trim()} onPress={send} style={[s.bookingToolsTouchBox3, sending || !draft.trim() ? s.bookingToolsTouchOnView : s.bookingToolsTouchOffView]}>
+          <TouchableOpacity disabled={sending || !draft.trim()} onPress={send} style={s.button}>
             <ActionIcon name="send" color={C.card} /><Text style={s.bookingToolsText5}>Send</Text>
           </TouchableOpacity>
         </View>
