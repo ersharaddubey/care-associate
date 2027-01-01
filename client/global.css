@@ -3735,7 +3735,6 @@ main :where(.grid2,.grid3,.home-service-grid,.home-media-grid,.home-story-grid) 
 .sitehead--redesigned .logo-img { display: block; width: 58px; height: 44px; object-fit: contain; }
 .sitehead--redesigned .topnav { gap: clamp(10px,1.25vw,20px); }
 .sitehead--redesigned .topnav a { white-space: nowrap; font-size: 13px; font-weight: 650; }
-.sitehead--redesigned .mobile-nav-panel { max-height: min(72vh, 560px); overflow-y: auto; }
 .sitefoot { color: #D8DDD9; }
 .sitefoot :where(p,li,a,small) { color: #D8DDD9; }
 .sitefoot a:hover { color: #FFFFFF; }
@@ -3816,7 +3815,6 @@ main :where(.grid2,.grid3,.home-service-grid,.home-media-grid,.home-story-grid) 
   .topbar-ambulance { white-space: normal; }
   .sitehead--redesigned .navrow { width: calc(100% - 28px); min-height: 64px; }
   .sitehead--redesigned .logo-img { width: 50px; height: 40px; }
-  .sitehead--redesigned .mobile-nav-panel { right: -4px; width: min(320px, calc(100vw - 28px)); }
   main .section,main .hp-sec { padding-block: 48px; }
   main .hero.svc-hero { padding-block: 44px; }
   main .hp-sec h1,html body[data-public-shell="true"] main h1 { font-size: clamp(30px,8vw,40px); }
@@ -3858,13 +3856,6 @@ main :where(.grid2,.grid3,.home-service-grid,.home-media-grid,.home-story-grid) 
 @media (max-width: 420px) {
   .sitehead--redesigned .navrow { gap: 10px; }
   .sitehead--redesigned .logo-img { width: 46px; }
-  .sitehead--redesigned .mobile-nav > summary {
-    min-height: 44px;
-    padding-inline: 11px;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
   html body[data-public-shell="true"] > .mobile-quickbar { gap: 5px; padding-inline: 8px; }
 }
 
