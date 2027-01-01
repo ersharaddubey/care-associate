@@ -28,4 +28,4 @@ export default function Shell({ children, fontClassName = '' }) {
     </html>
   );
 }
-export const viewport = { width: 'device-width', initialScale: 1, themeColor: '#0F4C8A' };
+export const viewport = { width: 'device-width', initialScale: 1, themeColor: '#0F766E' };
