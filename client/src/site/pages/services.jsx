@@ -20,7 +20,7 @@ export default function PServices() {
           <img
             className="w-full h-auto aspect-4/3 object-cover rounded-2xl shadow-sm"
             src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&q=80&w=900"
-            alt=""
+            alt="A welcoming, calm setting for Care Associate patient and family assistance"
             width="900"
             height="675"
             loading="eager"
