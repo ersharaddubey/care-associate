@@ -100,7 +100,7 @@ export default function PHome() {
             </article>
           </div>
           <div className="home-services-all">
-            <a className="btn btn-primary" href="/services/">{"View all services"}</a>
+            <a className="btn btn-secondary" href="/services/">{"View all services"}</a>
           </div>
         </div>
       </section>
