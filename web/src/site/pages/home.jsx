@@ -77,7 +77,7 @@ export default function PHome() {
             </p>
           </div>
           <div className="grid2">
-            <article className="detail-panel home-image-card">
+            <article className="detail-panel home-image-card p-0">
               <img className="panel-img" src="/assets/slides/hospital-corridor.jpg" alt="Hospital staff at work" width="700" height="360" loading="lazy" />
               <div className="home-image-card-content p-6">
               <h3>
@@ -91,7 +91,7 @@ export default function PHome() {
               </a>
             </div>
             </article>
-            <article className="detail-panel home-image-card">
+            <article className="detail-panel home-image-card p-0">
               <img className="panel-img" src="https://images.unsplash.com/photo-1765896387387-0538bc9f997e?auto=format&fit=crop&q=80&w=1100" alt="Caregiver supporting a patient" width="700" height="360" loading="lazy" />
               <div className="home-image-card-content p-6">
               <h3>
@@ -283,28 +283,28 @@ export default function PHome() {
             <h2>{"When can we help?"}</h2>
           </div>
           <div className="home-story-grid grid grid-cols-1 md:grid-cols-2 gap-5">
-            <article className="detail-panel home-image-card">
+            <article className="detail-panel home-image-card p-0">
               <img className="panel-img" src="https://images.unsplash.com/photo-1773234005378-ceebf3c877b9?auto=format&fit=crop&q=80&w=1100" alt="Older adult with a companion" width="700" height="360" loading="lazy" />
               <div className="home-image-card-content p-6">
               <h3>{"Family lives in another city"}</h3>
               <p>{"Book help for a parent or relative, with their permission, and give a contact for updates and handover."}</p>
                         </div>
             </article>
-            <article className="detail-panel home-image-card">
+            <article className="detail-panel home-image-card p-0">
               <img className="panel-img" src="https://images.unsplash.com/photo-1706799191377-96a80beaee24?auto=format&fit=crop&q=80&w=1100" alt="Healthcare coordination" width="700" height="360" loading="lazy" />
               <div className="home-image-card-content p-6">
               <h3>{"One person, many counters"}</h3>
               <p>{"An associate can wait in a queue or collect reports while you stay with the patient."}</p>
                         </div>
             </article>
-            <article className="detail-panel home-image-card">
+            <article className="detail-panel home-image-card p-0">
               <img className="panel-img" src="https://images.unsplash.com/photo-1543333995-a78aea2eee50?auto=format&fit=crop&q=80&w=1100" alt="Planned ride home after discharge" width="700" height="360" loading="lazy" />
               <div className="home-image-card-content p-6">
               <h3>{"Coming home after discharge"}</h3>
               <p>{"Plan the ride, home setup, meals and follow-up reminders before discharge day."}</p>
                         </div>
             </article>
-            <article className="detail-panel home-image-card">
+            <article className="detail-panel home-image-card p-0">
               <img className="panel-img" src="https://images.unsplash.com/photo-1773227059334-38d10a9075f2?auto=format&fit=crop&q=80&w=1100" alt="Caregiver helping an elderly person" width="700" height="360" loading="lazy" />
               <div className="home-image-card-content p-6">
               <h3>{"Elderly visiting alone"}</h3>
