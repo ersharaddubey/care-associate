@@ -14,11 +14,13 @@ export default function PFooter() {
         <a href="tel:+19179094940"><svg className="icon" aria-hidden="true"><use href="#i-phone" /></svg><span><small>USA / NRI support</small><strong>+1 917 909 4940</strong></span></a>
         <a href="https://wa.me/918922096699" rel="noopener noreferrer"><svg className="icon" aria-hidden="true"><use href="#i-whatsapp" /></svg><span><small>Message us</small><strong>WhatsApp</strong></span></a>
       </div>
-      <div className="ft-col ft-office ft-office-row"><b data-cms-key="office">Office address</b><div className="footer-company" aria-label="Company details">
-        {(config.company?.addresses || []).map((address) => { const line = [address.line1,address.line2,address.city,address.state,address.pincode,address.country].filter(Boolean).join(', '); return line ? <p key={address.label || line}><b>{address.label || 'Office'}</b>{line}</p> : null; })}
-        {config.company?.merchantLegalName && <p><b>Legal name</b>{config.company.merchantLegalName}</p>}
-        <p><b>Operated by</b>{[config.company?.legalName, ...(config.company?.registrations || []).filter((r) => r.value !== config.company?.legalName).map((r) => `${r.label}: ${r.value}`)].filter(Boolean).join(' · ') || config.brandName}<span className="ft-copy">© <span data-year /> {config.brandName}. All rights reserved.</span></p>
-      </div></div>
+      <div className="ft-office ft-office-row footer-company" aria-label="Company details">
+        <div className="ft-box"><b data-cms-key="office">Office address</b>
+          {(config.company?.addresses || []).map((address) => { const line = [address.line1,address.line2,address.city,address.state,address.pincode,address.country].filter(Boolean).join(', '); return line ? <p key={address.label || line}><b>{address.label || 'Office'}</b>{line}</p> : null; })}
+        </div>
+        {config.company?.merchantLegalName && <div className="ft-box"><p><b>Legal name</b>{config.company.merchantLegalName}</p></div>}
+        <div className="ft-box"><p><b>Operated by</b>{[config.company?.legalName, ...(config.company?.registrations || []).filter((r) => r.value !== config.company?.legalName).map((r) => `${r.label}: ${r.value}`)].filter(Boolean).join(' · ') || config.brandName}<span className="ft-copy">© <span data-year /> {config.brandName}. All rights reserved.</span></p></div>
+      </div>
     </div>, 'global.ftr');
   return (
     <footer className="sitefoot" role="contentinfo">
