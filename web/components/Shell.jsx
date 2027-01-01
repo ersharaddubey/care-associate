@@ -6,9 +6,9 @@ import Emergency from './Emergency';
 import SiteBehaviour from './SiteBehaviour';
 import MotionLayer from './MotionLayer.jsx';
 
-export default function Shell({ children }) {
+export default function Shell({ children, fontClassName = '' }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={fontClassName} suppressHydrationWarning>
       <body data-public-shell="true" suppressHydrationWarning>
         <MotionLayer>
           <Icons />
