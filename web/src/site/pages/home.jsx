@@ -137,7 +137,7 @@ export default function PHome() {
               </span>
               <span className="home-service-copy">
                 <h3>{"Bedside Non-Medical Attendant"}</h3>
-                <p>{"Companionship and practical everyday help for stable patients at the bedside."}</p>
+                <ul className="home-service-points"><li>{"Companionship and practical everyday help for stable patients at the bedside."}</li></ul>
                 <span className="home-service-more">{"Explore service"} <svg className="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span>
               </span>
             </a>
@@ -147,7 +147,7 @@ export default function PHome() {
               </span>
               <span className="home-service-copy">
                 <h3>{"Hospital-to-Home Transfer Assistance"}</h3>
-                <p>{"A planned ride home after the treating team has authorised discharge."}</p>
+                <ul className="home-service-points"><li>{"A planned ride home after the treating team has authorised discharge."}</li></ul>
                 <span className="home-service-more">{"Explore service"} <svg className="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span>
               </span>
             </a>
@@ -157,7 +157,7 @@ export default function PHome() {
               </span>
               <span className="home-service-copy">
                 <h3>{"Post-Hospital Home Preparation"}</h3>
-                <p>{"Prepare the room and everyday essentials before a planned return home."}</p>
+                <ul className="home-service-points"><li>{"Prepare the room and everyday essentials before a planned return home."}</li></ul>
                 <span className="home-service-more">{"Explore service"} <svg className="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span>
               </span>
             </a>
@@ -167,7 +167,7 @@ export default function PHome() {
               </span>
               <span className="home-service-copy">
                 <h3>{"Family Attendant Relief Shift"}</h3>
-                <p>{"A scheduled short break for a family caregiver while a stable patient has company."}</p>
+                <ul className="home-service-points"><li>{"A scheduled short break for a family caregiver while a stable patient has company."}</li></ul>
                 <span className="home-service-more">{"Explore service"} <svg className="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span>
               </span>
             </a>
@@ -177,7 +177,7 @@ export default function PHome() {
               </span>
               <span className="home-service-copy">
                 <h3>{"Patient Meal & Tiffin Subscription"}</h3>
-                <p>{"Coordinate recurring meals for patients recovering at home."}</p>
+                <ul className="home-service-points"><li>{"Coordinate recurring meals for patients recovering at home."}</li></ul>
                 <span className="home-service-more">{"Explore service"} <svg className="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span>
               </span>
             </a>
@@ -187,7 +187,7 @@ export default function PHome() {
               </span>
               <span className="home-service-copy">
                 <h3>{"Laundry & Essentials Pickup"}</h3>
-                <p>{"Collect or deliver permitted personal items and everyday essentials."}</p>
+                <ul className="home-service-points"><li>{"Collect or deliver permitted personal items and everyday essentials."}</li></ul>
                 <span className="home-service-more">{"Explore service"} <svg className="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span>
               </span>
             </a>
@@ -197,7 +197,7 @@ export default function PHome() {
               </span>
               <span className="home-service-copy">
                 <h3>{"Medical Equipment Rental Coordination"}</h3>
-                <p>{"Coordinate clinician-specified home-care and mobility equipment."}</p>
+                <ul className="home-service-points"><li>{"Coordinate clinician-specified home-care and mobility equipment."}</li></ul>
                 <span className="home-service-more">{"Explore service"} <svg className="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span>
               </span>
             </a>
@@ -207,7 +207,7 @@ export default function PHome() {
               </span>
               <span className="home-service-copy">
                 <h3>{"Home Diagnostic Booking"}</h3>
-                <p>{"Arrange eligible home sample collection against an existing test requisition."}</p>
+                <ul className="home-service-points"><li>{"Arrange eligible home sample collection against an existing test requisition."}</li></ul>
                 <span className="home-service-more">{"Explore service"} <svg className="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span>
               </span>
             </a>
@@ -217,7 +217,7 @@ export default function PHome() {
               </span>
               <span className="home-service-copy">
                 <h3>{"Elderly Daily Companion & Errands"}</h3>
-                <p>{"Company and practical help with routine, low-risk errands."}</p>
+                <ul className="home-service-points"><li>{"Company and practical help with routine, low-risk errands."}</li></ul>
                 <span className="home-service-more">{"Explore service"} <svg className="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span>
               </span>
             </a>
@@ -227,7 +227,7 @@ export default function PHome() {
               </span>
               <span className="home-service-copy">
                 <h3>{"Medical Document Digitisation"}</h3>
-                <p>{"Organise reports shared across hospitals, specialists and cities."}</p>
+                <ul className="home-service-points"><li>{"Organise reports shared across hospitals, specialists and cities."}</li></ul>
                 <span className="home-service-more">{"Explore service"} <svg className="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span>
               </span>
             </a>
@@ -237,7 +237,7 @@ export default function PHome() {
               </span>
               <span className="home-service-copy">
                 <h3>{"Follow-up Reminder & Coordination"}</h3>
-                <p>{"Keep appointment, test and report dates organised."}</p>
+                <ul className="home-service-points"><li>{"Keep appointment, test and report dates organised."}</li></ul>
                 <span className="home-service-more">{"Explore service"} <svg className="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span>
               </span>
             </a>
@@ -247,7 +247,7 @@ export default function PHome() {
               </span>
               <span className="home-service-copy">
                 <h3>{"Prescription Refill Coordination"}</h3>
-                <p>{"Coordinate repeat orders against a current valid prescription."}</p>
+                <ul className="home-service-points"><li>{"Coordinate repeat orders against a current valid prescription."}</li></ul>
                 <span className="home-service-more">{"Explore service"} <svg className="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span>
               </span>
             </a>
@@ -257,7 +257,7 @@ export default function PHome() {
               </span>
               <span className="home-service-copy">
                 <h3>{"Home Physiotherapy Booking"}</h3>
-                <p>{"Arrange home physiotherapy recommended by the treating clinician."}</p>
+                <ul className="home-service-points"><li>{"Arrange home physiotherapy recommended by the treating clinician."}</li></ul>
                 <span className="home-service-more">{"Explore service"} <svg className="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span>
               </span>
             </a>
@@ -267,7 +267,7 @@ export default function PHome() {
               </span>
               <span className="home-service-copy">
                 <h3>{"Outstation Patient Travel Assistance"}</h3>
-                <p>{"Plan travel for consultations, procedures and follow-up visits."}</p>
+                <ul className="home-service-points"><li>{"Plan travel for consultations, procedures and follow-up visits."}</li></ul>
                 <span className="home-service-more">{"Explore service"} <svg className="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span>
               </span>
             </a>
@@ -277,7 +277,7 @@ export default function PHome() {
               </span>
               <span className="home-service-copy">
                 <h3>{"Blood Bank Availability Coordination"}</h3>
-                <p>{"Contact authorised blood banks for a hospital-specified component."}</p>
+                <ul className="home-service-points"><li>{"Contact authorised blood banks for a hospital-specified component."}</li></ul>
                 <span className="home-service-more">{"Explore service"} <svg className="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span>
               </span>
             </a>
