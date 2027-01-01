@@ -25,7 +25,7 @@ export default function PHeader() {
             <a href="/contact/">{"Contact"}</a>
             <a className="nav-signin" href="/dashboard/?auth=login">{"Sign in"}</a>
           </nav>
-          <a className="button" href="/dashboard/?next=book">{"Book assistance"}<span aria-hidden="true">↗</span></a>
+          <a className="btn btn-primary" href="/dashboard/?next=book">{"Book assistance"}<span aria-hidden="true">↗</span></a>
         </div>
       </header>
     </>, 'global.head')}
