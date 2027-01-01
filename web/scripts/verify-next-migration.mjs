@@ -104,7 +104,10 @@ for (const file of ['tailwind.src.css','site-design.css','footer-design.css','po
 assert.match(fs.readFileSync(path.join(root, 'components/Workspace.jsx'), 'utf8'), /params\.get\(['"]role['"]\)\s*===\s*['"]helper['"]/, 'Associate registration query parameter must select the helper role');
 
 const header = fs.readFileSync(path.join(root, 'src/site/partials/header.jsx'), 'utf8');
-assert.doesNotMatch(header, /<details|mobile-menu/, 'Public navigation must not use a dropdown menu');
+assert.match(header, /<details className="mobile-nav">/, 'Compact navigation must use a native disclosure control');
+assert.match(header, /<summary aria-label="Open main navigation">/, 'Mobile navigation disclosure needs an accessible name');
+assert.match(header, /<nav className="mobile-nav-panel" aria-label="Mobile navigation">/, 'Mobile navigation needs a labelled navigation landmark');
+assert.match(globalStyles, /\.mobile-nav-panel\s*\{[\s\S]*?position:\s*absolute/s, 'Mobile navigation panel must be positioned within the header');
 for (const href of ['/', '/services/', '/hospital-network/', '/how-it-works/', '/safety/', '/jobs/', '/refer-and-earn/', '/faq/', '/contact/', '/dashboard/?auth=login']) {
   assert.ok(header.includes('href="' + href + '"'), 'Public navigation must retain link: ' + href);
 }
