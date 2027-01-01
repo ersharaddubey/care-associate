@@ -14,7 +14,6 @@ const mobileConfig = JSON.parse(fs.readFileSync(path.resolve(root, '../mobile-ap
 const master = path.resolve(root, '..', 'DESIGN_SYSTEM.md');
 
 assert.ok(fs.existsSync(master), 'Root DESIGN_SYSTEM.md must remain the source of truth');
-assert.match(css, /--ca-font-family:\s*"Inter"/, 'Web body typeface must be Inter');
 assert.match(css, /--font-head:\s*var\(--font-plus-jakarta/, 'Web headings must use Plus Jakarta Sans');
 assert.match(css, /--ca-font-family:\s*var\(--font-inter/, 'Web body text must use Inter');
 assert.match(layout, /Plus_Jakarta_Sans/, 'Plus Jakarta Sans must load through next/font/google in the root layout');
@@ -52,7 +51,6 @@ assert.equal(mobileConfig.expo.plugins.find((entry) => Array.isArray(entry) && e
 assert.equal(pkg.dependencies.gsap, '^3.15.1', 'GSAP runtime dependency is required');
 assert.equal(pkg.dependencies['@gsap/react'], '^2.1.2', 'GSAP React integration dependency is required');
 
-assert.match(css, /family=Plus\+Jakarta\+Sans/, 'Plus Jakarta Sans must be loaded for the homepage hero');
 assert.match(css, /font-family:\s*"Plus Jakarta Sans"/, 'Homepage hero must use Plus Jakarta Sans');
 assert.match(css, /font-family:\s*var\(--font-head\)/, 'Homepage headings must use the shared Plus Jakarta Sans font variable');
 assert.match(css, /color:\s*#0F172A/i, 'Homepage hero headline must use the requested dark ink');
@@ -67,7 +65,7 @@ assert.equal((home.match(/className="home-service-card"/g) || []).length, 15, 'H
 assert.match(css, /\.home-service-grid\s*\{[^}]*grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\)/s, 'Homepage service directory must use three columns on desktop');
 assert.equal((home.match(/className="detail-panel home-image-card p-0"/g) || []).length, 6, 'Homepage image cards must use edge-to-edge zero-padding wrappers');
 assert.equal((home.match(/home-image-card-content p-6/g) || []).length, 6, 'Homepage image card copy must use consistent 24px padding');
-const photoIds = [...home.matchAll(/images\\.unsplash\\.com\\/(photo-[^?"]+)/g)].map((match) => match[1]);
+const photoIds = [...home.matchAll(/images\.unsplash\.com\/(photo-[^?"]+)/g)].map((match) => match[1]);
 assert.equal(new Set(photoIds).size, photoIds.length, 'Homepage photography must not repeat an image');
 
 console.log('Design-system source contract passed (cross-platform palette, typography, GSAP motion and reduced-motion support).');
