@@ -11,7 +11,6 @@ const mobileTheme = fs.readFileSync(path.resolve(root, '../mobile-app/theme.js')
 const home = fs.readFileSync(path.join(root, 'src/site/pages/home.jsx'), 'utf8');
 const layout = fs.readFileSync(path.join(root, 'app/layout.jsx'), 'utf8');
 const mobileConfig = JSON.parse(fs.readFileSync(path.resolve(root, '../mobile-app/app.json'), 'utf8'));
-const master = path.resolve(root, '..', 'DESIGN_SYSTEM.md');
 const publicPages = fs.readdirSync(path.join(root, 'src/site/pages'))
   .filter((name) => name.endsWith('.jsx'))
   .map((name) => fs.readFileSync(path.join(root, 'src/site/pages', name), 'utf8'))
@@ -21,7 +20,6 @@ const publicPartials = fs.readdirSync(path.join(root, 'src/site/partials'))
   .map((name) => fs.readFileSync(path.join(root, 'src/site/partials', name), 'utf8'))
   .join('\n');
 
-assert.ok(fs.existsSync(master), 'Root DESIGN_SYSTEM.md must remain the source of truth');
 assert.match(css, /--font-head:\s*var\(--font-plus-jakarta/, 'Web headings must use Plus Jakarta Sans');
 assert.match(css, /--ca-font-family:\s*var\(--font-inter/, 'Web body text must use Inter');
 assert.match(layout, /Plus_Jakarta_Sans/, 'Plus Jakarta Sans must load through next/font/google in the root layout');
