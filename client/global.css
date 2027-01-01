@@ -3937,3 +3937,63 @@ html body[data-public-shell="true"] main .actions {
 .button:hover:not(:disabled) { background: #384F45; border-color: #384F45; }
 .button:focus-visible { outline: 3px solid rgba(76,104,92,.3); outline-offset: 2px; }
 .button:disabled, .button[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
+
+
+/* Homepage hospital availability — scoped layout correction only. */
+html body[data-public-shell="true"] main #hospitals.hp-sec {
+  padding-block: clamp(42px, 4.5vw, 64px) !important;
+}
+html body[data-public-shell="true"] main #hospitals.hp-sec > .max-w-7xl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+}
+html body[data-public-shell="true"] main #hospitals.hp-sec .section-head {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 0 24px !important;
+  text-align: left !important;
+}
+html body[data-public-shell="true"] main #hospitals.hp-sec .hospital-finder {
+  width: min(100%, 640px);
+  max-width: 640px;
+  padding: 20px;
+  box-sizing: border-box;
+}
+html body[data-public-shell="true"] main #hospitals.hp-sec .city-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+html body[data-public-shell="true"] main #hospitals.hp-sec .hospital-search-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 12px;
+}
+html body[data-public-shell="true"] main #hospitals.hp-sec .hospital-search-row input {
+  flex: 1 1 auto;
+  width: 1%;
+  min-width: 0;
+}
+html body[data-public-shell="true"] main #hospitals.hp-sec #findHospitals {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+html body[data-public-shell="true"] main #hospitals.hp-sec #hospitalResults {
+  margin: 10px 0 0;
+}
+html body[data-public-shell="true"] main #hospitals.hp-sec > .max-w-7xl > p.mt-4 {
+  margin: 14px 0 0 !important;
+}
+@media (max-width: 640px) {
+  html body[data-public-shell="true"] main #hospitals.hp-sec .hospital-search-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html body[data-public-shell="true"] main #hospitals.hp-sec #findHospitals {
+    width: 100%;
+  }
+}
