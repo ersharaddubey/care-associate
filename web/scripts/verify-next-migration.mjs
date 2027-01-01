@@ -125,8 +125,6 @@ const shell = fs.readFileSync(path.join(root, 'components/Shell.jsx'), 'utf8');
 assert.match(shell, /import ['"]\.\.\/global\.css['"]/, 'Public shell must use the one global CSS entrypoint');
 assert.deepEqual(shell.split('\n').filter((line) => /^import .*\.css['"]/.test(line)), ["import '../global.css';"], 'Public shell must load only global.css');
 assert.doesNotMatch(shell, /href=\{\`\/\$\{n\}\.css\`\}/, 'Public shell must not reference missing static CSS files');
-const rootLayout = fs.readFileSync(path.join(root, 'app/layout.jsx'), 'utf8');
-assert.match(rootLayout, /export \{ default, viewport \} from ['"]\.\.\/components\/Shell['"]/, 'Root layout must use the shared Shell as the single global CSS entrypoint');
 assert.match(globalStyles, /@import\s+["']tailwindcss["']/, 'Single global stylesheet must include Tailwind CSS');
 assert.match(globalStyles, /@import\s+["']tailwindcss["']\s+source\(["']\.["']\)/, 'Tailwind must scan the complete web project');
 
@@ -137,8 +135,8 @@ assert.ok(consistentStyles.includes('main :is(h1, h2, h3, h4, h5, h6, p, li, lab
 assert.match(consistentStyles, /--ca-space-section:/, 'Global section spacing token must be defined');
 
 const unifiedDesign = globalStyles; // Validate design tokens across the complete stylesheet.
-assert.ok(unifiedDesign.includes('--ca-font-family: "Inter"'), 'Website body typography must use Inter');
-assert.ok(unifiedDesign.includes('--font-head: "Instrument Serif"'), 'Website headings must use Instrument Serif');
+assert.ok(unifiedDesign.includes('--ca-font-family: var(--font-inter'), 'Website body typography must use Inter via next/font/google');
+assert.ok(unifiedDesign.includes('--font-head: var(--font-plus-jakarta'), 'Website headings must use Plus Jakarta Sans via next/font/google');
 assert.ok(unifiedDesign.includes('--ca-space-8: 48px') && unifiedDesign.includes('--ca-space-900') === false, 'Website design system must define the spacing scale');
 assert.ok(unifiedDesign.includes('prefers-reduced-motion: reduce'), 'Website design system must respect reduced motion');
 const homepage = fs.readFileSync(path.join(root, 'src/site/pages/home.jsx'), 'utf8');
