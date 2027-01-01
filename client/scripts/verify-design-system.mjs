@@ -67,7 +67,7 @@ assert.doesNotMatch(css, /\.thumbnail\b/, 'Bootstrap thumbnail boxes must not be
 assert.doesNotMatch(publicPages, /photo-1584515933487-779824d29309|photo-1576765608535-5f04d1e3f289|blood pressure being checked|stethoscope/i, 'Clinical blood-pressure imagery must be removed from public pages');
 const publicPhotoUrls = [...(publicPages + publicPartials).matchAll(/https:\/\/images\.unsplash\.com\/[^"'\s)]+/g)].map(([url]) => url);
 assert.equal(new Set(publicPhotoUrls).size, publicPhotoUrls.length, 'Public pages must not repeat image URLs');
-assert.match(home, /className="[^"]*\\beditorial-hero\\b[^"]*"/, 'Homepage must use the current editorial hero');
+assert.match(home, /className="[^"]*\beditorial-hero\b[^"]*"/, 'Homepage must use the current editorial hero');
 assert.match(home, /className="editorial-hero-inner"/, 'Editorial hero must use a centered content container');
 assert.match(home, /className="editorial-hero-copy"/, 'Editorial hero must contain its headline and supporting copy');
 assert.match(home, /className="editorial-hero-backdrop"/, 'Editorial hero must include its full-bleed photographic backdrop');
