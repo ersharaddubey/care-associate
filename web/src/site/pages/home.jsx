@@ -131,6 +131,7 @@ export default function PHome() {
             <a className="svc-card" href="/bedside-attendant/">
               <img src={"https://images.unsplash.com/photo-1765896387387-0538bc9f997e?auto=format&fit=crop&q=70&w=900"} alt="Caregiver providing non-medical bedside companionship" loading="lazy" width="900" height="600" />
               <div>
+                <span className="svc-ico"><svg className="icon"><use href="#i-heart" /></svg></span>
                 <h3>{"Bedside Non-Medical Attendant"}</h3>
                 <p>{"Stable patients who need companionship and practical everyday help at the bedside."}</p>
               </div>
@@ -138,6 +139,7 @@ export default function PHome() {
             <a className="svc-card" href="/hospital-to-home-transfer/">
               <img src={"https://images.unsplash.com/photo-1543333995-a78aea2eee50?auto=format&fit=crop&q=70&w=900"} alt="Planned hospital-to-home transfer assistance" loading="lazy" width="900" height="600" />
               <div>
+                <span className="svc-ico"><svg className="icon"><use href="#i-car" /></svg></span>
                 <h3>{"Hospital-to-Home Transfer Assistance"}</h3>
                 <p>{"Patients whose treating team has authorised discharge and whose family needs a planned ride home."}</p>
               </div>
@@ -145,6 +147,7 @@ export default function PHome() {
             <a className="svc-card" href="/post-hospital-home-preparation/">
               <img src={"https://images.unsplash.com/photo-1608979827489-2b855e79debe?auto=format&fit=crop&q=70&w=900"} alt="Home room preparation before hospital discharge" loading="lazy" width="900" height="600" />
               <div>
+                <span className="svc-ico"><svg className="icon"><use href="#i-building" /></svg></span>
                 <h3>{"Post-Hospital Home Preparation"}</h3>
                 <p>{"Families preparing a patient's room and everyday essentials before a planned return home."}</p>
               </div>
@@ -152,6 +155,7 @@ export default function PHome() {
             <a className="svc-card" href="/family-attendant-relief/">
               <img src={"https://images.unsplash.com/photo-1773227059334-38d10a9075f2?auto=format&fit=crop&q=70&w=900"} alt="Family caregiver relief shift support" loading="lazy" width="900" height="600" />
               <div>
+                <span className="svc-ico"><svg className="icon"><use href="#i-users" /></svg></span>
                 <h3>{"Family Attendant Relief Shift"}</h3>
                 <p>{"A family caregiver who needs a scheduled short break while a stable patient receives non-clinical company."}</p>
               </div>
@@ -159,6 +163,7 @@ export default function PHome() {
             <a className="svc-card" href="/patient-meal-tiffin/">
               <img src={"https://images.unsplash.com/photo-1773234005378-ceebf3c877b9?auto=format&fit=crop&q=70&w=900"} alt="Patient meal and tiffin coordination" loading="lazy" width="900" height="600" />
               <div>
+                <span className="svc-ico"><svg className="icon"><use href="#i-drop" /></svg></span>
                 <h3>{"Patient Meal & Tiffin Subscription"}</h3>
                 <p>{"Patients recovering at home and families who need recurring meal delivery coordinated."}</p>
               </div>
@@ -166,6 +171,7 @@ export default function PHome() {
             <a className="svc-card" href="/laundry-essentials-pickup/">
               <img src={"https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&q=70&w=900"} alt="Laundry and essentials pickup service" loading="lazy" width="900" height="600" />
               <div>
+                <span className="svc-ico"><svg className="icon"><use href="#i-clipboard" /></svg></span>
                 <h3>{"Laundry & Essentials Pickup"}</h3>
                 <p>{"Hospital attendants, older adults and recovering patients who need permitted personal items collected or delivered."}</p>
               </div>
@@ -173,6 +179,7 @@ export default function PHome() {
             <a className="svc-card" href="/medical-equipment-rental/">
               <img src={"https://images.unsplash.com/photo-1773227055624-07b515ba87c5?auto=format&fit=crop&q=70&w=900"} alt="Medical equipment rental coordination" loading="lazy" width="900" height="600" />
               <div>
+                <span className="svc-ico"><svg className="icon"><use href="#i-card" /></svg></span>
                 <h3>{"Medical Equipment Rental Coordination"}</h3>
                 <p>{"Families whose treating clinician has specified a home-care or mobility device."}</p>
               </div>
@@ -180,6 +187,7 @@ export default function PHome() {
             <a className="svc-card" href="/home-diagnostic-booking/">
               <img src={"https://images.unsplash.com/photo-1631815590058-860e4f83c1e8?auto=format&fit=crop&q=70&w=900"} alt="Home diagnostic sample collection booking" loading="lazy" width="900" height="600" />
               <div>
+                <span className="svc-ico"><svg className="icon"><use href="#i-check" /></svg></span>
                 <h3>{"Home Diagnostic Booking"}</h3>
                 <p>{"Patients with an existing test requisition who are eligible for home sample collection."}</p>
               </div>
@@ -187,6 +195,7 @@ export default function PHome() {
             <a className="svc-card" href="/elderly-companion-errands/">
               <img src={"https://images.unsplash.com/photo-1762955911431-4c44c7c3f408?auto=format&fit=crop&q=70&w=900"} alt="Elderly companion and routine errands support" loading="lazy" width="900" height="600" />
               <div>
+                <span className="svc-ico"><svg className="icon"><use href="#i-umbrella" /></svg></span>
                 <h3>{"Elderly Daily Companion & Errands"}</h3>
                 <p>{"Older adults who want company and practical help with routine, low-risk errands."}</p>
               </div>
@@ -194,6 +203,7 @@ export default function PHome() {
             <a className="svc-card" href="/medical-document-digitisation/">
               <img src={"https://images.unsplash.com/photo-1706799191377-96a80beaee24?auto=format&fit=crop&q=70&w=900"} alt="Medical document digitisation and organisation" loading="lazy" width="900" height="600" />
               <div>
+                <span className="svc-ico"><svg className="icon"><use href="#i-file" /></svg></span>
                 <h3>{"Medical Document Digitisation"}</h3>
                 <p>{"Patients and caregivers managing reports across multiple hospitals, specialists or cities."}</p>
               </div>
@@ -201,6 +211,7 @@ export default function PHome() {
             <a className="svc-card" href="/follow-up-reminder-coordination/">
               <img src={"https://images.unsplash.com/photo-1584432810601-6c7f27d2362b?auto=format&fit=crop&q=70&w=900"} alt="Follow-up appointment reminder coordination" loading="lazy" width="900" height="600" />
               <div>
+                <span className="svc-ico"><svg className="icon"><use href="#i-clock" /></svg></span>
                 <h3>{"Follow-up Reminder & Coordination"}</h3>
                 <p>{"Patients coordinating several appointment, test and report dates."}</p>
               </div>
@@ -208,6 +219,7 @@ export default function PHome() {
             <a className="svc-card" href="/prescription-refill-coordination/">
               <img src="/assets/slides/medicine-pharmacy.jpg" alt="Prescription refill coordination at a licensed pharmacy" loading="lazy" width="900" height="600" />
               <div>
+                <span className="svc-ico"><svg className="icon"><use href="#i-pill" /></svg></span>
                 <h3>{"Prescription Refill Coordination"}</h3>
                 <p>{"Patients with a current valid prescription who need a repeat order coordinated."}</p>
               </div>
@@ -215,6 +227,7 @@ export default function PHome() {
             <a className="svc-card" href="/home-physiotherapy-booking/">
               <img src={"https://images.unsplash.com/photo-1765896387398-1e1ae8d2eb85?auto=format&fit=crop&q=70&w=900"} alt="Home physiotherapy appointment booking" loading="lazy" width="900" height="600" />
               <div>
+                <span className="svc-ico"><svg className="icon"><use href="#i-heart" /></svg></span>
                 <h3>{"Home Physiotherapy Booking"}</h3>
                 <p>{"Patients whose clinician has recommended home physiotherapy, including post-operative or mobility rehabilitation."}</p>
               </div>
@@ -222,6 +235,7 @@ export default function PHome() {
             <a className="svc-card" href="/outstation-patient-travel/">
               <img src="/assets/slides/hospital-corridor.jpg" alt="Outstation patient travel assistance" loading="lazy" width="900" height="600" />
               <div>
+                <span className="svc-ico"><svg className="icon"><use href="#i-car" /></svg></span>
                 <h3>{"Outstation Patient Travel Assistance"}</h3>
                 <p>{"Patients and relatives travelling to another city for planned consultation, procedure or follow-up."}</p>
               </div>
@@ -229,6 +243,7 @@ export default function PHome() {
             <a className="svc-card" href="/blood-bank-availability/">
               <img src={"https://images.unsplash.com/photo-1725870953863-4ad4db0acfc2?auto=format&fit=crop&q=70&w=900"} alt="Blood bank availability coordination" loading="lazy" width="900" height="600" />
               <div>
+                <span className="svc-ico"><svg className="icon"><use href="#i-drop" /></svg></span>
                 <h3>{"Blood Bank Availability Coordination"}</h3>
                 <p>{"Families directed by a hospital to contact authorised blood banks for a specified component."}</p>
               </div>

@@ -4251,3 +4251,41 @@ html body :is(.hero .btn, .hero .navcta, .hero .head-cta) {
     transform: none !important;
   }
 }
+
+/* ==========================================================================
+   CARE ASSOCIATE — SERVICE CARD ICONS
+   Brings the defined icon set into service cards so the 27-icon sprite is
+   actually used. A small badge sits above each title, accent-tinted,
+   pointer-gated hover lift, reduced-motion respected.
+   ========================================================================== */
+.svc-card .svc-ico {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  background: var(--ca-accent-soft, #E6F0FB);
+  color: var(--ca-accent, #1A66B8);
+  flex: none;
+}
+.svc-card .svc-ico .icon {
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+}
+@media (hover: hover) and (pointer: fine) {
+  .svc-card .svc-ico {
+    transition: transform .3s var(--ca-ease), background .3s var(--ca-ease);
+  }
+  .svc-card:hover .svc-ico {
+    transform: translateY(-2px) scale(1.05);
+    background: var(--ca-accent, #1A66B8);
+    color: #fff;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .svc-card .svc-ico { transition: none !important; transform: none !important; }
+}
