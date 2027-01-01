@@ -62,6 +62,9 @@ assert.match(css, /aspect-ratio:\s*4\s*\/\s*3/, 'Homepage hero photograph must u
 assert.match(home, /home-hero-verification/, 'Homepage hero must include the floating verification card');
 assert.match(home, /home-hero-trust/, 'Homepage hero must surface trust details');
 assert.match(home, /home-hero-photo/, 'Homepage hero must use the dedicated senior-companion photo');
+assert.match(home, /photo-1608979827489-2b855e79debe/, 'Home recovery card must use home-preparation photography');
+assert.match(home, /photo-1765896387387-0538bc9f997e/, 'Family support card must use companion photography');
+assert.match(home, /alt="An older adult sharing a warm, reassuring moment with a companion"/, 'Hero photography must be described as non-clinical companionship');
 assert.doesNotMatch(home + css, /photo-1584515933487-779824d29309|photo-1576765608535-5f04d1e3f289/, 'Legacy blood-pressure imagery must be removed');
 assert.equal((home.match(/className="home-service-card"/g) || []).length, 15, 'Homepage service directory must render all 15 icon cards');
 assert.equal((home.match(/className="home-service-points"/g) || []).length, 15, 'Each icon service card must include a readable bullet point');
