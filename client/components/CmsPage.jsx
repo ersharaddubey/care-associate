@@ -127,7 +127,7 @@ export default function CmsPage({ msg, adminMode, token, onAuthError }) {
       <label className="feature-field">WhatsApp number (country code + number, digits only)<input value={settings.whatsapp ?? '918922096699'} placeholder="918922096699" onChange={(e) => { setSettings({ ...settings, whatsapp: e.target.value }); setDirty(true); }} /></label>
     </section> : (tab === 'slider' && !isGlobal) ? <section className="card listing feature-panel">
       <div className="section-title"><h2>Slider on this page</h2><div className="btn-row cms-actions">
-        {sliders[page] && <button onClick={() => { setSliders((s) => { const n = { ...s }; delete n[page]; return n; }); setDirty(true); }}>Reset to default</button>}
+        {sliders[page] && <button className="button" onClick={() => { setSliders((s) => { const n = { ...s }; delete n[page]; return n; }); setDirty(true); }}>Reset to default</button>}
         <button className="button" disabled={slides.length >= 12} onClick={() => setSlides([...slides, { image: '/assets/slides/queue.svg', title: 'New slide', caption: 'Write a short line here.' }])}>+ Add slide</button></div></div>
       <p>Wide images work best (about 1600 × 560). Remove every slide to hide the slider on this page.</p>
       {!slides.length && <p className="empty">No slides. The slider is hidden on this page.</p>}
@@ -138,7 +138,7 @@ export default function CmsPage({ msg, adminMode, token, onAuthError }) {
           <label className="feature-field">Caption<input value={s.caption} maxLength={400} onChange={(e) => editSlide(i, { caption: e.target.value })} /></label>
           <label className="feature-field">Image (upload, or paste a link)<input type="file" accept="image/jpeg,image/png,image/webp,image/gif" onChange={(e) => upload(i, e.target.files?.[0])} /></label>
           <input className="cms-url" value={s.image} placeholder="/api/uploads/… or https://…" onChange={(e) => editSlide(i, { image: e.target.value })} />
-          <div className="btn-row cms-slide-actions"><button type="button" onClick={() => moveSlide(i, -1)} disabled={i === 0}>↑ Up</button><button type="button" onClick={() => moveSlide(i, 1)} disabled={i === slides.length - 1}>↓ Down</button><button type="button" onClick={() => setSlides(slides.filter((_, k) => k !== i))}>Remove</button></div>
+          <div className="btn-row cms-slide-actions"><button className="button" type="button" onClick={() => moveSlide(i, -1)} disabled={i === 0}>↑ Up</button><button className="button" type="button" onClick={() => moveSlide(i, 1)} disabled={i === slides.length - 1}>↓ Down</button><button className="button" type="button" onClick={() => setSlides(slides.filter((_, k) => k !== i))}>Remove</button></div>
         </div>
       </div>)}
     </section> : <section className="card listing feature-panel">
@@ -150,7 +150,7 @@ export default function CmsPage({ msg, adminMode, token, onAuthError }) {
           <label className="feature-field"><span className="cms-label">{TAGS[f.tag] || 'Text'} <i>{key}</i></span>
             {long ? <textarea rows={Math.min(6, Math.ceil(val.length / 90) + 1)} value={val} onChange={(e) => setField(key, e.target.value, f.text)} /> : <input value={val} onChange={(e) => setField(key, e.target.value, f.text)} />}
           </label>
-          {text[key] !== undefined && <button type="button" className="cms-reset" onClick={() => setField(key, f.text, f.text)}>Reset</button>}
+          {text[key] !== undefined && <button type="button" className="button" onClick={() => setField(key, f.text, f.text)}>Reset</button>}
         </div>;
       })}
       {fields.length > limit && <button className="button" onClick={() => setLimit(limit + 60)}>Show more ({fields.length - limit} left)</button>}
