@@ -26,7 +26,7 @@ export default function PHospitalNetwork() {
             alt="Hospital and patient support network with Care Associate"
             width="900"
             height="675"
-            loading="eager"
+            fetchPriority="high"
           />
         </div>
       </section>

@@ -30,7 +30,7 @@ export default function PAttendantFamilyCoordination() {
             alt="Family members coordinating visitor updates and non-clinical bedside logistics at a hospital"
             width="900"
             height="675"
-            loading="eager"
+            fetchPriority="high"
           />
         </div>
       </section>

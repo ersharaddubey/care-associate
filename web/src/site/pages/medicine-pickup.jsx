@@ -30,7 +30,7 @@ export default function PMedicinePickup() {
             alt="Sealed prescription medicines collected from a licensed pharmacy against a valid prescription"
             width="900"
             height="675"
-            loading="eager"
+            fetchPriority="high"
           />
         </div>
       </section>

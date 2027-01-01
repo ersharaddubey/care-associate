@@ -30,7 +30,7 @@ export default function PMealEssentialsCoordination() {
             alt="Simple permitted meal and essentials arranged for a hospital patient or attendant"
             width="900"
             height="675"
-            loading="eager"
+            fetchPriority="high"
           />
         </div>
       </section>

@@ -30,7 +30,7 @@ export default function PTokenBooking() {
             alt="Hospital token and registration counter where patients obtain queue numbers"
             width="900"
             height="675"
-            loading="eager"
+            fetchPriority="high"
           />
         </div>
       </section>

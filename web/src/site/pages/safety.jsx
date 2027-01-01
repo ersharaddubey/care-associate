@@ -23,7 +23,7 @@ export default function PSafety() {
             alt="Safety and accountability standards for Care Associate"
             width="900"
             height="675"
-            loading="eager"
+            fetchPriority="high"
           />
         </div>
       </section>

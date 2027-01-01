@@ -23,7 +23,7 @@ export default function PHowItWorks() {
             alt="Step-by-step Care Associate booking and handover process"
             width="900"
             height="675"
-            loading="eager"
+            fetchPriority="high"
           />
         </div>
       </section>

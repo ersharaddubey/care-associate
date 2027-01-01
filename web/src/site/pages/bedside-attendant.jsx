@@ -30,7 +30,7 @@ export default function PBedsideAttendant() {
             alt="Caregiver sitting with an elderly patient, providing non-medical companionship at the bedside"
             width="900"
             height="675"
-            loading="eager"
+            fetchPriority="high"
           />
         </div>
       </section>

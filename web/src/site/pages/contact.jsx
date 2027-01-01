@@ -23,7 +23,7 @@ export default function PContact() {
             alt="Contact Care Associate for hospital assistance questions"
             width="900"
             height="675"
-            loading="eager"
+            fetchPriority="high"
           />
         </div>
       </section>

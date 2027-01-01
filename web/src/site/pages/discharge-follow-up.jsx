@@ -30,7 +30,7 @@ export default function PDischargeFollowUp() {
             alt="Family organising discharge papers and follow-up instructions before taking a patient home"
             width="900"
             height="675"
-            loading="eager"
+            fetchPriority="high"
           />
         </div>
       </section>

@@ -30,7 +30,7 @@ export default function PPatientCompanion() {
             alt="Patient accompanied through hospital corridors between departments and service counters"
             width="900"
             height="675"
-            loading="eager"
+            fetchPriority="high"
           />
         </div>
       </section>

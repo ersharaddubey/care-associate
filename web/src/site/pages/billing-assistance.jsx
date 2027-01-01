@@ -30,7 +30,7 @@ export default function PBillingAssistance() {
             alt="Family reviewing hospital bills and payment documents at a billing desk"
             width="900"
             height="675"
-            loading="eager"
+            fetchPriority="high"
           />
         </div>
       </section>

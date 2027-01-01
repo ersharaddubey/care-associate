@@ -30,7 +30,7 @@ export default function PDoctorAppointmentAssistance() {
             alt="Patient and companion at a hospital outpatient clinic waiting area for a scheduled appointment"
             width="900"
             height="675"
-            loading="eager"
+            fetchPriority="high"
           />
         </div>
       </section>

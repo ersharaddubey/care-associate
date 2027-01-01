@@ -30,7 +30,7 @@ export default function PDiagnosticCoordination() {
             alt="Medical laboratory and diagnostic area where patients complete tests ordered by their clinician"
             width="900"
             height="675"
-            loading="eager"
+            fetchPriority="high"
           />
         </div>
       </section>

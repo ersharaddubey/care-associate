@@ -30,7 +30,7 @@ export default function POtherHospitalTask() {
             alt="Administrative coordination for a specific non-clinical hospital errand"
             width="900"
             height="675"
-            loading="eager"
+            fetchPriority="high"
           />
         </div>
       </section>

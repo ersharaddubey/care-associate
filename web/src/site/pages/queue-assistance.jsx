@@ -30,7 +30,7 @@ export default function PQueueAssistance() {
             alt="Hospital waiting area where patients and families manage OPD and diagnostic queues"
             width="900"
             height="675"
-            loading="eager"
+            fetchPriority="high"
           />
         </div>
       </section>

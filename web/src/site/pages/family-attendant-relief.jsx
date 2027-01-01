@@ -30,7 +30,7 @@ export default function PFamilyAttendantRelief() {
             alt="Caregiver providing a short relief shift while a family member rests"
             width="900"
             height="675"
-            loading="eager"
+            fetchPriority="high"
           />
         </div>
       </section>

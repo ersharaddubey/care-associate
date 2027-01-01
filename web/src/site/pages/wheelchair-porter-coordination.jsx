@@ -30,7 +30,7 @@ export default function PWheelchairPorterCoordination() {
             alt="Hospital corridor where wheelchair and porter assistance is coordinated for visitors"
             width="900"
             height="675"
-            loading="eager"
+            fetchPriority="high"
           />
         </div>
       </section>

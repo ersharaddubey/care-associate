@@ -23,7 +23,7 @@ export default function PFaq() {
             alt="Frequently asked questions about Care Associate services"
             width="900"
             height="675"
-            loading="eager"
+            fetchPriority="high"
           />
         </div>
       </section>

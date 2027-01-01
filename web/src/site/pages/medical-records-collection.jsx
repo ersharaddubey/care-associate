@@ -30,7 +30,7 @@ export default function PMedicalRecordsCollection() {
             alt="Organised medical records and patient file documents ready for authorised collection"
             width="900"
             height="675"
-            loading="eager"
+            fetchPriority="high"
           />
         </div>
       </section>

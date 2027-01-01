@@ -23,7 +23,7 @@ export default function PServices() {
             alt="Care Associate service directory for hospital and home assistance"
             width="900"
             height="675"
-            loading="eager"
+            fetchPriority="high"
           />
         </div>
       </section>

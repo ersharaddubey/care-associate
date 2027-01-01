@@ -23,7 +23,7 @@ export default function PAbout() {
             alt="Care Associate helping families with practical hospital coordination"
             width="900"
             height="675"
-            loading="eager"
+            fetchPriority="high"
           />
         </div>
       </section>

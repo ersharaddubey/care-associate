@@ -23,7 +23,7 @@ export default function PForAssociates() {
             alt="Care Associates providing local non-clinical hospital support"
             width="900"
             height="675"
-            loading="eager"
+            fetchPriority="high"
           />
         </div>
       </section>

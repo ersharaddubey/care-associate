@@ -30,7 +30,7 @@ export default function PPharmacyCollection() {
             alt="Hospital pharmacy counter where prescriptions are processed and collected"
             width="900"
             height="675"
-            loading="eager"
+            fetchPriority="high"
           />
         </div>
       </section>

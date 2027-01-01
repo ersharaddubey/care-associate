@@ -30,7 +30,7 @@ export default function POpdRegistration() {
             alt="Hospital OPD registration desk where patients complete outpatient formalities"
             width="900"
             height="675"
-            loading="eager"
+            fetchPriority="high"
           />
         </div>
       </section>

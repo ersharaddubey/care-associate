@@ -30,7 +30,7 @@ export default function PElderlyCompanionErrands() {
             alt="Companion walking outdoors with an elderly person, providing company and practical support"
             width="900"
             height="675"
-            loading="eager"
+            fetchPriority="high"
           />
         </div>
       </section>

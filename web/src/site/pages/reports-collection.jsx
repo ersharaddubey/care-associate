@@ -30,7 +30,7 @@ export default function PReportsCollection() {
             alt="Medical reports and documents ready for authorised collection from a diagnostic centre"
             width="900"
             height="675"
-            loading="eager"
+            fetchPriority="high"
           />
         </div>
       </section>

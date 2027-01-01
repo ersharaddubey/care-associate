@@ -30,7 +30,7 @@ export default function PInsurancePaperwork() {
             alt="Organised insurance and hospital paperwork for cashless or reimbursement claims"
             width="900"
             height="675"
-            loading="eager"
+            fetchPriority="high"
           />
         </div>
       </section>

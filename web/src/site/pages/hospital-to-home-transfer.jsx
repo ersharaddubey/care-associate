@@ -30,7 +30,7 @@ export default function PHospitalToHomeTransfer() {
             alt="Care assistant helping a patient into a vehicle for a planned hospital-to-home transfer"
             width="900"
             height="675"
-            loading="eager"
+            fetchPriority="high"
           />
         </div>
       </section>

@@ -30,7 +30,7 @@ export default function PAdmissionSupport() {
             alt="Hospital reception desk where families complete admission formalities with administrative support"
             width="900"
             height="675"
-            loading="eager"
+            fetchPriority="high"
           />
         </div>
       </section>

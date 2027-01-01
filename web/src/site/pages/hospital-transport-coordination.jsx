@@ -30,7 +30,7 @@ export default function PHospitalTransportCoordination() {
             alt="Planned non-emergency patient transport vehicle for hospital drop or pickup"
             width="900"
             height="675"
-            loading="eager"
+            fetchPriority="high"
           />
         </div>
       </section>

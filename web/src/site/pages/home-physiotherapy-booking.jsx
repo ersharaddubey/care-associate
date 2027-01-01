@@ -30,7 +30,7 @@ export default function PHomePhysiotherapyBooking() {
             alt="Physiotherapist helping a patient with mobility exercises at home"
             width="900"
             height="675"
-            loading="eager"
+            fetchPriority="high"
           />
         </div>
       </section>
