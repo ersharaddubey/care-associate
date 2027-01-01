@@ -1,56 +1,49 @@
 // Single theme file for the whole app (React Native equivalent of one theme.css).
-// Lavender fashion-store palette: purple actions, navy ink, pale lilac canvas with soft blobs.
+// Shared Care Associate palette from the repository root DESIGN_SYSTEM.md.
 import { StyleSheet } from 'react-native';
 
 const C = {
-  // Brand
-  p: '#6F4FD6',          // primary purple (buttons, active states)
-  pDark: '#28224E',      // deep plum (hero panels, toast, titles)
-  accent: '#8B6FE8',     // bright accent
-  lilac: '#BBA6F5',      // light purple on dark surfaces
-  pSoft: '#EFE9FF',      // lavender tint (chips, tags, icon tiles)
-  pLine: '#DDD4FB',
-  // Surfaces
-  bg: '#F7F6FE',         // app canvas
+  p: '#1767A5',
+  pDark: '#18181B',
+  accent: '#124F80',
+  lilac: '#B7CFE2',
+  pSoft: '#E6F0FB',
+  pLine: '#B7CFE2',
+  bg: '#FAF9F6',
   card: '#FFFFFF',
-  ice: '#F2F0FC',        // input / tile fill
-  line: '#E6E1F5',
-  blob: '#E6DEFA',       // background pattern
-  blobDeep: '#D8CCF7',
-  // Text
-  text: '#1A1535',
-  textSoft: '#4A4468',
-  mute: '#6E688C',
-  faint: '#9C96B8',
-  disabled: '#CDC7E0',
-  onDarkMute: '#D5CBF5',
-  lineOnDark: '#4F427F',
-  // Status
-  err: '#D9534F',
+  ice: '#F3F1EC',
+  line: 'rgba(24,24,27,0.08)',
+  text: '#18181B',
+  textSoft: '#52525B',
+  mute: '#52525B',
+  faint: '#71717A',
+  disabled: '#A1A1AA',
+  onDarkMute: '#D4D4D8',
+  lineOnDark: '#52525B',
+  err: '#B42318',
   danger: '#B91C1C',
   dangerDeep: '#991B1B',
   errSoft: '#FEE2E2',
-  ok: '#15803D',
+  ok: '#237A50',
   success: '#16A075',
   okSoft: '#DCFCE7',
-  warn: '#B45309',
-  warnDeep: '#8A5A00',
+  warn: '#D97706',
+  warnDeep: '#92400E',
   warnSoft: '#FEF3C7',
   warnLine: '#F5D99A',
-  orange: '#9A3412',
+  orange: '#B45309',
   orangeSoft: '#FFF1E6',
   orangeLine: '#FED7AA',
-  sale: '#D9532F',
-  amber: '#F5B83D',
+  sale: '#B45309',
+  amber: '#D97706',
   amberSoft: '#FDF1D6',
-  cyanSoft: '#CFFAFE',
-  violetSoft: '#E8E0FD',
-  // Effects
-  shadow: '#28224E',
-  glassWhite: 'rgba(255,255,255,0.75)',
-  glassTint: 'rgba(239,233,255,0.55)',
-  scrim: 'rgba(24,18,50,0.42)',
-  overlay: 'rgba(247,246,254,0.98)',
+  cyanSoft: '#E6F0FB',
+  violetSoft: '#F3F1EC',
+  shadow: '#18181B',
+  glassWhite: 'rgba(255,255,255,0.94)',
+  glassTint: 'rgba(243,241,236,0.72)',
+  scrim: 'rgba(24,24,27,0.42)',
+  overlay: 'rgba(250,249,246,0.98)',
 };
 
 const STATUS_BG = {
@@ -70,7 +63,6 @@ const glass = {
   backgroundColor: C.card,
   borderWidth: 1,
   borderColor: C.line,
-  ...shadow,
 };
 
 const s = StyleSheet.create({
@@ -86,15 +78,8 @@ const s = StyleSheet.create({
     borderBottomRightRadius: 24,
     borderBottomWidth: 1,
     borderColor: C.line,
-    ...shadow,
-    elevation: 3,
+    elevation: 0,
   },
-  // Background pattern: soft lavender blobs behind every screen
-  backdrop: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, overflow: 'hidden' },
-  blobTop: { position: 'absolute', width: 340, height: 340, borderRadius: 170, backgroundColor: C.blob, top: 40, right: -150 },
-  blobTopSmall: { position: 'absolute', width: 130, height: 130, borderRadius: 65, backgroundColor: C.blobDeep, top: 190, right: -45, opacity: 0.6 },
-  blobMiddle: { position: 'absolute', width: 240, height: 240, borderRadius: 120, backgroundColor: C.blob, top: '48%', left: -140, opacity: 0.8 },
-  blobBottom: { position: 'absolute', width: 300, height: 300, borderRadius: 150, backgroundColor: C.blob, bottom: -110, right: -90, opacity: 0.7 },
   menuIcon: { width: 36, height: 36, alignItems: 'center', justifyContent: 'center' },
   menuIconTile: { borderRadius: 12, backgroundColor: C.pSoft },
   menuIconActive: { backgroundColor: C.pLine },
@@ -138,8 +123,7 @@ const s = StyleSheet.create({
   svcGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   svc: {
     width: '47%', minHeight: 104, borderWidth: 1, borderColor: C.line, backgroundColor: C.card,
-    borderRadius: 20, padding: 14, alignItems: 'center', justifyContent: 'center', gap: 8,
-    ...shadow, shadowOpacity: 0.07,
+    borderRadius: 16, padding: 14, alignItems: 'center', justifyContent: 'center', gap: 8,
   },
   svcOn: { backgroundColor: C.pSoft, borderColor: C.p, borderWidth: 1.5 },
   serviceLabel: { color: C.text, textAlign: 'center', fontSize: 12, lineHeight: 17, fontWeight: '700' },
@@ -166,9 +150,8 @@ const s = StyleSheet.create({
   // Bottom navigation: white bar, rounded top, blue active icon + label
   bottomNav: {
     flexDirection: 'row', backgroundColor: C.card, borderTopWidth: 1, borderTopColor: C.line,
-    paddingTop: 10, paddingBottom: 4, paddingHorizontal: 10, borderTopLeftRadius: 24,
-    borderTopRightRadius: 24, elevation: 12, shadowColor: C.p, shadowOpacity: 0.1,
-    shadowRadius: 16, shadowOffset: { width: 0, height: -4 },
+    paddingTop: 10, paddingBottom: 4, paddingHorizontal: 10, borderTopLeftRadius: 20,
+    borderTopRightRadius: 20, elevation: 0,
   },
   bottomNavItem: { flex: 1, minHeight: 56, alignItems: 'center', justifyContent: 'center', position: 'relative', borderRadius: 16 },
   bottomNavIcon: { color: C.mute, fontSize: 20, fontWeight: '700' },
@@ -212,8 +195,6 @@ const s = StyleSheet.create({
     width: '48%', flexGrow: 0, flexShrink: 0, minWidth: 0, minHeight: 112, marginHorizontal: 0, marginBottom: 12,
     paddingHorizontal: 8, paddingVertical: 13, alignItems: 'center', justifyContent: 'center',
     borderRadius: 16, backgroundColor: C.card, borderWidth: 1, borderColor: C.line,
-    shadowColor: C.shadow, shadowOpacity: 0.055, shadowRadius: 9,
-    shadowOffset: { width: 0, height: 3 }, elevation: 2,
   },
   drawerMenuItemActive: {
     backgroundColor: C.pSoft, borderColor: C.accent, borderWidth: 1.5,

@@ -92,7 +92,10 @@ assert.match(globalStyles, /\.sitehead--redesigned \.topnav\s*\{[^}]*display:gri
 assert.match(globalStyles, /grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/, 'Tablet navigation must use a five-column grid');
 assert.match(globalStyles, /grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/, 'Mobile navigation must use a two-column grid');
 assert.doesNotMatch(globalStyles, /mobile-menu/, 'Dropdown navigation CSS must be removed');
-assert.match(fs.readFileSync(path.join(root, 'app/layout.jsx'), 'utf8'), /export \{ default, viewport \} from ['"]\.\.\/components\/Shell['"]/, 'Root layout must provide the shared document shell and global stylesheet');
+const rootLayout = fs.readFileSync(path.join(root, 'app/layout.jsx'), 'utf8');
+assert.match(rootLayout, /from ['"]\.\.\/components\/Shell['"]/, 'Root layout must import the shared document shell');
+assert.match(rootLayout, /<Shell\b[\s\S]*\{children\}[\s\S]*<\/Shell>/, 'Root layout must wrap all routes in the shared document shell');
+assert.match(rootLayout, /export \{ viewport \}/, 'Root layout must preserve the shared viewport export');
 assert.doesNotMatch(fs.readFileSync(path.join(root, 'app/(app)/layout.jsx'), 'utf8'), /\.css['"]/, 'Nested workspace layout must not load a duplicate global stylesheet');
 assert.doesNotMatch(fs.readFileSync(path.join(root, 'components/Workspace.jsx'), 'utf8'), /\.css['"]/, 'Workspace components must not import separate stylesheets');
 for (const selector of ['.ca-workspace', '.ca-sidebar', '.ca-main', '.ca-grid', '.ca-form', '.ca-auth-card', '.sitehead', '.sitefoot']) {
@@ -122,8 +125,6 @@ const shell = fs.readFileSync(path.join(root, 'components/Shell.jsx'), 'utf8');
 assert.match(shell, /import ['"]\.\.\/global\.css['"]/, 'Public shell must use the one global CSS entrypoint');
 assert.deepEqual(shell.split('\n').filter((line) => /^import .*\.css['"]/.test(line)), ["import '../global.css';"], 'Public shell must load only global.css');
 assert.doesNotMatch(shell, /href=\{\`\/\$\{n\}\.css\`\}/, 'Public shell must not reference missing static CSS files');
-const rootLayout = fs.readFileSync(path.join(root, 'app/layout.jsx'), 'utf8');
-assert.match(rootLayout, /export \{ default, viewport \} from ['"]\.\.\/components\/Shell['"]/, 'Root layout must use the shared Shell as the single global CSS entrypoint');
 assert.match(globalStyles, /@import\s+["']tailwindcss["']/, 'Single global stylesheet must include Tailwind CSS');
 assert.match(globalStyles, /@import\s+["']tailwindcss["']\s+source\(["']\.["']\)/, 'Tailwind must scan the complete web project');
 
@@ -134,13 +135,17 @@ assert.ok(consistentStyles.includes('main :is(h1, h2, h3, h4, h5, h6, p, li, lab
 assert.match(consistentStyles, /--ca-space-section:/, 'Global section spacing token must be defined');
 
 const unifiedDesign = globalStyles; // Validate design tokens across the complete stylesheet.
-assert.ok(unifiedDesign.includes('--ca-font-family: "Manrope"'), 'Website design system must use the approved single Manrope typeface');
+assert.ok(unifiedDesign.includes('--ca-font-family: var(--font-inter'), 'Website body typography must use Inter via next/font/google');
+assert.ok(unifiedDesign.includes('--font-head: var(--font-plus-jakarta'), 'Website headings must use Plus Jakarta Sans via next/font/google');
 assert.ok(unifiedDesign.includes('--ca-space-8: 48px') && unifiedDesign.includes('--ca-space-900') === false, 'Website design system must define the spacing scale');
 assert.ok(unifiedDesign.includes('prefers-reduced-motion: reduce'), 'Website design system must respect reduced motion');
 const homepage = fs.readFileSync(path.join(root, 'src/site/pages/home.jsx'), 'utf8');
 assert.ok(homepage.includes('data-word-reveal') && homepage.includes('data-reveal-word'), 'Homepage must include the accessible tagline reveal section');
 const siteBehaviour = fs.readFileSync(path.join(root, 'lib/site-behaviour.js'), 'utf8');
-assert.ok(siteBehaviour.includes('IntersectionObserver') && siteBehaviour.includes('is-visible'), 'Tagline words must reveal with IntersectionObserver');
+const motionLayer = fs.readFileSync(path.join(root, 'components/MotionLayer.jsx'), 'utf8');
+assert.ok(motionLayer.includes('useGSAP('), 'Public page reveals must use the shared GSAP hook');
+assert.match(motionLayer, /ScrollTrigger/, 'Public page reveals must use GSAP ScrollTrigger');
+assert.doesNotMatch(siteBehaviour, /IntersectionObserver/, 'Legacy observer-based page reveals must stay removed');
 
 const nextConfig = fs.readFileSync(path.join(root, 'next.config.mjs'), 'utf8');
 assert.doesNotMatch(nextConfig, /VITE_API_URL/, 'Next.js web config must not retain Vite environment compatibility');

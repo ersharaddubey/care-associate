@@ -303,17 +303,7 @@ function Logo({ size = 64 }) {
   );
 }
 
-// ---------- Background pattern ----------
-function Backdrop() {
-  return (
-    <View pointerEvents="none" style={s.backdrop}>
-      <View style={s.blobTop} />
-      <View style={s.blobTopSmall} />
-      <View style={s.blobMiddle} />
-      <View style={s.blobBottom} />
-    </View>
-  );
-}
+// The app canvas stays quiet and content-led; decorative blobs are intentionally omitted.
 
 // ---------- Small UI parts ----------
 function Btn({ title, onPress, kind, disabled, small, style }) {
@@ -1103,7 +1093,7 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
       <Input placeholder="Address / City" value={f.city} onChangeText={set('city')} />
       {!!cityAvailNote && <Text style={[s.muted, { marginBottom: 8 }]}>{cityAvailNote}</Text>}
       {!!price && (
-        <View style={{ backgroundColor: '#EDE9FE', borderRadius: 10, padding: 10, marginBottom: 8 }}>
+        <View style={{ backgroundColor: '#E6F0FB', borderRadius: 10, padding: 10, marginBottom: 8 }}>
           <Text style={{ fontWeight: '700', color: C.p }}>Live estimate: ₹{Number(price.totalWithAddons ?? price.total ?? 0)}</Text>
           <Text style={s.muted}>Updates as you change hours / time. Final charge after visit if hours change with consent.</Text>
         </View>
@@ -2662,13 +2652,12 @@ function Root() {
 
   const toastEl = toast && <View style={[s.toast, dyn.toastTop(insets.top + 70), toast.bad && s.rootBox]}><Text style={s.calendarOnText}>{toast.m}</Text></View>;
 
-  if (!ready) return <View style={[s.screen, s.rootView]}><Backdrop /><Logo size={90} /><ActivityIndicator style={s.editProfileView} size="large" color={C.p} /></View>;
+  if (!ready) return <View style={[s.screen, s.rootView]}><Logo size={90} /><ActivityIndicator style={s.editProfileView} size="large" color={C.p} /></View>;
 
   if (showOnboarding) {
     return (
       <SafeAreaProvider>
         <View style={[s.screen, { paddingTop: 24 }]}>
-          <Backdrop />
           <Onboarding onDone={async () => {
             try { await AsyncStorage.setItem('ca_onboarded', '1'); } catch (e) {}
             setShowOnboarding(false);
@@ -2705,7 +2694,6 @@ function Root() {
     return (
       <View style={[s.screen, s.rootBox2]}>
         <StatusBar style="dark" />
-        <Backdrop />
         <KeyboardAvoidingView style={s.authScrollView} behavior="padding">
           <Auth key={auth.mode} initialMode={auth.mode} reason={auth.reason} notify={notify} onLogin={onLogin}
             onClose={() => { clearWebAuthRoute(); setAuth(null); setPendingBook(false); }} />
@@ -2719,7 +2707,6 @@ function Root() {
     <View style={s.screen}>
       <StatusBar style="dark" />
       <ServerHealthBanner down={serverDown} />
-      <Backdrop />
       <View style={[s.header, dyn.headerInset(insets.top + 10)]}>
         <View style={s.headerTop}>
           <View style={s.headerBrand}>
