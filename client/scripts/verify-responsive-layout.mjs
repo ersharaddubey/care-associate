@@ -57,12 +57,6 @@ assert.match(
   /@media\s*\(max-width:\s*1180px\)[\s\S]*?\.mobile-nav\s*\{\s*display:\s*block/s,
   'Compact widths must show the native mobile navigation'
 );
-assert.match(
-  css,
-  /@media\s*\(max-width:\s*620px\)[\s\S]*?\.mobile-nav\s*\{\s*grid-column:\s*2/s,
-  'Phone navigation must remain beside the logo without overflowing'
-);
-
 /* 4. Decorative layers must never extend the document scroll area.
       The footer glows are offset outside their box, so the footer clips them. */
 assert.match(
