@@ -9,7 +9,7 @@ import { useGSAP } from '@gsap/react';
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const CARD_SELECTOR = [
-  '.detail-panel', '.svc-card', '.service-card', '.feature-card', '.feature-group',
+  '.detail-panel', '.svc-card', '.service-card', '.home-service-card', '.feature-card', '.feature-group',
   '.contact-card', '.price-card', '.step-card', '.process-step', '.trust-item',
   '.faq-item', '.hospital-finder', '.tile', '.ca-card', '.ca-panel',
   '.ca-section-card', '.ca-auth-card', '.ca-stat-card', '.ca-dashboard-card', '.info-card'
@@ -34,21 +34,26 @@ export default function MotionLayer({ children }) {
 
         const reveal = (target, from, to, scrollTrigger) => {
           const nodes = gsap.utils.toArray(target).filter((node) => (
-            node instanceof Element && !node.closest('[hidden], [aria-hidden="true"]')
+            node instanceof Element && !pending.has(node) && !node.closest('[hidden], [aria-hidden="true"]')
           ));
           if (!nodes.length) return;
           nodes.forEach((node) => { node.setAttribute('data-motion-reveal', 'true'); pending.add(node); });
-          const tween = {
-            ...to,
-            onComplete: () => nodes.forEach((node) => { node.removeAttribute('data-motion-reveal'); pending.delete(node); })
-          };
-          if (scrollTrigger) tween.scrollTrigger = scrollTrigger;
+          const finish = () => nodes.forEach((node) => {
+            gsap.set(node, { clearProps: 'all' });
+            node.removeAttribute('data-motion-reveal');
+            pending.delete(node);
+          });
+          const tween = { ...to, clearProps: 'all', onComplete: finish, onInterrupt: finish };
+          if (scrollTrigger) {
+            tween.scrollTrigger = scrollTrigger;
+            tween.immediateRender = false;
+          }
           gsap.fromTo(nodes, { autoAlpha: 0, ...from }, tween);
         };
 
         const hero = root.querySelector('main .hero');
         const heroCopy = root.querySelector('.hero-copy') || hero?.querySelector('.wrap > :first-child');
-        const heroVisual = root.querySelector('.visit-card, .ca-auto-hero-visual') || hero?.querySelector('.wrap > img, .wrap > :last-child img');
+        const heroVisual = root.querySelector('.home-hero-media, .visit-card, .ca-auto-hero-visual') || hero?.querySelector('.wrap > img, .wrap > :last-child img');
         if (heroCopy) reveal(heroCopy, { y: conditions.mobile ? 12 : 18 }, {
           autoAlpha: 1, y: 0, duration: 0.58, ease: 'power3.out', clearProps: 'transform,opacity,visibility'
         });
@@ -57,7 +62,8 @@ export default function MotionLayer({ children }) {
           clearProps: 'transform,opacity,visibility'
         });
 
-        root.querySelectorAll('main > section, main section, main .section, .ca-workspace').forEach((section) => {
+        const sections = new Set(root.querySelectorAll('main > section, main section, main .section, .ca-workspace'));
+        sections.forEach((section) => {
           const heading = section.querySelector('.section-head, [data-motion-heading]');
           if (heading) reveal(heading, { y: 14 }, {
             autoAlpha: 1, y: 0, duration: 0.48, ease: 'power3.out', clearProps: 'transform,opacity,visibility'
