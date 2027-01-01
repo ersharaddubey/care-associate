@@ -142,7 +142,7 @@ const homepage = fs.readFileSync(path.join(root, 'src/site/pages/home.jsx'), 'ut
 assert.ok(homepage.includes('data-word-reveal') && homepage.includes('data-reveal-word'), 'Homepage must include the accessible tagline reveal section');
 const siteBehaviour = fs.readFileSync(path.join(root, 'lib/site-behaviour.js'), 'utf8');
 const motionLayer = fs.readFileSync(path.join(root, 'components/MotionLayer.jsx'), 'utf8');
-assert.match(motionLayer, /useGSAP\\(/, 'Public page reveals must use the shared GSAP hook');
+assert.match(motionLayer, /useGSAP\(//, 'Public page reveals must use the shared GSAP hook');
 assert.match(motionLayer, /ScrollTrigger/, 'Public page reveals must use GSAP ScrollTrigger');
 assert.doesNotMatch(siteBehaviour, /IntersectionObserver/, 'Legacy observer-based page reveals must stay removed');
 
