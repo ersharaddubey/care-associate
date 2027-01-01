@@ -4211,6 +4211,10 @@ html body main .home-image-card > .panel-img {
 /* Use-case cards form a balanced two-column editorial spread. */
 .home-story-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 
+@media (max-width: 1023px) {
+  .home-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .home-hero-copy, .home-hero-media { grid-column: 1; }
+}
 @media (max-width: 980px) {
   .home-hero-grid { gap: 28px; }
   .home-hero-copy { grid-column: span 6; }
