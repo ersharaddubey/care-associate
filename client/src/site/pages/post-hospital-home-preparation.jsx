@@ -18,10 +18,10 @@ export default function PPostHospitalHomePreparation() {
               {"Families preparing a patient's room and everyday essentials before a planned return home."}
             </p>
             <div className="actions">
-              <a className="button" href={"/dashboard/?next=book&service=home-setup"}>
+              <a className="btn btn-primary" href={"/dashboard/?next=book&service=home-setup"}>
                 {"Request this service"}
               </a>
-              <a className="button" href="/contact/">
+              <a className="btn btn-primary" href="/contact/">
                 {"Ask our team"}
               </a>
             </div>
@@ -167,10 +167,10 @@ export default function PPostHospitalHomePreparation() {
             </p>
           </article>
           <div className="actions">
-            <a className="button" href={"/dashboard/?next=book&service=home-setup"}>
+            <a className="btn btn-primary" href={"/dashboard/?next=book&service=home-setup"}>
               {"Request Post-Hospital Home Preparation"}
             </a>
-            <a className="button" href="/services/">
+            <a className="btn btn-primary" href="/services/">
               {"Compare services"}
             </a>
           </div>
