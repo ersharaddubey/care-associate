@@ -4209,8 +4209,8 @@ main :where(.grid2,.grid3,.home-service-grid,.home-media-grid,.home-story-grid) 
 .sitefoot a:hover { color: #FFFFFF; }
 .ca-workspace {
   min-height: 100vh;
-  background: #F8FAFC;
-  color: #0F172A;
+  background: #FAF9F6;
+  color: #18181B;
   font-family: var(--ca-font-family);
 }
 .ca-workspace .ca-sidebar {
