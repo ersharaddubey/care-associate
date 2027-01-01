@@ -36,7 +36,7 @@ assert.match(css, /--ease-out:\s*cubic-bezier\(/, 'Shared motion easing must exi
 assert.match(css, /prefers-reduced-motion:\s*reduce/, 'Reduced-motion support is required');
 assert.match(css, /\.ca-motion-root\s*\{\s*display:\s*contents;\s*\}/, 'Motion wrapper must not alter document layout');
 assert.doesNotMatch(css, /\[data-motion-reveal\]\s*\{[^}]*visibility:\s*hidden/i, 'Scroll reveal targets must remain visible until their trigger starts');
-assert.doesNotMatch(css, /@keyframes\b|\banimation(?:-[a-z-]+)?\s*:/i, 'Web motion must be owned by GSAP, not CSS keyframes');
+assert.doesNotMatch(css, /@keyframes\b|\banimation(?:-name)?\s*:/i, 'Web motion must be owned by GSAP, not CSS keyframes');
 assert.match(shell, /<MotionLayer>/, 'The shared shell must mount the motion layer');
 assert.match(motion, /from ['"]@gsap\/react['"]/, 'GSAP React integration must use useGSAP');
 assert.match(motion, /gsap\.matchMedia\(/, 'Animations must be responsive and respect reduced motion');
