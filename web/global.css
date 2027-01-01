@@ -3899,39 +3899,6 @@ html body :is(.hero .btn, .hero .navcta, .hero .head-cta) {
    cue, the care-journey phases). Motion is pointer-gated: on touch, a tap
    never leaves a card stuck in its hover state (Animate UI audit finding).
    ========================================================================== */
-.lottie-anim {
-  display: block;
-  max-width: 100%;
-}
-.lottie-anim--tab {
-  width: 100%;
-  max-width: 460px;
-  height: auto;
-  margin: 0 auto 28px;
-}
-.lottie-anim--pagination {
-  width: 100%;
-  max-width: 520px;
-  height: auto;
-  margin: 0 auto 28px;
-}
-.lottie-anim--fab {
-  height: 150px;
-  width: auto;
-  max-width: 100%;
-  margin: 0 auto 18px;
-}
-.lottie-anim--fav {
-  width: 56px;
-  height: 56px;
-  flex: none;
-}
-.lottie-stack {
-  display: grid;
-  justify-items: center;
-  gap: 14px;
-}
-
 /* Hover motion belongs to pointers that can actually hover. On touch, a tap
    must not leave a card or button stuck in its hover state. */
 @media (hover: none), (pointer: coarse) {
