@@ -4111,7 +4111,7 @@ html body[data-public-shell="true"] main :is(.detail-panel, .svc-card, .tile, .f
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   background: var(--ca-surface);
-  box-shadow: var(--shadow-sm);
+  box-shadow: none;
 }
 html body[data-public-shell="true"] main :is(.detail-panel, .tile, .feature-card, .price-card, .contact-card) {
   padding: clamp(16px, 2vw, 24px);
@@ -4141,10 +4141,10 @@ html body[data-public-shell="true"] main :is(.detail-panel, .tile, .feature-card
 
 html body[data-public-shell="true"] .sitefoot .ft-col {
   min-width: 0;
-  padding: clamp(14px, 1.8vw, 22px);
-  border: 1px solid rgba(255,255,255,.12);
-  border-radius: var(--radius-md);
-  background: rgba(255,255,255,.035);
+  padding: 0 clamp(8px, 1vw, 14px) 0 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
 }
 html body[data-public-shell="true"] .sitefoot .ft-col > b {
   margin-top: 0;
@@ -4198,7 +4198,7 @@ html body[data-public-shell="true"] .sitefoot .ft-col > b {
   }
   html body[data-public-shell="true"] .sitehead--redesigned .mobile-nav { grid-column: 2; grid-row: 1; }
   html body[data-public-shell="true"] .sitehead--redesigned .head-cta { display: none; }
-  html body[data-public-shell="true"] .sitefoot .ft-col { padding: 14px; }
+  html body[data-public-shell="true"] .sitefoot .ft-col { padding: 0 10px 0 0; }
   html body[data-public-shell="true"] main :is(.detail-panel, .tile, .feature-card, .price-card, .contact-card) { padding: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
