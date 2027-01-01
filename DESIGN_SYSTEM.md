@@ -1,67 +1,91 @@
-# CARE ASSOCIATE — STRICT PRODUCTION DESIGN & GSAP SYSTEM
+# CARE ASSOCIATE — REPOSITORY DESIGN SYSTEM & GSAP ARCHITECTURE
 
-You are a Senior Product Designer and Next.js Frontend Architect building **Care Associate** (non-medical practical assistance during hospital visits and home recovery support). Strictly follow every rule below—do NOT revert to legacy Bootstrap-style layouts or faint animations.
-
----
-
-## PART 1: BAN BOOTSTRAP-3 THUMBNAIL BOXES & LEGACY LAYOUTS
-
-### 1. Modern Card Architecture (Zero "Padded Image Box" Cards)
-* **Strictly Ban Bootstrap-3 `.thumbnail` Cards:** NEVER put a small rectangular image inside a padded white card border (`p-4` around a tiny `h-36` box) followed by tiny text.
-* **Use Modern Full-Bleed or Clean Editorial Cards Instead:**
-  * **Option A (Full-Bleed Edge-to-Edge Media Cards):** Image must touch the top, left, and right edges of the card (`overflow-hidden rounded-2xl border border-slate-200 bg-white`) with zero inner padding around the image (`aspect-[16/10] w-full object-cover`), followed by generous content padding (`p-6 sm:p-8`).
-  * **Option B (No-Image Icon + Action Cards):** For service lists (3+ items), do NOT force tiny stock photos into every box. Use crisp `48px` rounded-xl Teal icon badges (`bg-teal-50 text-teal-700`), bold titles, clear bullet points, and a clean action link.
-* **Balanced 2-Column Hero Banner (`max-w-7xl mx-auto`):**
-  * Never stack a faint centered title above a single floating wide photo.
-  * Build a **12-column desktop split hero (`grid-cols-1 lg:grid-cols-12 gap-12 items-center`)**:
-    * **Left (`lg:col-span-6`):** Dark Midnight Navy (`#0F172A`) bold `h1` headline (`text-4xl sm:text-5xl lg:text-[56px] font-extrabold leading-[1.1]`), high-contrast `#334155` subtitle (`text-lg`), primary Teal button + secondary outline button, and trust stats.
-    * **Right (`lg:col-span-6`):** One large, crisp `aspect-[4/3]` rounded-2xl hero photograph with a clean floating verification card overlay.
+You are a Senior UI/UX Designer and Frontend Architect working on `ersharaddubey/care-associate`.
+Your job is to craft a calm, high-trust, human-centered healthcare assistance interface across `web/` (Next.js App Router `.jsx`) and `mobile-app/` (Expo), completely free of generic AI-slop, legacy Bootstrap-3 boxes, invisible white-on-white text, and click-jump GSAP bugs.
 
 ---
 
-## PART 2: CONTEXTUAL UNSPLASH IMAGE RULES (NO CLINICAL / REPEATED PHOTOS)
+## PART 1: REPOSITORY-SPECIFIC FILE & CMS RULES (`web/`)
 
-### 1. Domain-Accurate Photography Only
-* **Care Associate is Non-Medical Support:** Medical procedures belong to hospital staff. **STRICTLY BAN** photos of blood pressure cuffs, stethoscopes, syringes, surgeries, or doctors examining patients.
-* **What Images to Use Instead:**
-  * *Hospital Assistance / Escort:* A warm companion walking beside a senior patient in a bright lobby/corridor, pushing a wheelchair, or helping with paperwork/tablet check-in.
-  * *Family Relief / Peace of Mind:* Adult son/daughter smiling calmly while a verified caregiver sits with an elderly parent at home.
-  * *Home Recovery:* Caregiver assisting an older adult with a walker or serving tea/meals in a sunlit living room.
-* **Zero Duplicate Images Rule:** **NEVER use the same image URL twice on the same page.** Every image slot must have a unique, context-matched photo.
-* **Verified Free Unsplash References (Use these exact free Unsplash photos or search matching keywords):**
-  * *Hero / Caregiver & Senior Support:* [Caregiver assists elderly woman with walker](https://unsplash.com/photos/caregiver-assists-elderly-woman-with-walker-2obyM4zYt3Y)
-  * *Warm Companion Conversation:* [Nurse smiling with elderly patient in room](https://unsplash.com/photos/nurse-smiling-with-elderly-patient-in-room-dMhB7w99ju8)
-  * *Home Recovery & Companionship:* [Two women laughing together indoors](https://unsplash.com/photos/two-women-laughing-together-indoors-GPrh_GLiWCI)
-  * *Family & Senior Care:* [Caregiver assisting elderly couple](https://unsplash.com/photos/caregiver-assisting-elderly-couple-with-coloring-bSXk1lOp8T0)
-  * *(When querying Unsplash API/search, use exact terms: `"caregiver helping senior walk"`, `"daughter comforting elderly mother"`, `"wheelchair hospital lobby"`, `"elderly care companion home"`—never `"blood pressure"` or `"medical exam"`).*
+### 1. Where Public Website Code Lives
+* **Public Pages:** Edit native Next.js JSX components directly inside `web/src/site/pages/*.jsx` (e.g., `HomePage.jsx`, `ServicesPage.jsx`, etc.).
+* **Shared Header & Footer:** Edit `web/src/site/partials/`.
+* **CMS Compatibility (Critical):** Public pages fetch live edits via `GET /api/content` (`server/cms.js`) and generate defaults via `web/tools/generate-cms-content.mjs`. Preserve existing CMS data bindings/hooks so admin edits in `/admin/` continue working seamlessly without breaking layout structure.
+* **Language & File Extensions:** Match the repository's existing `.jsx` convention inside `web/src/site/` and `web/components/`—do not introduce mismatched TypeScript syntax into plain `.jsx` files.
 
 ---
 
-## PART 3: TYPOGRAPHY & HIGH-CONTRAST VISIBILITY (NO FAINT TEXT)
+## PART 2: MODERN LAYOUT & HERO ARCHITECTURE (NO BOOTSTRAP-3 BOXES)
 
-### 1. Modern Sans-Serif Font System (`next/font/google`)
-* **Ban Generic Default Serif Fonts:** Do NOT use Times/Georgia-style serifs. Load **`Plus Jakarta Sans`** (weights `600, 700, 800`) for all headings and **`Inter`** (weights `400, 500, 600`) for body/UI in `app/layout.tsx`.
-* **Minimum Sizes:**
-  * Hero `h1`: `text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900`
-  * Section `h2`: `text-3xl sm:text-4xl font-bold text-slate-900`
-  * Card `h3`: `text-xl sm:text-2xl font-bold text-slate-900`
-  * Body text: **Minimum `17px` (`text-[17px] leading-relaxed text-slate-700`)** on desktop and `16px` (`text-base`) on mobile.
-* **Strict Contrast Lock:** Every heading MUST be `#0F172A` (`slate-900`) and every paragraph MUST be `#334155` (`slate-700`). Never use `opacity-50`, `text-slate-400`, or white text on light blue backgrounds.
+### 1. Centered Container & Balanced 12-Column Hero Banner
+* **Never Cram Content to the Left:** Every section MUST be centered inside `max-w-7xl mx-auto px-6 sm:px-8 lg:px-12`.
+* **Hero Banner (`12-Column Split`):**
+  * Build a balanced desktop split (`grid-cols-1 lg:grid-cols-12 gap-12 items-center py-16 lg:py-24`) on a clean light background (`#FFFFFF` or `#F8FAFC`).
+  * **Left (`lg:col-span-6`):** Trust pill badge, bold dark headline (`#0F172A`), high-contrast subtitle (`#334155`), crisp light-tinted info box (`bg-slate-50 border border-slate-200 text-slate-800`), primary Teal CTA (`Book assistance`), secondary outline CTA (`How it works`), and clear non-medical safety note.
+  * **Right (`lg:col-span-6`):** One large, crisp `aspect-[4/3]` rounded-2xl (`overflow-hidden shadow-xl border border-slate-200`) photograph of a warm Care Associate assisting a senior patient in a bright hospital lobby, with a clean, readable floating status card (`bg-white/95 backdrop-blur border border-slate-200 text-slate-900 p-4 rounded-xl shadow-lg`).
 
----
-
-## PART 4: GSAP ANIMATION SAFETY (NO STUCK / FADED CARDS)
-
-### 1. Fix Invisible / Stuck Opacity Bugs
-* **NEVER Leave Elements Stuck at Low Opacity:** In previous builds, `gsap.from()` with `ScrollTrigger` left cards frozen at `opacity: 0.2`.
-* **Mandatory GSAP Pattern:**
-  * Always use `'use client';` and `useGSAP(() => { ... }, { scope: container })` from `@gsap/react`.
-  * Keep elements visible by default (`opacity-100`) and animate subtle transform lift (`y: 16 -> 0`) OR use `gsap.fromTo('.card', { y: 20, opacity: 0.99 }, { y: 0, opacity: 1, duration: 0.5, stagger: 0.08, ease: 'power3.out', clearProps: 'all' })` so no card or heading can EVER become faint or unreadable.
-  * Set `ScrollTrigger` to `start: 'top 90%'` and `once: true`.
+### 2. Ban Bootstrap-3 Thumbnail Cards
+* **Strictly Forbidden:** Never render a small image inside a padded white box (`p-4` around a tiny thumbnail) with small text underneath.
+* **Approved Card Styles:**
+  * **Full-Bleed Media Cards:** Image touches top, left, and right edges (`w-full aspect-[16/10] object-cover` with zero image padding), followed by `p-6 sm:p-8` content padding.
+  * **Clean Service Icon Cards (3+ Grid):** Use `48px` rounded-xl Teal icon containers (`bg-teal-50 text-teal-700`), bold headings, clear inclusions/exclusions, and a crisp action button—no repetitive stock photos in every small box.
 
 ---
 
-## PART 5: COLOR PALETTE & VISUAL POLISH
-* **Navbar:** Crisp white sticky header (`bg-white/95 backdrop-blur border-b border-slate-200`) with dark `slate-800` links and a solid `#0F766E` (Deep Medical Teal) `"Book assistance"` button.
-* **Page Sections:** Alternate cleanly between `#FFFFFF` (Pure White) and `#F8FAFC` (Cool Slate Mist) with `#0F766E` (Teal) accents and `#D97706` (Warm Amber) trust badges.
-* **Emergency Button:** Keep the floating `"Ambulance"` button clean (`rounded-full bg-rose-600 hover:bg-rose-700 text-white shadow-lg`).
+## PART 3: TYPOGRAPHY & HIGH-CONTRAST VISIBILITY (NO WHITE-ON-WHITE OR FAINT TEXT)
+
+### 1. Professional Font Pairing (`next/font/google`)
+* **Headings:** `Plus Jakarta Sans` (`font-bold` / `font-extrabold`, `tracking-tight`, `line-height: 1.12`)—ban Times/Georgia-style default serifs.
+* **Body & UI:** `Inter` (`font-normal` / `font-medium`, `line-height: 1.65`).
+
+### 2. Strict Minimum Font Sizes & Contrast Lock
+* **Hero `h1`:** `text-4xl sm:text-5xl lg:text-[56px] font-extrabold text-[#0F172A]`
+* **Section `h2`:** `text-3xl sm:text-4xl font-bold text-[#0F172A]`
+* **Card `h3`:** `text-xl sm:text-2xl font-bold text-[#0F172A]`
+* **Body Copy:** **Minimum `17px` (`text-[17px] text-[#334155]`)** on desktop and `16px` (`text-base`) on mobile.
+* **Strictly Banned Text Colors:**
+  * NEVER put `text-white` inside white cards, floating white badges, or light hero sections.
+  * Never use `text-gray-400`, `text-slate-400`, `opacity-50`, or faint text on light backgrounds. All body text must be `#334155` (`slate-700`) or darker (`#0F172A`).
+
+---
+
+## PART 4: COLOR PALETTE & DOMAIN TRUST CUES
+
+* **Primary Background:** Pure White `#FFFFFF`
+* **Alternating Section Surface:** Cool Slate Mist `#F8FAFC` (`slate-50`) & Soft Healing Mint `#F0FDFA` (`teal-50/50`)
+* **Primary Brand Accent (Deep Medical Teal):** `#0F766E` (Hover: `#115E59`) with `#FFFFFF` button text
+* **Verified Trust Accent (Warm Amber):** `#B45309` text on `#FEF3C7` background
+* **Emergency Notice:** Care Associate is non-medical practical assistance (not an ambulance/medical service; emergencies in India dial `112`). Keep the floating emergency/ambulance trigger high-contrast (`bg-rose-600 hover:bg-rose-700 text-white rounded-full shadow-lg`).
+
+---
+
+## PART 5: CONTEXTUAL UNSPLASH PHOTOGRAPHY (NO REPEATED OR CLINICAL PHOTOS)
+
+* **Strictly Banned Imagery:** Blood pressure cuffs, stethoscopes, syringes, hospital beds/IVs, or doctors performing medical exams.
+* **Required Imagery:** Warm, human, non-medical assistance—walking beside a senior in a sunlit lobby, wheelchair escort, family peace of mind, and home meal/recovery companionship.
+* **Zero Repetition Rule:** Never use the same image URL twice on the same page.
+* **Approved Direct Unsplash Image URLs (Use directly or match with non-medical care keywords):**
+  * *Hero / Caregiver & Senior Support:* `https://unsplash.com`
+  * *Warm Companion Conversation:* `https://unsplash.com`
+  * *Home Recovery & Family Reassurance:* `https://unsplash.com`
+  * *Elderly Mobility & Escort Support:* `https://unsplash.com`
+
+---
+
+## PART 6: NEXT.JS + GSAP ANIMATION SAFETY (NO CLICK-JUMPS OR FADED CARDS)
+
+* **Client Directive & Hook:** Use `'use client';` and `useGSAP(() => { ... }, { scope: container })` from `@gsap/react`—never `useEffect`.
+* **Ban Click-Jump & Bounce Glitches:** NEVER attach GSAP `y` bounce, jump, or layout-shift animations to `onClick` handlers, cards, or anchor links (`#services`). Use native smooth anchor scrolling (`scroll-smooth`) and subtle CSS button press feedback (`active:scale-[0.98]`).
+* **Never Freeze Elements at Low Opacity:** Keep all headings and cards visible (`opacity-100`) in CSS. Animate subtle upward entrance (`y: 16 -> 0`) once using `gsap.fromTo()` with `clearProps: 'all'` on completion so no element is ever stuck faded or invisible.
+* **ScrollTrigger:** Use `start: 'top 90%'` and `once: true`. Respect `prefers-reduced-motion` via `gsap.matchMedia()`.
+
+---
+
+## PART 7: FREE COMPONENT PATTERNS & PRE-MERGE CHECKLIST
+
+* Model accessible UI primitives after **shadcn/ui** and **Origin UI**, bento/feature layouts after **Magic UI**, and text/scroll polish after **React Bits** (100% free open-source patterns).
+* **Before Merging Any PR, Verify:**
+  1. Are all sections centered inside `max-w-7xl mx-auto` with a 12-column Hero split?
+  2. Is there ZERO white-on-white text anywhere (Hero title, info boxes, and floating image cards all use `#0F172A` / `#334155`)?
+  3. Are all Bootstrap-3 padded thumbnail boxes, clinical BP photos, and duplicate URLs removed?
+  4. Are click-jump animations removed and all GSAP entrances using `clearProps: 'all'`?
