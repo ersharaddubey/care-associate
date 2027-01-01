@@ -104,20 +104,20 @@ export default function CmsPage({ msg, adminMode, token, onAuthError }) {
   return <>
     <section className="card listing cms-bar">
       <div>{adminMode ? <h1 className="cms-title">Admin panel</h1> : <h2>Website content</h2>}<p>Pick a page, change its text or slider, then press <b>Save changes</b>.</p></div>
-      <div className="btn-row">
-        <a className="secondary" href={pageUrl(page)} target="_blank" rel="noreferrer">View page</a>
-        <button className="primary" disabled={!dirty || busy} onClick={save}>{busy ? 'Saving…' : dirty ? 'Save changes' : 'All saved'}</button>
+      <div className="button-row">
+        <a className="button" href={pageUrl(page)} target="_blank" rel="noreferrer">View page</a>
+        <button className="button" disabled={!dirty || busy} onClick={save}>{busy ? 'Saving…' : dirty ? 'Save changes' : 'All saved'}</button>
       </div>
     </section>
 
     <div className="chips cms-pages" role="tablist" aria-label="Pages">
-      {defaults.pages.map((p) => <button key={p.id} role="tab" aria-selected={page === p.id} className={page === p.id ? 'on' : ''} onClick={() => { setPage(p.id); setLimit(40); setQuery(''); if (p.id === 'global') setTab('text'); }}>{p.name}</button>)}
-      <button role="tab" aria-selected={isSettings} className={isSettings ? 'on' : ''} onClick={() => setPage('__settings')}>Contact details</button>
+      {defaults.pages.map((p) => <button key={p.id} role="tab" aria-selected={page === p.id} className="button" onClick={() => { setPage(p.id); setLimit(40); setQuery(''); if (p.id === 'global') setTab('text'); }}>{p.name}</button>)}
+      <button role="tab" aria-selected={isSettings} className="button" onClick={() => setPage('__settings')}>Contact details</button>
     </div>
 
     {!isGlobal && !isSettings && <div className="roles cms-tabs" role="tablist">
-      <button role="tab" className={tab === 'text' ? 'chosen' : ''} onClick={() => setTab('text')}>Page text</button>
-      <button role="tab" className={tab === 'slider' ? 'chosen' : ''} onClick={() => setTab('slider')}>Slider images ({slides.length})</button>
+      <button role="tab" className="button" onClick={() => setTab('text')}>Page text</button>
+      <button role="tab" className="button" onClick={() => setTab('slider')}>Slider images ({slides.length})</button>
     </div>}
 
     {isSettings ? <section className="card listing feature-panel">
@@ -126,9 +126,9 @@ export default function CmsPage({ msg, adminMode, token, onAuthError }) {
       <label className="feature-field">Phone number (shown and dialled)<input value={settings.phone ?? '+91 89220 96699'} placeholder="+91 89220 96699" onChange={(e) => { setSettings({ ...settings, phone: e.target.value }); setDirty(true); }} /></label>
       <label className="feature-field">WhatsApp number (country code + number, digits only)<input value={settings.whatsapp ?? '918922096699'} placeholder="918922096699" onChange={(e) => { setSettings({ ...settings, whatsapp: e.target.value }); setDirty(true); }} /></label>
     </section> : (tab === 'slider' && !isGlobal) ? <section className="card listing feature-panel">
-      <div className="section-title"><h2>Slider on this page</h2><div className="btn-row cms-actions">
-        {sliders[page] && <button onClick={() => { setSliders((s) => { const n = { ...s }; delete n[page]; return n; }); setDirty(true); }}>Reset to default</button>}
-        <button className="primary" disabled={slides.length >= 12} onClick={() => setSlides([...slides, { image: '/assets/slides/queue.svg', title: 'New slide', caption: 'Write a short line here.' }])}>+ Add slide</button></div></div>
+      <div className="section-title"><h2>Slider on this page</h2><div className="button-row cms-actions">
+        {sliders[page] && <button className="button" onClick={() => { setSliders((s) => { const n = { ...s }; delete n[page]; return n; }); setDirty(true); }}>Reset to default</button>}
+        <button className="button" disabled={slides.length >= 12} onClick={() => setSlides([...slides, { image: '/assets/slides/queue.svg', title: 'New slide', caption: 'Write a short line here.' }])}>+ Add slide</button></div></div>
       <p>Wide images work best (about 1600 × 560). Remove every slide to hide the slider on this page.</p>
       {!slides.length && <p className="empty">No slides. The slider is hidden on this page.</p>}
       {slides.map((s, i) => <div className="cms-slide" key={i}>
@@ -138,7 +138,7 @@ export default function CmsPage({ msg, adminMode, token, onAuthError }) {
           <label className="feature-field">Caption<input value={s.caption} maxLength={400} onChange={(e) => editSlide(i, { caption: e.target.value })} /></label>
           <label className="feature-field">Image (upload, or paste a link)<input type="file" accept="image/jpeg,image/png,image/webp,image/gif" onChange={(e) => upload(i, e.target.files?.[0])} /></label>
           <input className="cms-url" value={s.image} placeholder="/api/uploads/… or https://…" onChange={(e) => editSlide(i, { image: e.target.value })} />
-          <div className="btn-row cms-slide-actions"><button type="button" onClick={() => moveSlide(i, -1)} disabled={i === 0}>↑ Up</button><button type="button" onClick={() => moveSlide(i, 1)} disabled={i === slides.length - 1}>↓ Down</button><button type="button" onClick={() => setSlides(slides.filter((_, k) => k !== i))}>Remove</button></div>
+          <div className="button-row cms-slide-actions"><button className="button" type="button" onClick={() => moveSlide(i, -1)} disabled={i === 0}>↑ Up</button><button className="button" type="button" onClick={() => moveSlide(i, 1)} disabled={i === slides.length - 1}>↓ Down</button><button className="button" type="button" onClick={() => setSlides(slides.filter((_, k) => k !== i))}>Remove</button></div>
         </div>
       </div>)}
     </section> : <section className="card listing feature-panel">
@@ -150,10 +150,10 @@ export default function CmsPage({ msg, adminMode, token, onAuthError }) {
           <label className="feature-field"><span className="cms-label">{TAGS[f.tag] || 'Text'} <i>{key}</i></span>
             {long ? <textarea rows={Math.min(6, Math.ceil(val.length / 90) + 1)} value={val} onChange={(e) => setField(key, e.target.value, f.text)} /> : <input value={val} onChange={(e) => setField(key, e.target.value, f.text)} />}
           </label>
-          {text[key] !== undefined && <button type="button" className="cms-reset" onClick={() => setField(key, f.text, f.text)}>Reset</button>}
+          {text[key] !== undefined && <button type="button" className="button" onClick={() => setField(key, f.text, f.text)}>Reset</button>}
         </div>;
       })}
-      {fields.length > limit && <button className="secondary" onClick={() => setLimit(limit + 60)}>Show more ({fields.length - limit} left)</button>}
+      {fields.length > limit && <button className="button" onClick={() => setLimit(limit + 60)}>Show more ({fields.length - limit} left)</button>}
     </section>}
   </>;
 }

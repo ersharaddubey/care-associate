@@ -13,10 +13,10 @@ export default function PDoctorAppointmentAssistance() {
               Practical help navigating OPD registration, tokens and clinic counters for an appointment the patient or family already holds.
             </p>
             <div className="actions">
-              <a className="btn" href="/dashboard/?next=book&service=doctor-appt">
+              <a className="button" href="/dashboard/?next=book&service=doctor-appt">
                 Request this service
               </a>
-              <a className="btn secondary" href="/contact/">
+              <a className="button" href="/contact/">
                 Ask our team
               </a>
             </div>
@@ -127,10 +127,10 @@ export default function PDoctorAppointmentAssistance() {
             </p>
           </article>
           <div className="actions">
-            <a className="btn" href="/dashboard/?next=book&service=doctor-appt">
+            <a className="button" href="/dashboard/?next=book&service=doctor-appt">
               Request Doctor Appointment Assistance
             </a>
-            <a className="btn secondary" href="/services/">
+            <a className="button" href="/services/">
               Compare all services
             </a>
           </div>

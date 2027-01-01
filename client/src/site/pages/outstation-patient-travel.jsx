@@ -18,10 +18,10 @@ export default function POutstationPatientTravel() {
               {"Patients and relatives travelling to another city for planned consultation, procedure or follow-up."}
             </p>
             <div className="actions">
-              <a className="btn" href={"/dashboard/?next=book&service=travel"}>
+              <a className="button" href={"/dashboard/?next=book&service=travel"}>
                 {"Request this service"}
               </a>
-              <a className="btn secondary" href="/contact/">
+              <a className="button" href="/contact/">
                 {"Ask our team"}
               </a>
             </div>
@@ -164,10 +164,10 @@ export default function POutstationPatientTravel() {
             </p>
           </article>
           <div className="actions">
-            <a className="btn" href={"/dashboard/?next=book&service=travel"}>
+            <a className="button" href={"/dashboard/?next=book&service=travel"}>
               {"Request Outstation Patient Travel Assistance"}
             </a>
-            <a className="btn secondary" href="/services/">
+            <a className="button" href="/services/">
               {"Compare services"}
             </a>
           </div>

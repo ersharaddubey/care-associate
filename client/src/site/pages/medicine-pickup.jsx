@@ -13,10 +13,10 @@ export default function PMedicinePickup() {
               For patients who have a valid prescription and need help collecting medicines from a licensed pharmacy.
             </p>
             <div className="actions">
-              <a className="btn" href="/dashboard/?next=book&service=medicine">
+              <a className="button" href="/dashboard/?next=book&service=medicine">
                 Request this service
               </a>
-              <a className="btn secondary" href="/contact/">
+              <a className="button" href="/contact/">
                 Ask our team
               </a>
             </div>
@@ -121,10 +121,10 @@ export default function PMedicinePickup() {
             </p>
           </article>
           <div className="actions">
-            <a className="btn" href="/dashboard/?next=book&service=medicine">
+            <a className="button" href="/dashboard/?next=book&service=medicine">
               Request Prescription Medicine Pickup
             </a>
-            <a className="btn secondary" href="/services/">
+            <a className="button" href="/services/">
               Compare all services
             </a>
           </div>

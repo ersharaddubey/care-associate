@@ -13,8 +13,8 @@ export default function PSafety() {
               Care Associate is built around non-clinical scope, hospital rules, patient privacy and honest communication — not medical claims or guaranteed outcomes.
             </p>
             <div className="actions">
-              <a className="btn" href="/dashboard/?next=book">Request assistance</a>
-              <a className="btn secondary" href="/contact/">Contact us</a>
+              <a className="button" href="/dashboard/?next=book">Request assistance</a>
+              <a className="button" href="/contact/">Contact us</a>
             </div>
           </div>
           <img
@@ -69,8 +69,8 @@ export default function PSafety() {
             <h2>Questions about safety?</h2>
           </div>
           <div className="actions">
-            <a className="btn secondary" href="/faq/">FAQ</a>
-            <a className="btn secondary" href="/contact/">Contact</a>
+            <a className="button" href="/faq/">FAQ</a>
+            <a className="button" href="/contact/">Contact</a>
           </div>
         </div>
       </section>
