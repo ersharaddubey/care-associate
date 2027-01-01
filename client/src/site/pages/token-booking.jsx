@@ -13,10 +13,10 @@ export default function PTokenBooking() {
               For patients who need help with token or registration-counter logistics at the hospital.
             </p>
             <div className="actions">
-              <a className="button" href="/dashboard/?next=book&service=token">
+              <a className="btn btn-primary" href="/dashboard/?next=book&service=token">
                 Request this service
               </a>
-              <a className="button" href="/contact/">
+              <a className="btn btn-primary" href="/contact/">
                 Ask our team
               </a>
             </div>
@@ -121,10 +121,10 @@ export default function PTokenBooking() {
             </p>
           </article>
           <div className="actions">
-            <a className="button" href="/dashboard/?next=book&service=token">
+            <a className="btn btn-primary" href="/dashboard/?next=book&service=token">
               Request Hospital Token Booking
             </a>
-            <a className="button" href="/services/">
+            <a className="btn btn-primary" href="/services/">
               Compare all services
             </a>
           </div>
