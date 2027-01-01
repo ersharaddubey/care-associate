@@ -110,7 +110,7 @@ for (const icon of ['home', 'food', 'transport', 'health', 'doctor', 'blood', 'a
 
 /* 8. Keyboard focus, form zoom prevention and workspace overflow handling. */
 assert.match(css, /:where\(a,button,input,select,textarea,summary,\[role="button"\]\):focus-visible/);
-assert.match(css, /outline:\s*3px solid #0F766E/);
+assert.match(css, /outline:\s*3px solid #4C685C/);
 assert.match(css, /\.ca-workspace :where\(button,input,select,textarea\)\s*\{[^}]*min-height:\s*44px/s);
 assert.match(css, /\.ca-workspace \.admin-table-wrap\s*\{[^}]*overflow-x:\s*auto/s);
 assert.match(css, /@media \(max-width: 620px\)\s*\{[^}]*\.ca-workspace :where\(input,select,textarea\)\s*\{[^}]*font-size:\s*16px/s);
