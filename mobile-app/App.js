@@ -306,7 +306,7 @@ function Logo({ size = 64 }) {
 // The app canvas stays quiet and content-led; decorative blobs are intentionally omitted.
 
 // ---------- Small UI parts ----------
-function Btn({ title, onPress, kind, disabled, small, style }) {
+function Btn({ title, onPress, disabled, style }) {
   return (
     <TouchableOpacity disabled={disabled} onPress={onPress} activeOpacity={0.8}
       style={[s.button, disabled && s.buttonDisabled, style]}>
@@ -330,7 +330,7 @@ function SupportCard({ title = 'Need help?' }) {
       <Text style={s.muted}>Call or message our support team on WhatsApp:</Text>
       {SUPPORT_PHONES.map((phone) => <View key={phone} style={s.supportCardView}>
         <Btn title={`Call ${phone}`} onPress={() => call(phone)} />
-        <Btn kind="alt" title={`WhatsApp ${phone}`} onPress={() => whatsapp(phone)} />
+        <Btn title={`WhatsApp ${phone}`} onPress={() => whatsapp(phone)} />
       </View>)}
     </View>
   );
@@ -352,9 +352,9 @@ function Calendar({ value, onChange, marked = [], leave = [], allowPast = false 
   return (
     <View>
       <View style={s.calHead}>
-        <Btn small kind="alt" title="‹" disabled={!allowPast && m <= minM} onPress={() => shift(-1)} />
+        <Btn title="‹" disabled={!allowPast && m <= minM} onPress={() => shift(-1)} />
         <Text style={s.calendarText}>{MONTHS[m.getMonth()]} {m.getFullYear()}</Text>
-        <Btn small kind="alt" title="›" disabled={m >= maxM} onPress={() => shift(1)} />
+        <Btn title="›" disabled={m >= maxM} onPress={() => shift(1)} />
       </View>
       <View style={s.calGrid}>
         {['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].map((w) => <Text key={w} style={s.wd}>{w}</Text>)}
@@ -633,7 +633,7 @@ function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
                   <Input placeholder="you@example.com or mobile number" autoCapitalize="none" autoCorrect={false} value={f.loginId} onChangeText={set('loginId')}/>
                   <Text style={s.authText13}>PASSWORD</Text>
                   <Input placeholder="Your password" secureTextEntry={!showPassword} autoCapitalize="none" autoCorrect={false} value={f.password} onChangeText={set('password')}/>
-                  <Btn kind="alt" small title={showPassword?'Hide password':'Show password'} onPress={()=>setShowPassword(v=>!v)}/>
+                  <Btn title={showPassword?'Hide password':'Show password'} onPress={()=>setShowPassword(v=>!v)}/>
                 </>
               )}
             </>}
@@ -647,14 +647,14 @@ function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
               <Text style={s.authText13}>PASSWORD</Text>
               <Input placeholder="Create a password (8+ characters)" secureTextEntry={!showPassword} autoCapitalize="none" autoCorrect={false} value={f.password} onChangeText={set('password')}/>
               <Input placeholder="Confirm password" secureTextEntry={!showPassword} autoCapitalize="none" autoCorrect={false} value={f.confirmPassword} onChangeText={set('confirmPassword')}/>
-              <Btn kind="alt" small title={showPassword?'Hide password':'Show password'} onPress={()=>setShowPassword(v=>!v)}/>
+              <Btn title={showPassword?'Hide password':'Show password'} onPress={()=>setShowPassword(v=>!v)}/>
               {otpSent&&<><Text style={s.authText14}>EMAIL VERIFICATION CODE</Text><Input placeholder="Enter 6-digit code" keyboardType="number-pad" maxLength={6} value={otp} onChangeText={setOtp}/></>}
               {isAssoc&&<>
                 <Text style={s.sec}>Hospitals you cover</Text><Text style={s.muted}>Add every hospital where you can provide assistance. Patients will see hospitals covered by verified Care Associates in the selected city.</Text>
-                {hospitalCoverage.map((item,index)=><View key={index} style={s.authBox5}><Text style={s.authText15}>Hospital {index+1}</Text><Input placeholder="Hospital name" value={item.hospital} onChangeText={value=>setHospitalCoverage(old=>old.map((h,i)=>i===index?{...h,hospital:value}:h))}/><Input placeholder="City" value={item.city} onChangeText={value=>setHospitalCoverage(old=>old.map((h,i)=>i===index?{...h,city:value}:h))}/>{hospitalCoverage.length>1&&<Btn kind="alt" title="Remove hospital" onPress={()=>setHospitalCoverage(old=>old.filter((_,i)=>i!==index))}/>}</View>)}
-                <Btn kind="alt" title="+ Add another hospital" onPress={()=>setHospitalCoverage(old=>[...old,{hospital:'',city:''}])}/>
+                {hospitalCoverage.map((item,index)=><View key={index} style={s.authBox5}><Text style={s.authText15}>Hospital {index+1}</Text><Input placeholder="Hospital name" value={item.hospital} onChangeText={value=>setHospitalCoverage(old=>old.map((h,i)=>i===index?{...h,hospital:value}:h))}/><Input placeholder="City" value={item.city} onChangeText={value=>setHospitalCoverage(old=>old.map((h,i)=>i===index?{...h,city:value}:h))}/>{hospitalCoverage.length>1&&<Btn title="Remove hospital" onPress={()=>setHospitalCoverage(old=>old.filter((_,i)=>i!==index))}/>}</View>)}
+                <Btn title="+ Add another hospital" onPress={()=>setHospitalCoverage(old=>[...old,{hospital:'',city:''}])}/>
                 <Text style={s.sec}>Payment details</Text><Input placeholder="UPI ID (for example name@bank)" autoCapitalize="none" autoCorrect={false} value={f.upiId} onChangeText={set('upiId')}/>
-                <Text style={s.sec}>Identity verification</Text><Text style={s.muted}>Upload at least one: masked Aadhaar (only the last 4 digits visible) or PAN card. Your photo is optional.</Text>{photo&&<Image source={{uri:photo.uri}} style={s.preview} resizeMode="contain"/>}<Btn kind={photo?'alt':'primary'} title={photo?'Change Aadhaar':'Upload masked Aadhaar'} onPress={()=>choose(setPhoto)}/><Btn kind={pan?'alt':'primary'} title={pan?'Change PAN card':'Upload PAN card'} onPress={()=>choose(setPan)}/><Btn kind="alt" title={selfie?'Change your photo':'Upload your photo'} onPress={()=>choose(setSelfie)}/>
+                <Text style={s.sec}>Identity verification</Text><Text style={s.muted}>Upload at least one: masked Aadhaar (only the last 4 digits visible) or PAN card. Your photo is optional.</Text>{photo&&<Image source={{uri:photo.uri}} style={s.preview} resizeMode="contain"/>}<Btn title={photo?'Change Aadhaar':'Upload masked Aadhaar'} onPress={()=>choose(setPhoto)}/><Btn title={pan?'Change PAN card':'Upload PAN card'} onPress={()=>choose(setPan)}/><Btn title={selfie?'Change your photo':'Upload your photo'} onPress={()=>choose(setSelfie)}/>
               </>}
             </>}
             {mode==='reset'&&<>
@@ -665,14 +665,14 @@ function Auth({ onLogin, notify, initialMode = 'login', reason, onClose }) {
                 <Text style={s.authText13}>NEW PASSWORD</Text>
                 <Input placeholder="New password (8+ characters)" secureTextEntry={!showPassword} autoCapitalize="none" autoCorrect={false} value={f.password} onChangeText={set('password')}/>
                 <Input placeholder="Confirm new password" secureTextEntry={!showPassword} autoCapitalize="none" autoCorrect={false} value={f.confirmPassword} onChangeText={set('confirmPassword')}/>
-                <Btn kind="alt" small title={showPassword?'Hide password':'Show password'} onPress={()=>setShowPassword(v=>!v)}/>
+                <Btn title={showPassword?'Hide password':'Show password'} onPress={()=>setShowPassword(v=>!v)}/>
               </>}
             </>}
           </>
           <View style={s.authView4}>
             <Btn title={busy?'Please wait...':mode==='login'?(loginViaOtp?(otpSent?'Verify & sign in':('Send email code')):'Sign in'):mode==='reset'?(resetVerified?'Update password':otpSent?'Verify email code':'Send password reset code'):(otpSent?'Verify & create account':('Send verification code'))} disabled={busy} onPress={submit}/>
-            {mode==='login'&&<Btn kind="alt" title="Forgot password?" onPress={()=>switchMode('reset')}/>}
-            <Btn kind="alt" title={otpSent&&mode!=='login'?'Use a different email':mode==='login'?'New here? Create an account':mode==='reset'?'Back to sign in':'Already registered? Sign in'} onPress={otpSent&&mode!=='login'?()=>{setOtpSent(false);setOtp('');setResetVerified(false);setResetToken('');}:()=>switchMode(mode==='login'?'register':'login')}/>
+            {mode==='login'&&<Btn title="Forgot password?" onPress={()=>switchMode('reset')}/>}
+            <Btn title={otpSent&&mode!=='login'?'Use a different email':mode==='login'?'New here? Create an account':mode==='reset'?'Back to sign in':'Already registered? Sign in'} onPress={otpSent&&mode!=='login'?()=>{setOtpSent(false);setOtp('');setResetVerified(false);setResetToken('');}:()=>switchMode(mode==='login'?'register':'login')}/>
           </View>
           <View style={s.authView5}><TouchableOpacity accessibilityRole="button" onPress={onClose} style={s.authTouchView}><Text style={s.authText16}>← Continue browsing as guest</Text></TouchableOpacity><Text style={s.authText17}>Keep your account details secure. Care Associate provides non-medical assistance only.</Text></View>
         </View>
@@ -734,13 +734,13 @@ function DocumentVault({ notify }) {
   return <View>
     <View style={[s.card,s.documentVaultBox]}><Text style={s.h2}>Private document vault</Text><Text style={s.muted}>Upload JPG or PNG files up to 5 MB.</Text></View>
     <View style={s.card}><Text style={s.h3}>Add a document</Text><Input placeholder="Document title" value={title} onChangeText={setTitle}/><Input placeholder="Expiry date (YYYY-MM-DD, optional)" value={expiryDate} onChangeText={setExpiryDate}/>
-      <View style={s.documentVaultRow}>{['medical_report','prescription','insurance','identity','certificate','other'].map(v=><Btn key={v} small kind={category===v?'primary':'alt'} title={v.replace('_',' ')} onPress={()=>setCategory(v)}/>)}</View>
+      <View style={s.documentVaultRow}>{['medical_report','prescription','insurance','identity','certificate','other'].map(v=><Btn key={v} title={v.replace('_',' ')} onPress={()=>setCategory(v)}/>)}</View>
       <Btn title={busy?'Uploading…':'Choose photo and upload'} disabled={busy} onPress={upload}/>
     </View>
     <Text style={s.h3}>Saved documents ({items.length})</Text>
-    {items.map(d=><TouchableOpacity key={d.id} style={s.card} onPress={()=>setSelected(d)}><Text style={s.supportCardText}>{d.title}</Text><Text style={s.muted}>{d.category.replace('_',' ')} • {(d.sizeBytes/1024).toFixed(0)} KB • {fmt(d.createdAt)}{d.expiryAt?' • Expires '+new Date(d.expiryAt).toLocaleDateString():''}</Text>{d.reviewStatus!=='not_required'&&<Text style={s.muted}>Review: {d.reviewStatus}{d.reviewNote?' • '+d.reviewNote:''}</Text>}<Text style={s.documentVaultText}>View private image ›</Text><Btn small kind="danger" title="Delete" onPress={()=>remove(d.id)}/></TouchableOpacity>)}
+    {items.map(d=><TouchableOpacity key={d.id} style={s.card} onPress={()=>setSelected(d)}><Text style={s.supportCardText}>{d.title}</Text><Text style={s.muted}>{d.category.replace('_',' ')} • {(d.sizeBytes/1024).toFixed(0)} KB • {fmt(d.createdAt)}{d.expiryAt?' • Expires '+new Date(d.expiryAt).toLocaleDateString():''}</Text>{d.reviewStatus!=='not_required'&&<Text style={s.muted}>Review: {d.reviewStatus}{d.reviewNote?' • '+d.reviewNote:''}</Text>}<Text style={s.documentVaultText}>View private image ›</Text><Btn title="Delete" onPress={()=>remove(d.id)}/></TouchableOpacity>)}
     {!items.length&&<Text style={s.muted}>No documents uploaded yet.</Text>}
-    {selected&&<View style={s.card}><Btn kind="alt" title="Close preview" onPress={()=>setSelected(null)}/><Text style={s.h3}>{selected.title}</Text><Image source={{uri:API_URL+'/api/documents/'+selected.id+'/file',headers:{Authorization:'Bearer '+TOKEN}}} resizeMode="contain" style={s.documentVaultImageView}/></View>}
+    {selected&&<View style={s.card}><Btn title="Close preview" onPress={()=>setSelected(null)}/><Text style={s.h3}>{selected.title}</Text><Image source={{uri:API_URL+'/api/documents/'+selected.id+'/file',headers:{Authorization:'Bearer '+TOKEN}}} resizeMode="contain" style={s.documentVaultImageView}/></View>}
   </View>;
 }
 
@@ -763,7 +763,7 @@ function SupportCentre({ notify }) {
     catch(e){notify(e.message,true);}finally{setBusy(false);}
   };
   if(selected)return <View>
-    <Btn kind="alt" small title="‹ All support tickets" onPress={()=>setSelected(null)}/>
+    <Btn title="‹ All support tickets" onPress={()=>setSelected(null)}/>
     <View style={s.card}><Text style={s.h2}>{selected.subject}</Text><Text style={s.muted}>Ticket #{String(selected._id).slice(-8)} • {selected.status.replace('_',' ')}</Text>
       {(selected.messages||[]).map(m=><View key={m._id} style={s.supportCentreView}><Text style={s.supportCardText}>{m.senderRole==='admin'?'Care Associate Support':m.senderRole==='helper'?'You • Care Associate':'You'}</Text><Text>{m.body}</Text><Text style={s.muted}>{fmt(m.createdAt)}</Text></View>)}
       {['resolved','closed'].includes(selected.status)?<Text style={s.muted}>This ticket is closed. Create a new ticket if you need more help.</Text>:<><Input placeholder="Write a reply" value={reply} onChangeText={setReply}/><Btn title={busy?'Sending…':'Send reply'} disabled={busy} onPress={send}/></>}
@@ -773,7 +773,7 @@ function SupportCentre({ notify }) {
     <View style={[s.card,s.documentVaultBox]}><Text style={s.h2}>Support centre</Text><Text style={s.muted}>Send a message to our support team. Never share passwords or OTPs.</Text></View>
     <View style={s.card}><Text style={s.h3}>Create a ticket</Text>
       <Input placeholder="Subject" value={form.subject} onChangeText={v=>setForm({...form,subject:v})}/>
-      <View style={s.documentVaultRow}>{['booking','payment','account','associate','safety','other'].map(v=><Btn key={v} small kind={form.category===v?'primary':'alt'} title={v} onPress={()=>setForm({...form,category:v})}/>)}</View>
+      <View style={s.documentVaultRow}>{['booking','payment','account','associate','safety','other'].map(v=><Btn key={v} title={v} onPress={()=>setForm({...form,category:v})}/>)}</View>
       <Input placeholder="Describe the issue" value={form.message} onChangeText={v=>setForm({...form,message:v})} multiline/>
       <Btn title={busy?'Submitting…':'Submit support ticket'} disabled={busy} onPress={create}/>
     </View>
@@ -789,7 +789,7 @@ function LoginPrompt({ onLogin, onRegister }) {
       <Text style={s.h2}>Log in to see your bookings</Text>
       <Text style={s.muted}>Browsing is free. You only need an account to book and track your bookings.</Text>
       <Btn title="Log in" onPress={onLogin} />
-      <Btn kind="light" title="Create account" onPress={onRegister} />
+      <Btn title="Create account" onPress={onRegister} />
     </View>
   );
 }
@@ -1012,7 +1012,7 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
           <SupportCard title="Need help right away?" />
         </View>
         <Btn title="Go to My bookings" onPress={() => { setPaySuccess(null); done(); }} />
-        <Btn kind="alt" title="Book another service" onPress={() => setPaySuccess(null)} />
+        <Btn title="Book another service" onPress={() => setPaySuccess(null)} />
       </View>
     );
   }
@@ -1049,16 +1049,16 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
         <Text style={s.h2}>What do you need?</Text>
         <Text style={s.muted}>You can request urgent help without signing up.</Text>
         <View style={{ height: 10 }} />
-        <Btn kind="danger" title="Ambulance / urgent" onPress={() => onOpenEmergency ? onOpenEmergency() : notify('Open the Emergency tab from the menu', true)} />
+        <Btn title="Ambulance / urgent" onPress={() => onOpenEmergency ? onOpenEmergency() : notify('Open the Emergency tab from the menu', true)} />
         <View style={{ height: 6 }} />
-        <Btn kind="alt" title="Call 112 now" onPress={() => Linking.openURL('tel:112').catch(() => notify('Call 112 from your phone', true))} />
+        <Btn title="Call 112 now" onPress={() => Linking.openURL('tel:112').catch(() => notify('Call 112 from your phone', true))} />
         <DisclaimerLine />
       </View>
 
       {!!lastBooking && <View style={s.card}>
         <Text style={s.h2}>Book again</Text>
         <Text style={s.muted}>{svcOf(lastBooking.service).label} at {lastBooking.hospital}, {lastBooking.city}</Text>
-        <Btn kind="light" title="Use these details" onPress={bookAgain} />
+        <Btn title="Use these details" onPress={bookAgain} />
       </View>}
 
       <Text style={s.sec}>1. Book hospital help — what do you need?</Text>
@@ -1203,7 +1203,7 @@ function NewBooking({ user, notify, done, requireLogin, resume, repeatBooking, o
           <View style={s.card}>
             <Text style={s.muted}>{lastPayError}</Text>
             <Btn title={payBusy ? 'Retrying…' : 'Retry same order'} disabled={payBusy || !f.hospital.trim()} onPress={book} />
-            <Btn kind="alt" title="Call support" onPress={() => Linking.openURL('tel:' + SUPPORT_PHONES[0]).catch(() => notify('Call ' + SUPPORT_PHONES[0], true))} />
+            <Btn title="Call support" onPress={() => Linking.openURL('tel:' + SUPPORT_PHONES[0]).catch(() => notify('Call ' + SUPPORT_PHONES[0], true))} />
           </View>
         )}
         <View style={s.card}>
@@ -1231,7 +1231,7 @@ function ServiceDetail({ serviceId, onBack, onContinue }) {
   const detail = SERVICE_DETAILS[service.id] || SERVICE_DETAILS.other;
   return (
     <View>
-      <Btn kind="alt" small title="‹ Back to services" onPress={onBack} />
+      <Btn title="‹ Back to services" onPress={onBack} />
       <View style={[s.card, s.serviceDetailBox]}>
         <MenuIcon id={service.id} size={30} />
         <Text style={[s.h2, s.serviceDetailText]}>{detail.title}</Text>
@@ -1347,21 +1347,21 @@ function MyBookings({ notify, isAssoc, tick, onRepeat, openBookingId, onOpened }
   const shown = (day ? list.filter((b) => ymd(new Date(b.startTime)) === day) : list).filter((b) => !bookingSearch.trim() || [b.hospital,b.city,b.service,b.status].filter(Boolean).join(' ').toLowerCase().includes(bookingSearch.trim().toLowerCase()));
   if (selectedBooking) return (
     <View>
-      <Btn kind="alt" title="‹ Back to my bookings" onPress={()=>setSelectedBooking(null)}/>
+      <Btn title="‹ Back to my bookings" onPress={()=>setSelectedBooking(null)}/>
       <View style={[s.card,s.documentVaultBox]}><Text style={s.h2}>Booking details</Text><Text style={s.muted}>Schedule, associate and booking status.</Text></View>
       <BookingCard b={selectedBooking} isAssoc={isAssoc}/>
-      {!isAssoc && selectedBooking.paymentStatus==='paid' && <Btn kind="light" title="Book this service again" onPress={()=>{setSelectedBooking(null);onRepeat?.(selectedBooking);}}/>}
+      {!isAssoc && selectedBooking.paymentStatus==='paid' && <Btn title="Book this service again" onPress={()=>{setSelectedBooking(null);onRepeat?.(selectedBooking);}}/>}
       {!isAssoc && ['pending','accepted','on_the_way'].includes(selectedBooking.status) && (
             cancelFor === selectedBooking._id ? (
               <View>
                 <Text style={s.muted}>Why are you cancelling?</Text>
                 <View style={s.chips}>{CANCEL_REASONS.map(r => <Chip key={r} label={r} on={cancelReason===r} onPress={()=>setCancelReason(r)} />)}</View>
-                <Btn kind="danger" title="Confirm cancel" disabled={!cancelReason} onPress={()=>act(selectedBooking._id,'cancel',{reason:cancelReason}).then(()=>setSelectedBooking(null))} />
-                <Btn kind="alt" title="Keep booking" onPress={()=>{setCancelFor(null);setCancelReason('');}} />
+                <Btn title="Confirm cancel" disabled={!cancelReason} onPress={()=>act(selectedBooking._id,'cancel',{reason:cancelReason}).then(()=>setSelectedBooking(null))} />
+                <Btn title="Keep booking" onPress={()=>{setCancelFor(null);setCancelReason('');}} />
               </View>
-            ) : <Btn kind="danger" title="Cancel booking" onPress={()=>{setCancelFor(selectedBooking._id);setCancelReason('');}} />
+            ) : <Btn title="Cancel booking" onPress={()=>{setCancelFor(selectedBooking._id);setCancelReason('');}} />
           )}
-      {isAssoc && selectedBooking.status==='accepted' && <Btn kind="alt" title="I am on the way" onPress={()=>markOnTheWay(selectedBooking._id)}/>}
+      {isAssoc && selectedBooking.status==='accepted' && <Btn title="I am on the way" onPress={()=>markOnTheWay(selectedBooking._id)}/>}
       {isAssoc && ['accepted','on_the_way','ongoing'].includes(selectedBooking.status) && <View style={[s.card,s.dutyBox]}><Text style={s.supportCardText}>{selectedBooking.status==='ongoing'?'On duty':selectedBooking.status==='on_the_way'?'On the way':'Off duty'}</Text><Text style={s.muted}>Use the duty switch on My Jobs.</Text></View>}
       {!isAssoc && selectedBooking.status==='completed' && !selectedBooking.reviewSubmittedAt && <View style={s.card}><Text style={s.supportCardText}>Rate your Care Associate</Text><Input placeholder="Rating 1–5 (default 5)" keyboardType="number-pad" value={String(reviewRatings[selectedBooking._id]||'')} onChangeText={v=>setReviewRatings(old=>({...old,[selectedBooking._id]:v}))}/><Input placeholder="Feedback (optional)" value={reviewComments[selectedBooking._id]||''} onChangeText={v=>setReviewComments(old=>({...old,[selectedBooking._id]:v}))}/><Btn title="Submit review" onPress={()=>submitReview(selectedBooking._id)}/></View>}
       <BookingTools booking={selectedBooking} isAssoc={isAssoc} api={api} apiUrl={API_URL} notify={notify}/>
@@ -1386,7 +1386,7 @@ function MyBookings({ notify, isAssoc, tick, onRepeat, openBookingId, onOpened }
             <Text style={s.muted}>{fmt(active.startTime)}</Text>
             {!!active.helper?.name && <Text style={s.muted}>{ROLE_NAME}: {active.helper.name}</Text>}
             {!!active.helper?.phone && <Btn title={'Call ' + active.helper.name} onPress={() => Linking.openURL('tel:' + active.helper.phone)} />}
-            <Btn kind="alt" title="View booking details ›" onPress={() => setSelectedBooking(active)} />
+            <Btn title="View booking details ›" onPress={() => setSelectedBooking(active)} />
           </View>
         );
       })()}
@@ -1397,32 +1397,32 @@ function MyBookings({ notify, isAssoc, tick, onRepeat, openBookingId, onOpened }
       {!loading && shown.length === 0 && <Text style={s.muted}>{list.length===0?'No bookings yet.':'No bookings match this search.'}</Text>}
       {shown.map((b) => (
         <BookingCard key={b._id} b={b} isAssoc={isAssoc}>
-          <Btn kind="alt" title="View booking details ›" onPress={()=>setSelectedBooking(b)}/>
-          {!isAssoc && b.paymentStatus === 'paid' && <Btn kind="light" title="Book this service again" onPress={() => onRepeat?.(b)} />}
+          <Btn title="View booking details ›" onPress={()=>setSelectedBooking(b)}/>
+          {!isAssoc && b.paymentStatus === 'paid' && <Btn title="Book this service again" onPress={() => onRepeat?.(b)} />}
           {!isAssoc && b.status === 'completed' && !b.reviewSubmittedAt && <View style={s.card}><Text style={s.supportCardText}>Rate your Care Associate</Text><Input placeholder="Rating 1–5 (default 5)" keyboardType="number-pad" value={String(reviewRatings[b._id]||'')} onChangeText={v=>setReviewRatings(old=>({...old,[b._id]:v}))}/><Input placeholder="Feedback (optional)" value={reviewComments[b._id]||''} onChangeText={v=>setReviewComments(old=>({...old,[b._id]:v}))}/><Btn title="Submit review" onPress={()=>submitReview(b._id)}/></View>}
           {!isAssoc && ['pending','accepted','on_the_way','ongoing'].includes(b.status) && (
-            <Btn kind="alt" title="Share status with family" onPress={() => {
+            <Btn title="Share status with family" onPress={() => {
               const msg = 'Care Associate booking update\nHospital: ' + (b.hospital||'') + '\nStatus: ' + (STATUS[b.status]||b.status) + '\nWhen: ' + fmt(b.startTime) + '\nTrack in app: https://careassociate.in/booking/' + b._id;
               Share.share({ message: msg, title: 'Booking status' }).catch(() => {});
             }} />
           )}
-          {!isAssoc && b.helper?._id && <Btn kind="alt" title="Toggle favourite Care Associate" onPress={() => api('/patient/favourites/' + b.helper._id, 'POST').then(r => notify(r.favourite ? 'Added to favourites' : 'Removed from favourites')).catch(e => notify(e.message, true))} />}
+          {!isAssoc && b.helper?._id && <Btn title="Toggle favourite Care Associate" onPress={() => api('/patient/favourites/' + b.helper._id, 'POST').then(r => notify(r.favourite ? 'Added to favourites' : 'Removed from favourites')).catch(e => notify(e.message, true))} />}
           {!isAssoc && ['pending', 'accepted', 'on_the_way'].includes(b.status) && (
             cancelFor === b._id ? (
               <View>
                 <Text style={s.muted}>Why are you cancelling?</Text>
                 <View style={s.chips}>{CANCEL_REASONS.map(r => <Chip key={r} label={r} on={cancelReason===r} onPress={()=>setCancelReason(r)} />)}</View>
-                <Btn kind="danger" title="Confirm cancel" disabled={!cancelReason} onPress={() => act(b._id, 'cancel', { reason: cancelReason })} />
-                <Btn kind="alt" title="Keep booking" onPress={()=>{setCancelFor(null);setCancelReason('');}} />
+                <Btn title="Confirm cancel" disabled={!cancelReason} onPress={() => act(b._id, 'cancel', { reason: cancelReason })} />
+                <Btn title="Keep booking" onPress={()=>{setCancelFor(null);setCancelReason('');}} />
               </View>
-            ) : <Btn kind="danger" title="Cancel booking" onPress={() => { setCancelFor(b._id); setCancelReason(''); }} />
+            ) : <Btn title="Cancel booking" onPress={() => { setCancelFor(b._id); setCancelReason(''); }} />
           )}
-          {isAssoc && b.status === 'accepted' && <Btn kind="alt" title="I am on the way" onPress={()=>markOnTheWay(b._id)}/>}
+          {isAssoc && b.status === 'accepted' && <Btn title="I am on the way" onPress={()=>markOnTheWay(b._id)}/>}
           {isAssoc && ['accepted', 'on_the_way', 'ongoing'].includes(b.status) && (
             <>
               <View style={{ flexDirection: 'row', gap: 8, marginBottom: 8 }}>
                 <View style={{ flex: 1 }}>
-                  <Btn kind="alt" title="Navigate" onPress={() => Linking.openURL('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent([b.hospital, b.city].filter(Boolean).join(', '))).catch(() => notify('Could not open Maps', true))} />
+                  <Btn title="Navigate" onPress={() => Linking.openURL('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent([b.hospital, b.city].filter(Boolean).join(', '))).catch(() => notify('Could not open Maps', true))} />
                 </View>
                 <View style={{ flex: 1 }}>
                   <Btn title="Call patient" onPress={() => {
@@ -1491,8 +1491,8 @@ function Profile({ user, setUser, notify, onDeleted }) {
         <Text style={s.muted}>{user.aadhaarUploaded ? `Uploaded on ${fmt(user.aadhaarAt)}` : 'Not uploaded yet'}</Text>
         <Text style={s.muted}>Only the last 4 digits of the number should be visible. Uploading a new photo needs re-verification.</Text>
         <Btn title={user.aadhaarUploaded ? 'Replace Aadhaar' : 'Upload masked Aadhaar'} onPress={upload} />
-        <Btn kind="alt" title={user.panUploaded ? 'Replace PAN card' : 'Upload PAN card'} onPress={()=>uploadDoc('pan')} />
-        <Btn kind="alt" title={user.photoUploaded ? 'Replace your photo' : 'Upload your photo'} onPress={()=>uploadDoc('photo')} />
+        <Btn title={user.panUploaded ? 'Replace PAN card' : 'Upload PAN card'} onPress={()=>uploadDoc('pan')} />
+        <Btn title={user.photoUploaded ? 'Replace your photo' : 'Upload your photo'} onPress={()=>uploadDoc('photo')} />
       </View>
       <AccountDeletion user={user} notify={notify} onDeleted={onDeleted} />
     </View>
@@ -1535,7 +1535,7 @@ function Earnings({ notify }) {
           <Text style={s.muted}>Gross: ₹{data.gross.toFixed(2)}  •  Platform fee: ₹{data.platformFee.toFixed(2)}</Text>
           <Text style={s.muted}>This is calculated earning, not an automatic UPI payout.</Text>
         </>}
-        <View style={s.adminDocumentsRow2}><View style={s.authScrollView}><Btn kind="alt" title="Refresh earnings" onPress={load} /></View><View style={s.authScrollView}><Btn kind="alt" title="Share payout statement" onPress={exportStatement} /></View></View>
+        <View style={s.adminDocumentsRow2}><View style={s.authScrollView}><Btn title="Refresh earnings" onPress={load} /></View><View style={s.authScrollView}><Btn title="Share payout statement" onPress={exportStatement} /></View></View>
       </View>
       <Text style={s.h3}>Completed bookings</Text>
       {data?.bookings?.map((b) => <View key={b.bookingId} style={s.card}>
@@ -1607,13 +1607,13 @@ function Associate({ user, setUser, notify, tab, onLogout, openBookingId, onBook
   if (tab === 'safety') return <IncidentCentre notify={notify} />;
   if (tab === 'jobs' && selectedJob) return (
     <View>
-      <Btn kind="alt" small title="‹ Back to available jobs" onPress={() => setSelectedJob(null)} />
+      <Btn title="‹ Back to available jobs" onPress={() => setSelectedJob(null)} />
       <View style={[s.card, s.documentVaultBox]}>
         <Text style={s.h2}>Job details</Text>
         <Text style={s.muted}>Review the schedule, location and patient instructions before accepting.</Text>
       </View>
       <BookingCard b={selectedJob} isAssoc />
-      <Btn kind="alt" title="Open hospital in Maps" onPress={() => Linking.openURL(mapsUrl(selectedJob)).catch(() => notify('Could not open Maps', true))} />
+      <Btn title="Open hospital in Maps" onPress={() => Linking.openURL(mapsUrl(selectedJob)).catch(() => notify('Could not open Maps', true))} />
       <View style={s.card}>
         <Text style={s.h3}>Before you accept</Text>
         <Text style={s.muted}>• Confirm that you can reach the hospital at the scheduled time.</Text>
@@ -1673,11 +1673,11 @@ function Associate({ user, setUser, notify, tab, onLogout, openBookingId, onBook
       </View>
       <Input placeholder={`Search hospital or city in ${user.city || 'your area'}`} value={jobSearch} onChangeText={setJobSearch} />
       {jobsLoading && <ActivityIndicator color={C.p} style={s.associateActivityIndicatorView} />}
-      {!jobsLoading && open.length === 0 && <View style={s.card}><Text style={s.supportCardText}>No new jobs right now</Text><Text style={s.muted}>Keep your availability on. New requests will appear here when they match your service area.</Text><Btn kind="alt" title="Refresh jobs" onPress={load}/></View>}
+      {!jobsLoading && open.length === 0 && <View style={s.card}><Text style={s.supportCardText}>No new jobs right now</Text><Text style={s.muted}>Keep your availability on. New requests will appear here when they match your service area.</Text><Btn title="Refresh jobs" onPress={load}/></View>}
       {open.filter((b) => [b.hospital, b.city, b.service, b.details].filter(Boolean).join(' ').toLowerCase().includes(jobSearch.trim().toLowerCase())).map((b) => (
         <BookingCard key={b._id} b={b} isAssoc>
-          <Btn kind="alt" title="View job details ›" onPress={() => setSelectedJob(b)} />
-          <Btn kind="alt" title="Hospital map" onPress={() => Linking.openURL(mapsUrl(b)).catch(() => notify('Could not open Maps', true))} />
+          <Btn title="View job details ›" onPress={() => setSelectedJob(b)} />
+          <Btn title="Hospital map" onPress={() => Linking.openURL(mapsUrl(b)).catch(() => notify('Could not open Maps', true))} />
           <Btn title="Quick accept" disabled={!user.verified || !user.available} onPress={() => accept(b._id)} />
         </BookingCard>
       ))}
@@ -1704,8 +1704,8 @@ function PatientCentre({ notify }) {
   <View style={s.card}><Text style={s.h2}>Saved hospitals</Text><Text style={s.muted}>{data.savedHospitals.length} saved hospitals</Text><Btn title="Open saved hospitals ›" onPress={()=>setPage('hospitals')}/></View>
   <View style={s.card}><Text style={s.h2}>Favourite Care Associates</Text><Text style={s.muted}>{data.favourites.length} favourites</Text><Btn title="Open favourites ›" onPress={()=>setPage('favourites')}/></View>
  </View>;
- if(page==='family') return <View><Btn kind="alt" small title="‹ Patient tools" onPress={()=>setPage('home')}/><View style={s.card}><Text style={s.h2}>Family profiles</Text><Text style={s.muted}>Save details for faster family bookings.</Text>
-  {data.familyProfiles.map(p=><View key={p._id} style={s.rowBetween}><Text>{p.name} • {p.relation}{p.phone?' • '+p.phone:''}</Text><Btn small kind="danger" title="Remove" onPress={()=>removeFamily(p._id)}/></View>)}
+ if(page==='family') return <View><Btn title="‹ Patient tools" onPress={()=>setPage('home')}/><View style={s.card}><Text style={s.h2}>Family profiles</Text><Text style={s.muted}>Save details for faster family bookings.</Text>
+  {data.familyProfiles.map(p=><View key={p._id} style={s.rowBetween}><Text>{p.name} • {p.relation}{p.phone?' • '+p.phone:''}</Text><Btn title="Remove" onPress={()=>removeFamily(p._id)}/></View>)}
   <Input placeholder="Full name" value={family.name} onChangeText={v=>setFamily({...family,name:v})}/>
   <Input placeholder="Relationship (e.g. Mother)" value={family.relation} onChangeText={v=>setFamily({...family,relation:v})}/>
   <Input placeholder="Contact number (optional)" value={family.phone} onChangeText={v=>setFamily({...family,phone:v})} keyboardType="phone-pad"/>
@@ -1713,14 +1713,14 @@ function PatientCentre({ notify }) {
   <Input placeholder="Notes (optional)" value={family.notes} onChangeText={v=>setFamily({...family,notes:v})}/>
   <Btn title="Add family profile" onPress={addFamily}/>
  </View></View>;
- if(page==='hospitals') return <View><Btn kind="alt" small title="‹ Patient tools" onPress={()=>setPage('home')}/><View style={s.card}><Text style={s.h2}>Saved hospitals</Text><Text style={s.muted}>Save hospitals for faster booking.</Text>
-  {data.savedHospitals.map(h=><View key={h._id} style={s.rowBetween}><Text style={s.authScrollView}>{h.name} • {h.city}</Text><Btn small kind="danger" title="Remove" onPress={()=>removeHospital(h._id)}/></View>)}
+ if(page==='hospitals') return <View><Btn title="‹ Patient tools" onPress={()=>setPage('home')}/><View style={s.card}><Text style={s.h2}>Saved hospitals</Text><Text style={s.muted}>Save hospitals for faster booking.</Text>
+  {data.savedHospitals.map(h=><View key={h._id} style={s.rowBetween}><Text style={s.authScrollView}>{h.name} • {h.city}</Text><Btn title="Remove" onPress={()=>removeHospital(h._id)}/></View>)}
   <Input placeholder="Hospital name" value={hospital.name} onChangeText={v=>setHospital({...hospital,name:v})}/>
   <Input placeholder="City" value={hospital.city} onChangeText={v=>setHospital({...hospital,city:v})}/>
   <Input placeholder="Address (optional)" value={hospital.address} onChangeText={v=>setHospital({...hospital,address:v})}/>
   <Btn title="Save hospital" onPress={addHospital}/>
  </View></View>;
- return <View><Btn kind="alt" small title="‹ Patient tools" onPress={()=>setPage('home')}/><View style={s.card}><Text style={s.h2}>Favourite Care Associates</Text>
+ return <View><Btn title="‹ Patient tools" onPress={()=>setPage('home')}/><View style={s.card}><Text style={s.h2}>Favourite Care Associates</Text>
   {data.favourites.length===0?<Text style={s.muted}>No favourites yet. Add an associate from your booking history.</Text>:data.favourites.map(h=><Text key={h._id} style={s.muted}>⭐ {h.name} • {h.city} • {h.available===false?'Unavailable':'Available'}</Text>)}
  </View></View>;
 }
@@ -1844,14 +1844,14 @@ function EmergencyCentre({ notify, user, openAuth }) {
           <Text style={s.h2}>Need help right now?</Text>
           <Text style={s.emergencyCentreText}>Medical emergency in India: call 112 first. Care Associate arranges hospital assistance and can request an ambulance via Admin — it is not an instant dispatch service.</Text>
           <DisclaimerLine />
-          <Btn kind="danger" title="Call 112 now" onPress={call112} />
+          <Btn title="Call 112 now" onPress={call112} />
           <View style={{ height: 8 }} />
-          <Btn kind="alt" title={'Call support ' + SUPPORT_PHONES[0]} onPress={callSupport} />
+          <Btn title={'Call support ' + SUPPORT_PHONES[0]} onPress={callSupport} />
         </View>
         <View style={[s.card, s.emergencyUrgentCard]}>
           <Text style={s.h2}>Book ambulance</Text>
           <Text style={s.muted}>No account needed. Admin calls you to confirm (typical callback 5–15 min). Not booked until Admin confirms.</Text>
-          <Btn kind="danger" title="Request ambulance ›" onPress={() => { setForm((old) => ({ ...old, requestType: 'ambulance' })); setPage('request'); }} />
+          <Btn title="Request ambulance ›" onPress={() => { setForm((old) => ({ ...old, requestType: 'ambulance' })); setPage('request'); }} />
         </View>
         <View style={s.card}>
           <Text style={s.h2}>Other urgent assistance</Text>
@@ -1862,20 +1862,20 @@ function EmergencyCentre({ notify, user, openAuth }) {
           <View style={s.card}>
             <Text style={s.h2}>Your last request</Text>
             <Text style={s.muted}>Status: {statusLabel(lastGuest.status || 'pending')}</Text>
-            <Btn kind="alt" title="Refresh status" onPress={refreshGuestStatus} />
+            <Btn title="Refresh status" onPress={refreshGuestStatus} />
           </View>
         )}
         {!!TOKEN && (
           <View style={s.card}>
             <Text style={s.h2}>Request history</Text>
             <Text style={s.muted}>{requests.length} requests</Text>
-            <Btn kind="alt" title="View history ›" onPress={() => setPage('history')} />
+            <Btn title="View history ›" onPress={() => setPage('history')} />
           </View>
         )}
         {!TOKEN && (
           <View style={s.card}>
             <Text style={s.muted}>After you send a request you can create an account with the same phone to keep full history. Account is optional for the first urgent request.</Text>
-            {!!openAuth && <Btn kind="alt" title="Create account later" onPress={() => openAuth('register')} />}
+            {!!openAuth && <Btn title="Create account later" onPress={() => openAuth('register')} />}
           </View>
         )}
         <SupportCard title="Need to talk to someone now?" />
@@ -1890,9 +1890,9 @@ function EmergencyCentre({ notify, user, openAuth }) {
           <Text style={s.h2}>Request sent</Text>
           <Text style={s.emergencyCentreText}>{lastGuest?.notice || 'Admin will call the number you gave. Keep your phone free.'}</Text>
           <Text style={s.muted}>Status: {statusLabel(lastGuest?.status || 'pending')}</Text>
-          <Btn kind="alt" title="Refresh status" onPress={refreshGuestStatus} />
+          <Btn title="Refresh status" onPress={refreshGuestStatus} />
           <View style={{ height: 8 }} />
-          <Btn kind="danger" title="Call 112" onPress={call112} />
+          <Btn title="Call 112" onPress={call112} />
           <View style={{ height: 8 }} />
           <Btn title={'Call support ' + SUPPORT_PHONES[0]} onPress={callSupport} />
         </View>
@@ -1901,10 +1901,10 @@ function EmergencyCentre({ notify, user, openAuth }) {
             <Text style={s.h2}>Track this request</Text>
             <Text style={s.muted}>One-tap next step: create an account with the same mobile number to see status updates and history. Admin already has your request — account is optional.</Text>
             <Btn title="Continue with this number" onPress={() => openAuth('register')} />
-            <Btn kind="alt" title="Stay as guest" onPress={() => setPage('home')} />
+            <Btn title="Stay as guest" onPress={() => setPage('home')} />
           </View>
         )}
-        {!!TOKEN && <Btn kind="alt" title="Back" onPress={() => setPage('home')} />}
+        {!!TOKEN && <Btn title="Back" onPress={() => setPage('home')} />}
       </View>
     );
   }
@@ -1912,7 +1912,7 @@ function EmergencyCentre({ notify, user, openAuth }) {
   if (page === 'history') {
     return (
       <View>
-        <Btn kind="alt" small title="‹ Emergency" onPress={() => setPage('home')} />
+        <Btn title="‹ Emergency" onPress={() => setPage('home')} />
         <Text style={s.h3}>Your requests</Text>
         {requests.length === 0 ? (
           <View style={s.card}><Text style={s.muted}>No requests yet.</Text></View>
@@ -1933,7 +1933,7 @@ function EmergencyCentre({ notify, user, openAuth }) {
   // Minimal request form
   return (
     <View>
-      <Btn kind="alt" small title="‹ Emergency" onPress={() => setPage('home')} />
+      <Btn title="‹ Emergency" onPress={() => setPage('home')} />
       <View style={[s.card, s.emergencyCentreBox]}>
         <Text style={s.h2}>{form.requestType === 'ambulance' ? 'Ambulance request' : 'Assistance request'}</Text>
         <Text style={s.emergencyCentreText}>
@@ -1941,7 +1941,7 @@ function EmergencyCentre({ notify, user, openAuth }) {
             ? 'Typical admin callback: 5–15 min. Not confirmed until Admin confirms. Life emergency: call 112.'
             : 'Typical admin callback: 5–15 min. Life emergency: call 112.'}
         </Text>
-        <Btn kind="danger" title="Call 112" onPress={call112} />
+        <Btn title="Call 112" onPress={call112} />
         <View style={{ height: 8 }} />
         <View style={[s.rowBetween, { marginBottom: 10, alignItems: 'center' }]}>
           <Text style={{ flex: 1, color: C.text, fontSize: 13 }}>I need help for someone else</Text>
@@ -1954,7 +1954,7 @@ function EmergencyCentre({ notify, user, openAuth }) {
           <>
             <Input placeholder="Pickup address * (area & landmark)" value={form.pickupAddress} onChangeText={(v) => setForm({ ...form, pickupAddress: v })} />
             {!!form.pickupAddress.trim() && (
-              <Btn kind="alt" small title="Preview pickup on Maps" onPress={() => Linking.openURL('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(form.pickupAddress + ' ' + form.city)).catch(() => notify('Could not open Maps', true))} />
+              <Btn title="Preview pickup on Maps" onPress={() => Linking.openURL('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(form.pickupAddress + ' ' + form.city)).catch(() => notify('Could not open Maps', true))} />
             )}
             <Input placeholder="Drop address * (hospital / destination)" value={form.dropAddress} onChangeText={(v) => setForm({ ...form, dropAddress: v })} />
           </>
@@ -1963,7 +1963,7 @@ function EmergencyCentre({ notify, user, openAuth }) {
         <Input placeholder="City *" value={form.city} onChangeText={(v) => setForm({ ...form, city: v })} />
         <Input placeholder="Notes (optional)" multiline value={form.details} onChangeText={(v) => setForm({ ...form, details: v })} />
         {!TOKEN && <Text style={s.muted}>No account required. Admin will call this phone number.</Text>}
-        <Btn kind="danger" title={busy ? 'Sending…' : (form.requestType === 'ambulance' ? 'Send ambulance request' : 'Send assistance request')} disabled={busy} onPress={submit} />
+        <Btn title={busy ? 'Sending…' : (form.requestType === 'ambulance' ? 'Send ambulance request' : 'Send assistance request')} disabled={busy} onPress={submit} />
       </View>
       <SupportCard title="Prefer to talk now?" />
     </View>
@@ -2003,7 +2003,7 @@ function HelperPerformance({ notify }) {
           <Text style={s.price}>{data.ratingCount ? '★ ' + data.ratingAverage.toFixed(2) + ' / 5' : 'Not rated yet'}</Text>
           <Text style={s.muted}>{data.ratingCount} verified booking review{data.ratingCount === 1 ? '' : 's'}</Text>
         </>}
-        <Btn kind="alt" title="Refresh performance" onPress={load} />
+        <Btn title="Refresh performance" onPress={load} />
       </View>
       <Text style={s.h3}>Patient feedback</Text>
       {data?.reviews?.map(review => <View key={review.id} style={s.card}>
@@ -2044,7 +2044,7 @@ function TrainingCentre({ notify }) {
   if (!catalogue) return <ActivityIndicator color={C.p} style={s.trainingCentreActivityIndicatorView} />;
   if (selected) return (
     <View>
-      <Btn kind="alt" small title="‹ All training modules" onPress={() => { setSelectedId(null); setAnswers([]); }} />
+      <Btn title="‹ All training modules" onPress={() => { setSelectedId(null); setAnswers([]); }} />
       <View style={s.card}>
         <Text style={s.h2}>{selected.title}</Text>
         <Text style={s.muted}>{selected.duration} • Read each lesson, then complete the quiz (80% required)</Text>
@@ -2091,7 +2091,7 @@ function TrainingCentre({ notify }) {
           <Text style={s.muted}>{module.duration} • {module.questions.length} questions</Text>
           <Text style={s.trainingCentreText5}>{module.summary}</Text>
           {module.progress && <Text style={s.muted}>Last score: {module.progress.score}% • Attempts: {module.progress.attempts}</Text>}
-          <Btn kind="alt" title={module.progress?.passed ? 'Review module' : 'Start training'} onPress={() => { setSelectedId(module.id); setAnswers(Array(module.questions.length).fill(null)); }} />
+          <Btn title={module.progress?.passed ? 'Review module' : 'Start training'} onPress={() => { setSelectedId(module.id); setAnswers(Array(module.questions.length).fill(null)); }} />
         </View>
       ))}
     </View>
@@ -2173,15 +2173,15 @@ function NotificationCentre({ notify, onOpen }) {
             <Text style={s.h2}>Notifications</Text>
             <Text style={s.muted}>{unreadCount} unread • latest 60 updates</Text>
           </View>
-          <Btn kind="alt" small title="Refresh" onPress={()=>{load();loadPrefs();}} />
+          <Btn title="Refresh" onPress={()=>{load();loadPrefs();}} />
         </View>
         <Text style={s.h3}>Push preferences</Text>
         { [["pushEnabled","Push notifications"],["bookingUpdates","Booking updates"],["chatMessages","Chat messages"],["marketing","Product announcements"]].map(([key,label])=><View key={key} style={[s.rowBetween,s.notificationCentreView]}><Text style={s.authScrollView}>{label}</Text><Switch disabled={isPrefsSaving} value={!!prefs[key]} onValueChange={v=>changePref(key,v)} trackColor={{true:C.p}}/></View>)}
-        <Btn kind="alt" title={testing ? 'Sending…' : 'Send test notification'} disabled={testing} onPress={sendTest} />
+        <Btn title={testing ? 'Sending…' : 'Send test notification'} disabled={testing} onPress={sendTest} />
         {!!unreadCount && <Btn title="Mark all as read" onPress={markAllRead} />}
       </View>
       {loading && <ActivityIndicator color={C.p} style={s.notificationCentreActivityIndicatorView} />}
-      {!!error && <View style={s.card}><Text style={s.earningsText}>{error}</Text><Btn kind="alt" title="Try again" onPress={load} /></View>}
+      {!!error && <View style={s.card}><Text style={s.earningsText}>{error}</Text><Btn title="Try again" onPress={load} /></View>}
       {!loading && !error && items.length === 0 && <View style={s.card}>
         <Text style={s.h2}>You're all caught up</Text>
         <Text style={s.muted}>Booking confirmations, status changes and important account updates will appear here.</Text>
@@ -2194,8 +2194,8 @@ function NotificationCentre({ notify, onOpen }) {
           </View>
           <Text style={s.notificationCentreText}>{item.body}</Text>
           <Text style={s.muted}>{fmt(item.createdAt)}</Text>
-          {(item.data?.bookingId || (item.data?.screen && item.data.screen !== 'notifications')) && onOpen && <Btn kind="alt" small title="Open" onPress={() => { if (!item.readAt) markRead(item._id); onOpen(item.data); }} />}
-          {!item.readAt && <Btn kind="alt" small title="Mark as read" onPress={() => markRead(item._id)} />}
+          {(item.data?.bookingId || (item.data?.screen && item.data.screen !== 'notifications')) && onOpen && <Btn title="Open" onPress={() => { if (!item.readAt) markRead(item._id); onOpen(item.data); }} />}
+          {!item.readAt && <Btn title="Mark as read" onPress={() => markRead(item._id)} />}
         </View>
       ))}
     </View>
@@ -2216,7 +2216,7 @@ function BookingOperations({ notify, isAssoc }) {
   const safety=async(action)=>{try{const r=await api('/bookings/'+selected._id+'/safety-check-'+action,'POST');setVisit(v=>({...v,[action==='in'?'safetyCheckInAt':'safetyCheckOutAt']:action==='in'?r.checkedInAt:r.checkedOutAt}));notify(action==='in'?'Safety check-in saved':'Safety check-out saved');}catch(e){notify(e.message,true);}};
   if(!selected)return <View><View style={s.card}><Text style={s.h2}>{isAssoc?'Visit & safety tools':'Manage your booking'}</Text><Text style={s.muted}>Choose an upcoming or active booking to view its visit workflow.</Text></View>{items.filter(b=>!['cancelled'].includes(b.status)).map(b=><TouchableOpacity key={b._id} style={s.card} onPress={()=>setSelected(b)}><Text style={s.supportCardText}>{b.hospital}</Text><Text style={s.muted}>{b.service} • {fmt(b.startTime)} • {STATUS[b.status]||b.status}</Text><Text style={s.bookingOperationsText}>Open visit tools ›</Text></TouchableOpacity>)}{!items.length&&<Text style={s.muted}>No bookings found.</Text>}</View>;
   const checked=new Set((visit?.checklist||[]).filter(x=>x.checked).map(x=>x.key));
-  return <View><Btn kind="alt" title="‹ All bookings" onPress={()=>setSelected(null)}/><BookingCard b={selected} isAssoc={isAssoc}/>
+  return <View><Btn title="‹ All bookings" onPress={()=>setSelected(null)}/><BookingCard b={selected} isAssoc={isAssoc}/>
     {!isAssoc&&selected.paymentStatus==='paid'&&['pending','accepted'].includes(selected.status)&&<View style={s.card}>
           <Text style={s.h3}>Reschedule booking</Text>
           <Text style={s.muted}>Fee/rules: free if 24h+ before start; within 24h contact Support. Max 2 changes.</Text>
@@ -2228,7 +2228,7 @@ function BookingOperations({ notify, isAssoc }) {
           <Input placeholder="End time (ISO)" value={end} onChangeText={setEnd}/>
           <Btn title={busy?'Saving…':'Confirm reschedule'} disabled={busy} onPress={reschedule}/>
         </View>}
-    {isAssoc&&<View style={s.card}><Text style={s.h3}>Visit checklist</Text>{checklist.map(([key,label])=><View key={key} style={[s.rowBetween,s.bookingOperationsView]}><Text style={s.authScrollView}>{label}</Text><Switch value={checked.has(key)} onValueChange={v=>toggle(key,v)} trackColor={{true:C.p}}/></View>)}<Text style={s.h3}>Digital handover</Text><Input placeholder="Non-clinical task summary and items handed over" value={note} onChangeText={setNote} multiline/><Btn title="Save handover" onPress={saveNote}/><Text style={s.h3}>Personal safety</Text><Text style={s.muted}>Record check-in when duty begins and check-out when you leave. For immediate danger, contact local emergency services.</Text><Text style={s.muted}>Check-in: {visit?.safetyCheckInAt?fmt(visit.safetyCheckInAt):'Not recorded'} • Check-out: {visit?.safetyCheckOutAt?fmt(visit.safetyCheckOutAt):'Not recorded'}</Text><View style={s.adminDocumentsRow2}><View style={s.authScrollView}><Btn title="Check in" onPress={()=>safety('in')}/></View><View style={s.authScrollView}><Btn kind="alt" title="Check out" onPress={()=>safety('out')}/></View></View></View>}
+    {isAssoc&&<View style={s.card}><Text style={s.h3}>Visit checklist</Text>{checklist.map(([key,label])=><View key={key} style={[s.rowBetween,s.bookingOperationsView]}><Text style={s.authScrollView}>{label}</Text><Switch value={checked.has(key)} onValueChange={v=>toggle(key,v)} trackColor={{true:C.p}}/></View>)}<Text style={s.h3}>Digital handover</Text><Input placeholder="Non-clinical task summary and items handed over" value={note} onChangeText={setNote} multiline/><Btn title="Save handover" onPress={saveNote}/><Text style={s.h3}>Personal safety</Text><Text style={s.muted}>Record check-in when duty begins and check-out when you leave. For immediate danger, contact local emergency services.</Text><Text style={s.muted}>Check-in: {visit?.safetyCheckInAt?fmt(visit.safetyCheckInAt):'Not recorded'} • Check-out: {visit?.safetyCheckOutAt?fmt(visit.safetyCheckOutAt):'Not recorded'}</Text><View style={s.adminDocumentsRow2}><View style={s.authScrollView}><Btn title="Check in" onPress={()=>safety('in')}/></View><View style={s.authScrollView}><Btn title="Check out" onPress={()=>safety('out')}/></View></View></View>}
     {!isAssoc&&<View style={s.card}><Text style={s.h3}>Visit handover</Text><Text style={s.muted}>{visit?.handoverNote||'Your Care Associate has not added a handover note yet.'}</Text></View>}
   </View>;
 }
@@ -2380,7 +2380,7 @@ function AccountDeletion({ user, notify, onDeleted }) {
       {!!familyProfiles.length&&<Text style={[s.accountDeletionText4, allSelected ? s.newBookingText9 : s.accountDeletionOffText]}>{selectedIds.length} of {familyProfiles.length} family profiles selected</Text>}
     </>}
     {loadError&&<Text style={s.accountDeletionText5}>Family records could not be loaded. Refresh your profile and try again before deleting.</Text>}
-    <Btn kind="danger" title={busy?'Deleting account…':'Delete my account permanently'} disabled={busy||loading||loadError||!allSelected} onPress={beginDelete}/>
+    <Btn title={busy?'Deleting account…':'Delete my account permanently'} disabled={busy||loading||loadError||!allSelected} onPress={beginDelete}/>
     <Text style={s.accountDeletionText6}>This action cannot be undone. Active bookings, pending refunds or unpaid associate payouts must be resolved first.</Text>
   </View>;
 }
@@ -2400,12 +2400,12 @@ function EditProfile({ user, setUser, notify }) {
     catch(e){notify(e.message,true);}finally{setBusy(false);}
   };
   return <><Btn title="Edit profile" onPress={()=>setVisible(true)}/><Modal visible={visible} animationType="slide" onRequestClose={()=>setVisible(false)}><SafeAreaProvider><View style={s.editProfileBox}>
-    <View style={s.editProfileRow}><Text style={s.editProfileText2}>Edit profile</Text><Btn small kind="alt" title="Close" onPress={()=>setVisible(false)}/></View>
+    <View style={s.editProfileRow}><Text style={s.editProfileText2}>Edit profile</Text><Btn title="Close" onPress={()=>setVisible(false)}/></View>
     <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={s.editProfileScrollView}>
       {field('Full name',form.name,change('name'),'Your full name')}{field('City',form.city,change('city'),'Your city')}{field('Address',form.address,change('address'),'House, street, area and PIN code',true)}
       {user?.role==='helper'&&<>{field('UPI ID',form.upiId,change('upiId'),'name@bank')}<Text style={s.editProfileText4}>Hospital coverage</Text><Text style={s.editProfileText5}>Add every hospital and its city where you accept bookings.</Text>
-        {coverage.map((h,index)=><View key={index} style={s.editProfileBox2}><Text style={s.newBookingText5}>Hospital {index+1}</Text>{field('Hospital name',h.hospital,v=>updateCoverage(index,'hospital',v),'e.g. BHU')}{field('City',h.city,v=>updateCoverage(index,'city',v),'e.g. Varanasi')}{field('Hospital address (optional)',h.address,v=>updateCoverage(index,'address',v),'Full hospital address')}{coverage.length>1&&<Btn kind="danger" small title="Remove hospital" onPress={()=>setCoverage(old=>old.filter((_,i)=>i!==index))}/>}</View>)}
-        <Btn kind="alt" title="+ Add another hospital" onPress={()=>setCoverage(old=>[...old,{hospital:'',city:'',address:''}])}/><Text style={s.editProfileText6}>Changing UPI details may require admin re-verification. Identity verification and account status cannot be edited here.</Text></>}
+        {coverage.map((h,index)=><View key={index} style={s.editProfileBox2}><Text style={s.newBookingText5}>Hospital {index+1}</Text>{field('Hospital name',h.hospital,v=>updateCoverage(index,'hospital',v),'e.g. BHU')}{field('City',h.city,v=>updateCoverage(index,'city',v),'e.g. Varanasi')}{field('Hospital address (optional)',h.address,v=>updateCoverage(index,'address',v),'Full hospital address')}{coverage.length>1&&<Btn title="Remove hospital" onPress={()=>setCoverage(old=>old.filter((_,i)=>i!==index))}/>}</View>)}
+        <Btn title="+ Add another hospital" onPress={()=>setCoverage(old=>[...old,{hospital:'',city:'',address:''}])}/><Text style={s.editProfileText6}>Changing UPI details may require admin re-verification. Identity verification and account status cannot be edited here.</Text></>}
       <View style={s.editProfileView}><Btn title={busy?'Saving…':'Save changes'} disabled={busy} onPress={save}/></View><Text style={s.editProfileText7}>Email and mobile number are protected sign-in details. Changing them requires a separate verification process.</Text>
     </ScrollView></View></SafeAreaProvider></Modal></>;
 }
@@ -2469,8 +2469,8 @@ function HealthBanner({ ok }) {
     <View style={[s.card, { backgroundColor: '#fff4e5', marginBottom: 8 }]}>
       <Text style={s.supportCardText}>Service may be slow or offline</Text>
       <Text style={s.muted}>You can still call support or 112. Booking and emergency forms may not save until the API is back.</Text>
-      <Btn kind="alt" title={'Call support ' + SUPPORT_PHONES[0]} onPress={() => Linking.openURL('tel:' + SUPPORT_PHONES[0])} />
-      <Btn kind="danger" title="Call 112" onPress={() => Linking.openURL('tel:112')} />
+      <Btn title={'Call support ' + SUPPORT_PHONES[0]} onPress={() => Linking.openURL('tel:' + SUPPORT_PHONES[0])} />
+      <Btn title="Call 112" onPress={() => Linking.openURL('tel:112')} />
     </View>
   );
 }
@@ -2511,7 +2511,7 @@ function Onboarding({ onDone }) {
         ) : (
           <Btn title="Continue" onPress={onDone} />
         )}
-        {step < slides.length - 1 && <Btn kind="alt" title="Skip" onPress={onDone} />}
+        {step < slides.length - 1 && <Btn title="Skip" onPress={onDone} />}
       </View>
       <DisclaimerLine />
     </View>
