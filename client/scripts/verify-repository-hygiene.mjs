@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const projectRoot = path.resolve(process.cwd(), '..');
-const excluded = new Set(['.git', '.next', 'node_modules', 'dist', 'build', 'coverage']);
+const excluded = new Set(['.git', '.claude', '.next', 'node_modules', 'dist', 'build', 'coverage']);
 const markdownFiles = [];
 const docsDirectories = [];
 
