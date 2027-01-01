@@ -4335,3 +4335,40 @@ main :where(.grid2,.grid3,.home-service-grid,.home-media-grid,.home-story-grid) 
   }
   html body[data-public-shell="true"] > .mobile-quickbar { gap: 5px; padding-inline: 8px; }
 }
+
+
+/* Accessible focus and compact workspace controls. */
+:where(a,button,input,select,textarea,summary,[role="button"]):focus-visible {
+  outline: 3px solid #0F766E;
+  outline-offset: 3px;
+}
+.ca-workspace :where(button,input,select,textarea) {
+  min-height: 44px;
+}
+.ca-workspace :where(input,select,textarea) {
+  max-width: 100%;
+  border-radius: 10px;
+}
+.ca-workspace :where(button,a) {
+  overflow-wrap: anywhere;
+}
+.ca-workspace .admin-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.ca-workspace :where(.ca-card,.ca-panel,.ca-section-card) {
+  min-width: 0;
+}
+@media (max-width: 620px) {
+  .ca-workspace :where(input,select,textarea) {
+    font-size: 16px;
+  }
+  .ca-workspace :where(.ca-primary,button) {
+    min-height: 46px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within { scroll-behavior: auto !important; }
+}
