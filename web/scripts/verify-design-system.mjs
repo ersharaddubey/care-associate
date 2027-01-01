@@ -38,6 +38,8 @@ assert.match(motion, /ScrollTrigger/, 'Scroll reveals must use ScrollTrigger');
 assert.doesNotMatch(motion, /autoAlpha|opacity\s*:\s*0(?:[.,\s}]|$)/, 'GSAP reveals must never fade headings or cards below full opacity');
 assert.match(motion, /clearProps:\s*'all'/, 'GSAP must clear all inline animation properties after reveals');
 assert.match(motion, /immediateRender\s*=\s*false/, 'Scroll-triggered reveals must not pre-hide off-screen content');
+assert.match(motion, /start:\s*'top 90%'/, 'Scroll reveals must start at the specified 90 percent viewport threshold');
+assert.match(motion, /once:\s*true/, 'Scroll reveals must run only once');
 assert.match(motion, /usePathname/, 'Motion must reinitialize on client-side route changes');
 assert.match(motion, /revertOnUpdate:\s*true/, 'GSAP contexts must revert on route updates');
 assert.match(motion, /scale:\s*0\.97/, 'Controls must have tactile press feedback');
@@ -64,6 +66,7 @@ assert.doesNotMatch(home + css, /photo-1584515933487-779824d29309|photo-15767656
 assert.equal((home.match(/className="home-service-card"/g) || []).length, 15, 'Homepage service directory must render all 15 icon cards');
 assert.match(css, /\.home-service-grid\s*\{[^}]*grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\)/s, 'Homepage service directory must use three columns on desktop');
 assert.equal((home.match(/className="detail-panel home-image-card p-0"/g) || []).length, 6, 'Homepage image cards must use edge-to-edge zero-padding wrappers');
+assert.equal((home.match(/className="panel-img p-0"/g) || []).length, 6, 'Homepage card images must have zero inner padding');
 assert.equal((home.match(/home-image-card-content p-6/g) || []).length, 6, 'Homepage image card copy must use consistent 24px padding');
 const photoIds = [...home.matchAll(/images\.unsplash\.com\/(photo-[^?"]+)/g)].map((match) => match[1]);
 assert.equal(new Set(photoIds).size, photoIds.length, 'Homepage photography must not repeat an image');
