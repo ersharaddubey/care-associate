@@ -1,5 +1,5 @@
 // Single theme file for the whole app (React Native equivalent of one theme.css).
-// Shared Care Associate palette from the repository root DESIGN_SYSTEM.md.
+// Shared Care Associate palette; keep web and native tokens aligned.
 import { StyleSheet } from 'react-native';
 
 const C = {
