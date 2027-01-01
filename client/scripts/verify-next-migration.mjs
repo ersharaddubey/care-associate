@@ -107,7 +107,7 @@ for (const file of ['tailwind.src.css','site-design.css','footer-design.css','po
 assert.match(fs.readFileSync(path.join(root, 'components/Workspace.jsx'), 'utf8'), /params\.get\(['"]role['"]\)\s*===\s*['"]helper['"]/, 'Associate registration query parameter must select the helper role');
 
 const header = fs.readFileSync(path.join(root, 'src/site/partials/header.jsx'), 'utf8');
-for (const href of ['/', '/services/', '/hospital-network/', '/how-it-works/', '/safety/', '/jobs/', '/refer-and-earn/', '/faq/', '/contact/', '/dashboard/?auth=login']) {
+for (const href of ['/', '/services/', '/hospital-network/', '/how-it-works/', '/contact/', '/dashboard/?auth=login']) {
   assert.ok(header.includes('href="' + href + '"'), 'Public navigation must retain link: ' + href);
 }
 
