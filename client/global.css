@@ -4392,12 +4392,14 @@ html body[data-public-shell="true"] main .job > p:not(.job-landmark) {
 }
 html body[data-public-shell="true"] main .job .btn {
   display: inline-flex;
-  align-self: stretch;
+  align-self: flex-start;
+  flex: 0 0 auto;
   box-sizing: border-box;
-  width: auto;
+  width: fit-content;
+  max-width: 100%;
   min-height: 46px;
-  margin: 2px 2px 0;
-  padding: 11px 16px;
+  margin: 8px 0 0;
+  padding: 11px 18px;
   border-radius: 10px;
 }
 html body[data-public-shell="true"] main #jobq {
