@@ -236,7 +236,7 @@
     document.querySelectorAll('nav[aria-label="Main navigation"] a[href]').forEach((a) => {
       const u = new URL(a.href, location.origin);
       if (u.pathname.startsWith('/dashboard')) return;
-      if (clean(u.pathname) === here && !a.classList.contains('navcta')) a.setAttribute('aria-current', 'page');
+      if (clean(u.pathname) === here && !a.classList.contains('button')) a.setAttribute('aria-current', 'page');
     });
 
     // Header solid style after scrolling past the cinematic slider (or a small threshold)
