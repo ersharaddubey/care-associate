@@ -24,7 +24,7 @@ assert.match(header, /<nav className="mobile-nav-panel" aria-label="Mobile navig
 for (const href of ['/', '/services/', '/hospital-network/', '/how-it-works/', '/safety/', '/jobs/', '/refer-and-earn/', '/faq/', '/contact/', '/dashboard/?auth=login']) {
   assert.ok(header.includes('href="' + href + '"'), 'Missing navigation link: ' + href);
 }
-assert.match(css, /@media\s*\(max-width:1180px\)[\s\S]*?\.mobile-nav\s*\{\s*display:block/s);
+assert.match(css, /@media\s*\(max-width:\s*1180px\)[\s\S]*?\.mobile-nav\s*\{\s*display:\s*block/s);
 assert.match(css, /\.mobile-nav-panel\s*\{[^}]*position:absolute/s);
 assert.match(css, /\.mobile-nav[^}]*summary[^}]*:focus-visible|\.mobile-nav[^}]*summary:focus-visible/s);
 
