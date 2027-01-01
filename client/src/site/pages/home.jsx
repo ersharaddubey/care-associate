@@ -1,3 +1,4 @@
+import TextPressure from '../../../components/TextPressure';
 import TaglineReveal from '../../../components/TaglineReveal';
 export default function PHome() {
   return (
@@ -287,7 +288,7 @@ export default function PHome() {
       <section className="hp-sec">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
           <div className="section-head">
-            <h2>{"When can we help?"}</h2>
+            <TextPressure as="h2" text="When can we help?" minWeight={450} minWidth={80} />
           </div>
           <div className="home-story-grid" tabIndex={0} role="region" aria-label="When we can help, swipe to see more">
             <article className="home-story-card">

@@ -6,12 +6,14 @@ import Emergency from './Emergency';
 import SiteBehaviour from './SiteBehaviour';
 import MotionLayer from './MotionLayer.jsx';
 import ParallaxStars from './ParallaxStars.jsx';
+import RevealEffects from './RevealEffects.jsx';
 
 export default function Shell({ children, fontClassName = '' }) {
   return (
     <html lang="en" className={fontClassName} suppressHydrationWarning>
       <body data-public-shell="true" suppressHydrationWarning>
         <ParallaxStars />
+        <RevealEffects />
         <MotionLayer>
           <Icons />
           <Header />
