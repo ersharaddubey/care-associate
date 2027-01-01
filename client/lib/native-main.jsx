@@ -1,6 +1,7 @@
 /** Builds public page content as native React elements and applies stable CMS text keys. */
 import { Children, Fragment, cloneElement, createElement, isValidElement } from 'react';
 import AfterBook from '../src/site/partials/after-book.jsx';
+import BannerCards from '../components/BannerCards.jsx';
 
 const TEXT_TAGS = new Set(['h1', 'h2', 'h3', 'h4', 'p', 'li', 'summary', 'b', 'strong', 'small', 'span', 'div', 'a', 'td', 'th', 'label']);
 const SKIP = new Set(['script', 'style', 'svg', 'button']);
@@ -54,8 +55,14 @@ export function tagCmsContent(children, scope) {
   const counters = {};
   return flatten(children).map((node) => walk(node, scope, counters));
 }
+// Every inner-page banner shows the same service cards as the homepage banner.
+// Added after CMS tagging so existing CMS text keys keep their numbers.
+function withBannerCards(node) {
+  if (!isValidElement(node) || node.type !== 'section' || !String(node.props.className).split(' ').includes('hero')) return node;
+  return cloneElement(node, {}, ...Children.toArray(node.props.children), createElement(BannerCards, { key: 'banner-cards' }));
+}
 export default async function nativeMain(slug) {
   const name = slug.replace(/\.html$/, '') || 'home';
   const { default: Body } = await import(`../src/site/pages/${name}.jsx`);
-  return tagCmsContent(createElement(Body), KEY_SCOPE[name] || name);
+  return tagCmsContent(createElement(Body), KEY_SCOPE[name] || name).map(withBannerCards);
 }
