@@ -4005,3 +4005,12 @@ html body main .hospital-finder input:not(#_){flex:1 1 240px;min-width:0}
 .city-photo{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin-bottom:12px}
 .city-credit{padding:16px;text-align:center;font-size:12px}
 @media(max-width:620px){html body .sitehead--redesigned .nav-signin:not(#_):not(#_){white-space:nowrap;padding:8px 4px;font-size:12px!important}}
+/* ===== Button hierarchy: main action solid, choices show selection, side actions are links ===== */
+html body :is(.ca-role-switch>button,.ca-workspace nav>button,button[role="tab"],button[aria-pressed]):not(#_):not(#_):not(#_){background:#fff!important;color:#0B6394!important;border:1px solid #D6E3EE!important}
+html body :is(button[aria-pressed="true"],.ca-workspace nav>button[aria-current="page"],button[role="tab"][aria-selected="true"]):not(#_):not(#_):not(#_){background:#0B6394!important;color:#fff!important;border-color:#0B6394!important}
+html body button[aria-pressed="true"]:not(#_)::before{content:"✓"}
+html body .ca-role-switch:not(#_){display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+html body .ca-form>button.button:not(#_):not(#_):not(#_){width:100%;min-height:48px;font-size:16px!important}
+html body .ca-auth-links:not(#_){display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:16px}
+html body .ca-auth-links>button:not(#_):not(#_):not(#_){min-height:32px;padding:4px 0;background:transparent!important;border:0!important;color:#0B6394!important;text-decoration:underline;text-underline-offset:4px}
+@media(min-width:621px) and (max-width:1180px){html body .sitehead--redesigned .navrow>a.button:not(#_):not(#_):not(#_){width:max-content!important;flex:0 0 auto!important;justify-self:end;margin-left:auto}}
