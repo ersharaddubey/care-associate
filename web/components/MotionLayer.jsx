@@ -9,9 +9,10 @@ import { useGSAP } from '@gsap/react';
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const CARD_SELECTOR = [
-  '.detail-panel', '.svc-card', '.feature-card', '.step-card', '.trust-item',
+  '.detail-panel', '.svc-card', '.service-card', '.feature-card', '.feature-group',
+  '.contact-card', '.price-card', '.step-card', '.process-step', '.trust-item',
   '.faq-item', '.hospital-finder', '.tile', '.ca-card', '.ca-panel',
-  '.ca-section-card', '.ca-auth-card', '.ca-stat-card'
+  '.ca-section-card', '.ca-auth-card', '.ca-stat-card', '.ca-dashboard-card', '.info-card'
 ].join(', ');
 
 export default function MotionLayer({ children }) {
@@ -56,7 +57,7 @@ export default function MotionLayer({ children }) {
           clearProps: 'transform,opacity,visibility'
         });
 
-        root.querySelectorAll('main > section, .ca-workspace').forEach((section) => {
+        root.querySelectorAll('main > section, main section, main .section, .ca-workspace').forEach((section) => {
           const heading = section.querySelector('.section-head, [data-motion-heading]');
           if (heading) reveal(heading, { y: 14 }, {
             autoAlpha: 1, y: 0, duration: 0.48, ease: 'power3.out', clearProps: 'transform,opacity,visibility'
@@ -78,7 +79,7 @@ export default function MotionLayer({ children }) {
         }, { trigger: '[data-word-reveal]', start: 'top 78%', once: true });
 
         const controlSelector = 'a.btn, a.navcta, a.head-cta, button, [role="button"], .mobile-quickbar a';
-        const cardSelector = '.svc-card, .detail-panel, .feature-card, .tile, .step-card, .trust-item';
+        const cardSelector = '.svc-card, .service-card, .detail-panel, .feature-card, .tile, .step-card, .trust-item, .contact-card, .price-card';
         const find = (event, selector) => event.target?.closest?.(selector);
         const press = (event) => {
           const control = find(event, controlSelector);
