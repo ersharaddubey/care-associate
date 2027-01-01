@@ -4074,3 +4074,14 @@ html body[data-public-shell="true"]:not(#_):not(#_):not(#_):not(#_) { background
 @media print { .ca-stars { display: none; } }
 html body[data-public-shell="true"] main :is(.hp-sec,.editorial-hero):not(#_):not(#_):not(#_):not(#_) { background: transparent !important; }
 html body[data-public-shell="true"] main .hp-sec.hp-alt:not(#_):not(#_):not(#_):not(#_) { background: rgba(231,242,251,.6) !important; }
+
+/* Atmospheric hero and glass panels */
+html body[data-public-shell="true"] main .editorial-hero:not(#_):not(#_):not(#_):not(#_) { background: #0F172A !important; position: relative; isolation: isolate; overflow: hidden; }
+html body[data-public-shell="true"] main .editorial-hero .editorial-hero-backdrop:not(#_):not(#_):not(#_):not(#_)::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px) 0 0/40px 40px, linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px) 0 0/40px 40px, radial-gradient(circle at 80% 15%, rgba(99,102,241,.45), transparent 55%), linear-gradient(180deg, rgba(15,23,42,.88), rgba(15,23,42,.97)) !important; }
+html body[data-public-shell="true"] main .editorial-hero .editorial-hero-inner:not(#_) { position: relative; z-index: 1; }
+html body[data-public-shell="true"] main .editorial-hero :is(h1,p,span,strong,small):not(#_):not(#_):not(#_):not(#_) { color: #F8FAFC !important; }
+html body[data-public-shell="true"] main .editorial-hero h1:not(#_):not(#_):not(#_):not(#_) { font-family: Lora, Georgia, serif !important; letter-spacing: -.02em; line-height: 1.1; }
+html body[data-public-shell="true"] main .editorial-hero .eyebrow:not(#_):not(#_):not(#_):not(#_) { background: rgba(99,102,241,.3) !important; border-radius: 999px; padding: 6px 14px; }
+html body[data-public-shell="true"] main .editorial-hero-card:not(#_):not(#_):not(#_):not(#_) { background: rgba(30,41,59,.72) !important; border: 1px solid rgba(255,255,255,.14) !important; border-radius: 16px; backdrop-filter: blur(12px); box-shadow: 0 4px 30px rgba(99,102,241,.22); }
+html body[data-public-shell="true"] main .editorial-hero .editorial-hero-backdrop:not(#_):not(#_):not(#_):not(#_) { position: absolute !important; inset: 0 !important; opacity: 1 !important; z-index: 0; background: #0F172A !important; }
+html body[data-public-shell="true"] main .editorial-hero .editorial-hero-backdrop img:not(#_):not(#_):not(#_):not(#_) { width: 100%; height: 100%; object-fit: cover; }
