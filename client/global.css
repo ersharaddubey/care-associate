@@ -1207,8 +1207,8 @@ button,input,textarea,select{font:inherit}
 #hospitals .hospital-finder{margin-inline:auto}
 #hospital-request{margin-top:18px;padding:18px;border:1px dashed #C5B6A6;border-radius:14px;background:#F4F5F4;box-shadow:none;max-width:none}
 #hospital-request[hidden]{display:none}
-.link-btn{display:inline-block;margin-top:10px;padding:0;border:0;background:none;font:inherit;font-weight:700;color:var(--blue,#384F45);text-decoration:underline;cursor:pointer}
-#hospitalResults .link-btn{display:block}
+.link-button{display:inline-block;margin-top:10px;padding:0;border:0;background:none;font:inherit;font-weight:700;color:var(--blue,#384F45);text-decoration:underline;cursor:pointer}
+#hospitalResults .link-button{display:block}
 
 /* Booking summary (web booking form) */
 
