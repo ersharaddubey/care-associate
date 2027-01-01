@@ -3122,14 +3122,14 @@ html body[data-public-shell="true"] main :is(h1, h2, h3) {
 html body[data-public-shell="true"] main h1 { font-size: 36px; }
 html body[data-public-shell="true"] main h2 { font-size: 30px; }
 html body[data-public-shell="true"] main h3 { font-size: 20px; }
-html body[data-public-shell="true"] main :is(p, li, span) {
+html body[data-public-shell="true"] main :is(p, li) {
   color: #5C6661 !important;
   font-family: var(--font-body);
   font-size: 17px !important;
   font-weight: 400;
   line-height: 1.65;
 }
-html body[data-public-shell="true"] main :is(p, li, span) a {
+html body[data-public-shell="true"] main :is(p, li) a {
   color: inherit;
 }
 html body[data-public-shell="true"] main > section:first-of-type {
@@ -4034,10 +4034,10 @@ html body[data-public-shell="true"] main {
 
 /* Every public page uses the same centered, padded content boundary. */
 html body[data-public-shell="true"] main :is(.wrap, .max-w-7xl, .page-container, .container) {
-  width: min(calc(100% - (var(--ca-page-gutter) * 2)), var(--ca-content-max)) !important;
+  width: min(100%, var(--ca-content-max)) !important;
   max-width: var(--ca-content-max) !important;
   margin-inline: auto !important;
-  padding-inline: 0 !important;
+  padding-inline: var(--ca-page-gutter) !important;
   min-width: 0;
 }
 html body[data-public-shell="true"] main > section {
@@ -4256,10 +4256,10 @@ html body[data-public-shell="true"] main .hospital-finder + :is(p, a) {
 
 /* Page header and footer containers use the same viewport-safe gutters. */
 html body[data-public-shell="true"] :is(.topbar, .sitehead, .sitefoot) .wrap {
-  width: min(calc(100% - (var(--ca-page-gutter) * 2)), var(--ca-content-max));
+  width: min(100%, var(--ca-content-max));
   max-width: var(--ca-content-max);
   margin-inline: auto;
-  padding-inline: 0;
+  padding-inline: var(--ca-page-gutter);
 }
 @media (max-width: 760px) {
   :root { --ca-page-gutter: 16px; --ca-component-gap: 16px; }
