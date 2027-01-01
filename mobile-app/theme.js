@@ -3,12 +3,12 @@
 import { StyleSheet } from 'react-native';
 
 const C = {
-  p: '#1767A5',
+  p: '#0F766E',
   pDark: '#18181B',
-  accent: '#124F80',
-  lilac: '#B7CFE2',
-  pSoft: '#E6F0FB',
-  pLine: '#B7CFE2',
+  accent: '#115E59',
+  lilac: '#99C9C4',
+  pSoft: '#F0FDFA',
+  pLine: '#99C9C4',
   bg: '#FAF9F6',
   card: '#FFFFFF',
   ice: '#F3F1EC',
@@ -37,7 +37,7 @@ const C = {
   sale: '#B45309',
   amber: '#D97706',
   amberSoft: '#FDF1D6',
-  cyanSoft: '#E6F0FB',
+  cyanSoft: '#EAF4F4',
   violetSoft: '#F3F1EC',
   shadow: '#18181B',
   glassWhite: 'rgba(255,255,255,0.94)',
