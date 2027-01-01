@@ -37,10 +37,12 @@ export default function MotionLayer({ children }) {
           ));
           if (!nodes.length) return;
           nodes.forEach((node) => { node.setAttribute('data-motion-reveal', 'true'); pending.add(node); });
-          gsap.fromTo(nodes, { autoAlpha: 0, ...from }, {
-            ...to, scrollTrigger,
+          const tween = {
+            ...to,
             onComplete: () => nodes.forEach((node) => { node.removeAttribute('data-motion-reveal'); pending.delete(node); })
-          });
+          };
+          if (scrollTrigger) tween.scrollTrigger = scrollTrigger;
+          gsap.fromTo(nodes, { autoAlpha: 0, ...from }, tween);
         };
 
         const hero = root.querySelector('main .hero');
