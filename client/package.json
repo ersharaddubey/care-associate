@@ -1,0 +1,29 @@
+{
+  "name": "care-associate-web",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "dev": "npm run generate && next dev",
+    "build": "npm run verify:migration && npm run verify:responsive && npm run verify:design-system && npm run generate && next build",
+    "start": "next start",
+    "verify:migration": "node scripts/verify-next-migration.mjs",
+    "verify:responsive": "node scripts/verify-responsive-layout.mjs",
+    "verify:design-system": "node scripts/verify-design-system.mjs"
+  },
+  "dependencies": {
+    "next": "^15.5.0",
+    "node-html-parser": "^6.1.13",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "gsap": "^3.15.1",
+    "@gsap/react": "^2.1.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.11",
+    "@tailwindcss/postcss": "^4.1.11",
+    "esbuild": "^0.25.0",
+    "tailwindcss": "^4.1.11"
+  }
+}
