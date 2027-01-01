@@ -61,6 +61,11 @@
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1); --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --accent-top: 0 solid transparent; color: var(--ink); background: var(--ca-page); font-synthesis: none; text-rendering: optimizeLegibility;
 }
+/* Keep primary content typography consistently left-aligned. */
+main :is(h1, h2, h3, h4, h5, h6, p, li, label) {
+  text-align: left;
+}
+
 /* ---------- 2. Base ---------- */
 *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
