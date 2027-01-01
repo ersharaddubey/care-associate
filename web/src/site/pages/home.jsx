@@ -1,5 +1,3 @@
-import LottieAnim from '../../../components/Lottie.jsx';
-
 export default function PHome() {
   return (
     <>
@@ -86,7 +84,6 @@ export default function PHome() {
               {"Explore clear service pages by need. See exactly who each service is for, what it includes and what it does not include."}
             </p>
           </div>
-          <LottieAnim name="tab" className="lottie-anim--tab" aria-hidden="true" />
           <div className="grid2">
             <article className="detail-panel">
               <img className="panel-img" src="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&q=70&w=700" alt="Hospital staff at work" width="700" height="360" loading="lazy" />
@@ -126,7 +123,6 @@ export default function PHome() {
               {"Support before, during and after a hospital stay."}
             </p>
           </div>
-          <LottieAnim name="pagination" className="lottie-anim--pagination" aria-hidden="true" />
           <div className="svc-grid grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-5">
             <a className="svc-card" href="/bedside-attendant/">
               <img src={"https://images.unsplash.com/photo-1765896387387-0538bc9f997e?auto=format&fit=crop&q=70&w=900"} alt="Caregiver providing non-medical bedside companionship" loading="lazy" width="900" height="600" />
@@ -278,8 +274,7 @@ export default function PHome() {
             <img className="section-context-image app-context-image" src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&q=75&w=900" alt="Healthcare professional discussing care with a patient" width="900" height="480" loading="lazy" />
             <a className="btn" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">{"Download the app"}</a>
           </div>
-          <div className="lottie-stack">
-            <LottieAnim name="fab" className="lottie-anim--fab" aria-hidden="true" />
+          <div className="app-qr-wrap">
             <img className="max-w-full h-auto rounded-xl border border-[#d9e5f1]" src="/assets/app-qr.png" alt="QR code for the Care Associate app on Google Play" width="220" height="220" />
           </div>
         </div>
@@ -294,7 +289,6 @@ export default function PHome() {
             <img className="section-context-image" src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=75&w=1100" alt="Modern hospital reception and patient services area" width="1100" height="520" loading="lazy" />
           </div>
           <div className="hospitals-pulse">
-            <LottieAnim name="fav" className="lottie-anim--fav" aria-hidden="true" />
           </div>
           <div className="hospital-finder" id="hospital-finder">
             <label htmlFor="hospitalCity">{"Your city"}</label>
