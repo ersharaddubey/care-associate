@@ -3990,3 +3990,18 @@ html body .button-row:not(#_){display:flex;flex-wrap:wrap;gap:12px;align-items:c
 html body main :is(.card,.service-card,.editorial-hero-card,.legal-content,.callback-form):not(#_){box-sizing:border-box;min-width:0;padding:24px;border:1px solid #D6E3EE;border-radius:16px;overflow-wrap:break-word}
 @media(max-width:620px){html body main :is(.card,.service-card,.editorial-hero-card,.legal-content,.callback-form):not(#_){padding:16px}}
 html body .nav-signin:not(#_):not(#_){white-space:nowrap;padding:8px}
+/* ===== Full width page banners ===== */
+html body main .hero:not(#_){width:100%;max-width:none;margin:0;padding:64px 0;border-radius:0;background:linear-gradient(90deg,rgba(248,251,253,.97) 0%,rgba(248,251,253,.9) 50%,rgba(248,251,253,.35) 100%),url('/assets/slides/hospital-care.jpg') center/cover no-repeat!important}
+@media(max-width:620px){html body main .hero:not(#_){padding:40px 0;background:linear-gradient(rgba(248,251,253,.92),rgba(248,251,253,.92)),url('/assets/slides/hospital-care.jpg') center/cover!important}}
+/* ===== Navbar: never break labels ===== */
+@media(min-width:621px){html body .sitehead--redesigned :is(.topnav a,.nav-signin,.navrow>.button):not(#_):not(#_){white-space:nowrap;flex:0 0 auto;width:auto}}
+@media(min-width:1181px){html body .sitehead--redesigned .topnav:not(#_){display:flex;flex-wrap:nowrap;gap:2px;flex:1 1 auto;justify-content:center}}
+/* ===== Hospital finder: full container width ===== */
+html body main .hospital-finder:not(#_){width:100%;max-width:none;margin:24px 0;padding:32px;border:1px solid #D6E3EE;border-radius:16px;box-sizing:border-box}
+html body main .hospital-finder .hospital-search-row:not(#_){display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}
+html body main .hospital-finder input:not(#_){flex:1 1 240px;min-width:0}
+@media(max-width:620px){html body main .hospital-finder:not(#_){padding:16px}}
+/* ===== Job city photos ===== */
+.city-photo{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin-bottom:12px}
+.city-credit{padding:16px;text-align:center;font-size:12px}
+@media(max-width:620px){html body .sitehead--redesigned .nav-signin:not(#_):not(#_){white-space:nowrap;padding:8px 4px;font-size:12px!important}}

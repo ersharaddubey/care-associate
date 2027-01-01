@@ -1,3 +1,4 @@
+import CityImages from '../../../components/CityImages';
 export default function PJobs() {
   return (
     <>
@@ -1585,6 +1586,7 @@ export default function PJobs() {
           <img className="justify-self-center max-w-full h-auto rounded-xl border border-[#d9e5f1]" src="/assets/app-qr.png" alt="QR code for the Care Associate app on Google Play" width="220" height="220" />
         </div>
       </section>
+      <CityImages />
       {" "}
       <script dangerouslySetInnerHTML={{ __html: "document.getElementById(\"jobq\").addEventListener(\"input\",function(){var v=this.value.trim().toLowerCase();document.querySelectorAll(\".job\").forEach(function(e){e.hidden=e.dataset.q.indexOf(v)<0})})" }} />
     </>
