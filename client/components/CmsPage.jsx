@@ -105,8 +105,8 @@ export default function CmsPage({ msg, adminMode, token, onAuthError }) {
     <section className="card listing cms-bar">
       <div>{adminMode ? <h1 className="cms-title">Admin panel</h1> : <h2>Website content</h2>}<p>Pick a page, change its text or slider, then press <b>Save changes</b>.</p></div>
       <div className="btn-row">
-        <a className="secondary" href={pageUrl(page)} target="_blank" rel="noreferrer">View page</a>
-        <button className="primary" disabled={!dirty || busy} onClick={save}>{busy ? 'Saving…' : dirty ? 'Save changes' : 'All saved'}</button>
+        <a className="button" href={pageUrl(page)} target="_blank" rel="noreferrer">View page</a>
+        <button className="button" disabled={!dirty || busy} onClick={save}>{busy ? 'Saving…' : dirty ? 'Save changes' : 'All saved'}</button>
       </div>
     </section>
 
@@ -128,7 +128,7 @@ export default function CmsPage({ msg, adminMode, token, onAuthError }) {
     </section> : (tab === 'slider' && !isGlobal) ? <section className="card listing feature-panel">
       <div className="section-title"><h2>Slider on this page</h2><div className="btn-row cms-actions">
         {sliders[page] && <button onClick={() => { setSliders((s) => { const n = { ...s }; delete n[page]; return n; }); setDirty(true); }}>Reset to default</button>}
-        <button className="primary" disabled={slides.length >= 12} onClick={() => setSlides([...slides, { image: '/assets/slides/queue.svg', title: 'New slide', caption: 'Write a short line here.' }])}>+ Add slide</button></div></div>
+        <button className="button" disabled={slides.length >= 12} onClick={() => setSlides([...slides, { image: '/assets/slides/queue.svg', title: 'New slide', caption: 'Write a short line here.' }])}>+ Add slide</button></div></div>
       <p>Wide images work best (about 1600 × 560). Remove every slide to hide the slider on this page.</p>
       {!slides.length && <p className="empty">No slides. The slider is hidden on this page.</p>}
       {slides.map((s, i) => <div className="cms-slide" key={i}>
@@ -153,7 +153,7 @@ export default function CmsPage({ msg, adminMode, token, onAuthError }) {
           {text[key] !== undefined && <button type="button" className="cms-reset" onClick={() => setField(key, f.text, f.text)}>Reset</button>}
         </div>;
       })}
-      {fields.length > limit && <button className="secondary" onClick={() => setLimit(limit + 60)}>Show more ({fields.length - limit} left)</button>}
+      {fields.length > limit && <button className="button" onClick={() => setLimit(limit + 60)}>Show more ({fields.length - limit} left)</button>}
     </section>}
   </>;
 }
