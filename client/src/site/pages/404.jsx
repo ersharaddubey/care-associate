@@ -17,13 +17,13 @@ export default function P404() {
             {"The link may be old or mistyped. You can go back home, start a booking or talk to us."}
           </p>
           <div className="actions">
-            <a className="button" href="/">
+            <a className="btn btn-primary" href="/">
               {"Go to home page"}
             </a>
-            <a className="button" href="/dashboard/?next=book">
+            <a className="btn btn-primary" href="/dashboard/?next=book">
               {"Book assistance"}
             </a>
-            <a className="button" href="/contact/">
+            <a className="btn btn-primary" href="/contact/">
               {"Contact us"}
             </a>
           </div>
