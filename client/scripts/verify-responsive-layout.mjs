@@ -38,7 +38,7 @@ assert.match(
 
 /* 3. The multi-row public header must not stay pinned on tablet/phone widths,
       otherwise it permanently covers the top of every page. */
-assert.match(css, /\.sitehead\s*\{[^}]*position:\s*sticky/s, 'Desktop header should stay sticky');
+assert.match(css, /html body\[data-public-shell="true"\]\s*>\s*\.sitehead--redesigned\s*\{[^}]*position:\s*sticky/s, 'Desktop public header should stay sticky');
 assert.match(
   css,
   /@media\s*\(max-width:1180px\)\s*\{[\s\S]{0,700}?\.sitehead--redesigned\s*\{\s*position:\s*static/,
@@ -50,11 +50,7 @@ assert.match(
   'Scroll offset must match a non-sticky header'
 );
 
-assert.match(
-  css,
-  /@media\s*\(max-width:\s*1180px\)[\s\S]*?\.mobile-nav\s*\{\s*display:\s*block/s,
-  'Compact widths must show the native mobile navigation'
-);
+assert.doesNotMatch(css, /\.mobile-nav\s*\{/, 'No dropdown mobile navigation CSS: compact navigation stays inline as requested');
 /* 4. Decorative layers must never extend the document scroll area.
       The footer glows are offset outside their box, so the footer clips them. */
 assert.match(
