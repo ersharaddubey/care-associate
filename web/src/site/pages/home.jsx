@@ -103,7 +103,7 @@ export default function PHome() {
             </div>
             </article>
             <article className="detail-panel home-image-card p-0">
-              <img className="panel-img p-0" src="https://images.unsplash.com/photo-1765896387387-0538bc9f997e?auto=format&fit=crop&q=80&w=1100" alt="Caregiver supporting a patient" width="700" height="360" loading="lazy" />
+              <img className="panel-img p-0" src="https://images.unsplash.com/photo-1608979827489-2b855e79debe?auto=format&fit=crop&q=80&w=1100" alt="A prepared home room and everyday essentials for recovery" width="700" height="360" loading="lazy" />
               <div className="home-image-card-content p-6">
               <h3>
                 {"Home & recovery support"}
@@ -295,7 +295,7 @@ export default function PHome() {
           </div>
           <div className="home-story-grid grid grid-cols-1 md:grid-cols-2 gap-5">
             <article className="detail-panel home-image-card p-0">
-              <img className="panel-img p-0" src="https://images.unsplash.com/photo-1773234005378-ceebf3c877b9?auto=format&fit=crop&q=80&w=1100" alt="Older adult with a companion" width="700" height="360" loading="lazy" />
+              <img className="panel-img p-0" src="https://images.unsplash.com/photo-1765896387387-0538bc9f997e?auto=format&fit=crop&q=80&w=1100" alt="A caregiver offering practical support to an older patient at home" width="700" height="360" loading="lazy" />
               <div className="home-image-card-content p-6">
               <h3>{"Family lives in another city"}</h3>
               <p>{"Book help for a parent or relative, with their permission, and give a contact for updates and handover."}</p>
