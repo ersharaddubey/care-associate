@@ -13,10 +13,10 @@ export default function PBedsideAttendant() {
               Stable patients who need companionship and practical everyday help at the bedside.
             </p>
             <div className="actions">
-              <a className="button" href="/dashboard/?next=book&service=bedside">
+              <a className="btn btn-primary" href="/dashboard/?next=book&service=bedside">
                 Request this service
               </a>
-              <a className="button" href="/contact/">
+              <a className="btn btn-primary" href="/contact/">
                 Ask our team
               </a>
             </div>
@@ -125,10 +125,10 @@ export default function PBedsideAttendant() {
             </p>
           </article>
           <div className="actions">
-            <a className="button" href="/dashboard/?next=book&service=bedside">
+            <a className="btn btn-primary" href="/dashboard/?next=book&service=bedside">
               Request Bedside Non-Medical Attendant
             </a>
-            <a className="button" href="/#services">
+            <a className="btn btn-primary" href="/#services">
               Compare services
             </a>
           </div>
