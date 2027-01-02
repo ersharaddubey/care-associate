@@ -184,7 +184,7 @@ function DataCleanup({api,msg}){
   <p><b>{data?.total??'—'}</b> marked test records.</p>
   <label className="feature-field">Type DELETE TEST DATA to confirm<input value={typed} onChange={e=>T(e.target.value)} autoComplete="off" placeholder="DELETE TEST DATA"/></label>
   <button className="button is-danger" type="button" disabled={busy||typed!=='DELETE TEST DATA'||!data?.total} onClick={remove}>{busy?'Deleting…':'Delete marked test data'}</button>
-  <p className="appnotice">Use “Mark as test” on booking, emergency, incident, callback or support records before cleanup. Live customer accounts and payment history are not deleted.</p>
+  <p className="appnotice">Use “Mark as test” on booking, user, emergency, incident, notification, callback or support records before cleanup. Live customer accounts and payment history are not deleted.</p>
  </Panel>
 }
 function ReportsExport({openFile}){
