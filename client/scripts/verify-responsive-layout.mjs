@@ -123,7 +123,7 @@ assert.match(workspace, /ca-admin-shortcut-grid/);
 assert.match(workspace, /data-cleanup/);
 assert.match(css, /\.ca-nav-group\s*\{/);
 assert.match(css, /\.ca-admin-stats\s*\{/);
-assert.match(css, /\.admin-table-actions\s*\{[^}]*gap:\s*9px/s);
+assert.match(css, /\.ca-workspace \.admin-table-actions\s*\{[^}]*gap:\s*9px/s);
 assert.match(maintenance, /Only the primary administrator can manage test data/);
 assert.match(maintenance, /DELETE TEST DATA/);
 assert.match(maintenance, /paymentStatus:\s*\{\s*\$nin:\s*\['paid',\s*'refunded'\]\s*\}/);
