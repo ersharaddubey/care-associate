@@ -142,7 +142,7 @@ function CallbackRequests({api,msg}){
  const update=async(id,status)=>{try{await api('/admin/callback-requests/'+id,'PATCH',{status});msg('Callback request updated');load()}catch(e){msg(e.message)}};
  return <Panel title="Callback requests" actions={<button className="button" onClick={load}>Refresh</button>}>
   <div className="chips">{['pending','contacted','closed','all'].map(x=><button key={x} className="button" onClick={()=>F(x)}>{x==='all'?'All':x[0].toUpperCase()+x.slice(1)}</button>)}</div>
-  {items.map(x=><article key={x._id}><div><b>{x.name} · {x.city}</b>{x.source==='hospital-request'&&<p>Hospital request: <b>{x.hospital||'—'}</b></p>}{x.reason&&<p>Help needed: <b>{x.reason}</b>{x.details?' — '+x.details:''}</p>}<p><a href={'tel:'+x.phone}>{x.phone}</a> · {when(x.createdAt)}</p><small>Status: {x.status}</small></div><div className="button-row">{x.status!=='contacted'&&<button className="button" onClick={()=>update(x._id,'contacted')}>Mark contacted</button>}{x.status!=='closed'&&<button className="button" onClick={()=>update(x._id,'closed')}>Close</button>}{x.status!=='pending'&&<button className="button" onClick={()=>update(x._id,'pending')}>Reopen</button>}</div></article>)}
+  {items.map(x=><article key={x._id}><div><b>{x.name} · {x.city}</b>{x.source==='hospital-request'&&<p>Hospital request: <b>{x.hospital||'—'}</b></p>}{x.reason&&<p>Help needed: <b>{x.reason}</b>{x.details?' — '+x.details:''}</p>}<p><a href={'tel:'+x.phone}>{x.phone}</a> · {when(x.createdAt)}</p><small>Status: {x.status}</small></div><div className="button-row">{x.status!=='contacted'&&<button className="button" onClick={()=>update(x._id,'contacted')}>Mark contacted</button>}{x.status!=='closed'&&<button className="button" onClick={()=>update(x._id,'closed')}>Close</button>}{x.status!=='pending'&&<button className="button" onClick={()=>update(x._id,'pending')}>Reopen</button>}<button className="button" type="button" onClick={async()=>{try{await api('/admin/test-data/callbacks/'+x._id,'PATCH',{isTestData:!x.isTestData});msg(x.isTestData?'Test mark removed':'Callback marked as test data');load()}catch(e){msg(e.message)}}}>{x.isTestData?'Unmark test':'Mark as test'}</button></div></article>)}
   {!items.length&&<Empty/>}
  </Panel>
 }
@@ -152,7 +152,7 @@ function AdminSupport({api,msg}){
  const patch=async(id,body)=>{try{await api('/admin/support/tickets/'+id,'PATCH',body);load();msg('Ticket updated')}catch(e){msg(e.message)}};
  return <Panel title="Support ticket queue" actions={<button className="button" onClick={load}>Refresh</button>}>
   <div className="chips">{['open','in_progress','resolved','closed','all'].map(x=><button className="button" key={x} onClick={()=>F(x)}>{x.replace('_',' ')}</button>)}</div>
-  {items.map(x=><article key={x._id}><div><b>{x.subject}</b><p>{x.owner?.name||'User'} · {x.owner?.phone||''} · {x.role} · {x.category}</p><small>Status: {x.status}</small>{(x.messages||[]).map((m,i)=><p key={m._id||i}><b>{m.senderRole}</b>: {m.body}</p>)}</div><div className="feature-field"><textarea rows={2} placeholder="Reply to user" value={replies[x._id]||''} onChange={e=>R({...replies,[x._id]:e.target.value})}/><button className="button" onClick={()=>patch(x._id,{message:replies[x._id]||''}).then(()=>R(v=>({...v,[x._id]:''})))}>Send reply</button>{['open','in_progress','resolved','closed'].filter(v=>v!==x.status).map(v=><button className="button" key={v} onClick={()=>patch(x._id,{status:v})}>Mark {v.replace('_',' ')}</button>)}</div></article>)}{!items.length&&<Empty/>}
+  {items.map(x=><article key={x._id}><div><b>{x.subject}</b><p>{x.owner?.name||'User'} · {x.owner?.phone||''} · {x.role} · {x.category}</p><small>Status: {x.status}</small>{(x.messages||[]).map((m,i)=><p key={m._id||i}><b>{m.senderRole}</b>: {m.body}</p>)}</div><div className="feature-field"><textarea rows={2} placeholder="Reply to user" value={replies[x._id]||''} onChange={e=>R({...replies,[x._id]:e.target.value})}/><button className="button" onClick={()=>patch(x._id,{message:replies[x._id]||''}).then(()=>R(v=>({...v,[x._id]:''})))}>Send reply</button>{['open','in_progress','resolved','closed'].filter(v=>v!==x.status).map(v=><button className="button" key={v} onClick={()=>patch(x._id,{status:v})}>Mark {v.replace('_',' ')}</button>)}<button className="button" type="button" onClick={async()=>{try{await api('/admin/test-data/support/'+x._id,'PATCH',{isTestData:!x.isTestData});msg(x.isTestData?'Test mark removed':'Support ticket marked as test data');load()}catch(e){msg(e.message)}}}>{x.isTestData?'Unmark test':'Mark as test'}</button></div></article>)}{!items.length&&<Empty/>}
  </Panel>
 }
 
@@ -170,9 +170,23 @@ function NotificationPreferences({api,msg}){
 }
 
 const ADMIN={
- payouts:'/admin/reconciliation',audit:'/admin/audit-logs?limit=100',delivery:'/admin/notification-deliveries?limit=100',diagnostics:'/admin/client-diagnostics',finance:'/admin/finance',users:'/admin/users',staff:'/admin/staff',emergency:'/admin/emergency',incidents:'/admin/incidents',documents:'/admin/documents?status=pending'
+ bookings:'/admin/bookings',payouts:'/admin/reconciliation',audit:'/admin/audit-logs?limit=100',delivery:'/admin/notification-deliveries?limit=100',diagnostics:'/admin/client-diagnostics',finance:'/admin/finance',users:'/admin/users',staff:'/admin/staff',emergency:'/admin/emergency',incidents:'/admin/incidents',documents:'/admin/documents?status=pending'
 };
 
+function DataCleanup({api,msg}){
+ const [data,D]=useState(null),[typed,T]=useState(''),[busy,B]=useState(false);
+ const load=()=>api('/admin/test-data').then(D).catch(e=>msg(e.message));
+ useEffect(()=>{load()},[]);
+ const remove=async()=>{if(typed!=='DELETE TEST DATA')return;if(!confirm('Delete only records explicitly marked as test data? Paid, refunded and completed bookings will be kept.'))return;B(true);try{const result=await api('/admin/test-data','DELETE',{confirm:typed});msg(result.message+' Deleted: '+result.total+' · Protected bookings: '+result.protectedBookings);T('');load()}catch(e){msg(e.message)}finally{B(false)}};
+ return <Panel title="Test data cleanup" actions={<button className="button" type="button" onClick={load}>Refresh counts</button>}>
+  <p className="appnotice">Only records explicitly marked as test data appear here. Real user accounts are never deleted. Paid, refunded and completed bookings are protected automatically.</p>
+  <div className="ca-cleanup-grid">{(data?.items||[]).map(item=><article className="ca-cleanup-count" key={item.key}><span>{item.key.replace(/\b\w/g,x=>x.toUpperCase())}</span><strong>{item.count}</strong></article>)}</div>
+  <p><b>{data?.total??'—'}</b> marked test records ready for cleanup.</p>
+  <label className="feature-field">Type DELETE TEST DATA to confirm<input value={typed} onChange={e=>T(e.target.value)} autoComplete="off" placeholder="DELETE TEST DATA"/></label>
+  <button className="button is-danger" type="button" disabled={busy||typed!=='DELETE TEST DATA'||!data?.total} onClick={remove}>{busy?'Deleting…':'Delete marked test data'}</button>
+  <p className="appnotice">Use “Mark as test” on booking, emergency, incident, callback or support records before cleanup. Live customer accounts and payment history are not deleted.</p>
+ </Panel>
+}
 function ReportsExport({openFile}){
  const [city,C]=useState('');
  return <Panel title="Operations report export"><p>Download the administrator operations report as a CSV file. Leave city blank to export all cities.</p><Field label="Filter by city (optional)" value={city} onChange={e=>C(e.target.value)}/><button className="button" onClick={()=>openFile?.('/admin/reports/operations.csv'+(city.trim()?'?city='+encodeURIComponent(city.trim()):''))}>Download CSV report</button></Panel>
@@ -202,6 +216,7 @@ function AdminPage({page,api,msg,openFile}){
  
  
  {page==='bookings'&&<><input aria-label="Verified helper ID" placeholder="Verified helper ID" value={refs[id]||''} onChange={e=>RF(v=>({...v,[id]:e.target.value}))}/><button className="button" onClick={()=>api('/admin/bookings/'+id+'/assign','POST',{helperId:refs[id]}).then(load).catch(e=>msg(e.message))}>Assign</button><button className="button" onClick={()=>api('/admin/bookings/'+id+'/unassign','POST',{}).then(load).catch(e=>msg(e.message))}>Unassign</button><input aria-label="Refund amount" type="number" min="1" placeholder="Refund ₹" value={amounts[id]||''} onChange={e=>AM(v=>({...v,[id]:e.target.value}))}/><button className="button" disabled={!amounts[id]} onClick={()=>api('/admin/bookings/'+id+'/refunds','POST',{amount:Number(amounts[id]),reason:'Admin initiated refund'}).then(load).catch(e=>msg(e.message))}>Request refund</button></>}
+ {['bookings','emergency','incidents'].includes(page)&&<button type="button" className="button" onClick={async()=>{const kind=page==='bookings'?'bookings':page;try{await api('/admin/test-data/'+kind+'/'+id,'PATCH',{isTestData:!x.isTestData});msg(x.isTestData?'Test mark removed':'Record marked as test data');load()}catch(e){msg(e.message)}}}>{x.isTestData?'Unmark test':'Mark as test'}</button>}
  </div>;
  return <Panel title={'Admin · '+page} actions={<button className="button" onClick={load}>↻ Refresh</button>}>
  <p className="appnotice">Administrator workspace. Confirm every payment, refund, payout and account decision against the source record before applying it.</p>
@@ -225,6 +240,7 @@ export default function FeaturePage({page,user,api,msg,onUserChange,openFile,boo
  if(page==='support')return <Support api={api} msg={msg}/>;
  if(page==='preferences')return <><NotificationPreferences api={api} msg={msg}/><AccountPrivacy api={api} msg={msg} user={user}/></>;
  if(page==='reports'&&user?.role==='admin')return <ReportsExport openFile={openFile}/>;
+ if(page==='data-cleanup'&&user?.role==='admin')return <DataCleanup api={api} msg={msg}/>;
  if(['emergency','safety','performance','earnings','jobs'].includes(page))return <SimpleRecords page={page} api={api} msg={msg} user={user} onUserChange={onUserChange}/>;
  if(ADMIN[page])return <AdminPage page={page} api={api} msg={msg} openFile={openFile}/>;
  return null;
