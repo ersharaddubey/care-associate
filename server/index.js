@@ -1214,6 +1214,17 @@ app.patch('/api/admin/staff/:id',auth('admin'),wrap(async(req,res)=>{
  if(!user)throw new Error('Admin staff account not found');
  res.json({id:user._id,name:user.name,phone:user.phone,adminPermissions:user.adminPermissions,adminRoleTemplate:user.adminRoleTemplate});
 }));
+app.patch('/api/admin/staff/:id/email',auth('admin'),wrap(async(req,res)=>{
+ if(!requireSuperAdmin(req,res))return;
+ if(!mongoose.isValidObjectId(req.params.id))throw new Error('Invalid admin staff account');
+ const email=cleanText(req.body.email,254).toLowerCase();
+ if(!validEmail(email))throw new Error('Enter a valid staff email address');
+ const user=await User.findOne({_id:req.params.id,role:'admin',adminPermissions:{$exists:true}});
+ if(!user)throw new Error('Admin staff account not found');
+ if(await User.exists({email,_id:{$ne:user._id}}))throw new Error('This email is already registered to another account');
+ user.email=email;user.emailVerified=false;await user.save();
+ res.json({id:user._id,email:user.email,emailVerified:false,message:'Staff OTP email updated. The staff member must verify it on their next sign-in.'});
+}));
 
 // Primary-admin security inventory: detect database accounts whose admin role is not
 // anchored to ADMIN_PHONE and which were not created as delegated staff accounts.
