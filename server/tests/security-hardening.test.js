@@ -20,6 +20,13 @@ test('admin sessions last 1-2 days, others 30 days',()=>{
  assert.match(index,/u\.role === 'admin' \? `\$\{adminTokenDays\(\)\}d` : '30d'/);
 });
 
+
+test('JWT sessions are bound to the account role and reject stale tokens after role changes',()=>{
+ const index=src('index.js');
+ assert.match(index,/jwt\.sign\(\{ id: u\._id, role: u\.role \}/);
+ assert.match(index,/typeof p\.role !== 'string' \|\| p\.role !== req\.user\.role/);
+});
+
 test('admin login no longer returns a token before the emailed code is verified',()=>{
  const index=src('index.js');
  assert.match(index,/startAdminOtp\(user\)/);
