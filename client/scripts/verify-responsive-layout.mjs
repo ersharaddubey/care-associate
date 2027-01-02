@@ -133,6 +133,7 @@ assert.match(models, /isTestData:\s*\{type:Boolean,default:false,index:true\}/);
 assert.match(featurePages, /function DataCleanup/);
 assert.match(featurePages, /Mark as test/);
 assert.match(featurePages, /page==='users'&&<button/);
+assert.match(featurePages, /page==='emergency'&&user\?\.role==='admin'/);
 assert.match(featurePages, /Mark user as test/);
 assert.match(workspace, /Mark as test/);
 assert.ok(workspace.includes("'/admin/test-data/notifications/'+n._id"));
