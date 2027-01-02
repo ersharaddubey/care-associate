@@ -41,7 +41,7 @@ function mountAdminMaintenance(app, auth) {
     }
     const record = await Model.findById(req.params.id);
     if (!record) return res.status(404).json({ error: 'Record not found.' });
-    if (req.params.kind === 'users' && (record.role === 'admin' || req.body.isTestData === false && record.isTestData !== true)) {
+    if (req.params.kind === 'users' && record.role === 'admin') {
       return res.status(409).json({ error: 'Administrator accounts cannot be marked as test data.' });
     }
     if (req.params.kind === 'bookings' && req.body.isTestData &&
