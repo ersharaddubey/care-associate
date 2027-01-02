@@ -3,7 +3,9 @@ import fs from 'node:fs';
 // Generate a static page registry before Next.js builds. Runtime directory scans
 // and template-string imports are unreliable in Vercel serverless bundles.
 const pageDir = 'src/site/pages';
-const pageFiles = fs.readdirSync(pageDir).filter((file) => file.endsWith('.jsx')).sort();
+const pageFiles = fs.readdirSync(pageDir)
+  .filter((file) => file.endsWith('.jsx') && !['404', 'dashboard'].includes(file.slice(0, -4)))
+  .sort();
 const imports = [];
 const components = [];
 const records = [];
