@@ -144,6 +144,8 @@ assert.match(workspace, /canManageTestData=user\?\.role==='admin'&&!Array\.isArr
 assert.match(workspace, /ADMIN_SCREEN_PERMISSION/);
 assert.match(workspace, /items\.filter\(\(\[id\]\)=>canAccessAdminScreen\(id\)\)/);
 assert.match(featurePages, /'website'\]\.map/);
+assert.match(featurePages, /Staff email \(OTP will be sent here\)/);
+assert.match(workspace, /ADMIN_SCREEN_PERMISSION/);
 assert.match(workspace, /items\.filter\(\(\[id\]\)=>id!=='data-cleanup'\|\|canManageTestData\)/);
 assert.match(featurePages, /function DataCleanup/);
 assert.match(featurePages, /ca-cleanup-preview/);
