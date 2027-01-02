@@ -34,6 +34,15 @@ test('only the configured ADMIN_PHONE can authenticate as primary admin',()=>{
  assert.match(index,/if \(!isPrimaryAdmin\(user\)\) throw new Error\('Only the configured primary administrator/);
  assert.match(index,/req\.user\.role === 'admin' && !isPrimaryAdmin\(req\.user\) && !Array\.isArray\(req\.user\.adminPermissions\)/);
 });
+test('public account registration cannot create admin roles or accept Mongo query objects as identifiers',()=>{
+ const emailAuth=src('emailAuth.js');
+ const index=src('index.js');
+ assert.match(emailAuth,/\['patient','helper'\]\.includes\(role\)/);
+ assert.match(index,/const phone = cleanText\(req\.body\.phone, 20\)/);
+ assert.match(index,/const identifier = cleanText\(req\.body\.identifier \|\| req\.body\.email, 254\)/);
+ assert.doesNotMatch(index,/User\.findOne\(req\.body\)/);
+ assert.doesNotMatch(emailAuth,/User\.findOne\(req\.body\)/);
+});
 test('test-data preview is primary-admin-only and returns inspectable marked records',()=>{
  const maintenance=src('adminMaintenance.js');
  assert.match(maintenance,/accountPhone !== configuredPhone/);
