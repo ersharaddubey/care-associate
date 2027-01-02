@@ -12,7 +12,9 @@ const COLLECTIONS = {
 };
 
 function primaryAdmin(req, res) {
-  if (req.user?.role !== 'admin' || Array.isArray(req.user.adminPermissions)) {
+  const configuredPhone = String(process.env.ADMIN_PHONE || '').trim();
+  const accountPhone = String(req.user?.phone || '').trim();
+  if (req.user?.role !== 'admin' || !configuredPhone || accountPhone !== configuredPhone || Array.isArray(req.user.adminPermissions)) {
     res.status(403).json({ error: 'Only the primary administrator can manage test data.' });
     return false;
   }
@@ -23,16 +25,29 @@ function mountAdminMaintenance(app, auth) {
   const safe = (handler) => (req, res, next) => Promise.resolve(handler(req, res, next)).catch(next);
   app.get('/api/admin/test-data', auth('admin'), safe(async (req, res) => {
     if (!primaryAdmin(req, res)) return;
-    const entries = await Promise.all(Object.entries(COLLECTIONS).map(async ([key, Model]) => ({
-      key,
-      count: await Model.countDocuments({ isTestData: true }),
-    })));
-    res.json({ items: entries, total: entries.reduce((sum, item) => sum + item.count, 0) });
+    const previewFields = {
+      bookings: 'patientName hospital city status paymentStatus createdAt',
+      users: 'name phone city role createdAt',
+      emergency: 'patientName contactPhone hospital city status createdAt',
+      incidents: 'category status createdAt',
+      support: 'subject role status createdAt',
+      notifications: 'title body createdAt',
+      callbacks: 'name phone city status createdAt',
+    };
+    const entries = await Promise.all(Object.entries(COLLECTIONS).map(async ([key, Model]) => {
+      const filter = { isTestData: true };
+      const [count, records] = await Promise.all([
+        Model.countDocuments(filter),
+        Model.find(filter).select(previewFields[key]).sort({ createdAt: -1 }).limit(100).lean(),
+      ]);
+      return { key, count, records: records.map((record) => ({ ...record, id: String(record._id) })) };
+    }));
+    res.json({ items: entries, total: entries.reduce((sum, item) => sum + item.count, 0), previewLimit: 100 });
   }));
 
   app.patch('/api/admin/test-data/:kind/:id', auth('admin'), safe(async (req, res) => {
     if (!primaryAdmin(req, res)) return;
-    const Model = COLLECTIONS[req.params.kind];
+    const Model = Object.prototype.hasOwnProperty.call(COLLECTIONS, req.params.kind) ? COLLECTIONS[req.params.kind] : null;
     if (!Model || !mongoose.isValidObjectId(req.params.id)) {
       return res.status(400).json({ error: 'Choose a valid test-data record.' });
     }
