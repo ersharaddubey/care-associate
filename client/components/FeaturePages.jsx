@@ -180,7 +180,7 @@ function AdminSecurity({api,msg}){
  const revoke=async account=>{
   if(typed!=='REVOKE ADMIN ACCESS')return;
   const targetRole=roles[account.id]||'patient';
-  if(!window.confirm('Revoke administrator access for '+account.name+' ('+account.phone+') and restore this account as '+targetRole+'?'))return;
+  if(!window.confirm('Revoke administrator access for '+account.name+' ('+account.phone+'), restore role as '+targetRole+', and suspend the account?'))return;
   B(true);
   try{const result=await api('/admin/security/admin-accounts/'+account.id+'/revoke','PATCH',{targetRole,confirm:typed});msg(result.message);T('');await load()}
   catch(e){msg(e.message)}
@@ -192,7 +192,7 @@ function AdminSecurity({api,msg}){
    <div><b>{account.name||'Unnamed account'}</b><small>{account.phone} · {account.email||'No email recorded'}</small><code>{account.id}</code></div>
    <div className={account.isUnrecognized?'ca-admin-security-status is-warning':'ca-admin-security-status'}>{account.isPrimary?'Configured primary admin':account.isStaff?'Delegated staff account':'Unrecognized admin role'}</div>
    {account.isUnrecognized&&<p className="ca-admin-security-alert">This account is not the configured primary admin and has no delegated staff permissions. Its admin API access is blocked by the server.</p>}
-   {!account.isPrimary&&<div className="ca-admin-security-actions"><label>Restore account as<select value={roles[account.id]||'patient'} onChange={e=>R(v=>({...v,[account.id]:e.target.value}))}><option value="patient">Patient</option><option value="helper">Care Associate</option></select></label><button className="button is-danger" type="button" disabled={busy||typed!=='REVOKE ADMIN ACCESS'} onClick={()=>revoke(account)}>Revoke admin access</button></div>}
+   {!account.isPrimary&&<div className="ca-admin-security-actions"><label>Restore account as<select value={roles[account.id]||'patient'} onChange={e=>R(v=>({...v,[account.id]:e.target.value}))}><option value="patient">Patient</option><option value="helper">Care Associate</option></select></label><button className="button is-danger" type="button" disabled={busy||typed!=='REVOKE ADMIN ACCESS'} onClick={()=>revoke(account)}>Revoke admin access & suspend</button></div>}
   </article>)}
   {data&&data.items?.length===0&&<p className="ca-empty">No administrator accounts were found.</p>}
   {!data&&<p className="ca-empty">Loading administrator accounts…</p>}
