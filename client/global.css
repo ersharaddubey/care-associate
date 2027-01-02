@@ -1,1 +1,8 @@
-PLACEHOLDER
+/* Care Associate — single global stylesheet for public pages and all workspaces. */
+
+@import "tailwindcss" source(".");
+
+/* GSAP wrapper stays layout-neutral; children retain their original document flow. */
+.ca-motion-root {
+  display: contents;
+}
