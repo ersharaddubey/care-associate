@@ -4270,7 +4270,13 @@ body :where(main,.site-main,.page-main,.ca-workspace) :is(
   .profile-card,
   .booking-card,
   .ca-card,
-  .ca-admin-shortcut
+  .ca-admin-shortcut,
+  .ca-admin-shortcuts,
+  .ca-admin-welcome,
+  .legal-aside,
+  .legal-content,
+  .proof-item,
+  .callback-form
 ) {
   background: rgba(255,255,255,.94) !important;
   border: 1px solid #D6E3EE !important;
@@ -4308,7 +4314,13 @@ body :where(main,.site-main,.page-main,.ca-workspace) :is(
   .profile-card,
   .booking-card,
   .ca-card,
-  .ca-admin-shortcut
+  .ca-admin-shortcut,
+  .ca-admin-shortcuts,
+  .ca-admin-welcome,
+  .legal-aside,
+  .legal-content,
+  .proof-item,
+  .callback-form
 ):hover {
   border-color: rgba(11,99,148,.42) !important;
   box-shadow: 0 16px 36px rgba(15,36,56,.10) !important;
