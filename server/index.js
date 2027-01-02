@@ -1186,7 +1186,7 @@ app.get('/api/admin/bookings', auth('admin'), wrap(async (req, res) => {
 
 mountReferralRoutes(app,{auth,wrap,newCode:()=>'CA'+crypto.randomBytes(5).toString('hex').toUpperCase()});
 
-function requireSuperAdmin(req,res){if(Array.isArray(req.user.adminPermissions)) {res.status(403).json({error:'Only the primary administrator can manage admin staff'});return false;}return true;}
+function requireSuperAdmin(req,res){if(!isPrimaryAdmin(req.user)){res.status(403).json({error:'Only the configured primary administrator can manage admin staff'});return false;}return true;}
 app.get('/api/admin/staff',auth('admin'),wrap(async(req,res)=>{
  if(!requireSuperAdmin(req,res))return;
  const staff=await User.find({role:'admin',adminPermissions:{$exists:true}}).select('name phone adminPermissions adminRoleTemplate createdAt').sort('name');
