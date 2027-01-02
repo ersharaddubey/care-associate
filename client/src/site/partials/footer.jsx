@@ -41,6 +41,7 @@ export default function PFooter() {
         </div>
       </div>
       {body}
+      <nav className="wrap ft-account" aria-label="My account"><b>My account</b><a href="/dashboard/emergency">Emergency</a><a href="/dashboard/bookings">My bookings</a><a href="/dashboard/visit">Visit tracking</a><a href="/dashboard/notifications">Alerts</a><a href="/dashboard/family">Family</a><a href="/dashboard/documents">Documents</a><a href="/dashboard/safety">Report a safety issue</a><a href="/dashboard/support">Support tickets</a><a href="/dashboard/profile">Profile</a></nav>
     </footer>
   );
 }

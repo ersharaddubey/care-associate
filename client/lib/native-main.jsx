@@ -1,7 +1,6 @@
 /** Builds public page content as native React elements and applies stable CMS text keys. */
 import { Children, Fragment, cloneElement, createElement, isValidElement } from 'react';
 import AfterBook from '../src/site/partials/after-book.jsx';
-import AppFeatures from '../components/AppFeatures.jsx';
 import BannerCards from '../components/BannerCards.jsx';
 import { pageComponents } from './site-pages.generated.js';
 
@@ -67,12 +66,5 @@ export default async function nativeMain(slug) {
   const name = slug.replace(/\.html$/, '') || 'home';
   const Body = pageComponents[name];
   if (!Body) throw new Error(`Unknown public site page: ${name}`);
-  const nodes = tagCmsContent(createElement(Body), KEY_SCOPE[name] || name).map(withBannerCards);
-  // App features sit right below the banner. Inserted after CMS tagging so text keys keep their numbers.
-  if (name === 'home' || name === 'services') {
-    const banner = nodes.findIndex((n) => isValidElement(n) && /(^| )(hero|editorial-hero)( |$)/.test(n.props.className || ''));
-    if (banner < 0) throw new Error(`No banner found on ${name}`);
-    nodes.splice(banner + 1, 0, createElement(AppFeatures, { key: 'app-features', className: 'bh-site' }));
-  }
-  return nodes;
+  return tagCmsContent(createElement(Body), KEY_SCOPE[name] || name).map(withBannerCards);
 }
