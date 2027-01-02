@@ -341,7 +341,7 @@ app.post('/api/auth/login', wrap(async (req, res) => {
 // Step 2 of 2: exchange the emailed code (plus the step-1 challenge) for the admin session token.
 app.post('/api/auth/admin/verify', rateLimit({scope:'admin-otp-verify',limit:10,windowMs:15*60*1000}), wrap(async (req, res) => {
   const user = await verifyAdminOtp(req.body.challenge, req.body.otp, User);
-  if (!user || user.role !== 'admin' || (!isPrimaryAdmin(user) && !Array.isArray(user.adminPermissions))) throw new Error('This administrator account is not authorized to complete sign-in.');
+  if (!user || user.role !== 'admin' || !isAuthorizedAdmin(user)) throw new Error('This administrator account is not authorized to complete sign-in.');
   res.json({ token: sign(user), user: pub(user) });
 }));
 
