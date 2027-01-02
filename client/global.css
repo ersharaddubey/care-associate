@@ -4462,3 +4462,6 @@ body :where(main,.site-main,.page-main,.ca-workspace) :is(
  .ca-workspace .ca-admin-stats { grid-template-columns:1fr; }
  .ca-workspace .ca-topbar { align-items:flex-start; }
 }
+
+/* Static typography defaults; component markup contains no inline CSS. */
+[data-pressure] [data-char]{font-variation-settings:'wght' 100,'wdth' 50,'slnt' 0}
