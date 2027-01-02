@@ -145,9 +145,11 @@ assert.match(workspace, /items\.filter\(\(\[id\]\)=>id!=='data-cleanup'\|\|canMa
 assert.match(featurePages, /function DataCleanup/);
 assert.match(featurePages, /ca-cleanup-preview/);
 assert.match(featurePages, /Keep this record/);
+assert.match(featurePages, /admin-protected-note/);
+assert.match(workspace, /className="ca-nav-label"/);
 assert.match(featurePages, /canManageTestData=false/);
 assert.match(css, /\.ca-workspace:has\(\.ca-nav-group\) \.admin-table-actions\s*\{[^}]*display:grid/s);
-assert.match(css, /\.ca-workspace:has\(\.ca-nav-group\) \.ca-nav-group h2\s*\{[^}]*color:#B9E8FA!important/s);
+assert.match(css, /\.ca-workspace:has\(\.ca-nav-group\) \.ca-nav-label\s*\{[^}]*color:#B9E8FA!important/s);
 
 assert.match(css, /\.ca-workspace:has\(\.ca-nav-group\) \.ca-nav-group \{/);
 assert.match(css, /\.ca-workspace:has\(\.ca-nav-group\) \.admin-table-actions\s*\{[^}]*gap:\s*12px/s);
