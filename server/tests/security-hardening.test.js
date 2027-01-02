@@ -30,6 +30,7 @@ test('JWT sessions are bound to the account role and reject stale tokens after r
 test('only the configured ADMIN_PHONE can authenticate as primary admin',()=>{
  const index=src('index.js');
  assert.match(index,/const isPrimaryAdmin = \(user\) =>[\s\S]*process\.env\.ADMIN_PHONE[\s\S]*user\.phone/);
+ assert.match(index,/const isDelegatedAdmin = \(user\) =>[\s\S]*adminRoleTemplate[\s\S]*ADMIN_PERMISSIONS\.includes/);
  assert.match(index,/if \(!user \|\| user\.role !== 'admin' \|\| !isAuthorizedAdmin\(user\) \|\| !\(await bcrypt\.compare/);
  assert.match(index,/if \(!user \|\| user\.role !== 'admin' \|\| !isAuthorizedAdmin\(user\)\) throw new Error\('This administrator account is not authorized/);
  assert.match(index,/req\.user\.role === 'admin' && !isAuthorizedAdmin\(req\.user\)/);
