@@ -66,6 +66,10 @@ function mountAdminMaintenance(app, auth) {
     const deleted = {};
     const bookingResult = await Booking.deleteMany(bookingFilter);
     deleted.bookings = bookingResult.deletedCount || 0;
+    for (const key of ['emergency', 'incidents', 'support', 'notifications', 'callbacks']) {
+      const result = await COLLECTIONS[key].deleteMany({ isTestData: true });
+      deleted[key] = result.deletedCount || 0;
+    }
     let protectedUsers = 0;
     const testUsers = await User.find({ isTestData: true, role: { $ne: 'admin' } }).select('_id').lean();
     for (const user of testUsers) {
@@ -94,10 +98,6 @@ function mountAdminMaintenance(app, auth) {
       await User.deleteOne({ _id: id, isTestData: true, role: { $ne: 'admin' } });
     }
     deleted.users = testUsers.length - protectedUsers;
-    for (const key of ['emergency', 'incidents', 'support', 'notifications', 'callbacks']) {
-      const result = await COLLECTIONS[key].deleteMany({ isTestData: true });
-      deleted[key] = result.deletedCount || 0;
-    }
     const total = Object.values(deleted).reduce((sum, count) => sum + count, 0);
     await AuditLog.create({
       actor: req.user._id,
