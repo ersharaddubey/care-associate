@@ -129,7 +129,7 @@ assert.match(css, /\.ca-workspace \.admin-table-actions\s*\{[^}]*gap:\s*9px/s);
 assert.match(maintenance, /Only the primary administrator can manage test data/);
 assert.match(maintenance, /DELETE TEST DATA/);
 assert.match(maintenance, /paymentStatus:\s*\{\s*\$nin:\s*\['paid',\s*'refunded'\]\s*\}/);
-assert.match(models, /isTestData:\s*\{type:Boolean,default:false,index:true\}/);
+assert.match(models, /const supportTicketSchema = new mongoose\.Schema\(\{[\s\S]*?isTestData:\s*\{type:Boolean,default:false,index:true\}/, 'SupportTicket must persist its test-data marker');
 assert.match(featurePages, /function DataCleanup/);
 assert.match(featurePages, /Mark as test/);
 assert.match(featurePages, /page==='users'&&<button/);
@@ -140,6 +140,15 @@ assert.ok(workspace.includes("'/admin/test-data/notifications/'+n._id"));
 assert.match(css, /\.ca-workspace:has\(\.ca-nav-group\) \.ca-record\s*\{[^}]*flex-wrap:\s*wrap/s);
 assert.match(css, /@media\(max-width:760px\)\s*\{[^}]*\.ca-workspace:has\(\.ca-nav-group\) \.ca-sidebar nav\s*\{[^}]*display:grid/s);
 assert.match(workspace, /ADMIN_NAV_GROUPS\.flatMap/);
+assert.match(workspace, /canManageTestData=user\?\.role==='admin'&&!Array\.isArray\(user\.adminPermissions\)/);
+assert.match(workspace, /items\.filter\(\(\[id\]\)=>id!=='data-cleanup'\|\|canManageTestData\)/);
+assert.match(featurePages, /function DataCleanup/);
+assert.match(featurePages, /ca-cleanup-preview/);
+assert.match(featurePages, /Keep this record/);
+assert.match(featurePages, /canManageTestData=false/);
+assert.match(css, /\.ca-workspace:has\(\.ca-nav-group\) \.admin-table-actions\s*\{[^}]*display:grid/s);
+assert.match(css, /\.ca-workspace:has\(\.ca-nav-group\) \.ca-nav-group h2\s*\{[^}]*color:#B9E8FA!important/s);
+
 assert.match(css, /\.ca-workspace:has\(\.ca-nav-group\) \.ca-nav-group \{/);
 assert.match(css, /\.ca-workspace:has\(\.ca-nav-group\) \.admin-table-actions\s*\{[^}]*gap:\s*12px/s);
 
