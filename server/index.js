@@ -209,6 +209,7 @@ const SERVICES = new Set(["queue","token","report","accompany","appointment","re
 const CALLBACK_ONLY = new Set(['home-nursing','post-surgery-nursing','wound-dressing','injection-at-home','catheter-care','vitals-monitoring','doctor-home-visit','specialist-home-visit','video-consult','followup-consult','ecg-home','home-health-checkup','diagnostic-packages','home-vaccination','senior-vaccination','child-vaccination','occupational-therapy','speech-therapy','stroke-rehab','mobility-rehab']);
 const MAX_BOOKING_HOURS = 240;
 const cleanText = (value, max) => String(value || '').trim().slice(0, max);
+const isPrimaryAdmin = (user) => !!user && user.role === 'admin' && !!cleanText(process.env.ADMIN_PHONE, 20) && cleanText(user.phone, 20) === cleanText(process.env.ADMIN_PHONE, 20) && !Array.isArray(user.adminPermissions);
 
 // Admin sessions are short-lived (default 1 day, never more than 2); everyone else keeps 30 days.
 const adminTokenDays = () => Math.min(2, Math.max(1, Math.floor(Number(process.env.ADMIN_TOKEN_DAYS) || 1)));
@@ -230,6 +231,9 @@ const auth = (...roles) => async (req, res, next) => {
     req.user = await User.findById(p.id);
     if (!req.user || typeof p.role !== 'string' || p.role !== req.user.role) {
       return res.status(401).json({ error: 'Your account permissions changed. Please sign in again.' });
+    }
+    if (req.user.role === 'admin' && !isPrimaryAdmin(req.user) && !Array.isArray(req.user.adminPermissions)) {
+      return res.status(403).json({ error: 'This administrator account is not authorized.' });
     }
     if (req.user.isSuspended && req.user.role !== 'admin') return res.status(403).json({ error: 'Your account is suspended. Contact support.' });
     if (roles.length && !roles.includes(req.user.role)) return res.status(403).json({ error: 'Not allowed' });
@@ -324,7 +328,7 @@ app.post('/api/auth/login', wrap(async (req, res) => {
   const phone = cleanText(req.body.phone, 20);
   const password = typeof req.body.password === 'string' ? req.body.password : '';
   const user = await User.findOne({ phone });
-  if (!user || user.role !== 'admin' || Array.isArray(user.adminPermissions) || !(await bcrypt.compare(password, user.password || ''))) throw new Error('Admin login requires the primary admin mobile number and password. Patients and Care Associates must use their email and password.');
+  if (!isPrimaryAdmin(user) || !(await bcrypt.compare(password, user.password || ''))) throw new Error('Admin login requires the configured primary admin mobile number and password. Patients and Care Associates must use their email and password.');
   // Step 1 of 2: the password is correct, now email a one-time code. No session token is issued yet.
   res.json(await startAdminOtp(user));
 }));
@@ -332,6 +336,7 @@ app.post('/api/auth/login', wrap(async (req, res) => {
 // Step 2 of 2: exchange the emailed code (plus the step-1 challenge) for the admin session token.
 app.post('/api/auth/admin/verify', rateLimit({scope:'admin-otp-verify',limit:10,windowMs:15*60*1000}), wrap(async (req, res) => {
   const user = await verifyAdminOtp(req.body.challenge, req.body.otp, User);
+  if (!isPrimaryAdmin(user)) throw new Error('Only the configured primary administrator can complete admin sign-in.');
   res.json({ token: sign(user), user: pub(user) });
 }));
 
