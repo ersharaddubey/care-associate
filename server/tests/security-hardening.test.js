@@ -78,3 +78,18 @@ test('website sends security headers on every route',()=>{
  const all=v.headers.find(h=>h.source==='/(.*)');const keys=all.headers.map(h=>h.key);
  for(const k of ['X-Frame-Options','X-Content-Type-Options','Referrer-Policy','Strict-Transport-Security','Content-Security-Policy'])assert.ok(keys.includes(k),k);
 });
+
+
+test('test-data cleanup marks users explicitly and protects linked or administrator accounts',()=>{
+ const maintenance=src('adminMaintenance.js');
+ const models=src('models.js');
+ const index=src('index.js');
+ assert.match(models,/role:\{type:String,enum:\['patient','helper','admin'\],default:'patient'\}, isTestData:/);
+ assert.match(index,/isTestData: !!u\.isTestData/);
+ assert.match(maintenance,/record\.role === 'admin'/);
+ assert.match(maintenance,/Booking\.countDocuments\(\{ \$or: \[\{ patient: id \}, \{ helper: id \}\] \}\)/);
+ assert.match(maintenance,/Payout\.countDocuments\(\{ helper: id \}\)/);
+ assert.match(maintenance,/PrivateDocument\.countDocuments\(\{ owner: id \}\)/);
+ assert.match(maintenance,/ReferralWithdrawal\.countDocuments\(\{ user: id \}\)/);
+ assert.match(maintenance,/User\.deleteOne\(\{ _id: id, isTestData: true, role: \{ \$ne: 'admin' \} \}\)/);
+});
