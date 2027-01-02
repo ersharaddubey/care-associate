@@ -345,7 +345,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
    Applied through site.css so every public page and dashboard shares one theme.
    Footer is deliberately excluded and retains its existing dark appearance.
    ========================================================================== */
-body :where(main,.site-main,.page-main){background:transparent!important;color:#0F2438}
+.ca-public-shell :where(main,.site-main,.page-main){background:transparent!important;color:#0F2438}
 .topbar{
   color:#084A70!important;
   background:rgba(230,240,251, .72)!important;
@@ -359,69 +359,69 @@ body :where(main,.site-main,.page-main){background:transparent!important;color:#
   backdrop-filter:blur(22px) saturate(155%)!important;
   -webkit-backdrop-filter:blur(22px) saturate(155%)!important;
 }
-body :where(main,.site-main,.page-main) > :is(.hero,.section,.band,.cta,.truststrip,.slider){
+.ca-public-shell :where(main,.site-main,.page-main) > :is(.hero,.section,.band,.cta,.truststrip,.slider){
   position:relative;
   background:rgba(230,240,251, .76)!important;
   color:#0F2438!important;
   border-color:rgba(255,255,255,.72)!important;
 }
-body :where(main,.site-main,.page-main) > .section:nth-of-type(even){
+.ca-public-shell :where(main,.site-main,.page-main) > .section:nth-of-type(even){
   background:rgba(255,255,255,.72)!important;
 }
-body :where(main,.site-main,.page-main):where(:not(:has(.home-hero))) > :is(.hero,.section,.band,.cta,.truststrip) :is(h1,h2,h3,h4,p,li,b,strong,label,.eyebrow,.muted,.section-head p){
+.ca-public-shell :where(main,.site-main,.page-main):where(:not(:has(.home-hero))) > :is(.hero,.section,.band,.cta,.truststrip) :is(h1,h2,h3,h4,p,li,b,strong,label,.eyebrow,.muted,.section-head p){
   color:#0F2438!important;
 }
-body :where(main,.site-main,.page-main) :is(.tile, .ticket, .step-card, .feature-card, .contact-card, .faq-item, .action-tile, .card, .panel, .content-card, .feature-panel, .dashboard-card, .stat-card, .admin-card, .admin-panel, .auth-card, .login-card, .profile-card, .booking-card){
+.ca-public-shell :where(main,.site-main,.page-main) :is(.tile, .ticket, .step-card, .feature-card, .contact-card, .faq-item, .action-tile, .card, .panel, .content-card, .feature-panel, .dashboard-card, .stat-card, .admin-card, .admin-panel, .auth-card, .login-card, .profile-card, .booking-card){
   border-radius:20px!important;
 }
-body :where(main,.site-main,.page-main) :is(.tile, .step-card, .feature-card, .contact-card, .action-tile, .card, .panel, .dashboard-card, .stat-card, .admin-card, .admin-panel, .auth-card, .login-card, .profile-card, .booking-card){
+.ca-public-shell :where(main,.site-main,.page-main) :is(.tile, .step-card, .feature-card, .contact-card, .action-tile, .card, .panel, .dashboard-card, .stat-card, .admin-card, .admin-panel, .auth-card, .login-card, .profile-card, .booking-card){
   transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease,background .28s ease;
 }
-body :where(main,.site-main,.page-main) :is(.tile, .step-card, .feature-card, .contact-card, .action-tile, .card, .panel, .dashboard-card, .stat-card, .admin-card, .admin-panel, .auth-card, .login-card, .profile-card, .booking-card):hover{
+.ca-public-shell :where(main,.site-main,.page-main) :is(.tile, .step-card, .feature-card, .contact-card, .action-tile, .card, .panel, .dashboard-card, .stat-card, .admin-card, .admin-panel, .auth-card, .login-card, .profile-card, .booking-card):hover{
   border-color:rgba(11,70,111, .52)!important;
   box-shadow:var(--ca-glass-shadow-hover)!important;
 }
-body :where(main,.site-main,.page-main):where(:not(:has(.home-hero))) :is(h1,h2,h3,h4,h5,p,li,b,strong,label,small,.eyebrow,.muted,.section-head p,.form-hint,.help-text){
+.ca-public-shell :where(main,.site-main,.page-main):where(:not(:has(.home-hero))) :is(h1,h2,h3,h4,h5,p,li,b,strong,label,small,.eyebrow,.muted,.section-head p,.form-hint,.help-text){
   color:#0F2438;
 }
-body :where(main,.site-main,.page-main):where(:not(:has(.home-hero))) :is(.muted,.form-hint,.help-text,.section-head p){color:#0B6394!important}
-body :where(main,.site-main,.page-main) :is(input:not([type=checkbox]):not([type=radio]),select,textarea){
+.ca-public-shell :where(main,.site-main,.page-main):where(:not(:has(.home-hero))) :is(.muted,.form-hint,.help-text,.section-head p){color:#0B6394!important}
+.ca-public-shell :where(main,.site-main,.page-main) :is(input:not([type=checkbox]):not([type=radio]),select,textarea){
   color:#0F2438!important;background:rgba(255,255,255,.82)!important;
   border:1px solid rgba(11,70,111, .48)!important;border-radius:12px!important;
   box-shadow:inset 0 1px 2px rgba(28,60,83, .035)!important;
 }
-body :where(main,.site-main,.page-main) :is(input,select,textarea)::placeholder{color:#0B6394!important}
-body :where(main,.site-main,.page-main) :is(input,select,textarea):focus{
+.ca-public-shell :where(main,.site-main,.page-main) :is(input,select,textarea)::placeholder{color:#0B6394!important}
+.ca-public-shell :where(main,.site-main,.page-main) :is(input,select,textarea):focus{
   outline:0!important;border-color:#0B6394!important;
   box-shadow:0 0 0 4px rgba(11,70,111, .13)!important;
 }
-body :where(main,.site-main,.page-main) :is(table,th,td){border-color:rgba(11,70,111, .25)}
-body :where(main,.site-main,.page-main) th{background:rgba(230,240,251, .74)!important;color:#084A70!important}
-body :where(main,.site-main,.page-main) td{background:rgba(255,255,255,.46);color:#084A70}
-body :where(main,.site-main,.page-main) :is(details,summary){color:#0F2438}
-body :where(main,.site-main,.page-main) :is(.notice,.alert,.status-pill,.badge,.tag,.pill){border-radius:14px}
-body :where(main,.site-main,.page-main) :is(.modal,.modal-backdrop,.dialog-backdrop){backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-body :where(main,.site-main,.page-main) :is(.modal-content,.dialog,.popover-panel,.dropdown-menu){background:rgba(230,240,251, .9)!important}
-body :where(main,.site-main,.page-main) :is(.sidebar,.dashboard-sidebar,.admin-sidebar){
+.ca-public-shell :where(main,.site-main,.page-main) :is(table,th,td){border-color:rgba(11,70,111, .25)}
+.ca-public-shell :where(main,.site-main,.page-main) th{background:rgba(230,240,251, .74)!important;color:#084A70!important}
+.ca-public-shell :where(main,.site-main,.page-main) td{background:rgba(255,255,255,.46);color:#084A70}
+.ca-public-shell :where(main,.site-main,.page-main) :is(details,summary){color:#0F2438}
+.ca-public-shell :where(main,.site-main,.page-main) :is(.notice,.alert,.status-pill,.badge,.tag,.pill){border-radius:14px}
+.ca-public-shell :where(main,.site-main,.page-main) :is(.modal,.modal-backdrop,.dialog-backdrop){backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.ca-public-shell :where(main,.site-main,.page-main) :is(.modal-content,.dialog,.popover-panel,.dropdown-menu){background:rgba(230,240,251, .9)!important}
+.ca-public-shell :where(main,.site-main,.page-main) :is(.sidebar,.dashboard-sidebar,.admin-sidebar){
   background:rgba(230,240,251, .78)!important;border:1px solid rgba(255,255,255,.86)!important;
   box-shadow:0 12px 32px rgba(28,60,83, .06)!important;
   backdrop-filter:var(--ca-glass-blur);-webkit-backdrop-filter:var(--ca-glass-blur);
 }
-body :where(main,.site-main,.page-main) :is(.mobile-actionbar,.mobile-quickbar){
+.ca-public-shell :where(main,.site-main,.page-main) :is(.mobile-actionbar,.mobile-quickbar){
   background:rgba(230,240,251, .88)!important;border:1px solid rgba(255,255,255,.92)!important;
   box-shadow:0 -8px 28px rgba(28,60,83, .09)!important;
   backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%);
 }
 /* Do not recolour, blur, or restyle .sitefoot: its dark footer design is intentional. */
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  body :where(main,.site-main,.page-main) :is(.tile,.ticket,.step-card,.feature-card,.contact-card,.faq-item,.card,.panel,.dashboard-card,.admin-card,.auth-card){background:#FFFFFF!important}
+  .ca-public-shell :where(main,.site-main,.page-main) :is(.tile,.ticket,.step-card,.feature-card,.contact-card,.faq-item,.card,.panel,.dashboard-card,.admin-card,.auth-card){background:#FFFFFF!important}
 }
 @media(max-width:700px){
-  body :where(main,.site-main,.page-main) :is(.tile,.ticket,.step-card,.feature-card,.contact-card,.faq-item,.card,.panel){border-radius:17px!important}
+  .ca-public-shell :where(main,.site-main,.page-main) :is(.tile,.ticket,.step-card,.feature-card,.contact-card,.faq-item,.card,.panel){border-radius:17px!important}
   .topbar{background:rgba(230,240,251, .92)!important}
 }
 @media(prefers-reduced-motion:reduce){
-  body :where(main,.site-main,.page-main) *,body :where(main,.site-main,.page-main) *::before,body :where(main,.site-main,.page-main) *::after{transition:none!important;}
+  .ca-public-shell :where(main,.site-main,.page-main) *,.ca-public-shell :where(main,.site-main,.page-main) *::before,.ca-public-shell :where(main,.site-main,.page-main) *::after{transition:none!important;}
 }
 /* ==========================================================================
    CARE ASSOCIATE — VISIBLE GLASS MEDICAL FINISH
@@ -430,20 +430,20 @@ body :where(main,.site-main,.page-main) :is(.mobile-actionbar,.mobile-quickbar){
 html body{
   color:#0F2438!important;
 }
-html body :where(main,.site-main,.page-main){
+html .ca-public-shell :where(main,.site-main,.page-main){
   background:transparent!important;
   color:#0F2438!important;
 }
-html body :where(main,.site-main,.page-main) > :is(section,.hero,.band,.cta,.truststrip,.slider){
+html .ca-public-shell :where(main,.site-main,.page-main) > :is(section,.hero,.band,.cta,.truststrip,.slider){
   background:rgba(230,240,251, .52)!important;
   border-top:1px solid rgba(255,255,255,.66)!important;
   border-bottom:1px solid rgba(255,255,255,.66)!important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.58)!important;
 }
-html body :where(main,.site-main,.page-main) > :is(section,.hero,.band,.cta,.truststrip):nth-of-type(even){
+html .ca-public-shell :where(main,.site-main,.page-main) > :is(section,.hero,.band,.cta,.truststrip):nth-of-type(even){
   background:rgba(255,255,255,.62)!important;
 }
-html body :where(main,.site-main,.page-main):where(:not(:has(.home-hero))) :is(article, .tile, .ticket, .step-card, .feature-card, .feature-group, .contact-card, .faq-item, .action-tile, .how li, .safety ul, .hospital-result, .trust-item, .finder-panel, .card, .panel, .content-card, .feature-panel, .price-card, .ambulance-card, .dashboard-card, .stat-card, .admin-card, .admin-panel, .auth-card, .login-card, .profile-card, .booking-card, .booking-panel, .modal-content, .dialog, .popover-panel, .table-wrap, [class*="glass-card"], [class*="glass-panel"]){
+html .ca-public-shell :where(main,.site-main,.page-main):where(:not(:has(.home-hero))) :is(article, .tile, .ticket, .step-card, .feature-card, .feature-group, .contact-card, .faq-item, .action-tile, .how li, .safety ul, .hospital-result, .trust-item, .finder-panel, .card, .panel, .content-card, .feature-panel, .price-card, .ambulance-card, .dashboard-card, .stat-card, .admin-card, .admin-panel, .auth-card, .login-card, .profile-card, .booking-card, .booking-panel, .modal-content, .dialog, .popover-panel, .table-wrap, [class*="glass-card"], [class*="glass-panel"]){
   background:rgba(255,255,255,.52)!important;
   border:1px solid rgba(255,255,255,.92)!important;
   border-radius:22px!important;
@@ -452,44 +452,44 @@ html body :where(main,.site-main,.page-main):where(:not(:has(.home-hero))) :is(a
   -webkit-backdrop-filter:var(--ca-glass-blur)!important;
   color:#0F2438!important;
 }
-html body :where(main,.site-main,.page-main) :is(.tile, .ticket, .step-card, .feature-card, .contact-card, .faq-item, .action-tile, .card, .panel, .dashboard-card, .stat-card, .admin-card, .admin-panel, .auth-card, .login-card, .profile-card, .booking-card, [class*="glass-card"], [class*="glass-panel"]){
+html .ca-public-shell :where(main,.site-main,.page-main) :is(.tile, .ticket, .step-card, .feature-card, .contact-card, .faq-item, .action-tile, .card, .panel, .dashboard-card, .stat-card, .admin-card, .admin-panel, .auth-card, .login-card, .profile-card, .booking-card, [class*="glass-card"], [class*="glass-panel"]){
   transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease,background .28s ease!important;
 }
-html body :where(main,.site-main,.page-main) :is(.tile, .step-card, .feature-card, .contact-card, .action-tile, .card, .panel, .dashboard-card, .stat-card, .admin-card, .auth-card, .profile-card, .booking-card, [class*="glass-card"]):hover{
+html .ca-public-shell :where(main,.site-main,.page-main) :is(.tile, .step-card, .feature-card, .contact-card, .action-tile, .card, .panel, .dashboard-card, .stat-card, .admin-card, .auth-card, .profile-card, .booking-card, [class*="glass-card"]):hover{
   border-color:rgba(11,70,111, .58)!important;
   box-shadow:var(--ca-glass-shadow-hover)!important;
 }
-html body :where(main,.site-main,.page-main):where(:not(:has(.home-hero))) :is(h1,h2,h3,h4,h5){
+html .ca-public-shell :where(main,.site-main,.page-main):where(:not(:has(.home-hero))) :is(h1,h2,h3,h4,h5){
   color:#0F2438!important;
 }
-html body :where(main,.site-main,.page-main):where(:not(:has(.home-hero))) :is(p,li,label,small,.muted,.eyebrow,.section-head p,.form-hint,.help-text){
+html .ca-public-shell :where(main,.site-main,.page-main):where(:not(:has(.home-hero))) :is(p,li,label,small,.muted,.eyebrow,.section-head p,.form-hint,.help-text){
   color:#084A70!important;
 }
-html body :where(main,.site-main,.page-main) :is(input:not([type=checkbox]):not([type=radio]),select,textarea){
+html .ca-public-shell :where(main,.site-main,.page-main) :is(input:not([type=checkbox]):not([type=radio]),select,textarea){
   background:rgba(255,255,255,.78)!important;
   border:1px solid rgba(11,70,111, .48)!important;
   border-radius:13px!important;
   color:#0F2438!important;
   box-shadow:inset 0 1px 3px rgba(28,60,83, .04)!important;
 }
-html body :where(main,.site-main,.page-main) :is(input,select,textarea):focus{
+html .ca-public-shell :where(main,.site-main,.page-main) :is(input,select,textarea):focus{
   border-color:#0B6394!important;
   box-shadow:0 0 0 4px rgba(11,70,111, .14)!important;
   outline:0!important;
 }
-html body :where(main,.site-main,.page-main) :is(th){
+html .ca-public-shell :where(main,.site-main,.page-main) :is(th){
   background:rgba(230,240,251, .78)!important;color:#084A70!important;
 }
-html body :where(main,.site-main,.page-main) :is(td){
+html .ca-public-shell :where(main,.site-main,.page-main) :is(td){
   background:rgba(255,255,255,.40)!important;color:#084A70!important;
 }
-html body :where(main,.site-main,.page-main) :is(.sitehead,.topbar){
+html .ca-public-shell :where(main,.site-main,.page-main) :is(.sitehead,.topbar){
   background:rgba(230,240,251, .78)!important;
   border-color:rgba(255,255,255,.82)!important;
   backdrop-filter:blur(20px) saturate(155%)!important;
   -webkit-backdrop-filter:blur(20px) saturate(155%)!important;
 }
-html body :where(main,.site-main,.page-main) :is(.sidebar,.dashboard-sidebar,.admin-sidebar){
+html .ca-public-shell :where(main,.site-main,.page-main) :is(.sidebar,.dashboard-sidebar,.admin-sidebar){
   background:rgba(230,240,251, .68)!important;
   border:1px solid rgba(255,255,255,.92)!important;
   box-shadow:var(--ca-glass-shadow)!important;
@@ -498,7 +498,7 @@ html body :where(main,.site-main,.page-main) :is(.sidebar,.dashboard-sidebar,.ad
 }
 /* Footer remains exactly as designed: dark, solid and unblurred. */
 @media(prefers-reduced-motion:reduce){
-  html body :where(main,.site-main,.page-main) *{transition:none!important}
+  html .ca-public-shell :where(main,.site-main,.page-main) *{transition:none!important}
 }
 html{background:#F3F8FC}
 body{
@@ -930,7 +930,7 @@ body > main#main > #contact{background:#F3F8FC}
    ========================================================================== */
 .page-head{min-height:92px;margin-bottom:24px;padding:0 0 16px;border-bottom:1px solid rgba(11,70,111, .24)}
 .page-head h1{font-family:var(--font-body);font-size:clamp(25px,3vw,36px);font-weight:700;letter-spacing:-.045em;color:#0F2438}
-.admin-workspace{background:rgba(11,70,111, .15),rgba(11,70,111, .15),#F3F8FC!important}
+.admin-workspace{background:var(--ca-page, #F8FAFC)!important}
 .admin-workspace .page-head{padding:16px 16px;margin:0 0 24px;border:1px solid rgba(255,255,255,.88);border-radius:21px;background:rgba(255,255,255,.5);box-shadow:0 12px 30px rgba(15,36,56, .055);backdrop-filter:blur(18px)}
 .admin-workspace .page-head h1{font-size:clamp(26px,3vw,35px)}
 .admin-workspace .cms-bar{padding:16px 24px!important;border-radius:20px!important}
@@ -1401,33 +1401,34 @@ html body .topbar :is(a, span, div, b, svg) {
 /* Cream theme, matching the public side menu */
 /* Consolidated dashboard design layers (patient, associate and admin). */
 /* Public website: final spacing, type and button rules. Loaded last. */
-html body { background:#FFFFFF!important; color:#0F2438; }
-html body main:not(:has(.home-hero)) h1, html body main:not(:has(.home-hero)) h2, html body main:not(:has(.home-hero)) h3 { opacity:1!important; background:none!important; -webkit-text-fill-color:currentColor!important; }
-html body main:not(:has(.home-hero)) h2, html body main:not(:has(.home-hero)) h3 { color:#0F2438!important; }
-html body main:not(:has(.home-hero)) h2 { font-size:clamp(1.5rem,2.6vw,2rem)!important; line-height:1.25!important; margin:0 0 8px!important; }
-html body main:not(:has(.home-hero)) h3 { font-size:16px!important; margin:0 0 4px!important; }
-html body main:where(:not(:has(.home-hero))) p { color:#084A70; line-height:1.6; margin:0 0 12px; }
-html body main:where(:not(:has(.home-hero))) .hero h1 { font-size:clamp(2rem,4.5vw,3.25rem)!important; line-height:1.12!important; max-width:18ch!important; }
-html body main .section, html body main .section.compact { padding:40px 0!important; margin:0!important; min-height:0!important; }
-html body main .section:not(.white):not(.hero) { background:#F3F8FC!important; }
-html body main .section-head { margin:0 0 16px!important; max-width:720px; }
-html body main .actions { margin-top:16px!important; gap:12px!important; }
-html body main :is(.detail-panel,.tile,.step) { padding:16px!important; border:1px solid #F3F8FC!important; border-radius:12px!important; min-height:0!important; }
+html body { background:#F8FAFC!important; color:#0F2438; }
+.ca-public-shell { background:#FFFFFF; color:#0F2438; }
+.ca-public-shell main:not(:has(.home-hero)) h1, .ca-public-shell main:not(:has(.home-hero)) h2, .ca-public-shell main:not(:has(.home-hero)) h3 { opacity:1!important; background:none!important; -webkit-text-fill-color:currentColor!important; }
+.ca-public-shell main:not(:has(.home-hero)) h2, .ca-public-shell main:not(:has(.home-hero)) h3 { color:#0F2438!important; }
+.ca-public-shell main:not(:has(.home-hero)) h2 { font-size:clamp(1.5rem,2.6vw,2rem)!important; line-height:1.25!important; margin:0 0 8px!important; }
+.ca-public-shell main:not(:has(.home-hero)) h3 { font-size:16px!important; margin:0 0 4px!important; }
+.ca-public-shell main:where(:not(:has(.home-hero))) p { color:#084A70; line-height:1.6; margin:0 0 12px; }
+.ca-public-shell main:where(:not(:has(.home-hero))) .hero h1 { font-size:clamp(2rem,4.5vw,3.25rem)!important; line-height:1.12!important; max-width:18ch!important; }
+.ca-public-shell main .section, .ca-public-shell main .section.compact { padding:40px 0!important; margin:0!important; min-height:0!important; }
+.ca-public-shell main .section:not(.white):not(.hero) { background:#F3F8FC!important; }
+.ca-public-shell main .section-head { margin:0 0 16px!important; max-width:720px; }
+.ca-public-shell .ca-public-shell main .actions { margin-top:16px!important; gap:12px!important; }
+.ca-public-shell main :is(.detail-panel,.tile,.step) { padding:16px!important; border:1px solid #F3F8FC!important; border-radius:12px!important; min-height:0!important; }
 .panel-img { display:block; width:100%; height:180px; object-fit:cover; border-radius:8px; margin-bottom:16px; }
-html body main .hero { padding:48px 0!important; }
+.ca-public-shell main .hero { padding:48px 0!important; }
 /* Homepage hero now uses a dedicated 12-column split and one senior-companion image. */
-html body #home-care .svc-card img { background:#F3F8FC; font-size:0; }
+.ca-public-shell #home-care .svc-card img { background:#F3F8FC; font-size:0; }
 html body #hospital-finder { margin:0!important; max-width:640px; padding:16px!important; }
-@media(max-width:640px){ html body main .section, html body main .section.compact { padding:24px 0!important; } .panel-img{height:160px;} }
+@media(max-width:640px){ .ca-public-shell main .section, .ca-public-shell main .section.compact { padding:24px 0!important; } .panel-img{height:160px;} }
 /* Scroll-reveal left headings faded; keep all content fully visible. */
-html body .motion-item { opacity:1!important; transform:none!important;  }
-@media(max-width:640px){ html body main .panel-img { height:140px; } }
+.ca-public-shell .motion-item { opacity:1!important; transform:none!important;  }
+@media(max-width:640px){ .ca-public-shell main .panel-img { height:140px; } }
 @media(max-width:800px){
-  html body .ambulance-fab { display:none!important; }
+  .ca-public-shell .ambulance-fab { display:none!important; }
   /* Navigation layout is defined once in the unified responsive section below. */
 }
-html body main .hero .hero-assurance { display:block!important; line-height:1.6; }
-@media(max-width:800px){ html body main .hero, html body main .hero.home { padding:24px 0!important; } }
+.ca-public-shell main .hero .hero-assurance { display:block!important; line-height:1.6; }
+@media(max-width:800px){ .ca-public-shell main .hero, .ca-public-shell main .hero.home { padding:24px 0!important; } }
 /* Active Next.js workspace component styles */
 /* Active Next.js patient, associate and admin workspace styles. */
 .ca-workspace,
@@ -2186,7 +2187,7 @@ html body :is(.city-chip.is-active, .city-chip[aria-pressed="true"]) {
   color: var(--ca-accent-hover) !important;
 }
 /* Floating ambulance button */
-html body .ambulance-fab {
+.ca-public-shell .ambulance-fab {
   min-height: 48px !important;
   padding: 0 16px !important;
   border: 0 !important;
@@ -2198,8 +2199,8 @@ html body .ambulance-fab {
   box-shadow: 0 10px 26px rgba(185,28,28, .3) !important;
   transition: background-color 150ms var(--ca-ease), transform 120ms var(--ca-ease) !important;
 }
-html body .ambulance-fab:hover { background: #991B1B !important; }
-html body .ambulance-fab:active { transform: scale(.98) !important; }
+.ca-public-shell .ambulance-fab:hover { background: #991B1B !important; }
+.ca-public-shell .ambulance-fab:active { transform: scale(.98) !important; }
 /* Mobile quick bar */
 html body .mobile-quickbar a {
   min-height: 48px !important;
@@ -2399,11 +2400,11 @@ main .tagline-reveal h2 { max-width: 850px; margin: 0; }
 }
 @media (prefers-reduced-motion: no-preference) { html:has(.home-hero) { scroll-behavior: smooth; } }
 /* ===== Site-wide cleanup: banners, button spacing, lists ===== */
-main > section:first-of-type { background: #F3F8FC !important; border-bottom: 1px solid #D6E3EE; }
-main .actions { display: flex; flex-wrap: wrap; gap: 12px !important; }
-main ul.service-detail-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; padding: 0; list-style: none; }
-main ul.service-detail-list > li { margin: 0; padding: 16px; background: #FFFFFF; border: 1px solid #D6E3EE; border-radius: 12px; color: #475A6B; }
-main ul.service-detail-list > li::before { content: none; }
+.ca-public-shell main > section:first-of-type { background: #F3F8FC !important; border-bottom: 1px solid #D6E3EE; }
+.ca-public-shell main .actions { display: flex; flex-wrap: wrap; gap: 12px !important; }
+.ca-public-shell main ul.service-detail-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; padding: 0; list-style: none; }
+.ca-public-shell main ul.service-detail-list > li { margin: 0; padding: 16px; background: #FFFFFF; border: 1px solid #D6E3EE; border-radius: 12px; color: #475A6B; }
+.ca-public-shell main ul.service-detail-list > li::before { content: none; }
 /* Public pages follow the strict slate contrast, readable type and split-hero rules. */
 html .ca-public-shell {
   background-color: #FFFFFF;
@@ -2428,7 +2429,7 @@ html .ca-public-shell main :is(p, li, span) {
 html .ca-public-shell main :is(p, li, span) a {
   color: inherit;
 }
-html .ca-public-shell main > section:first-of-type {
+html .ca-public-shell .ca-public-shell main > section:first-of-type {
   background: #F8FAFC !important;
 }
 html .ca-public-shell main > section:nth-of-type(even):not(.cta) {
@@ -2886,7 +2887,7 @@ html { scroll-behavior: smooth; }
   .ca-public-shell main .hero.svc-hero { padding-block:40px; }
   .ca-public-shell main .hero.svc-hero > .wrap { width:calc(100% - 32px); }
   .ca-public-shell main :is(.actions,.actions > *) { width:100%; }
-  .ca-public-shell main .actions { display:flex; flex-direction:column; gap:8px; }
+  .ca-public-shell .ca-public-shell main .actions { display:flex; flex-direction:column; gap:8px; }
   
 }
 @media (prefers-reduced-motion:reduce) {
@@ -3134,7 +3135,7 @@ html .ca-public-shell main .home-services-all {
   justify-content: center;
   margin-top: 24px;
 }
-html .ca-public-shell main .actions {
+html .ca-public-shell .ca-public-shell main .actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -3238,17 +3239,17 @@ html body .button:disabled:not(#_):not(#_){opacity:.5;cursor:not-allowed}
 html body .button-row:not(#_){display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 @media(max-width:620px){html body .mobile-quickbar a:not(#_):not(#_){padding:8px 4px;font-size:12px!important}}
 /* ===== Boxes: one padding, border and radius ===== */
-html body main :is(.card,.service-card,.editorial-hero-card,.legal-content,.callback-form):not(#_){box-sizing:border-box;min-width:0;padding:24px;border:1px solid #D6E3EE;border-radius:16px;overflow-wrap:break-word}
-@media(max-width:620px){html body main :is(.card,.service-card,.editorial-hero-card,.legal-content,.callback-form):not(#_){padding:16px}}
+.ca-public-shell main :is(.card,.service-card,.editorial-hero-card,.legal-content,.callback-form):not(#_){box-sizing:border-box;min-width:0;padding:24px;border:1px solid #D6E3EE;border-radius:16px;overflow-wrap:break-word}
+@media(max-width:620px){.ca-public-shell main :is(.card,.service-card,.editorial-hero-card,.legal-content,.callback-form):not(#_){padding:16px}}
 html body .nav-signin:not(#_):not(#_){white-space:nowrap;padding:8px}
 /* ===== Navbar: never break labels ===== */
 @media(min-width:621px){html body .sitehead--redesigned :is(.topnav a,.nav-signin,.navrow>.button):not(#_):not(#_){white-space:nowrap;flex:0 0 auto;width:auto}}
 @media(min-width:1181px){html body .sitehead--redesigned .topnav:not(#_){display:flex;flex-wrap:nowrap;gap:2px;flex:1 1 auto;justify-content:center}}
 /* ===== Hospital finder: full container width ===== */
-html body main .hospital-finder:not(#_){width:100%;max-width:none;margin:24px 0;padding:32px;border:1px solid #D6E3EE;border-radius:16px;box-sizing:border-box}
-html body main .hospital-finder .hospital-search-row:not(#_){display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}
-html body main .hospital-finder input:not(#_){flex:1 1 240px;min-width:0}
-@media(max-width:620px){html body main .hospital-finder:not(#_){padding:16px}}
+.ca-public-shell main .hospital-finder:not(#_){width:100%;max-width:none;margin:24px 0;padding:32px;border:1px solid #D6E3EE;border-radius:16px;box-sizing:border-box}
+.ca-public-shell main .hospital-finder .hospital-search-row:not(#_){display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}
+.ca-public-shell main .hospital-finder input:not(#_){flex:1 1 240px;min-width:0}
+@media(max-width:620px){.ca-public-shell main .hospital-finder:not(#_){padding:16px}}
 /* ===== Job city photos ===== */
 .city-photo{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin-bottom:12px}
 .city-credit{padding:16px;text-align:center;font-size:12px}
@@ -3266,8 +3267,8 @@ html body .ca-auth-links>button:not(#_):not(#_):not(#_){min-height:32px;padding:
 html body :is(.button,button[type="submit"],.mobile-quickbar a.qb-book,button[aria-pressed="true"],button[role="tab"][aria-selected="true"]):not(#_):not(#_):not(#_):not(.secondary,.ghost,.outline,.ca-auth-links>button,.ca-role-switch>button[aria-pressed="false"],.ca-workspace nav>button:not([aria-current]),button[role="tab"][aria-selected="false"],.button-row>.button+.button){background:rgba(11,99,148,.86)!important;border:1px solid rgba(255,255,255,.55)!important;border-radius:12px!important;backdrop-filter:blur(12px) saturate(160%);-webkit-backdrop-filter:blur(12px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 6px 16px rgba(11,99,148,.24)!important;color:#fff!important}
 html body :is(.button,button[type="submit"]):not(#_):not(#_):not(#_):not(.secondary,.ghost,.outline,.ca-auth-links>button):hover{filter:brightness(.92)}
 /* ===== Space around stand alone buttons ===== */
-html body main :is(.hp-sec,.section) .wrap>:is(a.button,.actions,.button-row,p:has(>a.button)):not(#_),html body main #hospital-finder~a.button:not(#_){margin-top:24px!important}
-html body main :is(.svc-grid,.grid,.hospital-finder)+:is(a.button,div,p):has(.button),html body main :is(.svc-grid,.grid,.hospital-finder)+a.button{margin-top:24px!important}
+.ca-public-shell main :is(.hp-sec,.section) .wrap>:is(a.button,.actions,.button-row,p:has(>a.button)):not(#_),.ca-public-shell main #hospital-finder~a.button:not(#_){margin-top:24px!important}
+.ca-public-shell main :is(.svc-grid,.grid,.hospital-finder)+:is(a.button,div,p):has(.button),.ca-public-shell main :is(.svc-grid,.grid,.hospital-finder)+a.button{margin-top:24px!important}
 /* ===== Mobile navigation ===== */
 .nav-toggle{display:none}
 @media(max-width:1023px){
@@ -3287,13 +3288,13 @@ html body main :is(.svc-grid,.grid,.hospital-finder)+:is(a.button,div,p):has(.bu
 @media(max-width:620px){
   html,body{overflow-x:clip}
   body{padding-bottom:72px}
-  html body main :is(.svc-grid,.grid,.editorial-hero-cards):not(#_){grid-template-columns:minmax(0,1fr)!important}
-  html body main .wrap:not(#_){width:100%;padding-inline:16px}
-  html body main :is(h1):not(#_){font-size:36px!important;line-height:40px!important}
-  html body main :is(.actions,.button-row):not(#_){display:flex;flex-direction:column;align-items:stretch;gap:12px}
-  html body main img:not(#_){max-width:100%;height:auto}
+  .ca-public-shell main :is(.svc-grid,.grid,.editorial-hero-cards):not(#_){grid-template-columns:minmax(0,1fr)!important}
+  .ca-public-shell main .wrap:not(#_){width:100%;padding-inline:16px}
+  .ca-public-shell main :is(h1):not(#_){font-size:36px!important;line-height:40px!important}
+  .ca-public-shell main :is(.actions,.button-row):not(#_){display:flex;flex-direction:column;align-items:stretch;gap:12px}
+  .ca-public-shell main img:not(#_){max-width:100%;height:auto}
 }
-@media(max-width:700px){html body main .hospital-finder input:not(#_){flex:0 0 auto;width:100%;height:48px}html body main .hospital-finder .hospital-search-row>.button:not(#_){width:100%}}
+@media(max-width:700px){.ca-public-shell main .hospital-finder input:not(#_){flex:0 0 auto;width:100%;height:48px}.ca-public-shell main .hospital-finder .hospital-search-row>.button:not(#_){width:100%}}
 /* Design polish: backgrounds, buttons, boxes, slider */
 .ca-public-shell main .hp-sec.hp-alt { background: linear-gradient(180deg,#EDF6FC,#F8FBFD); }
 .ca-public-shell main .button:not(#_):not(#_):not(#_):not(#_) { border-radius: 999px; min-height: 48px; transition: background-color .2s, box-shadow .2s; }
