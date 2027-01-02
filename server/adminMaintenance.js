@@ -36,13 +36,17 @@ function mountAdminMaintenance(app, auth) {
     };
     const entries = await Promise.all(Object.entries(COLLECTIONS).map(async ([key, Model]) => {
       const filter = { isTestData: true };
-      const [count, records] = await Promise.all([
+      const deletableFilter = key === 'bookings'
+        ? { ...filter, paymentStatus: { $nin: ['paid', 'refunded'] }, status: { $ne: 'completed' } }
+        : filter;
+      const [count, deletableCount, records] = await Promise.all([
         Model.countDocuments(filter),
+        Model.countDocuments(deletableFilter),
         Model.find(filter).select(previewFields[key]).sort({ createdAt: -1 }).limit(100).lean(),
       ]);
-      return { key, count, records: records.map((record) => ({ ...record, id: String(record._id) })) };
+      return { key, count, deletableCount, protectedCount: count - deletableCount, records: records.map((record) => ({ ...record, id: String(record._id) })) };
     }));
-    res.json({ items: entries, total: entries.reduce((sum, item) => sum + item.count, 0), previewLimit: 100 });
+    res.json({ items: entries, total: entries.reduce((sum, item) => sum + item.count, 0), deletableTotal: entries.reduce((sum, item) => sum + item.deletableCount, 0), previewLimit: 100 });
   }));
 
   app.patch('/api/admin/test-data/:kind/:id', auth('admin'), safe(async (req, res) => {
