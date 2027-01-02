@@ -54,6 +54,13 @@ test('public account registration cannot create admin roles or accept Mongo quer
  assert.doesNotMatch(index,/User\.findOne\(req\.body\)/);
  assert.doesNotMatch(emailAuth,/User\.findOne\(req\.body\)/);
 });
+test('primary administrator can audit and revoke unexpected admin-role accounts',()=>{
+ const index=src('index.js');
+ assert.match(index,/app\.get\('\/api\/admin\/security\/admin-accounts',auth\('admin'\)/);
+ assert.match(index,/app\.patch\('\/api\/admin\/security\/admin-accounts\/:id\/revoke',auth\('admin'\)/);
+ assert.match(index,/REVOKE ADMIN ACCESS/);
+ assert.match(index,/configured primary administrator cannot be revoked/);
+});
 test('test-data preview is primary-admin-only and returns inspectable marked records',()=>{
  const maintenance=src('adminMaintenance.js');
  assert.match(maintenance,/accountPhone !== configuredPhone/);
