@@ -88,6 +88,6 @@ const sharedCardRule = css.slice(css.indexOf('/* Unified Care Associate card sur
 for (const selector of ['.home-media-card', '.home-service-card', '.home-story-card', '.svc-card', '.detail-panel', '.feature-card', '.contact-card', '.faq-item', '.price-card', '.trust-item', '.hospital-result', '.finder-panel', '.legal-aside', '.legal-content', '.proof-item', '.ca-card', '.ca-admin-shortcuts', '.ca-admin-shortcut', '.ca-auth-card']) {
   assert.ok(sharedCardRule.includes(selector), 'Shared card surface is missing selector: ' + selector);
 }
-assert.match(sharedCardRule, /background:\\s*rgba\\(255,255,255,\\.94\\) !important/, 'All shared cards must use the same white surface');
-assert.match(sharedCardRule, /border-radius:\\s*18px !important/, 'All shared cards must use the same radius');
-assert.match(sharedCardRule, /box-shadow:\\s*0 12px 30px rgba\\(15,36,56,\\.07\\) !important/, 'All shared cards must use the same shadow');
+assert.ok(sharedCardRule.includes('background: rgba(255,255,255,.94) !important'), 'All shared cards must use the same white surface');
+assert.ok(sharedCardRule.includes('border-radius: 18px !important'), 'All shared cards must use the same radius');
+assert.ok(sharedCardRule.includes('box-shadow: 0 12px 30px rgba(15,36,56,.07) !important'), 'All shared cards must use the same shadow');
