@@ -144,7 +144,7 @@ assert.ok(workspace.includes("'/admin/test-data/notifications/'+n._id"));
 assert.match(css, /\.ca-workspace:has\(\.ca-nav-group\) \.ca-record\s*\{[^}]*flex-wrap:\s*wrap/s);
 assert.match(css, /@media\(max-width:760px\)\s*\{[^}]*\.ca-workspace:has\(\.ca-nav-group\) \.ca-sidebar nav\s*\{[^}]*display:grid/s);
 assert.match(workspace, /adminNavGroups\.flatMap/);
-assert.match(workspace, /canManageTestData=user\?\.role==='admin'&&!Array\.isArray\(user\.adminPermissions\)/);
+assert.match(workspace, /canManageTestData=user\?\.role==='admin'&&user\?\.isPrimaryAdmin===true/);
 assert.match(workspace, /ADMIN_SCREEN_PERMISSION/);
 assert.match(workspace, /items\.filter\(\(\[id\]\)=>canAccessAdminScreen\(id\)\)/);
 assert.match(featurePages, /'website'\]\.map/);
