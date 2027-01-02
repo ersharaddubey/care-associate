@@ -12,7 +12,7 @@ const crypto = require('crypto');
 const { User, Booking, PrivateDocument, Referral, Notification, CallbackRequest, Review, ReferralWithdrawal } = require('./models');
 const { creditReferralReward, mountReferralRoutes } = require('./referrals');
 const { buildPublicStats, limits: publicStatsLimits } = require('./publicStats');
-const { mountEmailAuthRoutes } = require('./emailAuth');
+const { mountEmailAuthRoutes, validEmail } = require('./emailAuth');
 // The tabs, adminRoles and eligibility modules are active source files. adminTools is an optional
 // extension and is not currently present; keep its route group disabled until its implementation and tests exist.
 // The fallback loader prevents an optional extension from taking down the API, while required modules stay explicit.
@@ -1192,17 +1192,17 @@ mountReferralRoutes(app,{auth,wrap,newCode:()=>'CA'+crypto.randomBytes(5).toStri
 function requireSuperAdmin(req,res){if(!isPrimaryAdmin(req.user)){res.status(403).json({error:'Only the configured primary administrator can manage admin staff'});return false;}return true;}
 app.get('/api/admin/staff',auth('admin'),wrap(async(req,res)=>{
  if(!requireSuperAdmin(req,res))return;
- const staff=await User.find({role:'admin',adminPermissions:{$exists:true}}).select('name phone adminPermissions adminRoleTemplate createdAt').sort('name');
+ const staff=await User.find({role:'admin',adminPermissions:{$exists:true}}).select('name phone email adminPermissions adminRoleTemplate createdAt').sort('name');
  res.json({items:staff,templates:templateList(),permissions:ADMIN_PERMISSIONS});
 }));
 app.post('/api/admin/staff',auth('admin'),wrap(async(req,res)=>{
  if(!requireSuperAdmin(req,res))return;
- const name=cleanText(req.body.name,80),phone=cleanText(req.body.phone,20),password=typeof req.body.password==='string'?req.body.password:'';
- if(!name||!phone||!/^\d{6}$/.test(password))throw new Error('Enter the staff name, mobile number and an exactly 6-digit numeric password');
+ const name=cleanText(req.body.name,80),phone=cleanText(req.body.phone,20),email=cleanText(req.body.email,254).toLowerCase(),password=typeof req.body.password==='string'?req.body.password:'';
+ if(!name||!phone||!validEmail(email)||!/^\d{6}$/.test(password))throw new Error('Enter the staff name, mobile number and an exactly 6-digit numeric password');
  const {permissions,template}=resolvePermissions(req.body); // a role template (Support staff / Finance staff) or a custom list
- if(await User.findOne({phone}))throw new Error('This phone number is already registered');
- const user=await User.create({name,phone,city:'all',role:'admin',verified:true,adminPermissions:permissions,adminRoleTemplate:template,password:await bcrypt.hash(password,12)});
- res.status(201).json({id:user._id,name:user.name,phone:user.phone,adminPermissions:user.adminPermissions,adminRoleTemplate:user.adminRoleTemplate});
+ if(await User.findOne({$or:[{phone},{email}]}))throw new Error('This mobile number or email is already registered');
+ const user=await User.create({name,phone,email,emailVerified:false,city:'all',role:'admin',verified:true,adminPermissions:permissions,adminRoleTemplate:template,password:await bcrypt.hash(password,12)});
+ res.status(201).json({id:user._id,name:user.name,phone:user.phone,email:user.email,adminPermissions:user.adminPermissions,adminRoleTemplate:user.adminRoleTemplate});
 }));
 app.patch('/api/admin/staff/:id',auth('admin'),wrap(async(req,res)=>{
  if(!requireSuperAdmin(req,res))return;
