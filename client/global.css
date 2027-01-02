@@ -941,6 +941,11 @@ body > main#main > #contact{background:#F3F8FC}
 @media(max-width:620px){.page-head{padding:12px 0 16px;min-height:0}.admin-workspace .page-head{padding:16px;border-radius:17px}.admin-workspace .cms-field{padding:12px}.admin-workspace .cms-bar{padding:16px!important}}
 /* Workspace surfaces use their own neutral backgrounds; no marble texture. */
 /* Remote font import removed; use the local system font stack. */
+@font-face{font-family:'Roboto Flex Pressure';src:url('/assets/fonts/roboto-flex.woff2') format('woff2');font-weight:100 1000;font-stretch:25% 151%;font-display:swap}[data-pressure],[data-pressure] *{font-family:'Roboto Flex Pressure',sans-serif!important}
+[data-pressure] b{display:inline-block;white-space:nowrap;margin-right:.28em;font-weight:inherit}
+[data-pressure] i{display:inline-block;font-style:normal}
+.admin-duplicate-row{background:#FFF4E5!important}
+.admin-duplicate-note{color:#B45309!important}
 *{box-sizing:border-box}
 html,body,#root{min-height:100%;margin:0}
 body{background:#F3F8FC!important}
