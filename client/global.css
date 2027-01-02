@@ -4456,3 +4456,48 @@ body :where(main,.site-main,.page-main,.ca-workspace) :is(
  .ca-workspace .ca-admin-stats { grid-template-columns:1fr; }
  .ca-workspace .ca-topbar { align-items:flex-start; }
 }
+
+
+/* Final text contrast contract: undo legacy global colour forcing on both site and workspace. */
+html body .ca-public-shell main :is(h1,h2,h3,h4,h5,h6,strong,b,th) {
+  color:#0F2438 !important;
+}
+html body .ca-public-shell main :is(p,li,label,small,dd,dt,figcaption,blockquote,.muted,.eyebrow,.form-hint,.help-text,.section-head p) {
+  color:#475A6B !important;
+}
+html body .ca-public-shell main :is(a:not(.btn):not(.button),.link) {
+  color:#0B6394;
+}
+html body .ca-public-shell main :is(input,select,textarea) {
+  color:#0F2438 !important;
+}
+html body .ca-public-shell main :is(input,select,textarea)::placeholder {
+  color:#647789 !important;
+}
+html body main.ca-workspace :is(h1,h2,h3,h4,h5,h6,strong,b,th) {
+  color:#202124 !important;
+}
+html body main.ca-workspace :is(p,li,label,small,dd,dt,figcaption,blockquote,.muted,.ca-eyebrow,.ca-nav-label,.ca-user small) {
+  color:#596168 !important;
+}
+html body main.ca-workspace :is(input,select,textarea) {
+  color:#202124 !important;
+}
+html body main.ca-workspace :is(input,select,textarea)::placeholder {
+  color:#747B80 !important;
+}
+html body main.ca-workspace :is(button,a) {
+  color:inherit;
+}
+html body main.ca-workspace .ca-sidebar nav button[aria-current="page"] {
+  color:#FFFFFF !important;
+}
+html body main.ca-workspace .ca-sidebar nav button[aria-current="page"] * {
+  color:inherit !important;
+}
+html body main.ca-workspace .ca-card :is(h1,h2,h3,h4,strong,b) {
+  color:#202124 !important;
+}
+html body main.ca-workspace .ca-card :is(p,span,small,label,li) {
+  color:#596168 !important;
+}
