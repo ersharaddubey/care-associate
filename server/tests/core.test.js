@@ -90,3 +90,19 @@ test('new hospital non-clinical service categories use standard hourly pricing',
     assert.equal(price.total, 750, service);
   }
 });
+
+
+test('booking schema accepts every online-bookable home and hospital service', () => {
+  const { Booking } = require('../models');
+  const allowed = new Set(Booking.schema.path('service').enumValues);
+  const onlineBookable = [
+    'queue','token','report','accompany','appointment','registration','diagnostics',
+    'medicine','pharmacy','admission','insurance','billing','records','attendant',
+    'food','transport','wheelchair','discharge','other','bedside','home-shift',
+    'home-setup','relief','tiffin','laundry','equipment','home-diagnostics',
+    'elder-companion','digitization','followup','refill','physio','travel','donor'
+  ];
+  for (const service of onlineBookable) {
+    assert.ok(allowed.has(service), 'Booking schema rejects online service: ' + service);
+  }
+});
