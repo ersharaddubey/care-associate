@@ -20,7 +20,7 @@ export default function CmsPage({ msg, adminMode, token, onAuthError }) {
   const [text, setText] = useState({});
   const [sliders, setSliders] = useState({});
   const [settings, setSettings] = useState({});
-  const [page, setPage] = useState('home');
+  const [page, setPage] = useState(null);
   const [tab, setTab] = useState('text');
   const [query, setQuery] = useState('');
   const [limit, setLimit] = useState(40);
@@ -99,21 +99,27 @@ export default function CmsPage({ msg, adminMode, token, onAuthError }) {
 
   if (!defaults) return <section className="card listing"><p className="empty">Loading content…</p></section>;
 
+  const open = (id) => { setPage(id); setTab('text'); setLimit(40); setQuery(''); window.scrollTo(0, 0); };
+  const saveButton = <button className="button" disabled={!dirty || busy} onClick={save}>{busy ? 'Saving…' : dirty ? 'Save changes' : 'All saved'}</button>;
+
+  if (!page) return <>
+    <section className="card listing cms-bar"><div><h2>Website content</h2><p>Choose what you want to update.</p></div>{dirty && <div className="button-row">{saveButton}</div>}</section>
+    <div className="ca-admin-shortcut-grid">
+      {[...defaults.pages, { id: '__settings', name: 'Contact details' }].map((p) => <button type="button" className="ca-admin-shortcut" key={p.id} onClick={() => open(p.id)}><b>{p.name}</b><em>Open and edit</em></button>)}
+    </div>
+  </>;
+
   const isGlobal = page === 'global';
   const isSettings = page === '__settings';
   return <>
     <section className="card listing cms-bar">
-      <div>{adminMode ? <h1 className="cms-title">Admin panel</h1> : <h2>Website content</h2>}<p>Pick a page, change its text or slider, then press <b>Save changes</b>.</p></div>
+      <div><h2>{isSettings ? 'Contact details' : (defaults.pages.find((p) => p.id === page) || {}).name}</h2><p>Make your changes, then press <b>Save changes</b>.</p></div>
       <div className="button-row">
-        <a className="button" href={pageUrl(page)} target="_blank" rel="noreferrer">View page</a>
-        <button className="button" disabled={!dirty || busy} onClick={save}>{busy ? 'Saving…' : dirty ? 'Save changes' : 'All saved'}</button>
+        <button type="button" className="button" onClick={() => open(null)}>All pages</button>
+        {!isSettings && <a className="button" href={pageUrl(page)} target="_blank" rel="noreferrer">View page</a>}
+        {saveButton}
       </div>
     </section>
-
-    <div className="chips cms-pages" role="tablist" aria-label="Pages">
-      {defaults.pages.map((p) => <button key={p.id} role="tab" aria-selected={page === p.id} className="button" onClick={() => { setPage(p.id); setLimit(40); setQuery(''); if (p.id === 'global') setTab('text'); }}>{p.name}</button>)}
-      <button role="tab" aria-selected={isSettings} className="button" onClick={() => setPage('__settings')}>Contact details</button>
-    </div>
 
     {!isGlobal && !isSettings && <div className="roles cms-tabs" role="tablist">
       <button role="tab" aria-selected={tab === 'text'} className="button" onClick={() => setTab('text')}>Page text</button>

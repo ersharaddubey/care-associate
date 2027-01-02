@@ -3962,3 +3962,13 @@ html body .ca-workspace .ca-main :is(.ca-card,.feature-panel,.card,.listing,.adm
 }
 html body .ca-workspace .ca-sidebar nav button b:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) { color: inherit !important; font-size: 15px !important; }
 @media (min-width: 761px) { .ca-sidebar nav { flex: 1; min-height: 0; overflow-y: auto; } .ca-nav-group { flex: 0 0 auto; } }
+
+/* Menu boxes on the overview and the website content list */
+.ca-menu { margin-top: 24px; }
+.ca-menu-title { margin: 0 0 10px; color: var(--app-muted); font-size: 14px; }
+html body .ca-workspace .ca-admin-shortcut-grid:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) { display: grid; grid-template-columns: repeat(auto-fill,minmax(min(100%,210px),1fr)) !important; gap: 12px; }
+html body .ca-workspace .ca-admin-shortcut { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-height: 0; padding: 16px; border-radius: 16px; color: var(--app-ink); text-align: left; cursor: pointer; }
+.ca-admin-shortcut svg { width: 24px; height: 24px; margin-bottom: 4px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+html body .ca-workspace .ca-admin-shortcut:hover:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) { border-color: var(--app-ink) !important; }
+.ca-admin-shortcut em { color: var(--app-muted); font-size: 13px; font-style: normal; }
+html body .ca-workspace .cms-tabs button[aria-selected="false"]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) { background: var(--app-surface) !important; color: var(--app-ink) !important; border: 1px solid var(--app-line) !important; }
