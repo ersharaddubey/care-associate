@@ -217,7 +217,7 @@ const isAuthorizedAdmin = (user) => isPrimaryAdmin(user) || isDelegatedAdmin(use
 const adminTokenDays = () => Math.min(2, Math.max(1, Math.floor(Number(process.env.ADMIN_TOKEN_DAYS) || 1)));
 const sign = (u) => jwt.sign({ id: u._id, role: u.role }, process.env.JWT_SECRET, { expiresIn: u.role === 'admin' ? `${adminTokenDays()}d` : '30d' });
 const pub = (u) => ({
-  id: u._id, name: u.name, phone: u.phone, phoneVerified: !!u.phoneVerified, role: u.role, isTestData: !!u.isTestData, adminPermissions:u.adminPermissions, city: u.city, address:u.address||'', hospitalCoverage:u.hospitalCoverage||[], verified: u.verified, isSuspended: !!u.isSuspended, ratingAverage: u.ratingAverage || 0, ratingCount: u.ratingCount || 0,
+  id: u._id, name: u.name, phone: u.phone, phoneVerified: !!u.phoneVerified, role: u.role, isPrimaryAdmin:isPrimaryAdmin(u), isTestData: !!u.isTestData, adminPermissions:u.adminPermissions, city: u.city, address:u.address||'', hospitalCoverage:u.hospitalCoverage||[], verified: u.verified, isSuspended: !!u.isSuspended, ratingAverage: u.ratingAverage || 0, ratingCount: u.ratingCount || 0,
   available: u.available !== false, leaveDates: u.leaveDates || [], referralCode: u.referralCode || '', referralRewardBalance: Number(u.referralRewardBalance || 0), couponCommissionBalance: Number(u.couponCommissionBalance || 0),
   email: u.email || '', emailVerified: !!u.emailVerified, upiId: u.upiId || '', aadhaarUploaded: !!u.aadhaarUploaded, aadhaarAt: u.aadhaarAt, panUploaded: !!u.panUploaded, photoUploaded: !!u.photoUploaded, language: u.language || 'en',
   needs: u.needs || [], uiMode: u.uiMode || 'full', onboarded: !!u.onboarded, visibleFeatures: visibleFeatures(u),
