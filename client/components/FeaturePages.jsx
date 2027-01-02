@@ -233,9 +233,9 @@ function AdminPage({page,api,msg,openFile,canManageTestData=false}){
 export default function FeaturePage({page,user,api,msg,onUserChange,openFile,bookingId,onBack,canManageTestData=false}){
  if(page==='profile')return <><Profile user={user} api={api} msg={msg} onUserChange={onUserChange}/>{user.role==='helper'&&<UpiEditor user={user} api={api} msg={msg} onUserChange={onUserChange}/>}{user.role==='helper'&&<KycProfile user={user} api={api} msg={msg} onUserChange={onUserChange}/>}</>;
  if(page==='family'&&user?.role==='patient')return <PatientTools api={api} msg={msg}/>;
- if(page==='emergency'&&user?.role==='admin')return <AdminPage page="emergency" api={api} msg={msg} openFile={openFile}/>;
- if(page==='incidents'&&user?.role==='admin')return <AdminPage page="incidents" api={api} msg={msg} openFile={openFile}/>;
- if(page==='documents'&&user?.role==='admin')return <AdminPage page="documents" api={api} msg={msg} openFile={openFile}/>;
+ if(page==='emergency'&&user?.role==='admin')return <AdminPage page="emergency" api={api} msg={msg} openFile={openFile} canManageTestData={canManageTestData}/>;
+ if(page==='incidents'&&user?.role==='admin')return <AdminPage page="incidents" api={api} msg={msg} openFile={openFile} canManageTestData={canManageTestData}/>;
+ if(page==='documents'&&user?.role==='admin')return <AdminPage page="documents" api={api} msg={msg} openFile={openFile} canManageTestData={canManageTestData}/>;
  if(page==='documents'&&user?.role!=='admin')return <Documents api={api} msg={msg} user={user} openFile={openFile}/>;
  if(page==='calendar'&&user?.role==='helper')return <AvailabilityTools user={user} api={api} msg={msg} onUserChange={onUserChange}/>;
  if(page==='visit')return <VisitTools api={api} msg={msg} user={user} bookingId={bookingId} onBack={onBack}/>;
@@ -247,7 +247,6 @@ export default function FeaturePage({page,user,api,msg,onUserChange,openFile,boo
  if(page==='reports'&&user?.role==='admin')return <ReportsExport openFile={openFile}/>;
  if(page==='data-cleanup'&&user?.role==='admin'&&canManageTestData)return <DataCleanup api={api} msg={msg}/>;
   if(page==='data-cleanup'&&user?.role==='admin')return <Panel title="Test data cleanup"><p>Only the configured primary administrator can view or delete test data.</p></Panel>;
- if(page==='emergency'&&user?.role==='admin')return <AdminPage page={page} api={api} msg={msg} openFile={openFile} canManageTestData={canManageTestData}/>;
  if(['emergency','safety','performance','earnings','jobs'].includes(page))return <SimpleRecords page={page} api={api} msg={msg} user={user} onUserChange={onUserChange}/>;
  if(ADMIN[page])return <AdminPage page={page} api={api} msg={msg} openFile={openFile} canManageTestData={canManageTestData}/>;
  return null;
