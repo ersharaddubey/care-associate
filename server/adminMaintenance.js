@@ -90,6 +90,7 @@ function mountAdminMaintenance(app, auth) {
       deleted[key] = result.deletedCount || 0;
     }
     let protectedUsers = 0;
+    let deletedUsers = 0;
     const testUsers = await User.find({ isTestData: true, role: { $ne: 'admin' } }).select('_id aadhaarUploaded panUploaded photoUploaded verified upiId referralRewardBalance couponCommissionBalance').lean();
     for (const user of testUsers) {
       const id = user._id;
@@ -108,15 +109,17 @@ function mountAdminMaintenance(app, auth) {
         User.countDocuments({ suspendedBy: id }),
       ]);
       if (references.some(Boolean) || user.aadhaarUploaded || user.panUploaded || user.photoUploaded || user.verified || user.upiId || Number(user.referralRewardBalance || 0) > 0 || Number(user.couponCommissionBalance || 0) > 0) { protectedUsers += 1; continue; }
+      const userDeletion = await User.deleteOne({ _id: id, isTestData: true, role: { $ne: 'admin' } });
+      if (!userDeletion.deletedCount) { protectedUsers += 1; continue; }
+      deletedUsers += userDeletion.deletedCount;
       await Promise.all([
         Notification.deleteMany({ recipient: id }),
         NotificationPreference.deleteMany({ user: id }),
         NotificationDelivery.deleteMany({ user: id }),
         ClientDiagnostic.deleteMany({ user: id }),
       ]);
-      await User.deleteOne({ _id: id, isTestData: true, role: { $ne: 'admin' } });
     }
-    deleted.users = testUsers.length - protectedUsers;
+    deleted.users = deletedUsers;
     const total = Object.values(deleted).reduce((sum, count) => sum + count, 0);
     await AuditLog.create({
       actor: req.user._id,
