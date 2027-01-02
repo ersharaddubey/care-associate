@@ -49,6 +49,13 @@ test('admin staff can use per-account email OTP without gaining primary-admin pr
  assert.match(index,/user\.email=email;user\.emailVerified=false/);
  assert.match(index,/function requireSuperAdmin\(req,res\)\{if\(!isPrimaryAdmin\(req\.user\)\)/);
 });
+test('delegated admin permissions default-deny unknown APIs and map helper safety/finance actions',()=>{
+ const index=src('index.js');
+ assert.match(index,/path\.startsWith\('\/api\/admin\/helpers'\) && path\.includes\('\/suspension'\)/);
+ assert.match(index,/path\.startsWith\('\/api\/admin\/helpers'\) && path\.includes\('\/payouts'\)/);
+ assert.match(index,/path === '\/api\/admin' \|\| path === '\/api\/admin\/overview'/);
+ assert.doesNotMatch(index,/path\.startsWith\('\/api\/admin'\) \|\| path === '\/api\/me'/);
+});
 test('public account registration cannot create admin roles or accept Mongo query objects as identifiers',()=>{
  const emailAuth=src('emailAuth.js');
  const index=src('index.js');
