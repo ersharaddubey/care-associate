@@ -4019,3 +4019,24 @@ html body .sitehead.sitehead--redesigned.is-scrolled:not(#_){background:rgba(255
 .ca-workspace .feature-panel article .button { min-height:40px; padding:9px 13px; }
 .ca-workspace .feature-panel article { min-width:0; }
 .ca-workspace .feature-panel article > div { min-width:0; }
+
+.ca-workspace:has(.ca-nav-group) .ca-topbar {
+  padding:18px 22px;
+  border:1px solid rgba(255,255,255,.88);
+  border-radius:18px;
+  background:rgba(255,255,255,.68);
+  box-shadow:0 10px 28px rgba(15,36,56,.055);
+  backdrop-filter:blur(16px);
+}
+.ca-workspace:has(.ca-nav-group) .feature-panel,
+.ca-workspace:has(.ca-nav-group) .admin-table-wrap,
+.ca-workspace:has(.ca-nav-group) .admin-staff-form {
+  border:1px solid rgba(255,255,255,.92)!important;
+  border-radius:18px!important;
+  background:rgba(255,255,255,.78)!important;
+  box-shadow:0 12px 30px rgba(15,36,56,.065)!important;
+  backdrop-filter:blur(16px);
+}
+.ca-workspace:has(.ca-nav-group) .feature-panel { padding:clamp(18px,2.5vw,28px); }
+.ca-workspace:has(.ca-nav-group) .feature-panel .section-title { margin-bottom:18px; }
+.ca-workspace:has(.ca-nav-group) .feature-panel .section-title h2 { color:#0F2438; }
