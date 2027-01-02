@@ -13,9 +13,9 @@ const models = fs.readFileSync('../server/models.js', 'utf8');
 /* 0. Public pages use one restrained button, container and responsive-card contract. */
 assert.match(css, /--ca-content-max:\s*1200px/);
 assert.match(css, /--ca-page-gutter:\s*24px/);
-assert.match(css, /html body\[data-public-shell="true"\] \.btn,/);
+assert.match(css, /html \.ca-public-shell \.btn,/);
 assert.match(css, /grid-template-columns:repeat\(auto-fit,minmax\(min\(100%,280px\),1fr\)\)/);
-assert.match(css, /html body\[data-public-shell="true"\] main \.hospital-finder/);
+assert.match(css, /html \.ca-public-shell main \.hospital-finder/);
 assert.match(css, /--ca-button-height:\s*44px/);
 
 /* 1. Workspace + admin surfaces that must stay fluid. */
@@ -48,7 +48,7 @@ assert.match(
 
 /* 3. The multi-row public header must not stay pinned on tablet/phone widths,
       otherwise it permanently covers the top of every page. */
-assert.match(css, /html body\[data-public-shell="true"\]\s*>\s*\.sitehead--redesigned\s*\{[^}]*position:\s*sticky/s, 'Desktop public header should stay sticky');
+assert.match(css, /html \.ca-public-shell\s*>\s*\.sitehead--redesigned\s*\{[^}]*position:\s*sticky/s, 'Desktop public header should stay sticky');
 assert.match(
   css,
   /@media\s*\(max-width:1180px\)\s*\{[\s\S]{0,700}?\.sitehead--redesigned\s*\{\s*position:\s*static/,
@@ -65,12 +65,12 @@ assert.doesNotMatch(css, /\.mobile-nav\s*\{/, 'No dropdown mobile navigation CSS
       The footer glows are offset outside their box, so the footer clips them. */
 assert.match(
   css,
-  /html body\[data-public-shell="true"\]\s*>\s*\.sitefoot\s*\{[^}]*overflow:\s*clip/,
+  /html \.ca-public-shell\s*>\s*\.sitefoot\s*\{[^}]*overflow:\s*clip/,
   'Public footer must clip its decorative glow pseudo-elements'
 );
 assert.doesNotMatch(
   css,
-  /html body\[data-public-shell="true"\]\s*>\s*\.sitefoot\s*\{[^}]*overflow:\s*visible/,
+  /html \.ca-public-shell\s*>\s*\.sitefoot\s*\{[^}]*overflow:\s*visible/,
   'Public footer must not let decorative glows escape the page box'
 );
 assert.match(footer, /className="sitefoot"/, 'Footer markup changed unexpectedly');
@@ -81,12 +81,12 @@ assert.doesNotMatch(css, /(html|body)[^{}]*\{[^}]*overflow-x:\s*hidden/, 'Fix ov
       layer that used to fight the responsive rules stays deleted. */
 assert.match(
   css,
-  /html:has\(body\[data-public-shell="true"\]\)\s*\{[^}]*overflow-x:\s*clip/,
+  /html:has\(\.ca-public-shell\)\s*\{[^}]*overflow-x:\s*clip/,
   'Public shell must clip horizontal overflow at the document level'
 );
 assert.match(
   css,
-  /html body\[data-public-shell="true"\]\s*\{[^}]*overflow-x:\s*clip/,
+  /html \.ca-public-shell\s*\{[^}]*overflow-x:\s*clip/,
   'Public body must clip horizontal overflow'
 );
 assert.doesNotMatch(css, /\.appshell\b/, 'Legacy .appshell layer must stay removed');
@@ -96,7 +96,7 @@ assert.ok(css.split('\n').length < 4500, 'global.css keeps growing back: prune d
 assert.match(css, /\.mobile-quickbar\s*\{[^}]*grid-template-columns:\s*repeat\(4,/, 'Mobile quick actions must stay a single row of four buttons');
 assert.match(
   css,
-  /html body\[data-public-shell="true"\]\s*>\s*\.sitefoot\s*\{\s*padding:[^}]*96px/,
+  /html \.ca-public-shell\s*>\s*\.sitefoot\s*\{\s*padding:[^}]*96px/,
   'Footer needs bottom padding so the quick action bar cannot cover content'
 );
 
