@@ -102,3 +102,10 @@ assert.match(css, /Workspace refresh: restrained operations shell/, 'Workspace m
 assert.match(css, /\.ca-workspace \.ca-sidebar[\s\S]*?background:#F8F8F7/, 'Workspace sidebar must use the neutral reference layout');
 assert.match(css, /\.ca-workspace \.ca-sidebar nav button\[aria-current="page"\][\s\S]*?background:#202124/, 'Active workspace navigation must use a high-contrast dark pill');
 assert.match(css, /\.ca-workspace \.ca-admin-stats \{ grid-template-columns:repeat\(auto-fit,minmax\(190px,1fr\)\)/, 'Admin metrics must use a responsive card grid');
+
+// CSS ownership and scope regression guards.
+assert.doesNotMatch(css, /body\\s+:where\\(main,\\.site-main,\\.page-main\\)/, 'Public content styling must not leak into role workspaces');
+assert.match(css, /\\.ca-public-shell\\s+:where\\(main,\\.site-main,\\.page-main\\)/, 'Public content styling must be scoped to the public shell');
+assert.match(css, /\\.admin-duplicate-row/, 'Admin duplicate state must be styled in global.css');
+const pressure = fs.readFileSync(path.join(root, 'components/TextPressure.jsx'), 'utf8');
+assert.doesNotMatch(pressure, /<style|@font-face/, 'Components must not inject stylesheet rules');
