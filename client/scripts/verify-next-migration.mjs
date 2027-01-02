@@ -122,8 +122,8 @@ const pageRegistry = fs.readFileSync(path.join(root, 'lib/pages.js'), 'utf8');
 assert.ok(pageRegistry.includes("slug + '.html'"), 'Legal .html URLs must remain statically generated');
 
 const shell = fs.readFileSync(path.join(root, 'components/Shell.jsx'), 'utf8');
-assert.match(shell, /import ['"]\.\.\/global\.css['"]/, 'Public shell must use the one global CSS entrypoint');
-assert.deepEqual(shell.split('\n').filter((line) => /^import .*\.css['"]/.test(line)), ["import '../global.css';"], 'Public shell must load only global.css');
+assert.match(rootLayout, /import ['"]\.\.\/global\.css['"]/, 'Root layout must own the single global CSS entrypoint');
+assert.deepEqual(shell.split('\n').filter((line) => /^import .*\.css['"]/.test(line)), [], 'Public shell must not load a duplicate global stylesheet');
 assert.doesNotMatch(shell, /href=\{\`\/\$\{n\}\.css\`\}/, 'Public shell must not reference missing static CSS files');
 assert.match(globalStyles, /@import\s+["']tailwindcss["']/, 'Single global stylesheet must include Tailwind CSS');
 assert.match(globalStyles, /@import\s+["']tailwindcss["']\s+source\(["']\.["']\)/, 'Tailwind must scan the complete web project');
