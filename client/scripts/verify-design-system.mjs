@@ -83,6 +83,12 @@ assert.equal((home.match(/images\.unsplash\.com/g) || []).length, 3, 'Homepage u
 const photoIds = [...home.matchAll(/images\.unsplash\.com\/(photo-[^?"]+)/g)].map((match) => match[1]);
 assert.equal(new Set(photoIds).size, photoIds.length, 'Homepage photography must not repeat an image');
 
+
+assert.match(css, /Final text contrast contract: undo legacy global colour forcing/, 'A final text contrast contract must neutralize legacy global colour overrides');
+assert.match(css, /html body \.ca-public-shell main :is\(p,li,label,small,dd,dt,figcaption,blockquote,\.muted,\.eyebrow,\.form-hint,\.help-text,\.section-head p\)\s*\{\s*color:#475A6B !important;/, 'Public page body text must use readable slate contrast');
+assert.match(css, /html body main\.ca-workspace :is\(p,li,label,small,dd,dt,figcaption,blockquote,\.muted,\.ca-eyebrow,\.ca-nav-label,\.ca-user small\)\s*\{\s*color:#596168 !important;/, 'Workspace body text must use readable neutral contrast');
+assert.match(css, /\.ca-sidebar nav button\[aria-current="page"\]\s*\{\s*color:#FFFFFF !important;/, 'Active workspace navigation text must remain white on dark background');
+
 console.log('Design-system source contract passed (cross-platform palette, typography, stable navigation and reduced-motion support).');
 
 
