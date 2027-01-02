@@ -61,6 +61,8 @@ test('primary administrator can audit and revoke unexpected admin-role accounts'
  assert.match(index,/REVOKE ADMIN ACCESS/);
  assert.match(index,/configured primary administrator cannot be revoked/);
  assert.match(index,/user\.isSuspended=true/);
+ assert.match(index,/user\.suspensionReason='Administrator access revoked after security review'/);
+ assert.match(index,/user\.suspendedBy=req\.user\._id/);
 });
 test('test-data preview is primary-admin-only and returns inspectable marked records',()=>{
  const maintenance=src('adminMaintenance.js');
