@@ -4238,3 +4238,78 @@ html body[data-public-shell="true"] main #hospitalResults { margin:0; }
 @media(prefers-reduced-motion:reduce) {
   html body[data-public-shell="true"] * { scroll-behavior:auto!important; transition-duration:.01ms!important; }
 }
+
+
+/* Unified Care Associate card surface — consistent across every public page and workspace. */
+body :where(main,.site-main,.page-main,.ca-workspace) :is(
+  .home-media-card,
+  .home-service-card,
+  .home-story-card,
+  .svc-card,
+  .detail-panel,
+  .editorial-hero-card:not(.editorial-hero-card-primary),
+  .app-qr-wrap,
+  .hospital-finder,
+  .faq-item,
+  .tile,
+  .ticket,
+  .step-card,
+  .feature-card,
+  .contact-card,
+  .action-tile,
+  .card,
+  .panel,
+  .content-card,
+  .feature-panel,
+  .dashboard-card,
+  .stat-card,
+  .admin-card,
+  .admin-panel,
+  .auth-card,
+  .login-card,
+  .profile-card,
+  .booking-card,
+  .ca-card,
+  .ca-admin-shortcut
+) {
+  background: rgba(255,255,255,.94) !important;
+  border: 1px solid #D6E3EE !important;
+  border-radius: 18px !important;
+  box-shadow: 0 12px 30px rgba(15,36,56,.07) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+body :where(main,.site-main,.page-main,.ca-workspace) :is(
+  .home-media-card,
+  .home-service-card,
+  .home-story-card,
+  .svc-card,
+  .detail-panel,
+  .editorial-hero-card:not(.editorial-hero-card-primary),
+  .app-qr-wrap,
+  .hospital-finder,
+  .faq-item,
+  .tile,
+  .ticket,
+  .step-card,
+  .feature-card,
+  .contact-card,
+  .action-tile,
+  .card,
+  .panel,
+  .content-card,
+  .feature-panel,
+  .dashboard-card,
+  .stat-card,
+  .admin-card,
+  .admin-panel,
+  .auth-card,
+  .login-card,
+  .profile-card,
+  .booking-card,
+  .ca-card,
+  .ca-admin-shortcut
+):hover {
+  border-color: rgba(11,99,148,.42) !important;
+  box-shadow: 0 16px 36px rgba(15,36,56,.10) !important;
+}
