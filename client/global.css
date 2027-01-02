@@ -4248,15 +4248,15 @@ html .ca-public-shell main #hospitalResults { margin:0; }
 }
 
 
+/* Public card polish stays inside the public shell. Workspace and hero cards keep their own surfaces. */
 /* Unified Care Associate card surface — consistent across every public page and workspace. */
-body :where(main,.site-main,.page-main,.ca-workspace) :is(
+.ca-public-shell :where(main,.site-main,.page-main) :is(
   .home-media-card,
   .home-service-card,
   .home-story-card,
   .svc-card,
   .detail-panel,
-  .editorial-hero-card:not(.editorial-hero-card-primary),
-  .app-qr-wrap,
+    .app-qr-wrap,
   .hospital-finder,
   .faq-item,
   .price-card,
@@ -4277,15 +4277,6 @@ body :where(main,.site-main,.page-main,.ca-workspace) :is(
   .stat-card,
   .admin-card,
   .admin-panel,
-  .auth-card,
-  .login-card,
-  .profile-card,
-  .booking-card,
-  .ca-card,
-  .ca-auth-card,
-  .ca-admin-shortcut,
-  .ca-admin-shortcuts,
-  .ca-admin-welcome,
   .legal-aside,
   .legal-content,
   .proof-item,
@@ -4298,14 +4289,13 @@ body :where(main,.site-main,.page-main,.ca-workspace) :is(
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
 }
-body :where(main,.site-main,.page-main,.ca-workspace) :is(
+.ca-public-shell :where(main,.site-main,.page-main) :is(
   .home-media-card,
   .home-service-card,
   .home-story-card,
   .svc-card,
   .detail-panel,
-  .editorial-hero-card:not(.editorial-hero-card-primary),
-  .app-qr-wrap,
+    .app-qr-wrap,
   .hospital-finder,
   .faq-item,
   .price-card,
@@ -4326,15 +4316,6 @@ body :where(main,.site-main,.page-main,.ca-workspace) :is(
   .stat-card,
   .admin-card,
   .admin-panel,
-  .auth-card,
-  .login-card,
-  .profile-card,
-  .booking-card,
-  .ca-card,
-  .ca-auth-card,
-  .ca-admin-shortcut,
-  .ca-admin-shortcuts,
-  .ca-admin-welcome,
   .legal-aside,
   .legal-content,
   .proof-item,
