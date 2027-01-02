@@ -112,6 +112,13 @@ assert.match(css, /:where\(a,button,input,select,textarea,summary,\[role="button
 assert.match(css, /outline:\s*3px solid #0B6394/);
 assert.match(css, /\.ca-workspace :where\(button,input,select,textarea\)\s*\{[^}]*min-height:\s*44px/s);
 assert.match(css, /\.ca-workspace \.admin-table-wrap\s*\{[^}]*overflow-x:\s*auto/s);
+
+assert.match(css, /main \.svc-grid > \.svc-card\s*\{/);
+assert.match(css, /main \.detail-panel\s*\{/);
+assert.match(css, /\.ca-workspace \.ca-form\s*\{[^}]*grid-template-columns:\s*repeat\(2,minmax\(0,1fr\)\)/s);
+assert.match(css, /\.ca-workspace \.admin-data-table\s*\{[^}]*min-width:\s*680px/s);
+assert.match(css, /background:\s*var\(--bg-main\)/);
+
 assert.match(css, /@media \(max-width: 620px\)\s*\{[^}]*\.ca-workspace :where\(input,select,textarea\)\s*\{[^}]*font-size:\s*16px/s);
 
 
