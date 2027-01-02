@@ -1,3 +1,5 @@
+import Shell from '../../components/Shell';
+
 export default function SiteLayout({ children }) {
-  return children;
+  return <Shell>{children}</Shell>;
 }
