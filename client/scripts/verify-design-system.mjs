@@ -85,7 +85,7 @@ console.log('Design-system source contract passed (cross-platform palette, typog
 
 assert.match(css, /Unified Care Associate card surface/, 'A single shared card surface must be defined for public pages and workspace');
 const sharedCardRule = css.slice(css.indexOf('/* Unified Care Associate card surface'));
-for (const selector of ['.home-media-card', '.home-service-card', '.home-story-card', '.svc-card', '.detail-panel', '.feature-card', '.contact-card', '.faq-item', '.price-card', '.trust-item', '.hospital-result', '.finder-panel', '.legal-aside', '.legal-content', '.proof-item', '.ca-card', '.ca-admin-shortcuts', '.ca-admin-shortcut', '.ca-auth-card']) {
+for (const selector of ['.home-media-card', '.home-service-card', '.home-story-card', '.svc-card', '.detail-panel', '.feature-card', '.contact-card', '.faq-item', '.price-card', '.trust-item', '.hospital-result', '.finder-panel', '.legal-aside', '.legal-content', '.proof-item', '.ca-card', '.ca-admin-shortcuts', '.ca-admin-shortcut', '.ca-admin-welcome', '.legal-aside', '.legal-content', '.proof-item', '.callback-form', '.ca-auth-card']) {
   assert.ok(sharedCardRule.includes(selector), 'Shared card surface is missing selector: ' + selector);
 }
 assert.ok(sharedCardRule.includes('background: rgba(255,255,255,.94) !important'), 'All shared cards must use the same white surface');
