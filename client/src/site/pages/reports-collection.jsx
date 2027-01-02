@@ -13,10 +13,10 @@ export default function PReportsCollection() {
               For patients whose reports are ready but need an authorised person to collect them from the diagnostic centre or hospital.
             </p>
             <div className="actions">
-              <a className="btn btn-primary" href="/dashboard/?next=book&service=report">
+              <a className="button" href="/dashboard/?next=book&service=report">
                 Request this service
               </a>
-              <a className="btn btn-primary" href="/contact/">
+              <a className="button" href="/contact/">
                 Ask our team
               </a>
             </div>
@@ -121,10 +121,10 @@ export default function PReportsCollection() {
             </p>
           </article>
           <div className="actions">
-            <a className="btn btn-primary" href="/dashboard/?next=book&service=report">
+            <a className="button" href="/dashboard/?next=book&service=report">
               Request Medical Reports Collection
             </a>
-            <a className="btn btn-primary" href="/services/">
+            <a className="button" href="/services/">
               Compare all services
             </a>
           </div>

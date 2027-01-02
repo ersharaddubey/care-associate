@@ -13,10 +13,10 @@ export default function PMedicalRecordsCollection() {
               For patients who need authorised copies of reports, discharge summaries or prescriptions from the medical-records desk.
             </p>
             <div className="actions">
-              <a className="btn btn-primary" href="/dashboard/?next=book&service=records">
+              <a className="button" href="/dashboard/?next=book&service=records">
                 Request this service
               </a>
-              <a className="btn btn-primary" href="/contact/">
+              <a className="button" href="/contact/">
                 Ask our team
               </a>
             </div>
@@ -121,10 +121,10 @@ export default function PMedicalRecordsCollection() {
             </p>
           </article>
           <div className="actions">
-            <a className="btn btn-primary" href="/dashboard/?next=book&service=records">
+            <a className="button" href="/dashboard/?next=book&service=records">
               Request Medical Records Collection
             </a>
-            <a className="btn btn-primary" href="/services/">
+            <a className="button" href="/services/">
               Compare all services
             </a>
           </div>

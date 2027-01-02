@@ -13,8 +13,8 @@ export default function PHowItWorks() {
               Book a defined non-clinical task, confirm details, and track progress to authorised handover. Clinical decisions stay with the treating team.
             </p>
             <div className="actions">
-              <a className="btn btn-primary" href="/dashboard/?next=book">Request assistance</a>
-              <a className="btn btn-primary" href="/services/">Browse services</a>
+              <a className="button" href="/dashboard/?next=book">Request assistance</a>
+              <a className="button" href="/services/">Browse services</a>
             </div>
           </div>
           <img
@@ -68,8 +68,8 @@ export default function PHowItWorks() {
             <li>No unauthorised access to patient records</li>
           </ul>
           <div className="actions mt-6">
-            <a className="btn btn-primary" href="/safety/">Safety standards</a>
-            <a className="btn btn-primary" href="/faq/">FAQ</a>
+            <a className="button" href="/safety/">Safety standards</a>
+            <a className="button" href="/faq/">FAQ</a>
           </div>
         </div>
       </section>

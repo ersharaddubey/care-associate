@@ -13,10 +13,10 @@ export default function POpdRegistration() {
               For new or returning out-patients who need help with registration formalities at the hospital.
             </p>
             <div className="actions">
-              <a className="btn btn-primary" href="/dashboard/?next=book&service=registration">
+              <a className="button" href="/dashboard/?next=book&service=registration">
                 Request this service
               </a>
-              <a className="btn btn-primary" href="/contact/">
+              <a className="button" href="/contact/">
                 Ask our team
               </a>
             </div>
@@ -121,10 +121,10 @@ export default function POpdRegistration() {
             </p>
           </article>
           <div className="actions">
-            <a className="btn btn-primary" href="/dashboard/?next=book&service=registration">
+            <a className="button" href="/dashboard/?next=book&service=registration">
               Request OPD Registration Assistance
             </a>
-            <a className="btn btn-primary" href="/services/">
+            <a className="button" href="/services/">
               Compare all services
             </a>
           </div>

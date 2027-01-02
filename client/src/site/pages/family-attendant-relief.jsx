@@ -13,10 +13,10 @@ export default function PFamilyAttendantRelief() {
               A family caregiver who needs a scheduled short break while a stable patient receives non-clinical company.
             </p>
             <div className="actions">
-              <a className="btn btn-primary" href="/dashboard/?next=book&service=relief">
+              <a className="button" href="/dashboard/?next=book&service=relief">
                 Request this service
               </a>
-              <a className="btn btn-primary" href="/contact/">
+              <a className="button" href="/contact/">
                 Ask our team
               </a>
             </div>
@@ -125,10 +125,10 @@ export default function PFamilyAttendantRelief() {
             </p>
           </article>
           <div className="actions">
-            <a className="btn btn-primary" href="/dashboard/?next=book&service=relief">
+            <a className="button" href="/dashboard/?next=book&service=relief">
               Request Family Attendant Relief Shift
             </a>
-            <a className="btn btn-primary" href="/#services">
+            <a className="button" href="/#services">
               Compare services
             </a>
           </div>

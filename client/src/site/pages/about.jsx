@@ -13,8 +13,8 @@ export default function PAbout() {
               Queues, counters, reports, pharmacy runs, admission forms and family coordination — a hospital visit is rarely just a doctor&apos;s appointment. Care Associate exists to make the practical side of that day clearer and less lonely.
             </p>
             <div className="actions">
-              <a className="btn btn-primary" href="/services/">Browse services</a>
-              <a className="btn btn-primary" href="/contact/">Contact us</a>
+              <a className="button" href="/services/">Browse services</a>
+              <a className="button" href="/contact/">Contact us</a>
             </div>
           </div>
           <img
@@ -90,8 +90,8 @@ export default function PAbout() {
             </article>
           </div>
           <div className="actions mt-8">
-            <a className="btn btn-primary" href="/how-it-works/">How it works</a>
-            <a className="btn btn-primary" href="/safety/">Safety standards</a>
+            <a className="button" href="/how-it-works/">How it works</a>
+            <a className="button" href="/safety/">Safety standards</a>
           </div>
         </div>
       </section>

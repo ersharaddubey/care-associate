@@ -1,3 +1,4 @@
+import CityImages from '../../../components/CityImages';
 export default function PJobs() {
   return (
     <>
@@ -14,7 +15,7 @@ export default function PJobs() {
             {"Registration is open for 109 cities. These are city openings to register, not salaried jobs: work depends on bookings and verification, and income is not guaranteed."}
           </p>
           <div className="actions">
-            <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+            <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
               {"Download the app"}
             </a>
           </div>
@@ -265,7 +266,7 @@ export default function PJobs() {
               <p>
                 {"Delhi. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -277,7 +278,7 @@ export default function PJobs() {
               <p>
                 {"Haryana. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -289,7 +290,7 @@ export default function PJobs() {
               <p>
                 {"Haryana. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -301,7 +302,7 @@ export default function PJobs() {
               <p>
                 {"Haryana. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -313,7 +314,7 @@ export default function PJobs() {
               <p>
                 {"Haryana. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -325,7 +326,7 @@ export default function PJobs() {
               <p>
                 {"Haryana. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -337,7 +338,7 @@ export default function PJobs() {
               <p>
                 {"Haryana. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -349,7 +350,7 @@ export default function PJobs() {
               <p>
                 {"Haryana. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -361,7 +362,7 @@ export default function PJobs() {
               <p>
                 {"Haryana. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -373,7 +374,7 @@ export default function PJobs() {
               <p>
                 {"Haryana. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -385,7 +386,7 @@ export default function PJobs() {
               <p>
                 {"Uttar Pradesh. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -397,7 +398,7 @@ export default function PJobs() {
               <p>
                 {"Uttar Pradesh. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -409,7 +410,7 @@ export default function PJobs() {
               <p>
                 {"Uttar Pradesh. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -421,7 +422,7 @@ export default function PJobs() {
               <p>
                 {"Uttar Pradesh. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -433,7 +434,7 @@ export default function PJobs() {
               <p>
                 {"Uttar Pradesh. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -445,7 +446,7 @@ export default function PJobs() {
               <p>
                 {"Uttar Pradesh. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -457,7 +458,7 @@ export default function PJobs() {
               <p>
                 {"Uttar Pradesh. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -469,7 +470,7 @@ export default function PJobs() {
               <p>
                 {"Uttar Pradesh. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -481,7 +482,7 @@ export default function PJobs() {
               <p>
                 {"Uttar Pradesh. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -493,7 +494,7 @@ export default function PJobs() {
               <p>
                 {"Uttar Pradesh. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -505,7 +506,7 @@ export default function PJobs() {
               <p>
                 {"Uttar Pradesh. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -517,7 +518,7 @@ export default function PJobs() {
               <p>
                 {"Uttar Pradesh. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -529,7 +530,7 @@ export default function PJobs() {
               <p>
                 {"Uttar Pradesh. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -541,7 +542,7 @@ export default function PJobs() {
               <p>
                 {"Uttar Pradesh. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -553,7 +554,7 @@ export default function PJobs() {
               <p>
                 {"Bihar. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -565,7 +566,7 @@ export default function PJobs() {
               <p>
                 {"Bihar. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -577,7 +578,7 @@ export default function PJobs() {
               <p>
                 {"Bihar. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -589,7 +590,7 @@ export default function PJobs() {
               <p>
                 {"Bihar. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -601,7 +602,7 @@ export default function PJobs() {
               <p>
                 {"Bihar. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -613,7 +614,7 @@ export default function PJobs() {
               <p>
                 {"Rajasthan. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -625,7 +626,7 @@ export default function PJobs() {
               <p>
                 {"Rajasthan. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -637,7 +638,7 @@ export default function PJobs() {
               <p>
                 {"Rajasthan. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -649,7 +650,7 @@ export default function PJobs() {
               <p>
                 {"Rajasthan. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -661,7 +662,7 @@ export default function PJobs() {
               <p>
                 {"Rajasthan. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -673,7 +674,7 @@ export default function PJobs() {
               <p>
                 {"Rajasthan. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -685,7 +686,7 @@ export default function PJobs() {
               <p>
                 {"Rajasthan. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -697,7 +698,7 @@ export default function PJobs() {
               <p>
                 {"Punjab. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -709,7 +710,7 @@ export default function PJobs() {
               <p>
                 {"Punjab. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -721,7 +722,7 @@ export default function PJobs() {
               <p>
                 {"Punjab. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -733,7 +734,7 @@ export default function PJobs() {
               <p>
                 {"Punjab. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -745,7 +746,7 @@ export default function PJobs() {
               <p>
                 {"Punjab. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -757,7 +758,7 @@ export default function PJobs() {
               <p>
                 {"Chandigarh. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -769,7 +770,7 @@ export default function PJobs() {
               <p>
                 {"Himachal Pradesh. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -781,7 +782,7 @@ export default function PJobs() {
               <p>
                 {"Uttarakhand. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -793,7 +794,7 @@ export default function PJobs() {
               <p>
                 {"Uttarakhand. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -805,7 +806,7 @@ export default function PJobs() {
               <p>
                 {"Uttarakhand. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -817,7 +818,7 @@ export default function PJobs() {
               <p>
                 {"Jammu and Kashmir. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -829,7 +830,7 @@ export default function PJobs() {
               <p>
                 {"Jammu and Kashmir. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -841,7 +842,7 @@ export default function PJobs() {
               <p>
                 {"Madhya Pradesh. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -853,7 +854,7 @@ export default function PJobs() {
               <p>
                 {"Madhya Pradesh. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -865,7 +866,7 @@ export default function PJobs() {
               <p>
                 {"Madhya Pradesh. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -877,7 +878,7 @@ export default function PJobs() {
               <p>
                 {"Madhya Pradesh. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -889,7 +890,7 @@ export default function PJobs() {
               <p>
                 {"Madhya Pradesh. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -901,7 +902,7 @@ export default function PJobs() {
               <p>
                 {"Chhattisgarh. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -913,7 +914,7 @@ export default function PJobs() {
               <p>
                 {"Chhattisgarh. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -925,7 +926,7 @@ export default function PJobs() {
               <p>
                 {"Jharkhand. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -937,7 +938,7 @@ export default function PJobs() {
               <p>
                 {"Jharkhand. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -949,7 +950,7 @@ export default function PJobs() {
               <p>
                 {"Jharkhand. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -961,7 +962,7 @@ export default function PJobs() {
               <p>
                 {"West Bengal. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -973,7 +974,7 @@ export default function PJobs() {
               <p>
                 {"West Bengal. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -985,7 +986,7 @@ export default function PJobs() {
               <p>
                 {"West Bengal. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -997,7 +998,7 @@ export default function PJobs() {
               <p>
                 {"West Bengal. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -1009,7 +1010,7 @@ export default function PJobs() {
               <p>
                 {"Odisha. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -1021,7 +1022,7 @@ export default function PJobs() {
               <p>
                 {"Odisha. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -1033,7 +1034,7 @@ export default function PJobs() {
               <p>
                 {"Odisha. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -1045,7 +1046,7 @@ export default function PJobs() {
               <p>
                 {"Assam. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -1057,7 +1058,7 @@ export default function PJobs() {
               <p>
                 {"Assam. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -1069,7 +1070,7 @@ export default function PJobs() {
               <p>
                 {"Assam. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -1081,7 +1082,7 @@ export default function PJobs() {
               <p>
                 {"Meghalaya. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -1093,7 +1094,7 @@ export default function PJobs() {
               <p>
                 {"Tripura. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -1105,7 +1106,7 @@ export default function PJobs() {
               <p>
                 {"Manipur. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -1117,7 +1118,7 @@ export default function PJobs() {
               <p>
                 {"Gujarat. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -1129,7 +1130,7 @@ export default function PJobs() {
               <p>
                 {"Gujarat. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -1141,7 +1142,7 @@ export default function PJobs() {
               <p>
                 {"Gujarat. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -1153,7 +1154,7 @@ export default function PJobs() {
               <p>
                 {"Gujarat. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -1165,7 +1166,7 @@ export default function PJobs() {
               <p>
                 {"Gujarat. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -1177,7 +1178,7 @@ export default function PJobs() {
               <p>
                 {"Gujarat. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -1189,7 +1190,7 @@ export default function PJobs() {
               <p>
                 {"Maharashtra. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -1201,7 +1202,7 @@ export default function PJobs() {
               <p>
                 {"Maharashtra. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -1213,7 +1214,7 @@ export default function PJobs() {
               <p>
                 {"Maharashtra. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -1225,7 +1226,7 @@ export default function PJobs() {
               <p>
                 {"Maharashtra. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -1237,7 +1238,7 @@ export default function PJobs() {
               <p>
                 {"Maharashtra. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -1249,7 +1250,7 @@ export default function PJobs() {
               <p>
                 {"Maharashtra. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -1261,7 +1262,7 @@ export default function PJobs() {
               <p>
                 {"Maharashtra. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -1273,7 +1274,7 @@ export default function PJobs() {
               <p>
                 {"Maharashtra. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -1285,7 +1286,7 @@ export default function PJobs() {
               <p>
                 {"Goa. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -1297,7 +1298,7 @@ export default function PJobs() {
               <p>
                 {"Karnataka. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -1309,7 +1310,7 @@ export default function PJobs() {
               <p>
                 {"Karnataka. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -1321,7 +1322,7 @@ export default function PJobs() {
               <p>
                 {"Karnataka. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -1333,7 +1334,7 @@ export default function PJobs() {
               <p>
                 {"Karnataka. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -1345,7 +1346,7 @@ export default function PJobs() {
               <p>
                 {"Karnataka. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -1357,7 +1358,7 @@ export default function PJobs() {
               <p>
                 {"Kerala. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -1369,7 +1370,7 @@ export default function PJobs() {
               <p>
                 {"Kerala. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -1381,7 +1382,7 @@ export default function PJobs() {
               <p>
                 {"Kerala. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -1393,7 +1394,7 @@ export default function PJobs() {
               <p>
                 {"Kerala. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -1405,7 +1406,7 @@ export default function PJobs() {
               <p>
                 {"Tamil Nadu. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -1417,7 +1418,7 @@ export default function PJobs() {
               <p>
                 {"Tamil Nadu. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -1429,7 +1430,7 @@ export default function PJobs() {
               <p>
                 {"Tamil Nadu. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -1441,7 +1442,7 @@ export default function PJobs() {
               <p>
                 {"Tamil Nadu. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -1453,7 +1454,7 @@ export default function PJobs() {
               <p>
                 {"Tamil Nadu. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -1465,7 +1466,7 @@ export default function PJobs() {
               <p>
                 {"Tamil Nadu. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -1477,7 +1478,7 @@ export default function PJobs() {
               <p>
                 {"Telangana. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -1489,7 +1490,7 @@ export default function PJobs() {
               <p>
                 {"Telangana. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -1501,7 +1502,7 @@ export default function PJobs() {
               <p>
                 {"Andhra Pradesh. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -1513,7 +1514,7 @@ export default function PJobs() {
               <p>
                 {"Andhra Pradesh. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -1525,7 +1526,7 @@ export default function PJobs() {
               <p>
                 {"Andhra Pradesh. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -1537,7 +1538,7 @@ export default function PJobs() {
               <p>
                 {"Andhra Pradesh. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -1549,7 +1550,7 @@ export default function PJobs() {
               <p>
                 {"Andhra Pradesh. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -1561,7 +1562,7 @@ export default function PJobs() {
               <p>
                 {"Puducherry. Part-time, task-based non-medical hospital help."}
               </p>
-              <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+              <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
                 {"Apply in app"}
               </a>
             </article>
@@ -1578,13 +1579,14 @@ export default function PJobs() {
             <p>
               {"Book help, follow your booking and apply to work as a Care Associate from your Android phone. Scan the QR code or use the button."}
             </p>
-            <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+            <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
               {"Download the app"}
             </a>
           </div>
           <img className="justify-self-center max-w-full h-auto rounded-xl border border-[#d9e5f1]" src="/assets/app-qr.png" alt="QR code for the Care Associate app on Google Play" width="220" height="220" />
         </div>
       </section>
+      <CityImages />
       {" "}
       <script dangerouslySetInnerHTML={{ __html: "document.getElementById(\"jobq\").addEventListener(\"input\",function(){var v=this.value.trim().toLowerCase();document.querySelectorAll(\".job\").forEach(function(e){e.hidden=e.dataset.q.indexOf(v)<0})})" }} />
     </>
