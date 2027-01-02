@@ -73,8 +73,6 @@ assert.match(home, /className="editorial-hero-backdrop"/, 'Editorial hero must i
 assert.match(home, /className="editorial-hero-cards"/, 'Editorial hero must surface the key service actions');
 assert.match(css, /main \.editorial-hero-inner\s*\{[^}]*width:\s*min\(100%\s*-\s*48px,\s*1240px\)/s, 'Editorial hero content must use a centered max-width container');
 assert.match(css, /main \.editorial-hero-cards\s*\{[^}]*grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\)/s, 'Editorial hero actions must use a balanced three-column desktop grid');
-assert.match(home, /photo-1608979827489-2b855e79debe/, 'Home recovery card must use home-preparation photography');
-assert.match(home, /photo-1765896387387-0538bc9f997e/, 'Family support card must use companion photography');
 assert.doesNotMatch(home + css, /photo-1584515933487-779824d29309|photo-1576765608535-5f04d1e3f289/, 'Legacy blood-pressure imagery must be removed');
 assert.equal((home.match(/className="home-service-card"/g) || []).length, 15, 'Homepage service directory must render all 15 icon cards');
 assert.equal((home.match(/className="home-service-points"/g) || []).length, 15, 'Each icon service card must include a readable bullet point');

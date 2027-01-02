@@ -26,7 +26,7 @@ export default function PFamilyAttendantRelief() {
           </div>
           <img
             className="w-full h-auto aspect-4/3 object-cover rounded-2xl shadow-sm"
-            src="https://images.unsplash.com/photo-1582560469781-1965b9af903d?auto=format&fit=crop&q=80&w=900"
+            src="https://images.unsplash.com/photo-1601841197690-6f0838bdb005?auto=format&fit=crop&q=80&w=900"
             alt="A supportive moment for patients and families"
             width="900"
             height="675"

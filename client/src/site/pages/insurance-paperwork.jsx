@@ -26,7 +26,7 @@ export default function PInsurancePaperwork() {
           </div>
           <img
             className="w-full h-auto aspect-4/3 object-cover rounded-2xl shadow-sm"
-            src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&q=80&w=900"
+            src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&q=80&w=901"
             alt="Organised insurance and hospital paperwork for cashless or reimbursement claims"
             width="900"
             height="675"

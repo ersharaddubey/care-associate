@@ -19,7 +19,7 @@ export default function PFaq() {
           </div>
           <img
             className="w-full h-auto aspect-4/3 object-cover rounded-2xl shadow-sm"
-            src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&q=80&w=900"
+            src="https://images.unsplash.com/photo-1612531386530-97286d97c2d2?auto=format&fit=crop&q=80&w=900"
             alt="Frequently asked questions about Care Associate services"
             width="900"
             height="675"

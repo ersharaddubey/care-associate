@@ -29,7 +29,7 @@ export default function PBloodBankAvailability() {
               {"We confirm provider availability, location coverage and charges before booking."}
             </p>
           </div>
-          <img className="w-full h-auto aspect-4/3 object-cover rounded-2xl" src={"https://images.unsplash.com/photo-1523540451401-62a9b7d94b02?auto=format&fit=crop&q=80&w=900"} alt="A supportive moment for patients and families" width="900" height="675" />
+          <img className="w-full h-auto aspect-4/3 object-cover rounded-2xl" src={"https://images.unsplash.com/photo-1612276529731-4b21494e6d71?auto=format&fit=crop&q=80&w=900"} alt="A supportive moment for patients and families" width="900" height="675" />
         </div>
       </section>
       {" "}

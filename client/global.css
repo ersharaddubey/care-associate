@@ -4017,3 +4017,24 @@ html body .sitefoot nav.ft-account :is(a,b){margin:0 !important}
 .cse-thumbs button{padding:0;border:2px solid #B8D4E8;background:#fff;cursor:pointer}
 .cse-thumbs button[aria-current="true"]{border-color:#E8890C}
 .cse-thumbs img{display:block;width:100%;height:64px;object-fit:cover}
+
+/* One type family and scale on every public page, including home */
+html body[data-public-shell="true"] :is(h1,h2,h3,h4,p,a,li,span,strong,small,b,div):not(#_):not(#_):not(#_):not(#_):not(#_){font-family:var(--font-head)!important}
+html body[data-public-shell="true"] main h1:not(#_):not(#_):not(#_):not(#_):not(#_){font-size:clamp(34px,4.2vw,52px);font-weight:700!important;line-height:1.15;letter-spacing:-.02em}
+html body[data-public-shell="true"] main h2:not(#_):not(#_):not(#_):not(#_):not(#_){font-size:clamp(26px,2.6vw,34px);font-weight:700;line-height:1.2}
+html body[data-public-shell="true"] main h3:not(#_):not(#_):not(#_):not(#_):not(#_){font-size:19px;font-weight:700;line-height:1.3}
+/* Desktop: transparent header sitting over the banner */
+@media (min-width:1181px){
+  html body:has(main :is(.editorial-hero,.hero)) .sitehead.sitehead--redesigned:not(#_){margin-bottom:-94px}
+  html body main :is(.editorial-hero,.hero):not(#_):not(#_){padding-top:118px}
+  html body:has(main :is(.editorial-hero,.hero)) .sitehead--redesigned:not(.is-scrolled):not(#_) :is(.brand,.brand *,.topnav>a:not([aria-current]):not(.nav-signin):not(.button)):not(#_):not(#_){color:#fff!important;background:transparent}
+  html body .sitehead.sitehead--redesigned.is-scrolled:not(#_):not(#_){background:rgba(255,255,255,.92)}
+}
+@media (min-width:1181px){
+  html body:has(main :is(.editorial-hero,.hero)) .sitehead.sitehead--redesigned:not(.is-scrolled):not(#_):not(#_):not(#_):not(#_){background:transparent!important;border-color:transparent!important;box-shadow:none!important;backdrop-filter:none!important}
+}
+@media (min-width:1181px){
+  html body:has(main :is(.editorial-hero,.hero)) .sitehead--redesigned:not(.is-scrolled) :is(.logo,.logo *,.logo-text,.logo-text *,a[href="/"] *):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){color:#fff!important}
+  html body main :is(.editorial-hero,.hero):not(#_):not(#_):not(#_):not(#_){padding-top:144px!important}
+}
+@media (min-width:1181px){html body[data-public-shell="true"] main :is(section.editorial-hero,section.hero):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding-top:144px!important}}

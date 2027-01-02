@@ -9,7 +9,7 @@ export default function PHome() {
       {" "}
       <section className="hp-sec editorial-hero">
         <div className="editorial-hero-backdrop" aria-hidden="true">
-          <img src="https://images.unsplash.com/photo-1762955911431-4c44c7c3f408?auto=format&fit=crop&q=85&w=1800" alt="" width="1800" height="1100" fetchPriority="high" />
+          <img src="https://images.unsplash.com/photo-1778151270757-f3793f65e2de?auto=format&fit=crop&q=85&w=1800" alt="" width="1800" height="1100" fetchPriority="high" />
         </div>
         <div className="editorial-hero-inner">
           <div className="editorial-hero-copy">
@@ -77,7 +77,7 @@ export default function PHome() {
           </div>
           <div className="home-media-grid">
             <article className="home-media-card">
-              <img className="home-media-img" src="https://images.unsplash.com/photo-1765896387387-0538bc9f997e?auto=format&fit=crop&q=80&w=1100" alt="A caregiver offering practical support to an older patient" width="700" height="360" loading="lazy" />
+              <img className="home-media-img" src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&q=80&w=1100" alt="" width="700" height="360" loading="lazy" />
               <div className="home-media-body">
               <h3>
                 {"Hospital assistance"}
@@ -91,7 +91,7 @@ export default function PHome() {
             </div>
             </article>
             <article className="home-media-card">
-              <img className="home-media-img" src="https://images.unsplash.com/photo-1608979827489-2b855e79debe?auto=format&fit=crop&q=80&w=1100" alt="A prepared home room and everyday essentials for recovery" width="700" height="360" loading="lazy" />
+              <img className="home-media-img" src="https://images.unsplash.com/photo-1659353888906-adb3e0041693?auto=format&fit=crop&q=80&w=1100" alt="" width="700" height="360" loading="lazy" />
               <div className="home-media-body">
               <h3>
                 {"Home & recovery support"}

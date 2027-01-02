@@ -26,7 +26,7 @@ export default function POpdRegistration() {
           </div>
           <img
             className="w-full h-auto aspect-4/3 object-cover rounded-2xl shadow-sm"
-            src="https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&q=80&w=900"
+            src="https://images.unsplash.com/photo-1778151270682-15e0499454b3?auto=format&fit=crop&q=80&w=901"
             alt="Hospital OPD registration desk where patients complete outpatient formalities"
             width="900"
             height="675"

@@ -26,7 +26,7 @@ export default function PTokenBooking() {
           </div>
           <img
             className="w-full h-auto aspect-4/3 object-cover rounded-2xl shadow-sm"
-            src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&q=80&w=900"
+            src="https://images.unsplash.com/photo-1659353889416-fab1265eaa7f?auto=format&fit=crop&q=80&w=901"
             alt="Hospital token and registration counter where patients obtain queue numbers"
             width="900"
             height="675"

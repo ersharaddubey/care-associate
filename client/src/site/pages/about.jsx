@@ -19,7 +19,7 @@ export default function PAbout() {
           </div>
           <img
             className="w-full h-auto aspect-4/3 object-cover rounded-2xl shadow-sm"
-            src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&q=80&w=900"
+            src="https://images.unsplash.com/photo-1778151270902-cb0ca572f2ee?auto=format&fit=crop&q=80&w=900"
             alt="Care Associate helping families with practical hospital coordination"
             width="900"
             height="675"

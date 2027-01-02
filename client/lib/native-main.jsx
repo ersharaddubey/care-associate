@@ -64,10 +64,10 @@ function withBannerCards(node) {
 }
 // Legal and grievance pages have no photo of their own: show one below their banner.
 const PAGE_PHOTOS = {
-  'privacy-policy': 'photo-1450101499163-c8848c66ca85',
-  terms: 'photo-1454165804606-c3d57bc86b40',
-  'refund-cancellation': 'photo-1554224155-6726b3ff858f',
-  grievance: 'photo-1521791136064-7986c2920216',
+  'privacy-policy': 'photo-1778151270682-15e0499454b3',
+  terms: 'photo-1612531386530-97286d97c2d2',
+  'refund-cancellation': 'photo-1612349317150-e413f6a5b16d',
+  grievance: 'photo-1612531385446-f7e6d131e1d0',
 };
 export default async function nativeMain(slug) {
   const name = slug.replace(/\.html$/, '') || 'home';

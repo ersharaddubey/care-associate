@@ -19,7 +19,7 @@ export default function PForAssociates() {
           </div>
           <img
             className="w-full h-auto aspect-4/3 object-cover rounded-2xl shadow-sm"
-            src="https://images.unsplash.com/photo-1582461683408-8e3bca6d05d4?auto=format&fit=crop&q=80&w=900"
+            src="https://images.unsplash.com/photo-1648964388258-e71b58683ed0?auto=format&fit=crop&q=80&w=900"
             alt="A supportive moment for patients and families"
             width="900"
             height="675"

@@ -26,7 +26,7 @@ export default function PHospitalToHomeTransfer() {
           </div>
           <img
             className="w-full h-auto aspect-4/3 object-cover rounded-2xl shadow-sm"
-            src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=900"
+            src="https://images.unsplash.com/photo-1683485628244-4f30cd9606f5?auto=format&fit=crop&q=80&w=900"
             alt="A supportive moment for patients and families"
             width="900"
             height="675"
