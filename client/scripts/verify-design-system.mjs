@@ -51,8 +51,8 @@ assert.match(mobileConfig.expo.extra.apiUrl, /^https:\/\//, 'Mobile API must use
 
 assert.match(css, /font-family:\s*var\(--font-head\)/, 'Homepage headings must use the shared Plus Jakarta Sans font variable');
 assert.match(css, /color:\s*#0F2438/i, 'Homepage hero headline must use the requested dark ink');
-assert.match(css, /html body\[data-public-shell="true"\] main :is\(h1, h2, h3\)\s*\{\s*color:\s*#0F2438/i, 'Every public-page heading must use the brand heading color');
-assert.match(css, /html body\[data-public-shell="true"\] main :is\(p, li, span\)\s*\{\s*color:\s*#475A6B !important;[\s\S]*?font-size:\s*16px !important/i, 'Public-page body text must use the shared body color and be at least 16px');
+assert.match(css, /html \.ca-public-shell main :is\(h1, h2, h3\)\s*\{\s*color:\s*#0F2438/i, 'Every public-page heading must use the brand heading color');
+assert.match(css, /html \.ca-public-shell main :is\(p, li, span\)\s*\{\s*color:\s*#475A6B !important;[\s\S]*?font-size:\s*16px !important/i, 'Public-page body text must use the shared body color and be at least 16px');
 assert.match(css, /grid-template-columns:\s*repeat\(12,\s*minmax\(0,\s*1fr\)\)/, 'Public service heroes must use a 12-column split');
 assert.match(css, /\.svc-card > \.svc-card-media\s*\{\s*padding:\s*0 !important/, 'Service card images must remain full-bleed');
 assert.match(css, /\.editorial-hero-card:not\(\.editorial-hero-card-primary\) :is\(strong,small,\.editorial-card-symbol,\.editorial-card-arrow\) \{ color:#0F2438 !important; \}/, "Light hero service cards must override the hero white-text rule with readable dark text");
