@@ -242,7 +242,7 @@ const auth = (...roles) => async (req, res, next) => {
       let permission = null;
       if (path.startsWith('/api/admin/users')) permission = 'users';
       else if (path.startsWith('/api/admin/bookings')) permission = 'bookings';
-      else if (path.startsWith('/api/admin/finance') || path.startsWith('/api/admin/payouts') || path.startsWith('/api/admin/wallet') || path.startsWith('/api/admin/referral-withdrawals')) permission = 'finance';
+      else if (path.startsWith('/api/admin/finance') || path.startsWith('/api/admin/payouts') || path.startsWith('/api/admin/reconciliation') || path.startsWith('/api/admin/wallet') || path.startsWith('/api/admin/referral-withdrawals')) permission = 'finance';
       else if (path.startsWith('/api/admin/reports')) permission = 'reports';
       else if (path.startsWith('/api/admin/support')) permission = 'support';
       else if (path.startsWith('/api/admin/incidents') || path.startsWith('/api/admin/emergency')) permission = 'safety';
