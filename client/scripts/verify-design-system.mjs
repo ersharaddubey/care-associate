@@ -64,6 +64,7 @@ assert.match(css, /html body\[data-public-shell="true"\] main :is\(h1, h2, h3\)\
 assert.match(css, /html body\[data-public-shell="true"\] main :is\(p, li, span\)\s*\{\s*color:\s*#475A6B !important;[\s\S]*?font-size:\s*16px !important/i, 'Public-page body text must use the shared body color and be at least 16px');
 assert.match(css, /grid-template-columns:\s*repeat\(12,\s*minmax\(0,\s*1fr\)\)/, 'Public service heroes must use a 12-column split');
 assert.match(css, /\.svc-card > \.svc-card-media\s*\{\s*padding:\s*0 !important/, 'Service card images must remain full-bleed');
+assert.match(css, /\.editorial-hero-card:not\(\.editorial-hero-card-primary\) :is\(strong,small,\.editorial-card-symbol,\.editorial-card-arrow\) \{ color:#0F2438 !important; \}/, 'Light hero service cards must override the hero's white text rule with readable dark text');
 assert.doesNotMatch(css, /opacity:\s*0(?:\s*[;}])/, 'Public content must not default to zero opacity');
 assert.doesNotMatch(css, /\.thumbnail\b/, 'Bootstrap thumbnail boxes must not be used');
 assert.doesNotMatch(publicPages, /photo-1584515933487-779824d29309|photo-1576765608535-5f04d1e3f289|blood pressure being checked|stethoscope/i, 'Clinical blood-pressure imagery must be removed from public pages');
