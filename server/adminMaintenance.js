@@ -26,7 +26,7 @@ function mountAdminMaintenance(app, auth) {
   app.get('/api/admin/test-data', auth('admin'), safe(async (req, res) => {
     if (!primaryAdmin(req, res)) return;
     const previewFields = {
-      bookings: 'patientName hospital city status paymentStatus createdAt',
+      bookings: 'patientName patientProfile.name hospital city status paymentStatus createdAt',
       users: 'name phone city role createdAt',
       emergency: 'patientName contactPhone hospital city status createdAt',
       incidents: 'category status createdAt',
