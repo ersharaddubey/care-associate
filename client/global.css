@@ -4243,7 +4243,7 @@ html body .sitehead.sitehead--redesigned.is-scrolled:not(#_){background:rgba(255
   border:1px solid var(--line);
   border-left:5px solid var(--danger);
   border-radius:14px;
-  background:linear-gradient(135deg,var(--bg-card),#FFFFFF);
+  background:var(--bg-card);
   color:var(--danger);
 }
 .ca-workspace:has(.ca-nav-group) .ca-cleanup-warning p { margin:8px 0 0; line-height:1.55; }
