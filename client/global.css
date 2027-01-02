@@ -3323,6 +3323,11 @@ html body[data-public-shell="true"] main :is(.editorial-hero,.hero):not(#_):not(
 html body[data-public-shell="true"] main .editorial-hero .editorial-hero-backdrop:not(#_):not(#_):not(#_):not(#_)::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px) 0 0/40px 40px, linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px) 0 0/40px 40px, linear-gradient(180deg, rgba(8,74,112,.82), rgba(8,74,112,.96)) !important; }
 html body[data-public-shell="true"] main .editorial-hero .editorial-hero-inner:not(#_) { position: relative; z-index: 1; }
 html body[data-public-shell="true"] main :is(.editorial-hero,.hero) :is(h1,p,span,strong,small):not(#_):not(#_):not(#_):not(#_) { color: #F8FAFC !important; }
+/* Hero copy is light on the blue backdrop; service cards are light surfaces and need dark readable text. */
+html body[data-public-shell="true"] main .editorial-hero .editorial-hero-card:not(.editorial-hero-card-primary) :is(strong,small,.editorial-card-symbol,.editorial-card-arrow) { color:#0F2438 !important; }
+html body[data-public-shell="true"] main .editorial-hero .editorial-hero-card:not(.editorial-hero-card-primary) .editorial-card-symbol,
+html body[data-public-shell="true"] main .editorial-hero .editorial-hero-card:not(.editorial-hero-card-primary) .editorial-card-arrow { color:#0B6394 !important; }
+html body[data-public-shell="true"] main .editorial-hero .editorial-hero-card-primary :is(strong,small,.editorial-card-symbol) { color:#FFFFFF !important; }
 html body[data-public-shell="true"] main :is(.editorial-hero,.hero) h1:not(#_):not(#_):not(#_):not(#_) { font-family: Lora, Georgia, serif !important; letter-spacing: -.02em; line-height: 1.1; }
 html body[data-public-shell="true"] main :is(.editorial-hero,.hero) .eyebrow:not(#_):not(#_):not(#_):not(#_) { background: rgba(11,99,148,.24) !important; border-radius: 999px; padding: 6px 14px; }
 html body[data-public-shell="true"] main .editorial-hero-card:not(#_):not(#_):not(#_):not(#_) { background: rgba(255,255,255,.94) !important; border: 1px solid rgba(255,255,255,.8) !important; border-radius: 16px; backdrop-filter: blur(12px); box-shadow: 0 8px 24px rgba(8,74,112,.14); }
