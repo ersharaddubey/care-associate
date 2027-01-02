@@ -173,6 +173,33 @@ const ADMIN={
  bookings:'/admin/bookings',payouts:'/admin/reconciliation',audit:'/admin/audit-logs?limit=100',delivery:'/admin/notification-deliveries?limit=100',diagnostics:'/admin/client-diagnostics',finance:'/admin/finance',users:'/admin/users',staff:'/admin/staff',emergency:'/admin/emergency',incidents:'/admin/incidents',documents:'/admin/documents?status=pending'
 };
 
+function AdminSecurity({api,msg}){
+ const [data,D]=useState(null),[typed,T]=useState(''),[roles,R]=useState({}),[busy,B]=useState(false);
+ const load=()=>api('/admin/security/admin-accounts').then(D).catch(e=>msg(e.message));
+ useEffect(()=>{load()},[]);
+ const revoke=async account=>{
+  if(typed!=='REVOKE ADMIN ACCESS')return;
+  const targetRole=roles[account.id]||'patient';
+  if(!window.confirm('Revoke administrator access for '+account.name+' ('+account.phone+') and restore this account as '+targetRole+'?'))return;
+  B(true);
+  try{const result=await api('/admin/security/admin-accounts/'+account.id+'/revoke','PATCH',{targetRole,confirm:typed});msg(result.message);T('');await load()}
+  catch(e){msg(e.message)}
+  finally{B(false)}
+ };
+ return <Panel title="Admin access audit" actions={<button className="button" type="button" onClick={load} disabled={busy}>↻ Refresh account list</button>}>
+  <div className="ca-cleanup-warning"><b>Primary administrator security check</b><p>Only the configured ADMIN_PHONE account is the primary administrator. Delegated staff accounts must have an explicit permissions list. Any other admin account is flagged for review. Revoke access only after confirming who owns the account and its correct patient/helper role.</p></div>
+  {(data?.items||[]).map(account=><article className="ca-admin-security-record" key={account.id}>
+   <div><b>{account.name||'Unnamed account'}</b><small>{account.phone} · {account.email||'No email recorded'}</small><code>{account.id}</code></div>
+   <div className={account.isUnrecognized?'ca-admin-security-status is-warning':'ca-admin-security-status'}>{account.isPrimary?'Configured primary admin':account.isStaff?'Delegated staff account':'Unrecognized admin role'}</div>
+   {account.isUnrecognized&&<p className="ca-admin-security-alert">This account is not the configured primary admin and has no delegated staff permissions. Its admin API access is blocked by the server.</p>}
+   {!account.isPrimary&&<div className="ca-admin-security-actions"><label>Restore account as<select value={roles[account.id]||'patient'} onChange={e=>R(v=>({...v,[account.id]:e.target.value}))}><option value="patient">Patient</option><option value="helper">Care Associate</option></select></label><button className="button is-danger" type="button" disabled={busy||typed!=='REVOKE ADMIN ACCESS'} onClick={()=>revoke(account)}>Revoke admin access</button></div>}
+  </article>)}
+  {data&&data.items?.length===0&&<p className="ca-empty">No administrator accounts were found.</p>}
+  {!data&&<p className="ca-empty">Loading administrator accounts…</p>}
+  <label className="feature-field">To revoke an account, type REVOKE ADMIN ACCESS<input value={typed} onChange={e=>T(e.target.value)} placeholder="REVOKE ADMIN ACCESS" autoComplete="off"/></label>
+ </Panel>
+}
+
 function DataCleanup({api,msg}){
  const [data,D]=useState(null),[typed,T]=useState(''),[busy,B]=useState(false);
  const load=()=>api('/admin/test-data').then(D).catch(e=>msg(e.message));
@@ -246,6 +273,8 @@ export default function FeaturePage({page,user,api,msg,onUserChange,openFile,boo
  if(page==='support')return <Support api={api} msg={msg}/>;
  if(page==='preferences')return <><NotificationPreferences api={api} msg={msg}/><AccountPrivacy api={api} msg={msg} user={user}/></>;
  if(page==='reports'&&user?.role==='admin')return <ReportsExport openFile={openFile}/>;
+ if(page==='admin-security'&&user?.role==='admin'&&canManageTestData)return <AdminSecurity api={api} msg={msg}/>;
+ if(page==='admin-security'&&user?.role==='admin')return <Panel title="Admin access audit"><p>Only the configured primary administrator can inspect and revoke administrator accounts.</p></Panel>;
  if(page==='data-cleanup'&&user?.role==='admin'&&canManageTestData)return <DataCleanup api={api} msg={msg}/>;
   if(page==='data-cleanup'&&user?.role==='admin')return <Panel title="Test data cleanup"><p>Only the configured primary administrator can view or delete test data.</p></Panel>;
  if(['emergency','safety','performance','earnings','jobs'].includes(page))return <SimpleRecords page={page} api={api} msg={msg} user={user} onUserChange={onUserChange}/>;
