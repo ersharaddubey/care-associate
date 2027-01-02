@@ -1,17 +1,6 @@
-import fs from 'node:fs';
-import path from 'node:path';
 import config from '../site.config.json';
+import { pageRecords as records } from './site-pages.generated.js';
 
-const sourceDir = path.join(process.cwd(), 'src/site/pages');
-const files = fs.readdirSync(sourceDir).filter((name) => name.endsWith('.jsx')).sort();
-const records = files.map((file) => {
-  const slug = file.slice(0, -4);
-  const source = fs.readFileSync(path.join(sourceDir, file), 'utf8');
-  const title = source.match(/data-v=\{"title:\s*([^"]+)"\}/);
-  const description = source.match(/data-v=\{"description:\s*([^"]+)"\}/);
-  if (!title || !description) throw new Error(`Missing title/description metadata in src/site/pages/${file}`);
-  return { slug, title: title[1].trim(), description: description[1].trim() };
-});
 const bySlug = new Map(records.map((page) => [page.slug, page]));
 const legal = new Set(['privacy-policy', 'terms', 'refund-cancellation']);
 
