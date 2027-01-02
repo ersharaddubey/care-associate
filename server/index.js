@@ -252,11 +252,13 @@ const auth = (...roles) => async (req, res, next) => {
       else if (path.startsWith('/api/admin/notification')) permission = 'notifications';
       else if (path.startsWith('/api/admin/client-diagnostics')) permission = 'diagnostics';
       else if (path.startsWith('/api/admin/staff')) permission = 'staff';
+      else if (path.startsWith('/api/admin/helpers') && path.includes('/suspension')) permission = 'safety';
+      else if (path.startsWith('/api/admin/helpers') && path.includes('/payouts')) permission = 'finance';
       else if (path.startsWith('/api/admin/callback-requests')) permission = 'support';
       else if (path.startsWith('/api/admin/audit-logs')) permission = 'reports';
       else if (path.startsWith('/api/admin/ad-networks')) permission = 'website';
       else if (path.startsWith('/api/admin/cms')) permission = 'website';
-      else if (path.startsWith('/api/admin') || path === '/api/me' || path.startsWith('/api/me/')) permission = 'dashboard';
+      else if (path === '/api/admin' || path === '/api/admin/overview' || path === '/api/me' || path.startsWith('/api/me/')) permission = 'dashboard';
       // Unmapped admin routes default to deny for staff accounts
       if (permission === null || (!req.user.adminPermissions.includes('all') && !req.user.adminPermissions.includes(permission))) {
         return res.status(403).json({error:'Your admin account does not have permission for this section'});
