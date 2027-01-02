@@ -1,8 +1,9 @@
 const mongoose = require('mongoose');
-const { Booking, EmergencyRequest, IncidentReport, SupportTicket, Notification, CallbackRequest, AuditLog } = require('./models');
+const { User, Booking, EmergencyRequest, IncidentReport, SupportTicket, Notification, CallbackRequest, AuditLog, Payout, Review, PrivateDocument, Referral } = require('./models');
 
 const COLLECTIONS = {
   bookings: Booking,
+  users: User,
   emergency: EmergencyRequest,
   incidents: IncidentReport,
   support: SupportTicket,
@@ -40,6 +41,9 @@ function mountAdminMaintenance(app, auth) {
     }
     const record = await Model.findById(req.params.id);
     if (!record) return res.status(404).json({ error: 'Record not found.' });
+    if (req.params.kind === 'users' && (record.role === 'admin' || req.body.isTestData === false && record.isTestData !== true)) {
+      return res.status(409).json({ error: 'Administrator accounts cannot be marked as test data.' });
+    }
     if (req.params.kind === 'bookings' && req.body.isTestData &&
       (['paid', 'refunded'].includes(record.paymentStatus) || record.status === 'completed')) {
       return res.status(409).json({ error: 'Paid, refunded or completed bookings cannot be marked as test data.' });
@@ -62,6 +66,26 @@ function mountAdminMaintenance(app, auth) {
     const deleted = {};
     const bookingResult = await Booking.deleteMany(bookingFilter);
     deleted.bookings = bookingResult.deletedCount || 0;
+    let protectedUsers = 0;
+    const testUsers = await User.find({ isTestData: true, role: { $ne: 'admin' } }).select('_id').lean();
+    for (const user of testUsers) {
+      const id = user._id;
+      const references = await Promise.all([
+        Booking.countDocuments({ $or: [{ patient: id }, { helper: id }] }),
+        Payout.countDocuments({ helper: id }),
+        Review.countDocuments({ $or: [{ patient: id }, { helper: id }] }),
+        EmergencyRequest.countDocuments({ patient: id }),
+        IncidentReport.countDocuments({ reporter: id }),
+        SupportTicket.countDocuments({ owner: id }),
+        PrivateDocument.countDocuments({ owner: id }),
+        Referral.countDocuments({ $or: [{ referrer: id }, { referredUser: id }, { reviewedBy: id }] }),
+        AuditLog.countDocuments({ actor: id }),
+      ]);
+      if (references.some(Boolean)) { protectedUsers += 1; continue; }
+      await Notification.deleteMany({ recipient: id });
+      await User.deleteOne({ _id: id, isTestData: true, role: { $ne: 'admin' } });
+    }
+    deleted.users = testUsers.length - protectedUsers;
     for (const key of ['emergency', 'incidents', 'support', 'notifications', 'callbacks']) {
       const result = await COLLECTIONS[key].deleteMany({ isTestData: true });
       deleted[key] = result.deletedCount || 0;
@@ -73,7 +97,7 @@ function mountAdminMaintenance(app, auth) {
       resource: 'admin_test_data',
       outcome: 'success',
     });
-    res.json({ deleted, total, protectedBookings, message: 'Marked test records were deleted. Live user accounts and financial records were not touched.' });
+    res.json({ deleted, total, protectedBookings, protectedUsers, message: 'Marked test records were deleted. Live user accounts and financial records were not touched.' });
   }));
 }
 
