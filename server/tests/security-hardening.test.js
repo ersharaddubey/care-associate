@@ -39,7 +39,10 @@ test('admin staff can use password plus central email OTP without gaining primar
  const adminAuth=src('adminAuth.js');
  assert.match(index,/user\.role !== 'admin' \|\| \(!isPrimaryAdmin\(user\) && !Array\.isArray\(user\.adminPermissions\)\)/);
  assert.match(index,/This administrator account is not authorized to complete sign-in/);
- assert.doesNotMatch(adminAuth,/Array\.isArray\(admin\.adminPermissions\)/);
+ assert.match(adminAuth,/Array\.isArray\(admin\.adminPermissions\) \? emailOf\(admin\.email\) : emailOf\(process\.env\.ADMIN_EMAIL\)/);
+ assert.match(adminAuth,/if \(Array\.isArray\(admin\.adminPermissions\) && !admin\.emailVerified\)/);
+ assert.match(index,/!validEmail\(email\)/);
+ assert.match(index,/emailVerified:false,city:'all',role:'admin'/);
  assert.match(index,/function requireSuperAdmin\(req,res\)\{if\(!isPrimaryAdmin\(req\.user\)\)/);
 });
 test('public account registration cannot create admin roles or accept Mongo query objects as identifiers',()=>{
