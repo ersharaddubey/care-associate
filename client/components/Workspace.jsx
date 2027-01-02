@@ -45,7 +45,7 @@ export default function Workspace({admin=false}){
  const refresh=()=>user&&load(user),accept=async id=>{B(true);try{await api('/bookings/'+id+'/accept','POST',{},token);msg('Job accepted');await refresh()}catch(e){msg(e.message)}finally{B(false)}};
  const markRead=async id=>{try{await api('/notifications/'+id+'/read','PATCH',{},token);Q(v=>v.map(x=>x._id===id?{...x,readAt:new Date().toISOString()}:x))}catch(e){msg(e.message)}};
  const markAll=async()=>{try{await api('/notifications/read-all','POST',{},token);Q(v=>v.map(x=>({...x,readAt:new Date().toISOString()})))}catch(e){msg(e.message)}};
- const canManageTestData=user?.role==='admin'&&!Array.isArray(user.adminPermissions);
+ const canManageTestData=user?.role==='admin'&&user?.isPrimaryAdmin===true;
  const adminPermissions=user?.adminPermissions;
  const canAccessAdminScreen=id=>{
   if(id==='data-cleanup'||id==='staff'||id==='admin-security')return canManageTestData;
