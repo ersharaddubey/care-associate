@@ -250,6 +250,9 @@ const auth = (...roles) => async (req, res, next) => {
       else if (path.startsWith('/api/admin/notification')) permission = 'notifications';
       else if (path.startsWith('/api/admin/client-diagnostics')) permission = 'diagnostics';
       else if (path.startsWith('/api/admin/staff')) permission = 'staff';
+      else if (path.startsWith('/api/admin/callback-requests')) permission = 'support';
+      else if (path.startsWith('/api/admin/audit-logs')) permission = 'reports';
+      else if (path.startsWith('/api/admin/ad-networks')) permission = 'website';
       else if (path.startsWith('/api/admin/cms')) permission = 'website';
       else if (path.startsWith('/api/admin') || path === '/api/me' || path.startsWith('/api/me/')) permission = 'dashboard';
       // Unmapped admin routes default to deny for staff accounts
@@ -328,7 +331,7 @@ app.post('/api/auth/login', wrap(async (req, res) => {
   const phone = cleanText(req.body.phone, 20);
   const password = typeof req.body.password === 'string' ? req.body.password : '';
   const user = await User.findOne({ phone });
-  if (!isPrimaryAdmin(user) || !(await bcrypt.compare(password, user.password || ''))) throw new Error('Admin login requires the configured primary admin mobile number and password. Patients and Care Associates must use their email and password.');
+  if (!user || user.role !== 'admin' || (!isPrimaryAdmin(user) && !Array.isArray(user.adminPermissions)) || !(await bcrypt.compare(password, user.password || ''))) throw new Error('Enter an authorized administrator mobile number and password. Patients and Care Associates must use their regular sign-in.');
   // Step 1 of 2: the password is correct, now email a one-time code. No session token is issued yet.
   res.json(await startAdminOtp(user));
 }));
@@ -336,7 +339,7 @@ app.post('/api/auth/login', wrap(async (req, res) => {
 // Step 2 of 2: exchange the emailed code (plus the step-1 challenge) for the admin session token.
 app.post('/api/auth/admin/verify', rateLimit({scope:'admin-otp-verify',limit:10,windowMs:15*60*1000}), wrap(async (req, res) => {
   const user = await verifyAdminOtp(req.body.challenge, req.body.otp, User);
-  if (!isPrimaryAdmin(user)) throw new Error('Only the configured primary administrator can complete admin sign-in.');
+  if (!user || user.role !== 'admin' || (!isPrimaryAdmin(user) && !Array.isArray(user.adminPermissions))) throw new Error('This administrator account is not authorized to complete sign-in.');
   res.json({ token: sign(user), user: pub(user) });
 }));
 
