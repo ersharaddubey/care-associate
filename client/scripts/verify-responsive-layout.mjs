@@ -143,7 +143,7 @@ assert.match(workspace, /adminNavGroups\.flatMap/);
 assert.match(workspace, /canManageTestData=user\?\.role==='admin'&&!Array\.isArray\(user\.adminPermissions\)/);
 assert.match(workspace, /ADMIN_SCREEN_PERMISSION/);
 assert.match(workspace, /items\.filter\(\(\[id\]\)=>canAccessAdminScreen\(id\)\)/);
-assert.match(featurePages, /'website'\]\)/);
+assert.match(featurePages, /'website'\]\.map/);
 assert.match(workspace, /items\.filter\(\(\[id\]\)=>id!=='data-cleanup'\|\|canManageTestData\)/);
 assert.match(featurePages, /function DataCleanup/);
 assert.match(featurePages, /ca-cleanup-preview/);
