@@ -268,6 +268,7 @@ require('./operations').mountOperationsRoutes(app, auth);
 { const adminTools = optionalRequire('./adminTools', null); if (adminTools) adminTools.mountAdminTools(app, auth); }
 require('./cms').mountCmsRoutes(app, auth); // website content editor (/admin)
 require('./adNetworks').mountAdNetworkRoutes(app, auth); // admin ad-network selection and limits
+require('./adminMaintenance').mountAdminMaintenance(app, auth); // primary-admin-only test data cleanup
 
 // ---------- Date helpers ----------
 const pad = (n) => String(n).padStart(2, '0');
