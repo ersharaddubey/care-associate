@@ -212,7 +212,7 @@ const cleanText = (value, max) => String(value || '').trim().slice(0, max);
 
 // Admin sessions are short-lived (default 1 day, never more than 2); everyone else keeps 30 days.
 const adminTokenDays = () => Math.min(2, Math.max(1, Math.floor(Number(process.env.ADMIN_TOKEN_DAYS) || 1)));
-const sign = (u) => jwt.sign({ id: u._id }, process.env.JWT_SECRET, { expiresIn: u.role === 'admin' ? `${adminTokenDays()}d` : '30d' });
+const sign = (u) => jwt.sign({ id: u._id, role: u.role }, process.env.JWT_SECRET, { expiresIn: u.role === 'admin' ? `${adminTokenDays()}d` : '30d' });
 const pub = (u) => ({
   id: u._id, name: u.name, phone: u.phone, phoneVerified: !!u.phoneVerified, role: u.role, isTestData: !!u.isTestData, adminPermissions:u.adminPermissions, city: u.city, address:u.address||'', hospitalCoverage:u.hospitalCoverage||[], verified: u.verified, isSuspended: !!u.isSuspended, ratingAverage: u.ratingAverage || 0, ratingCount: u.ratingCount || 0,
   available: u.available !== false, leaveDates: u.leaveDates || [], referralCode: u.referralCode || '', referralRewardBalance: Number(u.referralRewardBalance || 0), couponCommissionBalance: Number(u.couponCommissionBalance || 0),
@@ -228,7 +228,9 @@ const auth = (...roles) => async (req, res, next) => {
     const token = (req.headers.authorization || '').replace('Bearer ', '');
     const p = jwt.verify(token, process.env.JWT_SECRET);
     req.user = await User.findById(p.id);
-    if (!req.user) return res.status(401).json({ error: 'Please log in again' });
+    if (!req.user || typeof p.role !== 'string' || p.role !== req.user.role) {
+      return res.status(401).json({ error: 'Your account permissions changed. Please sign in again.' });
+    }
     if (req.user.isSuspended && req.user.role !== 'admin') return res.status(403).json({ error: 'Your account is suspended. Contact support.' });
     if (roles.length && !roles.includes(req.user.role)) return res.status(403).json({ error: 'Not allowed' });
     if (roles.includes('admin') && req.user.role === 'admin' && Array.isArray(req.user.adminPermissions)) {
