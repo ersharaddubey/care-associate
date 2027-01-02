@@ -5,7 +5,6 @@ import path from 'node:path';
 const root = process.cwd();
 const css = fs.readFileSync(path.join(root, 'global.css'), 'utf8');
 const shell = fs.readFileSync(path.join(root, 'components/Shell.jsx'), 'utf8');
-const motion = fs.readFileSync(path.join(root, 'components/MotionLayer.jsx'), 'utf8');
 const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
 const mobileTheme = fs.readFileSync(path.resolve(root, '../mobile-app/theme.js'), 'utf8');
 const home = fs.readFileSync(path.join(root, 'src/site/pages/home.jsx'), 'utf8');
@@ -36,15 +35,9 @@ assert.match(css, /html body \.sitefoot \.ft-cta \{[^}]*background:\s*#0B6394/i,
 assert.match(css, /--motion-ui:/, 'Shared motion duration token must exist');
 assert.match(css, /--ease-out:\s*cubic-bezier\(/, 'Shared motion easing must exist');
 assert.match(css, /prefers-reduced-motion:\s*reduce/, 'Reduced-motion support is required');
-assert.match(css, /\.ca-motion-root\s*\{\s*display:\s*contents;\s*\}/, 'Motion wrapper must not alter document layout');
 assert.doesNotMatch(css, /\[data-motion-reveal\]\s*\{[^}]*visibility:\s*hidden/i, 'Scroll reveal targets must remain visible until their trigger starts');
 assert.doesNotMatch(css, /@keyframes\b|\banimation(?:-name)?\s*:/i, 'Web motion must be owned by GSAP, not CSS keyframes');
-assert.match(shell, /<MotionLayer>/, 'The shared shell must mount the motion layer');
-assert.match(motion, /from ['"]@gsap\/react['"]/, 'GSAP React integration must use useGSAP');
-assert.match(motion, /gsap\.matchMedia\(/, 'Animations must be responsive and respect reduced motion');
-assert.doesNotMatch(motion, /autoAlpha|opacity\s*:\s*0(?:[.,\s}]|$)/, 'GSAP reveals must never fade headings or cards below full opacity');
-assert.match(motion, /usePathname/, 'Motion must reinitialize on client-side route changes');
-assert.match(motion, /revertOnUpdate:\s*true/, 'GSAP contexts must revert on route updates');
+assert.doesNotMatch(shell, /MotionLayer|ParallaxStars|RevealEffects/, 'Global route and continuous background animations must not wrap public, user, or admin navigation');
 assert.match(mobileTheme, /p:\s*'#0F766E'/, 'Mobile primary action must use the shared teal brand accent');
 assert.match(mobileTheme, /bg:\s*'#FAF9F6'/, 'Mobile canvas must use warm alabaster');
 assert.match(mobileTheme, /text:\s*'#18181B'/, 'Mobile text must use deep charcoal');
@@ -55,8 +48,6 @@ const androidBuildProperties = mobileConfig.expo.plugins.find((entry) => Array.i
 assert.notEqual(androidBuildProperties.usesCleartextTraffic, true, 'Android must not permit cleartext network traffic');
 assert.match(mobileConfig.expo.extra.apiUrl, /^https:\/\//, 'Mobile API must use HTTPS');
 
-assert.equal(pkg.dependencies.gsap, '^3.15.1', 'GSAP runtime dependency is required');
-assert.equal(pkg.dependencies['@gsap/react'], '^2.1.2', 'GSAP React integration dependency is required');
 
 assert.match(css, /font-family:\s*var\(--font-head\)/, 'Homepage headings must use the shared Plus Jakarta Sans font variable');
 assert.match(css, /color:\s*#0F2438/i, 'Homepage hero headline must use the requested dark ink');
@@ -89,11 +80,14 @@ assert.equal((home.match(/images\.unsplash\.com/g) || []).length, 3, 'Homepage u
 const photoIds = [...home.matchAll(/images\.unsplash\.com\/(photo-[^?"]+)/g)].map((match) => match[1]);
 assert.equal(new Set(photoIds).size, photoIds.length, 'Homepage photography must not repeat an image');
 
-assert.match(motion, /clearProps: 'transform'/, 'Banner entrance must clear its transform');
-assert.doesNotMatch(motion, /ScrollTrigger|addEventListener/, 'No scroll, hover or click motion');
 console.log('Design-system source contract passed (cross-platform palette, typography, GSAP motion and reduced-motion support).');
 
 
 assert.match(css, /Unified Care Associate card surface/, 'A single shared card surface must be defined for public pages and workspace');
-assert.match(css, /\.home-service-card[\s\S]*?\.svc-card[\s\S]*?\.detail-panel/, 'Public service and detail cards must use the shared card surface');
-assert.match(css, /\.ca-card[\s\S]*?\.ca-admin-shortcut/, 'Workspace cards must use the same shared card surface');
+const sharedCardRule = css.slice(css.indexOf('/* Unified Care Associate card surface'));
+for (const selector of ['.home-media-card', '.home-service-card', '.home-story-card', '.svc-card', '.detail-panel', '.feature-card', '.contact-card', '.faq-item', '.price-card', '.trust-item', '.hospital-result', '.finder-panel', '.legal-aside', '.legal-content', '.proof-item', '.ca-card', '.ca-admin-shortcuts', '.ca-admin-shortcut', '.ca-auth-card']) {
+  assert.ok(sharedCardRule.includes(selector), 'Shared card surface is missing selector: ' + selector);
+}
+assert.match(sharedCardRule, /background:\\s*rgba\\(255,255,255,\\.94\\) !important/, 'All shared cards must use the same white surface');
+assert.match(sharedCardRule, /border-radius:\\s*18px !important/, 'All shared cards must use the same radius');
+assert.match(sharedCardRule, /box-shadow:\\s*0 12px 30px rgba\\(15,36,56,\\.07\\) !important/, 'All shared cards must use the same shadow');
