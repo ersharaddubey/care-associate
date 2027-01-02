@@ -31,7 +31,7 @@ test('only the configured ADMIN_PHONE can authenticate as primary admin',()=>{
  const index=src('index.js');
  assert.match(index,/const isPrimaryAdmin = \(user\) =>[\s\S]*process\.env\.ADMIN_PHONE[\s\S]*user\.phone/);
  assert.match(index,/if \(!user \|\| user\.role !== 'admin' \|\| \(!isPrimaryAdmin\(user\) && \(!Array\.isArray\(user\.adminPermissions\) \|\| !user\.adminPermissions\.length\)\) \|\| !\(await bcrypt\.compare/);
- assert.match(index,/if \(!user \|\| user\.role !== 'admin' \|\| \(!isPrimaryAdmin\(user\) && !Array\.isArray\(user\.adminPermissions\)\)\) throw new Error\('This administrator account is not authorized/);
+ assert.match(index,/if \(!user \|\| user\.role !== 'admin' \|\| \(!isPrimaryAdmin\(user\) && \(!Array\.isArray\(user\.adminPermissions\) \|\| !user\.adminPermissions\.length\)\)\) throw new Error\('This administrator account is not authorized/);
  assert.match(index,/req\.user\.role === 'admin' && !isPrimaryAdmin\(req\.user\) && \(!Array\.isArray\(req\.user\.adminPermissions\) \|\| !req\.user\.adminPermissions\.length\)/);
 });
 test('admin staff can use password plus central email OTP without gaining primary-admin privileges',()=>{
