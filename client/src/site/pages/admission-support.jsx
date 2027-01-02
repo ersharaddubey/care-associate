@@ -13,10 +13,10 @@ export default function PAdmissionSupport() {
               Administrative coordination to help a patient and family move through the hospital&apos;s admission desk and settle-in formalities.
             </p>
             <div className="actions">
-              <a className="button" href="/dashboard/?next=book&service=admission">
+              <a className="btn btn-primary" href="/dashboard/?next=book&service=admission">
                 Request this service
               </a>
-              <a className="button" href="/contact/">
+              <a className="btn btn-primary" href="/contact/">
                 Ask our team
               </a>
             </div>
@@ -127,10 +127,10 @@ export default function PAdmissionSupport() {
             </p>
           </article>
           <div className="actions">
-            <a className="button" href="/dashboard/?next=book&service=admission">
+            <a className="btn btn-primary" href="/dashboard/?next=book&service=admission">
               Request Hospital Admission Assistance
             </a>
-            <a className="button" href="/services/">
+            <a className="btn btn-primary" href="/services/">
               Compare all services
             </a>
           </div>

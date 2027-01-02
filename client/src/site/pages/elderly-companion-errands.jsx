@@ -13,10 +13,10 @@ export default function PElderlyCompanionErrands() {
               Older adults who want company and practical help with routine, low-risk errands.
             </p>
             <div className="actions">
-              <a className="button" href="/dashboard/?next=book&service=elder-companion">
+              <a className="btn btn-primary" href="/dashboard/?next=book&service=elder-companion">
                 Request this service
               </a>
-              <a className="button" href="/contact/">
+              <a className="btn btn-primary" href="/contact/">
                 Ask our team
               </a>
             </div>
@@ -127,10 +127,10 @@ export default function PElderlyCompanionErrands() {
             </p>
           </article>
           <div className="actions">
-            <a className="button" href="/dashboard/?next=book&service=elder-companion">
+            <a className="btn btn-primary" href="/dashboard/?next=book&service=elder-companion">
               Request Elderly Daily Companion & Errands
             </a>
-            <a className="button" href="/#services">
+            <a className="btn btn-primary" href="/#services">
               Compare services
             </a>
           </div>

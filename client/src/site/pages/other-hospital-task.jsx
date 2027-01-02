@@ -13,10 +13,10 @@ export default function POtherHospitalTask() {
               For a specific non-clinical hospital errand that is not listed under our other services.
             </p>
             <div className="actions">
-              <a className="button" href="/dashboard/?next=book&service=other">
+              <a className="btn btn-primary" href="/dashboard/?next=book&service=other">
                 Request this service
               </a>
-              <a className="button" href="/contact/">
+              <a className="btn btn-primary" href="/contact/">
                 Ask our team
               </a>
             </div>
@@ -121,10 +121,10 @@ export default function POtherHospitalTask() {
             </p>
           </article>
           <div className="actions">
-            <a className="button" href="/dashboard/?next=book&service=other">
+            <a className="btn btn-primary" href="/dashboard/?next=book&service=other">
               Request Other Hospital Administrative Task
             </a>
-            <a className="button" href="/services/">
+            <a className="btn btn-primary" href="/services/">
               Compare all services
             </a>
           </div>

@@ -13,8 +13,8 @@ export default function PContact() {
               Questions about services, coverage, bookings or associate registration — we are here for non-clinical coordination support. For a life-threatening emergency, call <a href="tel:112">112</a> first.
             </p>
             <div className="actions">
-              <a className="button" href="tel:+918922096699">Call +91 89220 96699</a>
-              <a className="button" href="/dashboard/?next=book">Request assistance</a>
+              <a className="btn btn-primary" href="tel:+918922096699">Call +91 89220 96699</a>
+              <a className="btn btn-primary" href="/dashboard/?next=book">Request assistance</a>
             </div>
           </div>
           <img
@@ -52,7 +52,7 @@ export default function PContact() {
             <article className="detail-panel">
               <h3>Book online</h3>
               <p>
-                <a className="button" href="/dashboard/?next=book">Request assistance</a>
+                <a className="btn btn-primary" href="/dashboard/?next=book">Request assistance</a>
               </p>
               <p className="text-sm text-slate-600 mt-2">Choose a service, share details and complete verification as prompted.</p>
             </article>
@@ -76,8 +76,8 @@ export default function PContact() {
             We do not provide medical advice, diagnose conditions or guarantee clinical outcomes. Associates help with authorised, non-clinical logistics only.
           </p>
           <div className="actions mt-6">
-            <a className="button" href="/faq/">Read FAQs</a>
-            <a className="button" href="/services/">Browse services</a>
+            <a className="btn btn-primary" href="/faq/">Read FAQs</a>
+            <a className="btn btn-primary" href="/services/">Browse services</a>
           </div>
         </div>
       </section>

@@ -13,10 +13,10 @@ export default function PBillingAssistance() {
               For families handling hospital estimates, itemised bills, deposits and discharge payments.
             </p>
             <div className="actions">
-              <a className="button" href="/dashboard/?next=book&service=billing">
+              <a className="btn btn-primary" href="/dashboard/?next=book&service=billing">
                 Request this service
               </a>
-              <a className="button" href="/contact/">
+              <a className="btn btn-primary" href="/contact/">
                 Ask our team
               </a>
             </div>
@@ -127,10 +127,10 @@ export default function PBillingAssistance() {
             </p>
           </article>
           <div className="actions">
-            <a className="button" href="/dashboard/?next=book&service=billing">
+            <a className="btn btn-primary" href="/dashboard/?next=book&service=billing">
               Request Billing &amp; Payment Desk Assistance
             </a>
-            <a className="button" href="/services/">
+            <a className="btn btn-primary" href="/services/">
               Compare all services
             </a>
           </div>

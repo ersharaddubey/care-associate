@@ -18,10 +18,10 @@ export default function PPrescriptionRefillCoordination() {
               {"Patients with a current valid prescription who need a repeat order coordinated."}
             </p>
             <div className="actions">
-              <a className="button" href={"/dashboard/?next=book&service=refill"}>
+              <a className="btn btn-primary" href={"/dashboard/?next=book&service=refill"}>
                 {"Request this service"}
               </a>
-              <a className="button" href="/contact/">
+              <a className="btn btn-primary" href="/contact/">
                 {"Ask our team"}
               </a>
             </div>
@@ -164,10 +164,10 @@ export default function PPrescriptionRefillCoordination() {
             </p>
           </article>
           <div className="actions">
-            <a className="button" href={"/dashboard/?next=book&service=refill"}>
+            <a className="btn btn-primary" href={"/dashboard/?next=book&service=refill"}>
               {"Request Prescription Refill Coordination"}
             </a>
-            <a className="button" href="/services/">
+            <a className="btn btn-primary" href="/services/">
               {"Compare services"}
             </a>
           </div>

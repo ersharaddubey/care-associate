@@ -1,5 +1,3 @@
-import TextPressure from '../../../components/TextPressure';
-import TaglineReveal from '../../../components/TaglineReveal';
 export default function PHome() {
   return (
     <>
@@ -17,10 +15,6 @@ export default function PHome() {
             <h1>Care that makes hospital days feel easier.</h1>
             <p>Practical, non-medical help for patients and families in Varanasi — from hospital queues and reports to everyday support at home.</p>
             <p className="hero-assurance">Clear tasks. Thoughtful support. Family updates.</p>
-            <div className="actions">
-              <a className="button" href="/dashboard/?next=book">Book assistance</a>
-              <a className="button" href="tel:+918922096699">Call +91 89220 96699</a>
-            </div>
           </div>
           <div className="editorial-hero-cards" aria-label="Popular Care Associate services">
             <a className="editorial-hero-card" href="/queue-assistance/">
@@ -85,7 +79,7 @@ export default function PHome() {
               <p>
                 {"OPD, appointments, queues, admission, insurance paperwork, reports, pharmacy, billing and discharge coordination."}
               </p>
-              <a className="button" href="/services/#hospital-assistance">
+              <a className="btn btn-primary" href="/services/#hospital-assistance">
                 {"Explore hospital services"}
               </a>
             </div>
@@ -99,14 +93,14 @@ export default function PHome() {
               <p>
                 {"Bedside companionship, family relief, meal and essentials coordination, diagnostics, physiotherapy and travel planning."}
               </p>
-              <a className="button" href="/services/#home-recovery-support">
+              <a className="btn btn-primary" href="/services/#home-recovery-support">
                 {"Explore home services"}
               </a>
             </div>
             </article>
           </div>
           <div className="home-services-all">
-            <a className="button" href="/services/">{"View all services"}</a>
+            <a className="btn btn-secondary" href="/services/">{"View all services"}</a>
           </div>
         </div>
       </section>
@@ -182,12 +176,6 @@ export default function PHome() {
                 <span className="home-service-more">{"Explore service"} <svg className="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span>
               </div>
             </a>
-          </div>
-          <div className="home-more">
-          <details>
-            <summary className="button">Show 9 more services</summary>
-            <div className="home-service-grid grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 mt-6">
-              
             <a className="home-service-card" href="/medical-equipment-rental/">
               <span className="home-service-icon" aria-hidden="true">
                 <svg className="icon"><use href="#i-cross" /></svg>
@@ -278,19 +266,19 @@ export default function PHome() {
                 <span className="home-service-more">{"Explore service"} <svg className="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span>
               </div>
             </a>
-            </div>
-          </details>
-          <a className="button" href="/services/">View all services</a>
           </div>
+          <p className="mt-6">
+            <a className="btn btn-secondary" href="/services/">View all services</a>
+          </p>
         </div>
       </section>
       {" "}
       <section className="hp-sec">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
           <div className="section-head">
-            <TextPressure as="h2" text="When can we help?" minWeight={450} minWidth={80} />
+            <h2>{"When can we help?"}</h2>
           </div>
-          <div className="home-story-grid" tabIndex={0} role="region" aria-label="When we can help, swipe to see more">
+          <div className="home-story-grid grid grid-cols-1 md:grid-cols-2 gap-5">
             <article className="home-story-card">
               <span className="home-service-icon" aria-hidden="true"><svg className="icon"><use href="#i-pin" /></svg></span>
               <div>
@@ -328,7 +316,7 @@ export default function PHome() {
           <div>
             <h2>{"Get the Care Associate app"}</h2>
             <p>{"Book help, follow your booking and apply to work as a Care Associate from your Android phone. Scan the QR code or use the button."}</p>
-            <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">{"Download the app"}</a>
+            <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">{"Download the app"}</a>
           </div>
           <div className="app-qr-wrap">
             <img className="max-w-full h-auto rounded-xl border border-[#d9e5f1]" src="/assets/app-qr.png" alt="QR code for the Care Associate app on Google Play" width="220" height="220" />
@@ -348,21 +336,21 @@ export default function PHome() {
           <div className="hospital-finder" id="hospital-finder">
             <label htmlFor="hospitalCity">{"Your city"}</label>
             <div className="city-chips" role="group" aria-label="Popular cities">
-              <button type="button" className="button" data-city="Delhi">{"Delhi"}</button>
-              <button type="button" className="button" data-city="Gurugram">{"Gurugram"}</button>
-              <button type="button" className="button" data-city="Noida">{"Noida"}</button>
-              <button type="button" className="button" data-city="Faridabad">{"Faridabad"}</button>
-              <button type="button" className="button" data-city="Ghaziabad">{"Ghaziabad"}</button>
-              <button type="button" className="button" data-city="Varanasi">{"Varanasi"}</button>
+              <button type="button" className="btn btn-secondary city-chip" data-city="Delhi">{"Delhi"}</button>
+              <button type="button" className="btn btn-secondary city-chip" data-city="Gurugram">{"Gurugram"}</button>
+              <button type="button" className="btn btn-secondary city-chip" data-city="Noida">{"Noida"}</button>
+              <button type="button" className="btn btn-secondary city-chip" data-city="Faridabad">{"Faridabad"}</button>
+              <button type="button" className="btn btn-secondary city-chip" data-city="Ghaziabad">{"Ghaziabad"}</button>
+              <button type="button" className="btn btn-secondary city-chip" data-city="Varanasi">{"Varanasi"}</button>
             </div>
             <div className="hospital-search-row">
               <input id="hospitalCity" type="text" placeholder="Or type your city" autoComplete="address-level2" />
-              <button className="button" id="findHospitals" type="button">{"Find hospitals"}</button>
+              <button className="btn btn-primary" id="findHospitals" type="button">{"Find hospitals"}</button>
             </div>
             <p id="hospitalResults" aria-live="polite">{"Pick a city to check current coverage."}</p>
           </div>
           <p className="mt-4">
-            <a className="button button" href="/hospital-network/">View hospital network</a>
+            <a className="btn btn-secondary" href="/hospital-network/">View hospital network</a>
           </p>
         </div>
       </section>
@@ -374,14 +362,13 @@ export default function PHome() {
             <p>{"Non-clinical hospital assistance with clear limits. Clinical care stays with hospital staff and licensed providers."}</p>
           </div>
           <div className="actions">
-            <a className="button" href="/dashboard/?next=book">{"Book assistance"}</a>
-            <a className="button button" href="/safety/">{"Safety standards"}</a>
-            <a className="button button" href="/contact/">{"Contact us"}</a>
-            <a className="button button" href="tel:+918922096699">{"Call +91 89220 96699"}</a>
+            <a className="btn btn-primary" href="/dashboard/?next=book">{"Book assistance"}</a>
+            <a className="btn btn-secondary" href="/safety/">{"Safety standards"}</a>
+            <a className="btn btn-secondary" href="/contact/">{"Contact us"}</a>
+            <a className="btn btn-secondary" href="tel:+918922096699">{"Call +91 89220 96699"}</a>
           </div>
         </div>
       </section>
-      <TaglineReveal />
     </>
   );
 }

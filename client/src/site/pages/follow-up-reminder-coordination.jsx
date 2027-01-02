@@ -18,10 +18,10 @@ export default function PFollowUpReminderCoordination() {
               {"Patients coordinating several appointment, test and report dates."}
             </p>
             <div className="actions">
-              <a className="button" href={"/dashboard/?next=book&service=followup"}>
+              <a className="btn btn-primary" href={"/dashboard/?next=book&service=followup"}>
                 {"Request this service"}
               </a>
-              <a className="button" href="/contact/">
+              <a className="btn btn-primary" href="/contact/">
                 {"Ask our team"}
               </a>
             </div>
@@ -164,10 +164,10 @@ export default function PFollowUpReminderCoordination() {
             </p>
           </article>
           <div className="actions">
-            <a className="button" href={"/dashboard/?next=book&service=followup"}>
+            <a className="btn btn-primary" href={"/dashboard/?next=book&service=followup"}>
               {"Request Follow-up Reminder & Coordination"}
             </a>
-            <a className="button" href="/services/">
+            <a className="btn btn-primary" href="/services/">
               {"Compare services"}
             </a>
           </div>
