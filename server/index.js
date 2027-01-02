@@ -130,8 +130,17 @@ async function ensureInitialized() {
       } else if (Array.isArray(existingAdmin.adminPermissions)) {
         throw new Error('ADMIN_PHONE belongs to an admin staff account; use the primary admin phone');
       } else if (!(await bcrypt.compare(adminPassword, existingAdmin.password))) {
-        existingAdmin.password = await bcrypt.hash(adminPassword, 12);
-        await existingAdmin.save();
+        // Use an atomic update for bootstrap password synchronization. A document
+        // save can fail with Mongoose VersionError when another request updates
+        // defaulted array fields on the same admin document during cold starts.
+        const passwordHash = await bcrypt.hash(adminPassword, 12);
+        const updatedAdmin = await User.updateOne(
+          { _id: existingAdmin._id, role: 'admin' },
+          { $set: { password: passwordHash } }
+        );
+        if (!updatedAdmin.matchedCount) {
+          throw new Error('Primary admin account changed during bootstrap; retry the request');
+        }
         console.log('Existing primary admin password synchronized');
       }
     })();
