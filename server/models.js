@@ -11,10 +11,10 @@ const userSchema = new mongoose.Schema({
  familyProfiles:{type:[familyProfileSchema],default:[]}, savedHospitals:{type:[hospitalSchema],default:[]}, trainingProgress:{type:[{moduleId:String,score:Number,passed:Boolean,completedAt:Date,attempts:Number,lastAttemptAt:Date}],default:[]}, language:{type:String,enum:['en','hi'],default:'en'}, referralCode:{type:String,unique:true,sparse:true,index:true}, referralRewardBalance:{type:Number,default:0,min:0}, referralCycleStartedAt:Date, 
 },{timestamps:true});
 const chatMessageSchema=new mongoose.Schema({sender:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true},text:{type:String,required:true,trim:true,maxlength:2000},createdAt:{type:Date,default:Date.now}});
-const emergencyRequestSchema=new mongoose.Schema({patient:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:false,index:true},isGuest:{type:Boolean,default:false,index:true},patientName:{type:String,required:true,trim:true},contactPhone:{type:String,required:true,trim:true,index:true},requestType:{type:String,enum:['assistance','ambulance'],default:'assistance',index:true},pickupAddress:{type:String,trim:true,maxlength:300},dropAddress:{type:String,trim:true,maxlength:300},hospital:{type:String,required:true,trim:true},city:{type:String,required:true,trim:true,lowercase:true},details:{type:String,required:true,trim:true,maxlength:1000},status:{type:String,enum:['pending','called','confirmed','rejected','acknowledged','closed'],default:'pending'},calledAt:Date,confirmedAt:Date,createdAt:{type:Date,default:Date.now},updatedAt:Date},{timestamps:true});
+const emergencyRequestSchema=new mongoose.Schema({patient:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:false,index:true},isTestData:{type:Boolean,default:false,index:true},isGuest:{type:Boolean,default:false,index:true},patientName:{type:String,required:true,trim:true},contactPhone:{type:String,required:true,trim:true,index:true},requestType:{type:String,enum:['assistance','ambulance'],default:'assistance',index:true},pickupAddress:{type:String,trim:true,maxlength:300},dropAddress:{type:String,trim:true,maxlength:300},hospital:{type:String,required:true,trim:true},city:{type:String,required:true,trim:true,lowercase:true},details:{type:String,required:true,trim:true,maxlength:1000},status:{type:String,enum:['pending','called','confirmed','rejected','acknowledged','closed'],default:'pending'},calledAt:Date,confirmedAt:Date,createdAt:{type:Date,default:Date.now},updatedAt:Date},{timestamps:true});
 const refundSchema=new mongoose.Schema({refundId:{type:String,required:true},amount:{type:Number,required:true,min:0.01},status:{type:String,enum:['PENDING','SUCCESS','FAILED'],default:'PENDING'},reason:{type:String,default:''},cashfreeStatus:String,createdAt:{type:Date,default:Date.now},updatedAt:Date},{_id:false});
 const bookingSchema=new mongoose.Schema({
- patient:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true},helper:{type:mongoose.Schema.Types.ObjectId,ref:'User'},
+ patient:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true},isTestData:{type:Boolean,default:false,index:true},helper:{type:mongoose.Schema.Types.ObjectId,ref:'User'},
  patientProfile:{name:String,relation:String,phone:String,age:Number,notes:String}, familyConsentAt:Date, emergencyRequest:{type:Boolean,default:false},
  service:{type:String,required:true,enum:["queue","token","report","accompany","appointment","registration","diagnostics","medicine","pharmacy","admission","insurance","billing","records","attendant","food","transport","wheelchair","discharge","other"]}, bookingType:{type:String,enum:['hourly','token'],default:'hourly'}, pickupDrop:{type:Boolean,default:false}, pickupDropFee:{type:Number,min:0,default:0}, baseAmount:{type:Number,min:0}, discountAmount:{type:Number,min:0,default:0}, referralRewardUsed:{type:Number,min:0,default:0}, referralRewardReserved:{type:Boolean,default:false}, rewardsProcessedAt:Date,
  hospital:{type:String,required:true,trim:true},city:{type:String,required:true,trim:true,lowercase:true},details:{type:String,default:''},
@@ -68,13 +68,14 @@ bookingSchema.pre('findOneAndUpdate', async function () {
  }
 });
 const reviewSchema=new mongoose.Schema({booking:{type:mongoose.Schema.Types.ObjectId,ref:'Booking',required:true,unique:true},patient:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true},helper:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true,index:true},rating:{type:Number,required:true,min:1,max:5},comment:{type:String,default:'',maxlength:1000}},{timestamps:true});
-const incidentSchema=new mongoose.Schema({reporter:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true,index:true},booking:{type:mongoose.Schema.Types.ObjectId,ref:'Booking'},category:{type:String,required:true},description:{type:String,required:true,select:false,maxlength:2000},status:{type:String,enum:['open','investigating','resolved','dismissed'],default:'open'},resolutionNote:{type:String,default:''},resolvedBy:{type:mongoose.Schema.Types.ObjectId,ref:'User'},resolvedAt:Date},{timestamps:true});
+const incidentSchema=new mongoose.Schema({reporter:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true,index:true},isTestData:{type:Boolean,default:false,index:true},booking:{type:mongoose.Schema.Types.ObjectId,ref:'Booking'},category:{type:String,required:true},description:{type:String,required:true,select:false,maxlength:2000},status:{type:String,enum:['open','investigating','resolved','dismissed'],default:'open'},resolutionNote:{type:String,default:''},resolvedBy:{type:mongoose.Schema.Types.ObjectId,ref:'User'},resolvedAt:Date},{timestamps:true});
 const payoutSchema=new mongoose.Schema({helper:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true,index:true},amount:{type:Number,required:true,min:0.01},status:{type:String,enum:['pending','paid','failed'],default:'pending'},reference:{type:String,default:''},statusChangedBy:{type:mongoose.Schema.Types.ObjectId,ref:'User'},statusHistory:{type:[{status:String,actor:{type:mongoose.Schema.Types.ObjectId,ref:'User'},at:{type:Date,default:Date.now}}],default:[]},paidAt:Date},{timestamps:true});
 const auditSchema=new mongoose.Schema({actor:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true},action:{type:String,required:true},resource:{type:String,required:true},outcome:{type:String,required:true},ip:String,at:{type:Date,default:Date.now}},{timestamps:true});
 
 
 const privateDocumentSchema = new mongoose.Schema({
  owner:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true,index:true},
+ isTestData:{type:Boolean,default:false,index:true},
  role:{type:String,enum:['patient','helper'],required:true},
  category:{type:String,enum:['medical_report','prescription','insurance','identity','certificate','other'],required:true},
  title:{type:String,required:true,trim:true,maxlength:100},
@@ -119,6 +120,7 @@ const rateLimitCounterSchema=new mongoose.Schema({key:{type:String,required:true
 rateLimitCounterSchema.index({expiresAt:1},{expireAfterSeconds:0});
 const notificationSchema=new mongoose.Schema({
  recipient:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true,index:true},
+ isTestData:{type:Boolean,default:false,index:true},
  title:{type:String,required:true,trim:true,maxlength:120},
  body:{type:String,required:true,trim:true,maxlength:500},
  data:{type:mongoose.Schema.Types.Mixed,default:{}},
@@ -134,7 +136,7 @@ const siteContentSchema=new mongoose.Schema({
  settings:{type:mongoose.Schema.Types.Mixed,default:{}},
  updatedBy:{type:mongoose.Schema.Types.ObjectId,ref:'User'}
 },{timestamps:true,minimize:false});
-const callbackRequestSchema=new mongoose.Schema({name:{type:String,required:true,trim:true,maxlength:80},phone:{type:String,required:true,trim:true,maxlength:20,index:true},city:{type:String,required:true,trim:true,lowercase:true,maxlength:80},status:{type:String,enum:['pending','contacted','closed'],default:'pending',index:true},hospital:{type:String,trim:true,maxlength:160,default:''},reason:{type:String,trim:true,maxlength:60,default:''},details:{type:String,trim:true,maxlength:300,default:''},source:{type:String,default:'homepage',maxlength:40},createdAt:{type:Date,default:Date.now,index:true}},{timestamps:true});
+const callbackRequestSchema=new mongoose.Schema({name:{type:String,required:true,trim:true,maxlength:80},phone:{type:String,required:true,trim:true,maxlength:20,index:true},city:{type:String,required:true,trim:true,lowercase:true,maxlength:80},status:{type:String,enum:['pending','contacted','closed'],default:'pending',index:true},hospital:{type:String,trim:true,maxlength:160,default:''},reason:{type:String,trim:true,maxlength:60,default:''},details:{type:String,trim:true,maxlength:300,default:''},source:{type:String,default:'homepage',maxlength:40},isTestData:{type:Boolean,default:false,index:true},createdAt:{type:Date,default:Date.now,index:true}},{timestamps:true});
 const siteImageSchema=new mongoose.Schema({
  name:{type:String,required:true,unique:true},
  contentType:{type:String,required:true},
