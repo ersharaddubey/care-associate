@@ -181,7 +181,7 @@ function DataCleanup({api,msg}){
  return <Panel title="Test data cleanup" actions={<button className="button" type="button" onClick={load}>Refresh counts</button>}>
   <p className="appnotice">Only records explicitly marked as test data appear here. Real user accounts are never deleted. Paid, refunded and completed bookings are protected automatically.</p>
   <div className="ca-cleanup-grid">{(data?.items||[]).map(item=><article className="ca-cleanup-count" key={item.key}><span>{item.key.replace(/\b\w/g,x=>x.toUpperCase())}</span><strong>{item.count}</strong></article>)}</div>
-  <p><b>{data?.total??'—'}</b> marked test records ready for cleanup.</p>
+  <p><b>{data?.total??'—'}</b> marked test records.</p>
   <label className="feature-field">Type DELETE TEST DATA to confirm<input value={typed} onChange={e=>T(e.target.value)} autoComplete="off" placeholder="DELETE TEST DATA"/></label>
   <button className="button is-danger" type="button" disabled={busy||typed!=='DELETE TEST DATA'||!data?.total} onClick={remove}>{busy?'Deleting…':'Delete marked test data'}</button>
   <p className="appnotice">Use “Mark as test” on booking, emergency, incident, callback or support records before cleanup. Live customer accounts and payment history are not deleted.</p>
@@ -216,7 +216,7 @@ function AdminPage({page,api,msg,openFile}){
  
  
  {page==='bookings'&&<><input aria-label="Verified helper ID" placeholder="Verified helper ID" value={refs[id]||''} onChange={e=>RF(v=>({...v,[id]:e.target.value}))}/><button className="button" onClick={()=>api('/admin/bookings/'+id+'/assign','POST',{helperId:refs[id]}).then(load).catch(e=>msg(e.message))}>Assign</button><button className="button" onClick={()=>api('/admin/bookings/'+id+'/unassign','POST',{}).then(load).catch(e=>msg(e.message))}>Unassign</button><input aria-label="Refund amount" type="number" min="1" placeholder="Refund ₹" value={amounts[id]||''} onChange={e=>AM(v=>({...v,[id]:e.target.value}))}/><button className="button" disabled={!amounts[id]} onClick={()=>api('/admin/bookings/'+id+'/refunds','POST',{amount:Number(amounts[id]),reason:'Admin initiated refund'}).then(load).catch(e=>msg(e.message))}>Request refund</button></>}
- {['bookings','emergency','incidents'].includes(page)&&<button type="button" className="button" onClick={async()=>{const kind=page==='bookings'?'bookings':page;try{await api('/admin/test-data/'+kind+'/'+id,'PATCH',{isTestData:!x.isTestData});msg(x.isTestData?'Test mark removed':'Record marked as test data');load()}catch(e){msg(e.message)}}}>{x.isTestData?'Unmark test':'Mark as test'}</button>}
+ {['bookings','emergency','incidents'].includes(page)&&<button type="button" className="button" disabled={page==='bookings'&&(['paid','refunded'].includes(x.paymentStatus)||x.status==='completed')} title={page==='bookings'&&(['paid','refunded'].includes(x.paymentStatus)||x.status==='completed')?'Paid, refunded or completed bookings are protected':''} onClick={async()=>{const kind=page==='bookings'?'bookings':page;try{await api('/admin/test-data/'+kind+'/'+id,'PATCH',{isTestData:!x.isTestData});msg(x.isTestData?'Test mark removed':'Record marked as test data');load()}catch(e){msg(e.message)}}}>{x.isTestData?'Unmark test':'Mark as test'}</button>}
  </div>;
  return <Panel title={'Admin · '+page} actions={<button className="button" onClick={load}>↻ Refresh</button>}>
  <p className="appnotice">Administrator workspace. Confirm every payment, refund, payout and account decision against the source record before applying it.</p>
