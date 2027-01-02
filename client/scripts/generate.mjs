@@ -4,7 +4,7 @@ import fs from 'node:fs';
 // and template-string imports are unreliable in Vercel serverless bundles.
 const pageDir = 'src/site/pages';
 const pageFiles = fs.readdirSync(pageDir)
-  .filter((file) => file.endsWith('.jsx') && !['404', 'dashboard'].includes(file.slice(0, -4)))
+  .filter((file) => file.endsWith('.jsx') && file.slice(0, -4) !== 'dashboard')
   .sort();
 const imports = [];
 const components = [];
@@ -18,7 +18,7 @@ for (const [index, file] of pageFiles.entries()) {
   const symbol = 'SitePage' + index;
   imports.push("import " + symbol + " from '../src/site/pages/" + file + "';");
   components.push('  ' + JSON.stringify(slug) + ': ' + symbol);
-  records.push({ slug, title: title[1].trim(), description: description[1].trim() });
+  if (slug !== '404') records.push({ slug, title: title[1].trim(), description: description[1].trim() });
 }
 fs.mkdirSync('lib', { recursive: true });
 fs.writeFileSync('lib/site-pages.generated.js', [
