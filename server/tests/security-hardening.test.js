@@ -60,6 +60,7 @@ test('primary administrator can audit and revoke unexpected admin-role accounts'
  assert.match(index,/app\.patch\('\/api\/admin\/security\/admin-accounts\/:id\/revoke',auth\('admin'\)/);
  assert.match(index,/REVOKE ADMIN ACCESS/);
  assert.match(index,/configured primary administrator cannot be revoked/);
+ assert.match(index,/user\.isSuspended=true/);
 });
 test('test-data preview is primary-admin-only and returns inspectable marked records',()=>{
  const maintenance=src('adminMaintenance.js');
