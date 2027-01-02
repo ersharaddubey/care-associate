@@ -13,10 +13,10 @@ export default function PDischargeFollowUp() {
               For families preparing to take a patient home after the hospital authorises discharge.
             </p>
             <div className="actions">
-              <a className="button" href="/dashboard/?next=book&service=discharge">
+              <a className="btn btn-primary" href="/dashboard/?next=book&service=discharge">
                 Request this service
               </a>
-              <a className="button" href="/contact/">
+              <a className="btn btn-primary" href="/contact/">
                 Ask our team
               </a>
             </div>
@@ -121,10 +121,10 @@ export default function PDischargeFollowUp() {
             </p>
           </article>
           <div className="actions">
-            <a className="button" href="/dashboard/?next=book&service=discharge">
+            <a className="btn btn-primary" href="/dashboard/?next=book&service=discharge">
               Request Discharge &amp; Follow-up Coordination
             </a>
-            <a className="button" href="/services/">
+            <a className="btn btn-primary" href="/services/">
               Compare all services
             </a>
           </div>

@@ -13,10 +13,10 @@ export default function PAttendantFamilyCoordination() {
               For families coordinating visitors, routine updates and non-clinical bedside logistics during a hospital stay.
             </p>
             <div className="actions">
-              <a className="button" href="/dashboard/?next=book&service=attendant">
+              <a className="btn btn-primary" href="/dashboard/?next=book&service=attendant">
                 Request this service
               </a>
-              <a className="button" href="/contact/">
+              <a className="btn btn-primary" href="/contact/">
                 Ask our team
               </a>
             </div>
@@ -121,10 +121,10 @@ export default function PAttendantFamilyCoordination() {
             </p>
           </article>
           <div className="actions">
-            <a className="button" href="/dashboard/?next=book&service=attendant">
+            <a className="btn btn-primary" href="/dashboard/?next=book&service=attendant">
               Request Attendant &amp; Family Coordination
             </a>
-            <a className="button" href="/services/">
+            <a className="btn btn-primary" href="/services/">
               Compare all services
             </a>
           </div>

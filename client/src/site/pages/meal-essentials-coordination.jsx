@@ -13,10 +13,10 @@ export default function PMealEssentialsCoordination() {
               For patients and attendants who need permitted meals, water or personal essentials during a hospital stay.
             </p>
             <div className="actions">
-              <a className="button" href="/dashboard/?next=book&service=food">
+              <a className="btn btn-primary" href="/dashboard/?next=book&service=food">
                 Request this service
               </a>
-              <a className="button" href="/contact/">
+              <a className="btn btn-primary" href="/contact/">
                 Ask our team
               </a>
             </div>
@@ -121,10 +121,10 @@ export default function PMealEssentialsCoordination() {
             </p>
           </article>
           <div className="actions">
-            <a className="button" href="/dashboard/?next=book&service=food">
+            <a className="btn btn-primary" href="/dashboard/?next=book&service=food">
               Request Meal &amp; Essentials Coordination
             </a>
-            <a className="button" href="/services/">
+            <a className="btn btn-primary" href="/services/">
               Compare all services
             </a>
           </div>

@@ -13,10 +13,10 @@ export default function PHospitalTransportCoordination() {
               For planned, non-emergency journeys to or from a hospital when the family needs help arranging suitable transport.
             </p>
             <div className="actions">
-              <a className="button" href="/dashboard/?next=book&service=transport">
+              <a className="btn btn-primary" href="/dashboard/?next=book&service=transport">
                 Request this service
               </a>
-              <a className="button" href="/contact/">
+              <a className="btn btn-primary" href="/contact/">
                 Ask our team
               </a>
             </div>
@@ -121,10 +121,10 @@ export default function PHospitalTransportCoordination() {
             </p>
           </article>
           <div className="actions">
-            <a className="button" href="/dashboard/?next=book&service=transport">
+            <a className="btn btn-primary" href="/dashboard/?next=book&service=transport">
               Request Hospital Transport Coordination
             </a>
-            <a className="button" href="/services/">
+            <a className="btn btn-primary" href="/services/">
               Compare all services
             </a>
           </div>

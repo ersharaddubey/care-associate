@@ -18,10 +18,10 @@ export default function PBloodBankAvailability() {
               {"Families directed by a hospital to contact authorised blood banks for a specified component."}
             </p>
             <div className="actions">
-              <a className="button" href={"/dashboard/?next=book&service=donor"}>
+              <a className="btn btn-primary" href={"/dashboard/?next=book&service=donor"}>
                 {"Request this service"}
               </a>
-              <a className="button" href="/contact/">
+              <a className="btn btn-primary" href="/contact/">
                 {"Ask our team"}
               </a>
             </div>
@@ -164,10 +164,10 @@ export default function PBloodBankAvailability() {
             </p>
           </article>
           <div className="actions">
-            <a className="button" href={"/dashboard/?next=book&service=donor"}>
+            <a className="btn btn-primary" href={"/dashboard/?next=book&service=donor"}>
               {"Request Blood Bank Availability Coordination"}
             </a>
-            <a className="button" href="/services/">
+            <a className="btn btn-primary" href="/services/">
               {"Compare services"}
             </a>
           </div>

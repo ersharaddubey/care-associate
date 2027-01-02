@@ -13,10 +13,10 @@ export default function PPatientCompanion() {
               For patients who need a non-clinical person to accompany them inside the hospital between departments and counters.
             </p>
             <div className="actions">
-              <a className="button" href="/dashboard/?next=book&service=accompany">
+              <a className="btn btn-primary" href="/dashboard/?next=book&service=accompany">
                 Request this service
               </a>
-              <a className="button" href="/contact/">
+              <a className="btn btn-primary" href="/contact/">
                 Ask our team
               </a>
             </div>
@@ -121,10 +121,10 @@ export default function PPatientCompanion() {
             </p>
           </article>
           <div className="actions">
-            <a className="button" href="/dashboard/?next=book&service=accompany">
+            <a className="btn btn-primary" href="/dashboard/?next=book&service=accompany">
               Request Hospital Patient Companion
             </a>
-            <a className="button" href="/services/">
+            <a className="btn btn-primary" href="/services/">
               Compare all services
             </a>
           </div>

@@ -13,10 +13,10 @@ export default function PWheelchairPorterCoordination() {
               For visitors who need help locating hospital wheelchair or porter services on campus.
             </p>
             <div className="actions">
-              <a className="button" href="/dashboard/?next=book&service=wheelchair">
+              <a className="btn btn-primary" href="/dashboard/?next=book&service=wheelchair">
                 Request this service
               </a>
-              <a className="button" href="/contact/">
+              <a className="btn btn-primary" href="/contact/">
                 Ask our team
               </a>
             </div>
@@ -121,10 +121,10 @@ export default function PWheelchairPorterCoordination() {
             </p>
           </article>
           <div className="actions">
-            <a className="button" href="/dashboard/?next=book&service=wheelchair">
+            <a className="btn btn-primary" href="/dashboard/?next=book&service=wheelchair">
               Request Wheelchair &amp; Porter Coordination
             </a>
-            <a className="button" href="/services/">
+            <a className="btn btn-primary" href="/services/">
               Compare all services
             </a>
           </div>

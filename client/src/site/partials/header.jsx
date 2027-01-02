@@ -1,4 +1,3 @@
-import NavToggle from '../../../components/NavToggle';
 import { tagCmsContent } from '../../../lib/native-main';
 
 export default function PHeader() {
@@ -14,16 +13,19 @@ export default function PHeader() {
           <a className="logo logo--icon" href="/" aria-label="Care Associate home">
             <img className="logo-img" src="/logo-icon.png" alt="" width="64" height="44" /><span className="logo-wordmark"><strong>Care Associate</strong><small>HOSPITAL &amp; HOME ASSISTANCE</small></span>
           </a>
-          <NavToggle />
           <nav className="topnav" aria-label="Main navigation">
             <a href="/">{"Home"}</a>
             <a href="/services/">{"Services"}</a>
             <a href="/hospital-network/">{"Patient Network"}</a>
             <a href="/how-it-works/">{"How it works"}</a>
+            <a href="/safety/">{"Safety"}</a>
+            <a href="/jobs/">{"Jobs"}</a>
+            <a href="/refer-and-earn/">{"Refer & Earn"}</a>
+            <a href="/faq/">{"FAQ"}</a>
             <a href="/contact/">{"Contact"}</a>
             <a className="nav-signin" href="/dashboard/?auth=login">{"Sign in"}</a>
           </nav>
-          <a className="button" href="/dashboard/?next=book">{"Book assistance"}<span aria-hidden="true">↗</span></a>
+          <a className="btn btn-primary" href="/dashboard/?next=book">{"Book assistance"}<span aria-hidden="true">↗</span></a>
         </div>
       </header>
     </>, 'global.head')}

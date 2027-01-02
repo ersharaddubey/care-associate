@@ -4128,3 +4128,108 @@ html body[data-public-shell="true"] main .legal-content {
   html body[data-public-shell="true"] main .detail-grid,
   html body[data-public-shell="true"] main .service-detail-list { grid-template-columns: 1fr; }
 }
+
+
+/* Public-site layout contract adapted from Superdesign: restrained, single-accent,
+   consistent spacing, clear actions, and responsive card/form patterns. */
+:root {
+  --ca-content-max: 1200px;
+  --ca-page-gutter: 24px;
+  --ca-component-gap: 24px;
+  --ca-card-radius: 16px;
+  --ca-button-radius: 10px;
+  --ca-button-height: 44px;
+}
+*,*::before,*::after { box-sizing:border-box; }
+html body[data-public-shell="true"] { width:100%; min-width:320px; margin:0; }
+html body[data-public-shell="true"] main { width:100%; min-width:0; }
+html body[data-public-shell="true"] main :is(.wrap,.max-w-7xl,.page-container,.container) {
+  width:min(100%,var(--ca-content-max))!important;
+  max-width:var(--ca-content-max)!important;
+  margin-inline:auto!important;
+  padding-inline:var(--ca-page-gutter)!important;
+  min-width:0;
+}
+html body[data-public-shell="true"] main > section { min-width:0; }
+html body[data-public-shell="true"] main > section:not(.editorial-hero) {
+  padding-block:clamp(44px,5.5vw,72px);
+}
+html body[data-public-shell="true"] main :is(.actions,.button-row,.home-services-all,.cta-actions) {
+  display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-block:20px 0;
+}
+html body[data-public-shell="true"] .btn,
+html body[data-public-shell="true"] .button,
+html body[data-public-shell="true"] main :is(button:not(.city-chip):not(.unstyled),input[type="submit"],input[type="button"]) {
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  min-height:var(--ca-button-height); max-width:100%; padding:11px 20px;
+  border:1px solid var(--color-primary)!important; border-radius:var(--ca-button-radius)!important;
+  background:var(--color-primary)!important; color:var(--text-inverse)!important;
+  font:600 14px/1.3 var(--ca-font-family,Inter,system-ui,sans-serif)!important;
+  text-align:center; text-decoration:none!important; white-space:normal;
+  box-shadow:none!important; cursor:pointer; transition:background-color .16s ease,border-color .16s ease;
+}
+html body[data-public-shell="true"] :is(.btn-primary,.button:not(.btn-secondary)) {
+  border-color:var(--color-primary)!important; background:var(--color-primary)!important; color:var(--text-inverse)!important;
+}
+html body[data-public-shell="true"] :is(.btn-primary,.button:not(.btn-secondary)):hover:not(:disabled) {
+  border-color:var(--color-primary-dark)!important; background:var(--color-primary-dark)!important;
+}
+html body[data-public-shell="true"] .btn-secondary {
+  border-color:var(--line)!important; background:var(--bg-section-alt)!important; color:var(--text-heading)!important;
+}
+html body[data-public-shell="true"] .btn-secondary:hover:not(:disabled) {
+  border-color:var(--line)!important; background:var(--bg-card)!important; color:var(--text-heading)!important;
+}
+html body[data-public-shell="true"] :is(.btn,.button,button):focus-visible {
+  outline:3px solid rgba(11,99,148,.25); outline-offset:3px;
+}
+html body[data-public-shell="true"] :is(.btn,.button,button):disabled { opacity:.58; cursor:not-allowed; }
+html body[data-public-shell="true"] :is(.btn,.button) > :is(span,strong,small,svg) { color:inherit!important; }
+html body[data-public-shell="true"] main :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),select,textarea) {
+  min-width:0; max-width:100%; min-height:var(--ca-button-height); padding:11px 14px;
+  border:1px solid var(--line); border-radius:var(--ca-button-radius);
+  background:var(--bg-card); color:var(--text-heading); font:400 16px/1.4 var(--ca-font-family,Inter,system-ui,sans-serif);
+}
+html body[data-public-shell="true"] main textarea { min-height:120px; resize:vertical; }
+html body[data-public-shell="true"] main :is(input,select,textarea):focus-visible {
+  outline:3px solid rgba(11,99,148,.18); outline-offset:1px; border-color:var(--color-primary);
+}
+html body[data-public-shell="true"] main :is(.grid2,.grid3,.svc-grid,.home-media-grid,.home-service-grid,.home-story-grid,.cards,.features-grid,.action-grid,.detail-grid) {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))!important;
+  gap:var(--ca-component-gap)!important; align-items:stretch; min-width:0;
+}
+html body[data-public-shell="true"] main :is(.grid2,.grid3,.svc-grid,.home-media-grid,.home-service-grid,.home-story-grid,.cards,.features-grid,.action-grid,.detail-grid)>* {
+  min-width:0; height:100%;
+}
+html body[data-public-shell="true"] main :is(.tile,.detail-panel,.feature-card,.contact-card,.faq-item,.price-card,.trust-item,.hospital-result,.finder-panel,.home-service-card,.home-story-card,.home-media-card,.svc-card) {
+  min-width:0; border:1px solid var(--line); border-radius:var(--ca-card-radius);
+  background:var(--bg-card); color:var(--text-body); box-shadow:var(--shadow-sm);
+}
+html body[data-public-shell="true"] main :is(.tile,.detail-panel,.feature-card,.contact-card,.faq-item,.price-card,.trust-item,.hospital-result,.finder-panel) {
+  display:flex; flex-direction:column; padding:clamp(18px,2vw,24px);
+}
+html body[data-public-shell="true"] main :is(.home-media-card,.svc-card) { display:flex; flex-direction:column; overflow:hidden; padding:0; text-decoration:none; }
+html body[data-public-shell="true"] main :is(.home-media-body,.svc-card>div:not(.svc-card-media)) {
+  display:flex; flex:1 1 auto; flex-direction:column; align-items:flex-start; min-width:0; padding:20px;
+}
+html body[data-public-shell="true"] main :is(.tile,.detail-panel,.feature-card,.contact-card,.faq-item,.price-card,.trust-item,.hospital-result,.finder-panel,.home-media-body,.svc-card>div:not(.svc-card-media))>:is(.btn,.button) { margin-top:auto; }
+html body[data-public-shell="true"] main :is(.svc-card-media,.home-media-img) { flex:none; width:100%; aspect-ratio:16/10; object-fit:cover; }
+html body[data-public-shell="true"] main .hospital-finder {
+  width:min(100%,720px); max-width:720px; display:flex; flex-direction:column; gap:14px;
+  padding:20px; border:1px solid var(--line); border-radius:var(--ca-card-radius); background:var(--bg-card);
+}
+html body[data-public-shell="true"] main .city-chips { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
+html body[data-public-shell="true"] main .city-chip { min-height:38px; padding:8px 14px; }
+html body[data-public-shell="true"] main .hospital-search-row { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:12px; }
+html body[data-public-shell="true"] main .hospital-search-row input { width:100%; min-width:0; }
+html body[data-public-shell="true"] main #hospitalResults { margin:0; }
+@media(max-width:760px) {
+  :root { --ca-page-gutter:16px; --ca-component-gap:16px; }
+  html body[data-public-shell="true"] main :is(.actions,.button-row) { align-items:stretch; }
+  html body[data-public-shell="true"] main :is(.actions,.button-row)>:is(.btn,.button,a,button) { width:100%; }
+  html body[data-public-shell="true"] main .hospital-search-row { grid-template-columns:minmax(0,1fr); }
+  html body[data-public-shell="true"] main .hospital-search-row>:is(.btn,.button,button) { width:100%; }
+}
+@media(prefers-reduced-motion:reduce) {
+  html body[data-public-shell="true"] * { scroll-behavior:auto!important; transition-duration:.01ms!important; }
+}

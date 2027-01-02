@@ -13,8 +13,8 @@ export default function PForAssociates() {
               Register to offer non-clinical assistance — queues, counters, reports, pharmacy handovers and agreed logistics — in hospitals and cities you can genuinely cover.
             </p>
             <div className="actions">
-              <a className="button" href="/dashboard/?auth=register">Register as an associate</a>
-              <a className="button" href="/contact/">Ask a question</a>
+              <a className="btn btn-primary" href="/dashboard/?auth=register">Register as an associate</a>
+              <a className="btn btn-primary" href="/contact/">Ask a question</a>
             </div>
           </div>
           <img
@@ -88,8 +88,8 @@ export default function PForAssociates() {
             </span>
           </div>
           <div className="actions mt-6">
-            <a className="button" href="/dashboard/?auth=register">Start registration</a>
-            <a className="button" href="/safety/">Safety standards</a>
+            <a className="btn btn-primary" href="/dashboard/?auth=register">Start registration</a>
+            <a className="btn btn-primary" href="/safety/">Safety standards</a>
           </div>
         </div>
       </section>

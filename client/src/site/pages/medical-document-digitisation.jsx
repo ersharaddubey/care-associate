@@ -18,10 +18,10 @@ export default function PMedicalDocumentDigitisation() {
               {"Patients and caregivers managing reports across multiple hospitals, specialists or cities."}
             </p>
             <div className="actions">
-              <a className="button" href={"/dashboard/?next=book&service=digitization"}>
+              <a className="btn btn-primary" href={"/dashboard/?next=book&service=digitization"}>
                 {"Request this service"}
               </a>
-              <a className="button" href="/contact/">
+              <a className="btn btn-primary" href="/contact/">
                 {"Ask our team"}
               </a>
             </div>
@@ -167,10 +167,10 @@ export default function PMedicalDocumentDigitisation() {
             </p>
           </article>
           <div className="actions">
-            <a className="button" href={"/dashboard/?next=book&service=digitization"}>
+            <a className="btn btn-primary" href={"/dashboard/?next=book&service=digitization"}>
               {"Request Medical Document Digitisation"}
             </a>
-            <a className="button" href="/services/">
+            <a className="btn btn-primary" href="/services/">
               {"Compare services"}
             </a>
           </div>
