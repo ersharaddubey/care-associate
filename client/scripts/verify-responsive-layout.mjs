@@ -132,7 +132,7 @@ assert.match(maintenance, /paymentStatus:\s*\{\s*\$nin:\s*\['paid',\s*'refunded'
 assert.match(models, /const supportTicketSchema = new mongoose\.Schema\(\{[\s\S]*?isTestData:\s*\{type:Boolean,default:false,index:true\}[\s\S]*?role:\{type:String,enum:\['patient','helper'\]/, 'SupportTicket must persist its test-data marker');
 assert.match(featurePages, /function DataCleanup/);
 assert.match(featurePages, /Mark as test/);
-assert.match(featurePages, /page==='users'&&<button/);
+assert.match(featurePages, /page==='users'&&canManageTestData&&<button/);
 assert.match(featurePages, /page==='emergency'&&user\?\.role==='admin'/);
 assert.match(featurePages, /Mark user as test/);
 assert.match(workspace, /Mark as test/);
@@ -146,7 +146,7 @@ assert.match(workspace, /items\.filter\(\(\[id\]\)=>canAccessAdminScreen\(id\)\)
 assert.match(featurePages, /'website'\]\.map/);
 assert.match(featurePages, /Staff email \(OTP will be sent here\)/);
 assert.match(workspace, /ADMIN_SCREEN_PERMISSION/);
-assert.match(workspace, /items\.filter\(\(\[id\]\)=>id!=='data-cleanup'\|\|canManageTestData\)/);
+assert.match(workspace, /if\(id==='data-cleanup'\|\|id==='staff'\)return canManageTestData/);
 assert.match(featurePages, /function DataCleanup/);
 assert.match(featurePages, /ca-cleanup-preview/);
 assert.match(featurePages, /Keep this record/);
