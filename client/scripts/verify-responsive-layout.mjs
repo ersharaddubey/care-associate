@@ -11,12 +11,12 @@ const maintenance = fs.readFileSync('../server/adminMaintenance.js', 'utf8');
 const models = fs.readFileSync('../server/models.js', 'utf8');
 
 /* 0. Public pages use one restrained button, container and responsive-card contract. */
-assert.match(css, /--ca-content-max:\\s*1200px/);
-assert.match(css, /--ca-page-gutter:\\s*24px/);
-assert.match(css, /html body\\[data-public-shell="true"\\] \\.btn,/);
-assert.match(css, /grid-template-columns:repeat\\(auto-fit,minmax\\(min\\(100%,280px\\),1fr\\)\\)/);
-assert.match(css, /html body\\[data-public-shell="true"\\] main \\.hospital-finder/);
-assert.match(css, /--ca-button-height:\\s*44px/);
+assert.match(css, /--ca-content-max:\s*1200px/);
+assert.match(css, /--ca-page-gutter:\s*24px/);
+assert.match(css, /html body\[data-public-shell="true"\] \.btn,/);
+assert.match(css, /grid-template-columns:repeat\(auto-fit,minmax\(min\(100%,280px\),1fr\)\)/);
+assert.match(css, /html body\[data-public-shell="true"\] main \.hospital-finder/);
+assert.match(css, /--ca-button-height:\s*44px/);
 
 /* 1. Workspace + admin surfaces that must stay fluid. */
 for (const selector of ['.ca-workspace', '.ca-sidebar', '.ca-main', '.ca-grid', '.ca-card', '.admin-table-wrap', '.admin-data-table']) {
