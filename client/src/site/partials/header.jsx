@@ -21,7 +21,8 @@ export default function PHeader() {
             <a href="/hospital-network/">{"Patient Network"}</a>
             <a href="/how-it-works/">{"How it works"}</a>
             <a href="/contact/">{"Contact"}</a>
-            <a className="nav-signin" href="/dashboard/?auth=login">{"Sign in"}</a>
+            <a className="nav-signin" href="/dashboard/?auth=login" data-guest-only>{"Sign in"}</a>
+            <a className="nav-signin" href="/dashboard/" data-user-only hidden><span data-user-name data-default-label="My dashboard">{"My dashboard"}</span></a>
           </nav>
           <a className="button" href="/dashboard/?next=book">{"Book assistance"}<span aria-hidden="true">↗</span></a>
         </div>
