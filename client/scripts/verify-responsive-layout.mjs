@@ -159,7 +159,12 @@ assert.match(featurePages, /admin-protected-note/);
 assert.match(workspace, /className="ca-nav-label"/);
 assert.match(featurePages, /canManageTestData=false/);
 assert.match(css, /\.ca-workspace:has\(\.ca-nav-group\) \.admin-table-actions\s*\{[^}]*display:grid/s);
-assert.match(css, /\.ca-workspace:has\(\.ca-nav-group\) \.ca-nav-label\s*\{[^}]*color:#B9E8FA!important/s);
+assert.match(css, /\.ca-workspace:has\(\.ca-nav-group\) \.ca-nav-group \.ca-nav-label\s*\{[^}]*color:#B8D4E8!important/s);
+const adminStyleStart = css.indexOf('/* Admin console refinement:');
+assert.ok(adminStyleStart >= 0, 'Admin workspace refinement block must exist');
+assert.doesNotMatch(css.slice(adminStyleStart), /linear-gradient|radial-gradient/, 'Admin workspace must keep the existing solid brand backgrounds');
+assert.match(css.slice(adminStyleStart), /background:var\(--ca-page\)/, 'Admin workspace must reuse the existing page background token');
+assert.match(css.slice(adminStyleStart), /background:#084A70/, 'Admin sidebar must keep the existing solid brand blue');
 
 assert.match(css, /\.ca-workspace:has\(\.ca-nav-group\) \.ca-nav-group \{/);
 assert.match(css, /\.ca-workspace:has\(\.ca-nav-group\) \.admin-table-actions\s*\{[^}]*gap:\s*12px/s);
