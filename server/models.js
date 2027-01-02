@@ -75,7 +75,6 @@ const auditSchema=new mongoose.Schema({actor:{type:mongoose.Schema.Types.ObjectI
 
 const privateDocumentSchema = new mongoose.Schema({
  owner:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true,index:true},
- isTestData:{type:Boolean,default:false,index:true},
  role:{type:String,enum:['patient','helper'],required:true},
  category:{type:String,enum:['medical_report','prescription','insurance','identity','certificate','other'],required:true},
  title:{type:String,required:true,trim:true,maxlength:100},
@@ -99,6 +98,7 @@ const supportMessageSchema = new mongoose.Schema({
 },{_id:true});
 const supportTicketSchema = new mongoose.Schema({
  owner:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true,index:true},
+ isTestData:{type:Boolean,default:false,index:true},
  role:{type:String,enum:['patient','helper'],required:true},
  subject:{type:String,required:true,trim:true,maxlength:120},
  category:{type:String,enum:['booking','payment','account','associate','safety','other'],required:true},
