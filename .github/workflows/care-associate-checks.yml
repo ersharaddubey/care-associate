@@ -1,0 +1,57 @@
+name: Care Associate checks
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "client/**"
+      - "server/**"
+      - ".github/workflows/care-associate-checks.yml"
+  push:
+    branches: [main]
+    paths:
+      - "client/**"
+      - "server/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: care-associate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  website:
+    name: Website build and UI regression checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: client/package-lock.json
+      - name: Install website dependencies
+        run: npm ci
+        working-directory: client
+      - name: Run production build and all source checks
+        run: npm run build
+        working-directory: client
+
+  backend:
+    name: Backend tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+      - name: Install backend dependencies
+        run: npm ci
+        working-directory: server
+      - name: Run backend test suite
+        run: npm test
+        working-directory: server

@@ -135,24 +135,24 @@ function Support({api,msg}){
  </Panel>;
  return <><Panel title="Create support ticket"><form onSubmit={create}><Field label="Subject" required value={form.subject} onChange={e=>F({...form,subject:e.target.value})}/><label className="feature-field">Category<select value={form.category} onChange={e=>F({...form,category:e.target.value})}>{['booking','payment','account','associate','safety','other'].map(x=><option key={x}>{x}</option>)}</select></label><label className="feature-field">Message<textarea required rows={4} value={form.message} onChange={e=>F({...form,message:e.target.value})}/></label><button className="button">Create ticket</button></form></Panel><Panel title="Your support tickets" actions={<button className="button" onClick={load}>Refresh</button>}>{items.map(x=><article key={x._id}><div><b>{x.subject}</b><p>{x.category} · {x.status} · {when(x.updatedAt)}</p></div><button className="button" onClick={()=>S(x)}>Open</button></article>)}{!items.length&&<Empty/>}</Panel></>
 }
-function CallbackRequests({api,msg}){
+function CallbackRequests({api,msg,canManageTestData=false}){
  const [items,I]=useState([]),[filter,F]=useState('pending');
  const load=()=>api('/admin/callback-requests'+(filter==='all'?'':'?status='+filter)).then(x=>I(x.items||[])).catch(e=>msg(e.message));
  useEffect(()=>{load()},[filter]);
  const update=async(id,status)=>{try{await api('/admin/callback-requests/'+id,'PATCH',{status});msg('Callback request updated');load()}catch(e){msg(e.message)}};
  return <Panel title="Callback requests" actions={<button className="button" onClick={load}>Refresh</button>}>
   <div className="chips">{['pending','contacted','closed','all'].map(x=><button key={x} className="button" onClick={()=>F(x)}>{x==='all'?'All':x[0].toUpperCase()+x.slice(1)}</button>)}</div>
-  {items.map(x=><article key={x._id}><div><b>{x.name} · {x.city}</b>{x.source==='hospital-request'&&<p>Hospital request: <b>{x.hospital||'—'}</b></p>}{x.reason&&<p>Help needed: <b>{x.reason}</b>{x.details?' — '+x.details:''}</p>}<p><a href={'tel:'+x.phone}>{x.phone}</a> · {when(x.createdAt)}</p><small>Status: {x.status}</small></div><div className="button-row">{x.status!=='contacted'&&<button className="button" onClick={()=>update(x._id,'contacted')}>Mark contacted</button>}{x.status!=='closed'&&<button className="button" onClick={()=>update(x._id,'closed')}>Close</button>}{x.status!=='pending'&&<button className="button" onClick={()=>update(x._id,'pending')}>Reopen</button>}</div></article>)}
+  {items.map(x=><article key={x._id}><div><b>{x.name} · {x.city}</b>{x.source==='hospital-request'&&<p>Hospital request: <b>{x.hospital||'—'}</b></p>}{x.reason&&<p>Help needed: <b>{x.reason}</b>{x.details?' — '+x.details:''}</p>}<p><a href={'tel:'+x.phone}>{x.phone}</a> · {when(x.createdAt)}</p><small>Status: {x.status}</small></div><div className="button-row">{x.status!=='contacted'&&<button className="button" onClick={()=>update(x._id,'contacted')}>Mark contacted</button>}{x.status!=='closed'&&<button className="button" onClick={()=>update(x._id,'closed')}>Close</button>}{x.status!=='pending'&&<button className="button" onClick={()=>update(x._id,'pending')}>Reopen</button>}{canManageTestData&&<button className="button" type="button" onClick={async()=>{try{await api('/admin/test-data/callbacks/'+x._id,'PATCH',{isTestData:!x.isTestData});msg(x.isTestData?'Test mark removed':'Callback marked as test data');load()}catch(e){msg(e.message)}}}>{x.isTestData?'Unmark test':'Mark as test'}</button>}</div></article>)}
   {!items.length&&<Empty/>}
  </Panel>
 }
-function AdminSupport({api,msg}){
+function AdminSupport({api,msg,canManageTestData=false}){
  const [items,I]=useState([]),[filter,F]=useState('open'),[replies,R]=useState({});
  const load=()=>api('/admin/support/tickets'+(filter==='all'?'':'?status='+filter)).then(x=>I(x.items||[])).catch(e=>msg(e.message));useEffect(()=>{load()},[filter]);
  const patch=async(id,body)=>{try{await api('/admin/support/tickets/'+id,'PATCH',body);load();msg('Ticket updated')}catch(e){msg(e.message)}};
  return <Panel title="Support ticket queue" actions={<button className="button" onClick={load}>Refresh</button>}>
   <div className="chips">{['open','in_progress','resolved','closed','all'].map(x=><button className="button" key={x} onClick={()=>F(x)}>{x.replace('_',' ')}</button>)}</div>
-  {items.map(x=><article key={x._id}><div><b>{x.subject}</b><p>{x.owner?.name||'User'} · {x.owner?.phone||''} · {x.role} · {x.category}</p><small>Status: {x.status}</small>{(x.messages||[]).map((m,i)=><p key={m._id||i}><b>{m.senderRole}</b>: {m.body}</p>)}</div><div className="feature-field"><textarea rows={2} placeholder="Reply to user" value={replies[x._id]||''} onChange={e=>R({...replies,[x._id]:e.target.value})}/><button className="button" onClick={()=>patch(x._id,{message:replies[x._id]||''}).then(()=>R(v=>({...v,[x._id]:''})))}>Send reply</button>{['open','in_progress','resolved','closed'].filter(v=>v!==x.status).map(v=><button className="button" key={v} onClick={()=>patch(x._id,{status:v})}>Mark {v.replace('_',' ')}</button>)}</div></article>)}{!items.length&&<Empty/>}
+  {items.map(x=><article key={x._id}><div><b>{x.subject}</b><p>{x.owner?.name||'User'} · {x.owner?.phone||''} · {x.role} · {x.category}</p><small>Status: {x.status}</small>{(x.messages||[]).map((m,i)=><p key={m._id||i}><b>{m.senderRole}</b>: {m.body}</p>)}</div><div className="feature-field"><textarea rows={2} placeholder="Reply to user" value={replies[x._id]||''} onChange={e=>R({...replies,[x._id]:e.target.value})}/><button className="button" onClick={()=>patch(x._id,{message:replies[x._id]||''}).then(()=>R(v=>({...v,[x._id]:''})))}>Send reply</button>{['open','in_progress','resolved','closed'].filter(v=>v!==x.status).map(v=><button className="button" key={v} onClick={()=>patch(x._id,{status:v})}>Mark {v.replace('_',' ')}</button>)}{canManageTestData&&<button className="button" type="button" onClick={async()=>{try{await api('/admin/test-data/support/'+x._id,'PATCH',{isTestData:!x.isTestData});msg(x.isTestData?'Test mark removed':'Support ticket marked as test data');load()}catch(e){msg(e.message)}}}>{x.isTestData?'Unmark test':'Mark as test'}</button>}</div></article>)}{!items.length&&<Empty/>}
  </Panel>
 }
 
@@ -170,16 +170,61 @@ function NotificationPreferences({api,msg}){
 }
 
 const ADMIN={
- payouts:'/admin/reconciliation',audit:'/admin/audit-logs?limit=100',delivery:'/admin/notification-deliveries?limit=100',diagnostics:'/admin/client-diagnostics',finance:'/admin/finance',users:'/admin/users',staff:'/admin/staff',emergency:'/admin/emergency',incidents:'/admin/incidents',documents:'/admin/documents?status=pending'
+ bookings:'/admin/bookings',payouts:'/admin/reconciliation',audit:'/admin/audit-logs?limit=100',delivery:'/admin/notification-deliveries?limit=100',diagnostics:'/admin/client-diagnostics',finance:'/admin/finance',users:'/admin/users',staff:'/admin/staff',emergency:'/admin/emergency',incidents:'/admin/incidents',documents:'/admin/documents?status=pending'
 };
 
+function AdminSecurity({api,msg}){
+ const [data,D]=useState(null),[typed,T]=useState(''),[roles,R]=useState({}),[busy,B]=useState(false);
+ const load=()=>api('/admin/security/admin-accounts').then(D).catch(e=>msg(e.message));
+ useEffect(()=>{load()},[]);
+ const revoke=async account=>{
+  if(typed!=='REVOKE ADMIN ACCESS')return;
+  const targetRole=roles[account.id]||'patient';
+  if(!window.confirm('Revoke administrator access for '+account.name+' ('+account.phone+'), restore role as '+targetRole+', and suspend the account?'))return;
+  B(true);
+  try{const result=await api('/admin/security/admin-accounts/'+account.id+'/revoke','PATCH',{targetRole,confirm:typed});msg(result.message);T('');await load()}
+  catch(e){msg(e.message)}
+  finally{B(false)}
+ };
+ return <Panel title="Admin access audit" actions={<button className="button" type="button" onClick={load} disabled={busy}>↻ Refresh account list</button>}>
+  <div className="ca-cleanup-warning"><b>Primary administrator security check</b><p>Only the configured ADMIN_PHONE account is the primary administrator. Delegated staff accounts must have an explicit permissions list. Any other admin account is flagged for review. Revoke access only after confirming who owns the account and its correct patient/helper role.</p></div>
+  {(data?.items||[]).map(account=><article className="ca-admin-security-record" key={account.id}>
+   <div><b>{account.name||'Unnamed account'}</b><small>{account.phone} · {account.email||'No email recorded'}</small><small>Permissions: {account.adminPermissions?.join(', ')||'None'}</small><code>{account.id}</code></div>
+   <div className={account.isUnrecognized?'ca-admin-security-status is-warning':'ca-admin-security-status'}>{account.isPrimary?'Configured primary admin':account.isStaff?'Delegated staff account':'Unrecognized admin role'}</div>
+   {account.isUnrecognized&&<p className="ca-admin-security-alert">This account is not the configured primary admin and has no delegated staff permissions. Its admin API access is blocked by the server.</p>}
+   {!account.isPrimary&&<div className="ca-admin-security-actions"><label>Restore account as<select value={roles[account.id]||'patient'} onChange={e=>R(v=>({...v,[account.id]:e.target.value}))}><option value="patient">Patient</option><option value="helper">Care Associate</option></select></label><button className="button is-danger" type="button" disabled={busy||typed!=='REVOKE ADMIN ACCESS'} onClick={()=>revoke(account)}>Revoke admin access & suspend</button></div>}
+  </article>)}
+  {data&&data.items?.length===0&&<p className="ca-empty">No administrator accounts were found.</p>}
+  {!data&&<p className="ca-empty">Loading administrator accounts…</p>}
+  <label className="feature-field">To revoke an account, type REVOKE ADMIN ACCESS<input value={typed} onChange={e=>T(e.target.value)} placeholder="REVOKE ADMIN ACCESS" autoComplete="off"/></label>
+ </Panel>
+}
+
+function DataCleanup({api,msg}){
+ const [data,D]=useState(null),[typed,T]=useState(''),[busy,B]=useState(false);
+ const load=()=>api('/admin/test-data').then(D).catch(e=>msg(e.message));
+ useEffect(()=>{load()},[]);
+ const remove=async()=>{if(typed!=='DELETE TEST DATA')return;if(!window.confirm('Delete every record currently marked as test data? Paid, refunded and completed bookings and protected user accounts will be kept.'))return;B(true);try{const result=await api('/admin/test-data','DELETE',{confirm:typed});msg(result.message+' Deleted: '+result.total+' · Protected bookings: '+result.protectedBookings+' · Protected users: '+(result.protectedUsers||0));T('');await load()}catch(e){msg(e.message)}finally{B(false)}};
+ const unmark=async(kind,id)=>{try{await api('/admin/test-data/'+kind+'/'+id,'PATCH',{isTestData:false});msg('Test mark removed');await load()}catch(e){msg(e.message)}};
+ const labels={bookings:'Bookings',users:'User accounts',emergency:'Emergency requests',incidents:'Incidents',support:'Support tickets',notifications:'Notifications',callbacks:'Callback requests'};
+ const detail=(kind,x)=>kind==='bookings'?[x.hospital,x.city,x.status,x.paymentStatus].filter(Boolean).join(' · '):kind==='users'?[x.phone,x.city,x.role].filter(Boolean).join(' · '):kind==='emergency'?[x.contactPhone,x.hospital,x.city,x.status].filter(Boolean).join(' · '):kind==='incidents'?[x.category,x.status].filter(Boolean).join(' · '):kind==='support'?[x.role,x.status].filter(Boolean).join(' · '):kind==='callbacks'?[x.phone,x.city,x.status].filter(Boolean).join(' · '):String(x.body||'').slice(0,160);
+ return <Panel title="Test data cleanup" actions={<button className="button" type="button" onClick={load} disabled={busy}>↻ Refresh preview</button>}>
+  <div className="ca-cleanup-warning"><b>Destructive action — review records before deleting.</b><p>Only records explicitly marked as test data are eligible. Paid, refunded and completed bookings are protected. Admin accounts and users with linked business, payment, KYC, safety or referral history are protected.</p></div>
+  <div className="ca-cleanup-grid">{(data?.items||[]).map(item=><article className="ca-cleanup-count" key={item.key}><span>{labels[item.key]||item.key}</span><strong>{item.count}</strong><small>{item.key==='bookings'?item.deletableCount+' deletable · '+item.protectedCount+' protected':item.count+' marked · checked again before deletion'}</small><small>{item.records?.length||0} shown in preview</small></article>)}</div>
+  <p><b>{data?.total??'—'}</b> marked records · <b>{data?.deletableTotal??'—'}</b> potential cleanup candidates; user accounts are rechecked for linked history before deletion. {data?.previewLimit?'Showing up to '+data.previewLimit+' records per collection.':''}</p>
+  <div className="ca-cleanup-preview">{(data?.items||[]).filter(item=>item.count>0).map(item=><section className="ca-cleanup-section" key={item.key}><header><h3>{labels[item.key]||item.key}</h3><span>{item.count} marked</span></header>{(item.records||[]).map(record=><article className="ca-cleanup-record" key={record.id}><div><b>{record.name||record.patientName||record.patientProfile?.name||record.subject||record.title||record.category||'Record'}</b><small>{detail(item.key,record)||'No extra details'} · {record.createdAt?when(record.createdAt):'Date unavailable'}</small><code>{record.id}</code></div><button className="button" type="button" disabled={busy} onClick={()=>unmark(item.key,record.id)}>Keep this record</button></article>)}{item.count>(item.records||[]).length&&<p className="appnotice">Preview is limited to the newest 100. Bulk cleanup still covers all marked records.</p>}</section>)}</div>
+  {!data?.total&&data&&<p className="ca-empty">No records are marked as test data. Mark a dummy record from its admin list first; it will appear here for review.</p>}
+  <label className="feature-field">To delete all marked test records, type DELETE TEST DATA<input value={typed} onChange={e=>T(e.target.value)} autoComplete="off" placeholder="DELETE TEST DATA"/></label>
+  <button className="button is-danger" type="button" disabled={busy||typed!=='DELETE TEST DATA'||!data?.deletableTotal} onClick={remove}>{busy?'Deleting…':'Delete all marked test data'}</button>
+ </Panel>
+}
 function ReportsExport({openFile}){
  const [city,C]=useState('');
  return <Panel title="Operations report export"><p>Download the administrator operations report as a CSV file. Leave city blank to export all cities.</p><Field label="Filter by city (optional)" value={city} onChange={e=>C(e.target.value)}/><button className="button" onClick={()=>openFile?.('/admin/reports/operations.csv'+(city.trim()?'?city='+encodeURIComponent(city.trim()):''))}>Download CSV report</button></Panel>
 }
 
-function AdminPage({page,api,msg,openFile}){
- const [data,D]=useState(null),[refs,RF]=useState({}),[amounts,AM]=useState({}),[notes,NO]=useState({}),[staff,ST]=useState({name:'',phone:'',password:'',permissions:['dashboard']});
+function AdminPage({page,api,msg,openFile,canManageTestData=false}){
+ const [data,D]=useState(null),[refs,RF]=useState({}),[amounts,AM]=useState({}),[notes,NO]=useState({}),[staffEmails,SE]=useState({}),[staff,ST]=useState({name:'',phone:'',email:'',password:'',permissions:['dashboard']});
  const load=()=>api(ADMIN[page]).then(D).catch(e=>msg(e.message));useEffect(()=>{load()},[page]);
  const rows=Array.isArray(data)?data:(data?.items||data?.records||data?.bookings||[]);
  const recordName=x=>x.patientName||x.name||x.title||x.user?.name||x.owner?.name||x.helper?.name||x.patient?.name||x.action||x.key||x.category||'Record';
@@ -190,9 +235,10 @@ function AdminPage({page,api,msg,openFile}){
     const parts=[x.requestType||'request', x.isGuest?'GUEST':'', phone, x.pickupAddress?('Pickup: '+x.pickupAddress):'', x.dropAddress?('Drop: '+x.dropAddress):'', x.hospital||'', when(x.createdAt)].filter(Boolean);
     return parts.join(' · ');
   }
-  return x.description||x.resource||x.phone||x.hospital||x.code||when(x.createdAt||x.at)||'—';
+  return x.description||x.resource||x.email||x.phone||x.hospital||x.code||when(x.createdAt||x.at)||'—';
  };
  const recordActions=(x,id)=><div className="admin-table-actions">
+ {page==='staff'&&<><input aria-label="Staff OTP email" type="email" placeholder="Staff OTP email" value={staffEmails[id]??x.email??''} onChange={e=>SE(v=>({...v,[id]:e.target.value}))}/><button className="button" onClick={()=>api('/admin/staff/'+id+'/email','PATCH',{email:staffEmails[id]??x.email??''}).then(r=>{load();msg(r.message)}).catch(e=>msg(e.message))}>Save OTP email</button></>}
  {page==='documents'&&<><button className="button" onClick={()=>openFile?.('/admin/documents/'+id+'/file')}>View</button><button className="button" onClick={()=>api('/admin/documents/'+id+'/review','PATCH',{status:'approved',note:notes[id]||''}).then(load).catch(e=>msg(e.message))}>Approve</button><button className="button" onClick={()=>api('/admin/documents/'+id+'/review','PATCH',{status:'rejected',note:notes[id]||'Please upload a clearer document'}).then(load).catch(e=>msg(e.message))}>Reject</button><input aria-label="Review note" placeholder="Review note" value={notes[id]||''} onChange={e=>NO(v=>({...v,[id]:e.target.value}))}/></>}
  {page==='incidents'&&<>{['investigating','resolved','dismissed'].map(v=><button className="button" key={v} onClick={()=>api('/admin/incidents/'+id,'PATCH',{status:v,resolutionNote:notes[id]||''}).then(load).catch(e=>msg(e.message))}>{v}</button>)}<input aria-label="Resolution note" placeholder="Resolution note" value={notes[id]||''} onChange={e=>NO(v=>({...v,[id]:e.target.value}))}/></>}
  {page==='emergency'&&<div className="admin-emergency-actions">
@@ -202,30 +248,37 @@ function AdminPage({page,api,msg,openFile}){
  
  
  {page==='bookings'&&<><input aria-label="Verified helper ID" placeholder="Verified helper ID" value={refs[id]||''} onChange={e=>RF(v=>({...v,[id]:e.target.value}))}/><button className="button" onClick={()=>api('/admin/bookings/'+id+'/assign','POST',{helperId:refs[id]}).then(load).catch(e=>msg(e.message))}>Assign</button><button className="button" onClick={()=>api('/admin/bookings/'+id+'/unassign','POST',{}).then(load).catch(e=>msg(e.message))}>Unassign</button><input aria-label="Refund amount" type="number" min="1" placeholder="Refund ₹" value={amounts[id]||''} onChange={e=>AM(v=>({...v,[id]:e.target.value}))}/><button className="button" disabled={!amounts[id]} onClick={()=>api('/admin/bookings/'+id+'/refunds','POST',{amount:Number(amounts[id]),reason:'Admin initiated refund'}).then(load).catch(e=>msg(e.message))}>Request refund</button></>}
+ {page==='users'&&canManageTestData&&<button type="button" className="button" onClick={async()=>{if(!x.isTestData&&!window.confirm('Mark this account as test data? It will only be deleted later if it has no booking, payment, safety, support or referral history.'))return;try{await api('/admin/test-data/users/'+id,'PATCH',{isTestData:!x.isTestData});msg(x.isTestData?'Test mark removed':'User marked as test data');load()}catch(e){msg(e.message)}}}>{x.isTestData?'Unmark test user':'Mark user as test'}</button>}
+ {canManageTestData&&['bookings','emergency','incidents'].includes(page)&&<button type="button" className="button" disabled={page==='bookings'&&(['paid','refunded'].includes(x.paymentStatus)||x.status==='completed')} title={page==='bookings'&&(['paid','refunded'].includes(x.paymentStatus)||x.status==='completed')?'Paid, refunded or completed bookings are protected':''} onClick={async()=>{const kind=page==='bookings'?'bookings':page;try{await api('/admin/test-data/'+kind+'/'+id,'PATCH',{isTestData:!x.isTestData});msg(x.isTestData?'Test mark removed':'Record marked as test data');load()}catch(e){msg(e.message)}}}>{x.isTestData?'Unmark test':'Mark as test'}</button>}
+  {page==='bookings'&&(['paid','refunded'].includes(x.paymentStatus)||x.status==='completed')&&<small className="admin-protected-note">Protected booking — paid, refunded or completed records cannot be marked for deletion.</small>}
  </div>;
  return <Panel title={'Admin · '+page} actions={<button className="button" onClick={load}>↻ Refresh</button>}>
  <p className="appnotice">Administrator workspace. Confirm every payment, refund, payout and account decision against the source record before applying it.</p>
  {page==='emergency'&&<p className="appnotice">Emergency queue is newest first. Use Click-to-call, then one-tap status (email notice goes to verified email when available). Duplicate phone numbers are highlighted.</p>}
  {rows.length>0?<div className="admin-table-wrap"><table className="admin-data-table"><thead><tr><th>Record</th><th>Status</th><th>Details</th><th>Location / Role</th><th>Actions</th></tr></thead><tbody>{rows.map((x,i)=>{const id=x._id||x.id||x.bookingId||x.key||i;const phoneKey=String(x.contactPhone||x.phone||'').replace(/\D/g,'').slice(-10);const dup=page==='emergency'&&phoneKey&&rows.filter(y=>String(y.contactPhone||y.phone||'').replace(/\D/g,'').slice(-10)===phoneKey).length>1;return <tr key={id} style={dup?{background:'#fff4e5'}:undefined}><td data-label="Record"><strong>{recordName(x)}</strong>{dup&&<small style={{color:'#b45309'}}> · duplicate phone</small>}<small className="admin-record-id">{x._id||x.id||x.bookingId||''}</small></td><td data-label="Status"><span className={'status-pill status-'+String(recordStatus(x)).toLowerCase().replace(/[^a-z0-9]+/g,'-')}>{recordStatus(x)}</span></td><td data-label="Details">{recordDetail(x)}</td><td data-label="Location / Role">{x.city||x.role||x.hospital||'—'}</td><td data-label="Actions">{recordActions(x,id)}</td></tr>})}</tbody></table></div>:<div className="admin-empty-state">{data?'No records found for this section.':'Loading records…'}</div>}
- {page==='staff'&&<form className="admin-staff-form" onSubmit={async e=>{e.preventDefault();try{await api('/admin/staff','POST',staff);ST({name:'',phone:'',password:'',permissions:['dashboard']});load();msg('Admin staff account created')}catch(x){msg(x.message)}}}><h3>Add admin staff</h3><Field label="Name" required value={staff.name} onChange={e=>ST(v=>({...v,name:e.target.value}))}/><Field label="Mobile" required value={staff.phone} onChange={e=>ST(v=>({...v,phone:e.target.value}))}/><Field label="6-digit password" required value={staff.password} onChange={e=>ST(v=>({...v,password:e.target.value}))} inputMode="numeric"/><div className="chips">{['dashboard','users','bookings','finance','reports','support','safety','documents','notifications','staff','diagnostics'].map(p=><label key={p}><input type="checkbox" checked={staff.permissions.includes(p)} onChange={e=>ST(v=>({...v,permissions:e.target.checked?[...v.permissions,p]:v.permissions.filter(x=>x!==p)}))}/>{p}</label>)}</div><button className="button">Create staff account</button></form>}
+ {page==='staff'&&<form className="admin-staff-form" onSubmit={async e=>{e.preventDefault();try{await api('/admin/staff','POST',staff);ST({name:'',phone:'',email:'',password:'',permissions:['dashboard']});load();msg('Admin staff account created')}catch(x){msg(x.message)}}}><h3>Add admin staff</h3><Field label="Name" required value={staff.name} onChange={e=>ST(v=>({...v,name:e.target.value}))}/><Field label="Mobile" required value={staff.phone} onChange={e=>ST(v=>({...v,phone:e.target.value}))}/><Field label="Staff email (OTP will be sent here)" type="email" required value={staff.email} onChange={e=>ST(v=>({...v,email:e.target.value.trim()}))} inputMode="email"/><Field label="6-digit password" type="password" autoComplete="new-password" maxLength={6} required value={staff.password} onChange={e=>ST(v=>({...v,password:e.target.value.replace(/\D/g,'').slice(0,6)}))} inputMode="numeric"/><div className="chips">{['dashboard','users','bookings','finance','reports','support','safety','documents','notifications','staff','diagnostics','website'].map(p=><label key={p}><input type="checkbox" checked={staff.permissions.includes(p)} onChange={e=>ST(v=>({...v,permissions:e.target.checked?[...v.permissions,p]:v.permissions.filter(x=>x!==p)}))}/>{p}</label>)}</div><button className="button">Create staff account</button></form>}
  </Panel>
 }
-export default function FeaturePage({page,user,api,msg,onUserChange,openFile,bookingId,onBack}){
+export default function FeaturePage({page,user,api,msg,onUserChange,openFile,bookingId,onBack,canManageTestData=false}){
  if(page==='profile')return <><Profile user={user} api={api} msg={msg} onUserChange={onUserChange}/>{user.role==='helper'&&<UpiEditor user={user} api={api} msg={msg} onUserChange={onUserChange}/>}{user.role==='helper'&&<KycProfile user={user} api={api} msg={msg} onUserChange={onUserChange}/>}</>;
  if(page==='family'&&user?.role==='patient')return <PatientTools api={api} msg={msg}/>;
- if(page==='emergency'&&user?.role==='admin')return <AdminPage page="emergency" api={api} msg={msg} openFile={openFile}/>;
- if(page==='incidents'&&user?.role==='admin')return <AdminPage page="incidents" api={api} msg={msg} openFile={openFile}/>;
- if(page==='documents'&&user?.role==='admin')return <AdminPage page="documents" api={api} msg={msg} openFile={openFile}/>;
+ if(page==='emergency'&&user?.role==='admin')return <AdminPage page="emergency" api={api} msg={msg} openFile={openFile} canManageTestData={canManageTestData}/>;
+ if(page==='incidents'&&user?.role==='admin')return <AdminPage page="incidents" api={api} msg={msg} openFile={openFile} canManageTestData={canManageTestData}/>;
+ if(page==='documents'&&user?.role==='admin')return <AdminPage page="documents" api={api} msg={msg} openFile={openFile} canManageTestData={canManageTestData}/>;
  if(page==='documents'&&user?.role!=='admin')return <Documents api={api} msg={msg} user={user} openFile={openFile}/>;
  if(page==='calendar'&&user?.role==='helper')return <AvailabilityTools user={user} api={api} msg={msg} onUserChange={onUserChange}/>;
  if(page==='visit')return <VisitTools api={api} msg={msg} user={user} bookingId={bookingId} onBack={onBack}/>;
  if(page==='training'&&user?.role==='helper')return <TrainingCentre api={api} msg={msg}/>;
- if(page==='callback-requests'&&user?.role==='admin')return <CallbackRequests api={api} msg={msg}/>;
- if(page==='support'&&user?.role==='admin')return <AdminSupport api={api} msg={msg}/>;
+ if(page==='callback-requests'&&user?.role==='admin')return <CallbackRequests api={api} msg={msg} canManageTestData={canManageTestData}/>;
+ if(page==='support'&&user?.role==='admin')return <AdminSupport api={api} msg={msg} canManageTestData={canManageTestData}/>;
  if(page==='support')return <Support api={api} msg={msg}/>;
  if(page==='preferences')return <><NotificationPreferences api={api} msg={msg}/><AccountPrivacy api={api} msg={msg} user={user}/></>;
  if(page==='reports'&&user?.role==='admin')return <ReportsExport openFile={openFile}/>;
+ if(page==='admin-security'&&user?.role==='admin'&&canManageTestData)return <AdminSecurity api={api} msg={msg}/>;
+ if(page==='admin-security'&&user?.role==='admin')return <Panel title="Admin access audit"><p>Only the configured primary administrator can inspect and revoke administrator accounts.</p></Panel>;
+ if(page==='data-cleanup'&&user?.role==='admin'&&canManageTestData)return <DataCleanup api={api} msg={msg}/>;
+  if(page==='data-cleanup'&&user?.role==='admin')return <Panel title="Test data cleanup"><p>Only the configured primary administrator can view or delete test data.</p></Panel>;
  if(['emergency','safety','performance','earnings','jobs'].includes(page))return <SimpleRecords page={page} api={api} msg={msg} user={user} onUserChange={onUserChange}/>;
- if(ADMIN[page])return <AdminPage page={page} api={api} msg={msg} openFile={openFile}/>;
+ if(ADMIN[page])return <AdminPage page={page} api={api} msg={msg} openFile={openFile} canManageTestData={canManageTestData}/>;
  return null;
 }

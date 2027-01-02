@@ -13,17 +13,17 @@ function adminPasswordIsStrong(password) {
   return value.length >= 12 && value.length <= 72 && !/^\d+$/.test(value);
 }
 
-// The one-time code is always sent to ADMIN_EMAIL from the server environment.
-function adminOtpEmail() {
-  const email = emailOf(process.env.ADMIN_EMAIL);
+// Primary-admin codes go to ADMIN_EMAIL; staff codes go to the staff account's email.
+function adminOtpEmail(admin) {
+  const email = admin && Array.isArray(admin.adminPermissions) ? emailOf(admin.email) : emailOf(process.env.ADMIN_EMAIL);
   return validEmail(email) ? email : '';
 }
 
 const maskEmail = (email) => email.replace(/^(.).*(@.*)$/, '$1***$2');
 
 async function startAdminOtp(admin) {
-  const email = adminOtpEmail();
-  if (!email) throw new Error('Admin sign-in is not configured. Set ADMIN_EMAIL on the server.');
+  const email = adminOtpEmail(admin);
+  if (!email) throw new Error(Array.isArray(admin.adminPermissions) ? 'Add a valid email address to this staff account before signing in.' : 'Admin sign-in is not configured. Set ADMIN_EMAIL on the server.');
   const recent = await EmailOtp.findOne({ email, purpose: OTP_PURPOSE, createdAt: { $gt: new Date(Date.now() - 60 * 1000) }, consumedAt: null }).lean();
   if (recent) throw new Error('A code was just sent. Wait 60 seconds before trying again.');
   const code = String(crypto.randomInt(100000, 1000000));
@@ -51,8 +51,10 @@ async function verifyAdminOtp(challenge, otpInput, User) {
   if (!payload || payload.p !== 'admin-2fa') throw new Error('Admin sign-in expired. Enter your password again.');
   const code = String(otpInput || '').trim();
   if (!/^\d{6}$/.test(code)) throw new Error('Enter the 6-digit verification code.');
-  const email = adminOtpEmail();
-  if (!email) throw new Error('Admin sign-in is not configured. Set ADMIN_EMAIL on the server.');
+  const admin = await User.findById(payload.id);
+  if (!admin || admin.role !== 'admin') throw new Error('Administrator account not found.');
+  const email = adminOtpEmail(admin);
+  if (!email) throw new Error(Array.isArray(admin.adminPermissions) ? 'Add a valid email address to this staff account before signing in.' : 'Admin sign-in is not configured. Set ADMIN_EMAIL on the server.');
   const otp = await EmailOtp.findOne({ email, purpose: OTP_PURPOSE, consumedAt: null, expiresAt: { $gt: new Date() } }).sort({ createdAt: -1 });
   if (!otp) throw new Error('Code expired or not found. Sign in again.');
   if (otp.attempts >= 5) throw new Error('Too many incorrect attempts. Sign in again to get a new code.');
@@ -64,8 +66,10 @@ async function verifyAdminOtp(challenge, otpInput, User) {
   }
   const consumed = await EmailOtp.findOneAndUpdate({ _id: otp._id, consumedAt: null }, { $set: { consumedAt: new Date() } });
   if (!consumed) throw new Error('This code has already been used. Sign in again.');
-  const admin = await User.findById(payload.id);
-  if (!admin || admin.role !== 'admin' || Array.isArray(admin.adminPermissions)) throw new Error('Admin account not found.');
+  if (Array.isArray(admin.adminPermissions) && !admin.emailVerified) {
+    admin.emailVerified = true;
+    await admin.save();
+  }
   return admin;
 }
 

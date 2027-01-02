@@ -9,10 +9,10 @@ const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const crypto = require('crypto');
-const { User, Booking, PrivateDocument, Referral, Notification, CallbackRequest, Review, ReferralWithdrawal } = require('./models');
+const { User, Booking, PrivateDocument, Referral, Notification, CallbackRequest, Review, ReferralWithdrawal, AuditLog } = require('./models');
 const { creditReferralReward, mountReferralRoutes } = require('./referrals');
 const { buildPublicStats, limits: publicStatsLimits } = require('./publicStats');
-const { mountEmailAuthRoutes } = require('./emailAuth');
+const { mountEmailAuthRoutes, validEmail } = require('./emailAuth');
 // The tabs, adminRoles and eligibility modules are active source files. adminTools is an optional
 // extension and is not currently present; keep its route group disabled until its implementation and tests exist.
 // The fallback loader prevents an optional extension from taking down the API, while required modules stay explicit.
@@ -209,12 +209,15 @@ const SERVICES = new Set(["queue","token","report","accompany","appointment","re
 const CALLBACK_ONLY = new Set(['home-nursing','post-surgery-nursing','wound-dressing','injection-at-home','catheter-care','vitals-monitoring','doctor-home-visit','specialist-home-visit','video-consult','followup-consult','ecg-home','home-health-checkup','diagnostic-packages','home-vaccination','senior-vaccination','child-vaccination','occupational-therapy','speech-therapy','stroke-rehab','mobility-rehab']);
 const MAX_BOOKING_HOURS = 240;
 const cleanText = (value, max) => String(value || '').trim().slice(0, max);
+const isPrimaryAdmin = (user) => !!user && user.role === 'admin' && !!cleanText(process.env.ADMIN_PHONE, 20) && cleanText(user.phone, 20) === cleanText(process.env.ADMIN_PHONE, 20) && !Array.isArray(user.adminPermissions);
+const isDelegatedAdmin = (user) => !!user && user.role === 'admin' && Array.isArray(user.adminPermissions) && user.adminPermissions.length > 0 && ['support','finance','custom'].includes(user.adminRoleTemplate) && user.adminPermissions.every((permission) => ADMIN_PERMISSIONS.includes(permission));
+const isAuthorizedAdmin = (user) => isPrimaryAdmin(user) || isDelegatedAdmin(user);
 
 // Admin sessions are short-lived (default 1 day, never more than 2); everyone else keeps 30 days.
 const adminTokenDays = () => Math.min(2, Math.max(1, Math.floor(Number(process.env.ADMIN_TOKEN_DAYS) || 1)));
-const sign = (u) => jwt.sign({ id: u._id }, process.env.JWT_SECRET, { expiresIn: u.role === 'admin' ? `${adminTokenDays()}d` : '30d' });
+const sign = (u) => jwt.sign({ id: u._id, role: u.role }, process.env.JWT_SECRET, { expiresIn: u.role === 'admin' ? `${adminTokenDays()}d` : '30d' });
 const pub = (u) => ({
-  id: u._id, name: u.name, phone: u.phone, phoneVerified: !!u.phoneVerified, role: u.role, adminPermissions:u.adminPermissions, city: u.city, address:u.address||'', hospitalCoverage:u.hospitalCoverage||[], verified: u.verified, isSuspended: !!u.isSuspended, ratingAverage: u.ratingAverage || 0, ratingCount: u.ratingCount || 0,
+  id: u._id, name: u.name, phone: u.phone, phoneVerified: !!u.phoneVerified, role: u.role, isPrimaryAdmin:isPrimaryAdmin(u), isTestData: !!u.isTestData, adminPermissions:u.adminPermissions, city: u.city, address:u.address||'', hospitalCoverage:u.hospitalCoverage||[], verified: u.verified, isSuspended: !!u.isSuspended, ratingAverage: u.ratingAverage || 0, ratingCount: u.ratingCount || 0,
   available: u.available !== false, leaveDates: u.leaveDates || [], referralCode: u.referralCode || '', referralRewardBalance: Number(u.referralRewardBalance || 0), couponCommissionBalance: Number(u.couponCommissionBalance || 0),
   email: u.email || '', emailVerified: !!u.emailVerified, upiId: u.upiId || '', aadhaarUploaded: !!u.aadhaarUploaded, aadhaarAt: u.aadhaarAt, panUploaded: !!u.panUploaded, photoUploaded: !!u.photoUploaded, language: u.language || 'en',
   needs: u.needs || [], uiMode: u.uiMode || 'full', onboarded: !!u.onboarded, visibleFeatures: visibleFeatures(u),
@@ -228,7 +231,12 @@ const auth = (...roles) => async (req, res, next) => {
     const token = (req.headers.authorization || '').replace('Bearer ', '');
     const p = jwt.verify(token, process.env.JWT_SECRET);
     req.user = await User.findById(p.id);
-    if (!req.user) return res.status(401).json({ error: 'Please log in again' });
+    if (!req.user || typeof p.role !== 'string' || p.role !== req.user.role) {
+      return res.status(401).json({ error: 'Your account permissions changed. Please sign in again.' });
+    }
+    if (req.user.role === 'admin' && !isAuthorizedAdmin(req.user)) {
+      return res.status(403).json({ error: 'This administrator account is not authorized.' });
+    }
     if (req.user.isSuspended && req.user.role !== 'admin') return res.status(403).json({ error: 'Your account is suspended. Contact support.' });
     if (roles.length && !roles.includes(req.user.role)) return res.status(403).json({ error: 'Not allowed' });
     if (roles.includes('admin') && req.user.role === 'admin' && Array.isArray(req.user.adminPermissions)) {
@@ -236,7 +244,7 @@ const auth = (...roles) => async (req, res, next) => {
       let permission = null;
       if (path.startsWith('/api/admin/users')) permission = 'users';
       else if (path.startsWith('/api/admin/bookings')) permission = 'bookings';
-      else if (path.startsWith('/api/admin/finance') || path.startsWith('/api/admin/payouts') || path.startsWith('/api/admin/wallet') || path.startsWith('/api/admin/referral-withdrawals')) permission = 'finance';
+      else if (path.startsWith('/api/admin/finance') || path.startsWith('/api/admin/payouts') || path.startsWith('/api/admin/reconciliation') || path.startsWith('/api/admin/wallet') || path.startsWith('/api/admin/referral-withdrawals')) permission = 'finance';
       else if (path.startsWith('/api/admin/reports')) permission = 'reports';
       else if (path.startsWith('/api/admin/support')) permission = 'support';
       else if (path.startsWith('/api/admin/incidents') || path.startsWith('/api/admin/emergency')) permission = 'safety';
@@ -244,8 +252,13 @@ const auth = (...roles) => async (req, res, next) => {
       else if (path.startsWith('/api/admin/notification')) permission = 'notifications';
       else if (path.startsWith('/api/admin/client-diagnostics')) permission = 'diagnostics';
       else if (path.startsWith('/api/admin/staff')) permission = 'staff';
+      else if (path.startsWith('/api/admin/helpers') && path.includes('/suspension')) permission = 'safety';
+      else if (path.startsWith('/api/admin/helpers') && path.includes('/payouts')) permission = 'finance';
+      else if (path.startsWith('/api/admin/callback-requests')) permission = 'support';
+      else if (path.startsWith('/api/admin/audit-logs')) permission = 'reports';
+      else if (path.startsWith('/api/admin/ad-networks')) permission = 'website';
       else if (path.startsWith('/api/admin/cms')) permission = 'website';
-      else if (path.startsWith('/api/admin') || path === '/api/me' || path.startsWith('/api/me/')) permission = 'dashboard';
+      else if (path === '/api/admin' || path === '/api/admin/overview' || path === '/api/me' || path.startsWith('/api/me/')) permission = 'dashboard';
       // Unmapped admin routes default to deny for staff accounts
       if (permission === null || (!req.user.adminPermissions.includes('all') && !req.user.adminPermissions.includes(permission))) {
         return res.status(403).json({error:'Your admin account does not have permission for this section'});
@@ -268,6 +281,7 @@ require('./operations').mountOperationsRoutes(app, auth);
 { const adminTools = optionalRequire('./adminTools', null); if (adminTools) adminTools.mountAdminTools(app, auth); }
 require('./cms').mountCmsRoutes(app, auth); // website content editor (/admin)
 require('./adNetworks').mountAdNetworkRoutes(app, auth); // admin ad-network selection and limits
+require('./adminMaintenance').mountAdminMaintenance(app, auth); // primary-admin-only test data cleanup
 
 // ---------- Date helpers ----------
 const pad = (n) => String(n).padStart(2, '0');
@@ -321,7 +335,7 @@ app.post('/api/auth/login', wrap(async (req, res) => {
   const phone = cleanText(req.body.phone, 20);
   const password = typeof req.body.password === 'string' ? req.body.password : '';
   const user = await User.findOne({ phone });
-  if (!user || user.role !== 'admin' || Array.isArray(user.adminPermissions) || !(await bcrypt.compare(password, user.password || ''))) throw new Error('Admin login requires the primary admin mobile number and password. Patients and Care Associates must use their email and password.');
+  if (!user || user.role !== 'admin' || !isAuthorizedAdmin(user) || !(await bcrypt.compare(password, user.password || ''))) throw new Error('Enter an authorized administrator mobile number and password. Patients and Care Associates must use their regular sign-in.');
   // Step 1 of 2: the password is correct, now email a one-time code. No session token is issued yet.
   res.json(await startAdminOtp(user));
 }));
@@ -329,6 +343,7 @@ app.post('/api/auth/login', wrap(async (req, res) => {
 // Step 2 of 2: exchange the emailed code (plus the step-1 challenge) for the admin session token.
 app.post('/api/auth/admin/verify', rateLimit({scope:'admin-otp-verify',limit:10,windowMs:15*60*1000}), wrap(async (req, res) => {
   const user = await verifyAdminOtp(req.body.challenge, req.body.otp, User);
+  if (!user || user.role !== 'admin' || !isAuthorizedAdmin(user)) throw new Error('This administrator account is not authorized to complete sign-in.');
   res.json({ token: sign(user), user: pub(user) });
 }));
 
@@ -1178,20 +1193,20 @@ app.get('/api/admin/bookings', auth('admin'), wrap(async (req, res) => {
 
 mountReferralRoutes(app,{auth,wrap,newCode:()=>'CA'+crypto.randomBytes(5).toString('hex').toUpperCase()});
 
-function requireSuperAdmin(req,res){if(Array.isArray(req.user.adminPermissions)) {res.status(403).json({error:'Only the primary administrator can manage admin staff'});return false;}return true;}
+function requireSuperAdmin(req,res){if(!isPrimaryAdmin(req.user)){res.status(403).json({error:'Only the configured primary administrator can manage admin staff'});return false;}return true;}
 app.get('/api/admin/staff',auth('admin'),wrap(async(req,res)=>{
  if(!requireSuperAdmin(req,res))return;
- const staff=await User.find({role:'admin',adminPermissions:{$exists:true}}).select('name phone adminPermissions adminRoleTemplate createdAt').sort('name');
+ const staff=await User.find({role:'admin',adminPermissions:{$exists:true}}).select('name phone email adminPermissions adminRoleTemplate createdAt').sort('name');
  res.json({items:staff,templates:templateList(),permissions:ADMIN_PERMISSIONS});
 }));
 app.post('/api/admin/staff',auth('admin'),wrap(async(req,res)=>{
  if(!requireSuperAdmin(req,res))return;
- const name=cleanText(req.body.name,80),phone=cleanText(req.body.phone,20),password=typeof req.body.password==='string'?req.body.password:'';
- if(!name||!phone||!/^\d{6}$/.test(password))throw new Error('Enter the staff name, mobile number and an exactly 6-digit numeric password');
+ const name=cleanText(req.body.name,80),phone=cleanText(req.body.phone,20),email=cleanText(req.body.email,254).toLowerCase(),password=typeof req.body.password==='string'?req.body.password:'';
+ if(!name||!phone||!validEmail(email)||!/^\d{6}$/.test(password))throw new Error('Enter the staff name, mobile number and an exactly 6-digit numeric password');
  const {permissions,template}=resolvePermissions(req.body); // a role template (Support staff / Finance staff) or a custom list
- if(await User.findOne({phone}))throw new Error('This phone number is already registered');
- const user=await User.create({name,phone,city:'all',role:'admin',verified:true,adminPermissions:permissions,adminRoleTemplate:template,password:await bcrypt.hash(password,12)});
- res.status(201).json({id:user._id,name:user.name,phone:user.phone,adminPermissions:user.adminPermissions,adminRoleTemplate:user.adminRoleTemplate});
+ if(await User.findOne({$or:[{phone},{email}]}))throw new Error('This mobile number or email is already registered');
+ const user=await User.create({name,phone,email,emailVerified:false,city:'all',role:'admin',verified:true,adminPermissions:permissions,adminRoleTemplate:template,password:await bcrypt.hash(password,12)});
+ res.status(201).json({id:user._id,name:user.name,phone:user.phone,email:user.email,adminPermissions:user.adminPermissions,adminRoleTemplate:user.adminRoleTemplate});
 }));
 app.patch('/api/admin/staff/:id',auth('admin'),wrap(async(req,res)=>{
  if(!requireSuperAdmin(req,res))return;
@@ -1200,6 +1215,51 @@ app.patch('/api/admin/staff/:id',auth('admin'),wrap(async(req,res)=>{
  const user=await User.findOneAndUpdate({_id:req.params.id,role:'admin',adminPermissions:{$exists:true}},{$set:{adminPermissions:permissions,adminRoleTemplate:template}},{new:true});
  if(!user)throw new Error('Admin staff account not found');
  res.json({id:user._id,name:user.name,phone:user.phone,adminPermissions:user.adminPermissions,adminRoleTemplate:user.adminRoleTemplate});
+}));
+app.patch('/api/admin/staff/:id/email',auth('admin'),wrap(async(req,res)=>{
+ if(!requireSuperAdmin(req,res))return;
+ if(!mongoose.isValidObjectId(req.params.id))throw new Error('Invalid admin staff account');
+ const email=cleanText(req.body.email,254).toLowerCase();
+ if(!validEmail(email))throw new Error('Enter a valid staff email address');
+ const user=await User.findOne({_id:req.params.id,role:'admin',adminPermissions:{$exists:true}});
+ if(!user)throw new Error('Admin staff account not found');
+ if(await User.exists({email,_id:{$ne:user._id}}))throw new Error('This email is already registered to another account');
+ user.email=email;user.emailVerified=false;await user.save();
+ res.json({id:user._id,email:user.email,emailVerified:false,message:'Staff OTP email updated. The staff member must verify it on their next sign-in.'});
+}));
+
+// Primary-admin security inventory: detect database accounts whose admin role is not
+// anchored to ADMIN_PHONE and which were not created as delegated staff accounts.
+app.get('/api/admin/security/admin-accounts',auth('admin'),wrap(async(req,res)=>{
+ if(!requireSuperAdmin(req,res))return;
+ const accounts=await User.find({role:'admin'}).select('name phone email adminPermissions adminRoleTemplate createdAt').sort('createdAt');
+ res.json({items:accounts.map(user=>({
+  id:String(user._id),name:user.name,phone:user.phone,email:user.email||'',
+  isPrimary:isPrimaryAdmin(user),
+  isStaff:isDelegatedAdmin(user),
+  isUnrecognized:!isPrimaryAdmin(user)&&!isDelegatedAdmin(user),
+  adminPermissions:user.adminPermissions||[],createdAt:user.createdAt
+ }))});
+}));
+app.patch('/api/admin/security/admin-accounts/:id/revoke',auth('admin'),wrap(async(req,res)=>{
+ if(!requireSuperAdmin(req,res))return;
+ if(!mongoose.isValidObjectId(req.params.id))throw new Error('Invalid administrator account');
+ if(!['patient','helper'].includes(req.body?.targetRole))throw new Error('Choose patient or helper as the restored account role');
+ if(req.body?.confirm!=='REVOKE ADMIN ACCESS')throw new Error('Type REVOKE ADMIN ACCESS to confirm this change');
+ const user=await User.findOne({_id:req.params.id,role:'admin'});
+ if(!user)throw new Error('Administrator account not found');
+ if(cleanText(user.phone,20)===cleanText(process.env.ADMIN_PHONE,20))return res.status(409).json({error:'The configured primary administrator cannot be revoked.'});
+ user.role=req.body.targetRole;
+ user.adminPermissions=undefined;
+ user.adminRoleTemplate=undefined;
+ user.isSuspended=true;
+ user.suspensionReason='Administrator access revoked after security review';
+ user.suspendedAt=new Date();
+ user.suspendedBy=req.user._id;
+ if(user.role==='helper')user.verified=false;
+ await user.save();
+ await AuditLog.create({actor:req.user._id,action:'revoke_admin_access',resource:'user:'+String(user._id),outcome:'success'});
+ res.json({id:String(user._id),role:user.role,message:'Administrator access was revoked. Review the restored account role and reset its password if needed.'});
 }));
 
 // ---------- Start ----------
