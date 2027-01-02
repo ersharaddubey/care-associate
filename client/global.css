@@ -4040,3 +4040,89 @@ html body .sitehead.sitehead--redesigned.is-scrolled:not(#_){background:rgba(255
 .ca-workspace:has(.ca-nav-group) .feature-panel { padding:clamp(18px,2.5vw,28px); }
 .ca-workspace:has(.ca-nav-group) .feature-panel .section-title { margin-bottom:18px; }
 .ca-workspace:has(.ca-nav-group) .feature-panel .section-title h2 { color:#0F2438; }
+
+
+/* Admin workspace: enforce a calm, consistent rhythm across every section. */
+.ca-workspace:has(.ca-nav-group) .ca-sidebar nav { gap:22px; }
+.ca-workspace:has(.ca-nav-group) .ca-nav-group {
+  gap:9px;
+  padding:12px 10px;
+  border:1px solid rgba(255,255,255,.11);
+  border-radius:14px;
+  background:rgba(0,24,42,.12);
+}
+.ca-workspace:has(.ca-nav-group) .ca-nav-group h2 { margin:0 0 5px; }
+.ca-workspace:has(.ca-nav-group) .ca-nav-group > button {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  width:100%;
+  min-height:44px;
+  margin:0;
+  padding:10px 13px;
+  border:1px solid transparent;
+  border-radius:10px;
+  line-height:1.35;
+}
+.ca-workspace:has(.ca-nav-group) .ca-nav-group > button:hover {
+  background:rgba(255,255,255,.13);
+  border-color:rgba(255,255,255,.12);
+}
+.ca-workspace:has(.ca-nav-group) .ca-nav-group > button[aria-current="page"] {
+  background:rgba(255,255,255,.19);
+  border-color:rgba(255,255,255,.24);
+  color:#FFFFFF;
+  box-shadow:inset 3px 0 #7DD3FC;
+}
+.ca-workspace:has(.ca-nav-group) .ca-sidebar > .button {
+  min-height:44px;
+  margin-top:12px;
+}
+.ca-workspace:has(.ca-nav-group) .ca-main {
+  flex:1 1 auto;
+  width:calc(100% - 258px);
+  max-width:1600px;
+  padding:24px clamp(18px,2.6vw,42px) 48px;
+}
+.ca-workspace:has(.ca-nav-group) .ca-main > .ca-card,
+.ca-workspace:has(.ca-nav-group) .ca-main > .feature-panel {
+  margin-bottom:20px;
+}
+.ca-workspace:has(.ca-nav-group) .ca-section-head,
+.ca-workspace:has(.ca-nav-group) .feature-panel .section-title {
+  flex-wrap:wrap;
+  row-gap:12px;
+}
+.ca-workspace:has(.ca-nav-group) .ca-section-head > div,
+.ca-workspace:has(.ca-nav-group) .feature-panel .section-title > div {
+  min-width:0;
+}
+.ca-workspace:has(.ca-nav-group) .feature-panel .section-title > button,
+.ca-workspace:has(.ca-nav-group) .feature-panel .section-title .button {
+  flex:0 0 auto;
+  min-height:42px;
+  padding:10px 15px;
+}
+.ca-workspace:has(.ca-nav-group) .admin-table-actions {
+  min-width:300px;
+  gap:12px;
+  align-content:flex-start;
+}
+.ca-workspace:has(.ca-nav-group) .admin-table-actions > .button,
+.ca-workspace:has(.ca-nav-group) .admin-table-actions > input {
+  min-height:42px;
+  margin:0;
+}
+.ca-workspace:has(.ca-nav-group) .feature-panel article {
+  padding:18px 0;
+  border-bottom:1px solid #E5EEF4;
+}
+.ca-workspace:has(.ca-nav-group) .feature-panel article:last-child { border-bottom:0; }
+@media(max-width:1180px) {
+  .ca-workspace:has(.ca-nav-group) .ca-main { width:100%; padding:20px 18px 40px; }
+}
+@media(max-width:760px) {
+  .ca-workspace:has(.ca-nav-group) .ca-sidebar nav { gap:14px; }
+  .ca-workspace:has(.ca-nav-group) .ca-nav-group { padding:12px; }
+  .ca-workspace:has(.ca-nav-group) .admin-table-actions { min-width:0; }
+}
