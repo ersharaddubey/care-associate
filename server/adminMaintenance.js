@@ -81,6 +81,8 @@ function mountAdminMaintenance(app, auth) {
         Referral.countDocuments({ $or: [{ referrer: id }, { referredUser: id }, { reviewedBy: id }] }),
         ReferralWithdrawal.countDocuments({ user: id }),
         AuditLog.countDocuments({ actor: id }),
+        User.countDocuments({ favoriteHelpers: id }),
+        User.countDocuments({ suspendedBy: id }),
       ]);
       if (references.some(Boolean)) { protectedUsers += 1; continue; }
       await Promise.all([
