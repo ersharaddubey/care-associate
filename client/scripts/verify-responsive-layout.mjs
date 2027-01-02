@@ -149,6 +149,7 @@ assert.match(workspace, /ADMIN_SCREEN_PERMISSION/);
 assert.match(workspace, /items\.filter\(\(\[id\]\)=>canAccessAdminScreen\(id\)\)/);
 assert.match(featurePages, /'website'\]\.map/);
 assert.match(featurePages, /Staff email \(OTP will be sent here\)/);
+assert.match(featurePages, /Save OTP email/);
 assert.match(workspace, /ADMIN_SCREEN_PERMISSION/);
 assert.match(workspace, /if\(id==='data-cleanup'\|\|id==='staff'\|\|id==='admin-security'\)return canManageTestData/);
 assert.match(featurePages, /function DataCleanup/);
