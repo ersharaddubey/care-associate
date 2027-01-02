@@ -27,6 +27,20 @@ test('JWT sessions are bound to the account role and reject stale tokens after r
  assert.match(index,/typeof p\.role !== 'string' \|\| p\.role !== req\.user\.role/);
 });
 
+test('only the configured ADMIN_PHONE can authenticate as primary admin',()=>{
+ const index=src('index.js');
+ assert.match(index,/const isPrimaryAdmin = \(user\) =>[\s\S]*process\.env\.ADMIN_PHONE[\s\S]*user\.phone/);
+ assert.match(index,/if \(!isPrimaryAdmin\(user\) \|\| !\(await bcrypt\.compare/);
+ assert.match(index,/if \(!isPrimaryAdmin\(user\)\) throw new Error\('Only the configured primary administrator/);
+ assert.match(index,/req\.user\.role === 'admin' && !isPrimaryAdmin\(req\.user\) && !Array\.isArray\(req\.user\.adminPermissions\)/);
+});
+test('test-data preview is primary-admin-only and returns inspectable marked records',()=>{
+ const maintenance=src('adminMaintenance.js');
+ assert.match(maintenance,/accountPhone !== configuredPhone/);
+ assert.match(maintenance,/Model\.find\(filter\)\.select\(previewFields\[key\]\)/);
+ assert.match(maintenance,/previewLimit: 100/);
+ assert.match(maintenance,/hasOwnProperty\.call\(COLLECTIONS, req\.params\.kind\)/);
+});
 test('admin login no longer returns a token before the emailed code is verified',()=>{
  const index=src('index.js');
  assert.match(index,/startAdminOtp\(user\)/);
