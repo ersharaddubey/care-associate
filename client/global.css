@@ -4003,3 +4003,10 @@ html body .sitehead.sitehead--redesigned.is-scrolled:not(#_){background:rgba(255
   .ca-workspace .admin-table-actions { min-width:0; gap:8px; }
   .ca-workspace .admin-table-actions button { flex:1 1 120px; }
 }
+
+.ca-workspace .ca-cleanup-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:18px 0; }
+.ca-workspace .ca-cleanup-count { display:grid; gap:8px; padding:16px; border:1px solid #D6E6F0; border-radius:13px; background:linear-gradient(145deg,#FFFFFF,#F1F8FC); }
+.ca-workspace .ca-cleanup-count span { color:#607789; font-size:12px; font-weight:700; text-transform:capitalize; }
+.ca-workspace .ca-cleanup-count strong { color:#0B4264; font-size:28px; }
+.ca-workspace .button.is-danger { background:#A92F2F!important; border-color:#A92F2F!important; color:#FFFFFF!important; }
+@media(max-width:620px){.ca-workspace .ca-cleanup-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
