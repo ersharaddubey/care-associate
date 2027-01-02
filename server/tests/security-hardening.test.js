@@ -74,7 +74,7 @@ test('minimum payable floor is enforced and configurable',()=>{
 });
 
 test('website sends security headers on every route',()=>{
- const v=JSON.parse(fs.readFileSync(path.join(__dirname,'..','..','web','redirects-headers.json'),'utf8'));
+ const v=JSON.parse(fs.readFileSync(path.join(__dirname,'..','..','client','redirects-headers.json'),'utf8'));
  const all=v.headers.find(h=>h.source==='/(.*)');const keys=all.headers.map(h=>h.key);
  for(const k of ['X-Frame-Options','X-Content-Type-Options','Referrer-Policy','Strict-Transport-Security','Content-Security-Policy'])assert.ok(keys.includes(k),k);
 });
