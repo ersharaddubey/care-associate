@@ -13,7 +13,9 @@
    ========================================================================== */
 /* ---------- 1. Tokens ---------- */
 :root {
-  /* Shared typography tokens */
+  /* Shared typography tokens: use the bundled variable font so builds never depend on Google Fonts network access. */
+  --font-inter: var(--font-roboto-flex, "Inter", ui-sans-serif, system-ui, sans-serif);
+  --font-plus-jakarta: var(--font-roboto-flex, "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif);
   --ca-font-family: var(--font-inter, "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif);
   --font-body: var(--ca-font-family);
   --font-head: var(--font-plus-jakarta, "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif);
