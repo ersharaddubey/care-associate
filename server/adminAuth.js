@@ -65,7 +65,7 @@ async function verifyAdminOtp(challenge, otpInput, User) {
   const consumed = await EmailOtp.findOneAndUpdate({ _id: otp._id, consumedAt: null }, { $set: { consumedAt: new Date() } });
   if (!consumed) throw new Error('This code has already been used. Sign in again.');
   const admin = await User.findById(payload.id);
-  if (!admin || admin.role !== 'admin' || Array.isArray(admin.adminPermissions)) throw new Error('Admin account not found.');
+  if (!admin || admin.role !== 'admin') throw new Error('Administrator account not found.');
   return admin;
 }
 
