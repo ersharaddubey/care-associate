@@ -3828,3 +3828,7 @@ html body[data-public-shell="true"] main .hero .eyebrow:not(#_):not(#_):not(#_):
 html body[data-public-shell="true"] main .editorial-hero-cards > a > .editorial-card-arrow:not(#_):not(#_):not(#_):not(#_):not(#_) { color: #084A70 !important; }
 html body button.button[data-open-emergency][aria-haspopup="dialog"]:not(#_):not(#_):not(#_):not(#_) { position: fixed; right: 20px; bottom: 20px; z-index: 90; width: auto; min-height: 52px; padding: 0 22px !important; border-radius: 999px !important; background: #B42318 !important; border-color: #B42318 !important; box-shadow: 0 10px 28px rgba(180,35,24,.35) !important; }
 @media (max-width: 620px) { html body button.button[data-open-emergency][aria-haspopup="dialog"]:not(#_):not(#_):not(#_):not(#_) { display: none; } }
+
+/* ===== Transparent header (frosted only after scrolling) ===== */
+html body .sitehead.sitehead--redesigned:not(#_){background:transparent;border-color:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;transition:background .2s ease,box-shadow .2s ease,border-color .2s ease}
+html body .sitehead.sitehead--redesigned.is-scrolled:not(#_){background:rgba(255,255,255,.55);border-color:rgba(214,227,238,.7);box-shadow:0 12px 32px rgba(15,36,56,.11);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
