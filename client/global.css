@@ -4322,3 +4322,49 @@ html body .sitehead.sitehead--redesigned.is-scrolled:not(#_){background:rgba(255
   font-size:11px;
   line-height:1.45;
 }
+
+.ca-workspace:has(.ca-nav-group) .ca-admin-security-record {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  gap:12px 18px;
+  padding:16px 0;
+  border-bottom:1px solid #E4EDF3;
+}
+.ca-workspace:has(.ca-nav-group) .ca-admin-security-record > div:first-child { display:grid; gap:5px; min-width:0; }
+.ca-workspace:has(.ca-nav-group) .ca-admin-security-record small,
+.ca-workspace:has(.ca-nav-group) .ca-admin-security-record code { color:#526B7F; overflow-wrap:anywhere; }
+.ca-workspace:has(.ca-nav-group) .ca-admin-security-status {
+  padding:8px 11px;
+  border:1px solid #B9DCCB;
+  border-radius:999px;
+  background:#F0F8F3;
+  color:#236344;
+  font-size:11px;
+  font-weight:750;
+}
+.ca-workspace:has(.ca-nav-group) .ca-admin-security-status.is-warning {
+  border-color:#F0C4C4;
+  background:var(--danger-soft);
+  color:#7A271A;
+}
+.ca-workspace:has(.ca-nav-group) .ca-admin-security-alert {
+  grid-column:1 / -1;
+  margin:0;
+  color:#7A271A;
+  font-size:12px;
+}
+.ca-workspace:has(.ca-nav-group) .ca-admin-security-actions {
+  grid-column:1 / -1;
+  display:flex;
+  align-items:flex-end;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.ca-workspace:has(.ca-nav-group) .ca-admin-security-actions label { display:grid; gap:6px; min-width:180px; }
+.ca-workspace:has(.ca-nav-group) .ca-admin-security-actions .button { min-height:44px; }
+@media(max-width:620px) {
+  .ca-workspace:has(.ca-nav-group) .ca-admin-security-record { grid-template-columns:1fr; }
+  .ca-workspace:has(.ca-nav-group) .ca-admin-security-status { justify-self:start; }
+  .ca-workspace:has(.ca-nav-group) .ca-admin-security-actions { display:grid; grid-template-columns:1fr; }
+}
