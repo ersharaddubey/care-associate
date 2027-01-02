@@ -30,14 +30,14 @@ test('JWT sessions are bound to the account role and reject stale tokens after r
 test('only the configured ADMIN_PHONE can authenticate as primary admin',()=>{
  const index=src('index.js');
  assert.match(index,/const isPrimaryAdmin = \(user\) =>[\s\S]*process\.env\.ADMIN_PHONE[\s\S]*user\.phone/);
- assert.match(index,/if \(!user \|\| user\.role !== 'admin' \|\| \(!isPrimaryAdmin\(user\) && \(!Array\.isArray\(user\.adminPermissions\) \|\| !user\.adminPermissions\.length\)\) \|\| !\(await bcrypt\.compare/);
- assert.match(index,/if \(!user \|\| user\.role !== 'admin' \|\| \(!isPrimaryAdmin\(user\) && \(!Array\.isArray\(user\.adminPermissions\) \|\| !user\.adminPermissions\.length\)\)\) throw new Error\('This administrator account is not authorized/);
- assert.match(index,/req\.user\.role === 'admin' && !isPrimaryAdmin\(req\.user\) && \(!Array\.isArray\(req\.user\.adminPermissions\) \|\| !req\.user\.adminPermissions\.length\)/);
+ assert.match(index,/if \(!user \|\| user\.role !== 'admin' \|\| !isAuthorizedAdmin\(user\) \|\| !\(await bcrypt\.compare/);
+ assert.match(index,/if \(!user \|\| user\.role !== 'admin' \|\| !isAuthorizedAdmin\(user\)\) throw new Error\('This administrator account is not authorized/);
+ assert.match(index,/req\.user\.role === 'admin' && !isAuthorizedAdmin\(req\.user\)/);
 });
 test('admin staff can use per-account email OTP without gaining primary-admin privileges',()=>{
  const index=src('index.js');
  const adminAuth=src('adminAuth.js');
- assert.match(index,/user\.role !== 'admin' \|\| \(!isPrimaryAdmin\(user\) && \(!Array\.isArray\(user\.adminPermissions\) \|\| !user\.adminPermissions\.length\)\)/);
+ assert.match(index,/user\.role !== 'admin' \|\| !isAuthorizedAdmin\(user\)/);
  assert.match(index,/This administrator account is not authorized to complete sign-in/);
  assert.match(adminAuth,/Array\.isArray\(admin\.adminPermissions\) \? emailOf\(admin\.email\) : emailOf\(process\.env\.ADMIN_EMAIL\)/);
  assert.match(adminAuth,/if \(Array\.isArray\(admin\.adminPermissions\) && !admin\.emailVerified\)/);
@@ -63,7 +63,7 @@ test('primary administrator can audit and revoke unexpected admin-role accounts'
  assert.match(index,/user\.isSuspended=true/);
  assert.match(index,/user\.suspensionReason='Administrator access revoked after security review'/);
  assert.match(index,/user\.suspendedBy=req\.user\._id/);
- assert.match(index,/isStaff:Array\.isArray\(user\.adminPermissions\)&&user\.adminPermissions\.length>0/);
+ assert.match(index,/isStaff:isDelegatedAdmin\(user\)/);
 });
 test('test-data preview is primary-admin-only and returns inspectable marked records',()=>{
  const maintenance=src('adminMaintenance.js');
