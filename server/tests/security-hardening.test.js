@@ -34,7 +34,7 @@ test('only the configured ADMIN_PHONE can authenticate as primary admin',()=>{
  assert.match(index,/if \(!user \|\| user\.role !== 'admin' \|\| \(!isPrimaryAdmin\(user\) && \(!Array\.isArray\(user\.adminPermissions\) \|\| !user\.adminPermissions\.length\)\)\) throw new Error\('This administrator account is not authorized/);
  assert.match(index,/req\.user\.role === 'admin' && !isPrimaryAdmin\(req\.user\) && \(!Array\.isArray\(req\.user\.adminPermissions\) \|\| !req\.user\.adminPermissions\.length\)/);
 });
-test('admin staff can use password plus central email OTP without gaining primary-admin privileges',()=>{
+test('admin staff can use per-account email OTP without gaining primary-admin privileges',()=>{
  const index=src('index.js');
  const adminAuth=src('adminAuth.js');
  assert.match(index,/user\.role !== 'admin' \|\| \(!isPrimaryAdmin\(user\) && \(!Array\.isArray\(user\.adminPermissions\) \|\| !user\.adminPermissions\.length\)\)/);
