@@ -3836,10 +3836,7 @@ html body .sitehead.sitehead--redesigned.is-scrolled:not(#_){background:rgba(255
 
 /* Admin console refinement: grouped navigation, deliberate spacing and the public-site glass visual language. */
 .ca-workspace:has(.ca-nav-group) {
-  background:
-    radial-gradient(ellipse at 82% 4%, rgba(56,189,248,.20), transparent 34%),
-    radial-gradient(ellipse at 22% 88%, rgba(99,102,241,.12), transparent 36%),
-    linear-gradient(145deg,#F3F8FC 0%,#EAF3FA 48%,#F8FBFD 100%);
+  background:var(--ca-page);
 }
 .ca-workspace:has(.ca-nav-group) .ca-sidebar {
   position: sticky;
@@ -3849,7 +3846,7 @@ html body .sitehead.sitehead--redesigned.is-scrolled:not(#_){background:rgba(255
   min-height: 100vh;
   overflow-y: auto;
   padding: 24px 16px 18px;
-  background: linear-gradient(180deg,#073B5C 0%,#084A70 54%,#0B6394 100%);
+  background:#084A70;
   border-right: 1px solid rgba(255,255,255,.18);
   box-shadow: 10px 0 34px rgba(8,74,112,.10);
 }
@@ -3861,10 +3858,10 @@ html body .sitehead.sitehead--redesigned.is-scrolled:not(#_){background:rgba(255
   margin:4px 0 12px;
 }
 .ca-workspace .ca-nav-group { display:grid; gap:7px; min-width:0; }
-.ca-workspace .ca-nav-group .ca-nav-label {
+ .ca-workspace:has(.ca-nav-group) .ca-nav-group .ca-nav-label {
   margin:0 0 2px;
   padding:0 10px;
-  color:#9EDCF5;
+  color:#B8D4E8;
   font-size:10px;
   font-weight:800;
   letter-spacing:.16em;
@@ -3902,7 +3899,7 @@ html body .sitehead.sitehead--redesigned.is-scrolled:not(#_){background:rgba(255
   background:rgba(255,255,255,.19)!important;
   border-color:rgba(255,255,255,.28)!important;
   color:#FFFFFF!important;
-  box-shadow:inset 3px 0 #7DD3FC,0 5px 14px rgba(0,0,0,.10);
+  box-shadow:inset 3px 0 var(--color-accent-warm),0 5px 14px rgba(0,0,0,.10);
 }
 .ca-workspace:has(.ca-nav-group) .ca-main { max-width:1500px; padding:clamp(22px,3vw,44px); }
 .ca-workspace .ca-admin-welcome {
@@ -3914,7 +3911,7 @@ html body .sitehead.sitehead--redesigned.is-scrolled:not(#_){background:rgba(255
   padding:clamp(22px,3vw,34px);
   border:1px solid rgba(255,255,255,.88);
   border-radius:22px;
-  background:linear-gradient(120deg,rgba(255,255,255,.82),rgba(230,244,252,.72));
+  background:var(--ca-surface);
   box-shadow:0 14px 36px rgba(15,36,56,.07);
   backdrop-filter:blur(18px);
 }
@@ -3929,17 +3926,17 @@ html body .sitehead.sitehead--redesigned.is-scrolled:not(#_){background:rgba(255
   padding:20px;
   border:1px solid rgba(255,255,255,.9);
   border-radius:18px;
-  background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(236,246,252,.78));
+  background:var(--ca-surface);
   box-shadow:0 12px 30px rgba(15,36,56,.07);
   backdrop-filter:blur(14px);
 }
-.ca-workspace .ca-admin-stats .ca-card::after { content:""; position:absolute; right:-28px; bottom:-42px; width:112px; height:112px; border-radius:50%; background:rgba(56,189,248,.10); }
+.ca-workspace .ca-admin-stats .ca-card::after { content:""; position:absolute; right:-28px; bottom:-42px; width:112px; height:112px; border-radius:50%; background:rgba(11,99,148,.08); }
 .ca-workspace .ca-admin-stats .ca-card > span { color:#526B7F; font-size:12px; font-weight:700; }
 .ca-workspace .ca-admin-stats .ca-card > strong { position:relative; z-index:1; margin-top:12px; color:#0B4264; font-size:clamp(28px,3vw,38px); line-height:1; }
 .ca-workspace .ca-admin-stats .ca-card > small { position:relative; z-index:1; display:block; margin-top:12px; color:#667D8F; font-size:11px; line-height:1.4; }
-.ca-workspace .ca-admin-stats .ca-stat-pending { border-top:3px solid #D99B38; }
-.ca-workspace .ca-admin-stats .ca-stat-paid { border-top:3px solid #2D9B70; }
-.ca-workspace .ca-admin-stats .ca-stat-alerts { border-top:3px solid #7185C7; }
+.ca-workspace .ca-admin-stats .ca-stat-pending { border-top:3px solid var(--brand); }
+.ca-workspace .ca-admin-stats .ca-stat-paid { border-top:3px solid var(--brand); }
+.ca-workspace .ca-admin-stats .ca-stat-alerts { border-top:3px solid var(--brand); }
 .ca-workspace .ca-admin-shortcuts {
   padding:clamp(18px,2.5vw,28px);
   border:1px solid rgba(255,255,255,.9);
@@ -3961,7 +3958,7 @@ html body .sitehead.sitehead--redesigned.is-scrolled:not(#_){background:rgba(255
   padding:18px;
   border:1px solid #D6E6F0;
   border-radius:15px;
-  background:linear-gradient(145deg,#FFFFFF,#F1F8FC);
+  background:var(--bg-card);
   color:#0F2438;
   text-align:left;
   cursor:pointer;
@@ -4005,7 +4002,7 @@ html body .sitehead.sitehead--redesigned.is-scrolled:not(#_){background:rgba(255
 }
 
 .ca-workspace .ca-cleanup-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:18px 0; }
-.ca-workspace .ca-cleanup-count { display:grid; gap:8px; padding:16px; border:1px solid #D6E6F0; border-radius:13px; background:linear-gradient(145deg,#FFFFFF,#F1F8FC); }
+.ca-workspace .ca-cleanup-count { display:grid; gap:8px; padding:16px; border:1px solid #D6E6F0; border-radius:13px; background:var(--bg-card); }
 .ca-workspace .ca-cleanup-count span { color:#607789; font-size:12px; font-weight:700; text-transform:capitalize; }
 .ca-workspace .ca-cleanup-count strong { color:#0B4264; font-size:28px; }
 .ca-workspace .button.is-danger { background:var(--danger)!important; border-color:var(--danger)!important; color:#FFFFFF!important; }
@@ -4072,7 +4069,7 @@ html body .sitehead.sitehead--redesigned.is-scrolled:not(#_){background:rgba(255
   background:rgba(255,255,255,.19);
   border-color:rgba(255,255,255,.24);
   color:#FFFFFF;
-  box-shadow:inset 3px 0 #7DD3FC;
+  box-shadow:inset 3px 0 var(--color-accent-warm);
 }
 .ca-workspace:has(.ca-nav-group) .ca-sidebar > .button {
   min-height:44px;
@@ -4173,7 +4170,7 @@ html body .sitehead.sitehead--redesigned.is-scrolled:not(#_){background:rgba(255
 .ca-workspace:has(.ca-nav-group) .ca-nav-group .ca-nav-label {
   margin:0 0 4px;
   padding:0 8px;
-  color:#B9E8FA!important;
+  color:#B8D4E8!important;
   font-size:11px;
   font-weight:800;
   letter-spacing:.14em;
@@ -4304,7 +4301,7 @@ html body .sitehead.sitehead--redesigned.is-scrolled:not(#_){background:rgba(255
   display:block;
   margin:0 0 4px;
   padding:0 8px;
-  color:#B9E8FA!important;
+  color:#B8D4E8!important;
   font-size:11px;
   font-weight:800;
   letter-spacing:.14em;
