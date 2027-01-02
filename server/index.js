@@ -1233,7 +1233,7 @@ app.get('/api/admin/security/admin-accounts',auth('admin'),wrap(async(req,res)=>
  const accounts=await User.find({role:'admin'}).select('name phone email adminPermissions adminRoleTemplate createdAt').sort('createdAt');
  res.json({items:accounts.map(user=>({
   id:String(user._id),name:user.name,phone:user.phone,email:user.email||'',
-  isPrimary:cleanText(user.phone,20)===cleanText(process.env.ADMIN_PHONE,20),
+  isPrimary:isPrimaryAdmin(user),
   isStaff:isDelegatedAdmin(user),
   isUnrecognized:!isPrimaryAdmin(user)&&!isDelegatedAdmin(user),
   adminPermissions:user.adminPermissions||[],createdAt:user.createdAt
