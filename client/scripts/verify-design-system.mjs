@@ -36,7 +36,7 @@ assert.match(css, /--motion-ui:/, 'Shared motion duration token must exist');
 assert.match(css, /--ease-out:\s*cubic-bezier\(/, 'Shared motion easing must exist');
 assert.match(css, /prefers-reduced-motion:\s*reduce/, 'Reduced-motion support is required');
 assert.doesNotMatch(css, /\[data-motion-reveal\]\s*\{[^}]*visibility:\s*hidden/i, 'Scroll reveal targets must remain visible until their trigger starts');
-assert.doesNotMatch(css, /@keyframes\b|\banimation(?:-name)?\s*:/i, 'Web motion must be owned by GSAP, not CSS keyframes');
+assert.doesNotMatch(css, /@keyframes\b|\banimation(?:-name)?\s*:/i, 'Global CSS keyframe animations must remain disabled');
 assert.doesNotMatch(shell, /MotionLayer|ParallaxStars|RevealEffects/, 'Global route and continuous background animations must not wrap public, user, or admin navigation');
 assert.match(mobileTheme, /p:\s*'#0F766E'/, 'Mobile primary action must use the shared teal brand accent');
 assert.match(mobileTheme, /bg:\s*'#FAF9F6'/, 'Mobile canvas must use warm alabaster');
@@ -80,7 +80,7 @@ assert.equal((home.match(/images\.unsplash\.com/g) || []).length, 3, 'Homepage u
 const photoIds = [...home.matchAll(/images\.unsplash\.com\/(photo-[^?"]+)/g)].map((match) => match[1]);
 assert.equal(new Set(photoIds).size, photoIds.length, 'Homepage photography must not repeat an image');
 
-console.log('Design-system source contract passed (cross-platform palette, typography, GSAP motion and reduced-motion support).');
+console.log('Design-system source contract passed (cross-platform palette, typography, stable navigation and reduced-motion support).');
 
 
 assert.match(css, /Unified Care Associate card surface/, 'A single shared card surface must be defined for public pages and workspace');
