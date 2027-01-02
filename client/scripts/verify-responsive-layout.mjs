@@ -138,6 +138,7 @@ assert.match(featurePages, /Mark user as test/);
 assert.match(workspace, /Mark as test/);
 assert.ok(workspace.includes("'/admin/test-data/notifications/'+n._id"));
 assert.match(css, /\.ca-workspace:has\(\.ca-nav-group\) \.ca-record\s*\{[^}]*flex-wrap:\s*wrap/s);
+assert.match(css, /@media\(max-width:760px\)\s*\{[^}]*\.ca-workspace:has\(\.ca-nav-group\) \.ca-sidebar nav\s*\{[^}]*display:grid/s);
 assert.match(workspace, /ADMIN_NAV_GROUPS\.flatMap/);
 assert.match(css, /\.ca-workspace:has\(\.ca-nav-group\) \.ca-nav-group \{/);
 assert.match(css, /\.ca-workspace:has\(\.ca-nav-group\) \.admin-table-actions\s*\{[^}]*gap:\s*12px/s);
