@@ -1,9 +1,6 @@
 'use client';
 import { useEffect, useRef } from 'react';
 
-// Pressure-sensitive type. Roboto Flex (OFL) has wght, wdth and slnt (its italic/slant axis).
-const FONT = "@font-face{font-family:'Roboto Flex Pressure';src:url('/assets/fonts/roboto-flex.woff2') format('woff2');font-weight:100 1000;font-stretch:25% 151%;font-display:swap}[data-pressure],[data-pressure] *{font-family:'Roboto Flex Pressure',sans-serif!important}";
-
 export default function TextPressure({
   text,
   as: Tag = 'div',
@@ -57,12 +54,11 @@ export default function TextPressure({
   }, [text, maxDistance, minWeight, maxWeight, minWidth, maxWidth, maxSlant]);
 
   return (
-    <Tag ref={root} data-pressure="" className={className} aria-label={text} style={{ fontFamily: "'Roboto Flex Pressure', sans-serif" }}>
-      <style>{FONT}</style>
+    <Tag ref={root} data-pressure="" className={className} aria-label={text}>
       {text.split(' ').map((word, w) => (
-        <b key={w} aria-hidden="true" style={{ display: 'inline-block', whiteSpace: 'nowrap', marginRight: '.28em', fontWeight: 'inherit' }}>
+        <b key={w} aria-hidden="true">
           {[...word].map((char, c) => (
-            <i key={c} data-char style={{ display: 'inline-block', fontStyle: 'normal', fontVariationSettings: settings(0) }}>{char}</i>
+            <i key={c} data-char style={{ fontVariationSettings: settings(0) }}>{char}</i>
           ))}
         </b>
       ))}
