@@ -3996,3 +3996,16 @@ html body .ca-workspace .cms-tabs button[aria-selected="false"]:not(#_):not(#_):
 .cse-note{margin:0;padding:8px}
 .cse-toast{position:absolute;left:16px;bottom:16px;margin:0;padding:10px 16px;border-radius:8px;background:#0F2438;color:#fff}
 @media (max-width:800px){.cse-body{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(0,1fr)}.cse-panel{border-left:0;border-top:1px solid #B8D4E8}}
+
+/* Booking hub: banner, app features and all services */
+.bh{display:grid;gap:24px;width:100%;min-width:0}
+.bh-page{background:#F3F8FC}
+.bh-page>.bh{max-width:1180px;margin:0 auto;padding:16px;box-sizing:border-box}
+.bh-banner{padding:32px 24px;border-radius:16px;background:#084A70}
+.bh-banner :is(h1,p){color:#fff !important;margin:0 0 12px}
+.bh-features,.bh-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:12px}
+.bh-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));align-items:start}
+.bh-features a,.bh-grid article{display:grid;gap:8px;padding:16px;background:#fff;border:1px solid #B8D4E8;border-radius:12px;color:#0F2438}
+.bh-features span{font-size:14px;color:#475A6B}
+.bh h3,.bh h2{margin:8px 0;color:#0F2438}
+.bh input[type="search"]{width:100%;box-sizing:border-box}
