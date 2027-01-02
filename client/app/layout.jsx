@@ -1,5 +1,5 @@
+import '../global.css';
 import { Inter, Plus_Jakarta_Sans } from 'next/font/google';
-import Shell, { viewport } from '../components/Shell';
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -17,10 +17,10 @@ const inter = Inter({
 
 export default function RootLayout({ children }) {
   return (
-    <Shell fontClassName={`${plusJakarta.variable} ${inter.variable}`}>
-      {children}
-    </Shell>
+    <html lang="en" className={`${plusJakarta.variable} ${inter.variable}`} suppressHydrationWarning>
+      <body suppressHydrationWarning>{children}</body>
+    </html>
   );
 }
 
-export { viewport };
+export const viewport = { width: 'device-width', initialScale: 1, themeColor: '#0B6394' };
