@@ -4010,3 +4010,12 @@ html body .sitehead.sitehead--redesigned.is-scrolled:not(#_){background:rgba(255
 .ca-workspace .ca-cleanup-count strong { color:#0B4264; font-size:28px; }
 .ca-workspace .button.is-danger { background:#A92F2F!important; border-color:#A92F2F!important; color:#FFFFFF!important; }
 @media(max-width:620px){.ca-workspace .ca-cleanup-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.ca-workspace .feature-panel .button-row,
+.ca-workspace .feature-panel article > .button-row,
+.ca-workspace .feature-panel article > .feature-field { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
+.ca-workspace .feature-panel .button-row { margin-top:12px; }
+.ca-workspace .feature-panel .button-row .button,
+.ca-workspace .feature-panel article .button { min-height:40px; padding:9px 13px; }
+.ca-workspace .feature-panel article { min-width:0; }
+.ca-workspace .feature-panel article > div { min-width:0; }
