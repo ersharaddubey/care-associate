@@ -90,6 +90,6 @@ test('test-data cleanup marks users explicitly and protects linked or administra
  assert.match(maintenance,/Booking\.countDocuments\(\{ \$or: \[\{ patient: id \}, \{ helper: id \}\] \}\)/);
  assert.match(maintenance,/Payout\.countDocuments\(\{ helper: id \}\)/);
  assert.match(maintenance,/PrivateDocument\.countDocuments\(\{ owner: id \}\)/);
- assert.match(maintenance,/ReferralWithdrawal\.countDocuments\(\{ user: id \}\)/);
+ assert.match(maintenance,/ReferralWithdrawal\.countDocuments\(\{ \$or: \[\{ user: id \}, \{ reviewedBy: id \}\] \}\)/);
  assert.match(maintenance,/User\.deleteOne\(\{ _id: id, isTestData: true, role: \{ \$ne: 'admin' \} \}\)/);
 });
