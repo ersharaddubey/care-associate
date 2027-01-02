@@ -4126,3 +4126,26 @@ html body .sitehead.sitehead--redesigned.is-scrolled:not(#_){background:rgba(255
   .ca-workspace:has(.ca-nav-group) .ca-nav-group { padding:12px; }
   .ca-workspace:has(.ca-nav-group) .admin-table-actions { min-width:0; }
 }
+
+.ca-workspace:has(.ca-nav-group) .ca-record {
+  align-items:flex-start;
+  flex-wrap:wrap;
+  gap:12px 14px;
+}
+.ca-workspace:has(.ca-nav-group) .ca-record > div:first-child {
+  flex:1 1 260px;
+  min-width:0;
+}
+.ca-workspace:has(.ca-nav-group) .ca-record > .button,
+.ca-workspace:has(.ca-nav-group) .ca-record > a.button {
+  flex:0 0 auto;
+  min-height:42px;
+  margin:0;
+}
+.ca-workspace:has(.ca-nav-group) .ca-card > .ca-section-head {
+  gap:14px;
+  margin-bottom:18px;
+}
+.ca-workspace:has(.ca-nav-group) .ca-card > .ca-section-head > button {
+  flex:0 0 auto;
+}
