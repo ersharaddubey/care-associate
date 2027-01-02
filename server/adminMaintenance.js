@@ -79,7 +79,7 @@ function mountAdminMaintenance(app, auth) {
         SupportTicket.countDocuments({ owner: id }),
         PrivateDocument.countDocuments({ owner: id }),
         Referral.countDocuments({ $or: [{ referrer: id }, { referredUser: id }, { reviewedBy: id }] }),
-        ReferralWithdrawal.countDocuments({ user: id }),
+        ReferralWithdrawal.countDocuments({ $or: [{ user: id }, { reviewedBy: id }] }),
         AuditLog.countDocuments({ actor: id }),
         User.countDocuments({ favoriteHelpers: id }),
         User.countDocuments({ suspendedBy: id }),
