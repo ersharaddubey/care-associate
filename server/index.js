@@ -9,7 +9,7 @@ const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const crypto = require('crypto');
-const { User, Booking, PrivateDocument, Referral, Notification, CallbackRequest, Review, ReferralWithdrawal } = require('./models');
+const { User, Booking, PrivateDocument, Referral, Notification, CallbackRequest, Review, ReferralWithdrawal, AuditLog } = require('./models');
 const { creditReferralReward, mountReferralRoutes } = require('./referrals');
 const { buildPublicStats, limits: publicStatsLimits } = require('./publicStats');
 const { mountEmailAuthRoutes, validEmail } = require('./emailAuth');
@@ -1211,6 +1211,36 @@ app.patch('/api/admin/staff/:id',auth('admin'),wrap(async(req,res)=>{
  const user=await User.findOneAndUpdate({_id:req.params.id,role:'admin',adminPermissions:{$exists:true}},{$set:{adminPermissions:permissions,adminRoleTemplate:template}},{new:true});
  if(!user)throw new Error('Admin staff account not found');
  res.json({id:user._id,name:user.name,phone:user.phone,adminPermissions:user.adminPermissions,adminRoleTemplate:user.adminRoleTemplate});
+}));
+
+// Primary-admin security inventory: detect database accounts whose admin role is not
+// anchored to ADMIN_PHONE and which were not created as delegated staff accounts.
+app.get('/api/admin/security/admin-accounts',auth('admin'),wrap(async(req,res)=>{
+ if(!requireSuperAdmin(req,res))return;
+ const accounts=await User.find({role:'admin'}).select('name phone email adminPermissions adminRoleTemplate createdAt').sort('createdAt');
+ res.json({items:accounts.map(user=>({
+  id:String(user._id),name:user.name,phone:user.phone,email:user.email||'',
+  isPrimary:cleanText(user.phone,20)===cleanText(process.env.ADMIN_PHONE,20),
+  isStaff:Array.isArray(user.adminPermissions),
+  isUnrecognized:cleanText(user.phone,20)!==cleanText(process.env.ADMIN_PHONE,20)&&!Array.isArray(user.adminPermissions),
+  adminPermissions:user.adminPermissions||[],createdAt:user.createdAt
+ }))});
+}));
+app.patch('/api/admin/security/admin-accounts/:id/revoke',auth('admin'),wrap(async(req,res)=>{
+ if(!requireSuperAdmin(req,res))return;
+ if(!mongoose.isValidObjectId(req.params.id))throw new Error('Invalid administrator account');
+ if(!['patient','helper'].includes(req.body?.targetRole))throw new Error('Choose patient or helper as the restored account role');
+ if(req.body?.confirm!=='REVOKE ADMIN ACCESS')throw new Error('Type REVOKE ADMIN ACCESS to confirm this change');
+ const user=await User.findOne({_id:req.params.id,role:'admin'});
+ if(!user)throw new Error('Administrator account not found');
+ if(cleanText(user.phone,20)===cleanText(process.env.ADMIN_PHONE,20))return res.status(409).json({error:'The configured primary administrator cannot be revoked.'});
+ user.role=req.body.targetRole;
+ user.adminPermissions=undefined;
+ user.adminRoleTemplate=undefined;
+ if(user.role==='helper')user.verified=false;
+ await user.save();
+ await AuditLog.create({actor:req.user._id,action:'revoke_admin_access',resource:'user:'+String(user._id),outcome:'success'});
+ res.json({id:String(user._id),role:user.role,message:'Administrator access was revoked. Review the restored account role and reset its password if needed.'});
 }));
 
 // ---------- Start ----------
