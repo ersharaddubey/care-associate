@@ -4,6 +4,7 @@ import path from 'node:path';
 
 const root = process.cwd();
 const css = fs.readFileSync(path.join(root, 'global.css'), 'utf8');
+const workspace = fs.readFileSync(path.join(root, 'components/Workspace.jsx'), 'utf8');
 const shell = fs.readFileSync(path.join(root, 'components/Shell.jsx'), 'utf8');
 const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
 const mobileTheme = fs.readFileSync(path.resolve(root, '../mobile-app/theme.js'), 'utf8');
@@ -93,3 +94,11 @@ for (const selector of ['.home-media-card', '.home-service-card', '.home-story-c
 assert.ok(sharedCardRule.includes('background: rgba(255,255,255,.94) !important'), 'All shared cards must use the same white surface');
 assert.ok(sharedCardRule.includes('border-radius: 18px !important'), 'All shared cards must use the same radius');
 assert.ok(sharedCardRule.includes('box-shadow: 0 12px 30px rgba(15,36,56,.07) !important'), 'All shared cards must use the same shadow');
+
+assert.match(workspace, /function getRoleNavigation\(user,bookings=\[\],jobs=\[\]\)/, 'Workspace navigation must be derived from role and activated work');
+assert.match(workspace, /if\(bookings\.length\)\{add\('family','Family & hospitals'\);add\('visit','Visit workflow'\);\}/, 'Patient-only service areas must appear after a booking exists');
+assert.match(workspace, /if\(bookings\.length\|\|jobs\.length\)\{add\('visit','Visit workflow'\);add\('earnings','Earnings'\);add\('performance','Performance'\);\}/, 'Associate operational tools must appear when work is assigned');
+assert.match(css, /Workspace refresh: restrained operations shell/, 'Workspace must use the refreshed operations shell');
+assert.match(css, /\.ca-workspace \.ca-sidebar[\s\S]*?background:#F8F8F7/, 'Workspace sidebar must use the neutral reference layout');
+assert.match(css, /\.ca-workspace \.ca-sidebar nav button\[aria-current="page"\][\s\S]*?background:#202124/, 'Active workspace navigation must use a high-contrast dark pill');
+assert.match(css, /\.ca-workspace \.ca-admin-stats \{ grid-template-columns:repeat\(auto-fit,minmax\(190px,1fr\)\)/, 'Admin metrics must use a responsive card grid');
