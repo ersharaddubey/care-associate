@@ -1237,6 +1237,7 @@ app.patch('/api/admin/security/admin-accounts/:id/revoke',auth('admin'),wrap(asy
  user.role=req.body.targetRole;
  user.adminPermissions=undefined;
  user.adminRoleTemplate=undefined;
+ user.isSuspended=true;
  if(user.role==='helper')user.verified=false;
  await user.save();
  await AuditLog.create({actor:req.user._id,action:'revoke_admin_access',resource:'user:'+String(user._id),outcome:'success'});
