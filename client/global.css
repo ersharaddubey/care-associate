@@ -3835,13 +3835,13 @@ html body .sitehead.sitehead--redesigned.is-scrolled:not(#_){background:rgba(255
 
 
 /* Admin console refinement: grouped navigation, deliberate spacing and the public-site glass visual language. */
-.ca-workspace:has(.ca-admin-welcome) {
+.ca-workspace:has(.ca-nav-group) {
   background:
     radial-gradient(ellipse at 82% 4%, rgba(56,189,248,.20), transparent 34%),
     radial-gradient(ellipse at 22% 88%, rgba(99,102,241,.12), transparent 36%),
     linear-gradient(145deg,#F3F8FC 0%,#EAF3FA 48%,#F8FBFD 100%);
 }
-.ca-workspace:has(.ca-admin-welcome) .ca-sidebar {
+.ca-workspace:has(.ca-nav-group) .ca-sidebar {
   position: sticky;
   top: 0;
   align-self: flex-start;
@@ -3853,9 +3853,9 @@ html body .sitehead.sitehead--redesigned.is-scrolled:not(#_){background:rgba(255
   border-right: 1px solid rgba(255,255,255,.18);
   box-shadow: 10px 0 34px rgba(8,74,112,.10);
 }
-.ca-workspace:has(.ca-admin-welcome) .ca-brand { color:#FFFFFF; }
-.ca-workspace:has(.ca-admin-welcome) .ca-user { border-color:rgba(255,255,255,.18); }
-.ca-workspace:has(.ca-admin-welcome) .ca-sidebar nav {
+.ca-workspace:has(.ca-nav-group) .ca-brand { color:#FFFFFF; }
+.ca-workspace:has(.ca-nav-group) .ca-user { border-color:rgba(255,255,255,.18); }
+.ca-workspace:has(.ca-nav-group) .ca-sidebar nav {
   display:grid;
   gap:18px;
   margin:4px 0 12px;
@@ -3872,7 +3872,7 @@ html body .sitehead.sitehead--redesigned.is-scrolled:not(#_){background:rgba(255
   text-transform:uppercase;
 }
 .ca-workspace .ca-nav-group button,
-.ca-workspace:has(.ca-admin-welcome) .ca-sidebar nav button {
+.ca-workspace:has(.ca-nav-group) .ca-sidebar nav button {
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -3892,19 +3892,19 @@ html body .sitehead.sitehead--redesigned.is-scrolled:not(#_){background:rgba(255
   transition:background .18s ease,border-color .18s ease,transform .18s ease;
 }
 .ca-workspace .ca-nav-group button:hover,
-.ca-workspace:has(.ca-admin-welcome) .ca-sidebar nav button:hover {
+.ca-workspace:has(.ca-nav-group) .ca-sidebar nav button:hover {
   transform:translateX(2px);
   background:rgba(255,255,255,.11)!important;
   border-color:rgba(255,255,255,.14)!important;
 }
 .ca-workspace .ca-nav-group button[aria-current="page"],
-.ca-workspace:has(.ca-admin-welcome) .ca-sidebar nav button[aria-current="page"] {
+.ca-workspace:has(.ca-nav-group) .ca-sidebar nav button[aria-current="page"] {
   background:rgba(255,255,255,.19)!important;
   border-color:rgba(255,255,255,.28)!important;
   color:#FFFFFF!important;
   box-shadow:inset 3px 0 #7DD3FC,0 5px 14px rgba(0,0,0,.10);
 }
-.ca-workspace:has(.ca-admin-welcome) .ca-main { max-width:1500px; padding:clamp(22px,3vw,44px); }
+.ca-workspace:has(.ca-nav-group) .ca-main { max-width:1500px; padding:clamp(22px,3vw,44px); }
 .ca-workspace .ca-admin-welcome {
   display:flex;
   align-items:center;
@@ -3986,15 +3986,15 @@ html body .sitehead.sitehead--redesigned.is-scrolled:not(#_){background:rgba(255
 .ca-workspace .admin-table-wrap { border-radius:16px; box-shadow:0 8px 24px rgba(15,36,56,.055); }
 @media (max-width:1180px) {
   .ca-workspace .ca-admin-stats { grid-template-columns:repeat(3,minmax(0,1fr)); }
-  .ca-workspace:has(.ca-admin-welcome) .ca-sidebar { position:relative; height:auto; min-height:0; }
-  .ca-workspace:has(.ca-admin-welcome) .ca-sidebar nav { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+  .ca-workspace:has(.ca-nav-group) .ca-sidebar { position:relative; height:auto; min-height:0; }
+  .ca-workspace:has(.ca-nav-group) .ca-sidebar nav { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
 }
 @media (max-width:760px) {
   .ca-workspace .ca-admin-welcome { align-items:flex-start; flex-direction:column; }
   .ca-workspace .ca-admin-welcome > button { width:100%; }
   .ca-workspace .ca-admin-stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .ca-workspace .ca-admin-shortcut-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .ca-workspace:has(.ca-admin-welcome) .ca-sidebar nav { grid-template-columns:1fr; }
+  .ca-workspace:has(.ca-nav-group) .ca-sidebar nav { grid-template-columns:1fr; }
   .ca-workspace .ca-nav-group { padding:12px; border:1px solid rgba(255,255,255,.12); border-radius:14px; background:rgba(0,30,50,.12); }
 }
 @media (max-width:480px) {
