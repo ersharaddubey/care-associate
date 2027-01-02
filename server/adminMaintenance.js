@@ -1,5 +1,5 @@
 const mongoose = require('mongoose');
-const { User, Booking, EmergencyRequest, IncidentReport, SupportTicket, Notification, CallbackRequest, AuditLog, Payout, Review, PrivateDocument, Referral } = require('./models');
+const { User, Booking, EmergencyRequest, IncidentReport, SupportTicket, Notification, CallbackRequest, AuditLog, Payout, Review, PrivateDocument, Referral, ReferralWithdrawal, NotificationPreference, NotificationDelivery, ClientDiagnostic } = require('./models');
 
 const COLLECTIONS = {
   bookings: Booking,
@@ -79,10 +79,16 @@ function mountAdminMaintenance(app, auth) {
         SupportTicket.countDocuments({ owner: id }),
         PrivateDocument.countDocuments({ owner: id }),
         Referral.countDocuments({ $or: [{ referrer: id }, { referredUser: id }, { reviewedBy: id }] }),
+        ReferralWithdrawal.countDocuments({ user: id }),
         AuditLog.countDocuments({ actor: id }),
       ]);
       if (references.some(Boolean)) { protectedUsers += 1; continue; }
-      await Notification.deleteMany({ recipient: id });
+      await Promise.all([
+        Notification.deleteMany({ recipient: id }),
+        NotificationPreference.deleteMany({ user: id }),
+        NotificationDelivery.deleteMany({ user: id }),
+        ClientDiagnostic.deleteMany({ user: id }),
+      ]);
       await User.deleteOne({ _id: id, isTestData: true, role: { $ne: 'admin' } });
     }
     deleted.users = testUsers.length - protectedUsers;
