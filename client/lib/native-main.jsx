@@ -2,6 +2,7 @@
 import { Children, Fragment, cloneElement, createElement, isValidElement } from 'react';
 import AfterBook from '../src/site/partials/after-book.jsx';
 import BannerCards from '../components/BannerCards.jsx';
+import { pageComponents } from './site-pages.generated.js';
 
 const TEXT_TAGS = new Set(['h1', 'h2', 'h3', 'h4', 'p', 'li', 'summary', 'b', 'strong', 'small', 'span', 'div', 'a', 'td', 'th', 'label']);
 const SKIP = new Set(['script', 'style', 'svg', 'button']);
@@ -63,6 +64,7 @@ function withBannerCards(node) {
 }
 export default async function nativeMain(slug) {
   const name = slug.replace(/\.html$/, '') || 'home';
-  const { default: Body } = await import(`../src/site/pages/${name}.jsx`);
+  const Body = pageComponents[name];
+  if (!Body) throw new Error(`Unknown public site page: ${name}`);
   return tagCmsContent(createElement(Body), KEY_SCOPE[name] || name).map(withBannerCards);
 }
