@@ -92,3 +92,8 @@ assert.equal(new Set(photoIds).size, photoIds.length, 'Homepage photography must
 assert.match(motion, /clearProps: 'transform'/, 'Banner entrance must clear its transform');
 assert.doesNotMatch(motion, /ScrollTrigger|addEventListener/, 'No scroll, hover or click motion');
 console.log('Design-system source contract passed (cross-platform palette, typography, GSAP motion and reduced-motion support).');
+
+
+assert.match(css, /Unified Care Associate card surface/, 'A single shared card surface must be defined for public pages and workspace');
+assert.match(css, /\.home-service-card[\s\S]*?\.svc-card[\s\S]*?\.detail-panel/, 'Public service and detail cards must use the shared card surface');
+assert.match(css, /\.ca-card[\s\S]*?\.ca-admin-shortcut/, 'Workspace cards must use the same shared card surface');
