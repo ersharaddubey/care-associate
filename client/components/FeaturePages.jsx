@@ -224,7 +224,7 @@ function ReportsExport({openFile}){
 }
 
 function AdminPage({page,api,msg,openFile,canManageTestData=false}){
- const [data,D]=useState(null),[refs,RF]=useState({}),[amounts,AM]=useState({}),[notes,NO]=useState({}),[staff,ST]=useState({name:'',phone:'',email:'',password:'',permissions:['dashboard']});
+ const [data,D]=useState(null),[refs,RF]=useState({}),[amounts,AM]=useState({}),[notes,NO]=useState({}),[staffEmails,SE]=useState({}),[staff,ST]=useState({name:'',phone:'',email:'',password:'',permissions:['dashboard']});
  const load=()=>api(ADMIN[page]).then(D).catch(e=>msg(e.message));useEffect(()=>{load()},[page]);
  const rows=Array.isArray(data)?data:(data?.items||data?.records||data?.bookings||[]);
  const recordName=x=>x.patientName||x.name||x.title||x.user?.name||x.owner?.name||x.helper?.name||x.patient?.name||x.action||x.key||x.category||'Record';
@@ -238,6 +238,7 @@ function AdminPage({page,api,msg,openFile,canManageTestData=false}){
   return x.description||x.resource||x.email||x.phone||x.hospital||x.code||when(x.createdAt||x.at)||'—';
  };
  const recordActions=(x,id)=><div className="admin-table-actions">
+ {page==='staff'&&<><input aria-label="Staff OTP email" type="email" placeholder="Staff OTP email" value={staffEmails[id]??x.email??''} onChange={e=>SE(v=>({...v,[id]:e.target.value}))}/><button className="button" onClick={()=>api('/admin/staff/'+id+'/email','PATCH',{email:staffEmails[id]??x.email??''}).then(r=>{load();msg(r.message)}).catch(e=>msg(e.message))}>Save OTP email</button></>}
  {page==='documents'&&<><button className="button" onClick={()=>openFile?.('/admin/documents/'+id+'/file')}>View</button><button className="button" onClick={()=>api('/admin/documents/'+id+'/review','PATCH',{status:'approved',note:notes[id]||''}).then(load).catch(e=>msg(e.message))}>Approve</button><button className="button" onClick={()=>api('/admin/documents/'+id+'/review','PATCH',{status:'rejected',note:notes[id]||'Please upload a clearer document'}).then(load).catch(e=>msg(e.message))}>Reject</button><input aria-label="Review note" placeholder="Review note" value={notes[id]||''} onChange={e=>NO(v=>({...v,[id]:e.target.value}))}/></>}
  {page==='incidents'&&<>{['investigating','resolved','dismissed'].map(v=><button className="button" key={v} onClick={()=>api('/admin/incidents/'+id,'PATCH',{status:v,resolutionNote:notes[id]||''}).then(load).catch(e=>msg(e.message))}>{v}</button>)}<input aria-label="Resolution note" placeholder="Resolution note" value={notes[id]||''} onChange={e=>NO(v=>({...v,[id]:e.target.value}))}/></>}
  {page==='emergency'&&<div className="admin-emergency-actions">
