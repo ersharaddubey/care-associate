@@ -159,7 +159,7 @@ assert.match(featurePages, /admin-protected-note/);
 assert.match(workspace, /className="ca-nav-label"/);
 assert.match(featurePages, /canManageTestData=false/);
 assert.match(css, /\.ca-workspace:has\(\.ca-nav-group\) \.admin-table-actions\s*\{[^}]*display:grid/s);
-assert.match(css, /\.ca-workspace:has\(\.ca-nav-group\) \.ca-nav-group \.ca-nav-label\s*\{[^}]*color:#B8D4E8!important/s);
+assert.match(css, /\.ca-workspace:has\(\.ca-nav-group\) \.ca-nav-group \.ca-nav-label\s*\{[^}]*color:var\(--color-accent-warm\)!important/s);
 const adminStyleStart = css.indexOf('/* Admin console refinement:');
 assert.ok(adminStyleStart >= 0, 'Admin workspace refinement block must exist');
 assert.doesNotMatch(css.slice(adminStyleStart), /linear-gradient|radial-gradient/, 'Admin workspace must keep the existing solid brand backgrounds');
