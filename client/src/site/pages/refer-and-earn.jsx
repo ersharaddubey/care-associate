@@ -14,7 +14,7 @@ export default function PReferAndEarn() {
             {"Share your referral code. You get ₹25 each time a person you referred completes a paid booking."}
           </p>
           <div className="actions">
-            <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+            <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
               {"Download the app"}
             </a>
           </div>
@@ -63,7 +63,7 @@ export default function PReferAndEarn() {
             </article>
           </div>
           <div className="actions">
-            <a className="btn btn-primary" href="/dashboard/?next=referrals">
+            <a className="button" href="/dashboard/?next=referrals">
               {"Get my code"}
             </a>
           </div>
@@ -79,7 +79,7 @@ export default function PReferAndEarn() {
             <p>
               {"Book help, follow your booking and apply to work as a Care Associate from your Android phone. Scan the QR code or use the button."}
             </p>
-            <a className="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
+            <a className="button" href="https://play.google.com/store/apps/details?id=com.careassociate.app" target="_blank" rel="noopener">
               {"Download the app"}
             </a>
           </div>

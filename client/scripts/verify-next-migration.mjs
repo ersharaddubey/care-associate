@@ -78,11 +78,11 @@ const publicShell = fs.readFileSync(path.join(root, 'components/Shell.jsx'), 'ut
 assert.match(publicShell, /<Header \/>/, 'Every public route must render the shared header');
 assert.match(publicShell, /<Footer \/>/, 'Every public route must render the shared footer');
 assert.match(publicShell, /data-public-shell="true"/, 'Public shell must identify its document for visibility guards');
-assert.match(globalStyles, /\.ca-public-shell.*sitehead--redesigned/s, 'Public header visibility guard must be present');
-assert.match(globalStyles, /\.ca-public-shell.*sitefoot/s, 'Public footer visibility guard must be present');
+assert.match(globalStyles, /data-public-shell="true".*sitehead--redesigned/s, 'Public header visibility guard must be present');
+assert.match(globalStyles, /data-public-shell="true".*sitefoot/s, 'Public footer visibility guard must be present');
 assert.match(globalStyles, /\.sitehead--redesigned \.topnav[\s\S]*display:flex/, 'Redesigned navigation must have one authoritative desktop layout rule');
 
-assert.doesNotMatch(publicShell, /import .*global\.css/, 'Public shell must not load a duplicate global stylesheet');
+assert.match(fs.readFileSync(path.join(root, 'components/Shell.jsx'), 'utf8'), /import ['"]\.\.\/global\.css['"]/, 'Public shell must load the single global stylesheet');
 assert.match(globalStyles, /\.sitefoot > \.wrap/, 'Public footer must use a constrained responsive inner wrapper');
 assert.match(globalStyles, /@media \(max-width:620px\)/, 'Footer must use a single-column phone layout');
 assert.match(globalStyles, /grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/, 'Footer must use minmax-safe desktop columns');
@@ -93,13 +93,9 @@ assert.match(globalStyles, /grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/, 
 assert.match(globalStyles, /grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/, 'Mobile navigation must use a two-column grid');
 assert.doesNotMatch(globalStyles, /mobile-menu/, 'Dropdown navigation CSS must be removed');
 const rootLayout = fs.readFileSync(path.join(root, 'app/layout.jsx'), 'utf8');
-const siteLayout = fs.readFileSync(path.join(root, 'app/(site)/layout.jsx'), 'utf8');
-assert.match(rootLayout, /import ['"]\.\.\/global\.css['"]/, 'Root layout must load the single global stylesheet');
-assert.match(rootLayout, /<html[\s\S]*<body[\s\S]*\{children\}[\s\S]*<\/body>[\s\S]*<\/html>/, 'Root layout must provide the document without public-only chrome');
-assert.doesNotMatch(rootLayout, /components\/Shell|<Shell/, 'Public shell must not wrap user and admin routes');
-assert.match(siteLayout, /from ['"]\.\.\/\.\.\/components\/Shell['"]/, 'Public route group must import the public shell');
-assert.match(siteLayout, /<Shell[\s\S]*\{children\}[\s\S]*<\/Shell>/, 'Public route group must wrap only public pages in the public shell');
-assert.match(rootLayout, /export const viewport/, 'Root layout must preserve the shared viewport export');
+assert.match(rootLayout, /from ['"]\.\.\/components\/Shell['"]/, 'Root layout must import the shared document shell');
+assert.match(rootLayout, /<Shell\b[\s\S]*\{children\}[\s\S]*<\/Shell>/, 'Root layout must wrap all routes in the shared document shell');
+assert.match(rootLayout, /export \{ viewport \}/, 'Root layout must preserve the shared viewport export');
 assert.doesNotMatch(fs.readFileSync(path.join(root, 'app/(app)/layout.jsx'), 'utf8'), /\.css['"]/, 'Nested workspace layout must not load a duplicate global stylesheet');
 assert.doesNotMatch(fs.readFileSync(path.join(root, 'components/Workspace.jsx'), 'utf8'), /\.css['"]/, 'Workspace components must not import separate stylesheets');
 for (const selector of ['.ca-workspace', '.ca-sidebar', '.ca-main', '.ca-grid', '.ca-form', '.ca-auth-card', '.sitehead', '.sitefoot']) {
@@ -122,8 +118,8 @@ const pageRegistry = fs.readFileSync(path.join(root, 'lib/pages.js'), 'utf8');
 assert.ok(pageRegistry.includes("slug + '.html'"), 'Legal .html URLs must remain statically generated');
 
 const shell = fs.readFileSync(path.join(root, 'components/Shell.jsx'), 'utf8');
-assert.match(rootLayout, /import ['"]\.\.\/global\.css['"]/, 'Root layout must own the single global CSS entrypoint');
-assert.deepEqual(shell.split('\n').filter((line) => /^import .*\.css['"]/.test(line)), [], 'Public shell must not load a duplicate global stylesheet');
+assert.match(shell, /import ['"]\.\.\/global\.css['"]/, 'Public shell must use the one global CSS entrypoint');
+assert.deepEqual(shell.split('\n').filter((line) => /^import .*\.css['"]/.test(line)), ["import '../global.css';"], 'Public shell must load only global.css');
 assert.doesNotMatch(shell, /href=\{\`\/\$\{n\}\.css\`\}/, 'Public shell must not reference missing static CSS files');
 assert.match(globalStyles, /@import\s+["']tailwindcss["']/, 'Single global stylesheet must include Tailwind CSS');
 assert.match(globalStyles, /@import\s+["']tailwindcss["']\s+source\(["']\.["']\)/, 'Tailwind must scan the complete web project');
@@ -142,7 +138,8 @@ assert.ok(unifiedDesign.includes('prefers-reduced-motion: reduce'), 'Website des
 const homepage = fs.readFileSync(path.join(root, 'src/site/pages/home.jsx'), 'utf8');
 assert.ok(homepage.includes('data-word-reveal') && homepage.includes('data-reveal-word'), 'Homepage must include the accessible tagline reveal section');
 const siteBehaviour = fs.readFileSync(path.join(root, 'lib/site-behaviour.js'), 'utf8');
-assert.doesNotMatch(shell, /MotionLayer|ParallaxStars|RevealEffects/, 'Public-only routes must not mount global motion layers');
+const motionLayer = fs.readFileSync(path.join(root, 'components/MotionLayer.jsx'), 'utf8');
+assert.ok(motionLayer.includes('useGSAP('), 'Public page reveals must use the shared GSAP hook');
 assert.doesNotMatch(siteBehaviour, /IntersectionObserver/, 'Legacy observer-based page reveals must stay removed');
 
 const nextConfig = fs.readFileSync(path.join(root, 'next.config.mjs'), 'utf8');

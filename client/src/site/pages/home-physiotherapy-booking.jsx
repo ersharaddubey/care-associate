@@ -13,10 +13,10 @@ export default function PHomePhysiotherapyBooking() {
               Patients whose clinician has recommended home physiotherapy, including post-operative or mobility rehabilitation.
             </p>
             <div className="actions">
-              <a className="btn btn-primary" href="/dashboard/?next=book&service=physio">
+              <a className="button" href="/dashboard/?next=book&service=physio">
                 Request this service
               </a>
-              <a className="btn btn-primary" href="/contact/">
+              <a className="button" href="/contact/">
                 Ask our team
               </a>
             </div>
@@ -118,10 +118,10 @@ export default function PHomePhysiotherapyBooking() {
             <p>Can Care Associate prescribe exercises? No.</p>
           </article>
           <div className="actions">
-            <a className="btn btn-primary" href="/dashboard/?next=book&service=physio">
+            <a className="button" href="/dashboard/?next=book&service=physio">
               Request Home Physiotherapy Booking
             </a>
-            <a className="btn btn-primary" href="/#services">
+            <a className="button" href="/#services">
               Compare services
             </a>
           </div>

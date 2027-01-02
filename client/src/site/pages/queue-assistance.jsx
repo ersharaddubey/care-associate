@@ -13,10 +13,10 @@ export default function PQueueAssistance() {
               For patients and relatives facing long OPD, billing or diagnostic queues who need practical queue support.
             </p>
             <div className="actions">
-              <a className="btn btn-primary" href="/dashboard/?next=book&service=queue">
+              <a className="button" href="/dashboard/?next=book&service=queue">
                 Request this service
               </a>
-              <a className="btn btn-primary" href="/contact/">
+              <a className="button" href="/contact/">
                 Ask our team
               </a>
             </div>
@@ -121,10 +121,10 @@ export default function PQueueAssistance() {
             </p>
           </article>
           <div className="actions">
-            <a className="btn btn-primary" href="/dashboard/?next=book&service=queue">
+            <a className="button" href="/dashboard/?next=book&service=queue">
               Request Hospital Queue Assistance
             </a>
-            <a className="btn btn-primary" href="/services/">
+            <a className="button" href="/services/">
               Compare all services
             </a>
           </div>

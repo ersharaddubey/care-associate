@@ -13,8 +13,8 @@ export default function PServices() {
               Care Associate helps patients and families with non-clinical hospital coordination and selected home-support arrangements. Each service page explains who it is for, what is included, benefits and important limits.
             </p>
             <div className="actions">
-              <a className="btn btn-primary" href="/dashboard/?next=book">Request assistance</a>
-              <a className="btn btn-secondary" href="/contact/">Talk to our team</a>
+              <a className="button" href="/dashboard/?next=book">Request assistance</a>
+              <a className="button" href="/contact/">Talk to our team</a>
             </div>
           </div>
           <img
@@ -416,7 +416,7 @@ export default function PServices() {
                 {group.items.map(([name, description, service]) => (
                   <article className="svc-card flex flex-col justify-between gap-4 p-5" key={service}>
                     <div><h3>{name}</h3><p>{description}</p></div>
-                    <a className="btn btn-primary" href={`/dashboard/?next=book&service=${service}`}>Request availability</a>
+                    <a className="button" href={`/dashboard/?next=book&service=${service}`}>Request availability</a>
                   </article>
                 ))}
               </div>
@@ -436,9 +436,9 @@ export default function PServices() {
             </p>
           </div>
           <div className="actions">
-            <a className="btn btn-primary" href="/dashboard/?next=book">Request assistance</a>
-            <a className="btn btn-primary" href="/contact/">Talk to our team</a>
-            <a className="btn btn-primary" href="/how-it-works/">How it works</a>
+            <a className="button" href="/dashboard/?next=book">Request assistance</a>
+            <a className="button" href="/contact/">Talk to our team</a>
+            <a className="button" href="/how-it-works/">How it works</a>
           </div>
         </div>
       </section>

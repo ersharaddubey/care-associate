@@ -13,10 +13,10 @@ export default function PHospitalToHomeTransfer() {
               Patients whose treating team has authorised discharge and whose family needs a planned ride home.
             </p>
             <div className="actions">
-              <a className="btn btn-primary" href="/dashboard/?next=book&service=home-shift">
+              <a className="button" href="/dashboard/?next=book&service=home-shift">
                 Request this service
               </a>
-              <a className="btn btn-primary" href="/contact/">
+              <a className="button" href="/contact/">
                 Ask our team
               </a>
             </div>
@@ -123,10 +123,10 @@ export default function PHospitalToHomeTransfer() {
             <p>Can this service take an emergency patient? No. Call 112 or arrange medical transport.</p>
           </article>
           <div className="actions">
-            <a className="btn btn-primary" href="/dashboard/?next=book&service=home-shift">
+            <a className="button" href="/dashboard/?next=book&service=home-shift">
               Request Hospital-to-Home Transfer Assistance
             </a>
-            <a className="btn btn-primary" href="/#services">
+            <a className="button" href="/#services">
               Compare services
             </a>
           </div>

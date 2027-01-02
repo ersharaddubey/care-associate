@@ -18,10 +18,10 @@ export default function PMedicalEquipmentRental() {
               {"Families whose treating clinician has specified a home-care or mobility device."}
             </p>
             <div className="actions">
-              <a className="btn btn-primary" href={"/dashboard/?next=book&service=equipment"}>
+              <a className="button" href={"/dashboard/?next=book&service=equipment"}>
                 {"Request this service"}
               </a>
-              <a className="btn btn-primary" href="/contact/">
+              <a className="button" href="/contact/">
                 {"Ask our team"}
               </a>
             </div>
@@ -167,10 +167,10 @@ export default function PMedicalEquipmentRental() {
             </p>
           </article>
           <div className="actions">
-            <a className="btn btn-primary" href={"/dashboard/?next=book&service=equipment"}>
+            <a className="button" href={"/dashboard/?next=book&service=equipment"}>
               {"Request Medical Equipment Rental Coordination"}
             </a>
-            <a className="btn btn-primary" href="/services/">
+            <a className="button" href="/services/">
               {"Compare services"}
             </a>
           </div>
