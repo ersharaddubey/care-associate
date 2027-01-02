@@ -22,8 +22,8 @@ const publicPartials = fs.readdirSync(path.join(root, 'src/site/partials'))
 
 assert.match(css, /--font-head:\s*var\(--font-plus-jakarta/, 'Web headings must use Plus Jakarta Sans');
 assert.match(css, /--ca-font-family:\s*var\(--font-inter/, 'Web body text must use Inter');
-assert.match(layout, /Manrope/, 'Plus Jakarta Sans must load through next/font/google in the root layout');
-assert.match(layout, /Manrope\(/, 'Inter must load through next/font/google in the root layout');
+assert.match(layout, /Plus_Jakarta_Sans\(/, 'Plus Jakarta Sans must load through next/font/google in the root layout');
+assert.match(layout, /Inter\(/, 'Inter must load through next/font/google in the root layout');
 assert.match(css, /--bg-main:\s*#FFFFFF/i, 'White main background token is required');
 assert.match(css, /--bg-section-alt:\s*#F3F8FC/i, 'Alternate section background token is required');
 assert.match(css, /--text-heading:\s*#0F2438/i, 'Heading text token is required');
