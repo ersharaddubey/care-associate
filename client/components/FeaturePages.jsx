@@ -242,6 +242,7 @@ export default function FeaturePage({page,user,api,msg,onUserChange,openFile,boo
  if(page==='preferences')return <><NotificationPreferences api={api} msg={msg}/><AccountPrivacy api={api} msg={msg} user={user}/></>;
  if(page==='reports'&&user?.role==='admin')return <ReportsExport openFile={openFile}/>;
  if(page==='data-cleanup'&&user?.role==='admin')return <DataCleanup api={api} msg={msg}/>;
+ if(page==='emergency'&&user?.role==='admin')return <AdminPage page={page} api={api} msg={msg} openFile={openFile}/>;
  if(['emergency','safety','performance','earnings','jobs'].includes(page))return <SimpleRecords page={page} api={api} msg={msg} user={user} onUserChange={onUserChange}/>;
  if(ADMIN[page])return <AdminPage page={page} api={api} msg={msg} openFile={openFile}/>;
  return null;
