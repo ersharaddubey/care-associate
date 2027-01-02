@@ -4149,3 +4149,12 @@ html body .sitehead.sitehead--redesigned.is-scrolled:not(#_){background:rgba(255
 .ca-workspace:has(.ca-nav-group) .ca-card > .ca-section-head > button {
   flex:0 0 auto;
 }
+
+@media(max-width:760px) {
+  .ca-workspace:has(.ca-nav-group) .ca-sidebar nav {
+    display:grid;
+    grid-template-columns:1fr;
+    overflow:visible;
+    gap:14px;
+  }
+}
