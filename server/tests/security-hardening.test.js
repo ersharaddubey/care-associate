@@ -34,6 +34,14 @@ test('only the configured ADMIN_PHONE can authenticate as primary admin',()=>{
  assert.match(index,/if \(!isPrimaryAdmin\(user\)\) throw new Error\('Only the configured primary administrator/);
  assert.match(index,/req\.user\.role === 'admin' && !isPrimaryAdmin\(req\.user\) && !Array\.isArray\(req\.user\.adminPermissions\)/);
 });
+test('admin staff can use password plus central email OTP without gaining primary-admin privileges',()=>{
+ const index=src('index.js');
+ const adminAuth=src('adminAuth.js');
+ assert.match(index,/user\.role !== 'admin' \|\| \(!isPrimaryAdmin\(user\) && !Array\.isArray\(user\.adminPermissions\)\)/);
+ assert.match(index,/This administrator account is not authorized to complete sign-in/);
+ assert.doesNotMatch(adminAuth,/Array\.isArray\(admin\.adminPermissions\)/);
+ assert.match(index,/function requireSuperAdmin\(req,res\)\{if\(!isPrimaryAdmin\(req\.user\)\)/);
+});
 test('public account registration cannot create admin roles or accept Mongo query objects as identifiers',()=>{
  const emailAuth=src('emailAuth.js');
  const index=src('index.js');
