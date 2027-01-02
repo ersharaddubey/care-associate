@@ -31,6 +31,8 @@ assert.match(css, /--text-body:\s*#475A6B/i, 'Body text token is required');
 assert.match(css, /--color-primary:\s*#0B6394/i, 'Shared sage Care Associate brand accent is required');
 assert.match(css, /--color-primary-dark:\s*#084A70/i, 'Shared dark sage hover token is required');
 assert.match(css, /--color-accent-warm:\s*#B8D4E8/i, 'Warm accent token is required');
+assert.doesNotMatch(css, /#(?:6366F1|3B3F9E|38BDF8|0F172A|0B1426)/i, 'Public website must not reintroduce the off-brand violet/cyan palette');
+assert.match(css, /html body \.sitefoot \.ft-cta \{[^}]*background:\s*#0B6394/i, 'Footer CTA must use a solid Care Associate brand background');
 assert.match(css, /--motion-ui:/, 'Shared motion duration token must exist');
 assert.match(css, /--ease-out:\s*cubic-bezier\(/, 'Shared motion easing must exist');
 assert.match(css, /prefers-reduced-motion:\s*reduce/, 'Reduced-motion support is required');
