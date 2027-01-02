@@ -82,7 +82,7 @@ assert.match(globalStyles, /\.ca-public-shell.*sitehead--redesigned/s, 'Public h
 assert.match(globalStyles, /\.ca-public-shell.*sitefoot/s, 'Public footer visibility guard must be present');
 assert.match(globalStyles, /\.sitehead--redesigned \.topnav[\s\S]*display:flex/, 'Redesigned navigation must have one authoritative desktop layout rule');
 
-assert.doesNotMatch(publicShell, /import .*global\\.css/, 'Public shell must not load a duplicate global stylesheet');
+assert.doesNotMatch(publicShell, /import .*global\.css/, 'Public shell must not load a duplicate global stylesheet');
 assert.match(globalStyles, /\.sitefoot > \.wrap/, 'Public footer must use a constrained responsive inner wrapper');
 assert.match(globalStyles, /@media \(max-width:620px\)/, 'Footer must use a single-column phone layout');
 assert.match(globalStyles, /grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/, 'Footer must use minmax-safe desktop columns');
