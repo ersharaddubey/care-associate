@@ -26,7 +26,7 @@ export default function PMealEssentialsCoordination() {
           </div>
           <img
             className="w-full h-auto aspect-4/3 object-cover rounded-2xl shadow-sm"
-            src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=900"
+            src="https://images.unsplash.com/photo-1659353888906-adb3e0041693?auto=format&fit=crop&q=80&w=900"
             alt="Simple permitted meal and essentials arranged for a hospital patient or attendant"
             width="900"
             height="675"

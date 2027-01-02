@@ -19,7 +19,7 @@ export default function PHowItWorks() {
           </div>
           <img
             className="w-full h-auto aspect-4/3 object-cover rounded-2xl shadow-sm"
-            src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&q=80&w=900"
+            src="https://images.unsplash.com/photo-1778151270757-f3793f65e2de?auto=format&fit=crop&q=80&w=901"
             alt="A supportive moment for patients and families"
             width="900"
             height="675"

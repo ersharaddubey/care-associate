@@ -19,7 +19,7 @@ export default function PContact() {
           </div>
           <img
             className="w-full h-auto aspect-4/3 object-cover rounded-2xl shadow-sm"
-            src="https://images.unsplash.com/photo-1423666639041-f56000c27a9a?auto=format&fit=crop&q=80&w=900"
+            src="https://images.unsplash.com/photo-1659353888221-42ac1b5b0532?auto=format&fit=crop&q=80&w=900"
             alt="Contact Care Associate for hospital assistance questions"
             width="900"
             height="675"

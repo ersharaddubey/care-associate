@@ -26,7 +26,7 @@ export default function PHospitalTransportCoordination() {
           </div>
           <img
             className="w-full h-auto aspect-4/3 object-cover rounded-2xl shadow-sm"
-            src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&q=80&w=900"
+            src="https://images.unsplash.com/photo-1720463903383-c45df62da719?auto=format&fit=crop&q=80&w=900"
             alt="Planned non-emergency patient transport vehicle for hospital drop or pickup"
             width="900"
             height="675"

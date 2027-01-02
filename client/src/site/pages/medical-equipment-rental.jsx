@@ -29,7 +29,7 @@ export default function PMedicalEquipmentRental() {
               {"We confirm location coverage, provider credentials where applicable, availability and charges before booking."}
             </p>
           </div>
-          <img className="w-full h-auto aspect-4/3 object-cover rounded-2xl" src={"https://images.unsplash.com/photo-1773227055624-07b515ba87c5?auto=format&fit=crop&q=70&w=900"} alt="Caregiver helping a woman use a walker" width="900" height="675" />
+          <img className="w-full h-auto aspect-4/3 object-cover rounded-2xl" src={"https://images.unsplash.com/photo-1612523138351-4643808db8f3?auto=format&fit=crop&q=70&w=900"} alt="Caregiver helping a woman use a walker" width="900" height="675" />
         </div>
       </section>
       {" "}

@@ -29,7 +29,7 @@ export default function POutstationPatientTravel() {
               {"We confirm provider availability, location coverage and charges before booking."}
             </p>
           </div>
-          <img className="w-full h-auto aspect-4/3 object-cover rounded-2xl" src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&q=80&w=920" alt="Hospital corridor" width="900" height="675" />
+          <img className="w-full h-auto aspect-4/3 object-cover rounded-2xl" src="https://images.unsplash.com/photo-1710074213374-e68503a1b795?auto=format&fit=crop&q=80&w=920" alt="" width="900" height="675" />
         </div>
       </section>
       {" "}

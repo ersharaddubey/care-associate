@@ -29,7 +29,7 @@ export default function PMedicalDocumentDigitisation() {
               {"We confirm location coverage, provider credentials where applicable, availability and charges before booking."}
             </p>
           </div>
-          <img className="w-full h-auto aspect-4/3 object-cover rounded-2xl" src={"https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&q=80&w=900"} alt="Patient reports organised for a family member" width="900" height="675" />
+          <img className="w-full h-auto aspect-4/3 object-cover rounded-2xl" src={"https://images.unsplash.com/photo-1778151270902-cb0ca572f2ee?auto=format&fit=crop&q=80&w=901"} alt="Patient reports organised for a family member" width="900" height="675" />
         </div>
       </section>
       {" "}

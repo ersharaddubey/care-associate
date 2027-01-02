@@ -26,7 +26,7 @@ export default function PAdmissionSupport() {
           </div>
           <img
             className="w-full h-auto aspect-4/3 object-cover rounded-2xl shadow-sm"
-            src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=900"
+            src="https://images.unsplash.com/photo-1612531385446-f7e6d131e1d0?auto=format&fit=crop&q=80&w=900"
             alt="Hospital reception desk where families complete admission formalities with administrative support"
             width="900"
             height="675"

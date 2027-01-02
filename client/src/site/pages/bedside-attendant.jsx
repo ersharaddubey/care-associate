@@ -26,7 +26,7 @@ export default function PBedsideAttendant() {
           </div>
           <img
             className="w-full h-auto aspect-4/3 object-cover rounded-2xl shadow-sm"
-            src="https://images.unsplash.com/photo-1516820612845-a13894592046?auto=format&fit=crop&q=80&w=900"
+            src="https://images.unsplash.com/photo-1659353886868-753b0c5c5772?auto=format&fit=crop&q=80&w=900"
             alt="A supportive moment for patients and families"
             width="900"
             height="675"

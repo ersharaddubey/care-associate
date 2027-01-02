@@ -26,7 +26,7 @@ export default function PDiagnosticCoordination() {
           </div>
           <img
             className="w-full h-auto aspect-4/3 object-cover rounded-2xl shadow-sm"
-            src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&q=80&w=900"
+            src="https://images.unsplash.com/photo-1710074213374-e68503a1b795?auto=format&fit=crop&q=80&w=900"
             alt="Medical laboratory and diagnostic area where patients complete tests ordered by their clinician"
             width="900"
             height="675"

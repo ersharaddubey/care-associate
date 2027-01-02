@@ -26,7 +26,7 @@ export default function PDoctorAppointmentAssistance() {
           </div>
           <img
             className="w-full h-auto aspect-4/3 object-cover rounded-2xl shadow-sm"
-            src="https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&q=80&w=900"
+            src="https://images.unsplash.com/photo-1612349316228-5942a9b489c2?auto=format&fit=crop&q=80&w=900"
             alt="Patient and companion at a hospital outpatient clinic waiting area for a scheduled appointment"
             width="900"
             height="675"

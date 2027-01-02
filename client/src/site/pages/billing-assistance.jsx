@@ -26,7 +26,7 @@ export default function PBillingAssistance() {
           </div>
           <img
             className="w-full h-auto aspect-4/3 object-cover rounded-2xl shadow-sm"
-            src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&q=80&w=900"
+            src="https://images.unsplash.com/photo-1778151270682-15e0499454b3?auto=format&fit=crop&q=80&w=900"
             alt="Family reviewing hospital bills and payment documents at a billing desk"
             width="900"
             height="675"

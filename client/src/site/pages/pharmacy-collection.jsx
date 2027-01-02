@@ -26,7 +26,7 @@ export default function PPharmacyCollection() {
           </div>
           <img
             className="w-full h-auto aspect-4/3 object-cover rounded-2xl shadow-sm"
-            src="https://images.unsplash.com/photo-1471864190281-a93a3070b6de?auto=format&fit=crop&q=80&w=900"
+            src="https://images.unsplash.com/photo-1710074213374-e68503a1b795?auto=format&fit=crop&q=80&w=901"
             alt="Hospital pharmacy counter where prescriptions are processed and collected"
             width="900"
             height="675"

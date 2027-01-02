@@ -29,7 +29,7 @@ export default function PFollowUpReminderCoordination() {
               {"We confirm provider availability, location coverage and charges before booking."}
             </p>
           </div>
-          <img className="w-full h-auto aspect-4/3 object-cover rounded-2xl" src={"https://images.unsplash.com/photo-1773234005378-ceebf3c877b9?auto=format&fit=crop&q=80&w=900"} alt="A supportive family member holding an older adult's hand" width="900" height="675" />
+          <img className="w-full h-auto aspect-4/3 object-cover rounded-2xl" src={"https://images.unsplash.com/photo-1659353889416-fab1265eaa7f?auto=format&fit=crop&q=80&w=900"} alt="A supportive family member holding an older adult's hand" width="900" height="675" />
         </div>
       </section>
       {" "}
