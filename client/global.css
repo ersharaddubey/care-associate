@@ -4012,3 +4012,8 @@ html body .ca-workspace .cms-tabs button[aria-selected="false"]:not(#_):not(#_):
 html body .sitefoot nav.ft-account{display:flex !important;flex-direction:row !important;flex-wrap:wrap;align-items:center;gap:8px 24px;padding-top:16px;padding-bottom:16px}
 html body .sitefoot nav.ft-account :is(a,b){margin:0 !important}
 .bh-grid .bh-noimg{padding-top:16px}
+.page-photo{display:block;width:min(100% - 32px,1180px);height:280px;margin:24px auto;object-fit:cover;border-radius:16px}
+.cse-thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cse-thumbs button{padding:0;border:2px solid #B8D4E8;background:#fff;cursor:pointer}
+.cse-thumbs button[aria-current="true"]{border-color:#E8890C}
+.cse-thumbs img{display:block;width:100%;height:64px;object-fit:cover}
