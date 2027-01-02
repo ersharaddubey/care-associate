@@ -3217,9 +3217,6 @@ img,video,svg{max-width:100%}
 .ad-detail{display:block;margin-top:4px}
 /* ===== Fixes: hero photo, cards, header ===== */
 .ca-public-shell main .editorial-hero::after{background:linear-gradient(90deg,rgba(248,251,253,.97) 0%,rgba(248,251,253,.9) 45%,rgba(248,251,253,.3) 100%)}
-.ca-public-shell main .editorial-hero-cards>a:last-child{background:#0B6394!important;color:#fff!important}
-.ca-public-shell main .editorial-hero-cards>a:last-child :is(h2,h3,strong,p,small,span,b){color:#fff!important}
-.ca-public-shell main .editorial-hero-cards>a:last-child span[class*="arrow"]{color:#0B6394!important}
 .ca-public-shell .sitehead.sitehead--redesigned .navrow{width:100%;max-width:none;padding-inline:16px;gap:12px}
 .ca-public-shell .sitehead--redesigned .topnav a{padding-inline:8px}
 @media(max-width:1180px){.ca-public-shell .sitehead--redesigned .navrow{flex-wrap:wrap}}
@@ -3330,7 +3327,7 @@ html .ca-public-shell main .hp-sec.hp-alt:not(#_):not(#_):not(#_):not(#_) { back
 html .ca-public-shell main :is(.editorial-hero,.hero):not(#_):not(#_):not(#_):not(#_) { background: #084A70 !important; position: relative; isolation: isolate; overflow: hidden; }
 html .ca-public-shell main .editorial-hero .editorial-hero-backdrop:not(#_):not(#_):not(#_):not(#_)::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px) 0 0/40px 40px, linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px) 0 0/40px 40px, linear-gradient(180deg, rgba(8,74,112,.82), rgba(8,74,112,.96)) !important; }
 html .ca-public-shell main .editorial-hero .editorial-hero-inner:not(#_) { position: relative; z-index: 1; }
-html .ca-public-shell main :is(.editorial-hero,.hero) :is(h1,p,span,strong,small):not(#_):not(#_):not(#_):not(#_) { color: #F8FAFC !important; }
+html .ca-public-shell main :is(.editorial-hero,.hero) :is(h1,p,span,strong,small):not(.editorial-hero-card *, .btn *, .button *):not(#_):not(#_):not(#_):not(#_) { color: #F8FAFC !important; }
 /* Hero copy is light on the blue backdrop; service cards are light surfaces and need dark readable text. */
 html .ca-public-shell main .editorial-hero .editorial-hero-card:not(.editorial-hero-card-primary) :is(strong,small,.editorial-card-symbol,.editorial-card-arrow) { color:#0F2438 !important; }
 html .ca-public-shell main .editorial-hero .editorial-hero-card:not(.editorial-hero-card-primary) .editorial-card-symbol,
@@ -3383,7 +3380,7 @@ html .ca-public-shell main .hero:not(.editorial-hero):not(#_):not(#_):not(#_):no
 html .ca-public-shell main .hero h1:not(#_):not(#_):not(#_):not(#_):not(#_) { max-width: 16ch !important; margin: 16px 0; font-size: clamp(36px, 4.2vw, 56px) !important; font-weight: 500; }
 html .ca-public-shell main .hero .eyebrow:not(#_):not(#_) { display: inline-block; width: fit-content; }
 html .ca-public-shell main .hero .editorial-hero-inner:not(#_) { width: min(100% - 48px, 1240px); margin-inline: auto; }
-html .ca-public-shell main .hero a:not(.button):not(.editorial-hero-card):not(#_):not(#_):not(#_):not(#_) { color: #BFE3FF !important; }
+html .ca-public-shell main .hero a:not(.button):not(.btn):not(.editorial-hero-card):not(#_):not(#_):not(#_):not(#_) { color: #BFE3FF !important; }
 html .ca-public-shell main .hero .actions > a.button + a.button:not(#_):not(#_):not(#_):not(#_) { background: #FFFFFF !important; color: #084A70 !important; }
 @media (max-width: 620px) { html .ca-public-shell main .hero:not(.editorial-hero) > .wrap:not(#_):not(#_):not(#_):not(#_), html .ca-public-shell main .hero .editorial-hero-inner:not(#_):not(#_):not(#_):not(#_) { width: 100%; padding-inline: 16px; } }
 /* ===== Home: "show more" and "view all" side by side ===== */
@@ -4248,7 +4245,7 @@ html .ca-public-shell main #hospitalResults { margin:0; }
 }
 
 
-/* Public card polish stays inside the public shell. Workspace and hero cards keep their own surfaces. */
+/* Public card polish stays inside the public shell */
 /* Unified Care Associate card surface — consistent across every public page and workspace. */
 .ca-public-shell :where(main,.site-main,.page-main) :is(
   .home-media-card,
@@ -4446,3 +4443,6 @@ html .ca-public-shell main #hospitalResults { margin:0; }
 
 /* Static typography defaults; component markup contains no inline CSS. */
 [data-pressure] [data-char]{font-variation-settings:'wght' 100,'wdth' 50,'slnt' 0}
+@media(max-width:620px){html body .sitehead--redesigned .navrow>a.btn:not(#_):not(#_):not(#_){display:none!important}}
+html .ca-public-shell main .editorial-hero-card.editorial-hero-card-primary:not(#_):not(#_):not(#_):not(#_) { background: #0B6394 !important; }
+.ca-workspace .ca-auth-card a.ca-brand { color: #0F2438; }
