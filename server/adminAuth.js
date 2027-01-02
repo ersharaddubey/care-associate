@@ -13,7 +13,7 @@ function adminPasswordIsStrong(password) {
   return value.length >= 12 && value.length <= 72 && !/^\d+$/.test(value);
 }
 
-// The one-time code is always sent to ADMIN_EMAIL from the server environment.
+// Primary-admin codes go to ADMIN_EMAIL; staff codes go to the staff account's email.
 function adminOtpEmail(admin) {
   const email = admin && Array.isArray(admin.adminPermissions) ? emailOf(admin.email) : emailOf(process.env.ADMIN_EMAIL);
   return validEmail(email) ? email : '';
