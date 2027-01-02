@@ -232,7 +232,7 @@ const auth = (...roles) => async (req, res, next) => {
     if (!req.user || typeof p.role !== 'string' || p.role !== req.user.role) {
       return res.status(401).json({ error: 'Your account permissions changed. Please sign in again.' });
     }
-    if (req.user.role === 'admin' && !isPrimaryAdmin(req.user) && !Array.isArray(req.user.adminPermissions)) {
+    if (req.user.role === 'admin' && !isPrimaryAdmin(req.user) && (!Array.isArray(req.user.adminPermissions) || !req.user.adminPermissions.length)) {
       return res.status(403).json({ error: 'This administrator account is not authorized.' });
     }
     if (req.user.isSuspended && req.user.role !== 'admin') return res.status(403).json({ error: 'Your account is suspended. Contact support.' });
@@ -331,7 +331,7 @@ app.post('/api/auth/login', wrap(async (req, res) => {
   const phone = cleanText(req.body.phone, 20);
   const password = typeof req.body.password === 'string' ? req.body.password : '';
   const user = await User.findOne({ phone });
-  if (!user || user.role !== 'admin' || (!isPrimaryAdmin(user) && !Array.isArray(user.adminPermissions)) || !(await bcrypt.compare(password, user.password || ''))) throw new Error('Enter an authorized administrator mobile number and password. Patients and Care Associates must use their regular sign-in.');
+  if (!user || user.role !== 'admin' || (!isPrimaryAdmin(user) && (!Array.isArray(user.adminPermissions) || !user.adminPermissions.length)) || !(await bcrypt.compare(password, user.password || ''))) throw new Error('Enter an authorized administrator mobile number and password. Patients and Care Associates must use their regular sign-in.');
   // Step 1 of 2: the password is correct, now email a one-time code. No session token is issued yet.
   res.json(await startAdminOtp(user));
 }));
