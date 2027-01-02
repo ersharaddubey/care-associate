@@ -171,7 +171,8 @@ const adminStyleStart = css.indexOf('/* Admin console refinement:');
 assert.ok(adminStyleStart >= 0, 'Admin workspace refinement block must exist');
 assert.doesNotMatch(css.slice(adminStyleStart), /linear-gradient|radial-gradient/, 'Admin workspace must keep the existing solid brand backgrounds');
 assert.match(css.slice(adminStyleStart), /background:var\(--ca-page\)/, 'Admin workspace must reuse the existing page background token');
-assert.match(css.slice(adminStyleStart), /background:#084A70/, 'Admin sidebar must keep the existing solid brand blue');
+assert.match(css, /--color-primary-dark:\s*#084A70/, 'Existing primary dark brand token must remain the sidebar colour');
+assert.match(css.slice(adminStyleStart), /background:\s*var\(--color-primary-dark\)/, 'Admin sidebar must use the existing solid brand-blue token');
 
 assert.match(css, /\.ca-workspace:has\(\.ca-nav-group\) \.ca-nav-group \{/);
 assert.match(css, /\.ca-workspace:has\(\.ca-nav-group\) \.admin-table-actions\s*\{[^}]*gap:\s*12px/s);
