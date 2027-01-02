@@ -1221,8 +1221,8 @@ app.get('/api/admin/security/admin-accounts',auth('admin'),wrap(async(req,res)=>
  res.json({items:accounts.map(user=>({
   id:String(user._id),name:user.name,phone:user.phone,email:user.email||'',
   isPrimary:cleanText(user.phone,20)===cleanText(process.env.ADMIN_PHONE,20),
-  isStaff:Array.isArray(user.adminPermissions),
-  isUnrecognized:cleanText(user.phone,20)!==cleanText(process.env.ADMIN_PHONE,20)&&!Array.isArray(user.adminPermissions),
+  isStaff:Array.isArray(user.adminPermissions)&&user.adminPermissions.length>0,
+  isUnrecognized:cleanText(user.phone,20)!==cleanText(process.env.ADMIN_PHONE,20)&&(!Array.isArray(user.adminPermissions)||!user.adminPermissions.length),
   adminPermissions:user.adminPermissions||[],createdAt:user.createdAt
  }))});
 }));
