@@ -97,9 +97,8 @@ assert.doesNotMatch(css.slice(css.indexOf('/* Workspace theme:')), /background:#
 assert.match(workspace, /function getRoleNavigation\(user,bookings=\[\],jobs=\[\]\)/, 'Workspace navigation must be derived from role and activated work');
 assert.match(workspace, /if\(bookings\.length\)\{add\('family','Family & hospitals'\);add\('visit','Visit workflow'\);\}/, 'Patient-only service areas must appear after a booking exists');
 assert.match(workspace, /if\(bookings\.length\|\|jobs\.length\)\{add\('visit','Visit workflow'\);add\('earnings','Earnings'\);add\('performance','Performance'\);\}/, 'Associate operational tools must appear when work is assigned');
-assert.match(css, /Workspace refresh: restrained operations shell/, 'Workspace must use the refreshed operations shell');
-assert.match(css, /\.ca-workspace \.ca-sidebar[\s\S]*?background:#F8F8F7/, 'Workspace sidebar must use the neutral reference layout');
-assert.match(css, /\.ca-workspace \.ca-sidebar nav button\[aria-current="page"\][\s\S]*?background:#202124/, 'Active workspace navigation must use a high-contrast dark pill');
+assert.match(css, /Workspace theme: retain the original Care Associate solid-blue navigation/, 'Workspace must retain the original Care Associate theme');
+assert.match(css, /\.ca-workspace \.ca-sidebar nav button\[aria-current="page"\][\s\S]*?background:#FFFFFF/, 'Active workspace navigation must use a high-contrast white pill on blue');
 assert.match(css, /\.ca-workspace \.ca-admin-stats \{ grid-template-columns:repeat\(auto-fit,minmax\(190px,1fr\)\)/, 'Admin metrics must use a responsive card grid');
 
 // CSS ownership and scope regression guards.
