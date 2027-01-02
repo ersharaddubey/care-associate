@@ -7,6 +7,8 @@ const footer = fs.readFileSync('src/site/partials/footer.jsx', 'utf8');
 const workspace = fs.readFileSync('components/Workspace.jsx', 'utf8');
 const featurePages = fs.readFileSync('components/FeaturePages.jsx', 'utf8');
 const mobileApp = fs.readFileSync('../mobile-app/App.js', 'utf8');
+const maintenance = fs.readFileSync('../server/adminMaintenance.js', 'utf8');
+const models = fs.readFileSync('../server/models.js', 'utf8');
 
 /* 1. Workspace + admin surfaces that must stay fluid. */
 for (const selector of ['.ca-workspace', '.ca-sidebar', '.ca-main', '.ca-grid', '.ca-card', '.admin-table-wrap', '.admin-data-table']) {
@@ -112,4 +114,21 @@ assert.match(css, /\.ca-workspace :where\(button,input,select,textarea\)\s*\{[^}
 assert.match(css, /\.ca-workspace \.admin-table-wrap\s*\{[^}]*overflow-x:\s*auto/s);
 assert.match(css, /@media \(max-width: 620px\)\s*\{[^}]*\.ca-workspace :where\(input,select,textarea\)\s*\{[^}]*font-size:\s*16px/s);
 
-console.log('Responsive layout source checks passed (inline public navigation, non-sticky mobile header, clipped footer decoration, no sideways scroll, no legacy app-shell CSS, fluid workspace, admin table labels and quick action bar).');
+
+/* 9. Admin navigation, spacing, overview and safe test-data cleanup are real features. */
+assert.match(workspace, /ADMIN_NAV_GROUPS/);
+assert.match(workspace, /className="ca-nav-group"/);
+assert.match(workspace, /Operations overview/);
+assert.match(workspace, /ca-admin-shortcut-grid/);
+assert.match(workspace, /data-cleanup/);
+assert.match(css, /\.ca-nav-group\s*\{/);
+assert.match(css, /\.ca-admin-stats\s*\{/);
+assert.match(css, /\.admin-table-actions\s*\{[^}]*gap:\s*9px/s);
+assert.match(maintenance, /Only the primary administrator can manage test data/);
+assert.match(maintenance, /DELETE TEST DATA/);
+assert.match(maintenance, /paymentStatus:\s*\{\s*\$nin:\s*\['paid',\s*'refunded'\]\s*\}/);
+assert.match(models, /isTestData:\s*\{type:Boolean,default:false,index:true\}/);
+assert.match(featurePages, /function DataCleanup/);
+assert.match(featurePages, /Mark as test/);
+
+console.log('Admin and responsive layout source checks passed (inline public navigation, non-sticky mobile header, clipped footer decoration, no sideways scroll, no legacy app-shell CSS, fluid workspace, admin table labels and quick action bar).');
