@@ -210,6 +210,8 @@ const CALLBACK_ONLY = new Set(['home-nursing','post-surgery-nursing','wound-dres
 const MAX_BOOKING_HOURS = 240;
 const cleanText = (value, max) => String(value || '').trim().slice(0, max);
 const isPrimaryAdmin = (user) => !!user && user.role === 'admin' && !!cleanText(process.env.ADMIN_PHONE, 20) && cleanText(user.phone, 20) === cleanText(process.env.ADMIN_PHONE, 20) && !Array.isArray(user.adminPermissions);
+const isDelegatedAdmin = (user) => !!user && user.role === 'admin' && Array.isArray(user.adminPermissions) && user.adminPermissions.length > 0 && ['support','finance','custom'].includes(user.adminRoleTemplate) && user.adminPermissions.every((permission) => ADMIN_PERMISSIONS.includes(permission));
+const isAuthorizedAdmin = (user) => isPrimaryAdmin(user) || isDelegatedAdmin(user);
 
 // Admin sessions are short-lived (default 1 day, never more than 2); everyone else keeps 30 days.
 const adminTokenDays = () => Math.min(2, Math.max(1, Math.floor(Number(process.env.ADMIN_TOKEN_DAYS) || 1)));
@@ -232,7 +234,7 @@ const auth = (...roles) => async (req, res, next) => {
     if (!req.user || typeof p.role !== 'string' || p.role !== req.user.role) {
       return res.status(401).json({ error: 'Your account permissions changed. Please sign in again.' });
     }
-    if (req.user.role === 'admin' && !isPrimaryAdmin(req.user) && (!Array.isArray(req.user.adminPermissions) || !req.user.adminPermissions.length)) {
+    if (req.user.role === 'admin' && !isAuthorizedAdmin(req.user)) {
       return res.status(403).json({ error: 'This administrator account is not authorized.' });
     }
     if (req.user.isSuspended && req.user.role !== 'admin') return res.status(403).json({ error: 'Your account is suspended. Contact support.' });
@@ -331,7 +333,7 @@ app.post('/api/auth/login', wrap(async (req, res) => {
   const phone = cleanText(req.body.phone, 20);
   const password = typeof req.body.password === 'string' ? req.body.password : '';
   const user = await User.findOne({ phone });
-  if (!user || user.role !== 'admin' || (!isPrimaryAdmin(user) && (!Array.isArray(user.adminPermissions) || !user.adminPermissions.length)) || !(await bcrypt.compare(password, user.password || ''))) throw new Error('Enter an authorized administrator mobile number and password. Patients and Care Associates must use their regular sign-in.');
+  if (!user || user.role !== 'admin' || !isAuthorizedAdmin(user) || !(await bcrypt.compare(password, user.password || ''))) throw new Error('Enter an authorized administrator mobile number and password. Patients and Care Associates must use their regular sign-in.');
   // Step 1 of 2: the password is correct, now email a one-time code. No session token is issued yet.
   res.json(await startAdminOtp(user));
 }));
@@ -1221,8 +1223,8 @@ app.get('/api/admin/security/admin-accounts',auth('admin'),wrap(async(req,res)=>
  res.json({items:accounts.map(user=>({
   id:String(user._id),name:user.name,phone:user.phone,email:user.email||'',
   isPrimary:cleanText(user.phone,20)===cleanText(process.env.ADMIN_PHONE,20),
-  isStaff:Array.isArray(user.adminPermissions)&&user.adminPermissions.length>0,
-  isUnrecognized:cleanText(user.phone,20)!==cleanText(process.env.ADMIN_PHONE,20)&&(!Array.isArray(user.adminPermissions)||!user.adminPermissions.length),
+  isStaff:isDelegatedAdmin(user),
+  isUnrecognized:!isPrimaryAdmin(user)&&!isDelegatedAdmin(user),
   adminPermissions:user.adminPermissions||[],createdAt:user.createdAt
  }))});
 }));
