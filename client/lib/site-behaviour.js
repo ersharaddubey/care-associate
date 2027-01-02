@@ -1,3 +1,4 @@
+import { imageKey } from './image-key.js';
 /* Care Associate public site — menu, active link, year, scroll shadow, feature directory */
 (function () {
   const ready = (fn) => document.readyState !== 'loading' ? fn() : document.addEventListener('DOMContentLoaded', fn);
@@ -260,7 +261,17 @@
     const API = (window.CA_API || '').replace(/\/$/, '');
     const assetUrl = (u) => (u && (u.startsWith('/uploads/') || u.startsWith('/api/')) ? API + u : u);
 
+    function applyImages(map) {
+      document.querySelectorAll('img').forEach((el) => {
+        const orig = el.dataset.orig || el.getAttribute('src');
+        const next = map[imageKey(orig)];
+        if (next) { el.dataset.orig = orig; el.removeAttribute('srcset'); el.src = assetUrl(next); }
+        else if (el.dataset.orig) el.src = orig;
+      });
+    }
+
     function applyText(map) {
+      applyImages(map);
       Object.keys(map).forEach((key) => {
         document.querySelectorAll('[data-cms="' + key + '"]').forEach((el) => {
           const val = map[key];

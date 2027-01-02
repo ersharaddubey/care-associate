@@ -62,9 +62,18 @@ function withBannerCards(node) {
   if (!isValidElement(node) || node.type !== 'section' || !String(node.props.className).split(' ').includes('hero')) return node;
   return cloneElement(node, {}, ...Children.toArray(node.props.children), createElement(BannerCards, { key: 'banner-cards' }));
 }
+// Legal and grievance pages have no photo of their own: show one below their banner.
+const PAGE_PHOTOS = {
+  'privacy-policy': 'photo-1450101499163-c8848c66ca85',
+  terms: 'photo-1454165804606-c3d57bc86b40',
+  'refund-cancellation': 'photo-1554224155-6726b3ff858f',
+  grievance: 'photo-1521791136064-7986c2920216',
+};
 export default async function nativeMain(slug) {
   const name = slug.replace(/\.html$/, '') || 'home';
   const Body = pageComponents[name];
   if (!Body) throw new Error(`Unknown public site page: ${name}`);
-  return tagCmsContent(createElement(Body), KEY_SCOPE[name] || name).map(withBannerCards);
+  const nodes = tagCmsContent(createElement(Body), KEY_SCOPE[name] || name).map(withBannerCards);
+  if (PAGE_PHOTOS[name]) nodes.splice(1, 0, createElement('img', { key: 'page-photo', className: 'page-photo', src: `https://images.unsplash.com/${PAGE_PHOTOS[name]}?auto=format&fit=crop&q=80&w=1200`, alt: '', loading: 'lazy' }));
+  return nodes;
 }

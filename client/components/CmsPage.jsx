@@ -1,4 +1,5 @@
 'use client';
+import { imageKey } from '../lib/image-key.js';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 
 // Website Content panel: edit every public-page text and the slider of each page.
@@ -31,6 +32,8 @@ export default function CmsPage({ token, onAuthError }) {
   const [sel, setSel] = useState(null);
   const [phone, setPhone] = useState(false);
   const [ready, setReady] = useState(0);
+  const [images, setImages] = useState([]);
+  const [img, setImg] = useState(null);
   const frame = useRef(null);
   const timer = useRef(null);
 
@@ -63,15 +66,6 @@ export default function CmsPage({ token, onAuthError }) {
     setDirty(true);
   };
 
-  const defSlides = (defaults && defaults.sliders[page]) || [];
-  const slides = sliders[page] ?? defSlides;
-  const setSlides = (list) => {
-    setSliders((s) => { const n = { ...s }; if (JSON.stringify(list) === JSON.stringify(defSlides)) delete n[page]; else n[page] = list; return n; });
-    setDirty(true);
-  };
-  const editSlide = (i, patch) => setSlides(slides.map((s, k) => (k === i ? { ...s, ...patch } : s)));
-  const moveSlide = (i, d) => { const j = i + d; if (j < 0 || j >= slides.length) return; const l = [...slides]; [l[i], l[j]] = [l[j], l[i]]; setSlides(l); };
-
   // Phone photos are often 4-8 MB: shrink large JPG/PNG/WebP in the browser so they fit the 3 MB upload limit.
   const prepare = (file) => new Promise((resolve, reject) => {
     const asData = (blob) => { const r = new FileReader(); r.onload = () => resolve(r.result); r.onerror = () => reject(new Error('Could not read the image')); r.readAsDataURL(blob); };
@@ -87,15 +81,19 @@ export default function CmsPage({ token, onAuthError }) {
     img.src = url;
   });
 
-  const upload = async (i, file) => {
+  const upload = async (key, file) => {
     if (!file) return;
     if (!/^image\/(jpeg|png|webp|gif)$/.test(file.type)) { msg('Choose a JPG, PNG, WebP or GIF image'); return; }
     if (file.type === 'image/gif' && file.size > MAX_UPLOAD) { msg('GIF images must be under 3 MB'); return; }
     try {
       const data = await prepare(file);
       const d = await call('/api/admin/cms/upload', { method: 'POST', token, body: { data } });
-      editSlide(i, { image: d.url }); msg('Image uploaded. Remember to Save changes.');
+      setImage(key, d.url); msg('Image uploaded. Remember to Save changes.');
     } catch (x) { fail(x); }
+  };
+  const setImage = (key, url) => {
+    setText((t) => { const n = { ...t }; if (url) n[key] = url; else delete n[key]; return n; });
+    setDirty(true);
   };
 
   const save = async () => {
@@ -114,16 +112,18 @@ export default function CmsPage({ token, onAuthError }) {
       clearInterval(timer.current);
       const doc = win.document;
       const style = doc.createElement('style');
-      style.textContent = '[data-cms],[data-slider]{outline:2px dashed #0B6394;outline-offset:2px;cursor:pointer}[data-cms]:hover,[data-slider]:hover{outline-style:solid;background-color:rgba(184,212,232,.35)}[data-cms].ca-sel{outline:3px solid #E8890C}';
+      style.textContent = '[data-cms],img{outline:2px dashed #0B6394;outline-offset:2px;cursor:pointer}[data-cms]:hover,img:hover{outline-style:solid;background-color:rgba(184,212,232,.35)}[data-cms].ca-sel{outline:3px solid #E8890C}';
       doc.head.append(style);
       win.addEventListener('submit', (e) => e.preventDefault(), true);
       win.addEventListener('click', (e) => {
         e.preventDefault(); e.stopPropagation();
         const el = e.target.closest('[data-cms]');
         if (el) { setSel(el.dataset.cms); setTab('text'); return; }
-        if (e.target.closest('[data-slider]')) { setTab('slider'); return; }
+        const picture = doc.elementsFromPoint(e.clientX, e.clientY).find((n) => n.tagName === 'IMG');
+        if (picture) { setImg(picture.dataset.orig || picture.getAttribute('src')); setTab('images'); return; }
         if (e.target.closest('a[href^="tel:"],a[href*="wa.me/"]')) setTab('contact');
       }, true);
+      setImages([...new Set([...doc.images].map((n) => n.dataset.orig || n.getAttribute('src')).filter(Boolean))]);
       setReady(Date.now());
     }, 200);
   };
@@ -135,6 +135,8 @@ export default function CmsPage({ token, onAuthError }) {
     if (!ready || !defaults || !win?.caPreview) return;
     const map = {};
     Object.entries(defaults.fields).forEach(([k, f]) => { if (f.page === page || f.page === 'global') map[k] = text[k] ?? f.text; });
+    Object.entries(text).forEach(([k, v]) => { if (k.startsWith('img.')) map[k] = v; });
+    images.forEach((src) => { map[imageKey(src)] = text[imageKey(src)]; });
     win.caPreview.text(map);
   }, [ready, text, defaults, page]);
 
@@ -156,7 +158,7 @@ export default function CmsPage({ token, onAuthError }) {
 
   const pages = defaults.pages.filter((p) => p.id !== 'global');
   const current = pages.find((p) => p.id === page) || {};
-  const openPage = (id) => { setPage(id); setPath(pageUrl(id)); setSel(null); setQuery(''); setReady(0); };
+  const openPage = (id) => { setPage(id); setPath(pageUrl(id)); setSel(null); setImg(null); setImages([]); setQuery(''); setReady(0); };
   const saveAndReload = async () => { await save(); frame.current?.contentWindow?.location.reload(); };
   const field = sel && defaults.fields[sel];
   const value = field ? text[sel] ?? field.text : '';
@@ -176,7 +178,7 @@ export default function CmsPage({ token, onAuthError }) {
       <div className="cse-stage"><iframe key={path} ref={frame} title="Website preview" className={phone ? 'is-phone' : ''} src={path + '?cms-preview=1'} onLoad={onFrameLoad} /></div>
       <aside className="cse-panel">
         <div className="cse-tabs" role="tablist">
-          {[['text', 'Text'], ['slider', 'Slider'], ['contact', 'Contact']].map(([id, label]) => <button type="button" role="tab" key={id} aria-selected={tab === id} onClick={() => setTab(id)}>{label}</button>)}
+          {[['text', 'Text'], ['images', 'Images'], ['contact', 'Contact']].map(([id, label]) => <button type="button" role="tab" key={id} aria-selected={tab === id} onClick={() => setTab(id)}>{label}</button>)}
         </div>
         {tab === 'text' && <>
           {field ? <div className="cse-current">
@@ -187,18 +189,15 @@ export default function CmsPage({ token, onAuthError }) {
           <input type="search" placeholder="Search text on this page…" value={query} onChange={(e) => setQuery(e.target.value)} />
           <ul className="cse-list">{Object.entries(defaults.fields).filter(([k, f]) => (f.page === page || f.page === 'global') && (!q || (text[k] ?? f.text).toLowerCase().includes(q))).map(([k, f]) => <li key={k}><button type="button" aria-current={k === sel} onClick={() => setSel(k)}><small>{TAGS[f.tag] || 'Text'}{text[k] !== undefined ? ', changed' : ''}</small>{text[k] ?? f.text}</button></li>)}</ul>
         </>}
-        {tab === 'slider' && <>
-          <p className="cse-note">Slider changes appear on the page after you save.</p>
-          {slides.map((s, i) => <div className="cse-slide" key={i}>
-            <img src={imgSrc(s.image)} alt="" />
-            <label className="feature-field">Title<input value={s.title} maxLength={160} onChange={(e) => editSlide(i, { title: e.target.value })} /></label>
-            <label className="feature-field">Caption<input value={s.caption} maxLength={400} onChange={(e) => editSlide(i, { caption: e.target.value })} /></label>
-            <label className="feature-field">Upload image<input type="file" accept="image/jpeg,image/png,image/webp,image/gif" onChange={(e) => upload(i, e.target.files?.[0])} /></label>
-            <label className="feature-field">Or image link<input value={s.image} onChange={(e) => editSlide(i, { image: e.target.value })} /></label>
-            <div className="button-row"><button type="button" className="button" disabled={i === 0} onClick={() => moveSlide(i, -1)}>Move up</button><button type="button" className="button" disabled={i === slides.length - 1} onClick={() => moveSlide(i, 1)}>Move down</button><button type="button" className="button" onClick={() => setSlides(slides.filter((_, k) => k !== i))}>Remove</button></div>
-          </div>)}
-          <button type="button" className="button" disabled={slides.length >= 12} onClick={() => setSlides([...slides, { image: '/assets/slides/queue.svg', title: 'New slide', caption: 'Write a short line here.' }])}>Add slide</button>
-          {sliders[page] && <button type="button" className="button" onClick={() => { setSliders((s) => { const n = { ...s }; delete n[page]; return n; }); setDirty(true); }}>Restore original slider</button>}
+        {tab === 'images' && <>
+          <p className="cse-note">Click an image on the page or below. Upload a file or paste a direct image link.</p>
+          {img && <div className="cse-slide">
+            <img src={imgSrc(text[imageKey(img)] || img)} alt="Selected" />
+            <label className="feature-field">Upload new image<input type="file" accept="image/jpeg,image/png,image/webp,image/gif" onChange={(e) => upload(imageKey(img), e.target.files?.[0])} /></label>
+            <label className="feature-field">Or paste image link (https://…)<input type="url" key={img} value={text[imageKey(img)] ?? ''} placeholder="https://images.unsplash.com/…" onChange={(e) => setImage(imageKey(img), e.target.value.trim())} /></label>
+            {text[imageKey(img)] && <button type="button" className="button" onClick={() => setImage(imageKey(img), '')}>Restore original image</button>}
+          </div>}
+          <div className="cse-thumbs">{images.map((src) => <button type="button" key={src} aria-label="Edit this image" aria-current={src === img} onClick={() => setImg(src)}><img src={imgSrc(text[imageKey(src)] || src)} alt="" /></button>)}</div>
         </>}
         {tab === 'contact' && <>
           <p className="cse-note">These numbers change across the whole website after you save.</p>
