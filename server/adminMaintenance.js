@@ -71,7 +71,7 @@ function mountAdminMaintenance(app, auth) {
       deleted[key] = result.deletedCount || 0;
     }
     let protectedUsers = 0;
-    const testUsers = await User.find({ isTestData: true, role: { $ne: 'admin' } }).select('_id').lean();
+    const testUsers = await User.find({ isTestData: true, role: { $ne: 'admin' } }).select('_id aadhaarUploaded panUploaded photoUploaded verified upiId referralRewardBalance couponCommissionBalance').lean();
     for (const user of testUsers) {
       const id = user._id;
       const references = await Promise.all([
@@ -88,7 +88,7 @@ function mountAdminMaintenance(app, auth) {
         User.countDocuments({ favoriteHelpers: id }),
         User.countDocuments({ suspendedBy: id }),
       ]);
-      if (references.some(Boolean)) { protectedUsers += 1; continue; }
+      if (references.some(Boolean) || user.aadhaarUploaded || user.panUploaded || user.photoUploaded || user.verified || user.upiId || Number(user.referralRewardBalance || 0) > 0 || Number(user.couponCommissionBalance || 0) > 0) { protectedUsers += 1; continue; }
       await Promise.all([
         Notification.deleteMany({ recipient: id }),
         NotificationPreference.deleteMany({ user: id }),
