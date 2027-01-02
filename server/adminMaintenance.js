@@ -19,16 +19,17 @@ function primaryAdmin(req, res) {
 }
 
 function mountAdminMaintenance(app, auth) {
-  app.get('/api/admin/test-data', auth('admin'), async (req, res) => {
+  const safe = (handler) => (req, res, next) => Promise.resolve(handler(req, res, next)).catch(next);
+  app.get('/api/admin/test-data', auth('admin'), safe(async (req, res) => {
     if (!primaryAdmin(req, res)) return;
     const entries = await Promise.all(Object.entries(COLLECTIONS).map(async ([key, Model]) => ({
       key,
       count: await Model.countDocuments({ isTestData: true }),
     })));
     res.json({ items: entries, total: entries.reduce((sum, item) => sum + item.count, 0) });
-  });
+  }));
 
-  app.patch('/api/admin/test-data/:kind/:id', auth('admin'), async (req, res) => {
+  app.patch('/api/admin/test-data/:kind/:id', auth('admin'), safe(async (req, res) => {
     if (!primaryAdmin(req, res)) return;
     const Model = COLLECTIONS[req.params.kind];
     if (!Model || !mongoose.isValidObjectId(req.params.id)) {
@@ -46,9 +47,9 @@ function mountAdminMaintenance(app, auth) {
     record.isTestData = req.body.isTestData;
     await record.save();
     res.json({ id: String(record._id), isTestData: record.isTestData });
-  });
+  }));
 
-  app.delete('/api/admin/test-data', auth('admin'), async (req, res) => {
+  app.delete('/api/admin/test-data', auth('admin'), safe(async (req, res) => {
     if (!primaryAdmin(req, res)) return;
     if (req.body?.confirm !== 'DELETE TEST DATA') {
       return res.status(400).json({ error: 'Type DELETE TEST DATA to confirm this action.' });
@@ -73,7 +74,7 @@ function mountAdminMaintenance(app, auth) {
       outcome: 'success',
     });
     res.json({ deleted, total, protectedBookings, message: 'Marked test records were deleted. Live user accounts and financial records were not touched.' });
-  });
+  }));
 }
 
 module.exports = { mountAdminMaintenance };
