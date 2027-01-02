@@ -22,8 +22,8 @@ const publicPartials = fs.readdirSync(path.join(root, 'src/site/partials'))
 
 assert.match(css, /--font-head:\s*var\(--font-plus-jakarta/, 'Web headings must use Plus Jakarta Sans');
 assert.match(css, /--ca-font-family:\s*var\(--font-inter/, 'Web body text must use Inter');
-assert.match(layout, /Manrope/, 'Plus Jakarta Sans must load through next/font/google in the root layout');
-assert.match(layout, /Manrope\(/, 'Inter must load through next/font/google in the root layout');
+assert.match(layout, /Plus_Jakarta_Sans\(/, 'Plus Jakarta Sans must load through next/font/google in the root layout');
+assert.match(layout, /Inter\(/, 'Inter must load through next/font/google in the root layout');
 assert.match(css, /--bg-main:\s*#FFFFFF/i, 'White main background token is required');
 assert.match(css, /--bg-section-alt:\s*#F3F8FC/i, 'Alternate section background token is required');
 assert.match(css, /--text-heading:\s*#0F2438/i, 'Heading text token is required');
@@ -31,6 +31,8 @@ assert.match(css, /--text-body:\s*#475A6B/i, 'Body text token is required');
 assert.match(css, /--color-primary:\s*#0B6394/i, 'Shared sage Care Associate brand accent is required');
 assert.match(css, /--color-primary-dark:\s*#084A70/i, 'Shared dark sage hover token is required');
 assert.match(css, /--color-accent-warm:\s*#B8D4E8/i, 'Warm accent token is required');
+assert.doesNotMatch(css, /#(?:6366F1|3B3F9E|38BDF8|0F172A|0B1426)/i, 'Public website must not reintroduce the off-brand violet/cyan palette');
+assert.match(css, /html body \.sitefoot \.ft-cta \{[^}]*background:\s*#0B6394/i, 'Footer CTA must use a solid Care Associate brand background');
 assert.match(css, /--motion-ui:/, 'Shared motion duration token must exist');
 assert.match(css, /--ease-out:\s*cubic-bezier\(/, 'Shared motion easing must exist');
 assert.match(css, /prefers-reduced-motion:\s*reduce/, 'Reduced-motion support is required');
@@ -62,6 +64,7 @@ assert.match(css, /html body\[data-public-shell="true"\] main :is\(h1, h2, h3\)\
 assert.match(css, /html body\[data-public-shell="true"\] main :is\(p, li, span\)\s*\{\s*color:\s*#475A6B !important;[\s\S]*?font-size:\s*16px !important/i, 'Public-page body text must use the shared body color and be at least 16px');
 assert.match(css, /grid-template-columns:\s*repeat\(12,\s*minmax\(0,\s*1fr\)\)/, 'Public service heroes must use a 12-column split');
 assert.match(css, /\.svc-card > \.svc-card-media\s*\{\s*padding:\s*0 !important/, 'Service card images must remain full-bleed');
+assert.match(css, /\.editorial-hero-card:not\(\.editorial-hero-card-primary\) :is\(strong,small,\.editorial-card-symbol,\.editorial-card-arrow\) \{ color:#0F2438 !important; \}/, "Light hero service cards must override the hero white-text rule with readable dark text");
 assert.doesNotMatch(css, /opacity:\s*0(?:\s*[;}])/, 'Public content must not default to zero opacity');
 assert.doesNotMatch(css, /\.thumbnail\b/, 'Bootstrap thumbnail boxes must not be used');
 assert.doesNotMatch(publicPages, /photo-1584515933487-779824d29309|photo-1576765608535-5f04d1e3f289|blood pressure being checked|stethoscope/i, 'Clinical blood-pressure imagery must be removed from public pages');

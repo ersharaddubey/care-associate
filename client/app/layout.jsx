@@ -1,14 +1,14 @@
-import { Manrope } from 'next/font/google';
+import { Inter, Plus_Jakarta_Sans } from 'next/font/google';
 import Shell, { viewport } from '../components/Shell';
 
-const plusJakarta = Manrope({
+const plusJakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
   weight: ['600', '700', '800'],
   variable: '--font-plus-jakarta',
   display: 'swap'
 });
 
-const inter = Manrope({
+const inter = Inter({
   subsets: ['latin'],
   weight: ['400', '500', '600'],
   variable: '--font-inter',
