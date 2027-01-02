@@ -1238,6 +1238,9 @@ app.patch('/api/admin/security/admin-accounts/:id/revoke',auth('admin'),wrap(asy
  user.adminPermissions=undefined;
  user.adminRoleTemplate=undefined;
  user.isSuspended=true;
+ user.suspensionReason='Administrator access revoked after security review';
+ user.suspendedAt=new Date();
+ user.suspendedBy=req.user._id;
  if(user.role==='helper')user.verified=false;
  await user.save();
  await AuditLog.create({actor:req.user._id,action:'revoke_admin_access',resource:'user:'+String(user._id),outcome:'success'});
