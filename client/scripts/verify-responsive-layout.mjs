@@ -132,5 +132,10 @@ assert.match(maintenance, /paymentStatus:\s*\{\s*\$nin:\s*\['paid',\s*'refunded'
 assert.match(models, /isTestData:\s*\{type:Boolean,default:false,index:true\}/);
 assert.match(featurePages, /function DataCleanup/);
 assert.match(featurePages, /Mark as test/);
+assert.match(featurePages, /page==='users'&&<button/);
+assert.match(featurePages, /Mark user as test/);
+assert.match(workspace, /ADMIN_NAV_GROUPS\.flatMap/);
+assert.match(css, /\.ca-workspace:has\(\.ca-nav-group\) \.ca-nav-group \{/);
+assert.match(css, /\.ca-workspace:has\(\.ca-nav-group\) \.admin-table-actions\s*\{[^}]*gap:\s*12px/s);
 
 console.log('Admin and responsive layout source checks passed (inline public navigation, non-sticky mobile header, clipped footer decoration, no sideways scroll, no legacy app-shell CSS, fluid workspace, admin table labels and quick action bar).');
