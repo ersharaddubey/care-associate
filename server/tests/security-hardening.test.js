@@ -45,6 +45,8 @@ test('admin staff can use per-account email OTP without gaining primary-admin pr
  assert.match(adminAuth,/if \(Array\.isArray\(admin\.adminPermissions\) && !admin\.emailVerified\)/);
  assert.match(index,/!validEmail\(email\)/);
  assert.match(index,/emailVerified:false,city:'all',role:'admin'/);
+ assert.match(index,/app\.patch\('\/api\/admin\/staff\/:id\/email',auth\('admin'\)/);
+ assert.match(index,/user\.email=email;user\.emailVerified=false/);
  assert.match(index,/function requireSuperAdmin\(req,res\)\{if\(!isPrimaryAdmin\(req\.user\)\)/);
 });
 test('public account registration cannot create admin roles or accept Mongo query objects as identifiers',()=>{
