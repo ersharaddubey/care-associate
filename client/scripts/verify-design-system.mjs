@@ -86,21 +86,19 @@ assert.equal(new Set(photoIds).size, photoIds.length, 'Homepage photography must
 console.log('Design-system source contract passed (cross-platform palette, typography, stable navigation and reduced-motion support).');
 
 
-assert.match(css, /Unified Care Associate card surface/, 'A single shared card surface must be defined for public pages and workspace');
-const sharedCardRule = css.slice(css.indexOf('/* Unified Care Associate card surface'));
-for (const selector of ['.home-media-card', '.home-service-card', '.home-story-card', '.svc-card', '.detail-panel', '.feature-card', '.contact-card', '.faq-item', '.price-card', '.trust-item', '.hospital-result', '.finder-panel', '.legal-aside', '.legal-content', '.proof-item', '.ca-card', '.ca-admin-shortcuts', '.ca-admin-shortcut', '.ca-admin-welcome', '.legal-aside', '.legal-content', '.proof-item', '.callback-form', '.ca-auth-card']) {
-  assert.ok(sharedCardRule.includes(selector), 'Shared card surface is missing selector: ' + selector);
-}
-assert.ok(sharedCardRule.includes('background: rgba(255,255,255,.94) !important'), 'All shared cards must use the same white surface');
-assert.ok(sharedCardRule.includes('border-radius: 18px !important'), 'All shared cards must use the same radius');
-assert.ok(sharedCardRule.includes('box-shadow: 0 12px 30px rgba(15,36,56,.07) !important'), 'All shared cards must use the same shadow');
-
+assert.match(css, /Public card polish stays inside the public shell/, 'Public card polish must be scoped to the public site');
+const sharedCardRule = css.slice(css.indexOf('/* Public card polish stays inside the public shell */'), css.indexOf('/* Workspace theme:'));
+assert.match(sharedCardRule, /\.ca-public-shell :where\(main,\.site-main,\.page-main\)/, 'Public card styling must remain inside the public shell');
+assert.doesNotMatch(sharedCardRule, /\.ca-workspace|\.ca-admin-|\.ca-auth-card|\.editorial-hero-card/, 'Public card polish must not override workspace or banner card surfaces');
+assert.match(css, /editorial-hero-card:not\(#_\):not\(#_\):not\(#_\):not\(#_\) \{ background: var\(--bg-card\) !important/, 'Hero service cards must use the existing light-blue brand surface, not white');
+assert.match(css, /\.ca-workspace \.ca-sidebar[\s\S]*?background:#084A70/, 'Workspace sidebar must retain the existing solid Care Associate blue');
+assert.match(css, /\.ca-workspace \.ca-card[\s\S]*?background:var\(--bg-card\)/, 'Workspace cards must use the existing card surface token');
+assert.doesNotMatch(css.slice(css.indexOf('/* Workspace theme:')), /background:#F3F4F5|background:#F8F8F7|color:#202124/, 'Workspace must not introduce the unrelated grey/charcoal theme');
 assert.match(workspace, /function getRoleNavigation\(user,bookings=\[\],jobs=\[\]\)/, 'Workspace navigation must be derived from role and activated work');
 assert.match(workspace, /if\(bookings\.length\)\{add\('family','Family & hospitals'\);add\('visit','Visit workflow'\);\}/, 'Patient-only service areas must appear after a booking exists');
 assert.match(workspace, /if\(bookings\.length\|\|jobs\.length\)\{add\('visit','Visit workflow'\);add\('earnings','Earnings'\);add\('performance','Performance'\);\}/, 'Associate operational tools must appear when work is assigned');
-assert.match(css, /Workspace refresh: restrained operations shell/, 'Workspace must use the refreshed operations shell');
-assert.match(css, /\.ca-workspace \.ca-sidebar[\s\S]*?background:#F8F8F7/, 'Workspace sidebar must use the neutral reference layout');
-assert.match(css, /\.ca-workspace \.ca-sidebar nav button\[aria-current="page"\][\s\S]*?background:#202124/, 'Active workspace navigation must use a high-contrast dark pill');
+assert.match(css, /Workspace theme: retain the original Care Associate solid-blue navigation/, 'Workspace must retain the original Care Associate theme');
+assert.match(css, /\.ca-workspace \.ca-sidebar nav button\[aria-current="page"\][\s\S]*?background:#FFFFFF/, 'Active workspace navigation must use a high-contrast white pill on blue');
 assert.match(css, /\.ca-workspace \.ca-admin-stats \{ grid-template-columns:repeat\(auto-fit,minmax\(190px,1fr\)\)/, 'Admin metrics must use a responsive card grid');
 
 // CSS ownership and scope regression guards.

@@ -3338,7 +3338,7 @@ html .ca-public-shell main .editorial-hero .editorial-hero-card:not(.editorial-h
 html .ca-public-shell main .editorial-hero .editorial-hero-card-primary :is(strong,small,.editorial-card-symbol) { color:#FFFFFF !important; }
 html .ca-public-shell main :is(.editorial-hero,.hero) h1:not(#_):not(#_):not(#_):not(#_) { font-family: Lora, Georgia, serif !important; letter-spacing: -.02em; line-height: 1.1; }
 html .ca-public-shell main :is(.editorial-hero,.hero) .eyebrow:not(#_):not(#_):not(#_):not(#_) { background: rgba(11,99,148,.24) !important; border-radius: 999px; padding: 6px 14px; }
-html .ca-public-shell main .editorial-hero-card:not(#_):not(#_):not(#_):not(#_) { background: rgba(255,255,255,.94) !important; border: 1px solid rgba(255,255,255,.8) !important; border-radius: 16px; backdrop-filter: blur(12px); box-shadow: 0 8px 24px rgba(8,74,112,.14); }
+html .ca-public-shell main .editorial-hero-card:not(#_):not(#_):not(#_):not(#_) { background: var(--bg-card) !important; border: 1px solid var(--border-subtle) !important; border-radius: 16px; box-shadow: 0 8px 24px rgba(8,74,112,.10); }
 html .ca-public-shell main .editorial-hero .editorial-hero-backdrop:not(#_):not(#_):not(#_):not(#_) { position: absolute !important; inset: 0 !important; opacity: 1 !important; z-index: 0; background: #084A70 !important; }
 html .ca-public-shell main .editorial-hero .editorial-hero-backdrop img:not(#_):not(#_):not(#_):not(#_) { width: 100%; height: 100%; object-fit: cover; }
 /* Motion and texture effects only: no colour or font changes */
@@ -4248,15 +4248,15 @@ html .ca-public-shell main #hospitalResults { margin:0; }
 }
 
 
+/* Public card polish stays inside the public shell. Workspace and hero cards keep their own surfaces. */
 /* Unified Care Associate card surface — consistent across every public page and workspace. */
-body :where(main,.site-main,.page-main,.ca-workspace) :is(
+.ca-public-shell :where(main,.site-main,.page-main) :is(
   .home-media-card,
   .home-service-card,
   .home-story-card,
   .svc-card,
   .detail-panel,
-  .editorial-hero-card:not(.editorial-hero-card-primary),
-  .app-qr-wrap,
+    .app-qr-wrap,
   .hospital-finder,
   .faq-item,
   .price-card,
@@ -4277,15 +4277,6 @@ body :where(main,.site-main,.page-main,.ca-workspace) :is(
   .stat-card,
   .admin-card,
   .admin-panel,
-  .auth-card,
-  .login-card,
-  .profile-card,
-  .booking-card,
-  .ca-card,
-  .ca-auth-card,
-  .ca-admin-shortcut,
-  .ca-admin-shortcuts,
-  .ca-admin-welcome,
   .legal-aside,
   .legal-content,
   .proof-item,
@@ -4298,14 +4289,13 @@ body :where(main,.site-main,.page-main,.ca-workspace) :is(
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
 }
-body :where(main,.site-main,.page-main,.ca-workspace) :is(
+.ca-public-shell :where(main,.site-main,.page-main) :is(
   .home-media-card,
   .home-service-card,
   .home-story-card,
   .svc-card,
   .detail-panel,
-  .editorial-hero-card:not(.editorial-hero-card-primary),
-  .app-qr-wrap,
+    .app-qr-wrap,
   .hospital-finder,
   .faq-item,
   .price-card,
@@ -4326,15 +4316,6 @@ body :where(main,.site-main,.page-main,.ca-workspace) :is(
   .stat-card,
   .admin-card,
   .admin-panel,
-  .auth-card,
-  .login-card,
-  .profile-card,
-  .booking-card,
-  .ca-card,
-  .ca-auth-card,
-  .ca-admin-shortcut,
-  .ca-admin-shortcuts,
-  .ca-admin-welcome,
   .legal-aside,
   .legal-content,
   .proof-item,
@@ -4345,11 +4326,11 @@ body :where(main,.site-main,.page-main,.ca-workspace) :is(
 }
 
 
-/* Workspace refresh: restrained operations shell inspired by the supplied reference. */
+/* Workspace theme: retain the original Care Associate solid-blue navigation and brand tokens. */
 .ca-workspace {
   min-height:100vh;
-  background:#F3F4F5;
-  color:#202124;
+  background:var(--bg-main);
+  color:var(--text-heading);
 }
 .ca-workspace .ca-sidebar {
   position:sticky;
@@ -4362,16 +4343,16 @@ body :where(main,.site-main,.page-main,.ca-workspace) :is(
   overflow-y:auto;
   padding:28px 18px 20px;
   gap:18px;
-  background:#F8F8F7;
-  color:#202124;
-  border-right:1px solid #E3E4E2;
+  background:#084A70;
+  color:#F6FAFC;
+  border-right:1px solid #063B59;
 }
-.ca-workspace .ca-brand { color:#202124; font-size:21px; letter-spacing:-.035em; }
-.ca-workspace .ca-user { border-color:#E4E5E3; padding:14px 8px; }
-.ca-workspace .ca-user > b { background:#202124; color:#fff; border-radius:12px; }
-.ca-workspace .ca-user small { color:#73777B; }
+.ca-workspace .ca-brand { color:#FFFFFF; font-size:21px; letter-spacing:-.035em; }
+.ca-workspace .ca-user { border-color:rgba(255,255,255,.22); padding:14px 8px; color:#FFFFFF; }
+.ca-workspace .ca-user > b { background:#FFFFFF; color:#084A70; border-radius:12px; }
+.ca-workspace .ca-user small { color:#D7EAF5; }
 .ca-workspace .ca-nav-group { display:grid; gap:5px; margin:3px 0 12px; }
-.ca-workspace .ca-nav-label { padding:8px 12px 5px; color:#85898C; font-size:12px; font-weight:650; letter-spacing:.04em; }
+.ca-workspace .ca-nav-label { padding:8px 12px 5px; color:#B8D4E8; font-size:12px; font-weight:650; letter-spacing:.04em; }
 .ca-workspace .ca-sidebar nav { gap:5px; }
 .ca-workspace .ca-sidebar nav button,
 .ca-workspace .ca-logout {
@@ -4382,21 +4363,21 @@ body :where(main,.site-main,.page-main,.ca-workspace) :is(
   min-height:44px;
   padding:10px 14px;
   border:1px solid transparent;
-  border-radius:24px;
-  color:#34383B;
+  border-radius:10px;
+  color:#F6FAFC;
   background:transparent;
   font-size:14px;
   font-weight:520;
 }
-.ca-workspace .ca-sidebar nav button:hover { background:#ECEDEC; color:#161819; }
+.ca-workspace .ca-sidebar nav button:hover { background:rgba(255,255,255,.12); color:#FFFFFF; }
 .ca-workspace .ca-sidebar nav button[aria-current="page"],
 .ca-workspace .ca-sidebar nav button.active {
-  background:#202124;
-  border-color:#202124;
-  color:#fff;
+  background:#FFFFFF;
+  border-color:#FFFFFF;
+  color:#084A70;
 }
-.ca-workspace .ca-sidebar nav button i { margin-left:auto; background:#E8E9E8; color:#333; padding:1px 8px; }
-.ca-workspace .ca-logout { margin-top:auto; border-color:#DCDDDA; justify-content:center; }
+.ca-workspace .ca-sidebar nav button i { margin-left:auto; background:#B8D4E8; color:#084A70; padding:1px 8px; }
+.ca-workspace .ca-logout { margin-top:auto; border-color:rgba(255,255,255,.32); justify-content:center; }
 .ca-workspace .ca-main {
   width:min(100% - 48px,1480px);
   max-width:1480px;
@@ -4404,12 +4385,12 @@ body :where(main,.site-main,.page-main,.ca-workspace) :is(
   padding:34px 0 48px;
 }
 .ca-workspace .ca-topbar { align-items:flex-end; margin-bottom:26px; }
-.ca-workspace .ca-topbar h1 { color:#202124; font-size:clamp(30px,3.2vw,42px); font-weight:560; letter-spacing:-.045em; }
-.ca-workspace .ca-eyebrow { color:#777C80; letter-spacing:.07em; }
+.ca-workspace .ca-topbar h1 { color:var(--text-heading); font-size:clamp(30px,3.2vw,42px); font-weight:650; letter-spacing:-.045em; }
+.ca-workspace .ca-eyebrow { color:var(--text-body); letter-spacing:.07em; }
 .ca-workspace .ca-topbar > button,
 .ca-workspace .ca-section-head > button,
 .ca-workspace .ca-record > button {
-  min-height:40px; border-color:#DADDDC; border-radius:22px; background:#fff; color:#25282A;
+  min-height:40px; border-color:var(--border-subtle); border-radius:10px; background:var(--bg-card); color:var(--text-heading);
 }
 .ca-workspace .ca-grid { gap:18px; }
 .ca-workspace .ca-card,
@@ -4417,50 +4398,50 @@ body :where(main,.site-main,.page-main,.ca-workspace) :is(
 .ca-workspace .ca-admin-shortcuts,
 .ca-workspace .ca-admin-shortcut,
 .ca-workspace .ca-admin-stats .ca-card {
-  border:1px solid #E0E2E0 !important;
-  border-radius:18px !important;
-  background:#fff !important;
-  box-shadow:0 5px 18px rgba(25,31,35,.045) !important;
-  backdrop-filter:none;
+  border:1px solid var(--border-subtle);
+  border-radius:16px;
+  background:var(--bg-card);
+  color:var(--text-heading);
+  box-shadow:0 5px 18px rgba(15,36,56,.055);
 }
 .ca-workspace .ca-card { padding:22px; }
 .ca-workspace .ca-admin-welcome { padding:26px 28px; }
 .ca-workspace .ca-admin-stats { grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:16px; }
 .ca-workspace .ca-admin-stats .ca-card { min-height:142px; padding:22px; }
 .ca-workspace .ca-admin-stats .ca-card::after { background:rgba(11,99,148,.055); }
-.ca-workspace .ca-admin-stats .ca-card > strong { color:#202124; font-size:clamp(32px,3vw,42px); font-weight:560; }
-.ca-workspace .ca-admin-stats .ca-card > span { color:#74797D; font-size:13px; font-weight:550; }
+.ca-workspace .ca-admin-stats .ca-card > strong { color:var(--text-heading); font-size:clamp(32px,3vw,42px); font-weight:650; }
+.ca-workspace .ca-admin-stats .ca-card > span { color:var(--text-body); font-size:13px; font-weight:550; }
 .ca-workspace .ca-admin-shortcuts { padding:24px; }
 .ca-workspace .ca-admin-shortcut-grid { grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
-.ca-workspace .ca-admin-shortcut { min-height:126px; padding:18px; border-radius:14px !important; box-shadow:none !important; }
-.ca-workspace .ca-admin-shortcut:hover { border-color:#AEB9BF !important; background:#FAFBFB !important; }
-.ca-workspace .ca-admin-shortcut i { color:#0B6394; }
-.ca-workspace .ca-record { gap:18px; padding:18px 0; border-color:#E8E9E8; }
-.ca-workspace .ca-form label { color:#47545B; font-size:13px; }
-.ca-workspace .ca-form :is(input,select,textarea) { border-color:#DADDDC; border-radius:10px; }
+.ca-workspace .ca-admin-shortcut { min-height:126px; padding:18px; border-radius:14px; box-shadow:none; }
+.ca-workspace .ca-admin-shortcut:hover { border-color:var(--color-primary); background:var(--bg-section-alt); }
+.ca-workspace .ca-admin-shortcut i { color:var(--color-primary); }
+.ca-workspace .ca-record { gap:18px; padding:18px 0; border-color:var(--border-subtle); }
+.ca-workspace .ca-form label { color:var(--text-body); font-size:13px; }
+.ca-workspace .ca-form :is(input,select,textarea) { border-color:var(--border-subtle); border-radius:10px; }
 .ca-workspace :is(button,a,input,select,textarea):focus-visible { outline:3px solid rgba(11,99,148,.24); outline-offset:2px; }
 @media(max-width:900px) {
- .ca-workspace .ca-sidebar { flex-basis:236px; width:236px; padding-inline:14px; }
- .ca-workspace .ca-main { width:min(100% - 32px,1480px); }
+  .ca-workspace .ca-sidebar { flex-basis:236px; width:236px; padding-inline:14px; }
+  .ca-workspace .ca-main { width:min(100% - 32px,1480px); }
 }
 @media(max-width:700px) {
- .ca-workspace { display:block; }
- .ca-workspace .ca-sidebar { position:relative; width:100%; height:auto; min-height:0; padding:14px 16px; border-right:0; border-bottom:1px solid #E3E4E2; }
- .ca-workspace .ca-user { padding:8px 4px; }
- .ca-workspace .ca-sidebar nav { display:flex; overflow-x:auto; gap:7px; padding:3px 0 7px; }
- .ca-workspace .ca-nav-group { display:contents; }
- .ca-workspace .ca-nav-label { display:none; }
- .ca-workspace .ca-sidebar nav button { flex:0 0 auto; width:auto; min-height:38px; white-space:nowrap; padding:8px 14px; }
- .ca-workspace .ca-logout { margin-top:0; width:auto; align-self:flex-start; }
- .ca-workspace .ca-main { width:100%; padding:22px 16px 36px; }
- .ca-workspace .ca-topbar { align-items:center; }
- .ca-workspace .ca-grid { grid-template-columns:1fr; }
- .ca-workspace .ca-admin-stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
- .ca-workspace .ca-admin-shortcut-grid { grid-template-columns:1fr; }
+  .ca-workspace { display:block; }
+  .ca-workspace .ca-sidebar { position:relative; width:100%; height:auto; min-height:0; padding:14px 16px; border-right:0; border-bottom:1px solid #063B59; }
+  .ca-workspace .ca-user { padding:8px 4px; }
+  .ca-workspace .ca-sidebar nav { display:flex; overflow-x:auto; gap:7px; padding:3px 0 7px; }
+  .ca-workspace .ca-nav-group { display:contents; }
+  .ca-workspace .ca-nav-label { display:none; }
+  .ca-workspace .ca-sidebar nav button { flex:0 0 auto; width:auto; min-height:38px; white-space:nowrap; padding:8px 14px; }
+  .ca-workspace .ca-logout { margin-top:0; width:auto; align-self:flex-start; }
+  .ca-workspace .ca-main { width:100%; padding:22px 16px 36px; }
+  .ca-workspace .ca-topbar { align-items:center; }
+  .ca-workspace .ca-grid { grid-template-columns:1fr; }
+  .ca-workspace .ca-admin-stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .ca-workspace .ca-admin-shortcut-grid { grid-template-columns:1fr; }
 }
 @media(max-width:420px) {
- .ca-workspace .ca-admin-stats { grid-template-columns:1fr; }
- .ca-workspace .ca-topbar { align-items:flex-start; }
+  .ca-workspace .ca-admin-stats { grid-template-columns:1fr; }
+  .ca-workspace .ca-topbar { align-items:flex-start; }
 }
 
 /* Static typography defaults; component markup contains no inline CSS. */
