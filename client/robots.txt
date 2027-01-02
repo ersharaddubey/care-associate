@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 Disallow: /dashboard/
+Disallow: /website/
 
 Sitemap: https://careassociate.in/sitemap.xml

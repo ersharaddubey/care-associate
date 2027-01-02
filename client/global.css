@@ -3972,3 +3972,27 @@ html body .ca-workspace .ca-admin-shortcut { display: flex; flex-direction: colu
 html body .ca-workspace .ca-admin-shortcut:hover:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) { border-color: var(--app-ink) !important; }
 .ca-admin-shortcut em { color: var(--app-muted); font-size: 13px; font-style: normal; }
 html body .ca-workspace .cms-tabs button[aria-selected="false"]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) { background: var(--app-surface) !important; color: var(--app-ink) !important; border: 1px solid var(--app-line) !important; }
+
+/* Visual website editor (/website) */
+.ca-site-editor{position:fixed;inset:0;z-index:2000;display:flex;flex-direction:column;background:#F3F8FC;color:#0F2438}
+.cse-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 16px;background:#fff;border-bottom:1px solid #B8D4E8}
+.cse-brand{display:flex;align-items:center;gap:8px;margin-right:auto;font-weight:800;color:#0F2438}
+.cse-body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 340px}
+.cse-stage{min-height:0;display:flex;justify-content:center}
+.cse-stage iframe{width:100%;height:100%;border:0;background:#fff}
+.cse-stage iframe.is-phone{max-width:390px}
+.cse-panel{overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:16px;background:#fff;border-left:1px solid #B8D4E8}
+.cse-panel>*{flex-shrink:0}
+.cse-panel :is(input,textarea){width:100%;box-sizing:border-box}
+.cse-tabs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:2px solid #B8D4E8}
+.cse-tabs button{padding:8px;border:0;background:none;color:#475A6B;font-weight:700;cursor:pointer}
+.cse-tabs button[aria-selected="true"]{color:#0B6394;box-shadow:0 2px 0 #0B6394}
+.cse-list{list-style:none;margin:0;padding:0}
+.cse-list button{display:block;width:100%;text-align:left;padding:8px;border:0;border-bottom:1px solid #E3EEF6;background:none;color:#0F2438;cursor:pointer}
+.cse-list button[aria-current="true"]{background:#E3EEF6}
+.cse-list small{display:block;color:#475A6B}
+.cse-slide{display:grid;gap:8px;padding-bottom:12px;border-bottom:1px solid #B8D4E8}
+.cse-slide img{width:100%;aspect-ratio:16/6;object-fit:cover}
+.cse-note{margin:0;padding:8px}
+.cse-toast{position:absolute;left:16px;bottom:16px;margin:0;padding:10px 16px;border-radius:8px;background:#0F2438;color:#fff}
+@media (max-width:800px){.cse-body{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(0,1fr)}.cse-panel{border-left:0;border-top:1px solid #B8D4E8}}

@@ -386,7 +386,18 @@
     const sliderRoot = document.querySelector('[data-slider]');
     if (sliderRoot) initSlider(sliderRoot);
 
-    fetch(API + '/api/content', { cache: 'no-store' })
+    // Inside the admin editor (/website) the editor supplies the content itself.
+    const preview = window.self !== window.top && new URLSearchParams(location.search).has('cms-preview');
+    if (preview) {
+      window.caPreview = {
+        text: applyText,
+        extras: ({ settings, sliders }) => {
+          applySettings(settings);
+          const slug = sliderRoot && sliderRoot.dataset.slider;
+          if (slug && sliders && Array.isArray(sliders[slug])) { buildSlides(sliderRoot, sliders[slug]); initSlider(sliderRoot); }
+        },
+      };
+    } else fetch(API + '/api/content', { cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : null))
       .then((c) => {
         if (!c) return;
